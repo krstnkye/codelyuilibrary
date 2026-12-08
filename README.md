@@ -19,14 +19,17 @@ There are no runtime dependencies and no install step is required. You can also 
 - `index.html` — application shell and script loading order.
 - `style.css`, `lab.css` — application and laboratory styles.
 - `app.js`, `lab.js` — routing, views, generator drawer, chat, and lab features.
-- `recipes-1.js` through `recipes-8.js` — component recipe definitions.
+- `recipes-1.js` through `recipes-8.js` — editable component recipe sources.
+- `data/runtime-index.js` — generated lightweight discovery metadata.
+- `data/chunks/` — generated per-category source loaded only when needed.
+- `runtime-loader.js` — browser-side on-demand source loader.
 - `favicon.svg`, `mascot.webp` — application artwork.
 - `codely-brand/` — reusable logo and mascot source assets.
 - `serve.js` — dependency-free local development server.
 
 ## Add a recipe
 
-Add a call like this to the appropriate recipe file. If you create `recipes-9.js`, also add its `<script>` tag to `index.html` before `lab.js` and `app.js`.
+Add a call like this to the appropriate recipe file. The recipe files are the editable source of truth; do not add them to `index.html`.
 
 ```js
 R({
@@ -46,6 +49,13 @@ R({
 - Use `#B9F36B` / `rgba(185,243,107,x)` for the accent and `#151719` for ink so the Accent Colour picker can replace them.
 - `{{IMG}}` becomes a placeholder image.
 - Prefix every class (for example, `cl-xyz-`) and wrap JavaScript in `(function(){ ... })();` so pasted recipes do not clash.
+
+After editing recipes, regenerate the browser data and validate it:
+
+```bash
+npm run components:export
+npm run check
+```
 
 ## Add a category
 
@@ -68,12 +78,13 @@ The repository is intentionally dependency-light, so future edits can be made di
 
 ## Component factory
 
-The internal factory validates and inventories the library without changing the browser runtime:
+The internal factory validates and inventories the library, then generates the compact runtime index and category chunks:
 
 ```bash
 npm run components:validate
 npm run components:audit
 npm run components:export
+npm run runtime:check
 ```
 
 See [`factory/README.md`](factory/README.md), [`docs/COMPONENT_AUDIT.md`](docs/COMPONENT_AUDIT.md), and [`docs/EXPANSION_ROADMAP.md`](docs/EXPANSION_ROADMAP.md) for the production workflow and expansion plan.

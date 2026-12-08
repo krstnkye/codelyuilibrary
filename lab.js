@@ -600,6 +600,15 @@ var A11Y_NOTES={
 function buildIDCard(container,r){
   if(!A)return;
   var id=A.rid(r);
+  if(r._loaded===false&&A.ensureRecipe){
+    container.innerHTML='<div class="idc"><div class="face front" style="display:grid;place-items:center;min-height:320px"><span class="kick">Loading component…</span></div></div>';
+    A.ensureRecipe(id).then(function(full){
+      if(container.isConnected)buildIDCard(container,full);
+    }).catch(function(error){
+      container.innerHTML='<div class="xempty"><p>'+esc(error&&error.message?error.message:'Could not load component source.')+'</p></div>';
+    });
+    return;
+  }
   var cat=A.CAT_MAP[r.c];
   var reduced=isReduced();
   container.innerHTML='<div class="idc'+(reduced?' rm':'')+'"><div class="idc-in">'
@@ -622,7 +631,7 @@ function buildIDCard(container,r){
     +'<dt>Accent</dt><dd><code>--acc / #B9F36B</code></dd>'
     +'<dt>Level</dt><dd>'+(r.l||'Easy')+'</dd>'
     +'<dt>Layout</dt><dd>'+(r.p==='full'?'Full width':'Centered')+'</dd></dl>'
-    +'<h4>Dependencies</h4><p>'+(r.js?'Vanilla JavaScript':'None — CSS only')+'</p>'
+    +'<h4>Dependencies</h4><p>'+(recipeHasJs(r)?'Vanilla JavaScript':'None — CSS only')+'</p>'
     +'<h4>Accessibility</h4><p>'+(A11Y_NOTES[r.c]||'Follow WCAG guidelines.')+'</p>'
     +'<div class="row"><button class="btn pri" id="idc-copy-install">Copy Installation</button>'
     +'<button class="btn" aria-pressed="true" id="idc-flip-back">Flip back</button></div>'
@@ -726,6 +735,8 @@ function getAllRecipes(){
 function recipesForCat(cat){
   return getAllRecipes().filter(function(r){return r.cat===cat});
 }
+function recipeHasJs(r){return r._hasJs!=null?r._hasJs:!!r.js}
+function recipeHasMotion(r){return r._motion!=null?r._motion:Boolean(r.js||(r.css||'').indexOf('@keyframes')>-1)}
 
 /* complexity score */
 function cx(r){
@@ -921,25 +932,84 @@ function viewHome(app,API){
 }
 
 /* ===== EXPLORE VIEW (Component Explorer) ===== */
+function fuzzyScore(value,query){
+  value=String(value||'').toLowerCase();query=String(query||'').toLowerCase().trim();
+  if(!query)return 1;
+  var exact=value.indexOf(query);
+  if(exact>-1)return 100-exact;
+  var words=value.split(/[^a-z0-9]+/).filter(Boolean);
+  var tokens=query.split(/\s+/).filter(Boolean),score=0;
+  function withinOneEdit(a,b){
+    if(Math.abs(a.length-b.length)>1)return false;
+    var i=0,j=0,edits=0;
+    while(i<a.length&&j<b.length){
+      if(a[i]===b[j]){i++;j++;continue}
+      if(++edits>1)return false;
+      if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}
+    }
+    if(i<a.length||j<b.length)edits++;
+    return edits<=1;
+  }
+  for(var t=0;t<tokens.length;t++){
+    var token=tokens[t],matched=false;
+    for(var w=0;w<words.length;w++){
+      if(words[w].indexOf(token)===0||(token.length>=4&&withinOneEdit(words[w],token))){matched=true;break}
+    }
+    if(!matched)return 0;
+    score+=20;
+  }
+  return score;
+}
+function recipeSearchScore(r,query){
+  if(!query)return 1;
+  var cat=(CATS&&CATS[r.cat])||r.cat||'';
+  var styles=(r._styles||[]).join(' '),tags=(r._tags||[]).join(' ');
+  return fuzzyScore(r.title,query)*3+fuzzyScore(r.desc,query)*1.5+fuzzyScore(cat+' '+styles+' '+tags,query);
+}
 function viewExplore(app,API){
   var PER=24,page=1;
-  var filterCat='all',filterCx='all',search='';
+  var filterCat='all',filterCx='all',filterStyle='all',filterMotion='all',filterTech='all',search='';
   try{
     var ss=JSON.parse(sessionStorage.getItem('cl_xf')||'{}');
     if(ss.cat)filterCat=ss.cat;if(ss.cx)filterCx=ss.cx;
+    if(ss.style)filterStyle=ss.style;if(ss.motion)filterMotion=ss.motion;if(ss.tech)filterTech=ss.tech;
     if(ss.q)search=ss.q;if(ss.p)page=ss.p;
+    var qp=new URLSearchParams(location.search);
+    if(qp.has('cat'))filterCat=qp.get('cat')||'all';
+    if(qp.has('level'))filterCx=qp.get('level')||'all';
+    if(qp.has('style'))filterStyle=qp.get('style')||'all';
+    if(qp.has('motion'))filterMotion=qp.get('motion')||'all';
+    if(qp.has('tech'))filterTech=qp.get('tech')||'all';
+    if(qp.has('q'))search=qp.get('q')||'';
+    if(qp.has('page'))page=Math.max(1,parseInt(qp.get('page'),10)||1);
   }catch(e){}
 
   function saveFilter(){
-    try{sessionStorage.setItem('cl_xf',JSON.stringify({cat:filterCat,cx:filterCx,q:search,p:page}))}catch(e){}
+    try{
+      sessionStorage.setItem('cl_xf',JSON.stringify({cat:filterCat,cx:filterCx,style:filterStyle,motion:filterMotion,tech:filterTech,q:search,p:page}));
+      var params=new URLSearchParams();
+      if(search)params.set('q',search);
+      if(filterCat!=='all')params.set('cat',filterCat);
+      if(filterCx!=='all')params.set('level',filterCx);
+      if(filterStyle!=='all')params.set('style',filterStyle);
+      if(filterMotion!=='all')params.set('motion',filterMotion);
+      if(filterTech!=='all')params.set('tech',filterTech);
+      if(page>1)params.set('page',String(page));
+      history.replaceState(null,'',location.pathname+(params.toString()?'?'+params.toString():'')+'#explore');
+    }catch(e){}
   }
 
   function filtered(){
     var all=getAllRecipes();
-    if(search){var q=search.toLowerCase();all=all.filter(function(r){return r.title.toLowerCase().indexOf(q)>-1||(r.desc||'').toLowerCase().indexOf(q)>-1||String((CATS&&CATS[r.cat])||r.cat).toLowerCase().indexOf(q)>-1})}
     if(filterCat!=='all')all=all.filter(function(r){return r.cat===filterCat});
     if(filterCx!=='all')all=all.filter(function(r){return cx(r)===filterCx});
-    return all;
+    if(filterStyle!=='all')all=all.filter(function(r){return(r._styles||[]).indexOf(filterStyle)>-1});
+    if(filterMotion!=='all')all=all.filter(function(r){return filterMotion==='animated'?recipeHasMotion(r):!recipeHasMotion(r)});
+    if(filterTech!=='all')all=all.filter(function(r){return filterTech==='javascript'?recipeHasJs(r):!recipeHasJs(r)});
+    return all.map(function(r){return{r:r,score:recipeSearchScore(r,search)}})
+      .filter(function(item){return item.score>0})
+      .sort(function(a,b){return b.score-a.score||a.r.title.localeCompare(b.r.title)})
+      .map(function(item){return item.r});
   }
 
   /* static shell: built once so the search box keeps focus while typing */
@@ -948,14 +1018,22 @@ function viewExplore(app,API){
   catKeys.forEach(function(c){
     chips+='<button class="chip" data-xc="'+esc(c)+'">'+esc(CATS[c]||c)+'</button>';
   });
+  var styleSet={};
+  getAllRecipes().forEach(function(r){(r._styles||[]).forEach(function(style){if(style!=='unclassified')styleSet[style]=true})});
+  var styleOptions='<option value="all">All styles</option>'+Object.keys(styleSet).sort().map(function(style){
+    return '<option value="'+esc(style)+'">'+esc(style.charAt(0).toUpperCase()+style.slice(1))+'</option>';
+  }).join('');
   app.innerHTML='<div class="xhead"><div><span class="kick">Lab</span><h1>Component Explorer</h1></div></div>'
     +'<div class="xbar">'
     +'<div class="xrow">'
     +'<label class="xsearch"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="6"/><line x1="13" y1="13" x2="18" y2="18"/></svg>'
     +'<input type="search" placeholder="Search components…" value="'+esc(search)+'" aria-label="Search components"></label>'
-    +'<label class="xsel">Level <select aria-label="Complexity">'
+    +'<label class="xsel">Level <select aria-label="Complexity" data-xfilter="level">'
     +'<option value="all">All levels</option><option value="Simple">Simple</option><option value="Medium">Medium</option><option value="Advanced">Advanced</option>'
     +'</select></label>'
+    +'<label class="xsel">Style <select aria-label="Design style" data-xfilter="style">'+styleOptions+'</select></label>'
+    +'<label class="xsel">Motion <select aria-label="Motion" data-xfilter="motion"><option value="all">Any motion</option><option value="animated">Animated</option><option value="static">Static</option></select></label>'
+    +'<label class="xsel">Code <select aria-label="Code type" data-xfilter="tech"><option value="all">Any code</option><option value="css">CSS only</option><option value="javascript">JavaScript</option></select></label>'
     +'</div>'
     +'<div class="chips-x" role="group" aria-label="Category">'+chips+'</div>'
     +'</div>'
@@ -963,8 +1041,14 @@ function viewExplore(app,API){
     +'<div class="rgrid" id="x-grid"></div><div id="x-pager"></div>';
 
   var si=app.querySelector('.xsearch input');
-  var sel=app.querySelector('.xsel select');
+  var sel=app.querySelector('[data-xfilter=level]');
+  var styleSel=app.querySelector('[data-xfilter=style]');
+  var motionSel=app.querySelector('[data-xfilter=motion]');
+  var techSel=app.querySelector('[data-xfilter=tech]');
   sel.value=filterCx;
+  styleSel.value=filterStyle;
+  motionSel.value=filterMotion;
+  techSel.value=filterTech;
 
   function render(){
     var list=filtered();
@@ -998,7 +1082,10 @@ function viewExplore(app,API){
       b.addEventListener('click',function(){page=parseInt(b.getAttribute('data-xp'),10);render();app.scrollIntoView({block:'start'})});
     });
     var clr=document.getElementById('x-clear');
-    if(clr)clr.addEventListener('click',function(){filterCat='all';filterCx='all';search='';si.value='';sel.value='all';page=1;render()});
+    if(clr)clr.addEventListener('click',function(){
+      filterCat='all';filterCx='all';filterStyle='all';filterMotion='all';filterTech='all';search='';
+      si.value='';sel.value='all';styleSel.value='all';motionSel.value='all';techSel.value='all';page=1;render();
+    });
 
     if(API.lazyPreviews)API.lazyPreviews();
   }
@@ -1009,6 +1096,9 @@ function viewExplore(app,API){
     debounce=setTimeout(function(){search=si.value.trim();page=1;render()},200);
   });
   sel.addEventListener('change',function(){filterCx=sel.value;page=1;render()});
+  styleSel.addEventListener('change',function(){filterStyle=styleSel.value;page=1;render()});
+  motionSel.addEventListener('change',function(){filterMotion=motionSel.value;page=1;render()});
+  techSel.addEventListener('change',function(){filterTech=techSel.value;page=1;render()});
   app.querySelectorAll('[data-xc]').forEach(function(b){
     b.addEventListener('click',function(){filterCat=b.getAttribute('data-xc');page=1;render()});
   });
@@ -1072,9 +1162,9 @@ function viewFinder(app,API){
     if(a.kind&&KIND_MAP[a.kind]&&KIND_MAP[a.kind].indexOf(r.cat)>-1){s+=4;why.push(CATS[r.cat]||r.cat)}
     if(a.page&&PAGE_MAP[a.page]&&PAGE_MAP[a.page].indexOf(r.cat)>-1){s+=2;why.push('Fits '+a.page+' page')}
     if(a.complexity&&a.complexity!=='any'&&cx(r)===a.complexity){s+=2;why.push(a.complexity)}
-    if(a.priority==='quick'&&!r.js){s+=1;why.push('CSS only')}
-    if(a.priority==='visual'&&(r.js||(r.css||'').indexOf('@keyframes')>-1)){s+=1;why.push('Animated')}
-    if(a.priority==='accessible'&&!r.js){s+=1;why.push('No JS needed')}
+    if(a.priority==='quick'&&!recipeHasJs(r)){s+=1;why.push('CSS only')}
+    if(a.priority==='visual'&&recipeHasMotion(r)){s+=1;why.push('Animated')}
+    if(a.priority==='accessible'&&!recipeHasJs(r)){s+=1;why.push('No JS needed')}
     return {s:s,why:why};
   }
 
@@ -1162,6 +1252,15 @@ function viewPlayground(app,API,recipeId){
   var r=API.byId&&API.byId[recipeId];
   if(!r){
     app.innerHTML='<div class="xempty"><p>That component could not be found.</p><a class="btn pri" href="#explore">Back to Explorer</a></div>';
+    return true;
+  }
+  if(r._loaded===false&&API.ensureRecipe){
+    app.innerHTML='<div class="xempty"><p>Loading component source…</p></div>';
+    API.ensureRecipe(recipeId).then(function(full){
+      if(location.hash.indexOf('playground')===1)viewPlayground(app,API,full._id||recipeId);
+    }).catch(function(error){
+      app.innerHTML='<div class="xempty"><p>'+esc(error&&error.message?error.message:'Could not load component source.')+'</p><a class="btn pri" href="#explore">Back to Explorer</a></div>';
+    });
     return true;
   }
   getAllRecipes();

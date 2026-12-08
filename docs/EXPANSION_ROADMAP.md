@@ -32,11 +32,13 @@ Exit criteria: the 329-component baseline is reproducible, validated, documented
 
 ## Phase 2 — Scalable runtime and discovery
 
-- Split metadata from component source.
-- Load category/family chunks on demand.
+Status: core runtime and discovery complete; thumbnail and scale testing remain.
+
+- [x] Split metadata from component source.
+- [x] Load category/family chunks on demand.
 - Replace the render-all library page with pagination or virtualization.
-- Generate a compact search index with fuzzy ranking and filters.
-- Make filter state shareable in the URL.
+- [x] Generate a compact search index with fuzzy ranking and filters.
+- [x] Make filter state shareable in the URL.
 - Derive collections, category totals, related components, and compatibility labels from registry data.
 - Add thumbnail generation so browsing does not require hundreds of live iframes.
 

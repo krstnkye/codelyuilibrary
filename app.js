@@ -123,6 +123,14 @@ function $$(s,p){return[].slice.call((p||document).querySelectorAll(s))}
 function el(tag,cl,html){var e=document.createElement(tag);if(cl)e.className=cl;if(html!=null)e.innerHTML=html;return e}
 function rid(r){return r.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function hasCss(r){return r._hasCss!=null?r._hasCss:!!r.css}
+function hasJs(r){return r._hasJs!=null?r._hasJs:!!r.js}
+function ensureRecipe(id){
+  var r=byId[id];
+  if(!r)return Promise.reject(new Error('Component not found'));
+  if(r._loaded!==false||!window.CL_STORE)return Promise.resolve(r);
+  return window.CL_STORE.loadRecipe(id);
+}
 
 /* localStorage helpers */
 function lsGet(k,fb){try{var v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch(e){return fb}}
@@ -419,9 +427,9 @@ function recipeCard(r){
   var cat=CAT_MAP[r.c];
   var typeLabel=CAT_LABELS[r.c]||r.c.toUpperCase();
   var tags=[];
-  if(r.css&&r.js)tags.push('<span class="tag js">CSS+JS</span>');
-  else if(r.css)tags.push('<span class="tag css">CSS</span>');
-  if(r.js&&!r.css)tags.push('<span class="tag js">JS</span>');
+  if(hasCss(r)&&hasJs(r))tags.push('<span class="tag js">CSS+JS</span>');
+  else if(hasCss(r))tags.push('<span class="tag css">CSS</span>');
+  if(hasJs(r)&&!hasCss(r))tags.push('<span class="tag js">JS</span>');
   tags.push('<span class="tag">'+esc(r.l||'Easy')+'</span>');
   tags.push('<span class="tag" style="color:var(--acc)">Responsive</span>');
   var d=el('div','rcard');
@@ -801,6 +809,14 @@ function renderBrand(app){
 
 /* ===== GENERATOR DRAWER ===== */
 function openDrawer(r){
+  if(r&&r._loaded===false&&window.CL_STORE){
+    var loadingId=rid(r);
+    toast('Loading component…');
+    ensureRecipe(loadingId).then(openDrawer).catch(function(error){
+      toast(error&&error.message?error.message:'Could not load component');
+    });
+    return;
+  }
   drawerRecipe=r;lastRecipe=r;
   var id=rid(r);
   /* add to recent */
@@ -1011,6 +1027,19 @@ function loadPreviewIframe(iframe){
   if(!id)return;
   var r=byId[id];
   if(!r)return;
+  if(r._loaded===false&&window.CL_STORE){
+    iframe.setAttribute('aria-busy','true');
+    ensureRecipe(id).then(function(full){
+      if(!iframe.isConnected)return;
+      iframe.srcdoc=buildPreview(full,brand.acc,brand.ink);
+      iframe.removeAttribute('data-src');
+      iframe.removeAttribute('aria-busy');
+    }).catch(function(){
+      iframe.removeAttribute('aria-busy');
+      iframe.title='Preview unavailable';
+    });
+    return;
+  }
   iframe.srcdoc=buildPreview(r,brand.acc,brand.ink);
   iframe.removeAttribute('data-src');
 }
@@ -1201,6 +1230,7 @@ var CAPI={
   brand:brand,
   CAT_MAP:CAT_MAP,
   buildPreview:buildPreview,
+  ensureRecipe:ensureRecipe,
   getBrand:function(){return brand}
 };
 
