@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codely UI Library</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta name="theme-color" content="#151719">
+<meta name="claude:search" content="Codely UI Library — Design better, build faster. 329+ ready-to-paste code recipes across 36 categories: buttons, images, text, scroll, cards, forms, backgrounds, hover, navigation, modals, countdown, progress, social, video, footers, dividers, loading, hero sections, glassmorphism and neumorphism, pricing tables, feature grids, testimonials, FAQ accordions, tabs and carousels, tooltips, alerts and toasts, badges, avatars, cursor effects, toggles, counters, timelines, pagination, search and filters, CSS art. Dark theme with neon lime and violet accents. Component Explorer, Find My Component wizard, Mascot Animation Studio, Live Playground configurator, Design X-Ray mode, immersive boot intro, and Ask Codely AI assistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lab.css">
+<script>window.CL_R=[];function R(o){CL_R.push(o)}</script>
+</head>
+<body>
+<a href="#app" class="skip-link">Skip to content</a>
+<div id="sr-live" aria-live="polite" class="sr-only"></div>
+
+<!-- sidebar -->
+<aside class="sb" id="sb">
+  <a href="#home" class="brand">
+    <svg viewBox="0 0 38 38" fill="none"><rect width="38" height="38" rx="9" fill="#151719"/><rect x=".5" y=".5" width="37" height="37" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".08"/><rect x="8" y="8" width="22" height="6" rx="3" fill="#B9F36B"/><circle cx="21.6" cy="11" r="1" fill="#151719"/><circle cx="24.4" cy="11" r="1" fill="#151719"/><circle cx="27.2" cy="11" r="1" fill="#151719" fill-opacity=".45"/><rect x="8" y="15.5" width="7" height="7" rx="3" fill="#B9F36B"/><rect x="8" y="24" width="22" height="6" rx="3" fill="#B9F36B"/><rect x="17.5" y="16" width="4" height="6" rx="1.5" fill="#A78BFA"/></svg>
+    <div><b>codely<span class="cur-v">_</span></b><small>UI LIBRARY</small></div>
+  </a>
+  <button class="sb-hide" id="sb-hide" type="button" aria-label="Hide sidebar" title="Hide sidebar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><line x1="8" y1="3.5" x2="8" y2="16.5"/><path d="M14 8l-2 2 2 2"/></svg></button>
+  <nav id="sb-nav"></nav>
+  <div class="sb-foot"><b id="rcount">329</b> recipes &middot; v1.0</div>
+</aside>
+
+<!-- main area -->
+<div class="main">
+  <!-- top bar -->
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Hide sidebar" title="Hide sidebar" aria-controls="sb" aria-expanded="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg></button>
+    <div class="search">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="6"/><line x1="13" y1="13" x2="18" y2="18"/></svg>
+      <input id="q" type="text" placeholder="Search components..." autocomplete="off">
+      <kbd>⌘K</kbd>
+    </div>
+    <span class="chip-live"><i></i>329+ Recipes</span>
+    <button class="btn vio ask" id="ask-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l1.5 3.2L15 6.8l-2.5 2.7.6 3.8L10 11.5l-3.1 1.8.6-3.8L5 6.8l3.5-1.6z"/><circle cx="16" cy="4" r="1.2" fill="currentColor" stroke="none"/><circle cx="4" cy="16" r=".8" fill="currentColor" stroke="none"/></svg>Ask Codely AI</button>
+  </header>
+
+  <!-- page content injected here -->
+  <div id="app"></div>
+</div>
+
+<!-- generator drawer -->
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Component detail" aria-modal="true">
+  <div class="dh">
+    <div>
+      <div class="dh-title" id="d-title">Recipe Name</div>
+      <div class="dh-sub" id="d-sub" style="font-size:12px;color:var(--mute);margin-top:2px"></div>
+    </div>
+    <button class="x" id="d-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="db" id="d-body">
+    <!-- preview -->
+    <label class="lab">Live Preview</label>
+    <div class="prevbox">
+      <div class="prevbar">
+        <div class="seg" id="d-seg">
+          <button data-w="100%" class="on">Desktop</button>
+          <button data-w="768px">Tablet</button>
+          <button data-w="375px">Mobile</button>
+        </div>
+        <button class="btn sm icon" id="d-reload" title="Reload preview"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8a6 6 0 0 1 10.3-4.2M14 2v4h-4"/><path d="M14 8a6 6 0 0 1-10.3 4.2M2 14v-4h4"/></svg></button>
+      </div>
+      <div class="prevstage"><iframe id="d-iframe" sandbox="allow-scripts" title="Preview"></iframe></div>
+    </div>
+
+    <!-- platform selector -->
+    <label class="lab">Platform</label>
+    <div class="pfgrid" id="d-pf"></div>
+
+    <!-- mode -->
+    <label class="lab">Mode</label>
+    <div class="modes" id="d-modes">
+      <button class="mode on" data-m="new">Create new element</button>
+      <button class="mode" data-m="target">Target existing element</button>
+    </div>
+    <div id="d-target-row" style="display:none;margin-top:8px">
+      <input class="inp" id="d-target" placeholder=".my-button or #hero-heading" spellcheck="false">
+    </div>
+
+    <!-- brand colour -->
+    <div class="row2" style="margin-top:16px">
+      <label class="lab" style="margin:0">Accent Colour</label>
+      <input type="color" class="colorin" id="d-color" value="#a3ff12">
+    </div>
+
+    <!-- code output -->
+    <label class="lab">Code</label>
+    <div class="codewrap">
+      <div class="ctabs" id="d-ctabs">
+        <button class="on" data-t="all">All-in-one</button>
+        <button data-t="html">HTML</button>
+        <button data-t="css">CSS</button>
+        <button data-t="js">JS</button>
+      </div>
+      <pre class="code" id="d-code"></pre>
+    </div>
+
+    <!-- where to paste -->
+    <div id="d-steps"></div>
+
+    <!-- actions -->
+    <div class="dacts">
+      <button class="btn pri" id="d-copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M5 11H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v1"/></svg>Copy Code</button>
+      <button class="btn" id="d-fav"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="8,1.5 9.9,5.5 14.3,6 11.1,9 11.9,13.5 8,11.3 4.1,13.5 4.9,9 1.7,6 6.1,5.5"/></svg>Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- chat panel -->
+<div class="chat" id="chat" role="dialog" aria-label="Ask Codely AI">
+  <div class="chh">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="av"><img src="mascot.webp" alt="" width="30" height="42"></div>
+      <div><strong style="font-size:14px">Ask Codely AI</strong><div class="live"><i></i>Online</div></div>
+    </div>
+    <div class="acts">
+      <button class="btn sm ghost" id="chat-new" title="New chat">New</button>
+      <button class="btn sm ghost" id="chat-close" title="Close">&times;</button>
+    </div>
+  </div>
+  <div class="chb" id="chb"></div>
+  <div class="chf">
+    <div class="chin">
+      <textarea id="chin" rows="1" placeholder="Ask me anything about code..."></textarea>
+      <button id="ch-send" aria-label="Send"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3.1 17.6l1.5-6.6H10a1 1 0 0 0 0-2H4.6L3.1 2.4a.6.6 0 0 1 .8-.7l14.5 7a.6.6 0 0 1 0 1.1l-14.5 7a.6.6 0 0 1-.8-.7z"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- chat fab -->
+<button class="fab" id="fab" aria-label="Ask Codely AI"><svg viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 4.2L18.5 9l-3.3 3.5.8 5L12 15l-4 2.5.8-5L5.5 9l4.5-1.8z"/><circle cx="19" cy="5" r="1.4" fill="#A78BFA" stroke="none"/><circle cx="5" cy="19" r="1" fill="#A78BFA" stroke="none"/></svg> Ask AI</button>
+
+<!-- toast -->
+<div class="toast" id="toast"></div>
+
+<script src="recipes-1.js"></script>
+<script src="recipes-2.js"></script>
+<script src="recipes-3.js"></script>
+<script src="recipes-4.js"></script>
+<script src="recipes-5.js"></script>
+<script src="recipes-6.js"></script>
+<script src="recipes-7.js"></script>
+<script src="recipes-8.js"></script>
+<script src="lab.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

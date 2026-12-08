@@ -1,0 +1,13 @@
+{
+  "name": "codely-ui-library",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A browser-based library of ready-to-paste UI recipes.",
+  "scripts": {
+    "start": "node serve.js . 8080",
+    "serve": "node serve.js . 8080"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
