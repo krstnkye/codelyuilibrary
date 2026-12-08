@@ -359,7 +359,7 @@ function setupParallax(root){
 /* ===== OFFSCREEN PAUSE ===== */
 function setupOffscreenPause(root){
   if(!('IntersectionObserver' in window))return;
-  var els=(root||document).querySelectorAll('.lhero,.marq,.editor,.fscroll,.show,.fcta');
+  var els=(root||document).querySelectorAll('.lhero,.cat-strip,.editor,.fscroll,.show,.fcta');
   if(!els.length)return;
   if(pauseObs)pauseObs.disconnect();
   pauseObs=new IntersectionObserver(function(entries){
@@ -810,10 +810,10 @@ function viewHome(app,API){
     +'<div class="hero-bot"><div id="hero-mascot"></div></div>'
     +'</div></section>';
 
-  /* marquee */
+  /* compact category navigation */
   var mItems='';
-  catKeys.forEach(function(c){mItems+='<li><a href="#cat/'+esc(c)+'">'+esc(CATS[c]||c)+'</a></li>'});
-  var marq='<div class="marq" aria-label="Categories"><div class="marq-track"><ul>'+mItems+'</ul><ul aria-hidden="true">'+mItems.replace(/<a /g,'<a tabindex="-1" ')+'</ul></div></div>';
+  catKeys.slice(0,6).forEach(function(c){mItems+='<a href="#cat/'+esc(c)+'">'+esc(CATS[c]||c)+'</a>'});
+  var catStrip='<nav class="cat-strip" aria-label="Popular categories"><span>Browse</span>'+mItems+'<a class="cat-strip-all" href="#library">All categories &rarr;</a></nav>';
 
   /* featured carousel */
   var fCards='';
@@ -883,7 +883,7 @@ function viewHome(app,API){
     +'<a class="btn" href="#finder">Find My Component</a>'
     +'</div></div></footer>';
 
-  app.innerHTML=hero+marq+feat+cGrid+spot+show+cta+foot;
+  app.innerHTML=hero+catStrip+feat+cGrid+spot+show+cta+foot;
 
   /* post-render */
   var heroBot=document.getElementById('hero-mascot');
