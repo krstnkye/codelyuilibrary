@@ -65,3 +65,15 @@ R({
 4. Commit the change with a short, descriptive message and push it to GitHub.
 
 The repository is intentionally dependency-light, so future edits can be made directly in this folder without a build step.
+
+## Component factory
+
+The internal factory validates and inventories the library without changing the browser runtime:
+
+```bash
+npm run components:validate
+npm run components:audit
+npm run components:export
+```
+
+See [`factory/README.md`](factory/README.md), [`docs/COMPONENT_AUDIT.md`](docs/COMPONENT_AUDIT.md), and [`docs/EXPANSION_ROADMAP.md`](docs/EXPANSION_ROADMAP.md) for the production workflow and expansion plan.
