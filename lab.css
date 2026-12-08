@@ -4,7 +4,7 @@ VOICE: a calm, confident lab bench; practical first, playful in small doses.
 IDEA: a futuristic component lab with terminal, blueprint and notebook motifs, guided by the Codely robot.
 PICTURE: layered hero stage (code grid, floating live UI, editor, Codely bot) + live previews everywhere.
 COLOUR and TYPE: brand charcoal, neon lime #B9F36B, soft violet #A78BFA; Space Grotesk / Inter / JetBrains Mono.
-LAYOUT: editorial asymmetry, oversized numbering, compact category navigation, sticky explorer controls.
+LAYOUT: editorial asymmetry, oversized numbering, one marquee band, sticky explorer controls.
 */
 :root{
   --motion-instant:120ms;--motion-fast:200ms;--motion-standard:350ms;--motion-emphasis:700ms;--motion-cinematic:1000ms;
@@ -226,12 +226,16 @@ html[data-motion=reduce] [data-draw]{stroke-dashoffset:0}
 .hero-bot .bubble{position:absolute;right:118px;bottom:84px;width:200px;font-size:13px}
 .hero-bot .bubble::before{left:auto;right:-7px;transform:rotate(-135deg)}
 
-/* ---------- category navigation ---------- */
-.cat-strip{display:flex;align-items:center;gap:8px;margin:44px 0 12px;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow-x:auto;scrollbar-width:thin}
-.cat-strip>span{flex:none;padding:0 8px;color:var(--dim);font:600 11px/1 var(--mf);letter-spacing:.08em;text-transform:uppercase}
-.cat-strip a{flex:none;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mute);font:600 13px/1 var(--bf);text-decoration:none;white-space:nowrap;transition:color var(--ease),border-color var(--ease),background var(--ease)}
-.cat-strip a:hover,.cat-strip a:focus-visible{color:var(--acc);border-color:var(--acc-line);background:var(--acc-soft)}
-.cat-strip .cat-strip-all{margin-left:auto;color:var(--acc)}
+/* ---------- marquee ---------- */
+.marq{position:relative;margin:44px -40px 12px;transform:rotate(-1.6deg);background:var(--acc);color:var(--acc-ink);overflow:hidden;border-block:1px solid #9fd45a}
+.marq-track{display:flex;width:max-content;animation:marq 36s linear infinite}
+.marq:hover .marq-track,.marq:focus-within .marq-track{animation-play-state:paused}
+.marq ul{display:flex;align-items:center;gap:26px;margin:0;padding:14px 13px;list-style:none;font:700 clamp(18px,2.2vw,26px)/1 var(--hf);letter-spacing:-.01em;white-space:nowrap;text-transform:uppercase}
+.marq li::after{content:"✦";margin-left:26px;font-size:.7em;vertical-align:.15em}
+@keyframes marq{to{transform:translateX(-50%)}}
+html[data-motion=reduce] .marq-track{animation:none;flex-wrap:wrap;width:auto}
+html[data-motion=reduce] .marq ul[aria-hidden]{display:none}
+html[data-motion=reduce] .marq ul{flex-wrap:wrap;white-space:normal}
 
 /* ---------- section heads (editorial) ---------- */
 .eh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:18px;margin:64px 0 20px}
@@ -490,7 +494,7 @@ html[data-xray=on] .xr-panel{display:block}
   .editor{left:0;right:0;top:16%}
   .hero-bot .bot{height:110px}
   .hero-bot .bubble{display:none}
-  .cat-strip{margin-inline:0}
+  .marq{margin-inline:-20px}
   .lfoot{grid-template-columns:1fr}
   .fscroll{grid-auto-columns:minmax(0,86%)}
   .xr-btn{padding:0 10px}
@@ -520,6 +524,11 @@ html[data-xray=on] .xr-panel{display:block}
 
 /* hero: keep the copy readable at every width */
 .lhero h1{font-size:clamp(36px,5vw,72px);line-height:1.02;letter-spacing:-.035em;margin:18px 0 16px}
+
+/* marquee */
+.marq{margin:44px -6px 12px}
+.marq a{color:inherit;text-decoration:none}
+.marq a:hover{text-decoration:underline}
 
 /* home section headings */
 .hsec{margin:64px 0 0}
@@ -641,7 +650,7 @@ html[data-motion=reduce] .welcome .mascot-spark img{animation:none}
 
 /* ---------- home spacing + hierarchy pass ---------- */
 #app.lab-view{padding:clamp(20px,3vw,40px) clamp(20px,3.4vw,48px) 40px}
-.cat-strip{margin:clamp(32px,4vw,52px) 0 0}
+.marq{margin:clamp(48px,5vw,72px) -6px 0}
 .hsec{margin:clamp(72px,8vw,120px) 0 0}
 .hsec-h{align-items:flex-end;gap:24px;margin-bottom:clamp(24px,2.6vw,36px)}
 .hsec-h>div:first-child{max-width:640px}
