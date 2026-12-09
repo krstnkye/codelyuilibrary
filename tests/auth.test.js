@@ -5,6 +5,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-auth-'));
 process.env.CODELY_DATA_DIR = tmp;
 process.env.CODELY_AI_PROVIDER = 'none';
 process.env.CODELY_REQUEST_RATE_LIMIT = '50';
+process.env.CODELY_TRUST_PROXY = '1';
 const { server } = require(path.join(__dirname, '..', 'serve.js'));
 const { createStore, createAccount, hashPassword, verifyPassword, passwordProblem } = require(path.join(__dirname, '..', 'server', 'auth.js'));
 
@@ -13,7 +14,7 @@ test.before(function () { return new Promise(function (res) { server.listen(0, '
 test.after(function () { server.close(); fs.rmSync(tmp, { recursive: true, force: true }); });
 
 /* A tiny cookie-keeping browser. */
-function browser() {
+function browser(ip) {
   const jar = {};
   let csrf = '';
   function keep(r) { (r.headers.getSetCookie ? r.headers.getSetCookie() : []).forEach(function (c) { const kv = c.split(';')[0], i = kv.indexOf('='); jar[kv.slice(0, i)] = kv.slice(i + 1); if (/Max-Age=0/.test(c)) delete jar[kv.slice(0, i)]; }); }
@@ -23,7 +24,7 @@ function browser() {
     async session() { const r = await fetch(base + '/api/auth/session', { headers: { cookie: cookie() } }); keep(r); const j = await r.json(); csrf = j.csrfToken; return j; },
     async post(p, body, opts) {
       opts = opts || {};
-      const headers = Object.assign({ 'content-type': 'application/json', origin: base, cookie: cookie(), 'x-csrf-token': csrf }, opts.headers || {});
+      const headers = Object.assign({ 'content-type': 'application/json', origin: base, cookie: cookie(), 'x-csrf-token': csrf }, ip ? { 'x-forwarded-for': ip } : {}, opts.headers || {});
       Object.keys(headers).forEach(function (k) { if (headers[k] === null) delete headers[k]; });
       const r = await fetch(base + p, { method: 'POST', headers: headers, body: JSON.stringify(body || {}) });
       keep(r); const j = await r.json().catch(function () { return {}; });
@@ -55,7 +56,7 @@ async function approved(admin, email, name) {
   assert.equal(r.status, 202);
   const list = await admin.get('/api/admin/users');
   const u = list.body.users.filter(function (x) { return x.email === email; })[0];
-  const a = await admin.post('/api/admin/users/' + u.id + '/approve', { paymentConfirmed: true });
+  const a = await admin.post('/api/admin/users/' + u.id + '/approve', { paymentConfirmed: true, durationDays: 30 });
   assert.equal(a.status, 200, JSON.stringify(a.body));
   return { id: u.id, temp: a.body.tempPassword };
 }
@@ -98,9 +99,35 @@ test('an access request gives no access until an admin approves it', async funct
   assert.equal(list.body.users.filter(function (x) { return x.email === 'pat@example.com'; }).length, 1, 'no duplicates');
   // payment must be confirmed
   assert.equal((await admin.post('/api/admin/users/' + pat.id + '/approve', {})).status, 400);
+  assert.equal((await admin.post('/api/admin/users/' + pat.id + '/approve', { paymentConfirmed: true })).status, 400, 'an access period is required');
   // members cannot approve
   const m = browser(); await m.session();
   assert.equal((await m.post('/api/admin/users/' + pat.id + '/approve', { paymentConfirmed: true })).status, 401);
+});
+
+test('admin creates paid members, expired access blocks sessions, and confirmed renewal restores sign-in', async function () {
+  const store = createStore(path.join(tmp, 'accounts.json'));
+  let r = await admin.post('/api/admin/users/create', { name: 'Paid Member', email: 'paid@example.com', durationDays: 0 });
+  assert.equal(r.status, 400); assert.equal(r.body.field, 'durationDays');
+  r = await admin.post('/api/admin/users/create', { name: 'Paid Member', email: 'paid@example.com', durationDays: 30 });
+  assert.equal(r.status, 201, JSON.stringify(r.body)); assert.ok(r.body.tempPassword); assert.ok(Date.parse(r.body.user.accessExpiresAt) > Date.now());
+  assert.equal((await admin.post('/api/admin/users/create', { name: 'Duplicate', email: 'paid@example.com', durationDays: 30 })).status, 409);
+
+  const member = browser(); await member.session();
+  assert.equal((await member.post('/api/auth/login', { email: 'paid@example.com', password: r.body.tempPassword })).status, 200);
+  assert.equal((await member.post('/api/auth/password', { password: GOOD })).status, 200);
+  const paid = store.byEmail('paid@example.com');
+  store.update(paid.id, { accessExpiresAt: new Date(Date.now() - 1000).toISOString() });
+  assert.equal((await member.session()).user, null, 'an existing session ends when paid access ends');
+  let blocked = await member.post('/api/auth/login', { email: 'paid@example.com', password: GOOD });
+  assert.equal(blocked.status, 403); assert.equal(blocked.body.code, 'renewal_required'); assert.match(blocked.body.error, /renew/i);
+
+  const renewed = await admin.post('/api/admin/users/' + paid.id + '/renew', { durationDays: 30 });
+  assert.equal(renewed.status, 200); assert.ok(Date.parse(renewed.body.user.accessExpiresAt) > Date.now());
+  assert.equal((await member.post('/api/auth/login', { email: 'paid@example.com', password: GOOD })).status, 200);
+  const firstEnd = Date.parse(renewed.body.user.accessExpiresAt);
+  const extended = await admin.post('/api/admin/users/' + paid.id + '/renew', { durationDays: 10 });
+  assert.ok(Date.parse(extended.body.user.accessExpiresAt) >= firstEnd + 10 * 24 * 60 * 60 * 1000, 'early renewal keeps the remaining paid time');
 });
 
 test('approval issues a one-time temporary password that must be changed at first sign-in', async function () {
@@ -200,7 +227,7 @@ test('admin can reject, disable and reset; accounts file is never served', async
 test('accounts lock after repeated failures', async function () {
   const store = createStore(path.join(tmp, 'accounts.json'));
   await createAccount(store, 'lock@example.com', GOOD, 'user');
-  const b = browser(); await b.session();
+  const b = browser('198.51.100.10'); await b.session();
   for (let i = 0; i < 5; i++) assert.equal((await b.post('/api/auth/login', { email: 'lock@example.com', password: 'wrong password ' + i })).status, 401);
   const r = await b.post('/api/auth/login', { email: 'lock@example.com', password: GOOD });
   assert.equal(r.status, 429, 'locked even with the right password');
@@ -214,7 +241,7 @@ test('too many access requests from one network are blocked', async function () 
 });
 
 test('too many failed sign-ins from one network are blocked', async function () {
-  const b = browser(); await b.session();
+  const b = browser('198.51.100.11'); await b.session();
   let last;
   for (let i = 0; i < 25; i++) { last = await b.post('/api/auth/login', { email: 'spray' + i + '@example.com', password: 'wrong password here' }); if (last.status === 429) break; }
   assert.equal(last.status, 429);

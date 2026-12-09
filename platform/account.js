@@ -30,7 +30,7 @@
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (r.status === 403 && j.code === 'csrf' && !retried) return auth.refresh().then(function () { return auth.post(url, body, true); });
         if (j.csrfToken) auth.csrf = j.csrfToken;
-        if (!r.ok) { var e = new Error(j.error || 'Something went wrong (' + r.status + ').'); e.status = r.status; e.field = j.field; throw e; }
+        if (!r.ok) { var e = new Error(j.error || 'Something went wrong (' + r.status + ').'); e.status = r.status; e.field = j.field; e.code = j.code; throw e; }
         return j;
       });
     }, function () { var e = new Error('Cannot reach the Codely server. Start it with npm start, then reload.'); e.status = 0; throw e; });
@@ -344,9 +344,11 @@
     root.innerHTML = '<div class="cx-page"><p class="cx-muted">Checking access…</p></div>';
     auth.ready().then(function (u) {
       if (!u || u.role !== 'admin') { location.hash = '#admin/login'; return; }
-      root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Admin</span><h1>Admin console</h1><p>Signed in as ' + esc(u.email) + '. Admin sessions end after 30 minutes without activity.</p></div><div class="cx-row"><button type="button" class="btn sm" data-reload>' + icon('refresh') + 'Refresh</button><button type="button" class="btn sm" data-out>Sign out</button></div></div>' +
-        '<section class="cx-card cx-auth-req" aria-labelledby="ad-hp"><div class="cx-row" style="justify-content:space-between"><h2 id="ad-hp" style="font-size:18px">Access requests</h2><span class="cx-badge vio" data-ptotal></span></div><p class="cx-muted" style="margin:4px 0 0;font-size:13px">Check the payment for each email in your subscription records first. Approving creates a temporary password for you to send to the member.</p><div class="cx-auth-tablewrap"><table class="cx-auth-table"><thead><tr><th scope="col">Name</th><th scope="col">Subscription email</th><th scope="col">Requested</th><th scope="col">Payment</th><th scope="col"><span class="cx-sr">Actions</span></th></tr></thead><tbody data-pending><tr><td colspan="5" class="cx-muted">Loading…</td></tr></tbody></table></div></section>' +
-        '<section class="cx-card" style="margin-top:var(--sp-4)" aria-labelledby="ad-h"><div class="cx-row" style="justify-content:space-between"><h2 id="ad-h" style="font-size:18px">Accounts</h2><span class="cx-muted" data-total></span></div><div class="cx-auth-tablewrap"><table class="cx-auth-table"><thead><tr><th scope="col">Email</th><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Approved</th><th scope="col">Last sign-in</th><th scope="col">Status</th><th scope="col"><span class="cx-sr">Actions</span></th></tr></thead><tbody data-rows><tr><td colspan="7" class="cx-muted">Loading…</td></tr></tbody></table></div>' +
+      root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><h1>Admin console</h1><p>Signed in as ' + esc(u.email) + '. Admin sessions end after 30 minutes without activity.</p></div><div class="cx-row"><button type="button" class="btn sm" data-reload>' + icon('refresh') + 'Refresh</button><button type="button" class="btn sm" data-out>Sign out</button></div></div>' +
+        '<section class="cx-card cx-admin-create" aria-labelledby="ad-create-h"><div><h2 id="ad-create-h" style="font-size:18px">Create paid member</h2><p class="cx-muted">For a customer whose payment you already confirmed. Codely creates a temporary password for you to send privately.</p></div><form data-create-form novalidate><p class="cx-auth-banner err" data-banner role="alert" hidden></p>' +
+        field('ad-name', 'Full name', 'text', { autocomplete: 'off', required: 'required', maxlength: '80' }) + field('ad-email', 'Subscription email', 'email', { autocomplete: 'off', required: 'required', maxlength: '254', inputmode: 'email', spellcheck: 'false', autocapitalize: 'off' }) + field('ad-days', 'Access days', 'number', { required: 'required', min: '1', max: '3650', step: '1', value: '30', inputmode: 'numeric' }, 'Use the paid subscription length. You can extend it later.') + '<button type="submit" class="btn pri">Create member account</button></form></section>' +
+        '<section class="cx-card cx-auth-req" aria-labelledby="ad-hp"><div class="cx-row" style="justify-content:space-between"><h2 id="ad-hp" style="font-size:18px">Access requests</h2><span class="cx-badge vio" data-ptotal></span></div><p class="cx-muted" style="margin:4px 0 0;font-size:13px">Check each payment first, then set the paid access period. Approval creates a temporary password for you to send to the member.</p><div class="cx-auth-tablewrap"><table class="cx-auth-table"><thead><tr><th scope="col">Name</th><th scope="col">Subscription email</th><th scope="col">Requested</th><th scope="col">Payment</th><th scope="col">Access days</th><th scope="col"><span class="cx-sr">Actions</span></th></tr></thead><tbody data-pending><tr><td colspan="6" class="cx-muted">Loading…</td></tr></tbody></table></div></section>' +
+        '<section class="cx-card" aria-labelledby="ad-h"><div class="cx-row" style="justify-content:space-between"><h2 id="ad-h" style="font-size:18px">Accounts</h2><span class="cx-muted" data-total></span></div><p class="cx-muted" style="margin:4px 0 0;font-size:13px">Confirming a renewal extends access from the current end date, or from today if access already ended.</p><div class="cx-auth-tablewrap"><table class="cx-auth-table"><thead><tr><th scope="col">Email</th><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Access until</th><th scope="col">Last sign-in</th><th scope="col">Status</th><th scope="col"><span class="cx-sr">Actions</span></th></tr></thead><tbody data-rows><tr><td colspan="7" class="cx-muted">Loading…</td></tr></tbody></table></div>' +
         '<p class="cx-muted" style="margin-top:12px;font-size:13px">New admins are created on the server with <code>node tools/create-admin.js you@example.com</code>.</p></section>' + CX.footer() + '</div>';
       $('[data-out]', root).onclick = auth.signOut;
       $('[data-reload]', root).onclick = load;
@@ -354,16 +356,33 @@
       function act(id, action, body, email) {
         return auth.post('/api/admin/users/' + id + '/' + action, body || {}).then(function (j) {
           if (j.tempPassword) showTemp(email, j.tempPassword, j.expiresAt);
-          else CX.notify({ reject: 'Rejected ', disable: 'Disabled ', enable: 'Enabled ' }[action] + email + '.');
+          else CX.notify(({ reject: 'Rejected ', disable: 'Disabled ', enable: 'Enabled ', renew: 'Renewed access for ' }[action] || 'Updated ') + email + '.');
           load();
         }, function (e) { CX.notify(e.message, 'error'); });
       }
       function status(x) {
         if (x.disabled) return '<span class="cx-badge cx-auth-off">Disabled</span>';
         if (x.status === 'rejected') return '<span class="cx-badge cx-auth-off">Rejected</span>';
+        if (x.renewalRequired) return '<span class="cx-badge cx-auth-off">Renewal required</span>';
         if (x.mustChangePassword) return '<span class="cx-badge vio">Waiting for first sign-in</span>';
         return '<span class="cx-badge pri">Active</span>';
       }
+      function days(input) {
+        var n = Number(input && input.value);
+        return Math.floor(n) === n && n >= 1 && n <= 3650 ? n : 0;
+      }
+      var createForm = $('[data-create-form]', root);
+      createForm.onsubmit = function (e) {
+        e.preventDefault(); clearErrors(createForm);
+        var name = $('#ad-name', createForm).value.trim(), email = $('#ad-email', createForm).value.trim(), accessDays = days($('#ad-days', createForm));
+        if (name.length < 2) return showError(createForm, 'Enter the member\'s full name.', 'ad-name');
+        if (!/^\S+@\S+\.\S+$/.test(email)) return showError(createForm, 'Enter a valid subscription email.', 'ad-email');
+        if (!accessDays) return showError(createForm, 'Use a whole number from 1 to 3650.', 'ad-days');
+        busy(createForm, true, 'Creating…');
+        auth.post('/api/admin/users/create', { name: name, email: email, durationDays: accessDays }).then(function (j) {
+          busy(createForm, false); createForm.reset(); showTemp(email, j.tempPassword, j.expiresAt); load();
+        }, function (err) { busy(createForm, false); showError(createForm, err.message, err.field === 'name' ? 'ad-name' : err.field === 'email' ? 'ad-email' : err.field === 'durationDays' ? 'ad-days' : ''); });
+      };
       function load() {
         fetch('/api/admin/users', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) {
           if (r.status === 401 || r.status === 403) { auth.user = null; changed(); location.hash = '#admin/login'; throw new Error('signed out'); }
@@ -374,28 +393,32 @@
           $('[data-pending]', root).innerHTML = pend.map(function (x) {
             return '<tr><td>' + esc(x.name || '') + '</td><td>' + esc(x.email) + '</td><td>' + d(x.createdAt) + '</td>' +
               '<td><label class="cx-auth-paid"><input type="checkbox" data-paid="' + esc(x.id) + '"> Payment confirmed</label></td>' +
+              '<td><input class="cx-input cx-auth-days" type="number" min="1" max="3650" step="1" value="30" inputmode="numeric" data-approve-days="' + esc(x.id) + '" aria-label="Access days for ' + esc(x.email) + '"></td>' +
               '<td class="cx-auth-actions"><button type="button" class="btn xs pri" data-approve="' + esc(x.id) + '" data-email="' + esc(x.email) + '" disabled>Approve</button><button type="button" class="btn xs danger" data-reject="' + esc(x.id) + '" data-email="' + esc(x.email) + '">Reject</button></td></tr>';
-          }).join('') || '<tr><td colspan="5" class="cx-muted">No requests waiting.</td></tr>';
+          }).join('') || '<tr><td colspan="6" class="cx-muted">No requests waiting.</td></tr>';
           $('[data-total]', root).textContent = rest.length + ' account' + (rest.length === 1 ? '' : 's');
           $('[data-rows]', root).innerHTML = rest.map(function (x) {
             var btns = '';
             if (x.id === u.id) btns = '<span class="cx-subtle">You</span>';
             else if (x.role === 'user') {
-              if (x.status === 'rejected') btns = '<button type="button" class="btn xs" data-reconsider="' + esc(x.id) + '" data-email="' + esc(x.email) + '">Approve…</button>';
-              else btns = '<button type="button" class="btn xs" data-reset="' + esc(x.id) + '" data-email="' + esc(x.email) + '">New temporary password</button><button type="button" class="btn xs' + (x.disabled ? '' : ' danger') + '" data-toggle="' + (x.disabled ? 'enable' : 'disable') + '" data-id="' + esc(x.id) + '" data-email="' + esc(x.email) + '">' + (x.disabled ? 'Enable' : 'Disable') + '</button>';
+              if (x.status === 'rejected') btns = '<span class="cx-auth-renew"><input class="cx-input cx-auth-days" type="number" min="1" max="3650" step="1" value="30" inputmode="numeric" data-renew-days="' + esc(x.id) + '" aria-label="Access days for ' + esc(x.email) + '"><button type="button" class="btn xs" data-reconsider="' + esc(x.id) + '" data-email="' + esc(x.email) + '">Approve…</button></span>';
+              else btns = '<span class="cx-auth-renew"><input class="cx-input cx-auth-days" type="number" min="1" max="3650" step="1" value="30" inputmode="numeric" data-renew-days="' + esc(x.id) + '" aria-label="Renewal days for ' + esc(x.email) + '"><button type="button" class="btn xs pri" data-renew="' + esc(x.id) + '" data-email="' + esc(x.email) + '">' + (x.renewalRequired ? 'Confirm renewal' : 'Extend access') + '</button></span><button type="button" class="btn xs" data-reset="' + esc(x.id) + '" data-email="' + esc(x.email) + '">New temporary password</button><button type="button" class="btn xs' + (x.disabled ? '' : ' danger') + '" data-toggle="' + (x.disabled ? 'enable' : 'disable') + '" data-id="' + esc(x.id) + '" data-email="' + esc(x.email) + '">' + (x.disabled ? 'Enable' : 'Disable') + '</button>';
             }
-            return '<tr><td>' + esc(x.email) + '</td><td>' + esc(x.name || '') + '</td><td><span class="cx-badge ' + (x.role === 'admin' ? 'vio' : '') + '">' + (x.role === 'admin' ? 'Admin' : 'Member') + '</span></td><td>' + (x.role === 'admin' ? '<span class="cx-subtle">n/a</span>' : x.approvedAt ? d(x.approvedAt) : '<span class="cx-subtle">No</span>') + '</td><td>' + d(x.lastLoginAt) + '</td><td>' + status(x) + '</td><td class="cx-auth-actions">' + btns + '</td></tr>';
+            var access = x.role === 'admin' ? '<span class="cx-subtle">n/a</span>' : x.accessExpiresAt ? d(x.accessExpiresAt) : x.status === 'rejected' ? '<span class="cx-subtle">Not approved</span>' : '<span class="cx-subtle">No end date</span>';
+            return '<tr><td>' + esc(x.email) + '</td><td>' + esc(x.name || '') + '</td><td><span class="cx-badge ' + (x.role === 'admin' ? 'vio' : '') + '">' + (x.role === 'admin' ? 'Admin' : 'Member') + '</span></td><td>' + access + '</td><td>' + d(x.lastLoginAt) + '</td><td>' + status(x) + '</td><td class="cx-auth-actions">' + btns + '</td></tr>';
           }).join('') || '<tr><td colspan="7" class="cx-muted">No accounts yet.</td></tr>';
           $$('[data-paid]', root).forEach(function (c) { c.onchange = function () { $('[data-approve="' + c.getAttribute('data-paid') + '"]', root).disabled = !c.checked; }; });
           $$('[data-approve]', root).forEach(function (b) {
             b.onclick = function () {
               var id = b.getAttribute('data-approve'), em = b.getAttribute('data-email');
               if (!$('[data-paid="' + id + '"]', root).checked) return CX.notify('Confirm the payment first.', 'error');
-              CX.confirm('Approve ' + em + '?', 'Only approve after you have confirmed this email\'s payment. A temporary password is created for you to send them.', 'Approve and create password').then(function (yes) { if (yes) act(id, 'approve', { paymentConfirmed: true }, em); });
+              var accessDays = days($('[data-approve-days="' + id + '"]', root)); if (!accessDays) return CX.notify('Choose an access period from 1 to 3650 days.', 'error');
+              CX.confirm('Approve ' + em + '?', 'This gives the member ' + accessDays + ' days of access and creates a temporary password for you to send them.', 'Approve and create password').then(function (yes) { if (yes) act(id, 'approve', { paymentConfirmed: true, durationDays: accessDays }, em); });
             };
           });
           $$('[data-reject]', root).forEach(function (b) { b.onclick = function () { var em = b.getAttribute('data-email'); CX.confirm('Reject ' + em + '?', 'They will not get access. You can still approve them later from the accounts list.', 'Reject request', true).then(function (yes) { if (yes) act(b.getAttribute('data-reject'), 'reject', {}, em); }); }; });
-          $$('[data-reconsider]', root).forEach(function (b) { b.onclick = function () { var em = b.getAttribute('data-email'); CX.confirm('Approve ' + em + '?', 'You rejected this request before. Only approve after you have confirmed the payment.', 'Payment confirmed, approve').then(function (yes) { if (yes) act(b.getAttribute('data-reconsider'), 'approve', { paymentConfirmed: true }, em); }); }; });
+          $$('[data-reconsider]', root).forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-reconsider'), em = b.getAttribute('data-email'), accessDays = days($('[data-renew-days="' + id + '"]', root)); if (!accessDays) return CX.notify('Choose an access period from 1 to 3650 days.', 'error'); CX.confirm('Approve ' + em + '?', 'This gives the member ' + accessDays + ' days of access and creates a temporary password.', 'Payment confirmed, approve').then(function (yes) { if (yes) act(id, 'approve', { paymentConfirmed: true, durationDays: accessDays }, em); }); }; });
+          $$('[data-renew]', root).forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-renew'), em = b.getAttribute('data-email'), accessDays = days($('[data-renew-days="' + id + '"]', root)); if (!accessDays) return CX.notify('Choose an access period from 1 to 3650 days.', 'error'); CX.confirm((b.textContent.trim() || 'Renew access') + ' for ' + em + '?', 'Confirm only after payment. This adds ' + accessDays + ' days to the member\'s available access.', b.textContent.trim() || 'Renew access').then(function (yes) { if (yes) act(id, 'renew', { durationDays: accessDays }, em); }); }; });
           $$('[data-reset]', root).forEach(function (b) { b.onclick = function () { var em = b.getAttribute('data-email'); CX.confirm('New temporary password for ' + em + '?', 'Their current password stops working and they are signed out everywhere. They must choose a new password at the next sign-in.', 'Create temporary password', true).then(function (yes) { if (yes) act(b.getAttribute('data-reset'), 'reset-password', {}, em); }); }; });
           $$('[data-toggle]', root).forEach(function (b) {
             b.onclick = function () {

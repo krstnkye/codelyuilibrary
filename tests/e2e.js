@@ -24,7 +24,9 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   await p.addInitScript(()=>{try{localStorage.setItem('codely-intro-seen','true')}catch(e){}});
   let failed=0;
   const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)failed++;};
-  await createAccount(createStore(path.join(dataDir,'accounts.json')),'e2e@example.com','correct horse battery staple','user');
+  const accountStore=createStore(path.join(dataDir,'accounts.json'));
+  await createAccount(accountStore,'e2e@example.com','correct horse battery staple','user');
+  await createAccount(accountStore,'admin-e2e@example.com','correct horse battery staple','admin','E2E Admin');
   await p.goto(base+'#components');await p.waitForTimeout(600);
   ok(await p.isVisible('text=Welcome') && !(await p.locator('script[src="recipes-1.js"]').count()),'signed out: only the sign-in page');
   await p.fill('#au-email','e2e@example.com');await p.fill('#au-pass','correct horse battery staple');await p.click('button[type=submit]');
@@ -37,6 +39,23 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   const avatar=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64');
   await p.setInputFiles('#ac-photo',{name:'avatar.png',mimeType:'image/png',buffer:avatar});await p.waitForSelector('.cx-acct-av img',{timeout:5000});
   ok(await p.locator('.cx-acct-av img').count()>0,'profile photo appears across account surfaces');
+  const adminContext=await b.newContext({viewport:{width:1366,height:900}}),ap=await adminContext.newPage();
+  await ap.addInitScript(()=>{try{localStorage.setItem('codely-intro-seen','true')}catch(e){}});
+  await ap.goto(base+'#admin');await ap.fill('#au-email','admin-e2e@example.com');await ap.fill('#au-pass','correct horse battery staple');await ap.click('button[type=submit]');
+  await ap.waitForSelector('[data-create-form]',{timeout:15000});
+  await ap.fill('#ad-name','New Paid Member');await ap.fill('#ad-email','new-paid@example.com');await ap.fill('#ad-days','45');await ap.click('[data-create-form] button[type=submit]');
+  await ap.waitForSelector('[data-temp]');
+  ok(await ap.isVisible('text=Temporary password for new-paid@example.com'),'admin can create a paid member with a chosen access period');
+  await ap.click('.cx-dialog-f .btn.pri');await ap.waitForTimeout(300);
+  ok(await ap.isVisible('text=new-paid@example.com')&&await ap.isVisible('text=Waiting for first sign-in'),'created member appears in the account list');
+  await adminContext.close();
+  const expired=await createAccount(accountStore,'expired-e2e@example.com','correct horse battery staple','user','Expired E2E');
+  accountStore.update(expired.id,{accessExpiresAt:new Date(Date.now()-1000).toISOString()});
+  const expiredContext=await b.newContext({viewport:{width:900,height:700}}),ep=await expiredContext.newPage();
+  await ep.goto(base+'#login');await ep.fill('#au-email','expired-e2e@example.com');await ep.fill('#au-pass','correct horse battery staple');await ep.click('button[type=submit]');
+  await ep.waitForSelector('text=Your subscription access has ended');
+  ok(await ep.isVisible('text=ask an admin to confirm your renewal'),'expired member sees a clear renewal message and cannot enter the app');
+  await expiredContext.close();
   for (const r of ['#home','#components','#component/neon-glow-button','#templates','#learn','#pricing','#about','#nope-404','#library','#explore']) {
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);

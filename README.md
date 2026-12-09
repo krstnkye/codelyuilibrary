@@ -2,7 +2,7 @@
 
 Codely is an AI-powered UI library and visual builder that helps creators discover, customize, test, and export production-ready web interfaces without starting from scratch.
 
-- 473 original components in 23 groups (buttons, heroes, pricing, forms, auth, dashboards, empty states, bento grids and more)
+- 809 original components in 23 groups (buttons, heroes, pricing, forms, auth, dashboards, empty states, bento grids and more)
 - Live, sandboxed previews at 7 device sizes and 3 backgrounds
 - Playground with visual controls, undo/redo, saved versions and a console
 - AI Studio with 7 modes (generate, remix, repair, explain, convert, brand, page). Runs in demo mode until you add an API key on the server
@@ -48,12 +48,16 @@ The key is read only by `serve.js` on your machine. The browser never sees it. W
 | `HOST` | `127.0.0.1` | Address the server listens on. Keep it local unless you put HTTPS in front. |
 | `PORT` | `8080` | Port, when not given on the command line. |
 
+### Accounts and paid access
+
+The app is members-only. Member requests, password hashes, paid-access end dates and sessions are managed by `server/auth.js`; account data stays in `.data/accounts.json` and is never served as a static file. Create the first administrator with `node tools/create-admin.js you@example.com`, then use `#admin` to create paid member accounts, approve access requests with a duration, or confirm renewals. When paid access ends, existing member sessions close and sign-in explains that an administrator must confirm the renewal. Existing accounts without an end date remain active until an administrator assigns one.
+
 ## Files
 
 - `index.html` — application shell and script loading order.
 - `style.css`, `lab.css` — application and laboratory styles.
 - `app.js`, `lab.js` — routing, views, generator drawer, chat, and lab features.
-- `recipes-1.js` through `recipes-13.js` — editable component recipe sources (473 components; `index.html` loads them directly so the platform views have full source).
+- `recipes-1.js` through `recipes-13.js` — editable component recipe sources (809 components; `index.html` loads them directly so the platform views have full source).
 - `data/runtime-index.js` — generated lightweight discovery metadata (factory output; not loaded by `index.html` right now).
 - `data/chunks/` — generated per-category source for on-demand loading (factory output).
 - `runtime-loader.js` — browser-side on-demand source loader.
@@ -113,6 +117,7 @@ server/ai/providers/  gemini.js (REST), anthropic.js (SDK), openai-compatible.js
 server/ai/agent.js    Codely AI orchestrator: instant registry answers, retrieval, bounded tool loop, link checks
 server/ai/tools.js    Read-only agent tools over the Knowledge Core; server/ai/identity.js = Codely AI identity
 server/knowledge/     Codely Knowledge Core + search (see docs/CODELY_AI_ARCHITECTURE.md); npm run knowledge:sync
+server/auth.js        Member/admin accounts, sessions, access requests, paid-access expiry and renewals
 tests/                node:test unit/server tests, lint script, Playwright e2e
 ```
 
@@ -146,16 +151,17 @@ New categories go in a `window.CL_CATS.push({...})` at the top of a recipes file
 - `/api/ai` accepts same-origin JSON only, limits body size (200 KB) and rate (20/min per IP), validates the mode and input, and validates the model's output against a JSON schema before returning it.
 - AI results are always labelled, shown in the sandbox first, and come with an accessibility check.
 - `serve.js` sends a Content-Security-Policy, `nosniff`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy`.
+- Every app page and API requires an active server session. Expired, disabled and unapproved members cannot load the application; admin sign-in uses a separate endpoint and shorter sessions.
 - Share links contain a read-only copy of the code inside the link itself. Nothing is uploaded.
 - Before deploying publicly: put HTTPS in front, replace `codely.example` in `index.html`, `robots.txt` and `sitemap.xml`, and consider adding authentication to `/api/ai` so strangers cannot spend your AI credits.
 
 ## What is done and what is next
 
-Done: everything listed at the top, tested by 22 unit/server tests and 51 browser checks.
+Done: everything listed at the top, covered by unit, server, security and browser checks.
 
 Dec 9 polish pass: the Playground editor has syntax colouring (a highlighted layer under the textarea, no editor dependency), 26 components now ship a Tailwind version, older-style previews (`#cat/...`, Explorer, Showcase) use the same locked-down sandbox document as the rest of the app, page titles follow the heading on every route, and the Skip to content link no longer triggers the router.
 
-Coming Soon (marked in the app): accounts and cloud sync, hosted AI credits, Pro and Team plans, team sharing. Projects and brand kits are per-browser until accounts exist; use Settings > Export workspace to move them.
+Coming Soon (marked in the app): cloud sync, hosted AI credits, Pro and Team plans, and team sharing. Projects and brand kits are still stored per browser; use Settings > Export workspace to move them.
 
 The repository is intentionally dependency-light, so future edits can be made directly in this folder without a build step.
 

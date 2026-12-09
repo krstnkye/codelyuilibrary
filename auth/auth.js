@@ -33,7 +33,7 @@
         return r.json().catch(function () { return {}; }).then(function (j) {
           if (r.status === 403 && j.code === 'csrf' && !retried) return refresh().then(function () { return post(url, body, true); });
           if (j.csrfToken) state.csrf = j.csrfToken;
-          if (!r.ok) { var e = new Error(j.error || 'Something went wrong (' + r.status + ').'); e.status = r.status; e.field = j.field; throw e; }
+          if (!r.ok) { var e = new Error(j.error || 'Something went wrong (' + r.status + ').'); e.status = r.status; e.field = j.field; e.code = j.code; throw e; }
           return j;
         });
       }, function () { var e = new Error('Cannot reach the Codely server. Check that it is running, then reload.'); e.status = 0; throw e; });

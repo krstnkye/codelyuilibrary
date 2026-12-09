@@ -13,7 +13,8 @@
      Codely subscription (status "pending"); it never creates a usable login. An admin confirms the payment and
      approves the request, which issues a one-time temporary password (shown to the admin once, stored only as
      a hash, valid for 72 hours). The first sign-in with it must set a new password before anything else; after
-     that, sign-in is normal and needs no further approval.
+     that, sign-in is normal while the paid access period is active. Expired members cannot start or keep a
+     session until an admin confirms the renewal and extends their access.
    - Admins use a separate sign-in endpoint. Admin accounts cannot sign in on the user page and are only
      created from the command line: node tools/create-admin.js
    - Account data is stored in .data/accounts.json (never served: the static server blocks dot-folders). */
@@ -75,6 +76,21 @@ function tempPassword() {
 function statusOf(u) { return u.status || 'active'; }
 function normEmail(e) { return typeof e === 'string' ? e.trim().toLowerCase() : ''; }
 function validEmail(e) { return e.length <= 254 && EMAIL_RE.test(e); }
+function cleanName(value) { return typeof value === 'string' ? value.trim().replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').slice(0, 80) : ''; }
+function durationDays(value) {
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 1 && n <= 3650 ? n : 0;
+}
+function accessExpired(u, time) {
+  if (!u || u.role !== 'user' || !u.accessExpiresAt) return false; // legacy accounts remain active until an admin assigns an end date
+  const end = Date.parse(u.accessExpiresAt);
+  return Number.isFinite(end) && end <= time;
+}
+function accessEnd(days, time, current) {
+  const existing = Date.parse(current || '');
+  const start = Number.isFinite(existing) && existing > time ? existing : time;
+  return new Date(start + days * DAY).toISOString();
+}
 /* Returns an error message, or '' when the password is acceptable. */
 function passwordProblem(pw, email) {
   if (typeof pw !== 'string') return 'Enter a password.';
@@ -117,7 +133,7 @@ function createStore(file) {
 }
 
 function publicUser(u) {
-  return { id: u.id, email: u.email, name: u.name || '', avatar: u.avatar || '', role: u.role, status: statusOf(u), createdAt: u.createdAt, lastLoginAt: u.lastLoginAt || null, disabled: !!u.disabled, mustChangePassword: !!u.mustChangePassword };
+  return { id: u.id, email: u.email, name: u.name || '', avatar: u.avatar || '', role: u.role, status: statusOf(u), createdAt: u.createdAt, lastLoginAt: u.lastLoginAt || null, accessExpiresAt: u.accessExpiresAt || null, renewalRequired: accessExpired(u, Date.now()), disabled: !!u.disabled, mustChangePassword: !!u.mustChangePassword };
 }
 function adminView(u) {
   const v = Object.assign(publicUser(u), { paymentConfirmed: !!u.paymentConfirmed, approvedAt: u.approvedAt || null, approvedBy: u.approvedBy || null, tempExpiresAt: u.mustChangePassword ? u.tempExpiresAt || null : null });
@@ -199,7 +215,7 @@ function createAuth(options) {
     if (!s) return null;
     const t = now(), lim = SESSION[s.role === 'admin' ? 'admin' : 'user'];
     const u = store.byId(s.userId);
-    if (!u || u.disabled || statusOf(u) !== 'active' || u.role !== s.role || u.sessionVersion !== s.version || t - s.lastSeen > lim.idle || t - s.created > lim.max) { sessions.delete(key); return null; }
+    if (!u || u.disabled || statusOf(u) !== 'active' || accessExpired(u, t) || u.role !== s.role || u.sessionVersion !== s.version || t - s.lastSeen > lim.idle || t - s.created > lim.max) { sessions.delete(key); return null; }
     s.lastSeen = t;
     return { key: key, session: s, user: u };
   }
@@ -256,6 +272,9 @@ function createAuth(options) {
       if (ok && u && u.disabled) return json(res, 403, { error: 'This account is disabled. Contact support.' });
       return json(res, 401, { error: wantAdmin ? GENERIC : GENERIC_USER });
     }
+    if (!wantAdmin && accessExpired(u, now())) {
+      return json(res, 403, { error: 'Your subscription access has ended. Renew your subscription, then ask an admin to confirm your renewal before signing in again.', code: 'renewal_required' });
+    }
     if (u.mustChangePassword && !(u.tempExpiresAt && Date.parse(u.tempExpiresAt) > now())) {
       return json(res, 401, { error: 'Your temporary password has expired. Ask an admin for a new one.' });
     }
@@ -271,7 +290,7 @@ function createAuth(options) {
     const body = await readPost(req, res); if (body === undefined) return;
     if (!allowSignup) return json(res, 403, { error: 'Sign-up is closed.' });
     if (limited('register', clientIp(req))) return json(res, 429, { error: 'Too many requests from this network. Try again later.' });
-    const email = normEmail(body.email), name = typeof body.name === 'string' ? body.name.trim().replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').slice(0, 80) : '';
+    const email = normEmail(body.email), name = cleanName(body.name);
     if (name.length < 2) return json(res, 400, { error: 'Enter your full name.', field: 'name' });
     if (!validEmail(email)) return json(res, 400, { error: 'Enter a valid email address.', field: 'email' });
     /* The same answer whether or not the email is already known, so this form cannot be used to find accounts. */
@@ -325,7 +344,7 @@ function createAuth(options) {
     const patch = {};
     if (Object.prototype.hasOwnProperty.call(body, 'name')) {
       if (cur.user.name) return json(res, 409, { error: 'Your name has already been set and cannot be changed.', field: 'name' });
-      const name = typeof body.name === 'string' ? body.name.trim().replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').slice(0, 80) : '';
+      const name = cleanName(body.name);
       if (name.length < 2) return json(res, 400, { error: 'Use at least 2 characters for your name.', field: 'name' });
       patch.name = name;
     }
@@ -350,6 +369,19 @@ function createAuth(options) {
   async function adminUsers(req, res) {
     if (!requireAdmin(req, res)) return;
     json(res, 200, { users: store.all().map(adminView).sort(function (a, b) { return a.createdAt < b.createdAt ? 1 : -1; }) });
+  }
+  async function adminCreateUser(req, res) {
+    const body = await readPost(req, res); if (body === undefined) return;
+    const cur = requireAdmin(req, res); if (!cur) return;
+    const email = normEmail(body.email), name = cleanName(body.name), days = durationDays(body.durationDays);
+    if (name.length < 2) return json(res, 400, { error: 'Enter the member\'s full name.', field: 'name' });
+    if (!validEmail(email)) return json(res, 400, { error: 'Enter a valid subscription email.', field: 'email' });
+    if (!days) return json(res, 400, { error: 'Choose an access period from 1 to 3650 days.', field: 'durationDays' });
+    if (store.byEmail(email)) return json(res, 409, { error: 'An account already exists for this email.', field: 'email' });
+    const t = now(), temp = tempPassword(), tempEnd = new Date(t + TEMP_TTL).toISOString();
+    const u = store.add({ id: crypto.randomUUID(), email: email, name: name, role: 'user', status: 'active', hash: await hashPassword(temp), paymentConfirmed: true, approvedAt: new Date(t).toISOString(), approvedBy: cur.user.email, accessExpiresAt: accessEnd(days, t), mustChangePassword: true, tempExpiresAt: tempEnd, sessionVersion: 1, createdAt: new Date(t).toISOString(), lastLoginAt: null, disabled: false });
+    console.log('[auth] admin ' + cur.user.email + ' created paid member ' + email);
+    json(res, 201, { user: adminView(u), tempPassword: temp, expiresAt: tempEnd });
   }
   async function adminSetDisabled(req, res, id, disabled) {
     const body = await readPost(req, res); if (body === undefined) return;
@@ -379,15 +411,28 @@ function createAuth(options) {
     if (action === 'approve') {
       if (st === 'active') return json(res, 400, { error: 'This account is already approved.' });
       if (body.paymentConfirmed !== true) return json(res, 400, { error: 'Confirm the payment before approving.', field: 'payment' });
+      if (!durationDays(body.durationDays)) return json(res, 400, { error: 'Choose an access period from 1 to 3650 days.', field: 'durationDays' });
     } else if (st !== 'active') return json(res, 400, { error: 'Approve the request first.' });
     const temp = tempPassword();
     const patch = { hash: await hashPassword(temp), mustChangePassword: true, tempExpiresAt: new Date(now() + TEMP_TTL).toISOString(), sessionVersion: (u.sessionVersion || 1) + 1 };
-    if (action === 'approve') Object.assign(patch, { status: 'active', paymentConfirmed: true, approvedAt: t, approvedBy: cur.user.email, disabled: false });
+    if (action === 'approve') Object.assign(patch, { status: 'active', paymentConfirmed: true, approvedAt: t, approvedBy: cur.user.email, accessExpiresAt: accessEnd(durationDays(body.durationDays), now()), disabled: false });
     store.update(u.id, patch);
     endSessionsFor(u.id);
     failures.delete(u.email);
     console.log('[auth] admin ' + cur.user.email + (action === 'approve' ? ' approved ' : ' reset the password of ') + u.email);
     json(res, 200, { user: adminView(store.byId(u.id)), tempPassword: temp, expiresAt: patch.tempExpiresAt });
+  }
+  async function adminRenew(req, res, id) {
+    const body = await readPost(req, res); if (body === undefined) return;
+    const cur = requireAdmin(req, res); if (!cur) return;
+    const u = store.byId(id), days = durationDays(body.durationDays);
+    if (!u) return json(res, 404, { error: 'No such account.' });
+    if (u.role !== 'user' || statusOf(u) !== 'active') return json(res, 400, { error: 'Only active member accounts can be renewed.' });
+    if (!days) return json(res, 400, { error: 'Choose an access period from 1 to 3650 days.', field: 'durationDays' });
+    const t = now(), updated = store.update(u.id, { paymentConfirmed: true, renewedAt: new Date(t).toISOString(), renewedBy: cur.user.email, accessExpiresAt: accessEnd(days, t, u.accessExpiresAt) });
+    failures.delete(u.email);
+    console.log('[auth] admin ' + cur.user.email + ' renewed ' + u.email + ' for ' + days + ' days');
+    json(res, 200, { user: adminView(updated) });
   }
 
   function method(req, res, m) { if (req.method === m) return true; json(res, 405, { error: 'Use ' + m + '.' }); return false; }
@@ -402,10 +447,13 @@ function createAuth(options) {
     if (url === '/api/auth/password') { if (method(req, res, 'POST')) wrap(changePassword(req, res), res); return true; }
     if (url === '/api/auth/profile') { if (method(req, res, 'POST')) wrap(updateProfile(req, res), res); return true; }
     if (url === '/api/admin/users') { if (method(req, res, 'GET')) wrap(adminUsers(req, res), res); return true; }
+    if (url === '/api/admin/users/create') { if (method(req, res, 'POST')) wrap(adminCreateUser(req, res), res); return true; }
     const m = /^\/api\/admin\/users\/([0-9a-f-]{36})\/(disable|enable)$/.exec(url);
     if (m) { if (method(req, res, 'POST')) wrap(adminSetDisabled(req, res, m[1], m[2] === 'disable'), res); return true; }
     const a = /^\/api\/admin\/users\/([0-9a-f-]{36})\/(approve|reject|reset-password)$/.exec(url);
     if (a) { if (method(req, res, 'POST')) wrap(adminAccess(req, res, a[1], a[2]), res); return true; }
+    const r = /^\/api\/admin\/users\/([0-9a-f-]{36})\/renew$/.exec(url);
+    if (r) { if (method(req, res, 'POST')) wrap(adminRenew(req, res, r[1]), res); return true; }
     if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { json(res, 404, { error: 'Not found.' }); return true; }
     return false;
   }
