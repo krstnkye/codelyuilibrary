@@ -35,6 +35,12 @@ function browser(ip) {
   };
 }
 const GOOD = 'correct horse battery staple';
+function addMonths(iso, months) {
+  const d = new Date(iso), day = d.getUTCDate();
+  d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + months);
+  d.setUTCDate(Math.min(day, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()));
+  return d.toISOString();
+}
 
 test('passwords are hashed with scrypt and verified', async function () {
   const h = await hashPassword(GOOD);
@@ -109,25 +115,28 @@ test('admin creates paid members, expired access blocks sessions, and confirmed 
   const store = createStore(path.join(tmp, 'accounts.json'));
   let r = await admin.post('/api/admin/users/create', { name: 'Paid Member', email: 'paid@example.com', durationDays: 0 });
   assert.equal(r.status, 400); assert.equal(r.body.field, 'durationDays');
-  r = await admin.post('/api/admin/users/create', { name: 'Paid Member', email: 'paid@example.com', durationDays: 30 });
-  assert.equal(r.status, 201, JSON.stringify(r.body)); assert.ok(r.body.tempPassword); assert.ok(Date.parse(r.body.user.accessExpiresAt) > Date.now());
-  assert.equal((await admin.post('/api/admin/users/create', { name: 'Duplicate', email: 'paid@example.com', durationDays: 30 })).status, 409);
+  r = await admin.post('/api/admin/users/create', { name: 'Paid Member', email: 'paid@example.com', durationMonths: 0 });
+  assert.equal(r.status, 400); assert.equal(r.body.field, 'durationMonths');
+  r = await admin.post('/api/admin/users/create', { name: 'Paid Member', email: 'paid@example.com', durationMonths: 2 });
+  assert.equal(r.status, 201, JSON.stringify(r.body)); assert.ok(r.body.tempPassword); assert.equal(r.body.user.accessExpiresAt, addMonths(r.body.user.approvedAt, 2));
+  assert.equal((await admin.post('/api/admin/users/create', { name: 'Duplicate', email: 'paid@example.com', durationMonths: 2 })).status, 409);
 
   const member = browser(); await member.session();
   assert.equal((await member.post('/api/auth/login', { email: 'paid@example.com', password: r.body.tempPassword })).status, 200);
   assert.equal((await member.post('/api/auth/password', { password: GOOD })).status, 200);
   const paid = store.byEmail('paid@example.com');
   store.update(paid.id, { accessExpiresAt: new Date(Date.now() - 1000).toISOString() });
+  fs.utimesSync(path.join(tmp, 'accounts.json'), new Date(), new Date(Date.now() + 1000));
   assert.equal((await member.session()).user, null, 'an existing session ends when paid access ends');
   let blocked = await member.post('/api/auth/login', { email: 'paid@example.com', password: GOOD });
   assert.equal(blocked.status, 403); assert.equal(blocked.body.code, 'renewal_required'); assert.match(blocked.body.error, /renew/i);
 
-  const renewed = await admin.post('/api/admin/users/' + paid.id + '/renew', { durationDays: 30 });
+  const renewed = await admin.post('/api/admin/users/' + paid.id + '/renew', { durationMonths: 1 });
   assert.equal(renewed.status, 200); assert.ok(Date.parse(renewed.body.user.accessExpiresAt) > Date.now());
   assert.equal((await member.post('/api/auth/login', { email: 'paid@example.com', password: GOOD })).status, 200);
   const firstEnd = Date.parse(renewed.body.user.accessExpiresAt);
-  const extended = await admin.post('/api/admin/users/' + paid.id + '/renew', { durationDays: 10 });
-  assert.ok(Date.parse(extended.body.user.accessExpiresAt) >= firstEnd + 10 * 24 * 60 * 60 * 1000, 'early renewal keeps the remaining paid time');
+  const extended = await admin.post('/api/admin/users/' + paid.id + '/renew', { durationMonths: 2 });
+  assert.equal(extended.body.user.accessExpiresAt, addMonths(new Date(firstEnd).toISOString(), 2), 'early renewal keeps the remaining paid time');
 });
 
 test('approval issues a one-time temporary password that must be changed at first sign-in', async function () {

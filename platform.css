@@ -567,7 +567,7 @@ html[data-motion=reduce] .cx-auth-spin,html[data-motion=reduced] .cx-auth-spin{a
 .cx-admin-create form>[data-banner]{grid-column:1/-1}
 .cx-admin-create .cx-auth-field{gap:6px}
 .cx-admin-create form>.btn[type=submit]{height:44px;margin-top:24px}
-.cx-auth-days{width:88px;height:34px;padding:5px 8px;font-variant-numeric:tabular-nums}
+.cx-auth-period{width:128px;height:34px;padding:5px 28px 5px 8px;font-variant-numeric:tabular-nums}
 .cx-auth-renew{display:inline-flex;align-items:center;gap:6px}
 .cx-auth-renew+.btn{margin-left:6px}
 @media (max-width:1500px){.cx-admin-create{grid-template-columns:1fr;gap:var(--sp-4)}.cx-admin-create form{grid-template-columns:repeat(2,minmax(180px,1fr))}.cx-admin-create form .btn[type=submit]{align-self:start}}

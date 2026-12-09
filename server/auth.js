@@ -81,15 +81,35 @@ function durationDays(value) {
   const n = Number(value);
   return Number.isInteger(n) && n >= 1 && n <= 3650 ? n : 0;
 }
+function accessPeriod(body) {
+  if (Object.prototype.hasOwnProperty.call(body, 'durationMonths')) {
+    const months = Number(body.durationMonths);
+    return Number.isInteger(months) && months >= 1 && months <= 12 ? { months: months } : null;
+  }
+  const days = durationDays(body.durationDays);
+  return days ? { days: days } : null;
+}
+function accessPeriodError(body) {
+  if (Object.prototype.hasOwnProperty.call(body, 'durationMonths')) return { error: 'Choose an access period from 1 to 12 months.', field: 'durationMonths' };
+  return { error: 'Choose an access period from 1 to 3650 days.', field: 'durationDays' };
+}
 function accessExpired(u, time) {
   if (!u || u.role !== 'user' || !u.accessExpiresAt) return false; // legacy accounts remain active until an admin assigns an end date
   const end = Date.parse(u.accessExpiresAt);
   return Number.isFinite(end) && end <= time;
 }
-function accessEnd(days, time, current) {
+function accessEnd(period, time, current) {
   const existing = Date.parse(current || '');
   const start = Number.isFinite(existing) && existing > time ? existing : time;
-  return new Date(start + days * DAY).toISOString();
+  if (period.months) {
+    const end = new Date(start), day = end.getUTCDate();
+    end.setUTCDate(1);
+    end.setUTCMonth(end.getUTCMonth() + period.months);
+    const lastDay = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() + 1, 0)).getUTCDate();
+    end.setUTCDate(Math.min(day, lastDay));
+    return end.toISOString();
+  }
+  return new Date(start + period.days * DAY).toISOString();
 }
 /* Returns an error message, or '' when the password is acceptable. */
 function passwordProblem(pw, email) {
@@ -373,13 +393,13 @@ function createAuth(options) {
   async function adminCreateUser(req, res) {
     const body = await readPost(req, res); if (body === undefined) return;
     const cur = requireAdmin(req, res); if (!cur) return;
-    const email = normEmail(body.email), name = cleanName(body.name), days = durationDays(body.durationDays);
+    const email = normEmail(body.email), name = cleanName(body.name), period = accessPeriod(body);
     if (name.length < 2) return json(res, 400, { error: 'Enter the member\'s full name.', field: 'name' });
     if (!validEmail(email)) return json(res, 400, { error: 'Enter a valid subscription email.', field: 'email' });
-    if (!days) return json(res, 400, { error: 'Choose an access period from 1 to 3650 days.', field: 'durationDays' });
+    if (!period) return json(res, 400, accessPeriodError(body));
     if (store.byEmail(email)) return json(res, 409, { error: 'An account already exists for this email.', field: 'email' });
     const t = now(), temp = tempPassword(), tempEnd = new Date(t + TEMP_TTL).toISOString();
-    const u = store.add({ id: crypto.randomUUID(), email: email, name: name, role: 'user', status: 'active', hash: await hashPassword(temp), paymentConfirmed: true, approvedAt: new Date(t).toISOString(), approvedBy: cur.user.email, accessExpiresAt: accessEnd(days, t), mustChangePassword: true, tempExpiresAt: tempEnd, sessionVersion: 1, createdAt: new Date(t).toISOString(), lastLoginAt: null, disabled: false });
+    const u = store.add({ id: crypto.randomUUID(), email: email, name: name, role: 'user', status: 'active', hash: await hashPassword(temp), paymentConfirmed: true, approvedAt: new Date(t).toISOString(), approvedBy: cur.user.email, accessExpiresAt: accessEnd(period, t), mustChangePassword: true, tempExpiresAt: tempEnd, sessionVersion: 1, createdAt: new Date(t).toISOString(), lastLoginAt: null, disabled: false });
     console.log('[auth] admin ' + cur.user.email + ' created paid member ' + email);
     json(res, 201, { user: adminView(u), tempPassword: temp, expiresAt: tempEnd });
   }
@@ -411,11 +431,11 @@ function createAuth(options) {
     if (action === 'approve') {
       if (st === 'active') return json(res, 400, { error: 'This account is already approved.' });
       if (body.paymentConfirmed !== true) return json(res, 400, { error: 'Confirm the payment before approving.', field: 'payment' });
-      if (!durationDays(body.durationDays)) return json(res, 400, { error: 'Choose an access period from 1 to 3650 days.', field: 'durationDays' });
+      if (!accessPeriod(body)) return json(res, 400, accessPeriodError(body));
     } else if (st !== 'active') return json(res, 400, { error: 'Approve the request first.' });
     const temp = tempPassword();
     const patch = { hash: await hashPassword(temp), mustChangePassword: true, tempExpiresAt: new Date(now() + TEMP_TTL).toISOString(), sessionVersion: (u.sessionVersion || 1) + 1 };
-    if (action === 'approve') Object.assign(patch, { status: 'active', paymentConfirmed: true, approvedAt: t, approvedBy: cur.user.email, accessExpiresAt: accessEnd(durationDays(body.durationDays), now()), disabled: false });
+    if (action === 'approve') Object.assign(patch, { status: 'active', paymentConfirmed: true, approvedAt: t, approvedBy: cur.user.email, accessExpiresAt: accessEnd(accessPeriod(body), now()), disabled: false });
     store.update(u.id, patch);
     endSessionsFor(u.id);
     failures.delete(u.email);
@@ -425,13 +445,13 @@ function createAuth(options) {
   async function adminRenew(req, res, id) {
     const body = await readPost(req, res); if (body === undefined) return;
     const cur = requireAdmin(req, res); if (!cur) return;
-    const u = store.byId(id), days = durationDays(body.durationDays);
+    const u = store.byId(id), period = accessPeriod(body);
     if (!u) return json(res, 404, { error: 'No such account.' });
     if (u.role !== 'user' || statusOf(u) !== 'active') return json(res, 400, { error: 'Only active member accounts can be renewed.' });
-    if (!days) return json(res, 400, { error: 'Choose an access period from 1 to 3650 days.', field: 'durationDays' });
-    const t = now(), updated = store.update(u.id, { paymentConfirmed: true, renewedAt: new Date(t).toISOString(), renewedBy: cur.user.email, accessExpiresAt: accessEnd(days, t, u.accessExpiresAt) });
+    if (!period) return json(res, 400, accessPeriodError(body));
+    const t = now(), updated = store.update(u.id, { paymentConfirmed: true, renewedAt: new Date(t).toISOString(), renewedBy: cur.user.email, accessExpiresAt: accessEnd(period, t, u.accessExpiresAt) });
     failures.delete(u.email);
-    console.log('[auth] admin ' + cur.user.email + ' renewed ' + u.email + ' for ' + days + ' days');
+    console.log('[auth] admin ' + cur.user.email + ' renewed ' + u.email + ' for ' + (period.months ? period.months + (period.months === 1 ? ' month' : ' months') : period.days + ' days'));
     json(res, 200, { user: adminView(updated) });
   }
 
