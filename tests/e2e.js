@@ -98,6 +98,18 @@ const { server } = require(path.join(__dirname, '..', 'serve.js'));
   await p.goto(base+'#learn/accessible-forms');await p.waitForTimeout(600);ok(await p.isVisible('text=Try it in the Playground'),'lesson renders with try-it');
   await p.goto(base+'#pricing');await p.waitForTimeout(300);ok(await p.isVisible('text=Free while Codely grows'),'pricing');
   await p.goto(base+'#about');await p.waitForTimeout(300);ok(await p.isVisible('h1:has-text("About Codely")'),'about');
+  // Dec 9 additions: Tailwind tab, editor colouring, skip link, legacy previews sandboxed
+  await p.goto(base+'#component/plus-icon-faq');await p.waitForTimeout(800);
+  ok(await p.locator('[data-f="tailwind"]').count()===1,'Tailwind tab on a component with a Tailwind version');
+  await p.click('[data-f="tailwind"]');await p.waitForTimeout(200);ok(/group-open:after:rotate-45/.test(await p.textContent('[data-code] pre')),'Tailwind code shown');
+  await p.goto(base+'#playground/neon-glow-button');await p.waitForTimeout(900);
+  ok(await p.locator('.cx-hl [data-hl] span').count()>0,'playground editor has syntax colouring');
+  await p.goto(base+'#components');await p.waitForTimeout(500);
+  await p.keyboard.press('Tab');await p.keyboard.press('Enter');await p.waitForTimeout(400);
+  ok(!/#app$/.test(p.url())&&!(await p.isVisible('text=This page does not exist')),'skip link moves focus without a 404');
+  await p.goto(base+'#cat/buttons');await p.waitForTimeout(900);
+  ok(/Content-Security-Policy/.test(await p.evaluate(()=>{var f=document.querySelector('.rprev iframe');return f?f.srcdoc:''})),'legacy previews use the sandbox document (CSP)');
+  ok(/Buttons/.test(await p.title()),'legacy page title follows its heading');
   ok(errs.length===0,'no console errors'+(errs.length?':\n  '+errs.join('\n  '):''));
   await b.close(); server.close();
   console.log(failed?failed+' failed':'All browser checks passed');

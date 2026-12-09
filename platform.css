@@ -335,6 +335,12 @@ html[data-motion=reduced] .cxp *{animation:none!important;transition-duration:.0
 .cx-ed{position:relative;display:flex;flex:1;min-height:380px}
 .cx-gutter{flex:none;width:44px;padding:12px 8px 12px 0;text-align:right;font:12.5px/1.6 var(--font-code);color:#4f565d;background:#121416;user-select:none;overflow:hidden;white-space:pre}
 .cx-ed textarea{flex:1;min-width:0;border:0;outline:none;resize:none;padding:12px 14px;background:#121416;color:#e7e7e2;font:12.5px/1.6 var(--font-code);tab-size:2;white-space:pre;overflow:auto}
+.cx-edwrap{position:relative;flex:1;min-width:0;display:flex}
+.cx-edwrap textarea{flex:1}
+.cx-hl{position:absolute;inset:0;margin:0;padding:12px 14px;overflow:hidden;pointer-events:none;font:12.5px/1.6 var(--font-code);tab-size:2;white-space:pre;color:#e7e7e2;background:#121416}
+.cx-hl .k{color:#c4a7ff}.cx-hl .s{color:#b9f36b}.cx-hl .c{color:#6b737b}.cx-hl .t{color:#7dd3fc}.cx-hl .a{color:#f5c76b}.cx-hl .n{color:#fda4af}
+.cx-ed textarea.hl{position:relative;background:transparent;color:transparent;caret-color:#f1f1ec}
+.cx-ed textarea.hl::selection{background:rgba(167,139,250,.35);color:transparent}
 .cx-ed textarea:focus-visible{box-shadow:inset 0 0 0 2px var(--c-primary-line)}
 .cx-console{border-top:1px solid #262a2e;background:#101214;max-height:150px;overflow:auto;font:12px/1.5 var(--font-code)}
 .cx-console div{padding:5px 12px;border-bottom:1px solid #1c1f22;color:#c9cbc6}

@@ -264,6 +264,8 @@ function buildPreview(r,acc,ink){
   var js=r.js||'';
   h=replaceImgPreview(h);css=replaceImgPreview(css);
   var layout=r.p==='full'?'full':'center';
+  /* same isolated document as the platform previews: CSP, storage shim, error bridge */
+  if(window.CodelySandbox)return CodelySandbox.buildDoc({html:h,css:css,js:js,layout:layout}).doc;
   return'<!DOCTYPE html><html><head><meta charset="UTF-8"><style>*{box-sizing:border-box;margin:0}body{background:#22272B;color:#F5F5F0;font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:auto;padding:24px}body.full{display:block;padding:0}'+css+'</style></head><body class="'+layout+'">'+h+'<script>'+js+'<\/script></body></html>';
 }
 
@@ -406,6 +408,8 @@ function route(){
     else renderHome(app);
   }
   if(view!=='home')addBackBar(app,view,sub);
+  /* legacy views: keep the tab title in sync with the page heading */
+  if(window.CX&&CX.setMeta){var h1=app.querySelector('h1');CX.setMeta(h1?h1.textContent.replace(/\s+/g,' ').trim():'','')}
   lazyPreviews();
 
   /* LAB hook: afterRoute */
@@ -1406,4 +1410,16 @@ enhanceSelects(document.body);
 /* expose for external use */
 window.closeChat=closeChat;
 window.closeDrawer=closeDrawer;
+})();
+
+/* Skip link: move focus to the main region without changing the hash (a hash change would trigger the router). */
+(function(){
+  var sk=document.querySelector('.skip-link');if(!sk)return;
+  sk.addEventListener('click',function(e){
+    var m=document.getElementById('app');if(!m)return;
+    e.preventDefault();
+    if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');
+    var h=m.querySelector('h1');
+    if(h){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus()}else m.focus();
+  });
 })();

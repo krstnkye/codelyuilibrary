@@ -24,10 +24,11 @@ Read `README.md` first for the architecture. These are the rules that keep Codel
 | Logic that should be unit-tested | `core/*.js` (UMD; no DOM access except in `a11y.js` audit) |
 | New component | a recipes file, see README "Add a component" |
 | New lesson | `content/learn.js` |
+| Tailwind version of an existing component | `content/tailwind.js` |
 | Styles for platform UI | `platform.css`, classes prefixed `cx-`. The root wrapper class is `.cxp` (not `.cx`: lab.css uses `.cx`) |
 | AI prompt or model settings | `server/ai-provider.js`. Result shape: `RESULT_SCHEMA` in `core/ai.js` (keep both in sync) |
 
-Script order in `index.html` matters: recipes, then `core/`, then `content/`, then `platform/shell.js` before the other platform files, then `lab.js`, then `app.js` (which calls `CX.init`).
+Script order in `index.html` matters: recipes, then `content/tailwind.js`, then `core/`, then `content/`, then `platform/shell.js` before the other platform files, then `lab.js`, then `app.js` (which calls `CX.init`).
 
 ## UI conventions
 

@@ -94,6 +94,7 @@ platform/             Views. Each registers on window.CX.views and renders into 
   studio.js           AI Studio, learning center, pricing, about
 
 content/learn.js      Lessons (data only)
+content/tailwind.js   Hand-written Tailwind versions keyed by component id (fills `tw` on matching recipes)
 recipes-1..9.js       Component recipes: R({c, n, d, l, s, h, css, js, p, tw, tags})
 lab.js, app.js        The original app (classic library, drawer, chat, lab views). app.js calls CX.tryRoute first
 
@@ -121,6 +122,8 @@ R({c:'buttons', n:'My Button', d:'Short description', l:'Easy', s:'.my-btn', tag
 - Prefix every class, wrap JS in `(function(){ ... })();`, and add a `prefers-reduced-motion` block for animation.
 - Run `npm run lint` and `npm test`. To refresh the factory data, run `npm run components:export` and then `npm run check`.
 
+To add a Tailwind version to an existing component without touching its recipe file, add an entry to `content/tailwind.js` (key = component id). `npm test` checks each entry maps to a real component, has balanced tags and no scripts or inline styles.
+
 New categories go in a `window.CL_CATS.push({...})` at the top of a recipes file (see `recipes-9.js`).
 
 ## Security notes
@@ -135,7 +138,9 @@ New categories go in a `window.CL_CATS.push({...})` at the top of a recipes file
 
 ## What is done and what is next
 
-Done: everything listed at the top, tested by 21 unit/server tests and 45 browser checks.
+Done: everything listed at the top, tested by 22 unit/server tests and 51 browser checks.
+
+Dec 9 polish pass: the Playground editor has syntax colouring (a highlighted layer under the textarea, no editor dependency), 26 components now ship a Tailwind version, older-style previews (`#cat/...`, Explorer, Showcase) use the same locked-down sandbox document as the rest of the app, page titles follow the heading on every route, and the Skip to content link no longer triggers the router.
 
 Coming Soon (marked in the app): accounts and cloud sync, hosted AI credits, Pro and Team plans, team sharing. Projects and brand kits are per-browser until accounts exist; use Settings > Export workspace to move them.
 

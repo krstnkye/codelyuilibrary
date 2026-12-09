@@ -101,7 +101,7 @@
       '<div class="cx-card"><h2 style="font-size:16px;margin-bottom:8px">Ask Codely</h2><p class="cx-hint" style="margin:0 0 10px">Send this code to AI Studio to explain it, repair it, or convert it.</p><div class="cx-row"><button type="button" class="btn xs" data-ai="explain">Explain</button><button type="button" class="btn xs" data-ai="repair">Repair</button><button type="button" class="btn xs" data-ai="convert">Convert</button></div></div>' +
       '<div class="cx-card"><h2 style="font-size:16px;margin-bottom:8px">Keyboard</h2><p class="cx-hint" style="margin:0">Tab inserts two spaces. Press <span class="cx-kbd">Esc</span> then <span class="cx-kbd">Tab</span> to leave the editor. <span class="cx-kbd">Ctrl</span>+<span class="cx-kbd">Z</span> undo, <span class="cx-kbd">Ctrl</span>+<span class="cx-kbd">Y</span> redo, <span class="cx-kbd">Ctrl</span>+<span class="cx-kbd">S</span> save.</p></div></aside>' +
       '<div class="cx-pg-main"><div class="cx-pg-work"><div class="cx-editor"><div class="cx-tabs" role="tablist" aria-label="Code language">' + ['html', 'css', 'js'].map(function (l) { return '<button type="button" role="tab" class="cx-tab" id="cx-pgt-' + l + '" aria-controls="cx-pg-ta" data-lang="' + l + '" aria-selected="' + (l === lang) + '">' + l.toUpperCase() + '</button>'; }).join('') + '</div>' +
-      '<div class="cx-ed"><div class="cx-gutter" aria-hidden="true" data-gutter>1</div><textarea id="cx-pg-ta" spellcheck="false" autocapitalize="off" autocomplete="off" aria-labelledby="cx-pgt-html"></textarea></div>' +
+      '<div class="cx-ed"><div class="cx-gutter" aria-hidden="true" data-gutter>1</div><div class="cx-edwrap"><pre class="cx-hl" aria-hidden="true"><code data-hl></code></pre><textarea id="cx-pg-ta" spellcheck="false" autocapitalize="off" autocomplete="off" aria-labelledby="cx-pgt-html"></textarea></div></div>' +
       '<div class="cx-console" role="log" aria-live="polite" aria-label="Console and errors" data-console><div class="ok">Console ready. Errors and warnings from the preview appear here.</div></div></div>' +
       '<div data-stage></div></div><section class="cx-card" aria-labelledby="cx-pg-a11y"><h2 id="cx-pg-a11y" style="font-size:16px;margin-bottom:10px">Accessibility check</h2><div data-a11y></div></section></div></div></div>';
 
@@ -117,7 +117,11 @@
       con.appendChild(el('div', { class: kind }, esc(msg))); con.scrollTop = con.scrollHeight;
       if (kind === 'err') CX.mascotEvent('confused');
     }
-    function gut() { var n = ta.value.split('\n').length, s = ''; for (var i = 1; i <= n; i++) s += i + '\n'; gutter.textContent = s; gutter.scrollTop = ta.scrollTop; }
+    var hlPre = $('.cx-hl', root), hlCode = $('[data-hl]', root);
+    /* syntax colouring: a highlighted <pre> sits under a transparent textarea (no editor dependency) */
+    var paintHL = U.debounce(function () { hlCode.innerHTML = CX.highlight(ta.value) + '\n'; syncHL(); }, 40);
+    function syncHL() { hlPre.scrollTop = ta.scrollTop; hlPre.scrollLeft = ta.scrollLeft; }
+    function gut() { var n = ta.value.split('\n').length, s = ''; for (var i = 1; i <= n; i++) s += i + '\n'; gutter.textContent = s; gutter.scrollTop = ta.scrollTop; if (ta.value.length > 60000) { hlCode.textContent = ''; hlPre.hidden = true; ta.classList.remove('hl'); } else { hlPre.hidden = false; ta.classList.add('hl'); paintHL(); } }
     function showLang() { ta.value = code[lang]; ta.setAttribute('aria-labelledby', 'cx-pgt-' + lang); gut(); }
     function persist() {
       dirty = JSON.stringify(code) !== JSON.stringify(original);
@@ -126,7 +130,7 @@
     var preview = U.debounce(function () { st.refresh(); }, 350);
     var snap = U.debounce(function () { if (JSON.stringify(hist[hi]) === JSON.stringify(code)) return; hist = hist.slice(0, hi + 1); hist.push(clone(code)); if (hist.length > 100) hist.shift(); hi = hist.length - 1; }, 500);
     ta.addEventListener('input', function () { code[lang] = ta.value; ctrlBase = null; gut(); preview(); snap(); persist(); reanalyze(); });
-    ta.addEventListener('scroll', function () { gutter.scrollTop = ta.scrollTop; });
+    ta.addEventListener('scroll', function () { gutter.scrollTop = ta.scrollTop; syncHL(); });
     var tabTrap = true;
     ta.addEventListener('keydown', function (e) {
       var mod = e.ctrlKey || e.metaKey;

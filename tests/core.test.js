@@ -113,3 +113,25 @@ test('a11y: injection script is self-contained', function () {
   assert.ok(src.length > 1000);
   new Function(src);
 });
+
+test('tailwind: every hand-written Tailwind version maps to a real component and is safe markup', function () {
+  const tw = require('../content/tailwind.js');
+  const { list } = loadRecipes();
+  const ids = {}; list.forEach(function (r) { ids[r.n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')] = r; });
+  const keys = Object.keys(tw.TW);
+  assert.ok(keys.length >= 18, 'expected at least 18 Tailwind versions');
+  keys.forEach(function (k) {
+    assert.ok(ids[k], 'no component with id ' + k);
+    const m = tw.TW[k];
+    assert.ok(!/<script|\son[a-z]+=/i.test(m), k + ' has script or inline handler');
+    assert.ok(!/\sstyle="/.test(m), k + ' uses inline styles instead of utilities');
+    ['div', 'section', 'ul', 'li', 'details', 'summary', 'nav', 'figure', 'aside', 'footer', 'button', 'span', 'a'].forEach(function (t) {
+      const open = (m.match(new RegExp('<' + t + '[\\s>]', 'g')) || []).length, close = (m.match(new RegExp('</' + t + '>', 'g')) || []).length;
+      assert.strictEqual(open, close, k + ': unbalanced <' + t + '>');
+    });
+  });
+  const n = tw.attach(list);
+  assert.strictEqual(n, keys.length);
+  const reg = core('registry').build(list, {});
+  assert.ok(core('convert').formats(reg.byId['neon-glow-button']).indexOf('tailwind') !== -1);
+});
