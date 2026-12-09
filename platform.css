@@ -524,7 +524,7 @@ html[data-motion=reduced] .cxp .cx-marq-track{width:auto}
 /* top-bar account button */
 .top .cx-acct{gap:8px;text-decoration:none}
 .top .cx-acct svg{width:15px;height:15px}
-.cx-acct-av{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c-primary);color:var(--c-on-primary);font:700 12px/1 var(--font-ui)}
+.cx-acct-av{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;line-height:1;text-align:center;width:22px;height:22px;border-radius:50%;background:var(--c-primary);color:var(--c-on-primary);font:700 12px/1 var(--font-ui)}
 .cx-acct-av.vio{background:var(--c-secondary)}
 .cx-acct-name{max-width:120px;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:720px){.top .cx-acct span:not(.cx-acct-av){display:none}.top .cx-acct{padding:0 9px}}
