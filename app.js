@@ -1029,7 +1029,7 @@ function chatSend(msg,isRetry){
   var agentReady=window.CodelyAgent?CodelyAgent.status():Promise.resolve({connected:false});
   agentReady.then(function(s){
     /* the server answers registry questions (counts, categories) even without an AI provider */
-    if(!s.connected&&!s.server)return localReply(msg,chb);
+    if(!s.connected&&(!s.server||!/categor|how many|ilan|number of|total|count/i.test(msg)))return localReply(msg,chb);
     agentSend(msg,chb).catch(function(e){
       if(!s.connected&&e&&e.status===503)return localReply(msg,chb);
       chb.insertAdjacentHTML('beforeend','<div class="msg b"><p>'+esc((e&&e.message)||'The AI did not answer.')+'</p><p><button type="button" class="btn sm ghost" data-agent-retry>Try again</button></p><p class="mini-note">Here is what the offline helper suggests meanwhile:</p></div>');
