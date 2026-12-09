@@ -6,8 +6,10 @@
 'use strict';
 const path = require('path');
 const CodelyAI = require(path.join(__dirname, '..', 'core', 'ai.js'));
+const Agent = require(path.join(__dirname, 'ai', 'agent.js'));
 
-const DEFAULT_MODEL = 'claude-opus-5-5';
+const { selectAdapter } = require(path.join(__dirname, 'ai', 'index.js'));
+const DEFAULT_MODEL = require(path.join(__dirname, 'ai', 'providers', 'anthropic.js')).DEFAULT_MODEL;
 const MODES = CodelyAI.MODES;
 const MAX_SOURCE = 60000;
 
@@ -73,56 +75,47 @@ function buildPrompt(mode, input) {
   throw new Error('Unknown mode.');
 }
 
-function textOf(message) {
-  return (message.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('');
-}
-
-/* createProvider({apiKey, model, client}) - pass `client` in tests to avoid network calls. */
+/* createProvider(opts)
+   - opts.env: settings object (normally process.env); the registry picks Gemini or Claude.
+   - opts.fetch: fetch to use for Gemini (tests).
+   - Legacy form {apiKey, model, client}: Anthropic with that key or fake client (tests). */
 function createProvider(opts) {
   opts = opts || {};
-  const model = opts.model || DEFAULT_MODEL;
-  let client = opts.client || null;
-  let loadError = null;
-  if (!client && opts.apiKey) {
-    try {
-      const Anthropic = require('@anthropic-ai/sdk');
-      const Ctor = Anthropic.default || Anthropic;
-      client = new Ctor({ apiKey: opts.apiKey, maxRetries: 2, timeout: 120000 });
-    } catch (e) {
-      loadError = 'The @anthropic-ai/sdk package is not installed. Run "npm install" in the Codely folder.';
-    }
-  }
-  const configured = !!client;
+  let env = opts.env;
+  if (!env) env = { CODELY_AI_PROVIDER: opts.apiKey || opts.client ? 'anthropic' : '', ANTHROPIC_API_KEY: opts.apiKey, CODELY_AI_MODEL: opts.model };
+  const picked = selectAdapter(env, { fetch: opts.fetch, anthropicClient: opts.client });
+  const adapter = picked.adapter;
+  function notConfigured() { const e = new Error('No AI provider is configured. ' + (picked.reason || '')); e.status = 503; return e; }
   return {
+    adapter: adapter,
     status: function () {
-      if (configured) return { configured: true, provider: 'Anthropic Claude', model: model };
-      return { configured: false, reason: loadError || 'No ANTHROPIC_API_KEY is set on the server.' };
+      if (adapter) return { configured: true, provider: adapter.name, providerId: adapter.id, model: adapter.model, features: { studio: true, chat: true, stream: true } };
+      return { configured: false, reason: picked.reason };
     },
     run: async function (mode, input, signal) {
-      if (!configured) { const e = new Error(loadError || 'No AI provider is configured.'); e.status = 503; throw e; }
+      if (!adapter) throw notConfigured();
       const prompt = buildPrompt(mode, input);
-      const stream = client.messages.stream({
-        model: model,
-        max_tokens: 32000,
-        system: SYSTEM,
-        messages: [{ role: 'user', content: prompt }],
-        output_config: { effort: 'medium', format: { type: 'json_schema', schema: CodelyAI.RESULT_SCHEMA } }
-      }, signal ? { signal: signal } : undefined);
-      const message = await stream.finalMessage();
-      if (message.stop_reason === 'refusal') {
+      const out = await adapter.generateJSON({ system: SYSTEM, messages: [{ role: 'user', content: prompt }], schema: CodelyAI.RESULT_SCHEMA, maxTokens: 32000, signal: signal });
+      if (out.refused) {
         const r = CodelyAI.emptyResult('Request declined');
         r.summary = 'The AI model declined this request. Try rephrasing it as a UI component or page.';
         r.warnings = ['needs-input'];
         return r;
       }
-      if (message.stop_reason === 'max_tokens') { const e = new Error('The result was too long and got cut off. Ask for a smaller component.'); e.status = 502; throw e; }
+      if (out.truncated) { const e = new Error('The result was too long and got cut off. Ask for a smaller component.'); e.status = 502; throw e; }
       let result;
-      try { result = JSON.parse(textOf(message)); } catch (e) { const er = new Error('The AI returned a result Codely could not read. Please try again.'); er.status = 502; throw er; }
+      try { result = JSON.parse(stripFence(out.text)); } catch (e) { const er = new Error('The AI returned a result Codely could not read. Please try again.'); er.status = 502; throw er; }
       const v = CodelyAI.validate(result);
       if (!v.ok) { const er = new Error('The AI result failed validation: ' + v.errors.slice(0, 3).join('; ')); er.status = 502; throw er; }
       return result;
+    },
+    chat: async function (body, onDelta, signal) {
+      if (!adapter) throw notConfigured();
+      return Agent.chat(adapter, body, onDelta, signal);
     }
   };
 }
+/* Some models wrap JSON in a markdown fence even in JSON mode. */
+function stripFence(t) { const m = /^\s*```(?:json)?\s*([\s\S]*?)\s*```\s*$/.exec(t || ''); return m ? m[1] : t; }
 
 module.exports = { createProvider: createProvider, buildPrompt: buildPrompt, SYSTEM: SYSTEM, DEFAULT_MODEL: DEFAULT_MODEL };

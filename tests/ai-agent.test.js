@@ -1,0 +1,102 @@
+'use strict';
+const test = require('node:test'), assert = require('node:assert/strict');
+const path = require('path');
+const { selectAdapter } = require(path.join(__dirname, '..', 'server', 'ai', 'index.js'));
+const { createProvider } = require(path.join(__dirname, '..', 'server', 'ai-provider.js'));
+const Agent = require(path.join(__dirname, '..', 'server', 'ai', 'agent.js'));
+const Client = require(path.join(__dirname, '..', 'core', 'agent-client.js'));
+const AI = require(path.join(__dirname, '..', 'core', 'ai.js'));
+
+function jsonResponse(obj, status) {
+  return { ok: (status || 200) < 300, status: status || 200, json: function () { return Promise.resolve(obj); } };
+}
+function sseResponse(events) {
+  const enc = new TextEncoder();
+  const chunks = events.map(function (e) { return enc.encode('data: ' + JSON.stringify(e) + '\r\n\r\n'); });
+  return { ok: true, status: 200, body: { [Symbol.asyncIterator]: async function* () { for (const c of chunks) yield c; } } };
+}
+function cand(text, finish) { return { candidates: [{ content: { role: 'model', parts: [{ text: text }] }, finishReason: finish }] }; }
+
+test('registry picks Gemini first, honours CODELY_AI_PROVIDER and reports missing keys', function () {
+  assert.equal(selectAdapter({}).adapter, null);
+  assert.match(selectAdapter({}).reason, /GEMINI_API_KEY/);
+  assert.equal(selectAdapter({ GEMINI_API_KEY: 'g', ANTHROPIC_API_KEY: 'a' }).adapter.id, 'gemini');
+  assert.equal(selectAdapter({ GEMINI_API_KEY: 'g', CODELY_AI_MODEL: 'gemini-x' }).adapter.model, 'gemini-x');
+  assert.equal(selectAdapter({ CODELY_AI_PROVIDER: 'none', GEMINI_API_KEY: 'g' }).adapter, null);
+  assert.match(selectAdapter({ CODELY_AI_PROVIDER: 'gemini' }).reason, /GEMINI_API_KEY/);
+  assert.match(selectAdapter({ CODELY_AI_PROVIDER: 'nope' }).reason, /Unknown/);
+});
+
+test('Gemini AI Studio request: key in header, JSON schema, validated result', async function () {
+  const seen = [];
+  const good = AI.emptyResult('Blue button'); good.code = { html: '<button type="button">Hi</button>', css: '', js: '' };
+  const fakeFetch = function (url, init) { seen.push({ url: url, init: init }); return Promise.resolve(jsonResponse(cand(JSON.stringify(good), 'STOP'))); };
+  const p = createProvider({ env: { GEMINI_API_KEY: 'test-key' }, fetch: fakeFetch });
+  assert.equal(p.status().providerId, 'gemini');
+  assert.ok(!JSON.stringify(p.status()).includes('test-key'));
+  const r = await p.run('generate', { prompt: 'a blue button' });
+  assert.equal(r.title, 'Blue button');
+  assert.match(seen[0].url, /models\/gemini-[\w.-]+:generateContent$/);
+  assert.ok(!seen[0].url.includes('test-key'));
+  assert.equal(seen[0].init.headers['x-goog-api-key'], 'test-key');
+  const body = JSON.parse(seen[0].init.body);
+  assert.equal(body.generationConfig.responseMimeType, 'application/json');
+  assert.equal(body.generationConfig.responseJsonSchema.type, 'object');
+  assert.ok(body.systemInstruction.parts[0].text.length > 50);
+});
+
+test('Gemini errors and safety blocks become clear results', async function () {
+  const blocked = createProvider({ env: { GEMINI_API_KEY: 'k' }, fetch: function () { return Promise.resolve(jsonResponse({ promptFeedback: { blockReason: 'SAFETY' } })); } });
+  const r = await blocked.run('generate', { prompt: 'a blue button' });
+  assert.ok(r.warnings.indexOf('needs-input') !== -1);
+  const badKey = createProvider({ env: { GEMINI_API_KEY: 'k' }, fetch: function () { return Promise.resolve(jsonResponse({ error: { message: 'API key not valid' } }, 400)); } });
+  await assert.rejects(badKey.run('generate', { prompt: 'a blue button' }), function (e) { return e.status === 401; });
+  const cut = createProvider({ env: { GEMINI_API_KEY: 'k' }, fetch: function () { return Promise.resolve(jsonResponse(cand('{"tit', 'MAX_TOKENS'))); } });
+  await assert.rejects(cut.run('generate', { prompt: 'a blue button' }), /cut off/);
+});
+
+test('agent chat streams Gemini SSE text and sends library context', async function () {
+  const seen = [];
+  const fakeFetch = function (url, init) { seen.push({ url: url, body: JSON.parse(init.body) }); return Promise.resolve(sseResponse([cand('Try the '), cand('[Pricing card](#component/pricing-1).', 'STOP')])); };
+  const p = createProvider({ env: { GEMINI_API_KEY: 'k' }, fetch: fakeFetch });
+  const parts = [];
+  const out = await p.chat({ messages: [{ role: 'assistant', content: 'hi' }, { role: 'user', content: 'pricing card?' }], context: { page: '#home', components: [{ id: 'pricing-1', name: 'Pricing card', category: 'Pricing' }, { id: 'bad id!', name: 'x' }] } }, function (t) { parts.push(t); });
+  assert.equal(out.text, 'Try the [Pricing card](#component/pricing-1).');
+  assert.deepEqual(parts, ['Try the ', '[Pricing card](#component/pricing-1).']);
+  assert.match(seen[0].url, /:streamGenerateContent\?alt=sse$/);
+  const sys = seen[0].body.systemInstruction.parts[0].text;
+  assert.match(sys, /ID pricing-1 \| Pricing card/);
+  assert.ok(!sys.includes('bad id!'));
+  assert.equal(seen[0].body.contents.length, 1, 'leading assistant turn is dropped');
+  assert.equal(seen[0].body.contents[0].role, 'user');
+});
+
+test('agent input checks', function () {
+  assert.throws(function () { Agent.checkInput({}); }, /at least one/);
+  assert.throws(function () { Agent.checkInput({ messages: [{ role: 'user', content: 'a' }, { role: 'assistant', content: 'b' }] }); }, /last message/);
+  assert.throws(function () { Agent.checkInput({ messages: [{ role: 'system', content: 'x' }] }); }, /role/);
+  const c = Agent.checkInput({ messages: Array.from({ length: 40 }, function (_, i) { return { role: i % 2 ? 'assistant' : 'user', content: 'm' + i }; }).concat([{ role: 'user', content: 'x'.repeat(20000) }]) });
+  assert.ok(c.messages.length <= 16);
+  assert.ok(c.messages[c.messages.length - 1].content.length <= 8000);
+});
+
+test('chat markdown is escaped and only allows safe links', function () {
+  const html = Client.markdown('Hi <script>alert(1)</script> **bold** [ok](#component/a) [bad](javascript:alert(1)) [web](https://example.com)\n\n```html\n<b>x</b>\n```\n- one\n- two');
+  assert.ok(!html.includes('<script>'));
+  assert.ok(html.includes('&lt;script&gt;'));
+  assert.ok(html.includes('<strong>bold</strong>'));
+  assert.ok(html.includes('href="#component/a" data-agent-link'));
+  assert.ok(!html.includes('javascript:'));
+  assert.ok(html.includes('rel="noopener noreferrer"'));
+  assert.ok(html.includes('&lt;b&gt;x&lt;/b&gt;'));
+  assert.ok(html.includes('<ul><li>one</li><li>two</li></ul>'));
+});
+
+test('chat context uses the registry search', function () {
+  const reg = { list: [] };
+  const Registry = { query: function (r, q) { return /pricing/.test(q.q) ? [{ id: 'p1', name: 'Pricing card', categoryName: 'Pricing', description: 'd' }] : []; } };
+  const ctx = Client.context('Can you show me a pricing table?', reg, Registry, { page: '#home' });
+  assert.equal(ctx.components[0].id, 'p1');
+  assert.equal(ctx.page, '#home');
+  assert.equal(Client.context('hi', reg, Registry).components.length, 0);
+});

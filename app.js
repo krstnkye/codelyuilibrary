@@ -944,35 +944,94 @@ function updateDrawerFav(){
 }
 
 /* ===== CHAT ===== */
-function openChat(){$('#chat').classList.add('on');$('#fab').style.display='none';if(!chatHistory.length)chatWelcome()}
+function openChat(){$('#chat').classList.add('on');$('#fab').style.display='none';chatStatusLabel();if(!chatHistory.length)chatWelcome();setTimeout(function(){var i=$('#chin');if(i)i.focus()},60)}
 function closeChat(){$('#chat').classList.remove('on');$('#fab').style.display=''}
 
 function chatWelcome(){
   var chb=$('#chb');
   chb.innerHTML='<div class="welcome"><div class="spark mascot-spark"><img src="mascot.webp" alt="Codely mascot" width="64" height="90"></div>'
     +'<strong>Hi! Codely here!</strong>'
-    +'<p>I can find components, explain setup, and guide you to Codely\'s local code tools. Generative AI is not connected yet.</p></div>'
+    +'<p data-welcome-note>I can find components, explain setup, and guide you to Codely\'s local code tools.</p></div>'
     +'<div class="chips">'
     +'<button class="btn sm ghost" data-qa="fix">Fix my broken code</button>'
     +'<button class="btn sm ghost" data-qa="build">Find a component</button>'
     +'<button class="btn sm ghost" data-qa="customize">Customize my code</button>'
     +'<button class="btn sm ghost" data-qa="where">Where do I paste this?</button>'
     +'</div>';
+  if(window.CodelyAgent)CodelyAgent.status().then(function(s){
+    var n=chb.querySelector('[data-welcome-note]');if(!n)return;
+    n.textContent=s.connected?'Ask me anything about UI code. I can find the right Codely component, fix or explain your code, write new code, and tell you exactly where to paste it.':'I can find components, explain setup, and guide you to Codely\'s local code tools. No AI model is connected on this server yet, so I answer with Codely\'s built-in rules.';
+  });
 }
 
+/* Codely AI agent: when the local server has an AI provider connected, answers are streamed
+   from the model (grounded on matching library components). Otherwise the local rule-based
+   helper below answers, exactly as before. */
+var agentCtrl=null;
+function chatStatusLabel(){
+  var lv=$('#chat .live');if(!lv||!window.CodelyAgent)return;
+  CodelyAgent.status().then(function(s){
+    lv.innerHTML='<i></i>'+(s.connected?'AI agent · '+esc(s.provider||'connected'):'Local helper · no AI connected');
+    lv.title=s.connected?(s.model||''):(s.reason||'');
+    lv.classList.toggle('ai-on',!!s.connected);
+  });
+}
+function agentHistory(){
+  /* only real conversation turns; HTML from the local helper is reduced to text */
+  return chatHistory.filter(function(m){return m.t&&(m.r==='u'||m.ai)}).slice(-12).map(function(m){
+    return{role:m.r==='u'?'user':'assistant',content:m.r==='u'?m.t:(m.md||'')};
+  });
+}
+function agentSend(msg,chb){
+  var bubble=document.createElement('div');bubble.className='msg b agent';
+  bubble.innerHTML='<div class="typing"><span></span><span></span><span></span></div>';
+  chb.appendChild(bubble);chb.scrollTop=chb.scrollHeight;
+  if(agentCtrl)agentCtrl.abort();
+  var ctrl=agentCtrl=typeof AbortController!=='undefined'?new AbortController():null;
+  var reg=window.CX&&window.CX.reg;
+  var ctx=CodelyAgent.context(msg,reg,window.CodelyRegistry,{page:(location.hash||'#home').split('?')[0],platform:currentPf&&currentPf!=='generic'&&PF_MAP[currentPf]?PF_MAP[currentPf].n:''});
+  if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-thinking',{});
+  var stuck=chb.scrollHeight-chb.scrollTop-chb.clientHeight<60,raf=0,latest='';
+  function paint(){raf=0;bubble.innerHTML=CodelyAgent.markdown(latest);if(stuck)chb.scrollTop=chb.scrollHeight}
+  return CodelyAgent.stream(agentHistory(),ctx,{signal:ctrl&&ctrl.signal,onDelta:function(d,full){latest=full;stuck=chb.scrollHeight-chb.scrollTop-chb.clientHeight<80;if(!raf)raf=requestAnimationFrame(paint)}})
+    .then(function(out){
+      if(raf)cancelAnimationFrame(raf);
+      var text=out.text;
+      if(out.refused&&!text)text='I can\'t help with that one. Try asking about a component, your code or where to paste something.';
+      if(out.truncated)text+='\n\n*(The answer was cut off. Ask me to continue.)*';
+      bubble.innerHTML=CodelyAgent.markdown(text);
+      chatHistory.push({r:'b',t:bubble.innerHTML,md:text,ai:true});
+      chb.scrollTop=chb.scrollHeight;
+      if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-done',{});
+    });
+}
 function chatSend(msg){
   if(!msg||!msg.trim())return;
   var chb=$('#chb');
   /* user msg */
-  chb.innerHTML+='<div class="msg u">'+esc(msg)+'</div>';
+  chb.insertAdjacentHTML('beforeend','<div class="msg u">'+esc(msg)+'</div>');
   chatHistory.push({r:'u',t:msg});
+  chb.scrollTop=chb.scrollHeight;
+  var agentReady=window.CodelyAgent?CodelyAgent.status():Promise.resolve({connected:false});
+  agentReady.then(function(s){
+    if(!s.connected)return localReply(msg,chb);
+    agentSend(msg,chb).catch(function(e){
+      if(e&&e.name==='AbortError')return;
+      var last=chb.querySelector('.msg.agent:last-child');if(last)last.remove();
+      chb.insertAdjacentHTML('beforeend','<div class="msg b"><p>'+esc((e&&e.message)||'The AI did not answer.')+'</p><p class="mini-note">Here is what the local helper suggests instead:</p></div>');
+      if(window.Codely&&window.Codely.emit)window.Codely.emit('error',{});
+      localReply(msg,chb);
+    });
+  });
+}
+function localReply(msg,chb){
   /* typing */
-  chb.innerHTML+='<div class="typing" id="typing"><span></span><span></span><span></span></div>';
+  chb.insertAdjacentHTML('beforeend','<div class="typing" id="typing"><span></span><span></span><span></span></div>');
   chb.scrollTop=chb.scrollHeight;
   setTimeout(function(){
     var el2=document.getElementById('typing');if(el2)el2.remove();
     var resp=chatRespond(msg);
-    chb.innerHTML+='<div class="msg b">'+resp+'</div>';
+    chb.insertAdjacentHTML('beforeend','<div class="msg b">'+resp+'</div>');
     chatHistory.push({r:'b',t:resp});
     chb.scrollTop=chb.scrollHeight;
   },600+Math.random()*600);
@@ -1204,7 +1263,14 @@ $('#d-fav').addEventListener('click',function(){
 $('#ask-btn').onclick=openChat;
 $('#fab').onclick=openChat;
 $('#chat-close').onclick=closeChat;
-$('#chat-new').onclick=function(){chatHistory=[];lastRecipe=null;chatWelcome()};
+$('#chat-new').onclick=function(){if(agentCtrl)agentCtrl.abort();chatHistory=[];lastRecipe=null;chatWelcome()};
+/* links and copy buttons inside AI answers */
+$('#chb').addEventListener('click',function(e){
+  var cp=e.target.closest('[data-agent-copy]');
+  if(cp){var pre=cp.closest('.agent-code').querySelector('code');copyText(pre?pre.textContent:'');return}
+  var a=e.target.closest('a[data-agent-link]');
+  if(a)closeChat();
+});
 $('#ch-send').onclick=function(){var v=$('#chin').value;$('#chin').value='';chatSend(v)};
 $('#chin').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#ch-send').click()}});
 

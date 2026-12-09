@@ -2,6 +2,7 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const path = require('path');
 delete process.env.ANTHROPIC_API_KEY;
+process.env.CODELY_AI_PROVIDER = 'none';
 const { server } = require(path.join(__dirname, '..', 'serve.js'));
 let base;
 test.before(function () { return new Promise(function (res) { server.listen(0, '127.0.0.1', function () { base = 'http://127.0.0.1:' + server.address().port; res(); }); }); });
@@ -37,4 +38,13 @@ test('AI endpoint validates requests', async function () {
   assert.equal(r.status, 503);
   r = await fetch(base + '/api/ai');
   assert.equal(r.status, 405);
+});
+test('AI chat endpoint validates requests and reports no provider', async function () {
+  let r = await fetch(base + '/api/ai/chat');
+  assert.equal(r.status, 405);
+  r = await fetch(base + '/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://evil.example' }, body: '{}' });
+  assert.equal(r.status, 403);
+  r = await fetch(base + '/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] }) });
+  assert.equal(r.status, 503);
+  assert.match((await r.json()).error, /No AI provider/);
 });

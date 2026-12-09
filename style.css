@@ -324,3 +324,18 @@ textarea.code{flex:1;width:100%;min-height:200px;padding:14px;border:0;backgroun
 .page-h h1 svg{width:1em;height:1em;flex:none;vertical-align:-0.12em;margin-right:.35em}
 .rcompat svg{width:12px;height:12px;flex:none}
 
+
+/* Codely AI agent answers (chat) */
+.chh .live.ai-on{color:var(--acc)}
+.chh .live.ai-on::before{background:var(--acc)}
+.msg.b.agent{overflow-wrap:anywhere}
+.msg.b .agent-h{margin:10px 0 4px}
+.msg.b a[data-agent-link],.msg.b a[target]{color:var(--vio);text-decoration:underline;text-underline-offset:2px}
+.msg.b code{font:12px/1.4 var(--mf);padding:1px 5px;border-radius:5px;background:var(--bg);border:1px solid var(--line)}
+.msg.b .agent-code{margin:8px 0;border:1px solid var(--line);border-radius:var(--rb);overflow:hidden;background:var(--bg)}
+.msg.b .agent-code-h{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 4px 10px;border-bottom:1px solid var(--line);font:11px/1 var(--mf);color:var(--mute,var(--ink));text-transform:lowercase}
+.msg.b .agent-code pre{margin:0;border:0;border-radius:0}
+.msg.b .agent-code pre code{padding:0;border:0;background:none}
+.msg.b .agent-copy{font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
+.msg.b .agent-copy:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.msg.b .mini-note{font-size:12px;opacity:.75}

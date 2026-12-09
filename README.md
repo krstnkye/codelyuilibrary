@@ -25,18 +25,23 @@ npm start          # http://localhost:8080
 
 ### Connect a real AI model (optional)
 
-1. Copy `.env.example` to `.env`.
-2. Set `ANTHROPIC_API_KEY` to your key from https://platform.claude.com.
-3. Run `npm install`, then `npm start`. The terminal prints "AI Studio: connected".
+Codely's AI (the "Ask Codely AI" chat agent and AI Studio) is provider-independent. Google Gemini is the default; Anthropic Claude also works.
 
-The key is read only by `serve.js` on your machine. The browser never sees it.
+1. Copy `.env.example` to `.env`.
+2. Set `GEMINI_API_KEY` to a key from Google AI Studio (https://aistudio.google.com/apikey), or set `ANTHROPIC_API_KEY` instead.
+3. Run `npm start` (`npm install` is only needed for Claude). The terminal prints "AI Studio: connected to Google Gemini (...)".
+
+The key is read only by `serve.js` on your machine. The browser never sees it. Without a key, the chat answers with Codely's built-in rules and AI Studio runs in demo mode.
 
 ### Environment variables
 
 | Variable | Default | What it does |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | empty | Enables AI Studio with Claude. Empty means demo mode. |
-| `CODELY_AI_MODEL` | `claude-opus-5-5` | Model used by AI Studio. |
+| `CODELY_AI_PROVIDER` | empty (auto) | `gemini`, `anthropic` or `none`. Empty picks the first provider that has a key, Gemini first. |
+| `GEMINI_API_KEY` | empty | Enables the AI agent and AI Studio with Google Gemini. |
+| `ANTHROPIC_API_KEY` | empty | Enables them with Anthropic Claude. |
+| `CODELY_AI_MODEL` | `gemini-3.5-flash-lite` (Gemini) / `claude-opus-5-5` (Claude) | Model id for the chosen provider. |
+| `CODELY_AI_THINKING` | empty | Gemini only: `minimal`, `low`, `medium` or `high` thinking. Empty uses the model default. |
 | `CODELY_AI_RATE_LIMIT` | `20` | AI requests allowed per IP per minute. |
 | `HOST` | `127.0.0.1` | Address the server listens on. Keep it local unless you put HTTPS in front. |
 | `PORT` | `8080` | Port, when not given on the command line. |
@@ -98,8 +103,12 @@ content/tailwind.js   Hand-written Tailwind versions keyed by component id (fill
 recipes-1..9.js       Component recipes: R({c, n, d, l, s, h, css, js, p, tw, tags})
 lab.js, app.js        The original app (classic library, drawer, chat, lab views). app.js calls CX.tryRoute first
 
-serve.js              Static server with security headers + /api/ai and /api/ai/status
-server/ai-provider.js Calls Claude with the Anthropic SDK, structured JSON output, validation, refusal handling
+core/agent-client.js  Ask Codely AI client: status, library-grounded context, SSE streaming, safe markdown
+serve.js              Static server with security headers + /api/ai, /api/ai/status and /api/ai/chat (SSE)
+server/ai-provider.js AI Studio prompts, structured JSON output, validation, refusal handling
+server/ai/index.js    Provider registry (CODELY_AI_PROVIDER): picks Gemini or Claude, one adapter interface
+server/ai/providers/  gemini.js (REST, no SDK), anthropic.js (official SDK)
+server/ai/agent.js    The Codely chat agent: system prompt, input checks, component grounding
 tests/                node:test unit/server tests, lint script, Playwright e2e
 ```
 

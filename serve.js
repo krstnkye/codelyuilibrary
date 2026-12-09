@@ -1,6 +1,7 @@
 /* Codely local server.
    - Serves the static app (no build step).
-   - Exposes /api/ai/status and /api/ai for AI Studio. The API key stays here, read from .env.
+   - Exposes /api/ai/status, /api/ai (AI Studio) and /api/ai/chat (Ask Codely AI, streamed).
+     The AI provider (Gemini or Claude) and its API key are set in .env and stay on the server.
    - Never serves dotfiles (.env), server code, tests or node_modules.
    Usage: node serve.js [folder] [port]      (defaults: this folder, 8080)
           npm start */
@@ -13,7 +14,7 @@ const port = +(process.argv[3] || process.env.PORT || 8080);
 const host = process.env.HOST || '127.0.0.1';
 
 const { createProvider } = require('./server/ai-provider.js');
-const provider = createProvider({ apiKey: process.env.ANTHROPIC_API_KEY, model: process.env.CODELY_AI_MODEL });
+const provider = createProvider({ env: process.env });
 const BODY_LIMIT = 200 * 1024;
 const RATE = { windowMs: 60000, max: +(process.env.CODELY_AI_RATE_LIMIT || 20) };
 const hits = new Map();
@@ -69,14 +70,26 @@ function sameOrigin(req) {
   try { return new URL(o).host === req.headers.host; } catch (e) { return false; }
 }
 
-async function handleAI(req, res) {
-  if (!sameOrigin(req)) return json(res, 403, { error: 'Cross-origin requests are not allowed.' });
-  if (limited(req.socket.remoteAddress || 'local')) return json(res, 429, { error: 'Too many AI requests. Wait a minute and try again.' });
-  if (!/application\/json/.test(req.headers['content-type'] || '')) return json(res, 415, { error: 'Send JSON.' });
-  if (+(req.headers['content-length'] || 0) > BODY_LIMIT) { req.resume(); return json(res, 413, { error: 'Request is too large.' }); }
+/* Shared checks for AI requests. Resolves the parsed body, or undefined after sending an error. */
+async function readAIBody(req, res) {
+  if (!sameOrigin(req)) { json(res, 403, { error: 'Cross-origin requests are not allowed.' }); return undefined; }
+  if (limited(req.socket.remoteAddress || 'local')) { json(res, 429, { error: 'Too many AI requests. Wait a minute and try again.' }); return undefined; }
+  if (!/application\/json/.test(req.headers['content-type'] || '')) { json(res, 415, { error: 'Send JSON.' }); return undefined; }
+  if (+(req.headers['content-length'] || 0) > BODY_LIMIT) { req.resume(); json(res, 413, { error: 'Request is too large.' }); return undefined; }
   let size = 0; const chunks = [];
-  for await (const c of req) { size += c.length; if (size > BODY_LIMIT) return json(res, 413, { error: 'Request is too large.' }); chunks.push(c); }
-  let body; try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch (e) { return json(res, 400, { error: 'Invalid JSON.' }); }
+  for await (const c of req) { size += c.length; if (size > BODY_LIMIT) { json(res, 413, { error: 'Request is too large.' }); return undefined; } chunks.push(c); }
+  try { return JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch (e) { json(res, 400, { error: 'Invalid JSON.' }); return undefined; }
+}
+function aiStatusCode(e) {
+  return e.status && e.status >= 400 && e.status < 600 ? e.status : (/^(Describe|Send|Choose|Unknown|Type|Each|The last)/.test(e.message) ? 400 : 502);
+}
+function aiErrorText(status, e) {
+  return status === 401 ? 'The AI provider rejected the server API key. Check the key in .env.' : e.message;
+}
+
+async function handleAI(req, res) {
+  const body = await readAIBody(req, res);
+  if (body === undefined) return;
   if (!body || typeof body.mode !== 'string' || !body.input || typeof body.input !== 'object') return json(res, 400, { error: 'Expected {mode, input}.' });
   const ac = new AbortController();
   res.on('close', function () { if (!res.writableEnded) ac.abort(); });
@@ -85,9 +98,36 @@ async function handleAI(req, res) {
     json(res, 200, { result: result, provider: provider.status().provider || 'server' });
   } catch (e) {
     if (ac.signal.aborted) return;
-    const status = e.status && e.status >= 400 && e.status < 600 ? e.status : (/^(Describe|Send|Choose|Unknown)/.test(e.message) ? 400 : 502);
-    if (status >= 500) console.error('[ai]', e.message);
-    json(res, status === 401 ? 502 : status, { error: status === 401 ? 'The AI provider rejected the server API key. Check ANTHROPIC_API_KEY in .env.' : e.message });
+    const status = aiStatusCode(e);
+    if ((status >= 500 && status !== 503) || status === 401) console.error('[ai]', e.message);
+    json(res, status === 401 ? 502 : status, { error: aiErrorText(status, e) });
+  }
+}
+
+/* Ask Codely AI chat. Streams Server-Sent Events: {"t":"delta","text"} ... then {"t":"done"} or {"t":"error","error"}.
+   Errors found before streaming starts are sent as normal JSON with an HTTP error status. */
+async function handleChat(req, res) {
+  const body = await readAIBody(req, res);
+  if (body === undefined) return;
+  if (!body || typeof body !== 'object') return json(res, 400, { error: 'Expected {messages, context}.' });
+  const ac = new AbortController();
+  res.on('close', function () { if (!res.writableEnded) ac.abort(); });
+  let started = false;
+  function event(obj) {
+    if (!started) { started = true; res.writeHead(200, Object.assign({}, SECURITY_HEADERS, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' })); }
+    res.write('data: ' + JSON.stringify(obj) + '\n\n');
+  }
+  try {
+    const out = await provider.chat(body, function (text) { event({ t: 'delta', text: text }); }, ac.signal);
+    if (ac.signal.aborted) return;
+    event({ t: 'done', refused: !!out.refused, truncated: !!out.truncated, provider: provider.status().provider });
+    res.end();
+  } catch (e) {
+    if (ac.signal.aborted) return;
+    const status = aiStatusCode(e);
+    if ((status >= 500 && status !== 503) || status === 401) console.error('[ai-chat]', e.message);
+    if (!started) return json(res, status === 401 ? 502 : status, { error: aiErrorText(status, e) });
+    event({ t: 'error', error: aiErrorText(status, e) }); res.end();
   }
 }
 
@@ -109,6 +149,7 @@ function serveStatic(req, res, base) {
 function handle(req, res, base) {
   const url = req.url.split('?')[0];
   if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, provider.status()); }
+  if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(e); }); }
   if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   serveStatic(req, res, base);

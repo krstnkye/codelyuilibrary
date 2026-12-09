@@ -9,7 +9,7 @@ Read `README.md` first for the architecture. These are the rules that keep Codel
   - localStorage: `codely-ws-v1` (workspace), `codely-fav` (favorites, shared with app.js), `codely-theme`, `codely-motion`, `codely-sound`, `codely-xray`, `codely-intro-seen`, `codely-pg-draft`, `codely-sb-collapsed`
   - globals: `CL_R`, `CL_CATS`, `R()`, `CX`, `CL_LAB`, `Codely` (event bus), `Codely*` core modules, `CODELY_LESSONS`
 - Never delete user data without a confirm dialog. Imports must add, never overwrite.
-- Never put API keys or secrets in client files. AI calls go through `/api/ai` in `serve.js`.
+- Never put API keys or secrets in client files. AI calls go through `/api/ai` and `/api/ai/chat` in `serve.js`.
 - Never run user or AI code in the main page. Use `CX.stage()` or `CodelySandbox.mount()` (sandboxed iframe). Do not add `allow-same-origin` to the sandbox.
 - No fake numbers: no invented user counts, ratings, testimonials, prices or partners. Unfinished features say "Coming Soon" and are disabled, never dead buttons.
 - Brand: charcoal `#151719`, lime `#B9F36B`, violet `#A78BFA`, off-white `#F5F5F0`; Space Grotesk / Inter / JetBrains Mono. Use the tokens in `platform.css` (`var(--c-primary)`, `var(--sp-4)`, ...), not raw values.
@@ -26,7 +26,9 @@ Read `README.md` first for the architecture. These are the rules that keep Codel
 | New lesson | `content/learn.js` |
 | Tailwind version of an existing component | `content/tailwind.js` |
 | Styles for platform UI | `platform.css`, classes prefixed `cx-`. The root wrapper class is `.cxp` (not `.cx`: lab.css uses `.cx`) |
-| AI prompt or model settings | `server/ai-provider.js`. Result shape: `RESULT_SCHEMA` in `core/ai.js` (keep both in sync) |
+| AI Studio prompts | `server/ai-provider.js`. Result shape: `RESULT_SCHEMA` in `core/ai.js` (keep both in sync) |
+| AI provider / model | `server/ai/index.js` + `server/ai/providers/*.js` (one adapter interface; keys only from `.env`) |
+| Ask Codely AI chat agent | server: `server/ai/agent.js`; browser: `core/agent-client.js` + `chatSend` in `app.js` |
 
 Script order in `index.html` matters: recipes, then `content/tailwind.js`, then `core/`, then `content/`, then `platform/shell.js` before the other platform files, then `lab.js`, then `app.js` (which calls `CX.init`).
 
