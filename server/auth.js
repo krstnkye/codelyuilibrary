@@ -69,7 +69,7 @@ async function verifyPassword(pw, stored) {
 /* 16 random characters from an alphabet without look-alikes, in groups of 4: e.g. "k7Qm-xR3t-..." */
 function tempPassword() {
   const A = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', out = [];
-  while (out.length < 16) { const b = crypto.randomBytes(32); for (let i = 0; i < b.length && out.length < 16; i++) if (b[i] < 232) out.push(A[b[i] % 58]); }
+  while (out.length < 16) { const b = crypto.randomBytes(32); for (let i = 0; i < b.length && out.length < 16; i++) if (b[i] < 256 - (256 % A.length)) out.push(A[b[i] % A.length]); }
   return out.join('').match(/.{4}/g).join('-');
 }
 function statusOf(u) { return u.status || 'active'; }
