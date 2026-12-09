@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 230" role="img" aria-label="Codely mascot covering its eyes">
+  <defs>
+    <linearGradient id="sh-shell" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#FBFAFF"/><stop offset=".55" stop-color="#E6E1F5"/><stop offset="1" stop-color="#B9B0D8"/>
+    </linearGradient>
+    <linearGradient id="sh-hand" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E9E4F7"/><stop offset="1" stop-color="#C3BADF"/>
+    </linearGradient>
+    <linearGradient id="sh-visor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A2440"/><stop offset="1" stop-color="#14111F"/>
+    </linearGradient>
+    <linearGradient id="sh-lime" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D4FF8A"/><stop offset="1" stop-color="#9BDB3F"/>
+    </linearGradient>
+    <filter id="sh-drop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>
+  <g filter="url(#sh-drop)">
+    <!-- shoulders / body top -->
+    <path d="M58 228c0-30 26-48 62-48s62 18 62 48z" fill="url(#sh-shell)"/>
+    <rect x="102" y="196" width="36" height="30" rx="8" fill="#1C1828"/>
+    <rect x="110" y="204" width="20" height="4" rx="2" fill="#B9F36B"/><rect x="110" y="212" width="14" height="4" rx="2" fill="#B9F36B"/>
+    <!-- ear cups -->
+    <ellipse cx="30" cy="104" rx="20" ry="30" fill="#1C1828"/>
+    <ellipse cx="27" cy="104" rx="15" ry="25" fill="url(#sh-lime)"/>
+    <ellipse cx="210" cy="104" rx="20" ry="30" fill="#1C1828"/>
+    <ellipse cx="213" cy="104" rx="15" ry="25" fill="url(#sh-lime)"/>
+    <!-- helmet -->
+    <rect x="34" y="22" width="172" height="150" rx="64" fill="url(#sh-shell)"/>
+    <rect x="96" y="30" width="48" height="12" rx="6" fill="url(#sh-lime)"/>
+    <circle cx="108" cy="36" r="2.2" fill="#2A2440"/><circle cx="120" cy="36" r="2.2" fill="#2A2440"/><circle cx="132" cy="36" r="2.2" fill="#2A2440"/>
+    <!-- visor -->
+    <rect x="50" y="56" width="140" height="92" rx="40" fill="url(#sh-visor)"/>
+    <path d="M66 70c18-8 50-10 76-6" stroke="#fff" stroke-opacity=".16" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <!-- a peeking eye between the fingers -->
+    <path d="M140 102c4-5 11-5 15 0" stroke="#B9F36B" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <!-- left arm + hand -->
+    <path d="M46 214c-8-26-4-58 14-80" stroke="url(#sh-shell)" stroke-width="26" stroke-linecap="round" fill="none"/>
+    <path d="M44 166l26 6" stroke="#1C1828" stroke-width="7" stroke-linecap="round"/>
+    <g transform="rotate(-12 86 104)">
+      <rect x="54" y="74" width="66" height="60" rx="28" fill="url(#sh-hand)"/>
+      <path d="M72 80v22M88 78v24M104 80v22" stroke="#B4AACF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    </g>
+    <!-- right arm + hand (fingers slightly apart) -->
+    <path d="M194 214c8-26 4-58-14-80" stroke="url(#sh-shell)" stroke-width="26" stroke-linecap="round" fill="none"/>
+    <path d="M196 166l-26 6" stroke="#1C1828" stroke-width="7" stroke-linecap="round"/>
+    <g transform="rotate(14 158 108)">
+      <rect x="128" y="82" width="62" height="56" rx="26" fill="url(#sh-hand)"/>
+      <path d="M152 86v20M168 86v22" stroke="#B4AACF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    </g>
+  </g>
+  <!-- little sparks -->
+  <g stroke="#B9F36B" stroke-width="5" stroke-linecap="round"><path d="M214 30l8-12"/><path d="M224 46l14-4"/></g>
+</svg>

@@ -83,7 +83,8 @@
       '<p class="cx-auth-banner" data-offline hidden></p>' +
       opts.body +
       '</div>' + (opts.foot ? '<p class="cx-auth-foot">' + opts.foot + '</p>' : '') + '</div>';
-    if (opts.mascot) { try { $('[data-m]', root).appendChild(CX.mascot(opts.mascot, 64)); } catch (e) {} }
+    if (opts.mascot === 'covering-eyes') $('[data-m]', root).innerHTML = '<img class="cx-auth-shy" src="codely-brand/mascot-covering-eyes.svg" alt="" width="84" height="80" aria-hidden="true" draggable="false">';
+    else if (opts.mascot) { try { $('[data-m]', root).appendChild(CX.mascot(opts.mascot, 64)); } catch (e) {} }
     wireEyes(root);
     auth.ready().then(function () {
       if (auth.offline) { var o = $('[data-offline]', root); if (o) { o.textContent = 'Accounts need the Codely server. Run npm start in the project folder, then open http://localhost:8080.'; o.hidden = false; } }
@@ -96,7 +97,7 @@
       CX.setMeta(admin ? 'Admin sign in' : 'Sign in', admin ? 'Sign in to the Codely admin console.' : 'Sign in to your Codely account to use the full library.');
       var next = safeNext(r.q.next);
       shell(root, {
-        admin: admin, mascot: admin ? '' : 'welcome',
+        admin: admin, mascot: admin ? 'covering-eyes' : 'welcome',
         title: admin ? 'Admin sign in' : 'Welcome back',
         sub: admin ? 'Restricted area. Every sign-in is logged.' : 'Sign in to explore, customize and export every component.',
         body: '<form class="cx-auth-form" novalidate>' +
