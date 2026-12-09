@@ -1,80 +1,143 @@
 # Codely UI Library
 
-Codely is a browser-based library of 329 ready-to-paste UI recipes across 36 categories. It includes a component explorer, live previews, a playground, accessibility notes, a component finder, and reusable brand assets.
+Codely is an AI-powered UI library and visual builder that helps creators discover, customize, test, and export production-ready web interfaces without starting from scratch.
 
-## Quick start
+- 349 original components in 20 groups (buttons, heroes, pricing, forms, auth, dashboards, empty states, bento grids and more)
+- Live, sandboxed previews at 7 device sizes and 3 backgrounds
+- Playground with visual controls, undo/redo, saved versions and a console
+- AI Studio with 7 modes (generate, remix, repair, explain, convert, brand, page). Runs in demo mode until you add an API key on the server
+- Projects, collections, favorites and brand kits (stored in the browser)
+- Export to HTML/CSS/JS, React, TypeScript React, Next.js (App Router), Systeme.io and Tailwind (where available), one file or a ZIP
+- Accessibility checker, 11 lessons, 3 themes (Codely Dark, Midnight Blue, Light)
 
-Requirements: [Node.js 18 or newer](https://nodejs.org/).
+Plain HTML, CSS and JavaScript. No framework and no build step.
+
+## Run it
+
+You need Node.js 20 or newer (https://nodejs.org).
 
 ```bash
-npm start
+npm install        # only needed for AI Studio with a real model, and for the browser tests
+npm start          # http://localhost:8080
 ```
 
-Then open <http://localhost:8080>.
+`node serve.js . 8080` works too, without `npm install`. Opening `index.html` directly mostly works, but AI Studio stays in demo mode and some browsers block features on `file://` pages.
 
-There are no runtime dependencies and no install step is required. You can also run `node serve.js . 8080` directly. Opening `index.html` works for most features, but using the local server avoids browser restrictions on `file://` pages.
+### Connect a real AI model (optional)
 
-## Project structure
+1. Copy `.env.example` to `.env`.
+2. Set `ANTHROPIC_API_KEY` to your key from https://platform.claude.com.
+3. Run `npm install`, then `npm start`. The terminal prints "AI Studio: connected".
+
+The key is read only by `serve.js` on your machine. The browser never sees it.
+
+### Environment variables
+
+| Variable | Default | What it does |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | empty | Enables AI Studio with Claude. Empty means demo mode. |
+| `CODELY_AI_MODEL` | `claude-opus-5-5` | Model used by AI Studio. |
+| `CODELY_AI_RATE_LIMIT` | `20` | AI requests allowed per IP per minute. |
+| `HOST` | `127.0.0.1` | Address the server listens on. Keep it local unless you put HTTPS in front. |
+| `PORT` | `8080` | Port, when not given on the command line. |
+
+## Files
 
 - `index.html` — application shell and script loading order.
 - `style.css`, `lab.css` — application and laboratory styles.
 - `app.js`, `lab.js` — routing, views, generator drawer, chat, and lab features.
-- `recipes-1.js` through `recipes-8.js` — editable component recipe sources.
-- `data/runtime-index.js` — generated lightweight discovery metadata.
-- `data/chunks/` — generated per-category source loaded only when needed.
+- `recipes-1.js` through `recipes-9.js` — editable component recipe sources (349 components; `index.html` loads them directly so the platform views have full source).
+- `data/runtime-index.js` — generated lightweight discovery metadata (factory output; not loaded by `index.html` right now).
+- `data/chunks/` — generated per-category source for on-demand loading (factory output).
 - `runtime-loader.js` — browser-side on-demand source loader.
 - `data/product-registry.json` — truthful status and dependency record for the six core products.
 - `PRODUCT.md`, `CODELY_ARCHITECTURE.md`, `CODELY_MASTER_PLAN.md` — durable product and architecture context.
 - `favicon.svg`, `mascot.webp` — application artwork.
 - `codely-brand/` — reusable logo and mascot source assets.
-- `serve.js` — dependency-free local development server.
+- `serve.js` — local server for the app and the AI Studio endpoint (`createServer(folder)` is used by `tools/server-check.js`).
+- `core/`, `platform/`, `content/`, `platform.css` — platform modules and views (library, workspace, AI Studio, Learn).
+- `server/ai-provider.js` — server-side AI provider; `tests/` — unit, server, lint and browser tests.
 
-## Add a recipe
+## Commands
 
+| Command | What it does |
+|---|---|
+| `npm start` | Runs the app and the AI endpoint on port 8080. |
+| `npm test` | Unit and server tests (Node's built-in test runner). No browser needed. |
+| `npm run lint` | Checks that every JS file parses, recipe names are unique, recipe JS runs, and no file contains an API key. |
+| `npm run check` | Factory, runtime, ecosystem and dev-server checks. |
+| `npm run e2e` | Browser test of the main flows. First run `npx playwright install chromium`, or set `CHROME_PATH` to your Chrome. |
+
+## Architecture
 Add a call like this to the appropriate recipe file. The recipe files are the editable source of truth; do not add them to `index.html`.
 
+```
+index.html            App shell. Loads CSS, recipe files, core modules, platform views, then lab.js and app.js
+platform.css          Design tokens (--c-*, --sp-*, --radius-*, ...), themes, and all .cx-* platform UI
+style.css, lab.css    The original Codely look and the "lab" layer (mascot, intro, X-Ray, showcase)
+
+core/                 Pure modules. Work in the browser (window.Codely*) and in Node (require) for tests
+  registry.js         Normalizes recipes into component records (id, group, tags, frameworks, a11y, compat)
+  convert.js          HTML -> React / TSX / Next.js / Systeme.io / Tailwind export, README builder
+  sandbox.js          Builds isolated preview documents (sandboxed iframe + CSP + error bridge)
+  store.js            Local workspace: favorites, collections, projects + versions, brand kits, AI history
+  a11y.js             Accessibility audit that runs inside the preview
+  brand.js            Contrast maths, design tokens, CSS/JSON/Tailwind export, apply-to-code
+  customize.js        Finds the visual controls a component supports and applies them
+  ai.js               Result schema + validation, demo engine for all 7 modes, server/demo providers
+  zip.js              Small ZIP writer for downloads
+
+platform/             Views. Each registers on window.CX.views and renders into #app
+  shell.js            CX helpers: router hook, toasts, dialogs, menus, preview stage, cards, themes, Ctrl+K
+  library.js          Home, component explorer, templates, component detail page, ZIP export
+  workspace.js        Playground, dashboard, projects, collections, favorites, brand kits, settings, a11y tool, share links
+  studio.js           AI Studio, learning center, pricing, about
+
+content/learn.js      Lessons (data only)
+recipes-1..9.js       Component recipes: R({c, n, d, l, s, h, css, js, p, tw, tags})
+lab.js, app.js        The original app (classic library, drawer, chat, lab views). app.js calls CX.tryRoute first
+
+serve.js              Static server with security headers + /api/ai and /api/ai/status
+server/ai-provider.js Calls Claude with the Anthropic SDK, structured JSON output, validation, refusal handling
+tests/                node:test unit/server tests, lint script, Playwright e2e
+```
+
+Routing: everything is a hash route (`#components`, `#component/<id>`, `#playground/<id>`, `#projects/<id>`, `#ai?mode=remix&component=<id>`, ...). New routes are handled by `CX.tryRoute` in `platform/shell.js`. Older routes (`#library`, `#category-*`, `#explore`, `#finder`, `#studio`, ...) still go to `app.js` and `lab.js`.
+
+## Add a component
+
+Add a call to a recipes file (or a new `recipes-10.js` with a script tag in `index.html` before the `core/` scripts):
+
 ```js
-R({
-  c: 'buttons',
-  n: 'My Button',
-  d: 'Short description',
-  l: 'Easy',
-  s: '.my-btn',
-  h: `<a href="#" class="my-btn">Click</a>`,
-  css: `.my-btn{background:#B9F36B;color:#151719}`,
-  js: '',
-  p: 'center'
-});
+R({c:'buttons', n:'My Button', d:'Short description', l:'Easy', s:'.my-btn', tags:['cta'],
+   h:`<a href="#" class="my-btn">Click</a>`,
+   css:`.my-btn{background:#B9F36B;color:#151719}`,
+   js:``, p:'center'});
 ```
 
-- `c` is the category key, `n` is a unique name, `l` is `Easy`, `Medium`, or `Advanced`, and `p` is `center` or `full`.
-- Use `#B9F36B` / `rgba(185,243,107,x)` for the accent and `#151719` for ink so the Accent Colour picker can replace them.
-- `{{IMG}}` becomes a placeholder image.
-- Prefix every class (for example, `cl-xyz-`) and wrap JavaScript in `(function(){ ... })();` so pasted recipes do not clash.
+- `c` category key, `n` unique name (the id comes from it), `l` Easy/Medium/Advanced, `p` 'center' or 'full', `s` the main selector (enables visual controls), optional `tw` Tailwind markup.
+- Use `#B9F36B` / `rgba(185,243,107,x)` for the accent and `#151719` for ink, so colour controls and brand kits can swap them.
+- `{{IMG}}` becomes a placeholder image in previews.
+- Prefix every class, wrap JS in `(function(){ ... })();`, and add a `prefers-reduced-motion` block for animation.
+- Run `npm run lint` and `npm test`. To refresh the factory data, run `npm run components:export` and then `npm run check`.
 
-After editing recipes, regenerate the browser data and validate it:
+New categories go in a `window.CL_CATS.push({...})` at the top of a recipes file (see `recipes-9.js`).
 
-```bash
-npm run components:export
-npm run check
-```
+## Security notes
 
-## Add a category
+- Previews run in `<iframe sandbox="allow-scripts">` without `allow-same-origin`, so preview code has an opaque origin and cannot read Codely's storage, cookies or DOM. A CSP inside each preview blocks network requests (`connect-src 'none'`) and form posts. Errors reach the app through `postMessage` with a per-frame token, and the app checks the message source.
+- The API key lives only in `.env` on the server. `serve.js` never serves dotfiles, `server/`, `tests/`, `node_modules/` or `package.json`.
+- `/api/ai` accepts same-origin JSON only, limits body size (200 KB) and rate (20/min per IP), validates the mode and input, and validates the model's output against a JSON schema before returning it.
+- AI results are always labelled, shown in the sandbox first, and come with an accessibility check.
+- `serve.js` sends a Content-Security-Policy, `nosniff`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy`.
+- Share links contain a read-only copy of the code inside the link itself. Nothing is uploaded.
+- Before deploying publicly: put HTTPS in front, replace `codely.example` in `index.html`, `robots.txt` and `sitemap.xml`, and consider adding authentication to `/api/ai` so strangers cannot spend your AI credits.
 
-`window.CL_CATS` near the top of `recipes-5.js` contains the additional categories. Add an entry in this form:
+## What is done and what is next
 
-```js
-{k:'key', n:'Name', lbl:'CARD LABEL', kind:'content', a11y:'Accessibility note', ic:'<svg ...>'}
-```
+Done: everything listed at the top, tested by 21 unit/server tests and 45 browser checks.
 
-`kind` is one of `cta`, `layout`, `content`, `capture`, `trust`, or `motion`; it is used by Find My Component.
-
-## Working on the project
-
-1. Pull the latest `main` branch.
-2. Start the site with `npm start`.
-3. Make and test a focused change.
-4. Commit the change with a short, descriptive message and push it to GitHub.
+Coming Soon (marked in the app): accounts and cloud sync, hosted AI credits, Pro and Team plans, team sharing. Projects and brand kits are per-browser until accounts exist; use Settings > Export workspace to move them.
 
 The repository is intentionally dependency-light, so future edits can be made directly in this folder without a build step.
 
@@ -101,3 +164,4 @@ See [`factory/README.md`](factory/README.md), [`docs/COMPONENT_AUDIT.md`](docs/C
 - `#playground/<id>` continues the component in the isolated Playground.
 
 The current Codely AI panel is a local rule-based helper, not a connected generative AI provider. See [`CODELY_ARCHITECTURE.md`](CODELY_ARCHITECTURE.md) for the server boundary required before adding provider credentials.
+See `AGENTS.md` for working on this code with an AI coding agent such as Codex.

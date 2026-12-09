@@ -1530,6 +1530,7 @@ var LAB={
   buildIDCard:buildIDCard
 };
 
+LAB.setMotion=setMotion;LAB.getMotion=getMotion;LAB.setSound=setSound;LAB.getSound=getSound;LAB.setXray=setXray;LAB.getXray=getXray;
 window.CL_LAB=LAB;
 
 })();

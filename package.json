@@ -1,8 +1,10 @@
 {
   "name": "codely-ui-library",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "A browser-based library of ready-to-paste UI recipes.",
+  "description": "Codely: AI-powered UI library and visual builder. Vanilla JS, no build step.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
   "scripts": {
     "start": "node serve.js . 8080",
     "serve": "node serve.js . 8080",
@@ -13,9 +15,15 @@
     "runtime:check": "node tools/runtime-check.js",
     "ecosystem:check": "node tools/ecosystem-check.js",
     "server:check": "node tools/server-check.js",
-    "components:scaffold": "node tools/component-factory.js scaffold"
+    "components:scaffold": "node tools/component-factory.js scaffold",
+    "test": "node --test",
+    "lint": "node tests/lint.js",
+    "e2e": "node tests/e2e.js"
   },
-  "engines": {
-    "node": ">=18"
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
   }
 }

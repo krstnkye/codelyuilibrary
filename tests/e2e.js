@@ -1,0 +1,105 @@
+/* End-to-end browser test. Needs Playwright and a Chromium/Chrome install:
+     npm install && npx playwright install chromium
+     npm run e2e
+   Set CHROME_PATH to use an installed Chrome instead. Starts its own server on a free port. */
+'use strict';
+let chromium;
+try { chromium = require('playwright').chromium; } catch (e) { console.error('Playwright is not installed. Run: npm install && npx playwright install chromium'); process.exit(1); }
+const path = require('path');
+delete process.env.ANTHROPIC_API_KEY;
+const { server } = require(path.join(__dirname, '..', 'serve.js'));
+(async()=>{
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const base='http://127.0.0.1:'+server.address().port+'/';
+  const b=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{});
+  const p=await b.newPage({viewport:{width:1366,height:900}});
+  const errs=[];
+  p.on('pageerror',e=>{ if(!/nope is not defined/.test(e.message)) errs.push('PAGEERR '+e.message); });
+  p.on('console',m=>{ if(m.type()==='error'&&!/status of 503|a\.png/.test(m.text())) errs.push('CONSOLE '+m.text()); });
+  await p.addInitScript(()=>{try{localStorage.setItem('codely-intro-seen','true')}catch(e){}});
+  let failed=0;
+  const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)failed++;};
+  for (const r of ['#home','#components','#component/neon-glow-button','#templates','#learn','#pricing','#about','#nope-404','#library','#explore']) {
+    await p.goto(base+r); await p.waitForTimeout(700);
+    ok(await p.locator('h1').count()>0, 'renders '+r);
+  }
+  await p.goto(base+'#component/sign-in-card');await p.waitForTimeout(1200);
+  // add to new project through menu
+  await p.click('[data-proj]');await p.click('.cx-menu button:has-text("New project")');
+  await p.fill('#cx-prompt-in','Launch site');await p.click('.cx-dialog-f .btn.pri');await p.waitForTimeout(300);
+  let ws=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')));
+  ok(ws.projects.length===1&&ws.projects[0].items.length===1,'project created with item via menu');
+  // collection
+  await p.click('[data-col]');await p.click('.cx-menu button:has-text("New collection")');await p.fill('#cx-prompt-in','Auth ideas');await p.click('.cx-dialog-f .btn.pri');await p.waitForTimeout(200);
+  await p.click('[data-col]');await p.click('.cx-menu button:has-text("Auth ideas")');await p.waitForTimeout(200);
+  ws=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')));
+  ok(ws.collections[0].items.length===0,'toggle collection removes (no duplicates)');
+  await p.click('[data-col]');await p.click('.cx-menu button:has-text("Auth ideas")');
+  ws=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')));
+  ok(ws.collections[0].items.length===1,'collection add');
+  // fav
+  await p.click('[data-fav]');ok((await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-fav')))).includes('sign-in-card'),'favorite saved');
+  // project page -> playground edit -> save version
+  const pid=ws.projects[0].id, iid=ws.projects[0].items[0].id;
+  await p.goto(base+'#projects/'+pid);await p.waitForTimeout(500);
+  ok(await p.isVisible('text=Sign-In Card'),'project detail lists item');
+  await p.goto(base+'#playground?project='+pid+'&item='+iid);await p.waitForTimeout(1200);
+  await p.click('#cx-pgt-css');await p.click('#cx-pg-ta');await p.keyboard.press('Control+End');await p.keyboard.type('\n.cl9-auth{outline:2px solid red}');await p.waitForTimeout(900);
+  await p.click('[data-undo]');let v=await p.inputValue('#cx-pg-ta');ok(!v.includes('outline:2px solid red'),'undo works');
+  await p.click('[data-redo]');v=await p.inputValue('#cx-pg-ta');ok(v.includes('outline:2px solid red'),'redo works');
+  await p.click('[data-save]');await p.fill('#cx-prompt-in','Red outline');await p.click('.cx-dialog-f .btn.pri');await p.waitForTimeout(200);
+  ws=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')));
+  ok(ws.projects[0].items[0].versions.length===2&&ws.projects[0].items[0].code.css.includes('red'),'version saved');
+  await p.click('[data-versions]');await p.click('[data-rs]');await p.waitForTimeout(300);
+  ws=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')));
+  ok(ws.projects[0].items[0].versions.length===3&&!ws.projects[0].items[0].code.css.includes('solid red'),'restore creates new version');
+  await p.keyboard.press('Escape');
+  // controls exist
+  ok(await p.locator('[data-ctrls] [data-k]').count()>0,'visual controls render ('+await p.locator('[data-ctrls] [data-k]').count()+')');
+  // console shows error
+  await p.click('#cx-pgt-js');await p.fill('#cx-pg-ta','nope();');await p.waitForTimeout(1500);
+  ok(await p.locator('[data-console] .err').count()>0,'console shows runtime error');
+  // brand kit
+  await p.goto(base+'#brand-kits?new=1');await p.waitForTimeout(500);
+  await p.click('[data-save]');ok(await p.textContent('#bk-err')!=='','validation message on empty name');
+  await p.fill('#bk-name','Acme');await p.fill('#bk-primary','#3B82F6');await p.click('[data-save]');await p.waitForTimeout(400);
+  ws=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')));ok(ws.brandKits.length===1&&ws.activeKit===ws.brandKits[0].id,'brand kit saved and active');
+  await p.goto(base+'#component/neon-glow-button');await p.waitForTimeout(600);ok(await p.isVisible('text=Brand: Acme'),'kit variant on detail page');
+  // share
+  await p.goto(base+'#projects/'+pid);await p.waitForTimeout(300);await p.click('[data-vis="link"]');await p.waitForTimeout(200);
+  await p.goto(base+'#dashboard');await p.waitForTimeout(400);ok(await p.isVisible('text=Launch site'),'dashboard shows project');
+  await p.goto(base+'#settings');await p.waitForTimeout(800);ok(await p.isVisible('text=Demo mode'),'settings shows demo mode');
+  await p.goto(base+'#collections');await p.waitForTimeout(300);ok(await p.isVisible('text=Auth ideas'),'collections page shows mine');
+  await p.goto(base+'#ai');await p.waitForTimeout(800);
+  ok(await p.isVisible('text=Demo mode'),'demo mode shown');
+  await p.click('[data-go]');ok(await p.textContent('#ai-perr')!=='','empty prompt validation');
+  await p.fill('#ai-prompt','A pricing card with a highlighted plan in #3B82F6');await p.click('[data-go]');
+  await p.waitForSelector('[data-res] [data-pg]',{timeout:5000});ok(true,'generate result with actions');
+  await p.screenshot({path:'/tmp/shot-ai.png'});
+  ok(await p.locator('[data-hist] [data-h]').count()===1,'history entry');
+  for(const m of ['remix','repair','explain','convert','brand','page']){
+    await p.click(`[data-mode="${m}"]`);
+    if(m==='remix'||m==='brand'){await p.selectOption('#ai-comp','neon-glow-button');}
+    if(m==='brand'){ if(await p.$('#ai-kit option[value=""]')){ok(true,'brand: no kits path');continue;} }
+    if(['repair','explain','convert'].includes(m)) await p.fill('#ai-src','<div class="x"><img src="a.png"><button>Go</button>\n<style>.x{color:red\n padding: 4 px}</style>');
+    if(m==='page') await p.fill('#ai-prompt','Landing page for a yoga studio with pricing and FAQ');
+    await p.click('[data-go]');await p.waitForTimeout(1300);
+    const t=await p.textContent('#cx-res-h');ok(t&&!/working|did not work/i.test(t),m+' -> '+t);
+  }
+  // cancel
+  await p.click('[data-mode="generate"]');await p.fill('#ai-prompt','Animated FAQ accordion');await p.click('[data-go]');await p.click('[data-cancel]');await p.waitForTimeout(200);
+  ok((await p.textContent('#cx-res-h'))==='Cancelled','cancel works');
+  // open in playground handoff
+  await p.click('[data-mode="generate"]');await p.fill('#ai-prompt','Sign-in form with show password');await p.click('[data-go]');await p.waitForSelector('[data-res] [data-pg]');await p.click('[data-res] [data-pg]');await p.waitForTimeout(800);
+  ok(p.url().includes('#playground')&&(await p.inputValue('#cx-pg-ta')).length>20,'AI result opens in playground');
+  await p.goto(base+'#home');await p.waitForTimeout(600);await p.fill('#cx-home-q','a glowing blue pricing table with three plans');await p.press('#cx-home-q','Enter');await p.waitForTimeout(1800);
+  ok(await p.isVisible('[data-res] [data-pg]'),'home prompt runs AI directly');
+  await p.goto(base+'#learn');await p.waitForTimeout(400);ok(await p.locator('[data-list] a').count()===11,'11 lessons');
+  await p.goto(base+'#learn/accessible-forms');await p.waitForTimeout(600);ok(await p.isVisible('text=Try it in the Playground'),'lesson renders with try-it');
+  await p.goto(base+'#pricing');await p.waitForTimeout(300);ok(await p.isVisible('text=Free while Codely grows'),'pricing');
+  await p.goto(base+'#about');await p.waitForTimeout(300);ok(await p.isVisible('h1:has-text("About Codely")'),'about');
+  ok(errs.length===0,'no console errors'+(errs.length?':\n  '+errs.join('\n  '):''));
+  await b.close(); server.close();
+  console.log(failed?failed+' failed':'All browser checks passed');
+  process.exit(failed?1:0);
+})().catch(e=>{console.error(e);process.exit(1);});

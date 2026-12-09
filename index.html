@@ -3,16 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Codely UI Library</title>
+<title>Codely UI Library — Build interfaces without starting from zero</title>
+<meta name="description" content="Codely is an AI-powered UI library and visual builder that helps creators discover, customize, test, and export production-ready web interfaces without starting from scratch.">
+<link rel="canonical" href="https://codely.example/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Codely UI Library">
+<meta property="og:title" content="Codely UI Library — Build interfaces without starting from zero">
+<meta property="og:description" content="Explore, customize, test, and export production-ready UI components, with an AI coding assistant when you need one.">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Codely UI Library">
+<meta name="twitter:description" content="Explore, customize, test, and export production-ready UI components.">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Codely UI Library","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","description":"An AI-powered UI library and visual builder that helps creators discover, customize, test, and export production-ready web interfaces.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script>/* apply saved theme before first paint (no flash) */try{var t=localStorage.getItem('codely-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.svg">
 <meta name="theme-color" content="#151719">
-<meta name="claude:search" content="Codely UI Library — Design better, build faster. 329+ ready-to-paste code recipes across 36 categories: buttons, images, text, scroll, cards, forms, backgrounds, hover, navigation, modals, countdown, progress, social, video, footers, dividers, loading, hero sections, glassmorphism and neumorphism, pricing tables, feature grids, testimonials, FAQ accordions, tabs and carousels, tooltips, alerts and toasts, badges, avatars, cursor effects, toggles, counters, timelines, pagination, search and filters, CSS art. Dark theme with neon lime and violet accents. Component Explorer, Find My Component wizard, Mascot Animation Studio, Live Playground configurator, Design X-Ray mode, immersive boot intro, and Ask Codely AI assistant.">
+<meta name="claude:search" content="Codely UI Library, an AI-powered UI component library and visual builder. Browse 349 original components with live sandboxed previews, customize them in a playground, check accessibility, and export HTML, React, TypeScript, Next.js or Systeme.io code. Dark charcoal theme with lime and violet accents, plus Midnight Blue and Light themes. Includes an AI Studio, projects, collections, brand kits and lessons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="platform.css">
 <script>window.CL_R=[];function R(o){CL_R.push(o)}</script>
 </head>
 <body>
@@ -37,7 +51,7 @@
     <button class="burger" id="burger" aria-label="Hide sidebar" title="Hide sidebar" aria-controls="sb" aria-expanded="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg></button>
     <div class="search">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="6"/><line x1="13" y1="13" x2="18" y2="18"/></svg>
-      <input id="q" type="text" placeholder="Search components..." autocomplete="off">
+      <input id="q" type="search" placeholder="Search components..." autocomplete="off" aria-label="Search components">
       <kbd>⌘K</kbd>
     </div>
     <span class="chip-live"><i></i>329+ Recipes</span>
@@ -145,8 +159,31 @@
 <!-- toast -->
 <div class="toast" id="toast"></div>
 
-<script src="data/runtime-index.js"></script>
-<script src="runtime-loader.js"></script>
+<script src="recipes-1.js"></script>
+<script src="recipes-2.js"></script>
+<script src="recipes-3.js"></script>
+<script src="recipes-4.js"></script>
+<script src="recipes-5.js"></script>
+<script src="recipes-6.js"></script>
+<script src="recipes-7.js"></script>
+<script src="recipes-8.js"></script>
+<script src="recipes-9.js"></script>
+<!-- platform core (pure modules, also used by Node tests) -->
+<script src="core/registry.js"></script>
+<script src="core/convert.js"></script>
+<script src="core/sandbox.js"></script>
+<script src="core/store.js"></script>
+<script src="core/zip.js"></script>
+<script src="core/a11y.js"></script>
+<script src="core/brand.js"></script>
+<script src="core/customize.js"></script>
+<script src="core/ai.js"></script>
+<!-- platform views -->
+<script src="content/learn.js"></script>
+<script src="platform/shell.js"></script>
+<script src="platform/library.js"></script>
+<script src="platform/workspace.js"></script>
+<script src="platform/studio.js"></script>
 <script src="lab.js"></script>
 <script src="app.js"></script>
 </body>

@@ -1,0 +1,115 @@
+'use strict';
+const test = require('node:test'), assert = require('node:assert/strict');
+const { loadRecipes, core } = require('./helpers.js');
+const Registry = core('registry'), Convert = core('convert'), Store = core('store'), Brand = core('brand'),
+  Customize = core('customize'), AI = core('ai'), Zip = core('zip'), Sandbox = core('sandbox'), A11y = core('a11y');
+const { list } = loadRecipes();
+const reg = Registry.build(list, {});
+
+test('registry: every recipe normalizes with a unique id', function () {
+  assert.ok(reg.list.length >= 349, 'expected at least 349 components, got ' + reg.list.length);
+  const ids = new Set(reg.list.map(function (r) { return r.id; }));
+  assert.equal(ids.size, reg.list.length, 'duplicate ids');
+  reg.list.forEach(function (r) {
+    assert.ok(r.name && r.group && r.slug, r.id + ' missing fields');
+    assert.ok(Array.isArray(r.frameworks) && r.frameworks.indexOf('html') !== -1);
+  });
+});
+test('registry: query filters and sorts', function () {
+  const auth = Registry.query(reg, { group: 'auth' });
+  assert.ok(auth.length >= 4);
+  auth.forEach(function (r) { assert.equal(r.group, 'auth'); });
+  const q = Registry.query(reg, { q: 'pricing' });
+  assert.ok(q.length > 0 && /pricing/i.test(q[0].name + q[0].description + q[0].tags.join(' ')));
+  assert.equal(Registry.query(reg, { tier: 'pro' }).length, 0, 'no pro components are advertised');
+});
+test('convert: every component exports to React without class= or inline handlers', function () {
+  reg.list.forEach(function (r) {
+    const out = Convert.build('react', { name: r.name, html: r.code.html, css: r.code.css, js: r.code.js });
+    const jsx = out.files.filter(function (f) { return /\.jsx$/.test(f.path); })[0];
+    assert.ok(jsx, r.id + ' has no jsx file');
+    assert.ok(!/\sclass="/.test(jsx.content), r.id + ' still uses class=');
+    assert.ok(!/\son[a-z]+="/.test(jsx.content), r.id + ' has an inline handler string');
+  });
+});
+test('convert: Next.js adds "use client" only when there is JavaScript', function () {
+  const withJs = Convert.build('next', { name: 'A', html: '<button class="a">x</button>', css: '.a{}', js: 'console.log(1)' });
+  const noJs = Convert.build('next', { name: 'B', html: '<p class="b">x</p>', css: '.b{}', js: '' });
+  assert.match(withJs.files[0].content, /^"use client"/);
+  assert.doesNotMatch(noJs.files[0].content, /use client/);
+});
+test('zip: produces a valid archive header and central directory', function () {
+  const bytes = Zip.create([{ path: 'a/readme.md', content: 'hello' }, { path: 'a/b.txt', content: 'ü' }]);
+  assert.equal(bytes[0], 0x50); assert.equal(bytes[1], 0x4b); assert.equal(bytes[2], 3); assert.equal(bytes[3], 4);
+  const tail = Buffer.from(bytes.slice(bytes.length - 22));
+  assert.equal(tail.readUInt32LE(0), 0x06054b50);
+  assert.equal(tail.readUInt16LE(10), 2);
+});
+test('store: projects, versions, collections and kits', function () {
+  const s = Store.createStore({ adapter: Store.memoryAdapter() });
+  assert.throws(function () { s.createProject('   '); }, /empty/);
+  const p = s.createProject('Launch');
+  const it = s.addItem(p.id, { name: 'Btn', code: { html: '<b>1</b>', css: '', js: '' } });
+  for (let i = 0; i < 40; i++) s.saveVersion(p.id, it.id, { html: '<b>' + i + '</b>', css: '', js: '' }, 'v' + i);
+  assert.equal(s.item(p.id, it.id).versions.length, s.LIMITS.versions, 'versions are capped');
+  const old = s.item(p.id, it.id).versions[5];
+  s.restoreVersion(p.id, it.id, old.id);
+  assert.equal(s.item(p.id, it.id).code.html, old.code.html);
+  assert.match(s.item(p.id, it.id).versions[0].label, /Restored/);
+  const c = s.createCollection('Mine');
+  assert.equal(s.addToCollection(c.id, 'x'), true);
+  assert.equal(s.addToCollection(c.id, 'x'), false, 'no duplicates');
+  assert.throws(function () { s.saveBrandKit({ name: 'K', colors: { primary: 'blue' } }); }, /hex/);
+  assert.throws(function () { s.saveBrandKit({ name: 'K', colors: { primary: '#123456' }, logo: 'javascript:alert(1)' }); }, /uploaded image/);
+  const k = s.saveBrandKit({ name: 'K', colors: { primary: '#3b82f6' } });
+  assert.equal(k.colors.primary, '#3B82F6');
+  assert.equal(s.toggleFavorite('a'), true); assert.equal(s.toggleFavorite('a'), false);
+});
+test('store: import adds without overwriting', function () {
+  const a = Store.createStore({ adapter: Store.memoryAdapter() });
+  a.createProject('One'); const dump = a.exportWorkspace();
+  const b = Store.createStore({ adapter: Store.memoryAdapter() });
+  b.createProject('Two'); b.importWorkspace(dump); b.importWorkspace(dump);
+  assert.deepEqual(b.projects().map(function (p) { return p.name; }).sort(), ['One', 'Two']);
+  assert.throws(function () { b.importWorkspace('{"app":"other"}'); }, /not a Codely/);
+});
+test('brand: contrast maths and token export', function () {
+  assert.equal(Math.round(Brand.contrast('#000000', '#FFFFFF')), 21);
+  const kit = { name: 'Acme', colors: { primary: '#3B82F6' }, radius: 8, spacing: 'compact', shadow: 'soft', mode: 'dark', fonts: { body: 'Inter' } };
+  assert.match(Brand.toCSS(kit), /--color-primary: #3B82F6/);
+  assert.equal(JSON.parse(Brand.toJSON(kit)).name, 'Acme');
+  const out = Brand.applyToCode({ html: '', css: '.a{color:#B9F36B;border-radius:10px}', js: '' }, kit);
+  assert.match(out.css, /#3B82F6/);
+});
+test('customize: only relevant controls, applied as a scoped block', function () {
+  const code = { html: '<button class="x">Hi</button>', css: '.x{background:#B9F36B;padding:12px;border-radius:10px;transition:transform .2s}', js: '' };
+  const schema = Customize.analyze(code, '.x');
+  const keys = schema.map(function (c) { return c.key; });
+  assert.ok(keys.indexOf('accent') !== -1);
+  assert.ok(keys.indexOf('anim-speed') === -1, 'no animation control without keyframes');
+  const vals = {}; schema.forEach(function (c) { vals[c.key] = c.value; }); vals.accent = '#FF0000';
+  assert.match(Customize.apply(code, schema, vals, '.x').css, /#FF0000/i);
+});
+test('ai engine: all seven modes return schema-valid results', function () {
+  const eng = AI.createEngine({ registry: reg, Registry: Registry, Convert: Convert, Brand: Brand });
+  const cases = [['generate', { prompt: 'a glowing blue pricing table' }], ['remix', { componentId: reg.list[0].id }],
+    ['repair', { source: '<div><img src=x><button>Hi</div>' }], ['explain', { source: reg.list[3].code.html }],
+    ['convert', { source: '<div class="a">Hi</div>', target: 'tsx' }], ['brand', { componentId: reg.list[0].id, kit: { name: 'K', colors: { primary: '#3B82F6' }, radius: 8 } }],
+    ['page', { prompt: 'saas landing page' }]];
+  cases.forEach(function (c) { const v = AI.validate(eng.run(c[0], c[1])); assert.ok(v.ok, c[0] + ': ' + v.errors.join(', ')); });
+  assert.ok(eng.run('generate', { prompt: 'qqzzv wombat' }).warnings.indexOf('needs-input') !== -1, 'vague prompt asks for more');
+  assert.equal(AI.validate({ title: 1 }).ok, false);
+});
+test('sandbox: preview documents are isolated', function () {
+  assert.equal(Sandbox.SANDBOX, 'allow-scripts', 'no allow-same-origin');
+  const d = Sandbox.buildDoc({ html: '<p>x</p>', css: '</style><script>alert(1)</script>', js: 'var a="</script><b>";' });
+  assert.match(d.doc, /Content-Security-Policy/);
+  assert.match(Sandbox.CSP, /connect-src 'none'/);
+  assert.equal((d.doc.match(/<\/script>/gi) || []).length, (d.doc.match(/<script>/gi) || []).length, 'script tags cannot be closed early');
+  assert.ok(d.doc.indexOf('</style><script>alert(1)') === -1, 'style cannot be closed early');
+});
+test('a11y: injection script is self-contained', function () {
+  const src = A11y.injection();
+  assert.ok(src.length > 1000);
+  new Function(src);
+});

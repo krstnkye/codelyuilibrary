@@ -1,0 +1,49 @@
+# Notes for coding agents (Codex, Claude Code, etc.)
+
+Read `README.md` first for the architecture. These are the rules that keep Codely working.
+
+## Ground rules
+
+- Stay vanilla: plain HTML, CSS and ES5-style JavaScript (`var`, `function`), no framework, no bundler, no TypeScript in the app. Node code in `serve.js`, `server/` and `tests/` may use modern syntax.
+- Do not rename or remove existing routes, recipe names, localStorage keys or `window.*` APIs. Other code and users' saved data depend on them:
+  - localStorage: `codely-ws-v1` (workspace), `codely-fav` (favorites, shared with app.js), `codely-theme`, `codely-motion`, `codely-sound`, `codely-xray`, `codely-intro-seen`, `codely-pg-draft`, `codely-sb-collapsed`
+  - globals: `CL_R`, `CL_CATS`, `R()`, `CX`, `CL_LAB`, `Codely` (event bus), `Codely*` core modules, `CODELY_LESSONS`
+- Never delete user data without a confirm dialog. Imports must add, never overwrite.
+- Never put API keys or secrets in client files. AI calls go through `/api/ai` in `serve.js`.
+- Never run user or AI code in the main page. Use `CX.stage()` or `CodelySandbox.mount()` (sandboxed iframe). Do not add `allow-same-origin` to the sandbox.
+- No fake numbers: no invented user counts, ratings, testimonials, prices or partners. Unfinished features say "Coming Soon" and are disabled, never dead buttons.
+- Brand: charcoal `#151719`, lime `#B9F36B`, violet `#A78BFA`, off-white `#F5F5F0`; Space Grotesk / Inter / JetBrains Mono. Use the tokens in `platform.css` (`var(--c-primary)`, `var(--sp-4)`, ...), not raw values.
+- Codely's components, copy and mascot are original. Do not copy other products' branding or interfaces.
+
+## Where things go
+
+| Task | File |
+|---|---|
+| New page/route | a `V['name'] = function (root, r, API) {...}` in a `platform/*.js` file. `r.path`, `r.view`, `r.sub`, `r.q` (query) |
+| Shared UI helper | `platform/shell.js` (export on `CX`) |
+| Logic that should be unit-tested | `core/*.js` (UMD; no DOM access except in `a11y.js` audit) |
+| New component | a recipes file, see README "Add a component" |
+| New lesson | `content/learn.js` |
+| Styles for platform UI | `platform.css`, classes prefixed `cx-`. The root wrapper class is `.cxp` (not `.cx`: lab.css uses `.cx`) |
+| AI prompt or model settings | `server/ai-provider.js`. Result shape: `RESULT_SCHEMA` in `core/ai.js` (keep both in sync) |
+
+Script order in `index.html` matters: recipes, then `core/`, then `content/`, then `platform/shell.js` before the other platform files, then `lab.js`, then `app.js` (which calls `CX.init`).
+
+## UI conventions
+
+- Use `CX.util.esc()` for every piece of text you put into `innerHTML`.
+- Dialogs: `CX.dialog`, `CX.confirm`, `CX.prompt`. Menus: `CX.menu`. Toasts: `CX.notify(msg, type)`.
+- Every page sets its title with `CX.setMeta(title, description)` and has exactly one `<h1>`.
+- Buttons are `<button type="button">`; links that navigate are `<a href="#route">`. Icon-only buttons need `aria-label`.
+- Toggle buttons use `aria-pressed`; tabs use `role="tab"` + `aria-selected` and arrow keys.
+- Respect reduced motion (`@media (prefers-reduced-motion: reduce)` and `html[data-motion=reduce]`).
+
+## Checks before you finish
+
+```bash
+npm run lint
+npm test
+npm run e2e     # needs Playwright: npx playwright install chromium (or CHROME_PATH=/path/to/chrome)
+```
+
+Also open the app (`npm start`) and look at the pages you changed in all three themes (theme button in the top bar) and at 360px width.

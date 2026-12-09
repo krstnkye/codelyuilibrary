@@ -1,0 +1,13 @@
+{
+  "name": "Codely UI Library",
+  "short_name": "Codely",
+  "description": "AI-powered UI library and visual builder: discover, customize, test and export production-ready web interfaces.",
+  "start_url": "./#home",
+  "display": "standalone",
+  "background_color": "#151719",
+  "theme_color": "#151719",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "mascot.webp", "sizes": "312x440", "type": "image/webp" }
+  ]
+}

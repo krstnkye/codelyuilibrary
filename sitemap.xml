@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Codely is a single-page app with hash routes, so only the entry page is listed.
+     Replace codely.example with your domain before deploying. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://codely.example/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
+</urlset>

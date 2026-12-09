@@ -296,28 +296,36 @@ function navIcon(k,tone){
 /* ===== SIDEBAR NAV ===== */
 function buildSidebar(){
   var nav=$('#sb-nav');
-  var h='<h6>MAIN</h6>';
+  var h='<h6>DISCOVER</h6>';
   h+='<a href="#home" class="nl" data-v="home">'+navIcon('home')+'Home</a>';
-  h+='<a href="#library" class="nl" data-v="library">'+navIcon('lib','v')+'Code Library<span class="ct">'+R.length+'</span></a>';
+  h+='<a href="#components" class="nl" data-v="components">'+navIcon('comp','v')+'Components<span class="ct">'+R.length+'</span></a>';
+  h+='<a href="#sections" class="nl" data-v="sections">'+navIcon('lib')+'Sections</a>';
+  h+='<a href="#templates" class="nl" data-v="templates">'+navIcon('col','v')+'Templates</a>';
+  h+='<a href="#animations" class="nl" data-v="animations">'+navIcon('studio')+'Animations</a>';
+  h+='<h6>BUILD</h6>';
+  h+='<a href="#playground" class="nl" data-v="playground">'+navIcon('play','v')+'Playground</a>';
+  h+='<a href="#ai" class="nl" data-v="ai">'+navIcon('finder')+'AI Studio</a>';
+  h+='<a href="#a11y" class="nl" data-v="a11y">'+navIcon('check','v')+'Accessibility Check</a>';
+  h+='<a href="#learn" class="nl" data-v="learn">'+navIcon('lib')+'Learn</a>';
+  h+='<h6>WORKSPACE</h6>';
+  h+='<a href="#dashboard" class="nl" data-v="dashboard">'+navIcon('home','v')+'Dashboard</a>';
+  h+='<a href="#projects" class="nl" data-v="projects">'+navIcon('col')+'Projects</a>';
+  h+='<a href="#collections" class="nl" data-v="collections">'+navIcon('col','v')+'Collections</a>';
+  h+='<a href="#favorites" class="nl" data-v="favorites">'+navIcon('star')+'Favorites<span class="ct" id="fav-ct">'+favs.length+'</span></a>';
+  h+='<a href="#brand-kits" class="nl" data-v="brand-kits">'+navIcon('brand','v')+'Brand Kits</a>';
+  h+='<a href="#settings" class="nl" data-v="settings">'+navIcon('doc')+'Settings</a>';
   h+='<h6>PLATFORMS</h6>';
   PFS.forEach(function(p){
     if(p.k==='generic')return;
     h+='<a href="#platform-'+p.k+'" class="nl" data-v="platform-'+p.k+'">'+pfIcon(p)+p.n+'</a>';
   });
-  h+='<h6>CURATED</h6>';
-  h+='<a href="#collections" class="nl" data-v="collections">'+navIcon('col')+'Collections<span class="ct">'+COLS.length+'</span></a>';
-  h+='<a href="#components" class="nl" data-v="components">'+navIcon('comp','v')+'Components</a>';
-  h+='<h6>LAB</h6>';
-  h+='<a href="#explore" class="nl" data-v="explore">'+navIcon('explore')+'Explorer<span class="ct">'+R.length+'</span></a>';
+  h+='<h6>CLASSIC TOOLS</h6>';
+  h+='<a href="#library" class="nl" data-v="library">'+navIcon('lib','v')+'Code Library</a>';
+  h+='<a href="#explore" class="nl" data-v="explore">'+navIcon('explore')+'Explorer</a>';
   h+='<a href="#finder" class="nl" data-v="finder">'+navIcon('finder','v')+'Find My Component</a>';
   h+='<a href="#studio" class="nl" data-v="studio">'+navIcon('studio')+'Mascot Studio</a>';
-  h+='<h6>TOOLS</h6>';
-  h+='<a href="#playground" class="nl" data-v="playground">'+navIcon('play','v')+'Playground</a>';
   h+='<a href="#checker" class="nl" data-v="checker">'+navIcon('check')+'Code Checker</a>';
   h+='<a href="#doctor" class="nl" data-v="doctor">'+navIcon('doc','v')+'Code Doctor</a>';
-  h+='<h6>YOU</h6>';
-  h+='<a href="#brand" class="nl" data-v="brand">'+navIcon('brand')+'Brand Kit</a>';
-  h+='<a href="#saved" class="nl" data-v="saved">'+navIcon('star','v')+'Saved Recipes<span class="ct" id="fav-ct">'+favs.length+'</span></a>';
   h+='<a href="#recent" class="nl" data-v="recent">'+navIcon('clock')+'Recently Used</a>';
   nav.innerHTML=h;
 }
@@ -341,6 +349,8 @@ function iconSvg(k){
 /* ===== ROUTER ===== */
 function route(){
   var h=location.hash.slice(1)||'home';
+  /* Platform layer (platform/*.js) handles the new routes and the 404 page; legacy routes continue below. */
+  if(window.CX&&window.CX.tryRoute&&window.CX.tryRoute(location.hash,$('#app')))return;
   var parts=h.split('/');
   var view=parts[0];
   var sub=parts.slice(1).join('/');
@@ -1088,9 +1098,10 @@ document.addEventListener('click',function(e){
   var favBtn=t.closest('[data-fav]');
   if(favBtn){
     var fid=favBtn.getAttribute('data-fav');
+    favs=lsGet('codely-fav',[]);
     var idx=favs.indexOf(fid);
     if(idx===-1){favs.push(fid);toast('Saved!')}else{favs.splice(idx,1);toast('Removed')}
-    lsSet('codely-fav',favs);
+    lsSet('codely-fav',favs);if(window.CX&&window.CX.store)window.CX.store.reloadFavorites();
     var svg=favBtn.querySelector('svg');
     if(svg)svg.setAttribute('fill',favs.indexOf(fid)!==-1?'currentColor':'none');
     favBtn.classList.toggle('on',favs.indexOf(fid)!==-1);
@@ -1177,9 +1188,10 @@ $('#d-share').addEventListener('click',function(){
 $('#d-fav').addEventListener('click',function(){
   if(!drawerRecipe)return;
   var id=rid(drawerRecipe);
+  favs=lsGet('codely-fav',[]);
   var idx=favs.indexOf(id);
   if(idx===-1){favs.push(id);toast('Saved!')}else{favs.splice(idx,1);toast('Removed')}
-  lsSet('codely-fav',favs);
+  lsSet('codely-fav',favs);if(window.CX&&window.CX.store)window.CX.store.reloadFavorites();
   updateDrawerFav();
   var ct=$('#fav-ct');if(ct)ct.textContent=favs.length;
 });
@@ -1255,7 +1267,11 @@ var CAPI={
   CAT_MAP:CAT_MAP,
   buildPreview:buildPreview,
   ensureRecipe:ensureRecipe,
-  getBrand:function(){return brand}
+  getBrand:function(){return brand},
+  COLS_FULL:COLS,
+  fmtCSS:fmtCSS,
+  fmtJS:fmtJS,
+  reloadFavs:function(){favs=lsGet('codely-fav',[])}
 };
 
 /* ===== INIT ===== */
@@ -1270,6 +1286,9 @@ if(LAB&&LAB.init){
   var mascotRef=LAB.init(CAPI);
   LAB.mascot=mascotRef;
 }
+
+/* init platform layer (design system shell, registry, workspace store) */
+if(window.CX&&window.CX.init){try{window.CX.init(CAPI)}catch(e){console.error('Codely platform failed to start',e)}}
 
 window.addEventListener('hashchange',route);
 route();

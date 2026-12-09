@@ -1,0 +1,269 @@
+/* Codely platform — AI Studio (7 modes), Learning Center, Pricing, About.
+   AI requests go to the server endpoint (api/ai), which holds the API key. With no server or
+   no key configured, AI Studio runs in demo mode using Codely's deterministic engine. */
+(function () {
+  'use strict';
+  var CX = window.CX, U = CX.util, esc = U.esc, $ = U.$, $$ = U.$$, el = U.el, icon = CX.icon, V = CX.views;
+
+  var MODES = [
+    { k: 'generate', n: 'Generate', d: 'Describe a component', ic: 'spark' },
+    { k: 'remix', n: 'Remix', d: 'Variations of one', ic: 'layers' },
+    { k: 'repair', n: 'Repair', d: 'Fix broken code', ic: 'bolt' },
+    { k: 'explain', n: 'Explain', d: 'Walk through code', ic: 'book' },
+    { k: 'convert', n: 'Convert', d: 'Change framework', ic: 'code' },
+    { k: 'brand', n: 'Brand', d: 'Apply a brand kit', ic: 'palette' },
+    { k: 'page', n: 'Page', d: 'Build a full page', ic: 'grid' }
+  ];
+  var EXAMPLES = {
+    generate: ['A pricing card with a highlighted plan in #3B82F6', 'Sign-in form with show password', 'Empty state for a new inbox', 'Animated FAQ accordion'],
+    page: ['Landing page for a fitness coach with pricing and FAQ', 'SaaS homepage in electric blue with testimonials', 'Webinar sign-up page, just hero and FAQ']
+  };
+
+  V.ai = function (root, r) {
+    CX.setMeta('AI Studio', 'Generate, remix, repair, explain, convert and brand UI code. Runs in demo mode until an AI provider is configured on the server.');
+    var q = r.q, mode = MODES.some(function (m) { return m.k === q.mode; }) ? q.mode : 'generate';
+    var handoff = CX.aiHandoff || null; CX.aiHandoff = null;
+    var ctrl = null, lastInput = null, provider = null, status = null, current = null;
+
+    root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">AI Studio</span><h1>Ask Codely</h1><p>Generate, remix, repair, explain and convert UI code. Every result opens in an isolated preview you can test before you use it.</p></div><div class="cx-provider" data-prov style="max-width:420px"><span class="cx-spin"></span> Checking AI provider…</div></div>' +
+      '<div class="cx-ai"><div class="cx-stack"><div class="cx-modes" role="group" aria-label="AI mode">' + MODES.map(function (m) { return '<button type="button" class="cx-mode" data-mode="' + m.k + '" aria-pressed="' + (m.k === mode) + '">' + icon(m.ic) + '<b>' + m.n + '</b><span style="font-size:12px">' + m.d + '</span></button>'; }).join('') + '</div>' +
+      '<form class="cx-card cx-stack" data-form novalidate></form>' +
+      '<div class="cx-disclose">' + icon('warn') + '<span>AI output can be wrong. Review the code, test it in the preview and run the accessibility check before you ship it.</span></div>' +
+      '<section class="cx-card"><div class="cx-row" style="justify-content:space-between;margin-bottom:8px"><h2 style="font-size:16px">History</h2><button type="button" class="btn xs" data-clearh>Clear</button></div><div class="cx-hist" data-hist></div></section></div>' +
+      '<section class="cx-card cx-aires" aria-labelledby="cx-res-h" aria-live="polite" data-res></section></div></div>';
+
+    var form = $('[data-form]', root), resBox = $('[data-res]', root);
+
+    /* provider status */
+    CX.aiStatus().then(function (s) {
+      status = s;
+      provider = s.connected ? CodelyAI.serverProvider('api/ai') : CodelyAI.demoProvider(CX.engine);
+      $('[data-prov]', root).innerHTML = s.connected ? icon('check') + '<div><b>Connected to ' + esc(s.provider) + '</b><br>Requests go through your Codely server. Your API key stays on the server.</div>'
+        : icon('spark') + '<div><b>Demo mode</b> · no AI model connected<br>Results are assembled from the Codely library with rule-based tools. <a href="#settings">How to connect a provider</a></div>';
+    });
+
+    function kits() { return CX.store.brandKits(); }
+    function compSelect(id, sel, label) {
+      return '<div class="cx-field"><label for="' + id + '">' + esc(label || 'Library component') + '</label><select class="cx-select" id="' + id + '"><option value="">' + (handoff ? 'Use the code from ' + esc(handoff.name || 'Playground') : 'Choose a component…') + '</option>' + CX.reg.list.map(function (x) { return '<option value="' + x.id + '"' + (sel === x.id ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select></div>';
+    }
+    function sourceArea(label, hint) {
+      var pre = handoff ? CodelyConvert.allInOne(handoff.code) : '';
+      return '<div class="cx-field"><label for="ai-src">' + esc(label) + '</label><textarea class="cx-textarea cx-mono" id="ai-src" rows="10" spellcheck="false" placeholder="Paste HTML (with optional &lt;style&gt; and &lt;script&gt;), CSS, JavaScript or a React component">' + esc(pre) + '</textarea>' + (hint ? '<span class="cx-hint">' + esc(hint) + '</span>' : '') + '</div>';
+    }
+    function promptArea(label, ph) {
+      return '<div class="cx-field"><label for="ai-prompt">' + esc(label) + '</label><textarea class="cx-textarea" id="ai-prompt" rows="4" maxlength="2000" placeholder="' + esc(ph) + '">' + esc(q.prompt || '') + '</textarea><span class="cx-hint" id="ai-perr" role="alert" style="color:var(--c-error)"></span></div>' +
+        (EXAMPLES[mode] ? '<div class="cx-chips" aria-label="Examples">' + EXAMPLES[mode].map(function (x) { return '<button type="button" class="cx-chip" data-ex>' + esc(x) + '</button>'; }).join('') + '</div>' : '');
+    }
+    function fwSelect(id, label, opts, v) { return '<div class="cx-field"><label for="' + id + '">' + label + '</label><select class="cx-select" id="' + id + '">' + opts.map(function (o) { return '<option value="' + o + '"' + (o === v ? ' selected' : '') + '>' + CX.FW_LABEL[o] + '</option>'; }).join('') + '</select></div>'; }
+
+    function renderForm() {
+      var h = '';
+      if (mode === 'generate') h = promptArea('Describe the component', 'e.g. a newsletter sign-up card with a violet button') + fwSelect('ai-fw', 'Output format', ['html', 'react', 'tsx', 'next'], 'html');
+      else if (mode === 'remix') h = compSelect('ai-comp', q.component, 'Component to remix') + '<p class="cx-hint" style="margin:0">You get three variations. Pick one to open in the Playground or save.</p>';
+      else if (mode === 'repair') h = sourceArea('Code to repair', 'Fixes unbalanced tags and braces, missing alt text and labels, smart quotes, missing semicolons and common React mistakes. Every change is listed.');
+      else if (mode === 'explain') h = sourceArea('Code to explain', 'Get a plain-language walkthrough of structure, styling and behaviour.');
+      else if (mode === 'convert') h = sourceArea('Code to convert') + fwSelect('ai-target', 'Convert to', ['react', 'tsx', 'next', 'systeme', 'tailwind'], q.target || 'react');
+      else if (mode === 'brand') h = compSelect('ai-comp', q.component, 'Component') + '<div class="cx-field"><label for="ai-kit">Brand kit</label><select class="cx-select" id="ai-kit">' + (kits().length ? kits().map(function (k) { return '<option value="' + k.id + '"' + (CX.store.activeKit() && CX.store.activeKit().id === k.id ? ' selected' : '') + '>' + esc(k.name) + '</option>'; }).join('') : '<option value="">No brand kits yet</option>') + '</select>' + (kits().length ? '' : '<span class="cx-hint"><a href="#brand-kits?new=1">Create a brand kit</a> first.</span>') + '</div>';
+      else if (mode === 'page') h = promptArea('Describe the page', 'e.g. landing page for a yoga studio with pricing and FAQ');
+      if (handoff && /repair|explain|convert/.test(mode)) h = '<div class="cx-local">' + icon('code') + '<span>Loaded from <b>' + esc(handoff.name || 'Playground') + '</b>. Edit below if you like.</span></div>' + h;
+      form.innerHTML = h + '<div class="cx-row"><button type="submit" class="btn pri" data-go>' + icon('spark') + MODES.filter(function (m) { return m.k === mode; })[0].n + '</button><span class="cx-hint">Ctrl+Enter to run</span></div>';
+      $$('[data-ex]', form).forEach(function (b) { b.onclick = function () { $('#ai-prompt', form).value = b.textContent; $('#ai-prompt', form).focus(); }; });
+    }
+    function collect() {
+      var inp = {}, v;
+      if (mode === 'generate' || mode === 'page') {
+        v = $('#ai-prompt', form).value.trim();
+        if (v.length < 4) { $('#ai-perr', form).textContent = 'Describe what you want in a few words.'; $('#ai-prompt', form).setAttribute('aria-invalid', 'true'); $('#ai-prompt', form).focus(); return null; }
+        inp.prompt = v; if (mode === 'generate') inp.framework = $('#ai-fw', form).value;
+      }
+      if (mode === 'remix' || mode === 'brand') {
+        v = $('#ai-comp', form).value;
+        if (v) inp.componentId = v; else if (handoff) { inp.html = handoff.code.html; inp.css = handoff.code.css; inp.js = handoff.code.js; inp.name = handoff.name; }
+        else { CX.notify('Choose a component first.', 'error'); $('#ai-comp', form).focus(); return null; }
+      }
+      if (mode === 'brand') { var kid = $('#ai-kit', form).value; if (!kid) { CX.notify('Create a brand kit first.', 'error'); return null; } inp.kit = CX.store.brandKit(kid); }
+      if (/repair|explain|convert/.test(mode)) {
+        v = $('#ai-src', form).value;
+        if (!v.trim()) { CX.notify('Paste some code first.', 'error'); $('#ai-src', form).focus(); return null; }
+        if (v.length > 60000) { CX.notify('That is too much code for one request (60 KB max).', 'error'); return null; }
+        inp.source = v; if (mode === 'convert') inp.target = $('#ai-target', form).value;
+      }
+      return inp;
+    }
+
+    function idle() {
+      resBox.innerHTML = '<div class="cx-thinking"><div data-m></div><h2 id="cx-res-h" style="font-size:18px;color:var(--c-text)">Results appear here</h2><p style="max-width:42ch;margin:0">Pick a mode, fill in the form and run it. Nothing leaves your browser in demo mode.</p></div>';
+      $('[data-m]', resBox).appendChild(CX.mascot('idle', 110));
+    }
+    function loading() {
+      resBox.innerHTML = '<div class="cx-thinking"><div data-m></div><h2 id="cx-res-h" style="font-size:18px;color:var(--c-text)">Codely is working…</h2><p style="margin:0">' + (status && status.connected ? 'Waiting for the AI model. This can take up to a minute.' : 'Demo mode: assembling a result.') + '</p><button type="button" class="btn sm" data-cancel>' + icon('stop') + 'Cancel</button></div>';
+      $('[data-m]', resBox).appendChild(CX.mascot('thinking', 110));
+      $('[data-cancel]', resBox).onclick = function () { if (ctrl) ctrl.abort(); };
+    }
+    function failed(e) {
+      var cancelled = e && e.name === 'AbortError';
+      resBox.innerHTML = '<div class="cx-thinking"><div data-m></div><h2 id="cx-res-h" style="font-size:18px;color:var(--c-text)">' + (cancelled ? 'Cancelled' : 'That did not work') + '</h2><p style="max-width:46ch;margin:0">' + esc(cancelled ? 'Nothing was saved.' : (e && e.message) || 'Unknown error') + '</p><div class="cx-row"><button type="button" class="btn pri sm" data-retry>' + icon('refresh') + 'Try again</button>' + (!cancelled && status && status.connected ? '<button type="button" class="btn sm" data-demo>Use demo mode</button>' : '') + '</div></div>';
+      $('[data-m]', resBox).appendChild(CX.mascot(cancelled ? 'idle' : 'confused', 110));
+      $('[data-retry]', resBox).onclick = function () { run(lastInput); };
+      var dm = $('[data-demo]', resBox); if (dm) dm.onclick = function () { provider = CodelyAI.demoProvider(CX.engine); status = { connected: false }; run(lastInput); };
+      if (window.Codely && window.Codely.emit) window.Codely.emit(cancelled ? 'ai-done' : 'error', {});
+    }
+    function run(inp) {
+      if (!inp || !provider) return;
+      lastInput = inp;
+      if (ctrl) ctrl.abort();
+      ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var myCtrl = ctrl;
+      loading();
+      if (window.Codely && window.Codely.emit) window.Codely.emit('ai-thinking', {});
+      var send = inp;
+      if (status && status.connected && inp.componentId && CX.reg.byId[inp.componentId]) { var rc = CX.reg.byId[inp.componentId]; send = Object.assign({}, inp, { name: rc.name, html: rc.code.html, css: rc.code.css, js: rc.code.js }); }
+      provider.run(mode, send, myCtrl && myCtrl.signal).then(function (res) {
+        if (myCtrl !== ctrl) return;
+        var saved = null;
+        try { saved = CX.store.addAIHistory({ mode: mode, prompt: inp.prompt || inp.source || inp.componentId || inp.name || '', provider: res.provider, result: res }); } catch (e) {}
+        show(res, inp, saved);
+        renderHist();
+        if (window.Codely && window.Codely.emit) window.Codely.emit('ai-done', {});
+      }).catch(function (e) { if (myCtrl === ctrl) failed(e); });
+    }
+
+    function show(res, inp, entry) {
+      current = res;
+      var needs = res.warnings.indexOf('needs-input') !== -1, unsupported = res.warnings.indexOf('unsupported-direction') !== -1;
+      var warns = res.warnings.filter(function (w) { return w !== 'needs-input' && w !== 'unsupported-direction'; });
+      var hasCode = !!(res.code.html || res.code.css || res.code.js);
+      if (needs || unsupported || (!hasCode && !res.files.length && !res.explanation.length)) {
+        resBox.innerHTML = '<div class="cx-thinking"><div data-m></div><h2 id="cx-res-h" style="font-size:18px;color:var(--c-text)">' + esc(needs ? 'I need a bit more' : unsupported ? 'Not available in demo mode' : res.title) + '</h2><p style="max-width:46ch;margin:0">' + esc(res.summary) + '</p></div>';
+        $('[data-m]', resBox).appendChild(CX.mascot(needs ? 'waiting' : 'confused', 110));
+        return;
+      }
+      var name = res.title, layout = res.code.html && /<(section|header|nav|footer)\b/i.test(res.code.html) && res.code.html.length > 1500 ? 'full' : 'center';
+      resBox.innerHTML = '<div class="cx-stack"><div class="cx-row" style="justify-content:space-between;align-items:flex-start"><div><h2 id="cx-res-h" style="font-size:20px">' + esc(res.title) + '</h2><p class="cx-muted" style="margin:4px 0 0">' + esc(res.summary) + '</p></div><span class="cx-badge ' + (res.provider === 'demo' ? '' : 'vio') + '">' + (res.provider === 'demo' ? 'Demo mode' : 'AI: ' + esc(res.provider || 'server')) + '</span></div>' +
+        (warns.length ? '<ul class="cx-hint" style="margin:0;padding-left:18px">' + warns.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') +
+        (hasCode ? '<div class="cx-row"><button type="button" class="btn sm pri" data-pg>' + icon('code') + 'Open in Playground</button><button type="button" class="btn sm" data-proj aria-haspopup="menu" aria-expanded="false">' + icon('folder') + 'Save to project</button><button type="button" class="btn sm" data-cp>' + icon('copy') + 'Copy</button><button type="button" class="btn sm" data-zip>' + icon('download') + 'ZIP</button></div>' : '') +
+        (res.variants.length ? '<div class="cx-tabs" role="tablist" aria-label="Variants">' + res.variants.map(function (v, i) { return '<button type="button" role="tab" class="cx-tab" data-vi="' + i + '" aria-selected="' + (i === 0) + '">' + esc(v.title) + '</button>'; }).join('') + '</div>' : '') +
+        (hasCode ? '<div data-stage></div>' : '') + '<div data-code></div>' +
+        (res.explanation.length ? '<div class="cx-stack"><h3 style="font-size:16px">Explanation</h3>' + res.explanation.map(function (x) { return '<div class="cx-panel"><b>' + esc(x.heading) + '</b><p class="cx-muted" style="margin:6px 0 0;font-size:14px;white-space:pre-wrap">' + esc(x.body) + '</p></div>'; }).join('') + '</div>' : '') +
+        '<div class="cx-info">' + (res.accessibility.length ? '<div class="cx-card"><h3>Accessibility</h3><ul>' + res.accessibility.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>' : '') +
+        (res.install.length || res.dependencies.length ? '<div class="cx-card"><h3>Install and use</h3><ul>' + res.dependencies.map(function (d) { return '<li>Needs <code>' + esc(d) + '</code></li>'; }).join('') + res.install.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>' : '') + '</div>' +
+        (hasCode ? '<div class="cx-card" data-a11y><h3>Accessibility check</h3></div>' : '') + '</div>';
+      var code = res.code;
+      function files() { if (res.files.length) return res.files; var f = CX.fmt({ name: name, html: code.html, css: code.css, js: code.js }); return [{ path: 'index.html', content: f.html }, { path: 'style.css', content: f.css }, { path: 'script.js', content: f.js }].filter(function (f) { return f.content; }); }
+      var viewer = CX.codeViewer(files());
+      $('[data-code]', resBox).appendChild(viewer);
+      if (hasCode) {
+        var st = CX.stage({ getCode: function () { return CX.codeFor(null, code); }, layout: layout, title: 'Preview of ' + name, height: 380, compact: true });
+        $('[data-stage]', resBox).appendChild(st); st.refresh();
+        $$('[data-vi]', resBox).forEach(function (b) { b.onclick = function () { code = res.variants[+b.getAttribute('data-vi')].code; $$('[data-vi]', resBox).forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); }); st.refresh(); if (!res.files.length) viewer.setFiles(files()); }; });
+        $('[data-pg]', resBox).onclick = function () { CX.openInPlayground({ name: name, code: code, layout: layout, componentId: res.source && res.source.componentId }); };
+        $('[data-proj]', resBox).onclick = function () { CX.projectMenu(this, { name: name, layout: layout, code: code, source: 'ai', componentId: res.source && res.source.componentId, label: 'From AI Studio (' + mode + ')' }); };
+        $('[data-cp]', resBox).onclick = function () { CX.copy(res.files.length ? res.files.map(function (f) { return '// ' + f.path + '\n' + f.content; }).join('\n\n') : CodelyConvert.allInOne(code), 'Code'); };
+        $('[data-zip]', resBox).onclick = function () { CX.exportZip(Object.assign({ name: name }, code), ['html', 'react', 'tsx', 'next', 'systeme'], res.accessibility); };
+        $('[data-a11y]', resBox).appendChild(CX.a11yPanel(function () { return CX.codeFor(null, code); }, layout));
+        CX.mascotEvent('celebrate');
+      }
+    }
+
+    function renderHist() {
+      var h = CX.store.aiHistory(), box = $('[data-hist]', root);
+      box.innerHTML = h.length ? h.slice(0, 12).map(function (x) { return '<button type="button" data-h="' + esc(x.id) + '"><b>' + esc(x.result && x.result.title || x.mode) + '</b><small>' + esc(x.mode) + ' · ' + esc(x.provider) + ' · ' + esc(U.ago(x.at)) + '</small></button>'; }).join('') : '<p class="cx-hint" style="margin:0">Your last 40 results are kept in this browser.</p>';
+      $$('[data-h]', box).forEach(function (b) { b.onclick = function () { openHist(b.getAttribute('data-h')); }; });
+    }
+    function openHist(id) {
+      var e = CX.store.aiHistory().filter(function (x) { return x.id === id; })[0];
+      if (!e || !e.result) { CX.notify('That result is no longer stored.', 'info'); return; }
+      setMode(e.mode, true); show(e.result, {}, e);
+    }
+    $('[data-clearh]', root).onclick = function () { CX.confirm('Clear AI history?', 'Removes stored AI results from this browser. Anything you saved to projects stays.', 'Clear history', true).then(function (ok) { if (ok) { CX.store.clearAIHistory(); renderHist(); } }); };
+
+    function setMode(m, keep) {
+      mode = m;
+      $$('[data-mode]', root).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === m)); });
+      renderForm();
+      CX.setQuery('ai', { mode: m === 'generate' ? '' : m, component: q.component });
+      if (!keep) idle();
+    }
+    $$('[data-mode]', root).forEach(function (b) { b.onclick = function () { setMode(b.getAttribute('data-mode')); }; });
+    form.addEventListener('submit', function (e) { e.preventDefault(); var inp = collect(); if (!inp) return; if (!provider) { CX.aiStatus().then(function () { run(inp); }); return; } run(inp); });
+    form.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit')); } });
+    form.addEventListener('input', function (e) { if (e.target.id === 'ai-prompt') { $('#ai-perr', form).textContent = ''; e.target.removeAttribute('aria-invalid'); } });
+
+    renderForm(); renderHist();
+    if (q.history) openHist(q.history); else idle();
+    /* deep links: #ai?prompt=...&run=1 runs immediately (used by the homepage search) */
+    if (q.run && (q.prompt || q.component)) CX.aiStatus().then(function () { var inp = collect(); if (inp) run(inp); });
+  };
+
+  /* ================= LEARN ================= */
+  function lessons() { return window.CODELY_LESSONS || []; }
+  V.learn = function (root, r) {
+    if (r.sub) return lesson(root, r.sub);
+    CX.setMeta('Learn', 'Short, practical lessons on building accessible, responsive UI with HTML, CSS, JavaScript and React.');
+    var L = lessons(), level = r.q.level || '';
+    root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Learning center</span><h1>Learn</h1><p>Short lessons written by the Codely Team. Every example runs in the Playground.</p></div><div class="cx-seg" role="group" aria-label="Level">' + ['', 'Beginner', 'Intermediate', 'Advanced'].map(function (l) { return '<button type="button" data-lv="' + l + '" aria-pressed="' + (l === level) + '">' + (l || 'All') + '</button>'; }).join('') + '</div></div><div class="cx-grid" style="--min:280px" data-list></div></div>';
+    function render() {
+      var list = $('[data-list]', root); list.innerHTML = '';
+      L.filter(function (x) { return !level || x.level === level; }).forEach(function (x, i) {
+        list.appendChild(el('a', { class: 'cx-card hoverable', href: '#learn/' + x.slug, style: 'text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px' }, '<span class="cx-mono cx-subtle">' + String(L.indexOf(x) + 1).padStart(2, '0') + ' · ' + esc(x.level) + ' · ' + x.minutes + ' min</span><h3 style="margin:0">' + esc(x.title) + '</h3><p class="cx-muted" style="margin:0;font-size:14px">' + esc(x.summary) + '</p>'));
+      });
+      if (!list.children.length) list.appendChild(el('p', { class: 'cx-muted' }, 'No lessons at this level yet.'));
+    }
+    $$('[data-lv]', root).forEach(function (b) { b.onclick = function () { level = b.getAttribute('data-lv'); $$('[data-lv]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); CX.setQuery('learn', { level: level }); render(); }; });
+    render();
+  };
+  function lesson(root, slug) {
+    var L = lessons(), i = -1;
+    L.forEach(function (x, j) { if (x.slug === slug) i = j; });
+    if (i === -1) return V['404'](root);
+    var x = L[i], prev = L[i - 1], next = L[i + 1];
+    CX.setMeta(x.title + ' (lesson)', x.summary);
+    root.innerHTML = '<div class="cx-page"><nav class="cx-crumbs" aria-label="Breadcrumb"><a href="#learn">Learn</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(x.title) + '</span></nav><article class="cx-lesson"><span class="cx-eyebrow">' + esc(x.level) + ' · ' + x.minutes + ' min read</span><h1>' + esc(x.title) + '</h1><p style="font-size:18px">' + esc(x.summary) + '</p><div data-body></div>' +
+      (x.related && x.related.length ? '<h2>Components that use this</h2><div class="cx-results grid" data-rel></div>' : '') +
+      '<nav class="cx-pn" aria-label="Lessons">' + (prev ? '<a href="#learn/' + prev.slug + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="next" href="#learn/' + next.slug + '"><small>Next</small>' + esc(next.title) + '</a>' : '') + '</nav></article></div>';
+    var body = $('[data-body]', root);
+    x.sections.forEach(function (s) {
+      var sec = el('section');
+      sec.innerHTML = (s.h ? '<h2>' + esc(s.h) + '</h2>' : '') + (s.p || []).map(function (p) { return '<p>' + inline(p) + '</p>'; }).join('') + (s.list ? '<ul>' + s.list.map(function (p) { return '<li>' + inline(p) + '</li>'; }).join('') + '</ul>' : '') + (s.tip ? '<p class="cx-tip">' + inline(s.tip) + '</p>' : '');
+      if (s.code) {
+        var files = [];
+        if (s.code.html) files.push({ path: 'index.html', content: s.code.html });
+        if (s.code.css) files.push({ path: 'style.css', content: s.code.css });
+        if (s.code.js) files.push({ path: 'script.js', content: s.code.js });
+        if (s.code.jsx) files.push({ path: s.code.file || 'Component.jsx', content: s.code.jsx });
+        sec.appendChild(CX.codeViewer(files));
+        if (s.code.html) { var b = el('button', { type: 'button', class: 'btn sm', style: 'margin-top:-8px' }, icon('code') + 'Try it in the Playground'); b.onclick = function () { CX.openInPlayground({ name: x.title + ' example', code: s.code, layout: 'center' }); }; sec.appendChild(b); }
+      }
+      body.appendChild(sec);
+    });
+    var rel = $('[data-rel]', root);
+    if (rel) x.related.forEach(function (id) { if (CX.reg.byId[id]) rel.appendChild(CX.card(CX.reg.byId[id])); });
+  }
+  /* `code` and **bold** in lesson text; everything else is escaped. */
+  function inline(t) { return esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'); }
+
+  /* ================= PRICING ================= */
+  V.pricing = function (root) {
+    CX.setMeta('Pricing', 'Codely is free while it grows. Pro and Team plans are coming soon.');
+    var n = CX.reg.list.length;
+    function plan(name, price, desc, feats, cta, hi) {
+      return '<div class="cx-card cx-stack" style="' + (hi ? 'border-color:var(--c-primary-line);box-shadow:0 0 0 1px var(--c-primary-line)' : '') + '"><div class="cx-row" style="justify-content:space-between"><h2 style="font-size:20px">' + name + '</h2>' + (hi ? '<span class="cx-badge pri">Available now</span>' : '<span class="cx-badge vio">Coming Soon</span>') + '</div><div style="font:700 30px/1 var(--font-head)">' + price + '</div><p class="cx-muted" style="margin:0">' + desc + '</p><ul style="margin:0;padding-left:18px;color:var(--c-muted);line-height:1.9">' + feats.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' + cta + '</div>';
+    }
+    root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Pricing</span><h1>Free while Codely grows</h1><p>Everything that works today is free. Paid plans will add hosted AI credits, cloud sync and team features. No prices are set yet.</p></div></div>' +
+      '<div class="cx-grid" style="--min:280px">' +
+      plan('Free', '$0', 'For creators, designers and developers.', ['All ' + n + ' components with live previews', 'Playground with versions and visual controls', 'AI Studio in demo mode, or connect your own AI provider on your server', 'Projects, collections, favorites and brand kits (stored in your browser)', 'Export to HTML, React, TypeScript, Next.js and Systeme.io', 'Accessibility checker'], '<a class="btn pri" href="#components">Start building</a>', true) +
+      plan('Pro', 'Coming Soon', 'For freelancers who ship every week.', ['Hosted AI generation (no server setup)', 'Cloud sync across devices', 'Private share links with expiry', 'Priority new components'], '<button type="button" class="btn" disabled>Coming Soon</button>') +
+      plan('Team', 'Coming Soon', 'For agencies and product teams.', ['Shared projects and brand kits', 'Roles and permissions', 'Review comments on components'], '<button type="button" class="btn" disabled>Coming Soon</button>') +
+      '</div><section class="cx-section"><h2>Questions</h2><div class="cx-stack cx-mt-s">' + [['Can I use the components in client work?', 'Yes. Components in the library are original work by the Codely Team and are free to use in personal and commercial projects. See the README in each export.'], ['Do I need an API key?', 'No. AI Studio runs in demo mode without one. If you host Codely yourself you can add a key on the server to use a real AI model; it is never sent to the browser.'], ['Where is my data stored?', 'In your browser (local storage). Export it from Settings to back it up or move it to another browser.']].map(function (f) { return '<details class="cx-panel"><summary style="cursor:pointer;font-weight:600">' + f[0] + '</summary><p class="cx-muted" style="margin:8px 0 0">' + f[1] + '</p></details>'; }).join('') + '</div></section>' + CX.footer() + '</div>';
+  };
+
+  /* ================= ABOUT ================= */
+  V.about = function (root) {
+    CX.setMeta('About', CX.POSITIONING);
+    root.innerHTML = '<div class="cx-page cx-narrow"><span class="cx-eyebrow">About</span><h1>About Codely</h1><p style="font-size:18px;color:var(--c-muted)">' + esc(CX.POSITIONING) + '</p>' +
+      '<div class="cx-row cx-mt" style="align-items:center;gap:20px"><div data-m></div><p class="cx-muted" style="flex:1;min-width:240px;margin:0">Codely started as a copy-and-paste library for funnel builders like Systeme.io, GoHighLevel and WordPress. It is growing into a full workspace: explore components, change them visually, test them for accessibility, and export them for the stack you use.</p></div>' +
+      '<section class="cx-section"><h2>How we build</h2><div class="cx-grid cx-mt-s" style="--min:220px">' + [['Original work', 'Every component, icon and lesson is made by the Codely Team. We do not copy other libraries.'], ['Safe previews', 'Code runs in a sandboxed frame with no access to your Codely data, cookies or keys.'], ['Honest AI', 'AI output is labelled, validated against a schema and always shown with a preview and an accessibility check.'], ['Your data stays yours', 'Your workspace lives in your browser. Export it any time.']].map(function (x) { return '<div class="cx-card"><h3>' + x[0] + '</h3><p class="cx-muted" style="margin:0;font-size:14px">' + x[1] + '</p></div>'; }).join('') + '</div></section>' +
+      '<section class="cx-section"><h2>What is next</h2><ul style="color:var(--c-muted);line-height:1.9"><li>Accounts and cloud sync</li><li>Hosted AI generation</li><li>Team workspaces</li><li>More sections and full page templates</li></ul></section>' + CX.footer() + '</div>';
+    $('[data-m]', root).appendChild(CX.mascot('welcome', 120));
+  };
+})();
