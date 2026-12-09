@@ -569,3 +569,7 @@ html[data-motion=reduce] .cx-auth-spin,html[data-motion=reduced] .cx-auth-spin{a
 @keyframes cxShyBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-2deg)}}
 @media (prefers-reduced-motion:reduce){.cx-auth-shy{animation:none}}
 html[data-motion=reduce] .cx-auth-shy,html[data-motion=reduced] .cx-auth-shy{animation:none}
+/* admin sign-in: violet focus glow to match the violet Sign in button */
+.cx-auth.is-admin .cx-input:focus{border-color:var(--c-secondary);box-shadow:0 0 0 3px var(--c-secondary-line)}
+.cx-auth.is-admin .cx-auth-eye:focus-visible,.cx-auth.is-admin .btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--c-secondary-line)}
+.cx-auth.is-admin .cx-input:-webkit-autofill:focus{border-color:var(--c-secondary)}
