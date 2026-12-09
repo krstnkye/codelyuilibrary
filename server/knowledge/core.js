@@ -19,7 +19,7 @@ const Registry = require('../../core/registry.js');
 const { PAGES } = require('./pages.js');
 const Search = require('./search.js');
 
-const SOURCE_PATTERNS = [/^recipes-\d+\.js$/, /^content[\\/](tailwind|learn)\.js$/, /^data[\\/]product-registry\.json$/, /^app\.js$/, /^lab\.js$/];
+const SOURCE_PATTERNS = [/^recipes-\d+\.js$/, /^content[\\/](tailwind|learn|prompts)\.js$/, /^data[\\/]product-registry\.json$/, /^app\.js$/, /^lab\.js$/];
 
 function hash(s) { return crypto.createHash('sha256').update(s).digest('hex').slice(0, 16); }
 
@@ -31,12 +31,21 @@ function loadLessons(root) {
   vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: 'content/learn.js' });
   return ctx.window.CODELY_LESSONS || [];
 }
+/* Codely Prompts: only the reviewed registry in content/prompts.js (never AI drafts). */
+function loadPrompts(root) {
+  const file = path.join(root, 'content', 'prompts.js');
+  if (!fs.existsSync(file)) return [];
+  const ctx = { window: {} }; ctx.self = ctx.window;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: 'content/prompts.js' });
+  return JSON.parse(JSON.stringify(ctx.window.CODELY_PROMPTS || []));
+}
 function loadProducts(root) {
   try { return JSON.parse(fs.readFileSync(path.join(root, 'data', 'product-registry.json'), 'utf8')).products || []; } catch (e) { return []; }
 }
 function sourceFiles(root) {
   const files = fs.readdirSync(root).filter(function (n) { return /^recipes-\d+\.js$/.test(n); });
-  return files.concat(['app.js', 'lab.js', path.join('content', 'tailwind.js'), path.join('content', 'learn.js'), path.join('data', 'product-registry.json')])
+  return files.concat(['app.js', 'lab.js', path.join('content', 'tailwind.js'), path.join('content', 'learn.js'), path.join('content', 'prompts.js'), path.join('data', 'product-registry.json')])
     .filter(function (f) { return fs.existsSync(path.join(root, f)); });
 }
 function fingerprint(root) {
@@ -81,6 +90,10 @@ function buildKnowledge(rootDirectory) {
   loadProducts(root).forEach(function (p) {
     docs.push({ id: 'product:' + p.id, kind: 'product', title: p.name, summary: p.purpose + ' Status: ' + p.status + '.', body: (p.surfaces || []).join(', '), href: p.route ? p.route.replace(/\/:.*$/, '') : '', status: p.status });
   });
+  const prompts = loadPrompts(root).map(function (p) { return Object.assign({ status: 'published' }, p, { href: '#prompts/' + p.id, hash: hash(p.prompt) }); });
+  prompts.forEach(function (p) {
+    docs.push({ id: 'prompt:' + p.id, kind: 'prompt', title: p.title, summary: p.summary, body: [p.category, p.use, (p.tags || []).join(' '), p.prompt].join(' '), href: p.href });
+  });
   PAGES.forEach(function (p) { docs.push({ id: 'page:' + p.href, kind: 'page', title: p.title, summary: p.summary, body: p.keywords || '', href: p.href }); });
 
   const stats = {
@@ -91,10 +104,12 @@ function buildKnowledge(rootDirectory) {
     withTailwind: components.filter(function (c) { return c.frameworks.indexOf('tailwind') !== -1; }).length,
     withJavaScript: components.filter(function (c) { return c.size.js > 0; }).length,
     lessons: docs.filter(function (d) { return d.kind === 'lesson'; }).length,
+    prompts: prompts.length,
     frameworks: ['html', 'react', 'tsx', 'next', 'tailwind', 'systeme'].map(function (f) { return { id: f, count: components.filter(function (c) { return c.frameworks.indexOf(f) !== -1; }).length }; })
   };
-  const k = { builtAt: new Date().toISOString(), components: components, byId: {}, categories: categories, docs: docs, stats: stats, sources: sources };
+  const k = { builtAt: new Date().toISOString(), components: components, byId: {}, categories: categories, docs: docs, stats: stats, sources: sources, prompts: prompts, promptById: {} };
   components.forEach(function (c) { k.byId[c.id] = c; });
+  prompts.forEach(function (p) { k.promptById[p.id] = p; });
   k.componentIndex = Search.indexComponents(components, sources);
   k.docIndex = Search.indexDocs(docs);
   return k;

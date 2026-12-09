@@ -5,6 +5,7 @@
    Arguments from the model are validated against each tool's schema before anything runs. */
 'use strict';
 const Search = require('../knowledge/search.js');
+const Prompts = require('../../core/prompts.js');
 
 const FRAMEWORKS = ['html', 'react', 'tsx', 'next', 'tailwind', 'systeme'];
 const MAX_SOURCE = 12000;
@@ -86,12 +87,51 @@ const TOOLS = [
   {
     name: 'searchDocumentation',
     description: 'Search Codely lessons, product descriptions and page guide. Use for "how do I", "where is", and setup questions.',
-    parameters: { type: 'object', properties: { query: { type: 'string', maxLength: 200 }, kind: { type: 'string', enum: ['lesson', 'product', 'page'] } }, required: ['query'] },
+    parameters: { type: 'object', properties: { query: { type: 'string', maxLength: 200 }, kind: { type: 'string', enum: ['lesson', 'product', 'page', 'prompt'] } }, required: ['query'] },
     run: function (k, a) {
       return { results: Search.searchDocs(k, a.query, { kind: a.kind, limit: 4 }).map(function (h) { const d = h.doc; return { title: d.title, kind: d.kind, summary: d.summary, excerpt: d.body.slice(0, 600), href: d.href }; }) };
     }
+  },
+  {
+    name: 'searchPrompts',
+    description: 'Search Codely Prompts, the reviewed library of reusable AI prompts (component building, pages, copywriting, design, code review, images). Use before recommending or writing a prompt.',
+    parameters: { type: 'object', properties: {
+      query: { type: 'string', maxLength: 200, description: 'What the prompt should help with.' },
+      category: { type: 'string', maxLength: 60, description: 'Optional category, e.g. Components, Design, Copywriting.' },
+      limit: { type: 'integer', minimum: 1, maximum: 8 }
+    }, required: ['query'] },
+    run: function (k, a) {
+      const hits = Search.searchDocs(k, a.query, { kind: 'prompt', limit: 10 }).map(function (h) { return k.promptById[h.doc.id.slice(7)]; })
+        .filter(function (p) { return p && (!a.category || p.category.toLowerCase() === String(a.category).toLowerCase()); }).slice(0, a.limit || 5);
+      return { total: hits.length, results: hits.map(promptCard), categories: uniq(k.prompts.map(function (p) { return p.category; })) };
+    }
+  },
+  {
+    name: 'getPromptDetails',
+    description: 'Get one Codely prompt in full: its text with {{variables}}, the variables to fill, and related components.',
+    parameters: { type: 'object', properties: { id: { type: 'string', maxLength: 80 } }, required: ['id'] },
+    run: function (k, a) {
+      const p = k.promptById[a.id]; if (!p) return promptNotFound(a.id);
+      return Object.assign(promptCard(p), { prompt: p.prompt, variables: p.variables, related: (p.related || []).filter(function (id) { return k.byId[id]; }).map(function (id) { return card(k.byId[id]); }) });
+    }
+  },
+  {
+    name: 'customizePrompt',
+    description: 'Fill a Codely prompt\'s variables with the user\'s details and return the ready-to-use text. Variables left empty show their example in [brackets].',
+    parameters: { type: 'object', properties: {
+      id: { type: 'string', maxLength: 80 },
+      values: { type: 'string', maxLength: 2000, description: 'Variable values as "key=value; key=value", using the keys from getPromptDetails.' }
+    }, required: ['id', 'values'] },
+    run: function (k, a) {
+      const p = k.promptById[a.id]; if (!p) return promptNotFound(a.id);
+      const out = Prompts.fill(p, Prompts.parseValues(a.values));
+      return { id: p.id, title: p.title, text: out.text, unfilled: out.missing, ignoredKeys: out.unknown, href: p.href, note: 'Adapted from Codely Prompts. The original prompt is unchanged.' };
+    }
   }
 ];
+function promptCard(p) { return { id: p.id, title: p.title, category: p.category, use: p.use, summary: p.summary, tags: (p.tags || []).slice(0, 6), variables: (p.variables || []).map(function (v) { return v.key; }), href: p.href }; }
+function promptNotFound(id) { return { error: 'No Codely prompt has the id "' + id + '". Use searchPrompts to find real ids.' }; }
+function uniq(list) { return list.filter(function (x, i) { return list.indexOf(x) === i; }); }
 const BY_NAME = {}; TOOLS.forEach(function (t) { BY_NAME[t.name] = t; });
 
 /* Minimal JSON-schema check for tool arguments (types, enums, bounds, required, no extra keys). */

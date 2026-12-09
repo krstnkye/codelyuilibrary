@@ -583,3 +583,7 @@ html[data-motion=reduce] .cx-auth-shy,html[data-motion=reduced] .cx-auth-shy{ani
 @keyframes cxWaveBody{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){.cx-wave-arm,.cx-wave-spark,.cx-wave-body{animation:none}}
 html[data-motion=reduce] .cx-auth-wave *,html[data-motion=reduced] .cx-auth-wave *{animation:none!important}
+
+/* Codely Prompts */
+.cx-pr-form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:8px}
+.cx-pr-out{white-space:pre-wrap;word-break:break-word;padding:16px;border-radius:var(--radius-sm);border:1px solid var(--c-border);background:var(--c-bg-2);color:var(--c-text);font:13.5px/1.6 var(--font-mono,ui-monospace,monospace);margin:0 0 12px}

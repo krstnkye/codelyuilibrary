@@ -47,7 +47,8 @@ function detect(text) {
   MODES.forEach(function (m) {
     let s = 0;
     m.keywords.forEach(function (k) { if (t.indexOf(k) !== -1) s += k.length > 6 ? 2 : 1; });
-    if (hasCode && (m.id === 'debugger' || m.id === 'reviewer')) s += 1;
+    if (hasCode && m.id === 'debugger' && s > 0) s += 2;
+    else if (hasCode && m.id === 'reviewer' && s > 0) s += 1;
     if (s > bestScore) { best = m; bestScore = s; }
   });
   if (!best) best = hasCode ? BY_ID.developer : BY_ID.guide;

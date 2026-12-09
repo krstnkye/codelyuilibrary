@@ -427,6 +427,16 @@ if (command === "audit") {
     process.exitCode = 1;
   } else {
     exportRegistry(result);
+    /* Publishing hook: every successful export also syncs Codely Knowledge Core, so Codely AI
+       learns about published components right away. Drafts in factory/drafts are never ingested.
+       Skip with --no-knowledge-sync. */
+    if (process.argv.indexOf("--no-knowledge-sync") === -1) {
+      const sync = require("child_process").spawnSync(process.execPath, [path.join(__dirname, "knowledge-sync.js")], { stdio: "inherit" });
+      if (sync.status !== 0) {
+        console.error("Knowledge sync failed: Codely AI still uses the previous knowledge index. Fix the errors above and run npm run knowledge:sync.");
+        process.exitCode = 1;
+      }
+    }
   }
 } else if (command === "scaffold") {
   scaffold();

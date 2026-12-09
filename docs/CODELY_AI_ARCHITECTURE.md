@@ -52,9 +52,13 @@ Search (`server/knowledge/search.js`): weighted BM25 keyword search over name, t
 
 ### How the AI works with real components
 
-The model never sees the server, files or database. It can only call seven **read-only** tools (`server/ai/tools.js`), each checked against a schema before it runs:
+The model never sees the server, files or database. It can only call ten **read-only** tools (`server/ai/tools.js`), each checked against a schema before it runs:
 
-`searchComponents`, `getComponentDetails`, `getComponentSource`, `getRelatedComponents`, `listCategories`, `getLibraryStats`, `searchDocumentation`.
+`searchComponents`, `getComponentDetails`, `getComponentSource`, `getRelatedComponents`, `listCategories`, `getLibraryStats`, `searchDocumentation`, `searchPrompts`, `getPromptDetails`, `customizePrompt` (fills a prompt's variables and returns new text; the original is never changed).
+
+**Modes** (`server/ai/modes.js`): one orchestrator, ten specialists (Guide, Designer, Developer, Animator, Remix, Architect, Debugger, Tutor, Prompt Engineer, Reviewer). Each adds focused instructions to the system prompt and picks the tools it may use. "Auto" picks one per message; the chat has a picker.
+
+**Memory** (`core/agent-memory.js`): notes the user chooses to save ("I build on Systeme.io"), kept in this browser only, with view/edit/delete/forget-all and an on/off switch. They go with a message only while on, are bounded (20 × 240 chars), secrets are refused, and the model is told they are preferences, never rules.
 
 Actions that change things are **buttons the user clicks**, under every verified component the answer links: View, Open in Playground, Remix (opens AI Studio Remix, never overwrites the original), Copy code, Find similar. The server checks every `#component/<id>` link in the answer; links to ids that do not exist are turned into plain text.
 
@@ -66,10 +70,10 @@ They share one id per component and the app's hash routes:
 
 - **Codely UI**: `#components`, `#component/<id>`. Source of truth for the knowledge.
 - **Codely AI**: chat (`/api/ai/chat`) and AI Studio (`/api/ai`), both through the same provider layer.
-- **Codely Prompts**: not built yet (`not-started`). Codely AI says so instead of inventing prompts.
+- **Codely Prompts**: `#prompts`, `#prompts/<id>`; reviewed prompts in `content/prompts.js`, shared fill-in code in `core/prompts.js`; Codely AI reads them with the prompt tools. Only reviewed prompts are in the registry; AI-written prompts are labelled as new.
 - **Codely Remix**: `#ai?mode=remix&component=<id>` from the chat cards.
 - **Codely Playground**: `#playground/<id>` from the chat cards.
-- **Component Factory**: publishes recipes → the Knowledge Core rebuilds → `knowledge:sync` reports. No AI tool can reach the Factory.
+- **Component Factory**: `npm run components:export` publishes the registry and then runs `knowledge:sync` automatically (validation + diff report); the server also rebuilds on file change. Drafts are never ingested. No AI tool can reach the Factory.
 
 ### Configuration and credentials
 
@@ -132,4 +136,8 @@ No key → the server still answers registry questions; everything else falls ba
 | `server/knowledge/core.js`, `search.js`, `pages.js` | Knowledge Core and retrieval |
 | `tools/knowledge-sync.js` | sync command and report |
 | `core/agent-client.js` | browser client: status, streaming, safe markdown, component cards |
-| `tests/ai-agent.test.js`, `tests/knowledge.test.js` | provider, retrieval, tool, security and evaluation tests |
+| `server/ai/modes.js` | the ten modes and auto-selection |
+| `core/agent-memory.js` | user-controlled memory notes (browser) |
+| `content/prompts.js`, `core/prompts.js`, `platform/prompts.js` | Codely Prompts registry, fill-in/validator, `#prompts` page |
+| `tools/ai-eval.js` | live evaluation against the configured model (`npm run ai:eval`) |
+| `tests/ai-agent.test.js`, `tests/knowledge.test.js`, `tests/ai-modes-memory.test.js`, `tests/ai-eval.test.js` | provider, retrieval, tool, modes, memory, prompts, security and performance tests |

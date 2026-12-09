@@ -23,9 +23,9 @@
       "id": "prompts",
       "name": "Codely Prompts",
       "purpose": "Discover, adapt, save, and export original creative instructions.",
-      "status": "not-started",
-      "route": null,
-      "surfaces": [],
+      "status": "in-progress",
+      "route": "#prompts",
+      "surfaces": ["prompt library", "prompt detail with fill-in and copy", "Codely AI prompt tools"],
       "dependsOn": ["prompt-registry"]
     },
     {

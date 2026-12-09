@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "syncedAt": "2026-12-09T10:46:31.831Z",
+ "syncedAt": "2026-12-09T11:31:45.118Z",
  "stats": {
   "components": 634,
   "categories": 57,
@@ -9,6 +9,7 @@
   "withTailwind": 26,
   "withJavaScript": 335,
   "lessons": 11,
+  "prompts": 16,
   "frameworks": [
    {
     "id": "html",
@@ -14146,6 +14147,120 @@
    "status": "published"
   }
  ],
+ "prompts": [
+  {
+   "id": "ui-component-from-brief",
+   "title": "Build one UI component from a short brief",
+   "category": "Components",
+   "hash": "3c72af95fedf5e0f",
+   "status": "published"
+  },
+  {
+   "id": "landing-page-outline",
+   "title": "Plan a landing page section by section",
+   "category": "Pages",
+   "hash": "810800f43d0bfcc8",
+   "status": "published"
+  },
+  {
+   "id": "restyle-existing-component",
+   "title": "Restyle a component without breaking it",
+   "category": "Components",
+   "hash": "0a351cbc9ede43de",
+   "status": "published"
+  },
+  {
+   "id": "fix-broken-code",
+   "title": "Find and fix what is broken",
+   "category": "Code review",
+   "hash": "a9000ad178e0bfe6",
+   "status": "published"
+  },
+  {
+   "id": "accessibility-review",
+   "title": "Accessibility review with priorities",
+   "category": "Code review",
+   "hash": "c48fdc6afd31e37f",
+   "status": "published"
+  },
+  {
+   "id": "convert-to-react",
+   "title": "Convert HTML/CSS/JS to a React component",
+   "category": "Code conversion",
+   "hash": "46e1db6e8b624940",
+   "status": "published"
+  },
+  {
+   "id": "tailwind-version",
+   "title": "Rewrite a component with Tailwind CSS",
+   "category": "Code conversion",
+   "hash": "bff7f9a460e51e84",
+   "status": "published"
+  },
+  {
+   "id": "color-palette",
+   "title": "Create an accessible colour palette",
+   "category": "Design",
+   "hash": "3095e4cccee9562a",
+   "status": "published"
+  },
+  {
+   "id": "font-pairing",
+   "title": "Pick a font pairing and type scale",
+   "category": "Design",
+   "hash": "f91cde1b524b76c6",
+   "status": "published"
+  },
+  {
+   "id": "microcopy-buttons",
+   "title": "Write clear button and form microcopy",
+   "category": "Copywriting",
+   "hash": "763ce0f8aa507b43",
+   "status": "published"
+  },
+  {
+   "id": "hero-headlines",
+   "title": "Hero headline options",
+   "category": "Copywriting",
+   "hash": "7991cc9d42720a3e",
+   "status": "published"
+  },
+  {
+   "id": "animation-concept",
+   "title": "Design a tasteful UI animation",
+   "category": "Motion",
+   "hash": "cf1ab4dc9fe8de7a",
+   "status": "published"
+  },
+  {
+   "id": "systeme-section",
+   "title": "Make a section that works in Systeme.io",
+   "category": "Platforms",
+   "hash": "8761e596689b5f66",
+   "status": "published"
+  },
+  {
+   "id": "wordpress-block",
+   "title": "Make a WordPress-safe custom HTML block",
+   "category": "Platforms",
+   "hash": "35a6a534adf656df",
+   "status": "published"
+  },
+  {
+   "id": "product-mockup-image",
+   "title": "Describe a clean product mockup image",
+   "category": "Images",
+   "hash": "97dd15701e7006b6",
+   "status": "published"
+  },
+  {
+   "id": "review-my-page",
+   "title": "Get an honest review of a page design",
+   "category": "Design",
+   "hash": "3fc1a61be4bd5f50",
+   "status": "published"
+  }
+ ],
  "docs": [
   {
    "id": "lesson:paste-into-a-page-builder",
@@ -14229,7 +14344,7 @@
    "id": "product:prompts",
    "kind": "product",
    "title": "Codely Prompts",
-   "href": ""
+   "href": "#prompts"
   },
   {
    "id": "product:remix",
@@ -14248,6 +14363,102 @@
    "kind": "product",
    "title": "Codely Component Factory",
    "href": ""
+  },
+  {
+   "id": "prompt:ui-component-from-brief",
+   "kind": "prompt",
+   "title": "Build one UI component from a short brief",
+   "href": "#prompts/ui-component-from-brief"
+  },
+  {
+   "id": "prompt:landing-page-outline",
+   "kind": "prompt",
+   "title": "Plan a landing page section by section",
+   "href": "#prompts/landing-page-outline"
+  },
+  {
+   "id": "prompt:restyle-existing-component",
+   "kind": "prompt",
+   "title": "Restyle a component without breaking it",
+   "href": "#prompts/restyle-existing-component"
+  },
+  {
+   "id": "prompt:fix-broken-code",
+   "kind": "prompt",
+   "title": "Find and fix what is broken",
+   "href": "#prompts/fix-broken-code"
+  },
+  {
+   "id": "prompt:accessibility-review",
+   "kind": "prompt",
+   "title": "Accessibility review with priorities",
+   "href": "#prompts/accessibility-review"
+  },
+  {
+   "id": "prompt:convert-to-react",
+   "kind": "prompt",
+   "title": "Convert HTML/CSS/JS to a React component",
+   "href": "#prompts/convert-to-react"
+  },
+  {
+   "id": "prompt:tailwind-version",
+   "kind": "prompt",
+   "title": "Rewrite a component with Tailwind CSS",
+   "href": "#prompts/tailwind-version"
+  },
+  {
+   "id": "prompt:color-palette",
+   "kind": "prompt",
+   "title": "Create an accessible colour palette",
+   "href": "#prompts/color-palette"
+  },
+  {
+   "id": "prompt:font-pairing",
+   "kind": "prompt",
+   "title": "Pick a font pairing and type scale",
+   "href": "#prompts/font-pairing"
+  },
+  {
+   "id": "prompt:microcopy-buttons",
+   "kind": "prompt",
+   "title": "Write clear button and form microcopy",
+   "href": "#prompts/microcopy-buttons"
+  },
+  {
+   "id": "prompt:hero-headlines",
+   "kind": "prompt",
+   "title": "Hero headline options",
+   "href": "#prompts/hero-headlines"
+  },
+  {
+   "id": "prompt:animation-concept",
+   "kind": "prompt",
+   "title": "Design a tasteful UI animation",
+   "href": "#prompts/animation-concept"
+  },
+  {
+   "id": "prompt:systeme-section",
+   "kind": "prompt",
+   "title": "Make a section that works in Systeme.io",
+   "href": "#prompts/systeme-section"
+  },
+  {
+   "id": "prompt:wordpress-block",
+   "kind": "prompt",
+   "title": "Make a WordPress-safe custom HTML block",
+   "href": "#prompts/wordpress-block"
+  },
+  {
+   "id": "prompt:product-mockup-image",
+   "kind": "prompt",
+   "title": "Describe a clean product mockup image",
+   "href": "#prompts/product-mockup-image"
+  },
+  {
+   "id": "prompt:review-my-page",
+   "kind": "prompt",
+   "title": "Get an honest review of a page design",
+   "href": "#prompts/review-my-page"
   },
   {
    "id": "page:#home",

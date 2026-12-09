@@ -308,6 +308,7 @@ function buildSidebar(){
   h+='<a href="#playground" class="nl" data-v="playground">'+navIcon('play','v')+'Playground</a>';
   h+='<a href="#ai" class="nl" data-v="ai">'+navIcon('finder')+'AI Studio</a>';
   h+='<a href="#a11y" class="nl" data-v="a11y">'+navIcon('check','v')+'Accessibility Check</a>';
+  h+='<a href="#prompts" class="nl" data-v="prompts">'+navIcon('doc','v')+'Prompts</a>';
   h+='<a href="#learn" class="nl" data-v="learn">'+navIcon('lib')+'Learn</a>';
   h+='<h6>WORKSPACE</h6>';
   h+='<a href="#dashboard" class="nl" data-v="dashboard">'+navIcon('home','v')+'Dashboard</a>';
@@ -1305,6 +1306,8 @@ $('#d-fav').addEventListener('click',function(){
 /* chat */
 $('#ask-btn').onclick=openChat;
 $('#fab').onclick=openChat;
+/* small public hook so other pages (Prompts) can open the chat in a mode and send a message */
+window.CodelyChat={open:openChat,ask:function(msg,mode){openChat();var sel=$('#chat-mode');if(mode&&sel)CodelyAgent.status().then(function(s){if(s.connected&&sel.querySelector('option[value="'+mode+'"]'))sel.value=mode;chatSend(msg)});else chatSend(msg)}};
 $('#chat-close').onclick=closeChat;
 $('#chat-new').onclick=function(){if(agentCtrl)agentCtrl.abort();chatHistory=[];lastRecipe=null;chatWelcome()};
 /* links and copy buttons inside AI answers */
