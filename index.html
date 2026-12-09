@@ -146,6 +146,11 @@
   </div>
   <div class="chb" id="chb"></div>
   <div class="chf">
+    <div class="chat-tools" id="chat-tools" hidden>
+      <label class="chat-mode"><span>Mode</span><select id="chat-mode" aria-label="Codely AI mode"><option value="auto">Auto (picks for each message)</option></select></label>
+      <button type="button" class="btn sm ghost" id="chat-mem-btn" aria-expanded="false" aria-controls="chat-mem">Memory</button>
+    </div>
+    <div class="chat-mem" id="chat-mem" hidden></div>
     <div class="chin">
       <textarea id="chin" rows="1" placeholder="Ask me anything about code..."></textarea>
       <button id="ch-send" aria-label="Send"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3.1 17.6l1.5-6.6H10a1 1 0 0 0 0-2H4.6L3.1 2.4a.6.6 0 0 1 .8-.7l14.5 7a.6.6 0 0 1 0 1.1l-14.5 7a.6.6 0 0 1-.8-.7z"/></svg></button>
@@ -188,6 +193,7 @@
 <script src="core/customize.js"></script>
 <script src="core/ai.js"></script>
 <script src="core/agent-client.js"></script>
+<script src="core/agent-memory.js"></script>
 <!-- platform views -->
 <script src="content/learn.js"></script>
 <script src="platform/shell.js"></script>

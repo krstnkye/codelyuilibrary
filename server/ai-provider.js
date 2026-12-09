@@ -9,6 +9,7 @@
 const path = require('path');
 const CodelyAI = require(path.join(__dirname, '..', 'core', 'ai.js'));
 const Agent = require(path.join(__dirname, 'ai', 'agent.js'));
+const Modes = require(path.join(__dirname, 'ai', 'modes.js'));
 const { createKnowledge } = require(path.join(__dirname, 'knowledge', 'core.js'));
 
 const { selectAdapter } = require(path.join(__dirname, 'ai', 'index.js'));
@@ -106,7 +107,7 @@ function createProvider(opts) {
     knowledge: knowledge,
     status: function () {
       const u = today();
-      const base = { usage: { day: u.day, requests: u.requests, dailyLimit: dailyCap, inputTokens: u.inputTokens, outputTokens: u.outputTokens, instantAnswers: u.instant } };
+      const base = { modes: Modes.list(), usage: { day: u.day, requests: u.requests, dailyLimit: dailyCap, inputTokens: u.inputTokens, outputTokens: u.outputTokens, instantAnswers: u.instant } };
       if (adapter) return Object.assign({ configured: true, provider: adapter.name, providerId: adapter.id, model: adapter.model, features: { studio: true, chat: true, stream: true, tools: true, knowledge: true } }, base);
       return Object.assign({ configured: false, reason: picked.reason, features: { chat: false, instant: true, knowledge: true } }, base);
     },

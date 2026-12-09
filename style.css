@@ -349,3 +349,16 @@ textarea.code{flex:1;width:100%;min-height:200px;padding:14px;border:0;backgroun
 .msg.b .agent-card p{margin:4px 0 8px;font-size:12px;color:var(--mute)}
 .msg.b .agent-card-a{display:flex;flex-wrap:wrap;gap:6px}
 .msg.b .agent-card-a .btn{font-size:11px;padding:4px 8px;text-decoration:none}
+
+/* Codely AI: mode picker and memory panel */
+.chat-tools{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.chat-tools[hidden],.chat-mem[hidden]{display:none}
+.chat-mode{display:flex;align-items:center;gap:6px;flex:1;min-width:0;font-size:12px;color:var(--mute)}
+.chat-mode select{flex:1;min-width:0;font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.chat-mem{margin-bottom:8px;padding:10px;border-radius:12px;border:1px solid var(--line2);background:var(--card);max-height:260px;overflow:auto;font-size:13px}
+.chat-mem-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chat-mem-on{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mute)}
+.chat-mem .mini-note{margin:6px 0}
+.chat-mem-add,.chat-mem-list li{display:flex;gap:6px;align-items:center}
+.chat-mem-add input,.chat-mem-list input{flex:1;min-width:0;font-size:12.5px;padding:6px 8px;border-radius:8px;border:1px solid var(--line2);background:var(--bg,transparent);color:var(--ink)}
+.chat-mem-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}

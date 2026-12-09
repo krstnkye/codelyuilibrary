@@ -25,7 +25,7 @@
       .then(function (r) { return r.ok ? r.json() : { configured: false }; })
       .then(function (s) {
         var server = !!(s && s.usage);
-        return s && s.configured && (!s.features || s.features.chat) ? { connected: true, server: true, provider: s.provider, model: s.model } : { connected: false, server: server, instant: !!(s && s.features && s.features.instant), reason: s && s.reason };
+        return s && s.configured && (!s.features || s.features.chat) ? { connected: true, server: true, provider: s.provider, model: s.model, modes: s.modes || [] } : { connected: false, server: server, instant: !!(s && s.features && s.features.instant), reason: s && s.reason };
       })
       .catch(function () { return { connected: false, server: false, reason: 'No AI server is running.' }; });
     return statusP;
@@ -50,7 +50,7 @@
   /* stream(messages, ctx, {onDelta, signal}) -> Promise<{text, refused, truncated, provider}> */
   function stream(messages, ctx, opts) {
     opts = opts || {};
-    return fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'text/event-stream' }, body: JSON.stringify({ messages: messages, context: ctx || {} }), signal: opts.signal })
+    return fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'text/event-stream' }, body: JSON.stringify({ messages: messages, context: ctx || {}, mode: opts.mode || 'auto', memory: opts.memory || [] }), signal: opts.signal })
       .then(function (r) {
         var type = r.headers.get('content-type') || '';
         if (!r.ok || type.indexOf('text/event-stream') === -1) {
@@ -63,6 +63,7 @@
           var j; try { j = JSON.parse(data); } catch (e) { return; }
           if (j.t === 'delta' && typeof j.text === 'string') { full += j.text; if (opts.onDelta) opts.onDelta(j.text, full); }
           else if (j.t === 'tool') { if (opts.onTool) opts.onTool(j); }
+          else if (j.t === 'mode') { if (opts.onMode) opts.onMode(j); }
           else if (j.t === 'sources') { sources = { components: j.components || [], invalid: j.invalid || [] }; }
           else if (j.t === 'done') done = j;
           else if (j.t === 'error') err = new Error(j.error || 'The AI stopped with an error.');
@@ -75,7 +76,7 @@
             if (!x.done) return pump();
             if (buf.trim()) handle(buf);
             if (err) { err.partial = full; throw err; }
-            return { text: stripInvalid(full, sources.invalid), sources: sources.components, refused: !!(done && done.refused), truncated: !!(done && done.truncated), instant: !!(done && done.instant), usage: done && done.usage, provider: done && done.provider };
+            return { text: stripInvalid(full, sources.invalid), sources: sources.components, refused: !!(done && done.refused), truncated: !!(done && done.truncated), instant: !!(done && done.instant), usage: done && done.usage, provider: done && done.provider, mode: done && done.mode };
           });
         }
         return pump();

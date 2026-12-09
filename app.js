@@ -974,8 +974,33 @@ function chatStatusLabel(){
     lv.innerHTML='<i></i>'+(s.connected?'AI agent · '+esc(s.provider||'connected'):'Local helper · no AI connected');
     lv.title=s.connected?(s.model||''):(s.reason||'');
     lv.classList.toggle('ai-on',!!s.connected);
+    /* modes and memory only matter when a model answers */
+    var tools=$('#chat-tools');if(tools)tools.hidden=!s.connected;
+    var sel=$('#chat-mode');
+    if(sel&&s.modes&&s.modes.length&&sel.options.length<2)s.modes.forEach(function(m){var o=document.createElement('option');o.value=m.id;o.textContent=m.name.replace(/^Codely /,'')+' · '+m.short;sel.appendChild(o)});
+    if(!s.connected){var mp=$('#chat-mem');if(mp)mp.hidden=true}
   });
 }
+/* Codely AI memory: notes the user saves on this device; sent only while switched on */
+var agentMem=window.CodelyMemory?CodelyMemory.createMemory():null;
+function memRender(){
+  var p=$('#chat-mem');if(!p||!agentMem)return;
+  var notes=agentMem.list();
+  p.innerHTML='<div class="chat-mem-head"><strong>What Codely AI remembers</strong><label class="chat-mem-on"><input type="checkbox" data-mem-on'+(agentMem.enabled()?' checked':'')+'> Use in chats</label></div>'
+    +'<p class="mini-note">Saved only in this browser. Notes are sent with your messages while "Use in chats" is on. Never save passwords or keys.</p>'
+    +'<form class="chat-mem-add" data-mem-add><input type="text" maxlength="240" placeholder="e.g. I build my pages on Systeme.io" aria-label="New memory note"><button type="submit" class="btn sm">Remember</button></form>'
+    +(notes.length?'<ul class="chat-mem-list">'+notes.map(function(n){return '<li data-mem-id="'+esc(n.id)+'"><input type="text" maxlength="240" value="'+esc(n.text)+'" aria-label="Memory note"><button type="button" class="btn sm ghost" data-mem-save>Save</button><button type="button" class="btn sm ghost" data-mem-del aria-label="Delete this note">Delete</button></li>'}).join('')+'</ul><button type="button" class="btn sm ghost" data-mem-clear>Forget everything</button>':'<p class="mini-note">Nothing saved yet.</p>');
+}
+function memTry(fn){try{fn();memRender();return true}catch(e){toast(e.message||'Could not save that');return false}}
+$('#chat-mem-btn').onclick=function(){var p=$('#chat-mem'),open=p.hidden;p.hidden=!open;this.setAttribute('aria-expanded',String(open));if(open){memRender();var i=p.querySelector('.chat-mem-add input');if(i)i.focus()}};
+$('#chat-mem').addEventListener('submit',function(e){var f=e.target.closest('[data-mem-add]');if(!f)return;e.preventDefault();var i=f.querySelector('input');if(memTry(function(){agentMem.add(i.value)}))toast('Codely AI will remember that')});
+$('#chat-mem').addEventListener('change',function(e){if(e.target.matches('[data-mem-on]'))agentMem.setEnabled(e.target.checked)});
+$('#chat-mem').addEventListener('click',function(e){
+  var li=e.target.closest('[data-mem-id]'),id=li&&li.getAttribute('data-mem-id');
+  if(e.target.closest('[data-mem-save]'))memTry(function(){agentMem.update(id,li.querySelector('input').value)});
+  else if(e.target.closest('[data-mem-del]'))memTry(function(){agentMem.remove(id)});
+  else if(e.target.closest('[data-mem-clear]')&&confirm('Forget every memory note on this device?'))memTry(function(){agentMem.clear()});
+});
 function agentHistory(){
   /* only real conversation turns; HTML from the local helper is reduced to text */
   return chatHistory.filter(function(m){return m.t&&(m.r==='u'||m.ai)}).slice(-12).map(function(m){
@@ -992,6 +1017,8 @@ function agentSend(msg,chb){
   if(agentCtrl)agentCtrl.abort();
   var ctrl=agentCtrl=typeof AbortController!=='undefined'?new AbortController():null;
   var ctx={page:(location.hash||'#home').split('?')[0],platform:currentPf&&currentPf!=='generic'&&PF_MAP[currentPf]?PF_MAP[currentPf].n:''};
+  var onComp=/^#(component|playground|remix)\/([\w-]+)/.exec(location.hash||'');if(onComp)ctx.component=onComp[2];
+  var modeName='';
   if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-thinking',{});
   var stuck=true,raf=0,latest='';
   function paint(){raf=0;body.innerHTML=CodelyAgent.markdown(latest);st.textContent=/```[^`]*$/.test(latest)?'Writing code…':'Answering…';if(stuck)chb.scrollTop=chb.scrollHeight}
@@ -999,11 +1026,13 @@ function agentSend(msg,chb){
     if(raf)cancelAnimationFrame(raf);
     statusBar.remove();
     body.innerHTML=CodelyAgent.markdown(text)+(out&&out.sources?CodelyAgent.cards(out.sources):'');
-    if(out&&!out.instant&&out.provider)body.insertAdjacentHTML('beforeend','<p class="mini-note">Codely AI · '+esc(out.provider)+(out.sources&&out.sources.length?' · '+out.sources.length+' verified Codely component'+(out.sources.length>1?'s':''):'')+'</p>');
+    if(out&&!out.instant&&out.provider)body.insertAdjacentHTML('beforeend','<p class="mini-note">Codely AI · '+esc(out.provider)+(modeName?' · '+esc(modeName):'')+(out.sources&&out.sources.length?' · '+out.sources.length+' verified Codely component'+(out.sources.length>1?'s':''):'')+'</p>');
     chatHistory.push({r:'b',t:body.innerHTML,md:text,ai:true});
     if(stuck)chb.scrollTop=chb.scrollHeight;
   }
-  return CodelyAgent.stream(agentHistory(),ctx,{signal:ctrl&&ctrl.signal,
+  var modeSel=$('#chat-mode');
+  return CodelyAgent.stream(agentHistory(),ctx,{signal:ctrl&&ctrl.signal,mode:modeSel?modeSel.value:'auto',memory:agentMem?agentMem.forChat():[],
+    onMode:function(ev){modeName=ev.name||'';st.textContent=modeName+(ev.auto?' (auto)':'')+' · thinking…'},
     onTool:function(ev){st.textContent=(ev.label||'Using a Codely tool')+'…';if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-thinking',{})},
     onDelta:function(d,full){latest=full;stuck=chb.scrollHeight-chb.scrollTop-chb.clientHeight<80;if(!raf)raf=requestAnimationFrame(paint)}})
     .then(function(out){
