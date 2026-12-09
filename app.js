@@ -367,6 +367,14 @@ function route(){
     else if(view==='playground'&&LAB.views.playground){
       labHandled=LAB.views.playground(app,CAPI,sub||null);
     }
+    else if(view==='remix'&&sub&&LAB.views.playground){
+      labHandled=LAB.views.playground(app,CAPI,sub,'remix');
+    }
+    else if(view==='component'&&sub&&LAB.views.explore){
+      LAB.views.explore(app,CAPI);labHandled=true;
+      history.replaceState(null,'',location.pathname+location.search+'#component/'+encodeURIComponent(sub));
+      ensureRecipe(sub).then(openDrawer).catch(function(){toast('Component not found')});
+    }
   }
 
   app.classList.toggle('lab-view',!!labHandled);
@@ -397,7 +405,7 @@ function route(){
 /* ===== BACK BAR (every inner page) ===== */
 var navDepth=0;
 window.addEventListener('hashchange',function(){navDepth++});
-var PARENT={category:['library','Code Library'],cat:['library','Code Library'],collection:['collections','Collections'],playground:['explore','Explorer']};
+var PARENT={category:['library','Code Library'],cat:['library','Code Library'],collection:['collections','Collections'],component:['explore','Explorer'],playground:['explore','Explorer'],remix:['explore','Explorer']};
 function addBackBar(app,view,sub){
   if(app.querySelector('.backbar'))return;
   var par=(sub&&PARENT[view])||['home','Home'];
@@ -438,7 +446,7 @@ function recipeCard(r){
     +'<div class="rbody"><div class="rmeta"><span class="tag type-label">'+typeLabel+'</span>'+tags.join('')+'</div>'
     +'<strong>'+esc(r.n)+'</strong>'
     +'<p style="font-size:13px;color:var(--mute);margin:4px 0 0">'+esc(r.d)+'</p>'
-    +'<div class="rcompat"><svg viewBox="0 0 12 12" fill="none" stroke="var(--acc)" stroke-width="1.2"><circle cx="6" cy="6" r="5"/><path d="M4 6l1.5 1.5L8 5"/></svg><span>Works on All Platforms</span></div></div>'
+    +'<div class="rcompat"><svg viewBox="0 0 12 12" fill="none" stroke="var(--acc)" stroke-width="1.2"><circle cx="6" cy="6" r="5"/><path d="M4 6l1.5 1.5L8 5"/></svg><span>Portable HTML/CSS/JS</span></div></div>'
     +'<div class="rfoot"><button class="star'+(isFav?' on':'')+'" title="Save" data-fav="'+esc(id)+'"><svg viewBox="0 0 16 16" fill="'+(isFav?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.3"><polygon points="8,1.5 9.9,5.5 14.3,6 11.1,9 11.9,13.5 8,11.3 4.1,13.5 4.9,9 1.7,6 6.1,5.5"/></svg></button>'
     +'<button class="btn sm pri works" data-open="'+esc(id)+'"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 2h7v10H5"/><path d="M2 4h7v10H2z" fill="currentColor" opacity=".15"/></svg>Use This Code</button></div></div>';
   return d;
@@ -861,6 +869,9 @@ function closeDrawer(){
   $('#drawer').classList.remove('on');
   document.body.style.overflow='';
   drawerRecipe=null;
+  if(location.hash.indexOf('#component/')===0){
+    history.replaceState(null,'',location.pathname+location.search+'#explore');
+  }
 }
 
 function updateDrawerPreview(){
@@ -891,7 +902,8 @@ function updateDrawerCode(){
     if(htmlCode)parts+='<div class="sep-block"><div class="sep-head"><strong>PASTE THIS HTML IN</strong><button class="btn sm ghost sep-copy" data-sep="html">Copy HTML</button></div><pre class="code sep-code">'+hl(htmlCode)+'</pre></div>';
     if(cssCode)parts+='<div class="sep-block"><div class="sep-head"><strong>PASTE THIS CSS IN</strong><button class="btn sm ghost sep-copy" data-sep="css">Copy CSS</button></div><pre class="code sep-code">'+hl(fmtCSS(cssCode))+'</pre></div>';
     if(jsCode)parts+='<div class="sep-block"><div class="sep-head"><strong>PASTE THIS JS IN</strong><button class="btn sm ghost sep-copy" data-sep="js">Copy JS</button></div><pre class="code sep-code">'+hl(fmtJS(jsCode))+'</pre></div>';
-    sep.innerHTML=parts+'<a href="#playground" class="btn sm ghost" style="margin-top:8px" onclick="closeDrawer()"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 2l7 5-7 5z"/></svg>Open in Playground</a>';
+    var recipeId=rid(drawerRecipe);
+    sep.innerHTML=parts+'<div class="row" style="margin-top:8px"><a href="#remix/'+esc(recipeId)+'" class="btn sm ghost" onclick="closeDrawer()">Remix component</a><a href="#playground/'+esc(recipeId)+'" class="btn sm ghost" onclick="closeDrawer()"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 2l7 5-7 5z"/></svg>Open in Playground</a></div>';
     $$('.sep-copy',sep).forEach(function(btn){
       btn.onclick=function(){
         var t=btn.getAttribute('data-sep');
@@ -925,10 +937,10 @@ function chatWelcome(){
   var chb=$('#chb');
   chb.innerHTML='<div class="welcome"><div class="spark mascot-spark"><img src="mascot.webp" alt="Codely mascot" width="64" height="90"></div>'
     +'<strong>Hi! Codely here!</strong>'
-    +'<p>Need help with code? Send it over. I can build, customize, troubleshoot, or show you exactly where your code goes.</p></div>'
+    +'<p>I can find components, explain setup, and guide you to Codely\'s local code tools. Generative AI is not connected yet.</p></div>'
     +'<div class="chips">'
     +'<button class="btn sm ghost" data-qa="fix">Fix my broken code</button>'
-    +'<button class="btn sm ghost" data-qa="build">Build something custom</button>'
+    +'<button class="btn sm ghost" data-qa="build">Find a component</button>'
     +'<button class="btn sm ghost" data-qa="customize">Customize my code</button>'
     +'<button class="btn sm ghost" data-qa="where">Where do I paste this?</button>'
     +'</div>';
@@ -1093,7 +1105,7 @@ document.addEventListener('click',function(e){
   /* quick action chips in chat */
   var qa=t.closest('[data-qa]');
   if(qa){
-    var qm={fix:'Fix my broken code',build:'Build something custom',customize:'Customize my code',where:'Where do I paste this?'};
+    var qm={fix:'Fix my broken code',build:'Find a component',customize:'Customize my code',where:'Where do I paste this?'};
     chatSend(qm[qa.getAttribute('data-qa')]||'');return;
   }
   /* platform chip in chat */
@@ -1147,6 +1159,18 @@ $('#d-copy').addEventListener('click',function(){
   var sel=(currentMode==='target')?$('#d-target').value.trim():'';
   var code=genCode(drawerRecipe,currentMode,sel,acc,brand.ink,currentTab);
   copyText(code);
+});
+
+$('#d-remix').addEventListener('click',function(){
+  if(!drawerRecipe)return;
+  var id=rid(drawerRecipe);
+  closeDrawer();
+  location.hash='remix/'+id;
+});
+
+$('#d-share').addEventListener('click',function(){
+  if(!drawerRecipe)return;
+  copyText(location.href.split('#')[0]+'#component/'+rid(drawerRecipe));
 });
 
 /* drawer fav */

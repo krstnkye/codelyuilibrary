@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codely.local/schemas/product.schema.json",
+  "title": "Codely product registry",
+  "type": "object",
+  "required": ["schemaVersion", "products"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "products": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "purpose", "status", "route", "surfaces", "dependsOn"],
+        "properties": {
+          "id": { "enum": ["ui", "ai", "prompts", "remix", "playground", "factory"] },
+          "name": { "type": "string", "minLength": 8 },
+          "purpose": { "type": "string", "minLength": 20 },
+          "status": { "enum": ["not-started", "in-progress", "functional", "validated", "blocked"] },
+          "route": { "type": ["string", "null"] },
+          "surfaces": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "dependsOn": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

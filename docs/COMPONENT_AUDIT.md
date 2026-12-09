@@ -9,11 +9,9 @@ The complete component-by-component inventory is available in:
 
 ## Feasibility assessment
 
-The 1,500–2,000 component vision is achievable, and the product can eventually support 5,000–10,000 components. The existing user interface does not need to be discarded, but the current data-loading architecture cannot scale to those totals unchanged.
+The 1,500–2,000 component vision is achievable, and the product can eventually support a larger configuration catalog. The existing user interface does not need to be discarded. The browser now starts from a metadata-only index and fetches full source by category, while the Explorer provides pagination, fuzzy ranking, faceted filters, and shareable state.
 
-At present, eight `recipes-*.js` files execute into one global array. The application eagerly downloads and parses every component definition. The classic library view can create a card for every recipe, although iframe previews are deferred with `IntersectionObserver`. Search is a linear name/description/category substring scan. Metadata is limited to short keys, category information is split across files, and framework buttons provide paste instructions rather than distinct framework implementations.
-
-At 2,000 components, a proportional version of the current recipe payload would exceed roughly 2 MB of uncompressed JavaScript before application code, and a render-all library page would create an unnecessarily large DOM. At 5,000–10,000 components, chunked data, indexed search, pagination or virtualization, and on-demand previews are mandatory.
+Eight `recipes-*.js` files remain the editable legacy source. The Component Factory validates them and generates the browser index plus 36 source chunks. This removes complete source bodies from startup, but browsing still creates live iframe previews for visible cards. Static thumbnails or preview virtualization and a synthetic 2,000-record budget remain necessary before large expansion.
 
 ## Verified inventory
 
@@ -78,13 +76,14 @@ The automated checks prove structural validity and JavaScript parseability; they
 - Sandboxed `srcdoc` previews without same-origin privileges.
 - Lazy iframe activation for visible recipe cards.
 - Existing favorites, recent history, collections, responsive preview sizes, copy-code flow, and a paginated Explorer.
+- Metadata-only startup, per-category source chunks, fuzzy search, facets, and shareable filters.
+- Shareable component details and a local Remix-to-Playground workflow.
 - Accent-color replacement already works for most recipes.
 - Consistent prefixed selectors and generally self-contained source.
 
 ### Risks and gaps
 
-- All component definitions load on every visit.
-- The legacy Code Library view is not virtualized.
+- The legacy Code Library view is not virtualized, and Explorer cards still use live iframe previews.
 - Registry fields are too small for design style, family, dependency, licensing, customization, and quality status.
 - Per-component accessibility and responsive status have not been verified.
 - Reduced-motion coverage is incomplete.
@@ -92,7 +91,6 @@ The automated checks prove structural validity and JavaScript parseability; they
 - Codely AI is currently a rule-based local helper, not an AI service with registry retrieval.
 - Customization is primarily string replacement for accent and ink colors.
 - Collections are hardcoded and can drift from the registry.
-- Search has no fuzzy matching, faceting, ranking, or shareable filter state.
 - There is no continuous integration, browser test suite, screenshot regression suite, or automated accessibility runner.
 - Licensing and provenance for the existing 329 must be confirmed before commercial distribution.
 

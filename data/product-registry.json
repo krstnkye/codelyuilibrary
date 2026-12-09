@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "products": [
+    {
+      "id": "ui",
+      "name": "Codely UI",
+      "purpose": "Discover, preview, save, and copy verified components.",
+      "status": "functional",
+      "route": "#explore",
+      "surfaces": ["explorer", "component drawer", "collections", "finder"],
+      "dependsOn": ["component-registry"]
+    },
+    {
+      "id": "ai",
+      "name": "Codely AI",
+      "purpose": "Help users find and understand Codely resources using project context.",
+      "status": "in-progress",
+      "route": null,
+      "surfaces": ["local assistant panel"],
+      "dependsOn": ["component-registry", "server-side-ai-provider"]
+    },
+    {
+      "id": "prompts",
+      "name": "Codely Prompts",
+      "purpose": "Discover, adapt, save, and export original creative instructions.",
+      "status": "not-started",
+      "route": null,
+      "surfaces": [],
+      "dependsOn": ["prompt-registry"]
+    },
+    {
+      "id": "remix",
+      "name": "Codely Remix",
+      "purpose": "Reimagine a component and save a local, exportable variation.",
+      "status": "functional",
+      "route": "#remix/:componentId",
+      "surfaces": ["component remix workspace"],
+      "dependsOn": ["component-registry", "preview-renderer", "local-storage"]
+    },
+    {
+      "id": "playground",
+      "name": "Codely Playground",
+      "purpose": "Experiment with component or free-form HTML, CSS, and JavaScript in an isolated preview.",
+      "status": "functional",
+      "route": "#playground/:componentId",
+      "surfaces": ["component configurator", "free-code playground"],
+      "dependsOn": ["preview-renderer"]
+    },
+    {
+      "id": "factory",
+      "name": "Codely Component Factory",
+      "purpose": "Validate, inventory, scaffold, and publish reviewed component data.",
+      "status": "functional",
+      "route": null,
+      "surfaces": ["internal command-line workflow"],
+      "dependsOn": ["component-registry", "validation-pipeline"]
+    }
+  ]
+}

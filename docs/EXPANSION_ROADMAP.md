@@ -15,6 +15,8 @@ Versioned registry source
 
 At scale, the browser should initially receive only navigation metadata, search fields, and preview thumbnails. Full HTML/CSS/JavaScript source should load only when a component is opened.
 
+The proposed category targets in the ecosystem brief sum to **2,110 components**. That is a planning ceiling, not the current count; category totals may change as usefulness and review cost become clearer.
+
 ## Phase 1 — Foundation (329 components)
 
 Status: in progress.
@@ -59,6 +61,8 @@ Each batch must include multiple design universes and must not count color-only 
 
 ## Phase 4 — Customization and Remix foundations
 
+- [x] Add a first local Remix route using the same preview and export path as Playground.
+- [x] Save component remixes locally as separate user-owned records.
 - Add explicit per-component customization schemas using CSS custom properties and typed controls.
 - Update preview and copy output from the same normalized state.
 - Add reset, presets, randomization, light/dark backgrounds, state preview, and motion controls.

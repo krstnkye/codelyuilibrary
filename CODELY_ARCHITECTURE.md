@@ -1,0 +1,66 @@
+# Codely Architecture
+
+## Current architecture
+
+Codely is a dependency-free browser application served by a small Node static server. `index.html` provides the application shell, `app.js` owns shared state and routing, and `lab.js` adds the current Home, Explorer, Finder, Playground, and mascot tools. Hash routes keep the app deployable on static hosting.
+
+The editable component source remains in `recipes-*.js`. The Component Factory validates those files and generates:
+
+```text
+recipes-*.js
+  -> tools/component-factory.js
+  -> data/component-registry.json (complete tooling record)
+  -> data/runtime-index.js (metadata-only browser index)
+  -> data/chunks/<category>.json (source loaded on demand)
+```
+
+Component previews run in sandboxed `srcdoc` iframes with scripts allowed but without same-origin access.
+
+## Shared ecosystem contracts
+
+- `data/product-registry.json` is the status and dependency record for the six mandatory products.
+- `schemas/product.schema.json` defines the product record shape.
+- `schemas/component.schema.json` defines the normalized component record.
+- Component IDs are the shared key used by Codely UI, Remix, Playground, favorites, recent history, and future AI retrieval.
+- Official components, local remixes, prompts, and generated drafts must remain separate record types.
+
+## Six product boundaries
+
+| Product | Owns | Current boundary |
+|---|---|---|
+| Codely UI | Discovery, previews, component detail, collections | Browser runtime and generated component index |
+| Codely AI | Retrieval, explanation, generation, adaptation | Local rule-based helper only; remote AI requires a server boundary |
+| Codely Prompts | Prompt records, builder, exports, collections | Registry and UI not started |
+| Codely Remix | Component variations and saved user-owned versions | Local component remix workspace using real generated output |
+| Codely Playground | Isolated experimentation and code execution | Sandboxed component and free-code workspaces |
+| Component Factory | Drafting, validation, review, publication | Internal CLI and generated reports; not a public admin system |
+
+## Implemented cross-product workflow
+
+```text
+Codely UI component
+  -> shareable #component/<id>
+  -> #remix/<id>
+  -> saved local remix or #playground/<id>
+  -> copied implementation code
+```
+
+The Remix workspace changes the actual exported HTML/CSS, stores up to 50 local remixes, and reuses the same sandboxed renderer as Playground.
+
+## Security boundaries
+
+- Preview code runs in sandboxed iframes without `allow-same-origin`.
+- The local server accepts only `GET` and `HEAD`, rejects malformed paths and traversal, hides repository metadata, and returns `nosniff` and no-referrer headers.
+- The browser contains no provider secrets.
+- A real Codely AI integration requires a server-side API proxy with authentication or rate limits, schema validation, timeouts, and retrieval of only relevant registry records.
+- User or AI-generated code remains a draft and must never enter the official registry without Factory review.
+
+## Persistence
+
+Current user state is local browser storage: favorites, recent history, brand settings, Explorer filters, preferences, and remixes. This is intentionally local-first. Accounts, cross-device sync, collaboration, protected remote Factory access, and durable AI history require an approved backend and data-retention policy.
+
+## Scale path
+
+Keep the current stack while the application remains a public read-only library with local tools. Add static thumbnails, indexed search, and virtualized or paginated browsing before substantially increasing the registry. Introduce a backend only for capabilities that genuinely need trust or shared state: AI credentials, accounts, cloud projects, moderation, analytics, or protected administration.
+
+Do not migrate to React, Next.js, or a database solely because the roadmap is large. Migrate only when measured UI complexity, collaboration requirements, or server rendering justify the operational cost.

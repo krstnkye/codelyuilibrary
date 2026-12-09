@@ -23,6 +23,8 @@ There are no runtime dependencies and no install step is required. You can also 
 - `data/runtime-index.js` — generated lightweight discovery metadata.
 - `data/chunks/` — generated per-category source loaded only when needed.
 - `runtime-loader.js` — browser-side on-demand source loader.
+- `data/product-registry.json` — truthful status and dependency record for the six core products.
+- `PRODUCT.md`, `CODELY_ARCHITECTURE.md`, `CODELY_MASTER_PLAN.md` — durable product and architecture context.
 - `favicon.svg`, `mascot.webp` — application artwork.
 - `codely-brand/` — reusable logo and mascot source assets.
 - `serve.js` — dependency-free local development server.
@@ -85,6 +87,17 @@ npm run components:validate
 npm run components:audit
 npm run components:export
 npm run runtime:check
+npm run ecosystem:check
+npm run server:check
 ```
 
 See [`factory/README.md`](factory/README.md), [`docs/COMPONENT_AUDIT.md`](docs/COMPONENT_AUDIT.md), and [`docs/EXPANSION_ROADMAP.md`](docs/EXPANSION_ROADMAP.md) for the production workflow and expansion plan.
+
+## Core workflows
+
+- `#explore` discovers components.
+- `#component/<id>` opens a shareable component detail.
+- `#remix/<id>` customizes and saves a local component variation.
+- `#playground/<id>` continues the component in the isolated Playground.
+
+The current Codely AI panel is a local rule-based helper, not a connected generative AI provider. See [`CODELY_ARCHITECTURE.md`](CODELY_ARCHITECTURE.md) for the server boundary required before adding provider credentials.

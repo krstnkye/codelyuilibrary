@@ -25,6 +25,12 @@
 - Combined category, complexity, style, motion, and code-type filters.
 - Shareable Explorer state in the URL.
 - Lazy source loading for cards, drawers, previews, and direct Playground links.
+- Six-product registry with honest implementation statuses and dependencies.
+- Shareable component detail links.
+- Functional Codely Remix MVP with live output, local saving, copy, and Playground handoff.
+- Hardened local development server with path, method, metadata, and malformed-request checks.
+- Durable product, architecture, and master-plan records.
+- Honest local-helper, portability, and accessibility-progress labels in place of unsupported capability claims.
 
 ## Files created or modified
 
@@ -38,6 +44,13 @@
 - `data/chunks/*.json`
 - `runtime-loader.js`
 - `tools/runtime-check.js`
+- `data/product-registry.json`
+- `schemas/product.schema.json`
+- `tools/ecosystem-check.js`
+- `tools/server-check.js`
+- `PRODUCT.md`
+- `CODELY_ARCHITECTURE.md`
+- `CODELY_MASTER_PLAN.md`
 - `docs/COMPONENT_AUDIT.md`
 - `docs/EXPANSION_ROADMAP.md`
 - `docs/SESSION_PROGRESS.md`
@@ -54,6 +67,27 @@
 - Runtime index contains 329 metadata records and no HTML/CSS/JavaScript bodies.
 - 36 source chunks contain exactly 329 matching records.
 - Live browser smoke check passed with no console errors.
+- Six development-server security and behavior checks passed.
+- All six mandatory products have unique registry records and truthful statuses.
+
+## Core product status
+
+| Product | Status | Evidence |
+|---|---|---|
+| Codely UI | Functional | Explorer, finder, component detail, copy, save, collections |
+| Codely AI | In Progress | Local rule-based assistant; no remote provider or credential boundary |
+| Codely Prompts | Not Started | Product contract only; no prompt registry or route |
+| Codely Remix | Functional | Component route, real preview/output customization, local save, Playground handoff |
+| Codely Playground | Functional | Free-code and component workspaces in sandboxed iframes |
+| Component Factory | Functional | Validate, audit, export, scaffold, runtime generation |
+
+## Milestone progress
+
+- Verified components added this session: 0.
+- Current verified count: 329.
+- Progress toward 1,500: 21.9%.
+- Progress toward 2,000: 16.5%.
+- The requested category target table sums to 2,110; it is not presented as an implemented count.
 
 ## Performance considerations
 
@@ -68,10 +102,12 @@ The Claude-authored visual design remains intact. Initial recipe data fell from 
 - Replace live browsing iframes with generated thumbnails or virtualization.
 - Define approved metadata for the existing 329; inferred metadata is not yet equivalent to human review.
 - Codely AI remains a local rule-based helper.
+- The design detector still flags legacy gradient text, glow, marquee, decorative-grid, and font-choice patterns; these were preserved rather than silently redesigning the incumbent Codely identity.
 
 ## Next priorities
 
 1. Add automated browser smoke tests and accessibility checks for representative components.
-2. Run a synthetic 2,000-record performance test and add generated preview thumbnails.
-3. Establish new category metadata for authentication, dashboards, tables, charts, e-commerce, AI chat, onboarding, and empty/error states.
-4. Produce the first reviewed 25-component expansion batch.
+2. Build the prompt schema, prompt validator, and first functional Codely Prompts vertical slice.
+3. Run a synthetic 2,000-record performance test and add generated preview thumbnails.
+4. Establish new category metadata for authentication, dashboards, tables, charts, e-commerce, AI chat, onboarding, and empty/error states.
+5. Produce the first reviewed 25-component expansion batch.

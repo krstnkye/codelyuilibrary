@@ -25,7 +25,7 @@ window.Codely=Codely;
 
 /* ===== PREFERENCES ===== */
 function lsg(k,fb){try{var v=localStorage.getItem(k);return v===null?fb:JSON.parse(v)}catch(e){return fb}}
-function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 
 function getMotion(){return lsg('codely-motion',null)}
 function setMotion(v){
@@ -862,7 +862,7 @@ function viewHome(app,API){
   var showItems=[
     {cls:'term',title:'Copy, Paste, Build',body:'Every component ships with copy-pasteable CSS and HTML. No build tools, no dependencies.'},
     {cls:'note',title:'Clean Developer-first UI',body:'Standards-first design. Framework-agnostic. Just paste and ship.'},
-    {cls:'blue',title:'Accessible by Default',body:'ARIA patterns, keyboard nav, and reduced-motion baked in from day one.'},
+    {cls:'blue',title:'Accessibility Guidance',body:'Each recipe includes practical guidance while formal responsive and accessibility review continues.'},
     {cls:'stat',title:all.length+'+',body:'Components across '+catKeys.length+' categories, with an AI-enhanced workflow.'}
   ];
   var show='<section class="hsec"><div class="hsec-h"><div><span class="hk">Why Codely</span><h2>Built for builders</h2></div></div><div class="show">';
@@ -995,7 +995,8 @@ function viewExplore(app,API){
       if(filterMotion!=='all')params.set('motion',filterMotion);
       if(filterTech!=='all')params.set('tech',filterTech);
       if(page>1)params.set('page',String(page));
-      history.replaceState(null,'',location.pathname+(params.toString()?'?'+params.toString():'')+'#explore');
+      var destination=location.hash.indexOf('#component/')===0?location.hash:'#explore';
+      history.replaceState(null,'',location.pathname+(params.toString()?'?'+params.toString():'')+destination);
     }catch(e){}
   }
 
@@ -1246,9 +1247,10 @@ function viewFinder(app,API){
 }
 
 /* ===== PLAYGROUND OVERRIDE ===== */
-function viewPlayground(app,API,recipeId){
+function viewPlayground(app,API,recipeId,workspace){
   /* no recipe given: let the original Free Code playground render */
   if(!recipeId)return false;
+  var isRemix=workspace==='remix';
   var r=API.byId&&API.byId[recipeId];
   if(!r){
     app.innerHTML='<div class="xempty"><p>That component could not be found.</p><a class="btn pri" href="#explore">Back to Explorer</a></div>';
@@ -1257,7 +1259,8 @@ function viewPlayground(app,API,recipeId){
   if(r._loaded===false&&API.ensureRecipe){
     app.innerHTML='<div class="xempty"><p>Loading component source…</p></div>';
     API.ensureRecipe(recipeId).then(function(full){
-      if(location.hash.indexOf('playground')===1)viewPlayground(app,API,full._id||recipeId);
+      var activeRoute=isRemix?'remix':'playground';
+      if(location.hash.indexOf(activeRoute)===1)viewPlayground(app,API,full._id||recipeId,workspace);
     }).catch(function(error){
       app.innerHTML='<div class="xempty"><p>'+esc(error&&error.message?error.message:'Could not load component source.')+'</p><a class="btn pri" href="#explore">Back to Explorer</a></div>';
     });
@@ -1297,11 +1300,13 @@ function viewPlayground(app,API,recipeId){
   var pv='<div class="cfg-out"><div class="pv" id="pg-pv"><div class="prevstage"><iframe id="pg-iframe" title="Preview" sandbox="allow-scripts"></iframe></div></div>'
     +'<div class="cfg-acts">'
     +'<button class="btn pri" id="pg-copy">Copy code</button>'
+    +(isRemix?'<button class="btn" id="pg-save">Save remix</button><a class="btn" href="#playground/'+esc(recipeId)+'">Open in Playground</a>':'<a class="btn" href="#remix/'+esc(recipeId)+'">Remix component</a>')
     +'<button class="btn" id="pg-open">Open in generator</button>'
     +'<button class="btn" id="pg-fs">Fullscreen</button>'
     +'</div></div>';
 
-  app.innerHTML='<div class="xhead"><div><span class="kick">Playground</span><h1>'+esc(r.title)+'</h1></div>'
+  app.innerHTML='<div class="xhead"><div><span class="kick">'+(isRemix?'Codely Remix':'Playground')+'</span><h1>'+esc(r.title)+'</h1>'
+    +(isRemix?'<p>Shape a local variation, preview the real output, then continue in Playground or copy the generated code.</p>':'')+'</div>'
     +'</div>'
     +tabs+'<div class="cfg"><div>'+cfg+code+'</div>'+pv+'</div>';
 
@@ -1355,6 +1360,20 @@ function viewPlayground(app,API,recipeId){
     if(API.copyText)API.copyText(out);
     onCopy(this);
   });
+  if(isRemix){
+    document.getElementById('pg-save').addEventListener('click',function(){
+      var c=current();
+      var saved=lsg('cl_remixes',[]);
+      saved=saved.filter(function(item){return item.id!==recipeId});
+      saved.unshift({id:recipeId,name:r.title,accent:state.acc,background:state.bg,html:c.h,css:c.css,javascript:c.js,updatedAt:new Date().toISOString()});
+      if(lss('cl_remixes',saved.slice(0,50))){
+        this.textContent='Remix saved';
+        if(mascotInst)mascotInst.play('celebrating');
+      }else{
+        this.textContent='Could not save';
+      }
+    });
+  }
   document.getElementById('pg-open').addEventListener('click',function(){if(API.openDrawer)API.openDrawer(r)});
   document.getElementById('pg-fs').addEventListener('click',function(){
     var pv=document.getElementById('pg-pv');

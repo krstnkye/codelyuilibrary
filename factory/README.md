@@ -33,4 +33,4 @@ Only `approved` components may count toward public milestones. Color-only change
 
 ## Current migration rule
 
-The existing `recipes-*.js` files remain the runtime source during Phase 1 so the current site does not need to be rebuilt. The exported registry provides the migration bridge to chunked JSON modules and a richer search index. Once the runtime reads versioned registry chunks, the legacy recipe files can be retired deliberately.
+The existing `recipes-*.js` files remain the editable source of truth during Phase 1. The browser no longer loads them directly: `components:export` generates the metadata-only runtime index and per-category source chunks. Always regenerate and validate after recipe edits; retire the legacy recipe authoring format only after a reviewed replacement can produce the same registry and chunks.
