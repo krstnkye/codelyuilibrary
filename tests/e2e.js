@@ -70,6 +70,7 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
     ok(await p.locator('.cx-fw-card').first().isVisible(),'framework support remains visible in '+theme+' theme');
   }
   await p.setViewportSize({width:360,height:800});
+  await p.waitForFunction(()=>parseFloat(getComputedStyle(document.querySelector('.main')).marginLeft)<1);
   ok(await p.locator('.cx-fw').evaluate(el=>{const p=el.getBoundingClientRect();return [...el.children].every(c=>{const r=c.getBoundingClientRect();return r.left>=p.left-1&&r.right<=p.right+1;});}),'framework support cards fit at 360px');
   await p.setViewportSize({width:1200,height:800});
   await p.goto(base+'#prompts');await p.waitForTimeout(400);
