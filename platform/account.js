@@ -40,7 +40,7 @@
   };
 
   /* Only allow in-app routes as the place to return to after signing in. */
-  function safeNext(n) { n = String(n || ''); return /^[a-z0-9][a-z0-9\/_-]{0,80}$/i.test(n) && !/^(login|signup|admin\/login)$/.test(n) ? n : ''; }
+  function safeNext(n) { n = String(n || ''); return /^[a-z0-9][a-z0-9\/_-]{0,80}$/i.test(n) && !/^(login|signup|set-password|admin\/login)$/.test(n) ? n : ''; }
 
   /* ---------------- shared form pieces ---------------- */
   function field(id, label, type, attrs, hint) {
@@ -102,15 +102,16 @@
         body: '<form class="cx-auth-form" novalidate>' +
           '<p class="cx-auth-banner err" data-banner role="alert" hidden></p>' +
           field('au-email', 'Email', 'email', { autocomplete: admin ? 'username' : 'email', required: 'required', maxlength: '254', inputmode: 'email', spellcheck: 'false', autocapitalize: 'off' }) +
-          field('au-pass', 'Password', 'password', { autocomplete: 'current-password', required: 'required', maxlength: '512' }) +
+          field('au-pass', admin ? 'Password' : 'Password or temporary password', 'password', { autocomplete: 'current-password', required: 'required', maxlength: '512' }) +
           '<button type="submit" class="btn ' + (admin ? 'vio' : 'pri') + ' cx-auth-submit">' + (admin ? SVG_SHIELD : SVG_LOCK) + 'Sign in</button>' +
           '</form>',
         foot: admin ? '<a href="#login">Back to member sign in</a>' :
-          '<span data-signup>New to Codely? <a href="#signup' + (next ? '?next=' + encodeURIComponent(next) : '') + '">Create an account</a></span><span class="cx-auth-dot" aria-hidden="true">·</span><a href="#admin/login" class="cx-auth-quiet">Admin</a>'
+          '<span data-signup>Subscribed but no login yet? <a href="#signup">Request access</a></span><span class="cx-auth-dot" aria-hidden="true">·</span><a href="#admin/login" class="cx-auth-quiet">Admin</a>'
       });
       auth.ready().then(function () {
         if (!admin && !auth.signup) { var s = $('[data-signup]', root); if (s) s.textContent = 'Accounts are created by an admin.'; }
-        if (auth.user && (!admin || auth.user.role === 'admin')) location.hash = '#' + (admin ? 'admin' : (next || 'account'));
+        if (auth.user && auth.user.mustChangePassword) location.hash = '#set-password';
+        else if (auth.user && (!admin || auth.user.role === 'admin')) location.hash = '#' + (admin ? 'admin' : (next || 'account'));
       });
       var form = $('form', root);
       form.onsubmit = function (e) {
@@ -122,6 +123,7 @@
         auth.post(admin ? '/api/auth/admin/login' : '/api/auth/login', { email: email, password: pw }).then(function (j) {
           $('#au-pass', form).value = '';
           auth.user = j.user; changed();
+          if (j.user.mustChangePassword) { location.hash = '#set-password' + (next ? '?next=' + encodeURIComponent(next) : ''); return; }
           CX.notify(admin ? 'Signed in to the admin console.' : 'Welcome back' + (j.user.name ? ', ' + j.user.name : '') + '.');
           location.hash = '#' + (admin ? 'admin' : (next || 'components'));
         }, function (err) {
@@ -146,43 +148,86 @@
     inp.addEventListener('input', function () { var s = strength(inp.value); bar.style.setProperty('--s', s); bar.setAttribute('data-s', s); txt.textContent = inp.value ? LABELS[s] : ''; });
   }
   var METER = '<div class="cx-auth-meter" aria-hidden="true"><i data-meter data-s="0"></i></div><small class="cx-auth-hint" data-meter-t aria-live="polite"></small>';
-  V.signup = function (root, r) {
-    CX.setMeta('Create account', 'Create a Codely account to use the full library.');
-    var next = safeNext(r.q.next);
+  V.signup = function (root) {
+    CX.setMeta('Request access', 'Request access to Codely UI Library with the email you subscribed with.');
     shell(root, {
-      mascot: 'welcome', title: 'Create your account', sub: 'One account unlocks every component, the playground and AI Studio.',
+      mascot: 'welcome', title: 'Request access', sub: 'Use the name and email from your Codely UI Library subscription.',
       body: '<form class="cx-auth-form" novalidate>' +
         '<p class="cx-auth-banner err" data-banner role="alert" hidden></p>' +
-        field('au-name', 'Name (optional)', 'text', { autocomplete: 'name', maxlength: '80' }) +
-        field('au-email', 'Email', 'email', { autocomplete: 'email', required: 'required', maxlength: '254', inputmode: 'email', spellcheck: 'false', autocapitalize: 'off' }) +
-        field('au-pass', 'Password', 'password', { autocomplete: 'new-password', required: 'required', minlength: '12', maxlength: '128' }, 'At least 12 characters. A short sentence is easy to remember and hard to guess.') + METER +
-        '<button type="submit" class="btn pri cx-auth-submit">' + icon('user') + 'Create account</button>' +
-        '</form>',
-      foot: 'Already have an account? <a href="#login' + (next ? '?next=' + encodeURIComponent(next) : '') + '">Sign in</a>'
+        field('au-name', 'Full name', 'text', { autocomplete: 'name', required: 'required', maxlength: '80' }) +
+        field('au-email', 'Subscription email', 'email', { autocomplete: 'email', required: 'required', maxlength: '254', inputmode: 'email', spellcheck: 'false', autocapitalize: 'off' }, 'The email you used to subscribe to Codely UI Library.') +
+        '<ol class="cx-auth-steps"><li>An admin checks your subscription and payment.</li><li>You get a temporary password.</li><li>Sign in with it and choose your own password.</li></ol>' +
+        '<button type="submit" class="btn pri cx-auth-submit">' + icon('user') + 'Request access</button>' +
+        '</form>' +
+        '<div class="cx-auth-done" data-done hidden><div class="cx-auth-check" aria-hidden="true">' + icon('check') + '</div><h2>Request sent</h2><p class="cx-muted">If this email matches a subscription, an admin will confirm your payment and send you a temporary password. Then <a href="#login">sign in</a> with it.</p></div>',
+      foot: 'Already approved? <a href="#login">Sign in</a>'
     });
     var form = $('form', root);
-    meter(form, 'au-pass');
     auth.ready().then(function () {
-      if (auth.user) location.hash = '#' + (next || 'account');
-      else if (!auth.offline && !auth.signup) { $('[data-banner]', form).textContent = 'Sign-up is closed. Ask an admin for an account.'; $('[data-banner]', form).hidden = false; $('button[type=submit]', form).disabled = true; }
+      if (auth.user) location.hash = '#' + (auth.user.mustChangePassword ? 'set-password' : 'account');
+      else if (!auth.offline && !auth.signup) { $('[data-banner]', form).textContent = 'Access requests are closed. Contact an admin.'; $('[data-banner]', form).hidden = false; $('button[type=submit]', form).disabled = true; }
     });
     form.onsubmit = function (e) {
       e.preventDefault(); clearErrors(form);
-      var name = $('#au-name', form).value.trim(), email = $('#au-email', form).value.trim(), pw = $('#au-pass', form).value;
+      var name = $('#au-name', form).value.trim(), email = $('#au-email', form).value.trim();
+      if (name.length < 2) return showError(form, 'Enter your full name.', 'au-name');
       if (!/^\S+@\S+\.\S+$/.test(email)) return showError(form, 'Enter a valid email address.', 'au-email');
-      if (pw.length < 12) return showError(form, 'Use at least 12 characters.', 'au-pass');
-      busy(form, true, 'Creating account…');
-      auth.post('/api/auth/register', { name: name, email: email, password: pw }).then(function (j) {
-        $('#au-pass', form).value = '';
-        auth.user = j.user; changed();
-        CX.notify('Your account is ready. Welcome to Codely.');
-        location.hash = '#' + (next || 'components');
+      busy(form, true, 'Sending…');
+      auth.post('/api/auth/register', { name: name, email: email }).then(function () {
+        form.hidden = true; var d = $('[data-done]', root); d.hidden = false; $('h2', d).setAttribute('tabindex', '-1'); $('h2', d).focus();
       }, function (err) {
         busy(form, false);
-        showError(form, err.message, err.field === 'email' ? 'au-email' : err.field === 'password' ? 'au-pass' : '');
+        showError(form, err.message, err.field === 'email' ? 'au-email' : err.field === 'name' ? 'au-name' : '');
       });
     };
   };
+
+  /* ================= FIRST SIGN-IN: choose your own password ================= */
+  V['set-password'] = function (root, r) {
+    CX.setMeta('Choose your password', 'Replace your temporary password.');
+    var next = safeNext(r.q.next);
+    shell(root, {
+      title: 'Choose your password', sub: 'Your access is approved. Replace the temporary password before you continue.',
+      body: '<form class="cx-auth-form" novalidate>' +
+        '<p class="cx-auth-banner err" data-banner role="alert" hidden></p>' +
+        '<input type="email" autocomplete="username" data-user hidden readonly>' +
+        field('sp-new', 'New password', 'password', { autocomplete: 'new-password', required: 'required', minlength: '12', maxlength: '128' }, 'At least 12 characters. A short sentence is easy to remember and hard to guess.') + METER +
+        field('sp-again', 'Type it again', 'password', { autocomplete: 'new-password', required: 'required', maxlength: '128' }) +
+        '<button type="submit" class="btn pri cx-auth-submit">' + SVG_LOCK + 'Save and continue</button>' +
+        '</form>',
+      foot: '<button type="button" class="cx-auth-link" data-out>Sign out</button>'
+    });
+    var form = $('form', root);
+    meter(form, 'sp-new');
+    $('[data-out]', root).onclick = auth.signOut;
+    auth.ready().then(function (u) {
+      if (!u) { location.hash = '#login'; return; }
+      if (!u.mustChangePassword) { location.hash = '#' + (next || 'account'); return; }
+      $('[data-user]', form).value = u.email;
+    });
+    form.onsubmit = function (e) {
+      e.preventDefault(); clearErrors(form);
+      var pw = $('#sp-new', form).value, again = $('#sp-again', form).value;
+      if (pw.length < 12) return showError(form, 'Use at least 12 characters.', 'sp-new');
+      if (pw !== again) return showError(form, 'The two passwords do not match.', 'sp-again');
+      busy(form, true, 'Saving…');
+      auth.post('/api/auth/password', { password: pw }).then(function (j) {
+        form.reset(); auth.user = j.user; changed();
+        CX.notify('Password saved. Welcome to Codely' + (j.user.name ? ', ' + j.user.name : '') + '.');
+        location.hash = '#' + (next || 'components');
+      }, function (err) {
+        busy(form, false);
+        if (err.status === 401) { CX.notify('Your sign-in expired. Sign in with your temporary password again.', 'error'); location.hash = '#login'; return; }
+        if (err.field === 'current') { showError(form, 'This page timed out. Sign out, then sign in with your temporary password again.'); return; }
+        showError(form, err.message, err.field === 'password' ? 'sp-new' : '');
+      });
+    };
+  };
+  /* Until the temporary password is replaced, every page leads to the password page. */
+  window.addEventListener('hashchange', function () {
+    if (auth.user && auth.user.mustChangePassword && !/^#(set-password|login|admin\/login)/.test(location.hash)) location.hash = '#set-password';
+  });
+  auth.onChange(function (u) { if (u && u.mustChangePassword && !/^#set-password/.test(location.hash)) location.hash = '#set-password'; });
 
   /* ================= ACCOUNT ================= */
   V.account = function (root) {
@@ -217,35 +262,80 @@
   };
 
   /* ================= ADMIN CONSOLE ================= */
+  function showTemp(email, temp, expires) {
+    var exp = new Date(expires).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    var dlg = CX.dialog({
+      title: 'Temporary password for ' + email,
+      body: '<p class="cx-muted" style="margin:0 0 10px">Send this to the member privately. It is shown only once, works until ' + esc(exp) + ', and must be changed at the first sign-in.</p>' +
+        '<div class="cx-auth-temp"><code data-temp>' + esc(temp) + '</code><button type="button" class="btn sm" data-copytemp>' + icon('copy') + 'Copy</button></div>',
+      actions: [{ label: 'Done', kind: 'pri' }],
+      dismissable: false
+    });
+    $('[data-copytemp]', dlg.body).onclick = function () { CX.copy(temp, 'Temporary password'); };
+  }
   V.admin = function (root) {
     CX.setMeta('Admin console', 'Codely admin console.');
     root.innerHTML = '<div class="cx-page"><p class="cx-muted">Checking access…</p></div>';
     auth.ready().then(function (u) {
       if (!u || u.role !== 'admin') { location.hash = '#admin/login'; return; }
       root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Admin</span><h1>Admin console</h1><p>Signed in as ' + esc(u.email) + '. Admin sessions end after 30 minutes without activity.</p></div><div class="cx-row"><button type="button" class="btn sm" data-reload>' + icon('refresh') + 'Refresh</button><button type="button" class="btn sm" data-out>Sign out</button></div></div>' +
-        '<section class="cx-card" aria-labelledby="ad-h"><div class="cx-row" style="justify-content:space-between"><h2 id="ad-h" style="font-size:18px">Accounts</h2><span class="cx-muted" data-total></span></div><div class="cx-auth-tablewrap"><table class="cx-auth-table"><thead><tr><th scope="col">Email</th><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Created</th><th scope="col">Last sign-in</th><th scope="col">Status</th><th scope="col"><span class="cx-sr">Actions</span></th></tr></thead><tbody data-rows><tr><td colspan="7" class="cx-muted">Loading…</td></tr></tbody></table></div>' +
+        '<section class="cx-card cx-auth-req" aria-labelledby="ad-hp"><div class="cx-row" style="justify-content:space-between"><h2 id="ad-hp" style="font-size:18px">Access requests</h2><span class="cx-badge vio" data-ptotal></span></div><p class="cx-muted" style="margin:4px 0 0;font-size:13px">Check the payment for each email in your subscription records first. Approving creates a temporary password for you to send to the member.</p><div class="cx-auth-tablewrap"><table class="cx-auth-table"><thead><tr><th scope="col">Name</th><th scope="col">Subscription email</th><th scope="col">Requested</th><th scope="col">Payment</th><th scope="col"><span class="cx-sr">Actions</span></th></tr></thead><tbody data-pending><tr><td colspan="5" class="cx-muted">Loading…</td></tr></tbody></table></div></section>' +
+        '<section class="cx-card" style="margin-top:var(--sp-4)" aria-labelledby="ad-h"><div class="cx-row" style="justify-content:space-between"><h2 id="ad-h" style="font-size:18px">Accounts</h2><span class="cx-muted" data-total></span></div><div class="cx-auth-tablewrap"><table class="cx-auth-table"><thead><tr><th scope="col">Email</th><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Approved</th><th scope="col">Last sign-in</th><th scope="col">Status</th><th scope="col"><span class="cx-sr">Actions</span></th></tr></thead><tbody data-rows><tr><td colspan="7" class="cx-muted">Loading…</td></tr></tbody></table></div>' +
         '<p class="cx-muted" style="margin-top:12px;font-size:13px">New admins are created on the server with <code>node tools/create-admin.js you@example.com</code>.</p></section>' + CX.footer() + '</div>';
       $('[data-out]', root).onclick = auth.signOut;
       $('[data-reload]', root).onclick = load;
-      function d(s) { return s ? esc(String(s).slice(0, 16).replace('T', ' ')) : '<span class="cx-subtle">Never</span>'; }
+      function d(s) { return s ? esc(new Date(s).toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })) : '<span class="cx-subtle">Never</span>'; }
+      function act(id, action, body, email) {
+        return auth.post('/api/admin/users/' + id + '/' + action, body || {}).then(function (j) {
+          if (j.tempPassword) showTemp(email, j.tempPassword, j.expiresAt);
+          else CX.notify({ reject: 'Rejected ', disable: 'Disabled ', enable: 'Enabled ' }[action] + email + '.');
+          load();
+        }, function (e) { CX.notify(e.message, 'error'); });
+      }
+      function status(x) {
+        if (x.disabled) return '<span class="cx-badge cx-auth-off">Disabled</span>';
+        if (x.status === 'rejected') return '<span class="cx-badge cx-auth-off">Rejected</span>';
+        if (x.mustChangePassword) return '<span class="cx-badge vio">Waiting for first sign-in</span>';
+        return '<span class="cx-badge pri">Active</span>';
+      }
       function load() {
         fetch('/api/admin/users', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) {
           if (r.status === 401 || r.status === 403) { auth.user = null; changed(); location.hash = '#admin/login'; throw new Error('signed out'); }
           return r.json();
         }).then(function (j) {
-          $('[data-total]', root).textContent = j.users.length + ' account' + (j.users.length === 1 ? '' : 's');
-          $('[data-rows]', root).innerHTML = j.users.map(function (x) {
-            return '<tr><td>' + esc(x.email) + '</td><td>' + esc(x.name || '') + '</td><td><span class="cx-badge ' + (x.role === 'admin' ? 'vio' : '') + '">' + (x.role === 'admin' ? 'Admin' : 'Member') + '</span></td><td>' + d(x.createdAt) + '</td><td>' + d(x.lastLoginAt) + '</td><td>' + (x.disabled ? '<span class="cx-badge cx-auth-off">Disabled</span>' : '<span class="cx-badge pri">Active</span>') + '</td><td>' +
-              (x.id === u.id ? '<span class="cx-subtle">You</span>' : '<button type="button" class="btn xs' + (x.disabled ? '' : ' danger') + '" data-act="' + (x.disabled ? 'enable' : 'disable') + '" data-id="' + esc(x.id) + '" data-email="' + esc(x.email) + '">' + (x.disabled ? 'Enable' : 'Disable') + '</button>') + '</td></tr>';
+          var pend = j.users.filter(function (x) { return x.status === 'pending'; }), rest = j.users.filter(function (x) { return x.status !== 'pending'; });
+          $('[data-ptotal]', root).textContent = pend.length + ' waiting';
+          $('[data-pending]', root).innerHTML = pend.map(function (x) {
+            return '<tr><td>' + esc(x.name || '') + '</td><td>' + esc(x.email) + '</td><td>' + d(x.createdAt) + '</td>' +
+              '<td><label class="cx-auth-paid"><input type="checkbox" data-paid="' + esc(x.id) + '"> Payment confirmed</label></td>' +
+              '<td class="cx-auth-actions"><button type="button" class="btn xs pri" data-approve="' + esc(x.id) + '" data-email="' + esc(x.email) + '" disabled>Approve</button><button type="button" class="btn xs danger" data-reject="' + esc(x.id) + '" data-email="' + esc(x.email) + '">Reject</button></td></tr>';
+          }).join('') || '<tr><td colspan="5" class="cx-muted">No requests waiting.</td></tr>';
+          $('[data-total]', root).textContent = rest.length + ' account' + (rest.length === 1 ? '' : 's');
+          $('[data-rows]', root).innerHTML = rest.map(function (x) {
+            var btns = '';
+            if (x.id === u.id) btns = '<span class="cx-subtle">You</span>';
+            else if (x.role === 'user') {
+              if (x.status === 'rejected') btns = '<button type="button" class="btn xs" data-reconsider="' + esc(x.id) + '" data-email="' + esc(x.email) + '">Approve…</button>';
+              else btns = '<button type="button" class="btn xs" data-reset="' + esc(x.id) + '" data-email="' + esc(x.email) + '">New temporary password</button><button type="button" class="btn xs' + (x.disabled ? '' : ' danger') + '" data-toggle="' + (x.disabled ? 'enable' : 'disable') + '" data-id="' + esc(x.id) + '" data-email="' + esc(x.email) + '">' + (x.disabled ? 'Enable' : 'Disable') + '</button>';
+            }
+            return '<tr><td>' + esc(x.email) + '</td><td>' + esc(x.name || '') + '</td><td><span class="cx-badge ' + (x.role === 'admin' ? 'vio' : '') + '">' + (x.role === 'admin' ? 'Admin' : 'Member') + '</span></td><td>' + (x.role === 'admin' ? '<span class="cx-subtle">n/a</span>' : x.approvedAt ? d(x.approvedAt) : '<span class="cx-subtle">No</span>') + '</td><td>' + d(x.lastLoginAt) + '</td><td>' + status(x) + '</td><td class="cx-auth-actions">' + btns + '</td></tr>';
           }).join('') || '<tr><td colspan="7" class="cx-muted">No accounts yet.</td></tr>';
-          $$('[data-act]', root).forEach(function (b) {
+          $$('[data-paid]', root).forEach(function (c) { c.onchange = function () { $('[data-approve="' + c.getAttribute('data-paid') + '"]', root).disabled = !c.checked; }; });
+          $$('[data-approve]', root).forEach(function (b) {
             b.onclick = function () {
-              var act = b.getAttribute('data-act'), em = b.getAttribute('data-email');
-              var go = act === 'disable' ? CX.confirm('Disable ' + em + '?', 'They are signed out everywhere and cannot sign in until you enable the account again.', 'Disable account', true) : Promise.resolve(true);
-              Promise.resolve(go).then(function (yes) {
-                if (!yes) return;
-                auth.post('/api/admin/users/' + b.getAttribute('data-id') + '/' + act, {}).then(function () { CX.notify((act === 'disable' ? 'Disabled ' : 'Enabled ') + em + '.'); load(); }, function (e) { CX.notify(e.message, 'error'); });
-              });
+              var id = b.getAttribute('data-approve'), em = b.getAttribute('data-email');
+              if (!$('[data-paid="' + id + '"]', root).checked) return CX.notify('Confirm the payment first.', 'error');
+              CX.confirm('Approve ' + em + '?', 'Only approve after you have confirmed this email\'s payment. A temporary password is created for you to send them.', 'Approve and create password').then(function (yes) { if (yes) act(id, 'approve', { paymentConfirmed: true }, em); });
+            };
+          });
+          $$('[data-reject]', root).forEach(function (b) { b.onclick = function () { var em = b.getAttribute('data-email'); CX.confirm('Reject ' + em + '?', 'They will not get access. You can still approve them later from the accounts list.', 'Reject request', true).then(function (yes) { if (yes) act(b.getAttribute('data-reject'), 'reject', {}, em); }); }; });
+          $$('[data-reconsider]', root).forEach(function (b) { b.onclick = function () { var em = b.getAttribute('data-email'); CX.confirm('Approve ' + em + '?', 'You rejected this request before. Only approve after you have confirmed the payment.', 'Payment confirmed, approve').then(function (yes) { if (yes) act(b.getAttribute('data-reconsider'), 'approve', { paymentConfirmed: true }, em); }); }; });
+          $$('[data-reset]', root).forEach(function (b) { b.onclick = function () { var em = b.getAttribute('data-email'); CX.confirm('New temporary password for ' + em + '?', 'Their current password stops working and they are signed out everywhere. They must choose a new password at the next sign-in.', 'Create temporary password', true).then(function (yes) { if (yes) act(b.getAttribute('data-reset'), 'reset-password', {}, em); }); }; });
+          $$('[data-toggle]', root).forEach(function (b) {
+            b.onclick = function () {
+              var action = b.getAttribute('data-toggle'), em = b.getAttribute('data-email');
+              var go = action === 'disable' ? CX.confirm('Disable ' + em + '?', 'They are signed out everywhere and cannot sign in until you enable the account again.', 'Disable account', true) : Promise.resolve(true);
+              Promise.resolve(go).then(function (yes) { if (yes) act(b.getAttribute('data-id'), action, {}, em); });
             };
           });
         }).catch(function (e) { if (e.message !== 'signed out') $('[data-rows]', root).innerHTML = '<tr><td colspan="7" class="cx-muted">Could not load accounts. ' + esc(e.message) + '</td></tr>'; });

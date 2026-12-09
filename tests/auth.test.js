@@ -4,6 +4,7 @@ const path = require('path'), fs = require('fs'), os = require('os');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-auth-'));
 process.env.CODELY_DATA_DIR = tmp;
 process.env.CODELY_AI_PROVIDER = 'none';
+process.env.CODELY_REQUEST_RATE_LIMIT = '50';
 const { server } = require(path.join(__dirname, '..', 'serve.js'));
 const { createStore, createAccount, hashPassword, verifyPassword, passwordProblem } = require(path.join(__dirname, '..', 'server', 'auth.js'));
 
@@ -47,17 +48,25 @@ test('passwords are hashed with scrypt and verified', async function () {
   assert.equal(passwordProblem(GOOD, 'a@b.co'), '');
 });
 
-test('session cookie is HttpOnly and SameSite=Strict; accounts file is not served', async function () {
-  const b = browser();
-  await b.session();
-  const r = await b.post('/api/auth/register', { email: 'cookie@example.com', password: GOOD });
-  assert.equal(r.status, 201);
-  const set = r.headers.getSetCookie().join('\n');
-  assert.match(set, /codely_sid=[^;]+; Path=\/; HttpOnly; SameSite=Strict/);
-  assert.ok(!JSON.stringify(r.body).includes('hash'), 'no hash in responses');
-  for (const p of ['/.data/accounts.json', '/server/auth.js']) assert.notEqual((await fetch(base + p)).status, 200, p);
-  const stored = fs.readFileSync(path.join(tmp, 'accounts.json'), 'utf8');
-  assert.ok(!stored.includes(GOOD), 'no plain-text password on disk');
+/* Request access, then approve as admin. Returns the temporary password. */
+async function approved(admin, email, name) {
+  const v = browser(); await v.session();
+  const r = await v.post('/api/auth/register', { name: name || 'Member', email: email });
+  assert.equal(r.status, 202);
+  const list = await admin.get('/api/admin/users');
+  const u = list.body.users.filter(function (x) { return x.email === email; })[0];
+  const a = await admin.post('/api/admin/users/' + u.id + '/approve', { paymentConfirmed: true });
+  assert.equal(a.status, 200, JSON.stringify(a.body));
+  return { id: u.id, temp: a.body.tempPassword };
+}
+let admin;
+test('admin signs in on the admin endpoint only', async function () {
+  const store = createStore(path.join(tmp, 'accounts.json'));
+  await createAccount(store, 'boss@example.com', GOOD, 'admin');
+  const b = browser(); await b.session();
+  assert.equal((await b.post('/api/auth/login', { email: 'boss@example.com', password: GOOD })).status, 401, 'admin cannot use the member page');
+  admin = browser(); await admin.session();
+  assert.equal((await admin.post('/api/auth/admin/login', { email: 'boss@example.com', password: GOOD })).status, 200);
 });
 
 test('CSRF and origin checks block forged requests', async function () {
@@ -68,28 +77,73 @@ test('CSRF and origin checks block forged requests', async function () {
   assert.equal((await b.post('/api/auth/login', { email: 'x@example.com', password: GOOD }, { headers: { origin: 'https://evil.example' } })).status, 403);
   assert.equal((await b.post('/api/auth/login', { email: 'x@example.com', password: GOOD }, { headers: { origin: null } })).status, 403);
   assert.equal((await b.post('/api/auth/login', { email: 'x@example.com', password: GOOD }, { headers: { 'sec-fetch-site': 'cross-site' } })).status, 403);
+  assert.equal((await b.post('/api/auth/register', { name: 'X', email: 'x@example.com' }, { headers: { 'x-csrf-token': 'wrong' } })).status, 403);
 });
 
-test('sign up, sign in, sign out and change password', async function () {
-  const b = browser();
-  await b.session();
-  let r = await b.post('/api/auth/register', { email: 'Dana@Example.com', password: 'tooshort' });
-  assert.equal(r.status, 400); assert.equal(r.body.field, 'password');
-  r = await b.post('/api/auth/register', { name: 'Dana', email: 'Dana@Example.com', password: GOOD });
-  assert.equal(r.status, 201); assert.equal(r.body.user.email, 'dana@example.com'); assert.equal(r.body.user.role, 'user');
-  assert.equal((await b.post('/api/auth/register', { email: 'dana@example.com', password: GOOD })).status, 409);
-  assert.equal((await b.session()).user.email, 'dana@example.com');
+test('an access request gives no access until an admin approves it', async function () {
+  const v = browser(); await v.session();
+  let r = await v.post('/api/auth/register', { name: '', email: 'pat@example.com' });
+  assert.equal(r.status, 400); assert.equal(r.body.field, 'name');
+  r = await v.post('/api/auth/register', { name: 'Pat Lee', email: 'Pat@Example.com' });
+  assert.equal(r.status, 202);
+  assert.ok(!r.headers.getSetCookie().join('').includes('codely_sid'), 'no session for a request');
+  assert.equal((await v.session()).user, null);
+  const again = await v.post('/api/auth/register', { name: 'Pat Lee', email: 'pat@example.com' });
+  assert.equal(again.status, 202, 'same answer for a known email');
+  r = await v.post('/api/auth/login', { email: 'pat@example.com', password: GOOD });
+  assert.equal(r.status, 401); assert.match(r.body.error, /admin has to approve/);
+  const list = await admin.get('/api/admin/users');
+  const pat = list.body.users.filter(function (x) { return x.email === 'pat@example.com'; })[0];
+  assert.equal(pat.status, 'pending'); assert.equal(pat.name, 'Pat Lee');
+  assert.equal(list.body.users.filter(function (x) { return x.email === 'pat@example.com'; }).length, 1, 'no duplicates');
+  // payment must be confirmed
+  assert.equal((await admin.post('/api/admin/users/' + pat.id + '/approve', {})).status, 400);
+  // members cannot approve
+  const m = browser(); await m.session();
+  assert.equal((await m.post('/api/admin/users/' + pat.id + '/approve', { paymentConfirmed: true })).status, 401);
+});
+
+test('approval issues a one-time temporary password that must be changed at first sign-in', async function () {
+  const a = await approved(admin, 'sam@example.com', 'Sam');
+  assert.match(a.temp, /^[A-Za-z0-9]{4}(-[A-Za-z0-9]{4}){3}$/);
+  const stored = fs.readFileSync(path.join(tmp, 'accounts.json'), 'utf8');
+  assert.ok(!stored.includes(a.temp), 'temporary password is only stored hashed');
+  const list = await admin.get('/api/admin/users');
+  assert.ok(!JSON.stringify(list.body).includes('scrypt'), 'no hashes leak');
+  const b = browser(); await b.session();
+  let r = await b.post('/api/auth/login', { email: 'sam@example.com', password: a.temp });
+  assert.equal(r.status, 200); assert.equal(r.body.user.mustChangePassword, true);
+  assert.match(r.headers.getSetCookie().join('\n'), /codely_sid=[^;]+; Path=\/; HttpOnly; SameSite=Strict/);
+  assert.equal((await b.post('/api/auth/password', { password: a.temp })).status, 400, 'cannot keep the temporary password');
+  assert.equal((await b.post('/api/auth/password', { password: 'short' })).status, 400);
+  r = await b.post('/api/auth/password', { password: GOOD });
+  assert.equal(r.status, 200); assert.equal(r.body.user.mustChangePassword, false);
+  assert.equal((await b.session()).user.mustChangePassword, false);
+  // from now on, normal sign-in with no approval step
+  assert.equal((await b.post('/api/auth/logout', {})).status, 200);
+  const c = browser(); await c.session();
+  assert.equal((await c.post('/api/auth/login', { email: 'sam@example.com', password: a.temp })).status, 401, 'temporary password no longer works');
+  r = await c.post('/api/auth/login', { email: 'sam@example.com', password: GOOD });
+  assert.equal(r.status, 200); assert.equal(r.body.user.mustChangePassword, false);
+  // a later change needs the current password
+  assert.equal((await c.post('/api/auth/password', { password: 'another long passphrase' })).status, 400);
+});
+
+test('sign out, change password and other devices', async function () {
+  const a = await approved(admin, 'dana@example.com', 'Dana');
+  const b = browser(); await b.session();
+  await b.post('/api/auth/login', { email: 'dana@example.com', password: a.temp });
+  await b.post('/api/auth/password', { password: GOOD });
   const oldSid = b.jar.codely_sid;
   assert.equal((await b.post('/api/auth/logout', {})).status, 200);
   assert.equal((await b.session()).user, null);
-  r = await b.post('/api/auth/login', { email: 'dana@example.com', password: 'wrong password here' });
-  assert.equal(r.status, 401); assert.equal(r.body.error, 'Incorrect email or password.');
-  r = await b.post('/api/auth/login', { email: 'nobody@example.com', password: 'wrong password here' });
-  assert.equal(r.status, 401); assert.equal(r.body.error, 'Incorrect email or password.', 'same message for unknown emails');
+  let r = await b.post('/api/auth/login', { email: 'nobody@example.com', password: 'wrong password here' });
+  assert.equal(r.status, 401);
+  const r2 = await b.post('/api/auth/login', { email: 'dana@example.com', password: 'wrong password here' });
+  assert.equal(r2.body.error, r.body.error, 'same message for unknown emails');
   r = await b.post('/api/auth/login', { email: 'dana@example.com', password: GOOD });
   assert.equal(r.status, 200);
   assert.notEqual(b.jar.codely_sid, oldSid, 'new session id on sign in');
-  // a second device
   const other = browser(); await other.session();
   assert.equal((await other.post('/api/auth/login', { email: 'dana@example.com', password: GOOD })).status, 200);
   const NEW = 'a brand new passphrase 42';
@@ -97,6 +151,30 @@ test('sign up, sign in, sign out and change password', async function () {
   assert.equal((await b.post('/api/auth/password', { current: GOOD, password: NEW })).status, 200);
   assert.equal((await b.session()).user.email, 'dana@example.com', 'this device stays signed in');
   assert.equal((await other.session()).user, null, 'other devices are signed out');
+});
+
+test('admin can reject, disable and reset; accounts file is never served', async function () {
+  const v = browser(); await v.session();
+  await v.post('/api/auth/register', { name: 'Rex', email: 'rex@example.com' });
+  let list = await admin.get('/api/admin/users');
+  const rex = list.body.users.filter(function (x) { return x.email === 'rex@example.com'; })[0];
+  assert.equal((await admin.post('/api/admin/users/' + rex.id + '/reject', {})).status, 200);
+  list = await admin.get('/api/admin/users');
+  assert.equal(list.body.users.filter(function (x) { return x.email === 'rex@example.com'; })[0].status, 'rejected');
+  const a = await approved(admin, 'kim@example.com', 'Kim');
+  const c = browser(); await c.session();
+  await c.post('/api/auth/login', { email: 'kim@example.com', password: a.temp });
+  await c.post('/api/auth/password', { password: GOOD });
+  assert.equal((await admin.post('/api/admin/users/' + a.id + '/disable', {})).status, 200);
+  assert.equal((await c.session()).user, null, 'disabled member is signed out');
+  assert.equal((await c.post('/api/auth/login', { email: 'kim@example.com', password: GOOD })).status, 403);
+  assert.equal((await admin.post('/api/admin/users/' + a.id + '/enable', {})).status, 200);
+  const reset = await admin.post('/api/admin/users/' + a.id + '/reset-password', {});
+  assert.equal(reset.status, 200); assert.ok(reset.body.tempPassword);
+  assert.equal((await c.post('/api/auth/login', { email: 'kim@example.com', password: GOOD })).status, 401, 'old password stops working');
+  const r = await c.post('/api/auth/login', { email: 'kim@example.com', password: reset.body.tempPassword });
+  assert.equal(r.status, 200); assert.equal(r.body.user.mustChangePassword, true);
+  for (const p of ['/.data/accounts.json', '/server/auth.js']) assert.notEqual((await fetch(base + p)).status, 200, p);
 });
 
 test('accounts lock after repeated failures', async function () {
@@ -108,30 +186,11 @@ test('accounts lock after repeated failures', async function () {
   assert.equal(r.status, 429, 'locked even with the right password');
 });
 
-test('admins sign in only on the admin endpoint and can manage accounts', async function () {
-  const store = createStore(path.join(tmp, 'accounts.json'));
-  await createAccount(store, 'boss@example.com', GOOD, 'admin');
-  const user = store.byEmail('cookie@example.com');
-  const a = browser(); await a.session();
-  assert.equal((await a.post('/api/auth/login', { email: 'boss@example.com', password: GOOD })).status, 401, 'admin cannot use the member page');
-  const m = browser(); await m.session();
-  assert.equal((await m.post('/api/auth/admin/login', { email: 'cookie@example.com', password: GOOD })).status, 401, 'member cannot use the admin page');
-  assert.equal((await m.get('/api/admin/users')).status, 401);
-  assert.equal((await a.post('/api/auth/admin/login', { email: 'boss@example.com', password: GOOD })).status, 200);
-  const list = await a.get('/api/admin/users');
-  assert.equal(list.status, 200); assert.ok(list.body.users.some(function (u) { return u.email === 'cookie@example.com'; }));
-  assert.ok(!JSON.stringify(list.body).includes('scrypt'), 'no hashes leak');
-  // disable signs the member out and blocks sign-in
-  const c = browser(); await c.session();
-  assert.equal((await c.post('/api/auth/login', { email: 'cookie@example.com', password: GOOD })).status, 200);
-  assert.equal((await a.post('/api/admin/users/' + user.id + '/disable', {})).status, 200);
-  assert.equal((await c.session()).user, null);
-  assert.equal((await c.post('/api/auth/login', { email: 'cookie@example.com', password: GOOD })).status, 403);
-  assert.equal((await a.post('/api/admin/users/' + user.id + '/enable', {})).status, 200);
-  // a member session cannot call admin actions
-  const d = browser(); await d.session();
-  await d.post('/api/auth/register', { email: 'member2@example.com', password: GOOD });
-  assert.equal((await d.post('/api/admin/users/' + user.id + '/disable', {})).status, 403);
+test('too many access requests from one network are blocked', async function () {
+  const v = browser(); await v.session();
+  let last;
+  for (let i = 0; i < 60; i++) { last = await v.post('/api/auth/register', { name: 'Flood', email: 'flood' + i + '@example.com' }); if (last.status === 429) break; }
+  assert.equal(last.status, 429);
 });
 
 test('too many failed sign-ins from one network are blocked', async function () {
@@ -139,5 +198,5 @@ test('too many failed sign-ins from one network are blocked', async function () 
   let last;
   for (let i = 0; i < 25; i++) { last = await b.post('/api/auth/login', { email: 'spray' + i + '@example.com', password: 'wrong password here' }); if (last.status === 429) break; }
   assert.equal(last.status, 429);
-  assert.equal((await b.post('/api/auth/login', { email: 'member2@example.com', password: GOOD })).status, 429, 'blocked for every account from this IP');
+  assert.equal((await b.post('/api/auth/login', { email: 'sam@example.com', password: GOOD })).status, 429, 'blocked for every account from this IP');
 });

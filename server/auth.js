@@ -9,6 +9,11 @@
      X-CSRF-Token header that matches the HttpOnly CSRF cookie (double submit), compared in constant time.
    - Rate limits: per IP for sign-in and sign-up, plus a per-email lock after repeated failures
      (kept by email whether or not the account exists, so a lock does not reveal accounts).
+   - Access is approved by an admin. "Request access" only records a name and the email used for the
+     Codely subscription (status "pending"); it never creates a usable login. An admin confirms the payment and
+     approves the request, which issues a one-time temporary password (shown to the admin once, stored only as
+     a hash, valid for 72 hours). The first sign-in with it must set a new password before anything else; after
+     that, sign-in is normal and needs no further approval.
    - Admins use a separate sign-in endpoint. Admin accounts cannot sign in on the user page and are only
      created from the command line: node tools/create-admin.js
    - Account data is stored in .data/accounts.json (never served: the static server blocks dot-folders). */
@@ -16,6 +21,7 @@
 const crypto = require('crypto'), fs = require('fs'), path = require('path');
 
 const SCRYPT = { N: 32768, r: 8, p: 1, keylen: 64, maxmem: 96 * 1024 * 1024 };
+const TEMP_TTL = 72 * 60 * 60 * 1000, FORCED_CHANGE_GRACE = 15 * 60 * 1000;
 const PW_MIN = 12, PW_MAX = 128, BODY_LIMIT = 8 * 1024;
 const MIN = 60 * 1000, HOUR = 60 * MIN, DAY = 24 * HOUR;
 const SESSION = {
@@ -25,7 +31,7 @@ const SESSION = {
 const LIMITS = {
   loginFail: { windowMs: 15 * MIN, max: 20 },  // failed sign-ins per IP (successful ones do not count)
   loginBurst: { windowMs: MIN, max: 30 },      // any sign-in requests per IP per minute
-  register: { windowMs: HOUR, max: 5 },        // new accounts per IP
+  register: { windowMs: HOUR, max: 5 },        // access requests per IP (CODELY_REQUEST_RATE_LIMIT)
   lockAfter: 5,                                // failures per email before a lock
   lockMs: 15 * MIN,                            // first lock; doubles each time, up to lockMaxMs
   lockMaxMs: DAY
@@ -60,6 +66,13 @@ async function verifyPassword(pw, stored) {
   const key = await scrypt(normPassword(pw), Buffer.from(parts[4], 'base64'), opts);
   return crypto.timingSafeEqual(key, Buffer.from(parts[5], 'base64'));
 }
+/* 16 random characters from an alphabet without look-alikes, in groups of 4: e.g. "k7Qm-xR3t-..." */
+function tempPassword() {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', out = [];
+  while (out.length < 16) { const b = crypto.randomBytes(32); for (let i = 0; i < b.length && out.length < 16; i++) if (b[i] < 232) out.push(A[b[i] % 58]); }
+  return out.join('').match(/.{4}/g).join('-');
+}
+function statusOf(u) { return u.status || 'active'; }
 function normEmail(e) { return typeof e === 'string' ? e.trim().toLowerCase() : ''; }
 function validEmail(e) { return e.length <= 254 && EMAIL_RE.test(e); }
 /* Returns an error message, or '' when the password is acceptable. */
@@ -104,7 +117,10 @@ function createStore(file) {
 }
 
 function publicUser(u) {
-  return { id: u.id, email: u.email, name: u.name || '', role: u.role, createdAt: u.createdAt, lastLoginAt: u.lastLoginAt || null, disabled: !!u.disabled };
+  return { id: u.id, email: u.email, name: u.name || '', role: u.role, status: statusOf(u), createdAt: u.createdAt, lastLoginAt: u.lastLoginAt || null, disabled: !!u.disabled, mustChangePassword: !!u.mustChangePassword };
+}
+function adminView(u) {
+  return Object.assign(publicUser(u), { paymentConfirmed: !!u.paymentConfirmed, approvedAt: u.approvedAt || null, approvedBy: u.approvedBy || null, tempExpiresAt: u.mustChangePassword ? u.tempExpiresAt || null : null });
 }
 
 /* ---------------- HTTP helpers ---------------- */
@@ -127,6 +143,7 @@ function createAuth(options) {
   const trustProxy = env.CODELY_TRUST_PROXY === '1';
   const cookieMode = (env.CODELY_COOKIE_SECURE || 'auto').toLowerCase();
   const allowSignup = env.CODELY_ALLOW_SIGNUP !== '0';
+  if (+env.CODELY_REQUEST_RATE_LIMIT > 0) LIMITS.register.max = +env.CODELY_REQUEST_RATE_LIMIT;
   const sessions = new Map();           // sha256(token) -> session
   const ipHits = new Map();             // kind:ip -> [timestamps]
   const failures = new Map();           // email -> { count, lockedUntil, locks }
@@ -180,7 +197,7 @@ function createAuth(options) {
     if (!s) return null;
     const t = now(), lim = SESSION[s.role === 'admin' ? 'admin' : 'user'];
     const u = store.byId(s.userId);
-    if (!u || u.disabled || u.role !== s.role || u.sessionVersion !== s.version || t - s.lastSeen > lim.idle || t - s.created > lim.max) { sessions.delete(key); return null; }
+    if (!u || u.disabled || statusOf(u) !== 'active' || u.role !== s.role || u.sessionVersion !== s.version || t - s.lastSeen > lim.idle || t - s.created > lim.max) { sessions.delete(key); return null; }
     s.lastSeen = t;
     return { key: key, session: s, user: u };
   }
@@ -220,6 +237,7 @@ function createAuth(options) {
 
   /* ---- handlers ---- */
   const GENERIC = 'Incorrect email or password.';
+  const GENERIC_USER = 'Incorrect email or password. If you requested access, an admin has to approve it first.';
   async function login(req, res, wantAdmin) {
     const body = await readPost(req, res); if (body === undefined) return;
     const ip = clientIp(req), email = normEmail(body.email), pw = body.password;
@@ -228,13 +246,16 @@ function createAuth(options) {
     if (locked(email)) return json(res, 429, { error: 'Too many failed attempts for this account. Try again later.' });
     const u = store.byEmail(email);
     let ok = false;
-    if (u) ok = await verifyPassword(pw, u.hash);
+    if (u && u.hash && statusOf(u) === 'active') ok = await verifyPassword(pw, u.hash);
     else await verifyPassword(pw, dummyHash || await hashPassword('x'.repeat(PW_MIN))); // same work for unknown emails
     const roleOk = u && (wantAdmin ? u.role === 'admin' : u.role === 'user');
     if (!ok || !roleOk || u.disabled) {
       recordFailure(email); hit('loginFail', ip);
       if (ok && u && u.disabled) return json(res, 403, { error: 'This account is disabled. Contact support.' });
-      return json(res, 401, { error: GENERIC });
+      return json(res, 401, { error: wantAdmin ? GENERIC : GENERIC_USER });
+    }
+    if (u.mustChangePassword && !(u.tempExpiresAt && Date.parse(u.tempExpiresAt) > now())) {
+      return json(res, 401, { error: 'Your temporary password has expired. Ask an admin for a new one.' });
     }
     failures.delete(email);
     // drop any session this browser already had, then issue a brand new one
@@ -247,17 +268,16 @@ function createAuth(options) {
   async function register(req, res) {
     const body = await readPost(req, res); if (body === undefined) return;
     if (!allowSignup) return json(res, 403, { error: 'Sign-up is closed.' });
-    if (limited('register', clientIp(req))) return json(res, 429, { error: 'Too many new accounts from this network. Try again later.' });
-    const email = normEmail(body.email), name = typeof body.name === 'string' ? body.name.trim().replace(/[\u0000-\u001f<>]/g, '').slice(0, 80) : '';
+    if (limited('register', clientIp(req))) return json(res, 429, { error: 'Too many requests from this network. Try again later.' });
+    const email = normEmail(body.email), name = typeof body.name === 'string' ? body.name.trim().replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').slice(0, 80) : '';
+    if (name.length < 2) return json(res, 400, { error: 'Enter your full name.', field: 'name' });
     if (!validEmail(email)) return json(res, 400, { error: 'Enter a valid email address.', field: 'email' });
-    const problem = passwordProblem(body.password, email);
-    if (problem) return json(res, 400, { error: problem, field: 'password' });
-    const hash = await hashPassword(body.password);
-    if (store.byEmail(email)) return json(res, 409, { error: 'An account with this email already exists. Sign in instead.', field: 'email' });
-    const u = store.add({ id: crypto.randomUUID(), email: email, name: name, role: 'user', hash: hash, sessionVersion: 1, createdAt: new Date(now()).toISOString(), lastLoginAt: new Date(now()).toISOString(), disabled: false });
-    const cur = readSession(req); if (cur) sessions.delete(cur.key);
-    const csrf = startSession(req, res, u);
-    json(res, 201, { user: publicUser(u), csrfToken: csrf });
+    /* The same answer whether or not the email is already known, so this form cannot be used to find accounts. */
+    if (!store.byEmail(email)) {
+      store.add({ id: crypto.randomUUID(), email: email, name: name, role: 'user', status: 'pending', hash: null, paymentConfirmed: false, sessionVersion: 1, createdAt: new Date(now()).toISOString(), lastLoginAt: null, disabled: false });
+      console.log('[auth] access request: ' + email);
+    }
+    json(res, 202, { ok: true, status: 'pending' });
   }
   async function logout(req, res) {
     const body = await readPost(req, res); if (body === undefined) return;
@@ -273,13 +293,15 @@ function createAuth(options) {
     if (!cur) return json(res, 401, { error: 'Sign in first.' });
     const ip = clientIp(req);
     if (limited('loginBurst', ip) || over('loginFail', ip)) return json(res, 429, { error: 'Too many attempts. Wait 15 minutes and try again.' });
-    if (typeof body.current !== 'string' || !(await verifyPassword(body.current, cur.user.hash))) { hit('loginFail', ip); return json(res, 400, { error: 'Your current password is not correct.', field: 'current' }); }
+    const forced = cur.user.mustChangePassword && now() - cur.session.created < FORCED_CHANGE_GRACE;
+    if (!forced && (typeof body.current !== 'string' || !(await verifyPassword(body.current, cur.user.hash)))) { hit('loginFail', ip); return json(res, 400, { error: 'Your current password is not correct.', field: 'current' }); }
     const problem = passwordProblem(body.password, cur.user.email);
     if (problem) return json(res, 400, { error: problem, field: 'password' });
-    const u = store.update(cur.user.id, { hash: await hashPassword(body.password), sessionVersion: (cur.user.sessionVersion || 1) + 1 });
+    if (cur.user.mustChangePassword && await verifyPassword(body.password, cur.user.hash)) return json(res, 400, { error: 'Choose a new password, not the temporary one.', field: 'password' });
+    const u = store.update(cur.user.id, { hash: await hashPassword(body.password), mustChangePassword: false, tempExpiresAt: null, sessionVersion: (cur.user.sessionVersion || 1) + 1 });
     endSessionsFor(u.id); // sign out every other device
     const csrf = startSession(req, res, u);
-    json(res, 200, { ok: true, csrfToken: csrf });
+    json(res, 200, { ok: true, user: publicUser(u), csrfToken: csrf });
   }
   function sessionInfo(req, res) {
     const cur = readSession(req), csrf = ensureCsrf(req, res);
@@ -292,7 +314,7 @@ function createAuth(options) {
   }
   async function adminUsers(req, res) {
     if (!requireAdmin(req, res)) return;
-    json(res, 200, { users: store.all().map(publicUser).sort(function (a, b) { return a.createdAt < b.createdAt ? 1 : -1; }) });
+    json(res, 200, { users: store.all().map(adminView).sort(function (a, b) { return a.createdAt < b.createdAt ? 1 : -1; }) });
   }
   async function adminSetDisabled(req, res, id, disabled) {
     const body = await readPost(req, res); if (body === undefined) return;
@@ -303,7 +325,34 @@ function createAuth(options) {
     store.update(u.id, { disabled: disabled, sessionVersion: (u.sessionVersion || 1) + (disabled ? 1 : 0) });
     if (disabled) endSessionsFor(u.id);
     console.log('[auth] admin ' + cur.user.email + (disabled ? ' disabled ' : ' enabled ') + u.email);
-    json(res, 200, { user: publicUser(store.byId(u.id)) });
+    json(res, 200, { user: adminView(store.byId(u.id)) });
+  }
+  /* approve (pending or rejected request, payment must be confirmed), reject, or issue a new temporary password */
+  async function adminAccess(req, res, id, action) {
+    const body = await readPost(req, res); if (body === undefined) return;
+    const cur = requireAdmin(req, res); if (!cur) return;
+    const u = store.byId(id);
+    if (!u) return json(res, 404, { error: 'No such account.' });
+    if (u.role !== 'user') return json(res, 400, { error: 'Admin accounts are managed with tools/create-admin.js.' });
+    const t = new Date(now()).toISOString(), st = statusOf(u);
+    if (action === 'reject') {
+      if (st !== 'pending') return json(res, 400, { error: 'Only pending requests can be rejected. Disable active accounts instead.' });
+      store.update(u.id, { status: 'rejected', hash: null, rejectedAt: t, rejectedBy: cur.user.email });
+      console.log('[auth] admin ' + cur.user.email + ' rejected ' + u.email);
+      return json(res, 200, { user: adminView(store.byId(u.id)) });
+    }
+    if (action === 'approve') {
+      if (st === 'active') return json(res, 400, { error: 'This account is already approved.' });
+      if (body.paymentConfirmed !== true) return json(res, 400, { error: 'Confirm the payment before approving.', field: 'payment' });
+    } else if (st !== 'active') return json(res, 400, { error: 'Approve the request first.' });
+    const temp = tempPassword();
+    const patch = { hash: await hashPassword(temp), mustChangePassword: true, tempExpiresAt: new Date(now() + TEMP_TTL).toISOString(), sessionVersion: (u.sessionVersion || 1) + 1 };
+    if (action === 'approve') Object.assign(patch, { status: 'active', paymentConfirmed: true, approvedAt: t, approvedBy: cur.user.email, disabled: false });
+    store.update(u.id, patch);
+    endSessionsFor(u.id);
+    failures.delete(u.email);
+    console.log('[auth] admin ' + cur.user.email + (action === 'approve' ? ' approved ' : ' reset the password of ') + u.email);
+    json(res, 200, { user: adminView(store.byId(u.id)), tempPassword: temp, expiresAt: patch.tempExpiresAt });
   }
 
   function method(req, res, m) { if (req.method === m) return true; json(res, 405, { error: 'Use ' + m + '.' }); return false; }
@@ -319,6 +368,8 @@ function createAuth(options) {
     if (url === '/api/admin/users') { if (method(req, res, 'GET')) wrap(adminUsers(req, res), res); return true; }
     const m = /^\/api\/admin\/users\/([0-9a-f-]{36})\/(disable|enable)$/.exec(url);
     if (m) { if (method(req, res, 'POST')) wrap(adminSetDisabled(req, res, m[1], m[2] === 'disable'), res); return true; }
+    const a = /^\/api\/admin\/users\/([0-9a-f-]{36})\/(approve|reject|reset-password)$/.exec(url);
+    if (a) { if (method(req, res, 'POST')) wrap(adminAccess(req, res, a[1], a[2]), res); return true; }
     if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { json(res, 404, { error: 'Not found.' }); return true; }
     return false;
   }
@@ -332,8 +383,8 @@ async function createAccount(store, email, password, role, name) {
   const problem = passwordProblem(password, email);
   if (problem) throw new Error(problem);
   const hash = await hashPassword(password), existing = store.byEmail(email);
-  if (existing) return store.update(existing.id, { hash: hash, role: role, disabled: false, sessionVersion: (existing.sessionVersion || 1) + 1 });
-  return store.add({ id: crypto.randomUUID(), email: email, name: name || '', role: role, hash: hash, sessionVersion: 1, createdAt: new Date().toISOString(), lastLoginAt: null, disabled: false });
+  if (existing) return store.update(existing.id, { hash: hash, role: role, status: 'active', mustChangePassword: false, disabled: false, sessionVersion: (existing.sessionVersion || 1) + 1 });
+  return store.add({ id: crypto.randomUUID(), email: email, name: name || '', role: role, status: 'active', hash: hash, sessionVersion: 1, createdAt: new Date().toISOString(), lastLoginAt: null, disabled: false });
 }
 
-module.exports = { createAuth, createStore, createAccount, hashPassword, verifyPassword, passwordProblem, normEmail, validEmail, SESSION, LIMITS };
+module.exports = { tempPassword, createAuth, createStore, createAccount, hashPassword, verifyPassword, passwordProblem, normEmail, validEmail, SESSION, LIMITS };
