@@ -339,3 +339,13 @@ textarea.code{flex:1;width:100%;min-height:200px;padding:14px;border:0;backgroun
 .msg.b .agent-copy{font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
 .msg.b .agent-copy:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .msg.b .mini-note{font-size:12px;opacity:.75}
+.msg.b .agent-status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.msg.b .agent-status .typing{padding:0}
+.msg.b .agent-stop{margin-left:auto;font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
+.msg.b .agent-cards{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.msg.b .agent-card{border:1px solid var(--line);border-radius:var(--rb);padding:10px;background:var(--bg)}
+.msg.b .agent-card-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.msg.b .agent-card-h span{font-size:11px;color:var(--mute)}
+.msg.b .agent-card p{margin:4px 0 8px;font-size:12px;color:var(--mute)}
+.msg.b .agent-card-a{display:flex;flex-wrap:wrap;gap:6px}
+.msg.b .agent-card-a .btn{font-size:11px;padding:4px 8px;text-decoration:none}

@@ -1,0 +1,103 @@
+/* Codely Knowledge Core retrieval: weighted BM25 keyword search with metadata filters.
+   Fields and weights: name 4, tags 2.5, category 2.5, description 1.5, class/element names in the
+   source 0.4. Small synonym map for common UI words. No network, no extra cost; scales to many
+   thousands of records (inverted index, built once per knowledge rebuild). */
+'use strict';
+
+const STOP = new Set('a an and are as at be but by can do for from get give have how i in is it me my need of on or please show some that the this to use want what which with you your yung ang mga para gusto ako ko mo naman lang po ba na sa ng codely component components'.split(' '));
+const SYN = {
+  btn: ['button'], buttons: ['button'], cta: ['button', 'call'], nav: ['navigation', 'navbar', 'menu'], navbar: ['navigation', 'nav'], menu: ['navigation', 'dropdown'],
+  modal: ['dialog', 'popup'], popup: ['modal', 'dialog'], dialog: ['modal'], hero: ['header', 'landing'], footer: ['footer'],
+  pricing: ['price', 'plan', 'pricing'], price: ['pricing'], plans: ['pricing'], testimonial: ['review', 'quote'], testimonials: ['testimonial'],
+  review: ['testimonial'], faq: ['accordion', 'question'], accordion: ['faq', 'collapse'], tabs: ['tab'], carousel: ['slider'], slider: ['carousel'],
+  loader: ['loading', 'spinner'], spinner: ['loading', 'loader'], loading: ['loader', 'spinner'], form: ['input', 'field'], login: ['sign', 'auth', 'form'],
+  signup: ['sign', 'register', 'form'], newsletter: ['subscribe', 'email'], countdown: ['timer'], timer: ['countdown'], toast: ['notification', 'alert'],
+  notification: ['toast', 'alert'], card: ['cards'], cards: ['card'], gallery: ['image', 'grid'], animated: ['animation'], animation: ['animated', 'motion'],
+  glow: ['neon'], neon: ['glow'], futuristic: ['neon', 'glow', 'cyber', 'gradient'], minimal: ['clean', 'simple'], dark: ['dark'],
+  portfolio: ['showcase', 'gallery', 'project'], ecommerce: ['product', 'cart', 'shop'], shop: ['product', 'cart'], cart: ['product', 'shop']
+};
+
+function tokenize(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter(function (w) { return w.length > 1; });
+}
+function stem(w) { return w.length > 4 && /s$/.test(w) && !/ss$/.test(w) ? w.slice(0, -1) : w; }
+function queryTerms(q) {
+  const base = tokenize(q).filter(function (w) { return !STOP.has(w); });
+  const out = new Map();
+  base.forEach(function (w) { out.set(stem(w), 1); (SYN[w] || []).forEach(function (s) { if (!out.has(stem(s))) out.set(stem(s), 0.5); }); });
+  return out;
+}
+
+function buildIndex(docs, fields) {
+  const postings = new Map(); let totalLen = 0;
+  const lens = docs.map(function (doc, i) {
+    let len = 0;
+    fields.forEach(function (f) {
+      tokenize(f.get(doc)).forEach(function (w) {
+        w = stem(w); len++;
+        let p = postings.get(w); if (!p) { p = new Map(); postings.set(w, p); }
+        p.set(i, (p.get(i) || 0) + f.w);
+      });
+    });
+    totalLen += len; return len;
+  });
+  return { docs: docs, postings: postings, lens: lens, avg: totalLen / Math.max(1, docs.length) };
+}
+
+function search(index, q, opts) {
+  opts = opts || {};
+  const terms = queryTerms(q), N = index.docs.length, k1 = 1.2, b = 0.6;
+  const scores = new Map();
+  terms.forEach(function (boost, term) {
+    const p = index.postings.get(term); if (!p) return;
+    const idf = Math.log(1 + (N - p.size + 0.5) / (p.size + 0.5));
+    p.forEach(function (tf, i) {
+      const s = idf * (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * index.lens[i] / index.avg));
+      scores.set(i, (scores.get(i) || 0) + s * boost);
+    });
+  });
+  let hits;
+  if (!terms.size) hits = index.docs.map(function (d, i) { return { i: i, s: 0 }; });
+  else hits = Array.from(scores, function (e) { return { i: e[0], s: e[1] }; });
+  hits = hits.filter(function (h) { return !opts.filter || opts.filter(index.docs[h.i]); });
+  hits.sort(function (a, b2) { return b2.s - a.s || a.i - b2.i; });
+  return hits.map(function (h) { return { doc: index.docs[h.i], score: Math.round(h.s * 100) / 100 }; });
+}
+
+function indexComponents(components, sources) {
+  return buildIndex(components, [
+    { w: 4, get: function (c) { return c.name; } },
+    { w: 2.5, get: function (c) { return c.tags.join(' ') + ' ' + c.categoryName + ' ' + c.category + ' ' + c.groupName; } },
+    { w: 1.5, get: function (c) { return c.description; } },
+    { w: 0.4, get: function (c) { const s = sources[c.id] || {}; return ((s.html || '').match(/class="[^"]*"|<[a-z][a-z0-9-]*/g) || []).join(' ').replace(/class=|"/g, ' ').replace(/[-_]/g, ' '); } }
+  ]);
+}
+function indexDocs(docs) {
+  return buildIndex(docs, [
+    { w: 4, get: function (d) { return d.title; } },
+    { w: 2, get: function (d) { return d.summary; } },
+    { w: 1, get: function (d) { return d.body; } }
+  ]);
+}
+
+/* Component search with filters: {category, group, framework, tag, difficulty, animated, section, limit}. */
+function searchComponents(k, q, f) {
+  f = f || {};
+  const cat = f.category ? String(f.category).toLowerCase() : '';
+  const filter = function (c) {
+    if (cat && c.category !== cat && c.categoryName.toLowerCase() !== cat && c.group !== cat) return false;
+    if (f.framework && c.frameworks.indexOf(f.framework) === -1) return false;
+    if (f.tag && c.tags.indexOf(String(f.tag).toLowerCase()) === -1) return false;
+    if (f.difficulty && c.difficulty.toLowerCase() !== String(f.difficulty).toLowerCase()) return false;
+    if (f.animated === true && !c.isAnimation) return false;
+    if (f.section === true && !c.isSection) return false;
+    return true;
+  };
+  return search(k.componentIndex, q, { filter: filter }).slice(0, Math.min(f.limit || 6, 20));
+}
+function searchDocs(k, q, f) {
+  f = f || {};
+  return search(k.docIndex, q, { filter: f.kind ? function (d) { return d.kind === f.kind; } : null }).filter(function (h) { return h.score > 0; }).slice(0, Math.min(f.limit || 4, 10));
+}
+
+module.exports = { tokenize: tokenize, queryTerms: queryTerms, indexComponents: indexComponents, indexDocs: indexDocs, searchComponents: searchComponents, searchDocs: searchDocs };

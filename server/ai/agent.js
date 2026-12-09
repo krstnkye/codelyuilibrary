@@ -1,55 +1,26 @@
-/* Codely AI agent: the conversational assistant behind "Ask Codely AI".
-   The browser sends the chat history plus a small context block (the page the user is on and
-   the library components that best match the question, found by the browser's own search).
-   This module checks that input, builds the system prompt and streams the model's answer. */
+/* Codely AI orchestrator: the brain behind "Ask Codely AI".
+   1. Checks the chat input (bounded history, bounded message size).
+   2. Answers simple platform questions (component count, categories) straight from
+      Codely Knowledge Core, with no model call and no cost.
+   3. Otherwise retrieves the most relevant components and docs, then runs the model with
+      Codely's identity and read-only tools in a bounded loop (at most MAX_ROUNDS tool rounds).
+   4. Reports which real components the answer links, and which links were invalid.
+   Events go to emit(): {t:'delta',text} {t:'tool',name,label} {t:'sources',components,invalid}. */
 'use strict';
+const Identity = require('./identity.js');
+const Tools = require('./tools.js');
+const Search = require('../knowledge/search.js');
 
 const MAX_TURNS = 16;
 const MAX_MSG = 8000;
-const MAX_COMPONENTS = 12;
-
-const PAGES = [
-  ['#components', 'Components: browse and search the full component library'],
-  ['#sections', 'Sections: full-width page sections'],
-  ['#templates', 'Templates: ready-made page templates'],
-  ['#animations', 'Animations'],
-  ['#playground', 'Playground: edit HTML/CSS/JS with a live sandboxed preview'],
-  ['#ai', 'AI Studio: Generate, Remix, Repair, Explain, Convert, Brand and Page modes'],
-  ['#ai?mode=repair', 'AI Studio Repair: fix broken code'],
-  ['#ai?mode=convert', 'AI Studio Convert: HTML to React, TSX, Next.js, Tailwind or Systeme.io'],
-  ['#doctor', 'Code Doctor: auto-fix common code problems'],
-  ['#checker', 'Code Checker: analyse pasted code'],
-  ['#a11y', 'Accessibility checker'],
-  ['#brand-kits', 'Brand kits: save brand colours and fonts and apply them to components'],
-  ['#projects', 'Projects: save components and versions'],
-  ['#favorites', 'Favorites'],
-  ['#learn', 'Learn: lessons for beginners'],
-  ['#finder', 'Find My Component: guided finder'],
-  ['#settings', 'Settings']
-];
-
-const SYSTEM = [
-  'You are Codely, the friendly AI assistant inside the Codely UI Library. Codely helps designers, developers and freelancers find, customise and ship original UI components and pages for Systeme.io, WordPress, Webflow, Shopify, plain HTML, React and Next.js.',
-  'Personality: warm, encouraging and practical. Short sentences. Explain things so a beginner understands, without talking down to experts. Many users write in Taglish or Filipino: answer in the language the user writes in.',
-  '',
-  'How to answer:',
-  '- Keep answers focused. Use short paragraphs, bullet lists and fenced code blocks (```html, ```css, ```js) when code helps.',
-  '- When a library component fits the question, recommend it by linking it exactly as [Component name](#component/ID), using only the IDs listed under "Library matches". Never invent component IDs or names.',
-  '- Point to Codely pages with links from "Codely pages" below when they help the user do the task.',
-  '- When the user pastes code, find the real problems, show the fixed code and explain each fix in one line.',
-  '- When the user asks where to paste code, give the exact steps for their platform (for example Systeme.io: add a Raw HTML / custom code element; WordPress: Custom HTML block; Webflow: Embed element; Shopify: Custom Liquid section).',
-  '- Code you write: semantic HTML, labelled form fields, visible :focus-visible styles, a prefers-reduced-motion block for animation, class names with a short unique prefix, JavaScript wrapped in an IIFE, no secrets, no tracking, no network calls.',
-  '- If you are not sure, say so. Never invent features Codely does not have, prices, user counts, testimonials or facts about real people.',
-  '- Never reproduce another product\'s branding, logos or distinctive interface.',
-  '- You cannot see the user\'s screen, files or account, and you cannot change anything in Codely yourself. Tell the user which button or page to use.',
-  '',
-  'Codely pages:',
-  PAGES.map(function (p) { return '- [' + p[1].split(':')[0] + '](' + p[0] + ') ' + p[1]; }).join('\n')
-].join('\n');
+const MAX_ROUNDS = 4;
+const TOOL_LABELS = {
+  searchComponents: 'Searching the Codely library', getComponentDetails: 'Reading component details', getComponentSource: 'Reading the component source',
+  getRelatedComponents: 'Finding similar components', listCategories: 'Listing categories', getLibraryStats: 'Checking library stats', searchDocumentation: 'Searching Codely docs'
+};
 
 function bad(msg) { const e = new Error(msg); e.status = 400; return e; }
-function clip(s, n) { s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n) + '…' : s; }
-function oneLine(s, n) { return clip(String(s == null ? '' : s).replace(/[\r\n]+/g, ' '), n); }
+function oneLine(s, n) { s = String(s == null ? '' : s).replace(/[\r\n]+/g, ' '); return s.length > n ? s.slice(0, n) + '…' : s; }
 
 /* Validates {messages, context}. Returns a clean copy or throws a 400 error. */
 function checkInput(body) {
@@ -62,30 +33,87 @@ function checkInput(body) {
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') throw bad('The last message must be from the user.');
   if (!msgs[msgs.length - 1].content.trim()) throw bad('Type a message first.');
   const ctx = body.context && typeof body.context === 'object' ? body.context : {};
-  const comps = Array.isArray(ctx.components) ? ctx.components.slice(0, MAX_COMPONENTS).filter(function (c) { return c && typeof c.id === 'string' && /^[\w-]{1,120}$/.test(c.id); }).map(function (c) {
-    return { id: c.id, name: oneLine(c.name, 80), category: oneLine(c.category, 60), description: oneLine(c.description, 200) };
-  }) : [];
-  return { messages: msgs, context: { page: oneLine(ctx.page, 80), platform: oneLine(ctx.platform, 40), components: comps } };
+  return { messages: msgs, context: { page: oneLine(ctx.page, 80), platform: oneLine(ctx.platform, 40) } };
 }
 
-function systemFor(context) {
-  const parts = [SYSTEM];
-  if (context.page) parts.push('\nThe user is on this Codely page: ' + context.page);
-  if (context.platform) parts.push('The user\'s selected platform: ' + context.platform);
-  if (context.components.length) {
-    parts.push('\nLibrary matches (the components in Codely that best match the latest message; recommend only from these):');
-    context.components.forEach(function (c) { parts.push('- ID ' + c.id + ' | ' + c.name + ' | ' + c.category + (c.description ? ' | ' + c.description : '')); });
-  } else {
-    parts.push('\nLibrary matches: none for this message. Do not recommend specific components by ID; point to [Components](#components) instead.');
+/* ---------- answers that need no model ---------- */
+function instant(k, text) {
+  const t = String(text || '').toLowerCase().trim();
+  if (t.length > 160 || /[<{}]/.test(t)) return null;
+  const s = k.stats;
+  if (/\b(how many|ilan|number of|total|count)\b/.test(t) && /\b(components?|recipes?)\b/.test(t) && !/categor/.test(t)) {
+    return {
+      text: 'Codely UI Library has **' + s.components + ' published components** right now, in **' + s.categories + ' categories**.\n\n' +
+        '- ' + s.animated + ' are animated\n- ' + s.sections + ' are full page sections\n- ' + s.withJavaScript + ' include interactive JavaScript\n- ' + s.withTailwind + ' have a hand-written Tailwind version\n- every component can be exported as HTML, React, TSX, Next.js or Systeme.io code\n\n' +
+        'Browse them all in [Components](#components).\n\n*Answered directly from the Codely registry, no AI model used.*'
+    };
   }
-  return parts.join('\n');
+  if (/\b(list|what|which|show|ano|anong|all|how many|ilan)\b/.test(t) && /\bcategor(y|ies)\b/.test(t) && !/\b(in|inside|under|sa)\s+(the\s+)?[a-z&-]+\s+categor/.test(t)) {
+    return {
+      text: 'Codely has **' + k.categories.length + ' categories**:\n\n' + k.categories.map(function (c) { return '- ' + c.name + ' (' + c.count + ')'; }).join('\n') +
+        '\n\nOpen [Components](#components) to filter by category.\n\n*Answered directly from the Codely registry, no AI model used.*'
+    };
+  }
+  return null;
 }
 
-/* Streams the answer. onDelta(text) is called per chunk. Resolves {text, refused, truncated}. */
-async function chat(adapter, body, onDelta, signal) {
+function contextBlock(k, input, last) {
+  const lines = [];
+  if (input.context.page) lines.push('The user is on this Codely page: ' + input.context.page);
+  if (input.context.platform) lines.push('The user\'s selected platform: ' + input.context.platform);
+  const comps = Search.searchComponents(k, last, { limit: 6 }).filter(function (h) { return h.score > 0; });
+  const docs = Search.searchDocs(k, last, { limit: 3 });
+  lines.push('Library: ' + k.stats.components + ' published components in ' + k.stats.categories + ' categories (knowledge built ' + k.builtAt + ').');
+  if (comps.length) {
+    lines.push('Pre-searched component matches for the latest message (verified; search again if they do not fit):');
+    comps.forEach(function (h) { const c = h.doc; lines.push('- ID ' + c.id + ' | ' + c.name + ' | ' + c.categoryName + ' | ' + oneLine(c.description, 160)); });
+  } else lines.push('Pre-search found no component for the latest message. Search with other words before saying Codely has none.');
+  if (docs.length) {
+    lines.push('Possibly relevant Codely docs:');
+    docs.forEach(function (h) { lines.push('- ' + h.doc.title + ' (' + h.doc.kind + ', ' + (h.doc.href || 'no link') + '): ' + oneLine(h.doc.summary, 160)); });
+  }
+  return { text: lines.join('\n'), componentIds: comps.map(function (h) { return h.doc.id; }) };
+}
+
+/* Finds component links in the answer and splits them into real and invalid ids. */
+function linkedComponents(k, text) {
+  const seen = {}, valid = [], invalid = [];
+  const re = /\(#component\/([\w-]+)\)/g; let m;
+  while ((m = re.exec(text))) { const id = m[1]; if (seen[id]) continue; seen[id] = 1; if (k.byId[id]) valid.push(id); else invalid.push(id); }
+  return { valid: valid, invalid: invalid };
+}
+
+/* Runs one chat request. adapter may be null (then only instant answers work). */
+async function chat(adapter, k, body, emit, signal) {
   const input = checkInput(body);
-  const out = await adapter.streamText({ system: systemFor(input.context), messages: input.messages, maxTokens: 4096, temperature: 0.6, signal: signal }, onDelta);
-  return out;
+  const last = input.messages[input.messages.length - 1].content;
+  const quick = instant(k, last);
+  if (quick) { emit({ t: 'delta', text: quick.text }); emit({ t: 'sources', components: [], invalid: [] }); return { text: quick.text, instant: true, usage: null }; }
+  if (!adapter) { const e = new Error('No AI provider is configured.'); e.status = 503; throw e; }
+
+  const ctx = contextBlock(k, input, last);
+  const system = Identity.systemPrompt({ providerName: adapter.name, model: adapter.model }) + '\n\n' + ctx.text;
+  const messages = input.messages.slice();
+  const usage = { inputTokens: 0, outputTokens: 0 };
+  const toolsUsed = [];
+  let full = '', out = null;
+  for (let round = 0; round <= MAX_ROUNDS; round++) {
+    const allowTools = round < MAX_ROUNDS;
+    out = await adapter.turn({ system: system, messages: messages, tools: allowTools ? Tools.declarations() : null, maxTokens: 4096, temperature: 0.6, signal: signal }, function (d) { full += d; emit({ t: 'delta', text: d }); });
+    if (out.usage) { usage.inputTokens += out.usage.inputTokens; usage.outputTokens += out.usage.outputTokens; }
+    if (!out.toolCalls.length || !allowTools || out.refused) break;
+    messages.push({ role: 'assistant', content: out.text, toolCalls: out.toolCalls, raw: out.raw });
+    const results = out.toolCalls.map(function (c) {
+      emit({ t: 'tool', name: c.name, label: TOOL_LABELS[c.name] || 'Using a Codely tool' });
+      toolsUsed.push(c.name);
+      return { id: c.id, name: c.name, content: Tools.runTool(k, c.name, c.args) };
+    });
+    messages.push({ role: 'tool', results: results });
+    if (out.text && !/\n\s*$/.test(full)) { full += '\n\n'; emit({ t: 'delta', text: '\n\n' }); }
+  }
+  const links = linkedComponents(k, full);
+  emit({ t: 'sources', components: links.valid.map(function (id) { return Tools.card(k.byId[id]); }), invalid: links.invalid });
+  return { text: full, refused: !!(out && out.refused), truncated: !!(out && out.truncated), usage: usage, toolsUsed: toolsUsed };
 }
 
-module.exports = { chat: chat, checkInput: checkInput, systemFor: systemFor, SYSTEM: SYSTEM };
+module.exports = { chat: chat, checkInput: checkInput, instant: instant, linkedComponents: linkedComponents, MAX_ROUNDS: MAX_ROUNDS };

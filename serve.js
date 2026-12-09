@@ -122,9 +122,9 @@ async function handleChat(req, res) {
     res.write('data: ' + JSON.stringify(obj) + '\n\n');
   }
   try {
-    const out = await provider.chat(body, function (text) { event({ t: 'delta', text: text }); }, ac.signal);
+    const out = await provider.chat(body, function (ev) { event(typeof ev === 'string' ? { t: 'delta', text: ev } : ev); }, ac.signal);
     if (ac.signal.aborted) return;
-    event({ t: 'done', refused: !!out.refused, truncated: !!out.truncated, provider: provider.status().provider });
+    event({ t: 'done', refused: !!out.refused, truncated: !!out.truncated, instant: !!out.instant, usage: out.usage || null, tools: out.toolsUsed || [], provider: out.instant ? 'Codely registry' : provider.status().provider });
     res.end();
   } catch (e) {
     if (ac.signal.aborted) return;

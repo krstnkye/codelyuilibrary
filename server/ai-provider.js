@@ -1,12 +1,15 @@
-/* Codely AI provider (server side only).
-   Calls Claude through the official Anthropic SDK. The API key is read from the environment
-   (ANTHROPIC_API_KEY, set in .env) and never leaves the server.
-   Output is constrained with structured outputs (JSON schema) and validated again before it
-   is returned to the browser. */
+/* Codely AI (server side only).
+   AI Studio prompts and result handling, plus the entry point for the Ask Codely AI agent.
+   The model is reached through the provider registry in server/ai/ (Gemini, Claude,
+   OpenAI-compatible: OpenAI, DeepSeek, Ollama), chosen in .env, so it can be swapped without
+   changing this file. API keys are read from the environment and never leave the server.
+   Studio output is constrained to RESULT_SCHEMA (JSON) and validated again before it is
+   returned to the browser. Usage is counted per day and capped (CODELY_AI_DAILY_REQUESTS). */
 'use strict';
 const path = require('path');
 const CodelyAI = require(path.join(__dirname, '..', 'core', 'ai.js'));
 const Agent = require(path.join(__dirname, 'ai', 'agent.js'));
+const { createKnowledge } = require(path.join(__dirname, 'knowledge', 'core.js'));
 
 const { selectAdapter } = require(path.join(__dirname, 'ai', 'index.js'));
 const DEFAULT_MODEL = require(path.join(__dirname, 'ai', 'providers', 'anthropic.js')).DEFAULT_MODEL;
@@ -76,8 +79,10 @@ function buildPrompt(mode, input) {
 }
 
 /* createProvider(opts)
-   - opts.env: settings object (normally process.env); the registry picks Gemini or Claude.
-   - opts.fetch: fetch to use for Gemini (tests).
+   - opts.env: settings object (normally process.env); the registry picks the provider.
+   - opts.fetch: fetch to use for HTTP providers (tests).
+   - opts.root: folder to build Codely Knowledge Core from (default: this repository).
+   - opts.knowledge: a ready knowledge object {get()} (tests).
    - Legacy form {apiKey, model, client}: Anthropic with that key or fake client (tests). */
 function createProvider(opts) {
   opts = opts || {};
@@ -85,17 +90,32 @@ function createProvider(opts) {
   if (!env) env = { CODELY_AI_PROVIDER: opts.apiKey || opts.client ? 'anthropic' : '', ANTHROPIC_API_KEY: opts.apiKey, CODELY_AI_MODEL: opts.model };
   const picked = selectAdapter(env, { fetch: opts.fetch, anthropicClient: opts.client });
   const adapter = picked.adapter;
+  const knowledge = opts.knowledge || createKnowledge(opts.root || path.join(__dirname, '..'));
+  const dailyCap = +(env.CODELY_AI_DAILY_REQUESTS || 500);
+  const usage = { day: '', requests: 0, inputTokens: 0, outputTokens: 0, instant: 0 };
+  function today() { const d = new Date().toISOString().slice(0, 10); if (usage.day !== d) { usage.day = d; usage.requests = 0; usage.inputTokens = 0; usage.outputTokens = 0; usage.instant = 0; } return usage; }
+  function spend() {
+    const u = today();
+    if (u.requests >= dailyCap) { const e = new Error('Codely AI reached the daily request limit on this server (' + dailyCap + '). It resets at midnight UTC.'); e.status = 429; throw e; }
+    u.requests++;
+  }
+  function record(x) { if (x) { const u = today(); u.inputTokens += x.inputTokens || 0; u.outputTokens += x.outputTokens || 0; } }
   function notConfigured() { const e = new Error('No AI provider is configured. ' + (picked.reason || '')); e.status = 503; return e; }
   return {
     adapter: adapter,
+    knowledge: knowledge,
     status: function () {
-      if (adapter) return { configured: true, provider: adapter.name, providerId: adapter.id, model: adapter.model, features: { studio: true, chat: true, stream: true } };
-      return { configured: false, reason: picked.reason };
+      const u = today();
+      const base = { usage: { day: u.day, requests: u.requests, dailyLimit: dailyCap, inputTokens: u.inputTokens, outputTokens: u.outputTokens, instantAnswers: u.instant } };
+      if (adapter) return Object.assign({ configured: true, provider: adapter.name, providerId: adapter.id, model: adapter.model, features: { studio: true, chat: true, stream: true, tools: true, knowledge: true } }, base);
+      return Object.assign({ configured: false, reason: picked.reason, features: { chat: false, instant: true, knowledge: true } }, base);
     },
     run: async function (mode, input, signal) {
       if (!adapter) throw notConfigured();
       const prompt = buildPrompt(mode, input);
+      spend();
       const out = await adapter.generateJSON({ system: SYSTEM, messages: [{ role: 'user', content: prompt }], schema: CodelyAI.RESULT_SCHEMA, maxTokens: 32000, signal: signal });
+      record(out.usage);
       if (out.refused) {
         const r = CodelyAI.emptyResult('Request declined');
         r.summary = 'The AI model declined this request. Try rephrasing it as a UI component or page.';
@@ -109,9 +129,17 @@ function createProvider(opts) {
       if (!v.ok) { const er = new Error('The AI result failed validation: ' + v.errors.slice(0, 3).join('; ')); er.status = 502; throw er; }
       return result;
     },
-    chat: async function (body, onDelta, signal) {
+    /* emit(event) gets {t:'delta',text} / {t:'tool',...} / {t:'sources',...}. Instant answers work without a provider. */
+    chat: async function (body, emit, signal) {
+      const k = knowledge.get();
+      const input = Agent.checkInput(body);
+      const last = input.messages[input.messages.length - 1].content;
+      if (Agent.instant(k, last)) { today().instant++; return Agent.chat(null, k, body, emit, signal); }
       if (!adapter) throw notConfigured();
-      return Agent.chat(adapter, body, onDelta, signal);
+      spend();
+      const out = await Agent.chat(adapter, k, body, emit, signal);
+      record(out.usage);
+      return out;
     }
   };
 }

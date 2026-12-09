@@ -55,20 +55,23 @@ test('Gemini errors and safety blocks become clear results', async function () {
   await assert.rejects(cut.run('generate', { prompt: 'a blue button' }), /cut off/);
 });
 
-test('agent chat streams Gemini SSE text and sends library context', async function () {
+test('agent chat streams Gemini SSE text, grounds on the real registry and checks links', async function () {
   const seen = [];
-  const fakeFetch = function (url, init) { seen.push({ url: url, body: JSON.parse(init.body) }); return Promise.resolve(sseResponse([cand('Try the '), cand('[Pricing card](#component/pricing-1).', 'STOP')])); };
+  const fakeFetch = function (url, init) { seen.push({ url: url, body: JSON.parse(init.body) }); return Promise.resolve(sseResponse([cand('Try the '), cand('[Glass card](#component/glass-pricing-card) or [Fake](#component/not-a-real-one).', 'STOP')])); };
   const p = createProvider({ env: { GEMINI_API_KEY: 'k' }, fetch: fakeFetch });
-  const parts = [];
-  const out = await p.chat({ messages: [{ role: 'assistant', content: 'hi' }, { role: 'user', content: 'pricing card?' }], context: { page: '#home', components: [{ id: 'pricing-1', name: 'Pricing card', category: 'Pricing' }, { id: 'bad id!', name: 'x' }] } }, function (t) { parts.push(t); });
-  assert.equal(out.text, 'Try the [Pricing card](#component/pricing-1).');
-  assert.deepEqual(parts, ['Try the ', '[Pricing card](#component/pricing-1).']);
-  assert.match(seen[0].url, /:streamGenerateContent\?alt=sse$/);
+  const events = [];
+  const out = await p.chat({ messages: [{ role: 'assistant', content: 'hi' }, { role: 'user', content: 'glass pricing card?' }], context: { page: '#home' } }, function (e) { events.push(e); });
+  assert.equal(out.text, 'Try the [Glass card](#component/glass-pricing-card) or [Fake](#component/not-a-real-one).');
+  assert.deepEqual(events.filter(function (e) { return e.t === 'delta'; }).map(function (e) { return e.text; }), ['Try the ', '[Glass card](#component/glass-pricing-card) or [Fake](#component/not-a-real-one).']);
+  const src = events.filter(function (e) { return e.t === 'sources'; })[0];
+  assert.deepEqual(src.components.map(function (c) { return c.id; }), ['glass-pricing-card']);
+  assert.deepEqual(src.invalid, ['not-a-real-one']);
+  assert.ok(seen[0].url.endsWith(':streamGenerateContent?alt=sse'));
   const sys = seen[0].body.systemInstruction.parts[0].text;
-  assert.match(sys, /ID pricing-1 \| Pricing card/);
-  assert.ok(!sys.includes('bad id!'));
+  assert.ok(sys.includes('ID glass-pricing-card |'));
+  assert.match(sys, /Codely AI/);
+  assert.ok(seen[0].body.tools[0].functionDeclarations.length >= 5);
   assert.equal(seen[0].body.contents.length, 1, 'leading assistant turn is dropped');
-  assert.equal(seen[0].body.contents[0].role, 'user');
 });
 
 test('agent input checks', function () {

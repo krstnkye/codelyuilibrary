@@ -982,43 +982,57 @@ function agentHistory(){
     return{role:m.r==='u'?'user':'assistant',content:m.r==='u'?m.t:(m.md||'')};
   });
 }
+var agentLastMsg='';
 function agentSend(msg,chb){
+  agentLastMsg=msg;
   var bubble=document.createElement('div');bubble.className='msg b agent';
-  bubble.innerHTML='<div class="typing"><span></span><span></span><span></span></div>';
+  bubble.innerHTML='<div class="agent-status" aria-live="polite"><span class="typing"><span></span><span></span><span></span></span><span data-agent-st>Thinking…</span><button type="button" class="agent-stop" data-agent-stop>Stop</button></div><div class="agent-body"></div>';
   chb.appendChild(bubble);chb.scrollTop=chb.scrollHeight;
+  var st=bubble.querySelector('[data-agent-st]'),body=bubble.querySelector('.agent-body'),statusBar=bubble.querySelector('.agent-status');
   if(agentCtrl)agentCtrl.abort();
   var ctrl=agentCtrl=typeof AbortController!=='undefined'?new AbortController():null;
-  var reg=window.CX&&window.CX.reg;
-  var ctx=CodelyAgent.context(msg,reg,window.CodelyRegistry,{page:(location.hash||'#home').split('?')[0],platform:currentPf&&currentPf!=='generic'&&PF_MAP[currentPf]?PF_MAP[currentPf].n:''});
+  var ctx={page:(location.hash||'#home').split('?')[0],platform:currentPf&&currentPf!=='generic'&&PF_MAP[currentPf]?PF_MAP[currentPf].n:''};
   if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-thinking',{});
-  var stuck=chb.scrollHeight-chb.scrollTop-chb.clientHeight<60,raf=0,latest='';
-  function paint(){raf=0;bubble.innerHTML=CodelyAgent.markdown(latest);if(stuck)chb.scrollTop=chb.scrollHeight}
-  return CodelyAgent.stream(agentHistory(),ctx,{signal:ctrl&&ctrl.signal,onDelta:function(d,full){latest=full;stuck=chb.scrollHeight-chb.scrollTop-chb.clientHeight<80;if(!raf)raf=requestAnimationFrame(paint)}})
+  var stuck=true,raf=0,latest='';
+  function paint(){raf=0;body.innerHTML=CodelyAgent.markdown(latest);st.textContent=/```[^`]*$/.test(latest)?'Writing code…':'Answering…';if(stuck)chb.scrollTop=chb.scrollHeight}
+  function finish(text,out){
+    if(raf)cancelAnimationFrame(raf);
+    statusBar.remove();
+    body.innerHTML=CodelyAgent.markdown(text)+(out&&out.sources?CodelyAgent.cards(out.sources):'');
+    if(out&&!out.instant&&out.provider)body.insertAdjacentHTML('beforeend','<p class="mini-note">Codely AI · '+esc(out.provider)+(out.sources&&out.sources.length?' · '+out.sources.length+' verified Codely component'+(out.sources.length>1?'s':''):'')+'</p>');
+    chatHistory.push({r:'b',t:body.innerHTML,md:text,ai:true});
+    if(stuck)chb.scrollTop=chb.scrollHeight;
+  }
+  return CodelyAgent.stream(agentHistory(),ctx,{signal:ctrl&&ctrl.signal,
+    onTool:function(ev){st.textContent=(ev.label||'Using a Codely tool')+'…';if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-thinking',{})},
+    onDelta:function(d,full){latest=full;stuck=chb.scrollHeight-chb.scrollTop-chb.clientHeight<80;if(!raf)raf=requestAnimationFrame(paint)}})
     .then(function(out){
-      if(raf)cancelAnimationFrame(raf);
       var text=out.text;
       if(out.refused&&!text)text='I can\'t help with that one. Try asking about a component, your code or where to paste something.';
       if(out.truncated)text+='\n\n*(The answer was cut off. Ask me to continue.)*';
-      bubble.innerHTML=CodelyAgent.markdown(text);
-      chatHistory.push({r:'b',t:bubble.innerHTML,md:text,ai:true});
-      chb.scrollTop=chb.scrollHeight;
+      finish(text,out);
       if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-done',{});
+    },function(e){
+      if(e&&e.name==='AbortError'){finish((latest||'')+'\n\n*(Stopped.)*',null);if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-done',{});return}
+      bubble.remove();throw e;
     });
 }
-function chatSend(msg){
+function chatSend(msg,isRetry){
   if(!msg||!msg.trim())return;
   var chb=$('#chb');
   /* user msg */
-  chb.insertAdjacentHTML('beforeend','<div class="msg u">'+esc(msg)+'</div>');
-  chatHistory.push({r:'u',t:msg});
+  if(!isRetry){
+    chb.insertAdjacentHTML('beforeend','<div class="msg u">'+esc(msg)+'</div>');
+    chatHistory.push({r:'u',t:msg});
+  }
   chb.scrollTop=chb.scrollHeight;
   var agentReady=window.CodelyAgent?CodelyAgent.status():Promise.resolve({connected:false});
   agentReady.then(function(s){
-    if(!s.connected)return localReply(msg,chb);
+    /* the server answers registry questions (counts, categories) even without an AI provider */
+    if(!s.connected&&!s.server)return localReply(msg,chb);
     agentSend(msg,chb).catch(function(e){
-      if(e&&e.name==='AbortError')return;
-      var last=chb.querySelector('.msg.agent:last-child');if(last)last.remove();
-      chb.insertAdjacentHTML('beforeend','<div class="msg b"><p>'+esc((e&&e.message)||'The AI did not answer.')+'</p><p class="mini-note">Here is what the local helper suggests instead:</p></div>');
+      if(!s.connected&&e&&e.status===503)return localReply(msg,chb);
+      chb.insertAdjacentHTML('beforeend','<div class="msg b"><p>'+esc((e&&e.message)||'The AI did not answer.')+'</p><p><button type="button" class="btn sm ghost" data-agent-retry>Try again</button></p><p class="mini-note">Here is what the offline helper suggests meanwhile:</p></div>');
       if(window.Codely&&window.Codely.emit)window.Codely.emit('error',{});
       localReply(msg,chb);
     });
@@ -1268,6 +1282,14 @@ $('#chat-new').onclick=function(){if(agentCtrl)agentCtrl.abort();chatHistory=[];
 $('#chb').addEventListener('click',function(e){
   var cp=e.target.closest('[data-agent-copy]');
   if(cp){var pre=cp.closest('.agent-code').querySelector('code');copyText(pre?pre.textContent:'');return}
+  if(e.target.closest('[data-agent-stop]')){if(agentCtrl)agentCtrl.abort();return}
+  var rt=e.target.closest('[data-agent-retry]');
+  if(rt){rt.disabled=true;chatSend(agentLastMsg,true);return}
+  var cc=e.target.closest('[data-agent-copycomp]');
+  if(cc){var rec=window.CX&&CX.reg&&CX.reg.byId[cc.getAttribute('data-agent-copycomp')];
+    if(rec&&window.CodelyConvert)copyText(CodelyConvert.allInOne(rec.code));else toast('Open the component to copy its code');return}
+  var sm=e.target.closest('[data-agent-similar]');
+  if(sm){chatSend('Show me components similar to '+sm.getAttribute('data-name')+' (id '+sm.getAttribute('data-agent-similar')+')');return}
   var a=e.target.closest('a[data-agent-link]');
   if(a)closeChat();
 });

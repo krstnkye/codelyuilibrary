@@ -23,8 +23,11 @@
     if (typeof fetch === 'undefined') return Promise.resolve({ connected: false });
     statusP = fetch('api/ai/status', { headers: { accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : { configured: false }; })
-      .then(function (s) { return s && s.configured && (!s.features || s.features.chat) ? { connected: true, provider: s.provider, model: s.model } : { connected: false, reason: s && s.reason }; })
-      .catch(function () { return { connected: false, reason: 'No AI server is running.' }; });
+      .then(function (s) {
+        var server = !!(s && s.usage);
+        return s && s.configured && (!s.features || s.features.chat) ? { connected: true, server: true, provider: s.provider, model: s.model } : { connected: false, server: server, instant: !!(s && s.features && s.features.instant), reason: s && s.reason };
+      })
+      .catch(function () { return { connected: false, server: false, reason: 'No AI server is running.' }; });
     return statusP;
   }
 
@@ -51,14 +54,16 @@
       .then(function (r) {
         var type = r.headers.get('content-type') || '';
         if (!r.ok || type.indexOf('text/event-stream') === -1) {
-          return r.json().catch(function () { return {}; }).then(function (j) { throw new Error((j && j.error) || 'AI request failed (' + r.status + ')'); });
+          return r.json().catch(function () { return {}; }).then(function (j) { var e = new Error((j && j.error) || 'AI request failed (' + r.status + ')'); e.status = r.status; throw e; });
         }
-        var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', full = '', done = null, err = null;
+        var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', full = '', done = null, err = null, sources = { components: [], invalid: [] };
         function handle(ev) {
           var data = ev.split(/\r?\n/).filter(function (l) { return l.indexOf('data:') === 0; }).map(function (l) { return l.slice(5).trim(); }).join('');
           if (!data) return;
           var j; try { j = JSON.parse(data); } catch (e) { return; }
           if (j.t === 'delta' && typeof j.text === 'string') { full += j.text; if (opts.onDelta) opts.onDelta(j.text, full); }
+          else if (j.t === 'tool') { if (opts.onTool) opts.onTool(j); }
+          else if (j.t === 'sources') { sources = { components: j.components || [], invalid: j.invalid || [] }; }
           else if (j.t === 'done') done = j;
           else if (j.t === 'error') err = new Error(j.error || 'The AI stopped with an error.');
         }
@@ -70,11 +75,34 @@
             if (!x.done) return pump();
             if (buf.trim()) handle(buf);
             if (err) { err.partial = full; throw err; }
-            return { text: full, refused: !!(done && done.refused), truncated: !!(done && done.truncated), provider: done && done.provider };
+            return { text: stripInvalid(full, sources.invalid), sources: sources.components, refused: !!(done && done.refused), truncated: !!(done && done.truncated), instant: !!(done && done.instant), usage: done && done.usage, provider: done && done.provider };
           });
         }
         return pump();
       });
+  }
+
+  /* Links to component ids the server could not find become plain text (never a dead link). */
+  function stripInvalid(text, invalid) {
+    if (!invalid || !invalid.length) return text;
+    return String(text).replace(/\[([^\]\n]{1,200})\]\(#component\/([\w-]+)\)/g, function (m, t, id) { return invalid.indexOf(id) !== -1 ? t : m; });
+  }
+
+  /* Component cards with real actions. Every href is a working Codely route. */
+  function cards(list) {
+    if (!list || !list.length) return '';
+    return '<div class="agent-cards">' + list.slice(0, 6).map(function (c) {
+      var id = esc(c.id), nm = esc(c.name);
+      return '<div class="agent-card"><div class="agent-card-h"><a href="#component/' + id + '" data-agent-link><strong>' + nm + '</strong></a><span>' + esc(c.category || '') + '</span></div>' +
+        (c.description ? '<p>' + esc(c.description) + '</p>' : '') +
+        '<div class="agent-card-a">' +
+        '<a class="btn sm ghost" href="#component/' + id + '" data-agent-link>View</a>' +
+        '<a class="btn sm ghost" href="#playground/' + id + '" data-agent-link>Open in Playground</a>' +
+        '<a class="btn sm ghost" href="#ai?mode=remix&amp;component=' + id + '" data-agent-link>Remix</a>' +
+        '<button type="button" class="btn sm ghost" data-agent-copycomp="' + id + '">Copy code</button>' +
+        '<button type="button" class="btn sm ghost" data-agent-similar="' + id + '" data-name="' + nm + '">Find similar</button>' +
+        '</div></div>';
+    }).join('') + '</div>';
   }
 
   /* ---------- safe markdown ---------- */
@@ -123,5 +151,5 @@
     return out.join('');
   }
 
-  return { status: status, context: context, stream: stream, markdown: markdown, safeHref: safeHref, esc: esc };
+  return { status: status, context: context, stream: stream, markdown: markdown, cards: cards, stripInvalid: stripInvalid, safeHref: safeHref, esc: esc };
 });
