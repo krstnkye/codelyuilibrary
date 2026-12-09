@@ -72,5 +72,5 @@
     iframe.srcdoc = built.doc;
     return built;
   }
-  return { buildDoc: buildDoc, mount: mount, SANDBOX: SANDBOX, CSP: CSP, THEMES: THEMES };
+  return { buildDoc: buildDoc, mount: mount, bridge: bridge, newToken: newToken, SANDBOX: SANDBOX, CSP: CSP, THEMES: THEMES };
 });

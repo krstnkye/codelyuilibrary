@@ -4,6 +4,8 @@ Read `README.md` first for the architecture. These are the rules that keep Codel
 
 ## Ground rules
 
+- Run the app with `npm start`: it always serves http://localhost:8080. Do not move Codely to another port (sign-in cookies and bookmarks belong to localhost:8080). If 8080 is busy, stop the other program. `.claude/launch.json` pins 8080 for the Claude desktop preview.
+- Commit and push finished work to `main` as you go, not only at the end. The owner continues on other accounts and devices when usage limits are reached, and GitHub is the only shared copy.
 - Stay vanilla: plain HTML, CSS and ES5-style JavaScript (`var`, `function`), no framework, no bundler, no TypeScript in the app. Node code in `serve.js`, `server/` and `tests/` may use modern syntax.
 - Do not rename or remove existing routes, recipe names, localStorage keys or `window.*` APIs. Other code and users' saved data depend on them:
   - localStorage: `codely-ws-v1` (workspace), `codely-fav` (favorites, shared with app.js), `codely-theme`, `codely-motion`, `codely-sound`, `codely-xray`, `codely-intro-seen`, `codely-pg-draft`, `codely-sb-collapsed`

@@ -181,9 +181,22 @@ function createServer(rootDirectory) {
 const server = createServer(root);
 
 if (require.main === module) {
+  /* Codely always runs locally at http://localhost:8080 (npm start passes 8080). If the port is busy,
+     stop with a clear message instead of moving to another port: sign-in cookies and bookmarks
+     belong to localhost:8080. */
+  server.on('error', function (e) {
+    if (e.code === 'EADDRINUSE') {
+      console.error('Port ' + port + ' is already in use, so Codely did not start.');
+      console.error('Codely runs at http://localhost:' + port + '. Close the other program or terminal using that port (often an earlier "npm start"), then run npm start again.');
+      process.exit(1);
+    }
+    throw e;
+  });
   server.listen(port, host, function () {
     const s = provider.status();
-    console.log('Codely is running at http://' + (host === '0.0.0.0' ? 'localhost' : host) + ':' + port);
+    const shown = host === '0.0.0.0' || host === '127.0.0.1' || host === '::1' ? 'localhost' : host;
+    console.log('Codely is running at http://' + shown + ':' + port);
+    if (port !== 8080) console.log('Note: Codely normally runs on port 8080. This run uses port ' + port + ' because it was asked for.');
     console.log(s.configured ? 'AI Studio: connected to ' + s.provider + ' (' + s.model + ')' : 'AI Studio: demo mode (' + s.reason + ')');
   });
 }

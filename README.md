@@ -21,6 +21,8 @@ npm install        # only needed for AI Studio with a real model, and for the br
 npm start          # http://localhost:8080
 ```
 
+Codely always runs at **http://localhost:8080**. If port 8080 is already in use, `npm start` stops with a message instead of picking another port: close the other program (often an earlier `npm start` window) and run it again. The Claude desktop preview uses `.claude/launch.json`, which pins the same port.
+
 `node serve.js . 8080` works too, without `npm install`. Opening `index.html` directly mostly works, but AI Studio stays in demo mode and some browsers block features on `file://` pages.
 
 ### Connect a real AI model (optional)
