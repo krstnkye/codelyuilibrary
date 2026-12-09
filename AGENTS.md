@@ -42,6 +42,16 @@ Script order in `index.html` matters: recipes, then `content/tailwind.js`, then 
 - Toggle buttons use `aria-pressed`; tabs use `role="tab"` + `aria-selected` and arrow keys.
 - Respect reduced motion (`@media (prefers-reduced-motion: reduce)` and `html[data-motion=reduce]`).
 
+## Continuing the Codely AI agent work (any coding agent, e.g. ChatGPT / Codex or Claude)
+
+1. Pull `main`. Read `docs/AI_AGENT_PLAN.md` (phase table, live check, next priorities) and `docs/CODELY_AI_ARCHITECTURE.md` (how it works).
+2. Keep the rules in that architecture doc: keys only in `.env`; the model gets read-only tools only (`server/ai/tools.js`); Codely AI never invents components, counts or features; anything that changes data is a user-clicked button; drafts never enter the Knowledge Core.
+3. New provider = one file in `server/ai/providers/` implementing `turn`, `streamText`, `generateJSON`, plus one entry in `server/ai/index.js`.
+4. New tool = one entry in `TOOLS` in `server/ai/tools.js` with a schema; add a test in `tests/knowledge.test.js`.
+5. After changing components run `npm run knowledge:sync`. Then run the checks below, update `docs/AI_AGENT_PLAN.md`, commit and push to `main`.
+
+To use ChatGPT models as Codely AI's brain: in `.env` set `CODELY_AI_PROVIDER=openai`, `OPENAI_API_KEY=...` and `CODELY_AI_MODEL=<an OpenAI model id>`.
+
 ## Checks before you finish
 
 ```bash
