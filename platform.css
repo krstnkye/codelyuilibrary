@@ -549,3 +549,18 @@ html[data-motion=reduce] .cx-auth-spin,html[data-motion=reduced] .cx-auth-spin{a
 .cx-auth-paid input{width:16px;height:16px;accent-color:var(--c-primary)}
 .cx-auth-actions{white-space:nowrap}
 .cx-auth-actions .btn+.btn{margin-left:6px}
+/* sidebar account block */
+.cx-sbacct{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-top:1px solid var(--c-border)}
+.cx-sbacct-who{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:var(--radius-sm);text-decoration:none;color:var(--c-text);min-width:0}
+.cx-sbacct-who:hover{background:var(--c-surface)}
+.cx-sbacct-who .cx-acct-av{width:30px;height:30px;font-size:13px;flex:none}
+.cx-sbacct-t{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.cx-sbacct-t b{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx-sbacct-t small{font-size:11px;color:var(--c-subtle);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx-sbacct-btn,.cx-sbacct-in{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border:1px solid transparent;border-radius:var(--radius-sm);background:none;color:var(--c-muted);font:600 13px/1 var(--font-ui);text-decoration:none;cursor:pointer;text-align:left}
+.cx-sbacct-btn svg,.cx-sbacct-in svg{width:16px;height:16px;flex:none}
+.cx-sbacct-btn:hover{background:var(--c-surface);color:var(--c-text)}
+.cx-sbacct-out:hover{color:var(--c-error);background:color-mix(in srgb,var(--c-error) 10%,transparent);border-color:color-mix(in srgb,var(--c-error) 30%,transparent)}
+.cx-sbacct-in{color:var(--c-primary);border-color:var(--c-primary-line);background:var(--c-primary-soft);justify-content:center}
+.cx-sbacct-in:hover{background:color-mix(in srgb,var(--c-primary) 18%,transparent)}
+.cx-sbacct-btn:focus-visible,.cx-sbacct-in:focus-visible,.cx-sbacct-who:focus-visible{outline:none;box-shadow:var(--shadow-focus)}

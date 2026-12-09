@@ -367,6 +367,26 @@
     }
     auth.onChange(draw); draw();
   }
+  /* ---------------- sidebar: who is signed in + Sign out ---------------- */
+  function mountSidebar() {
+    var sb = $('#sb'); if (!sb || $('.cx-sbacct', sb)) return;
+    var box = el('div', { class: 'cx-sbacct cxp', 'aria-label': 'Account' });
+    var foot = $('.sb-foot', sb);
+    if (foot) sb.insertBefore(box, foot); else sb.appendChild(box);
+    function draw() {
+      var u = auth.user;
+      if (!u) {
+        box.innerHTML = '<a class="cx-sbacct-in" href="#login">' + SVG_LOCK + '<span>Sign in</span></a>';
+        return;
+      }
+      var initial = (u.name || u.email || '?').trim().charAt(0).toUpperCase();
+      box.innerHTML = '<a class="cx-sbacct-who" href="#account" title="Your account"><span class="cx-acct-av' + (u.role === 'admin' ? ' vio' : '') + '" aria-hidden="true">' + esc(initial) + '</span><span class="cx-sbacct-t"><b>' + esc(u.name || u.email.split('@')[0]) + '</b><small>' + esc(u.email) + '</small></span></a>' +
+        (u.role === 'admin' ? '<a class="cx-sbacct-btn" href="#admin">' + SVG_SHIELD + '<span>Admin console</span></a>' : '') +
+        '<button type="button" class="cx-sbacct-btn cx-sbacct-out" data-signout><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5H5a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 5 16.5h3"/><path d="M12.5 6.5L16 10l-3.5 3.5M16 10H8"/></svg><span>Sign out</span></button>';
+      $('[data-signout]', box).onclick = auth.signOut;
+    }
+    auth.onChange(draw); draw();
+  }
   var baseInit = CX.init;
-  CX.init = function (capi) { baseInit(capi); mountTopbar(); auth.refresh(); };
+  CX.init = function (capi) { baseInit(capi); mountTopbar(); mountSidebar(); auth.refresh(); };
 })();
