@@ -74,6 +74,18 @@
     else { btn.disabled = false; if (btn.dataset.label) btn.innerHTML = btn.dataset.label; }
     $$('input', form).forEach(function (i) { i.readOnly = on; });
   }
+  /* The member mascot waving: the raised arm of mascot.webp is cut out and swung from the shoulder,
+     and the little motion lines pulse. Same picture, three clipped layers, so nothing new to load. */
+  var WAVE_ARM = 'M262 180L285 176L303 184L312 203L312 229L302 252L285 264L268 271L252 283L240 293L225 287L229 266L235 240L242 220L250 199Z';
+  var WAVE_SPARK = 'M238 0H312V84H262L256 60L240 40Z';
+  function wavingMascot() {
+    return '<svg class="cx-auth-wave" viewBox="0 0 312 440" width="57" height="80" aria-hidden="true" focusable="false">' +
+      '<defs><clipPath id="cxw-base"><path clip-rule="evenodd" d="M0 0H312V440H0Z' + WAVE_ARM + WAVE_SPARK + '"/></clipPath>' +
+      '<clipPath id="cxw-arm"><path d="' + WAVE_ARM + '"/></clipPath><clipPath id="cxw-spark"><path d="' + WAVE_SPARK + '"/></clipPath></defs>' +
+      '<g class="cx-wave-body"><image href="mascot.webp" width="312" height="440" clip-path="url(#cxw-base)"/>' +
+      '<g class="cx-wave-spark"><image href="mascot.webp" width="312" height="440" clip-path="url(#cxw-spark)"/></g>' +
+      '<g class="cx-wave-arm"><image href="mascot.webp" width="312" height="440" clip-path="url(#cxw-arm)"/></g></g></svg>';
+  }
   function shell(root, opts) {
     root.innerHTML = '<div class="cx-auth' + (opts.admin ? ' is-admin' : '') + '"><div class="cx-auth-glow" aria-hidden="true"></div>' +
       '<div class="cx-auth-card">' +
@@ -83,7 +95,8 @@
       '<p class="cx-auth-banner" data-offline hidden></p>' +
       opts.body +
       '</div>' + (opts.foot ? '<p class="cx-auth-foot">' + opts.foot + '</p>' : '') + '</div>';
-    if (opts.mascot === 'covering-eyes') $('[data-m]', root).innerHTML = '<img class="cx-auth-shy" src="codely-brand/mascot-covering-eyes.svg" alt="" width="84" height="80" aria-hidden="true" draggable="false">';
+    if (opts.mascot === 'waving') $('[data-m]', root).innerHTML = wavingMascot();
+    else if (opts.mascot === 'covering-eyes') $('[data-m]', root).innerHTML = '<img class="cx-auth-shy" src="codely-brand/mascot-covering-eyes.svg" alt="" width="84" height="80" aria-hidden="true" draggable="false">';
     else if (opts.mascot) { try { $('[data-m]', root).appendChild(CX.mascot(opts.mascot, 64)); } catch (e) {} }
     wireEyes(root);
     auth.ready().then(function () {
@@ -97,7 +110,7 @@
       CX.setMeta(admin ? 'Admin sign in' : 'Sign in', admin ? 'Sign in to the Codely admin console.' : 'Sign in to your Codely account to use the full library.');
       var next = safeNext(r.q.next);
       shell(root, {
-        admin: admin, mascot: admin ? 'covering-eyes' : 'welcome',
+        admin: admin, mascot: admin ? 'covering-eyes' : 'waving',
         title: admin ? 'Admin sign in' : 'Welcome back',
         sub: admin ? 'Restricted area. Every sign-in is logged.' : 'Sign in to explore, customize and export every component.',
         body: '<form class="cx-auth-form" novalidate>' +
@@ -152,7 +165,7 @@
   V.signup = function (root) {
     CX.setMeta('Request access', 'Request access to Codely UI Library with the email you subscribed with.');
     shell(root, {
-      mascot: 'welcome', title: 'Request access', sub: 'Use the name and email from your Codely UI Library subscription.',
+      mascot: 'waving', title: 'Request access', sub: 'Use the name and email from your Codely UI Library subscription.',
       body: '<form class="cx-auth-form" novalidate>' +
         '<p class="cx-auth-banner err" data-banner role="alert" hidden></p>' +
         field('au-name', 'Full name', 'text', { autocomplete: 'name', required: 'required', maxlength: '80' }) +

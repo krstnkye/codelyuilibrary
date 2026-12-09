@@ -573,3 +573,13 @@ html[data-motion=reduce] .cx-auth-shy,html[data-motion=reduced] .cx-auth-shy{ani
 .cx-auth.is-admin .cx-input:focus{border-color:var(--c-secondary);box-shadow:0 0 0 3px var(--c-secondary-line)}
 .cx-auth.is-admin .cx-auth-eye:focus-visible,.cx-auth.is-admin .btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--c-secondary-line)}
 .cx-auth.is-admin .cx-input:-webkit-autofill:focus{border-color:var(--c-secondary)}
+/* member sign-in mascot: waving hello (arm swings from the shoulder, motion lines pulse) */
+.cx-auth-wave{display:block;width:57px;height:80px;margin:2px auto 0;overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.cx-wave-body{transform-box:view-box;transform-origin:156px 430px;animation:cxWaveBody 4.2s ease-in-out infinite}
+.cx-wave-arm{transform-box:view-box;transform-origin:236px 287px;animation:cxWaveArm 1.6s ease-in-out infinite}
+.cx-wave-spark{transform-box:view-box;transform-origin:262px 50px;animation:cxWaveSpark 1.6s ease-in-out infinite}
+@keyframes cxWaveArm{0%,100%{transform:rotate(0)}20%{transform:rotate(-18deg)}40%{transform:rotate(-2deg)}60%{transform:rotate(-16deg)}80%{transform:rotate(0)}}
+@keyframes cxWaveSpark{0%,100%{opacity:1;transform:scale(1)}30%{opacity:.35;transform:scale(.9)}60%{opacity:1;transform:scale(1.06)}}
+@keyframes cxWaveBody{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.cx-wave-arm,.cx-wave-spark,.cx-wave-body{animation:none}}
+html[data-motion=reduce] .cx-auth-wave *,html[data-motion=reduced] .cx-auth-wave *{animation:none!important}
