@@ -111,7 +111,7 @@
       var next = safeNext(r.q.next);
       shell(root, {
         admin: admin, mascot: admin ? 'covering-eyes' : 'waving',
-        title: admin ? 'Admin sign in' : 'Welcome back',
+        title: admin ? 'Admin sign in' : 'Welcome',
         sub: admin ? 'Restricted area. Every sign-in is logged.' : 'Sign in to explore, customize and export every component.',
         body: '<form class="cx-auth-form" novalidate>' +
           '<p class="cx-auth-banner err" data-banner role="alert" hidden></p>' +
