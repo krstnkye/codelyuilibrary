@@ -445,3 +445,17 @@ html[data-motion=reduced] .cxp *{animation:none!important;transition-duration:.0
   .top .lab-ctl{display:none}
 }
 @media (max-width:900px){.cx-pg-side{order:2}}
+
+/* ---------- home: nonstop category marquee (restored) ---------- */
+.cxp .cx-marq{position:relative;margin:var(--sp-8,32px) -24px var(--sp-4,16px);transform:rotate(-1.6deg);background:#B9F36B;color:#151719;overflow:hidden;border-block:1px solid #9fd45a}
+.cxp .cx-marq-track{display:flex;width:max-content;animation:cx-marq 40s linear infinite}
+.cxp .cx-marq:hover .cx-marq-track,.cxp .cx-marq:focus-within .cx-marq-track{animation-play-state:paused}
+.cxp .cx-marq ul{display:flex;align-items:center;gap:26px;margin:0;padding:14px 13px;list-style:none;font:700 clamp(18px,2.2vw,26px)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.01em;white-space:nowrap;text-transform:uppercase}
+.cxp .cx-marq li::after{content:"\2726";margin-left:26px;font-size:.7em;vertical-align:.15em}
+.cxp .cx-marq a{color:inherit;text-decoration:none}
+.cxp .cx-marq a:hover,.cxp .cx-marq a:focus-visible{text-decoration:underline;outline:none}
+@keyframes cx-marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){html:not([data-motion=full]) .cxp .cx-marq ul[aria-hidden]{display:none}html:not([data-motion=full]) .cxp .cx-marq ul{flex-wrap:wrap;white-space:normal}html:not([data-motion=full]) .cxp .cx-marq-track{width:auto}}
+html[data-motion=reduced] .cxp .cx-marq ul[aria-hidden]{display:none}
+html[data-motion=reduced] .cxp .cx-marq ul{flex-wrap:wrap;white-space:normal}
+html[data-motion=reduced] .cxp .cx-marq-track{width:auto}

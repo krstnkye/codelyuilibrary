@@ -22,14 +22,17 @@
     { k: 'forms', n: 'Forms', cats: ['forms', 'search', 'toggles'] },
     { k: 'accordions', n: 'Accordions', cats: ['faq'] },
     { k: 'modals', n: 'Modals', cats: ['modals', 'tooltips', 'alerts'] },
-    { k: 'bento', n: 'Bento grids', cats: ['bento', 'features', 'rows'] },
+    { k: 'bento', n: 'Bento grids', cats: ['bento', 'features', 'rows', 'layouts'] },
     { k: 'footers', n: 'Footers', cats: ['footers'] },
     { k: 'auth', n: 'Authentication', cats: ['auth'] },
-    { k: 'dashboards', n: 'Dashboards', cats: ['dashboards', 'stats', 'progress', 'timeline'] },
+    { k: 'dashboards', n: 'Dashboards', cats: ['dashboards', 'stats', 'progress', 'timeline', 'tables', 'charts'] },
+    { k: 'ecommerce', n: 'E-commerce', cats: ['ecommerce'] },
+    { k: 'community', n: 'Social & community', cats: ['community'] },
     { k: 'loaders', n: 'Loaders', cats: ['loading'] },
     { k: 'empty', n: 'Empty states', cats: ['empty'] },
     { k: 'backgrounds', n: 'Animated backgrounds', cats: ['backgrounds', 'decor'] },
     { k: 'text', n: 'Text effects', cats: ['text'] },
+    { k: 'motion', n: 'Entrance animations', cats: ['entrance'] },
     { k: 'hover', n: 'Hover effects', cats: ['hover', 'cursor'] },
     { k: 'media', n: 'Images & video', cats: ['images', 'video'] },
     { k: 'conversion', n: 'Conversion', cats: ['countdown', 'badges', 'dividers', 'scroll'] }
@@ -38,8 +41,8 @@
   GROUPS.forEach(function (g) { g.cats.forEach(function (c) { CAT_TO_GROUP[c] = g.k; }); });
 
   var NAME_GROUPS = [[/accordion|\bfaq\b/i, 'accordions'], [/pricing|price table/i, 'pricing'], [/footer/i, 'footers'], [/\bhero\b/i, 'heroes'], [/testimonial|review/i, 'testimonials'], [/navbar|\bmenu\b|breadcrumb/i, 'navigation'], [/modal|popup|lightbox/i, 'modals'], [/sign[ -]?in|log[ -]?in|sign[ -]?up|password|two-factor|magic link/i, 'auth'], [/empty|no results|offline/i, 'empty']];
-  var SECTION_CATS = ['heroes', 'features', 'rows', 'pricing', 'testimonials', 'faq', 'footers', 'bento', 'auth', 'dashboards', 'empty'];
-  var ANIMATION_CATS = ['loading', 'backgrounds', 'text', 'hover', 'scroll', 'cursor', 'decor'];
+  var SECTION_CATS = ['heroes', 'features', 'rows', 'pricing', 'testimonials', 'faq', 'footers', 'bento', 'auth', 'dashboards', 'empty', 'layouts'];
+  var ANIMATION_CATS = ['entrance', 'loading', 'backgrounds', 'text', 'hover', 'scroll', 'cursor', 'decor'];
 
   var FEATURED = ['neon-glow-button', 'glassmorphism-card', 'gradient-headline', 'faq-accordion', 'highlighted-pricing-card',
     'testimonial-slider', 'sticky-blur-navbar', 'floating-label-input', 'animated-gradient', 'number-count-up',

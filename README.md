@@ -2,7 +2,7 @@
 
 Codely is an AI-powered UI library and visual builder that helps creators discover, customize, test, and export production-ready web interfaces without starting from scratch.
 
-- 349 original components in 20 groups (buttons, heroes, pricing, forms, auth, dashboards, empty states, bento grids and more)
+- 473 original components in 23 groups (buttons, heroes, pricing, forms, auth, dashboards, empty states, bento grids and more)
 - Live, sandboxed previews at 7 device sizes and 3 backgrounds
 - Playground with visual controls, undo/redo, saved versions and a console
 - AI Studio with 7 modes (generate, remix, repair, explain, convert, brand, page). Runs in demo mode until you add an API key on the server
@@ -46,7 +46,7 @@ The key is read only by `serve.js` on your machine. The browser never sees it.
 - `index.html` — application shell and script loading order.
 - `style.css`, `lab.css` — application and laboratory styles.
 - `app.js`, `lab.js` — routing, views, generator drawer, chat, and lab features.
-- `recipes-1.js` through `recipes-9.js` — editable component recipe sources (349 components; `index.html` loads them directly so the platform views have full source).
+- `recipes-1.js` through `recipes-13.js` — editable component recipe sources (473 components; `index.html` loads them directly so the platform views have full source).
 - `data/runtime-index.js` — generated lightweight discovery metadata (factory output; not loaded by `index.html` right now).
 - `data/chunks/` — generated per-category source for on-demand loading (factory output).
 - `runtime-loader.js` — browser-side on-demand source loader.

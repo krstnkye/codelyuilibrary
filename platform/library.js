@@ -27,6 +27,13 @@
       '</div><div class="cx-demo" aria-label="Interactive preview"><div class="cx-demo-bar"><i></i><i></i><i></i><span class="cx-mono cx-subtle" style="margin-left:8px" data-demo-name></span></div><iframe title="Live component preview"></iframe><div class="cx-demo-tabs" role="group" aria-label="Pick a component to preview">' +
       demoIds.map(function (id, i) { return '<button type="button" class="cx-chip" data-demo="' + id + '" aria-pressed="' + (i === 0) + '">' + esc(reg.byId[id].name) + '</button>'; }).join('') + '</div></div></section>' +
 
+      /* nonstop category marquee (restored from the original home page) */
+      (function () {
+        var seen = {}, items = '';
+        reg.list.forEach(function (r) { if (seen[r.category]) return; seen[r.category] = 1; items += '<li><a href="#category-' + esc(r.category) + '">' + esc(r.categoryName) + '</a></li>'; });
+        return '<div class="cx-marq" aria-label="Browse categories"><div class="cx-marq-track"><ul>' + items + '</ul><ul aria-hidden="true">' + items.replace(/<a /g, '<a tabindex="-1" ') + '</ul></div></div>';
+      })() +
+
       '<section class="cx-band" aria-labelledby="cx-h-feat"><span class="cx-eyebrow">Featured</span><h2 id="cx-h-feat">Start from something good</h2><p class="sub">Hand-made, original components. Every one has a live preview, accessibility notes and code in several formats.</p><div class="cx-results grid" data-featured></div><div class="cx-more"><a class="btn" href="#components">See all ' + reg.list.length + ' components</a></div></section>' +
 
       '<section class="cx-band" aria-labelledby="cx-h-cap"><span class="cx-eyebrow">What Codely does</span><h2 id="cx-h-cap">One workspace from idea to export</h2><p class="sub">' + esc(CX.POSITIONING) + '</p><div class="cx-grid" style="--min:230px">' +
