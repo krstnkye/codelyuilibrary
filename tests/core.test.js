@@ -21,7 +21,6 @@ test('registry: query filters and sorts', function () {
   auth.forEach(function (r) { assert.equal(r.group, 'auth'); });
   const q = Registry.query(reg, { q: 'pricing' });
   assert.ok(q.length > 0 && /pricing/i.test(q[0].name + q[0].description + q[0].tags.join(' ')));
-  assert.equal(Registry.query(reg, { tier: 'pro' }).length, 0, 'no pro components are advertised');
 });
 test('convert: every component exports to React without class= or inline handlers', function () {
   reg.list.forEach(function (r) {

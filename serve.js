@@ -2,7 +2,9 @@
    - Serves the static app (no build step).
    - Exposes /api/ai/status, /api/ai (AI Studio) and /api/ai/chat (Ask Codely AI, streamed).
      The AI provider (Gemini or Claude) and its API key are set in .env and stay on the server.
-   - Never serves dotfiles (.env), server code, tests or node_modules.
+   - Exposes /api/auth/* (user and admin sign-in, see server/auth.js) and /api/admin/*.
+     Accounts are stored in .data/accounts.json, which is never served.
+   - Never serves dotfiles (.env, .data), server code, tests or node_modules.
    Usage: node serve.js [folder] [port]      (defaults: this folder, 8080)
           npm start */
 'use strict';
@@ -15,6 +17,8 @@ const host = process.env.HOST || '127.0.0.1';
 
 const { createProvider } = require('./server/ai-provider.js');
 const provider = createProvider({ env: process.env });
+const { createAuth } = require('./server/auth.js');
+const auth = createAuth({ dataDir: path.resolve(process.env.CODELY_DATA_DIR || path.join(__dirname, '.data')), env: process.env, json: json });
 const BODY_LIMIT = 200 * 1024;
 const RATE = { windowMs: 60000, max: +(process.env.CODELY_AI_RATE_LIMIT || 20) };
 const hits = new Map();
@@ -148,6 +152,7 @@ function serveStatic(req, res, base) {
 
 function handle(req, res, base) {
   const url = req.url.split('?')[0];
+  if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { auth.handle(req, res, url); return; }
   if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, provider.status()); }
   if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(e); }); }
   if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }
@@ -168,4 +173,4 @@ if (require.main === module) {
     console.log(s.configured ? 'AI Studio: connected to ' + s.provider + ' (' + s.model + ')' : 'AI Studio: demo mode (' + s.reason + ')');
   });
 }
-module.exports = { server: server, createServer: createServer, loadEnv: loadEnv };
+module.exports = { server: server, createServer: createServer, loadEnv: loadEnv, auth: auth };

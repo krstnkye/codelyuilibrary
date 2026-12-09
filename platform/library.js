@@ -87,7 +87,7 @@
   /* ================= EXPLORER ================= */
   function explorer(root, r, preset) {
     var reg = CX.reg, q = r.q;
-    var st = { q: q.q || '', group: preset.group || q.group || '', tag: q.tag || '', fw: q.fw || '', tier: q.tier || '', lvl: q.lvl || '', sort: q.sort || '', view: q.view || 'grid', n: Math.max(PAGE, +q.n || PAGE) };
+    var st = { q: q.q || '', group: preset.group || q.group || '', tag: q.tag || '', fw: q.fw || '', lvl: q.lvl || '', sort: q.sort || '', view: q.view || 'grid', n: Math.max(PAGE, +q.n || PAGE) };
     var baseQ = { section: !!preset.section, animation: !!preset.animation };
     CX.setMeta(preset.title, preset.desc);
     var tags = CodelyRegistry.allTags(reg).slice(0, 16);
@@ -96,7 +96,6 @@
       '<div><h4 id="cx-f-cat">Category</h4><nav class="cx-catlist" aria-labelledby="cx-f-cat" data-cats></nav></div>' +
       '<div class="cx-mt-s"><h4 id="cx-f-tag">Tags</h4><div class="cx-chips" role="group" aria-labelledby="cx-f-tag">' + tags.map(function (t) { return '<button type="button" class="cx-chip" data-tag="' + esc(t.tag) + '" aria-pressed="' + (st.tag === t.tag) + '">' + esc(t.tag) + '</button>'; }).join('') + '</div></div>' +
       '<div class="cx-mt-s cx-stack"><div class="cx-field"><label for="cx-f-fw">Framework</label><select class="cx-select" id="cx-f-fw"><option value="">Any framework</option>' + reg.frameworks.map(function (f) { return '<option value="' + f.k + '"' + (st.fw === f.k ? ' selected' : '') + '>' + f.n + '</option>'; }).join('') + '</select></div>' +
-      '<div class="cx-field"><label for="cx-f-tier">Plan</label><select class="cx-select" id="cx-f-tier"><option value="">Free and Pro</option><option value="free"' + (st.tier === 'free' ? ' selected' : '') + '>Free</option><option value="pro"' + (st.tier === 'pro' ? ' selected' : '') + '>Pro (coming soon)</option></select></div>' +
       '<div class="cx-field"><label for="cx-f-lvl">Difficulty</label><select class="cx-select" id="cx-f-lvl"><option value="">Any level</option>' + ['Easy', 'Medium', 'Advanced'].map(function (l) { return '<option' + (st.lvl === l ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select></div></div>' +
       '</div></aside><section aria-label="Results"><div class="cx-toolbar"><div class="cx-search">' + icon('search') + '<label class="cx-sr" for="cx-xq">Search components</label><input class="cx-input" id="cx-xq" type="search" placeholder="Search by name, tag or use…" value="' + esc(st.q) + '" autocomplete="off"></div>' +
       '<label class="cx-sr" for="cx-sort">Sort</label><select class="cx-select" id="cx-sort"><option value="">Featured</option><option value="relevance">Best match</option><option value="newest">Newest</option><option value="popular">Popular on this device</option><option value="az">A to Z</option><option value="za">Z to A</option></select>' +
@@ -110,7 +109,7 @@
     }
 
     function counts() {
-      var base = CodelyRegistry.query(reg, Object.assign({ q: st.q, tag: st.tag, framework: st.fw, tier: st.tier, difficulty: st.lvl }, baseQ)), c = {};
+      var base = CodelyRegistry.query(reg, Object.assign({ q: st.q, tag: st.tag, framework: st.fw, difficulty: st.lvl }, baseQ)), c = {};
       base.forEach(function (x) { c[x.group] = (c[x.group] || 0) + 1; });
       var path = preset.path;
       $('[data-cats]', root).innerHTML = '<a href="#' + path + '" data-g="" aria-current="' + (!st.group) + '">All<span>' + base.length + '</span></a>' + reg.groups.filter(function (g) { return c[g.k]; }).map(function (g) {
@@ -119,7 +118,7 @@
       $$('[data-g]', root).forEach(function (a) { a.onclick = function (e) { e.preventDefault(); st.group = a.getAttribute('data-g'); st.n = PAGE; if (preset.groupRoutes) history.replaceState(null, '', '#components' + (st.group ? '/' + st.group : '')); update(); }; });
     }
     function update() {
-      var res = CodelyRegistry.query(reg, Object.assign({ q: st.q, group: st.group, tag: st.tag, framework: st.fw, tier: st.tier, difficulty: st.lvl, sort: st.sort, popularity: CX.store.popularity() }, baseQ));
+      var res = CodelyRegistry.query(reg, Object.assign({ q: st.q, group: st.group, tag: st.tag, framework: st.fw, difficulty: st.lvl, sort: st.sort, popularity: CX.store.popularity() }, baseQ));
       var box = $('[data-results]', root);
       box.className = 'cx-results ' + st.view;
       box.innerHTML = '';
@@ -127,9 +126,9 @@
       $('[data-count]', root).textContent = res.length + ' component' + (res.length === 1 ? '' : 's') + (gname ? ' in ' + gname : '') + (st.q ? ' matching "' + st.q + '"' : '');
       if (!res.length) {
         box.className = 'cx-results';
-        box.innerHTML = '<div class="cx-empty"><div data-m></div><h3>' + (st.tier === 'pro' ? 'Pro components are coming soon' : 'No components match') + '</h3><p>' + (st.tier === 'pro' ? 'Everything in Codely is free right now. Switch the plan filter back to see the full library.' : 'Try fewer words, another category, or clear the filters. You can also describe it in AI Studio.') + '</p><div class="cx-row"><button type="button" class="btn sm" data-clear>Clear filters</button><a class="btn sm pri" href="#ai?mode=generate&prompt=' + encodeURIComponent(st.q) + '">' + icon('spark') + 'Describe it in AI Studio</a></div></div>';
+        box.innerHTML = '<div class="cx-empty"><div data-m></div><h3>' + 'No components match' + '</h3><p>' + 'Try fewer words, another category, or clear the filters. You can also describe it in AI Studio.' + '</p><div class="cx-row"><button type="button" class="btn sm" data-clear>Clear filters</button><a class="btn sm pri" href="#ai?mode=generate&prompt=' + encodeURIComponent(st.q) + '">' + icon('spark') + 'Describe it in AI Studio</a></div></div>';
         $('[data-m]', box).appendChild(CX.mascot('sleeping', 80));
-        $('[data-clear]', box).onclick = function () { st = { q: '', group: preset.group || '', tag: '', fw: '', tier: '', lvl: '', sort: '', view: st.view, n: PAGE }; $('#cx-xq', root).value = ''; ['#cx-f-fw', '#cx-f-tier', '#cx-f-lvl', '#cx-sort'].forEach(function (s) { $(s, root).value = ''; }); $$('[data-tag]', root).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); counts(); update(); };
+        $('[data-clear]', box).onclick = function () { st = { q: '', group: preset.group || '', tag: '', fw: '', lvl: '', sort: '', view: st.view, n: PAGE }; $('#cx-xq', root).value = ''; ['#cx-f-fw', '#cx-f-lvl', '#cx-sort'].forEach(function (s) { $(s, root).value = ''; }); $$('[data-tag]', root).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); counts(); update(); };
       } else res.slice(0, st.n).forEach(function (rec) { box.appendChild(CX.card(rec)); });
       var more = $('[data-more]', root); more.innerHTML = '';
       if (res.length > st.n) {
@@ -138,13 +137,12 @@
         more.appendChild(b);
       }
       var path = preset.groupRoutes && st.group ? 'components/' + st.group : preset.path;
-      CX.setQuery(path, { q: st.q, group: preset.groupRoutes ? '' : (st.group !== (preset.group || '') ? st.group : ''), tag: st.tag, fw: st.fw, tier: st.tier, lvl: st.lvl, sort: st.sort, view: st.view === 'grid' ? '' : st.view, n: st.n > PAGE ? st.n : '' });
+      CX.setQuery(path, { q: st.q, group: preset.groupRoutes ? '' : (st.group !== (preset.group || '') ? st.group : ''), tag: st.tag, fw: st.fw, lvl: st.lvl, sort: st.sort, view: st.view === 'grid' ? '' : st.view, n: st.n > PAGE ? st.n : '' });
     }
     var onQ = U.debounce(function () { st.q = $('#cx-xq', root).value.trim(); st.n = PAGE; if (st.q && !st.sort) $('#cx-sort', root).value = ''; counts(); update(); }, 180);
     $('#cx-xq', root).addEventListener('input', onQ);
     $('#cx-sort', root).onchange = function () { st.sort = this.value; update(); };
     $('#cx-f-fw', root).onchange = function () { st.fw = this.value; st.n = PAGE; counts(); update(); };
-    $('#cx-f-tier', root).onchange = function () { st.tier = this.value; st.n = PAGE; counts(); update(); };
     $('#cx-f-lvl', root).onchange = function () { st.lvl = this.value; st.n = PAGE; counts(); update(); };
     $$('[data-tag]', root).forEach(function (b) { b.onclick = function () { st.tag = st.tag === b.getAttribute('data-tag') ? '' : b.getAttribute('data-tag'); $$('[data-tag]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-tag') === st.tag)); }); st.n = PAGE; counts(); update(); }; });
     $$('[data-view]', root).forEach(function (b) { b.onclick = function () { st.view = b.getAttribute('data-view'); $$('[data-view]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); update(); }; });

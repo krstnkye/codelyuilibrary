@@ -1,0 +1,339 @@
+/* Codely accounts: users and admins.
+   Security model
+   - Passwords: scrypt (N=2^15, r=8, p=1, 64-byte key, 16-byte random salt per user), compared in constant time.
+     Unknown emails still run a full scrypt check, so response time does not reveal which emails exist.
+   - Sessions: 256-bit random tokens in an HttpOnly, SameSite=Strict cookie. Only a SHA-256 of the token is
+     kept on the server. A new token is issued at every sign-in (no session fixation). Sessions expire when idle
+     and after a hard maximum; admin sessions are much shorter.
+   - CSRF: every state-changing request must come from this origin (Origin header) and carry an
+     X-CSRF-Token header that matches the HttpOnly CSRF cookie (double submit), compared in constant time.
+   - Rate limits: per IP for sign-in and sign-up, plus a per-email lock after repeated failures
+     (kept by email whether or not the account exists, so a lock does not reveal accounts).
+   - Admins use a separate sign-in endpoint. Admin accounts cannot sign in on the user page and are only
+     created from the command line: node tools/create-admin.js
+   - Account data is stored in .data/accounts.json (never served: the static server blocks dot-folders). */
+'use strict';
+const crypto = require('crypto'), fs = require('fs'), path = require('path');
+
+const SCRYPT = { N: 32768, r: 8, p: 1, keylen: 64, maxmem: 96 * 1024 * 1024 };
+const PW_MIN = 12, PW_MAX = 128, BODY_LIMIT = 8 * 1024;
+const MIN = 60 * 1000, HOUR = 60 * MIN, DAY = 24 * HOUR;
+const SESSION = {
+  user: { idle: 24 * HOUR, max: 7 * DAY },
+  admin: { idle: 30 * MIN, max: 8 * HOUR }
+};
+const LIMITS = {
+  loginFail: { windowMs: 15 * MIN, max: 20 },  // failed sign-ins per IP (successful ones do not count)
+  loginBurst: { windowMs: MIN, max: 30 },      // any sign-in requests per IP per minute
+  register: { windowMs: HOUR, max: 5 },        // new accounts per IP
+  lockAfter: 5,                                // failures per email before a lock
+  lockMs: 15 * MIN,                            // first lock; doubles each time, up to lockMaxMs
+  lockMaxMs: DAY
+};
+const COMMON = ['password', 'password1', 'password123', '123456789', '1234567890', '123456789012', 'qwertyuiop', 'qwerty123456', 'iloveyou', 'letmein', 'welcome', 'admin', 'administrator', 'codely', 'changeme', 'abc123', '111111111111', '000000000000', 'passw0rd'];
+const EMAIL_RE = /^[^\s@<>()\[\]\\,;:"]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+
+function b64(buf) { return buf.toString('base64'); }
+function sha256(s) { return crypto.createHash('sha256').update(s).digest('hex'); }
+function token(bytes) { return crypto.randomBytes(bytes || 32).toString('base64url'); }
+function safeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  const x = Buffer.from(a), y = Buffer.from(b);
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+function scrypt(password, salt, opts) {
+  return new Promise(function (resolve, reject) {
+    crypto.scrypt(password, salt, opts.keylen, { N: opts.N, r: opts.r, p: opts.p, maxmem: opts.maxmem }, function (err, key) { if (err) reject(err); else resolve(key); });
+  });
+}
+function normPassword(pw) { return String(pw).normalize('NFKC'); }
+async function hashPassword(pw) {
+  const salt = crypto.randomBytes(16);
+  const key = await scrypt(normPassword(pw), salt, SCRYPT);
+  return ['scrypt', SCRYPT.N, SCRYPT.r, SCRYPT.p, b64(salt), b64(key)].join('$');
+}
+async function verifyPassword(pw, stored) {
+  const parts = String(stored || '').split('$');
+  if (parts.length !== 6 || parts[0] !== 'scrypt') return false;
+  const opts = { N: +parts[1], r: +parts[2], p: +parts[3], keylen: Buffer.from(parts[5], 'base64').length, maxmem: SCRYPT.maxmem };
+  if (!(opts.N >= 16384 && opts.N <= 1048576 && opts.r >= 8 && opts.r <= 32 && opts.p >= 1 && opts.p <= 4 && opts.keylen >= 32)) return false;
+  const key = await scrypt(normPassword(pw), Buffer.from(parts[4], 'base64'), opts);
+  return crypto.timingSafeEqual(key, Buffer.from(parts[5], 'base64'));
+}
+function normEmail(e) { return typeof e === 'string' ? e.trim().toLowerCase() : ''; }
+function validEmail(e) { return e.length <= 254 && EMAIL_RE.test(e); }
+/* Returns an error message, or '' when the password is acceptable. */
+function passwordProblem(pw, email) {
+  if (typeof pw !== 'string') return 'Enter a password.';
+  const p = normPassword(pw);
+  if (p.length < PW_MIN) return 'Use at least ' + PW_MIN + ' characters.';
+  if (p.length > PW_MAX) return 'Use ' + PW_MAX + ' characters or fewer.';
+  const low = p.toLowerCase(), local = (email || '').split('@')[0];
+  if (COMMON.indexOf(low) !== -1 || /^(.)\1+$/.test(p)) return 'That password is too easy to guess.';
+  if (local && local.length >= 4 && low.indexOf(local) !== -1) return 'Do not use your email in your password.';
+  return '';
+}
+
+/* ---------------- account store (JSON file, atomic writes) ---------------- */
+function createStore(file) {
+  let data = { version: 1, users: [] }, mtime = -1;
+  /* Re-read the file when another process (tools/create-admin.js) has changed it. */
+  function load() {
+    let m; try { m = fs.statSync(file).mtimeMs; } catch (e) { if (e.code !== 'ENOENT') throw e; m = 0; }
+    if (m === mtime) return;
+    mtime = m;
+    if (!m) { data = { version: 1, users: [] }; return; }
+    data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!Array.isArray(data.users)) data.users = [];
+  }
+  load();
+  function save() {
+    fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+    const tmp = file + '.' + process.pid + '.' + Date.now() + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(data, null, 2), { mode: 0o600 });
+    fs.renameSync(tmp, file);
+    try { mtime = fs.statSync(file).mtimeMs; } catch (e) {}
+  }
+  return {
+    byEmail: function (email) { load(); return data.users.filter(function (u) { return u.email === email; })[0] || null; },
+    byId: function (id) { load(); return data.users.filter(function (u) { return u.id === id; })[0] || null; },
+    all: function () { load(); return data.users.slice(); },
+    add: function (u) { load(); data.users.push(u); save(); return u; },
+    update: function (id, patch) { const u = this.byId(id); if (!u) return null; Object.assign(u, patch); save(); return u; }
+  };
+}
+
+function publicUser(u) {
+  return { id: u.id, email: u.email, name: u.name || '', role: u.role, createdAt: u.createdAt, lastLoginAt: u.lastLoginAt || null, disabled: !!u.disabled };
+}
+
+/* ---------------- HTTP helpers ---------------- */
+function parseCookies(req) {
+  const out = {};
+  String(req.headers.cookie || '').split(';').forEach(function (part) {
+    const i = part.indexOf('='); if (i === -1) return;
+    const k = part.slice(0, i).trim(), v = part.slice(i + 1).trim();
+    if (k && !(k in out)) { try { out[k] = decodeURIComponent(v); } catch (e) { out[k] = v; } }
+  });
+  return out;
+}
+
+/* createAuth({ dataDir, env, json, now }) returns { handle(req, res, url) -> true if it handled the request, store, sessions } */
+function createAuth(options) {
+  const env = options.env || process.env;
+  const json = options.json;
+  const now = options.now || Date.now;
+  const store = options.store || createStore(path.join(options.dataDir, 'accounts.json'));
+  const trustProxy = env.CODELY_TRUST_PROXY === '1';
+  const cookieMode = (env.CODELY_COOKIE_SECURE || 'auto').toLowerCase();
+  const allowSignup = env.CODELY_ALLOW_SIGNUP !== '0';
+  const sessions = new Map();           // sha256(token) -> session
+  const ipHits = new Map();             // kind:ip -> [timestamps]
+  const failures = new Map();           // email -> { count, lockedUntil, locks }
+  let dummyHash = null;
+  hashPassword(token(24)).then(function (h) { dummyHash = h; });
+
+  function isSecure(req) {
+    if (cookieMode === '1' || cookieMode === 'true') return true;
+    if (cookieMode === '0' || cookieMode === 'false') return false;
+    if (req.socket && req.socket.encrypted) return true;
+    return trustProxy && /^https$/i.test(String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim());
+  }
+  function names(req) {
+    const s = isSecure(req);
+    return { sid: s ? '__Host-codely_sid' : 'codely_sid', csrf: s ? '__Host-codely_csrf' : 'codely_csrf', secure: s };
+  }
+  function cookie(name, value, opts, secure) {
+    let c = name + '=' + encodeURIComponent(value) + '; Path=/; HttpOnly; SameSite=Strict';
+    if (secure) c += '; Secure';
+    if (opts.maxAge != null) c += '; Max-Age=' + Math.max(0, Math.floor(opts.maxAge / 1000));
+    return c;
+  }
+  function addCookie(res, c) {
+    const prev = res.getHeader('Set-Cookie');
+    res.setHeader('Set-Cookie', (Array.isArray(prev) ? prev : prev ? [prev] : []).concat(c));
+  }
+  function clientIp(req) {
+    if (trustProxy && req.headers['x-forwarded-for']) return String(req.headers['x-forwarded-for']).split(',')[0].trim();
+    return (req.socket && req.socket.remoteAddress) || 'local';
+  }
+  /* limited(kind, ip) counts this request and says if the limit is passed.
+     over(kind, ip) only looks; hit(kind, ip) only counts (used for failures). */
+  function recent(kind, ip) { const lim = LIMITS[kind], t = now(); return (ipHits.get(kind + ':' + ip) || []).filter(function (x) { return t - x < lim.windowMs; }); }
+  function hit(kind, ip) { const list = recent(kind, ip); list.push(now()); ipHits.set(kind + ':' + ip, list); if (ipHits.size > 20000) ipHits.clear(); return list.length; }
+  function over(kind, ip) { return recent(kind, ip).length >= LIMITS[kind].max; }
+  function limited(kind, ip) { return hit(kind, ip) > LIMITS[kind].max; }
+  function locked(email) { const f = failures.get(email); return !!(f && f.lockedUntil > now()); }
+  function recordFailure(email) {
+    const f = failures.get(email) || { count: 0, lockedUntil: 0, locks: 0 };
+    f.count++;
+    if (f.count >= LIMITS.lockAfter) { f.lockedUntil = now() + Math.min(LIMITS.lockMs * Math.pow(2, f.locks), LIMITS.lockMaxMs); f.locks++; f.count = 0; }
+    failures.set(email, f);
+    if (failures.size > 50000) failures.clear();
+  }
+
+  /* ---- sessions ---- */
+  function readSession(req) {
+    const c = parseCookies(req), n = names(req), raw = c[n.sid];
+    if (!raw || raw.length > 100) return null;
+    const key = sha256(raw), s = sessions.get(key);
+    if (!s) return null;
+    const t = now(), lim = SESSION[s.role === 'admin' ? 'admin' : 'user'];
+    const u = store.byId(s.userId);
+    if (!u || u.disabled || u.role !== s.role || u.sessionVersion !== s.version || t - s.lastSeen > lim.idle || t - s.created > lim.max) { sessions.delete(key); return null; }
+    s.lastSeen = t;
+    return { key: key, session: s, user: u };
+  }
+  function startSession(req, res, user) {
+    const n = names(req), raw = token(32), t = now();
+    const lim = SESSION[user.role === 'admin' ? 'admin' : 'user'];
+    sessions.set(sha256(raw), { userId: user.id, role: user.role, version: user.sessionVersion, created: t, lastSeen: t });
+    addCookie(res, cookie(n.sid, raw, { maxAge: lim.max }, n.secure));
+    return rotateCsrf(req, res);
+  }
+  function endSessionsFor(userId) { sessions.forEach(function (s, k) { if (s.userId === userId) sessions.delete(k); }); }
+  function sweep() { const t = now(); sessions.forEach(function (s, k) { const lim = SESSION[s.role === 'admin' ? 'admin' : 'user']; if (t - s.lastSeen > lim.idle || t - s.created > lim.max) sessions.delete(k); }); }
+  const sweeper = setInterval(sweep, 10 * MIN); if (sweeper.unref) sweeper.unref();
+
+  /* ---- CSRF (double submit with an HttpOnly cookie; the token is handed out by GET /api/auth/session) ---- */
+  function csrfFromCookie(req) { const v = parseCookies(req)[names(req).csrf]; return v && /^[A-Za-z0-9_-]{40,60}$/.test(v) ? v : ''; }
+  function rotateCsrf(req, res) { const n = names(req), v = token(32); addCookie(res, cookie(n.csrf, v, {}, n.secure)); return v; }
+  function ensureCsrf(req, res) { return csrfFromCookie(req) || rotateCsrf(req, res); }
+  function sameOriginStrict(req) {
+    const site = req.headers['sec-fetch-site'];
+    if (site && site !== 'same-origin') return false;
+    const o = req.headers.origin;
+    if (!o) return false;
+    try { return new URL(o).host === req.headers.host; } catch (e) { return false; }
+  }
+  /* Common checks for every auth POST. Resolves the parsed body, or undefined after sending an error. */
+  async function readPost(req, res) {
+    if (!sameOriginStrict(req)) { json(res, 403, { error: 'Cross-site requests are not allowed.' }); return undefined; }
+    const sent = req.headers['x-csrf-token'], have = csrfFromCookie(req);
+    if (!have || !safeEqual(String(sent || ''), have)) { json(res, 403, { error: 'Your security token expired. Reload the page and try again.', code: 'csrf' }); return undefined; }
+    if (!/^application\/json\b/.test(req.headers['content-type'] || '')) { json(res, 415, { error: 'Send JSON.' }); return undefined; }
+    if (+(req.headers['content-length'] || 0) > BODY_LIMIT) { req.resume(); json(res, 413, { error: 'Request is too large.' }); return undefined; }
+    let size = 0; const chunks = [];
+    for await (const c of req) { size += c.length; if (size > BODY_LIMIT) { json(res, 413, { error: 'Request is too large.' }); return undefined; } chunks.push(c); }
+    try { const b = JSON.parse(Buffer.concat(chunks).toString('utf8')); return b && typeof b === 'object' ? b : {}; } catch (e) { json(res, 400, { error: 'Invalid JSON.' }); return undefined; }
+  }
+
+  /* ---- handlers ---- */
+  const GENERIC = 'Incorrect email or password.';
+  async function login(req, res, wantAdmin) {
+    const body = await readPost(req, res); if (body === undefined) return;
+    const ip = clientIp(req), email = normEmail(body.email), pw = body.password;
+    if (limited('loginBurst', ip) || over('loginFail', ip)) return json(res, 429, { error: 'Too many sign-in attempts. Wait 15 minutes and try again.' });
+    if (!email || typeof pw !== 'string' || !pw || pw.length > PW_MAX * 4) return json(res, 400, { error: 'Enter your email and password.' });
+    if (locked(email)) return json(res, 429, { error: 'Too many failed attempts for this account. Try again later.' });
+    const u = store.byEmail(email);
+    let ok = false;
+    if (u) ok = await verifyPassword(pw, u.hash);
+    else await verifyPassword(pw, dummyHash || await hashPassword('x'.repeat(PW_MIN))); // same work for unknown emails
+    const roleOk = u && (wantAdmin ? u.role === 'admin' : u.role === 'user');
+    if (!ok || !roleOk || u.disabled) {
+      recordFailure(email); hit('loginFail', ip);
+      if (ok && u && u.disabled) return json(res, 403, { error: 'This account is disabled. Contact support.' });
+      return json(res, 401, { error: GENERIC });
+    }
+    failures.delete(email);
+    // drop any session this browser already had, then issue a brand new one
+    const cur = readSession(req); if (cur) sessions.delete(cur.key);
+    store.update(u.id, { lastLoginAt: new Date(now()).toISOString() });
+    const csrf = startSession(req, res, u);
+    if (wantAdmin) console.log('[auth] admin sign-in: ' + u.email + ' from ' + ip);
+    json(res, 200, { user: publicUser(u), csrfToken: csrf });
+  }
+  async function register(req, res) {
+    const body = await readPost(req, res); if (body === undefined) return;
+    if (!allowSignup) return json(res, 403, { error: 'Sign-up is closed.' });
+    if (limited('register', clientIp(req))) return json(res, 429, { error: 'Too many new accounts from this network. Try again later.' });
+    const email = normEmail(body.email), name = typeof body.name === 'string' ? body.name.trim().replace(/[\u0000-\u001f<>]/g, '').slice(0, 80) : '';
+    if (!validEmail(email)) return json(res, 400, { error: 'Enter a valid email address.', field: 'email' });
+    const problem = passwordProblem(body.password, email);
+    if (problem) return json(res, 400, { error: problem, field: 'password' });
+    const hash = await hashPassword(body.password);
+    if (store.byEmail(email)) return json(res, 409, { error: 'An account with this email already exists. Sign in instead.', field: 'email' });
+    const u = store.add({ id: crypto.randomUUID(), email: email, name: name, role: 'user', hash: hash, sessionVersion: 1, createdAt: new Date(now()).toISOString(), lastLoginAt: new Date(now()).toISOString(), disabled: false });
+    const cur = readSession(req); if (cur) sessions.delete(cur.key);
+    const csrf = startSession(req, res, u);
+    json(res, 201, { user: publicUser(u), csrfToken: csrf });
+  }
+  async function logout(req, res) {
+    const body = await readPost(req, res); if (body === undefined) return;
+    const cur = readSession(req), n = names(req);
+    if (cur) sessions.delete(cur.key);
+    addCookie(res, cookie(n.sid, '', { maxAge: 0 }, n.secure));
+    const csrf = rotateCsrf(req, res);
+    json(res, 200, { ok: true, csrfToken: csrf });
+  }
+  async function changePassword(req, res) {
+    const body = await readPost(req, res); if (body === undefined) return;
+    const cur = readSession(req);
+    if (!cur) return json(res, 401, { error: 'Sign in first.' });
+    const ip = clientIp(req);
+    if (limited('loginBurst', ip) || over('loginFail', ip)) return json(res, 429, { error: 'Too many attempts. Wait 15 minutes and try again.' });
+    if (typeof body.current !== 'string' || !(await verifyPassword(body.current, cur.user.hash))) { hit('loginFail', ip); return json(res, 400, { error: 'Your current password is not correct.', field: 'current' }); }
+    const problem = passwordProblem(body.password, cur.user.email);
+    if (problem) return json(res, 400, { error: problem, field: 'password' });
+    const u = store.update(cur.user.id, { hash: await hashPassword(body.password), sessionVersion: (cur.user.sessionVersion || 1) + 1 });
+    endSessionsFor(u.id); // sign out every other device
+    const csrf = startSession(req, res, u);
+    json(res, 200, { ok: true, csrfToken: csrf });
+  }
+  function sessionInfo(req, res) {
+    const cur = readSession(req), csrf = ensureCsrf(req, res);
+    json(res, 200, { user: cur ? publicUser(cur.user) : null, csrfToken: csrf, signup: allowSignup });
+  }
+  function requireAdmin(req, res) {
+    const cur = readSession(req);
+    if (!cur || cur.user.role !== 'admin' || cur.session.role !== 'admin') { json(res, cur ? 403 : 401, { error: 'Admin sign-in required.' }); return null; }
+    return cur;
+  }
+  async function adminUsers(req, res) {
+    if (!requireAdmin(req, res)) return;
+    json(res, 200, { users: store.all().map(publicUser).sort(function (a, b) { return a.createdAt < b.createdAt ? 1 : -1; }) });
+  }
+  async function adminSetDisabled(req, res, id, disabled) {
+    const body = await readPost(req, res); if (body === undefined) return;
+    const cur = requireAdmin(req, res); if (!cur) return;
+    const u = store.byId(id);
+    if (!u) return json(res, 404, { error: 'No such account.' });
+    if (u.id === cur.user.id) return json(res, 400, { error: 'You cannot disable your own account.' });
+    store.update(u.id, { disabled: disabled, sessionVersion: (u.sessionVersion || 1) + (disabled ? 1 : 0) });
+    if (disabled) endSessionsFor(u.id);
+    console.log('[auth] admin ' + cur.user.email + (disabled ? ' disabled ' : ' enabled ') + u.email);
+    json(res, 200, { user: publicUser(store.byId(u.id)) });
+  }
+
+  function method(req, res, m) { if (req.method === m) return true; json(res, 405, { error: 'Use ' + m + '.' }); return false; }
+  function wrap(p, res) { p.catch(function (e) { console.error('[auth]', e); if (!res.headersSent) json(res, 500, { error: 'Server error.' }); }); }
+
+  function handle(req, res, url) {
+    if (url === '/api/auth/session') { if (method(req, res, 'GET')) sessionInfo(req, res); return true; }
+    if (url === '/api/auth/login') { if (method(req, res, 'POST')) wrap(login(req, res, false), res); return true; }
+    if (url === '/api/auth/admin/login') { if (method(req, res, 'POST')) wrap(login(req, res, true), res); return true; }
+    if (url === '/api/auth/register') { if (method(req, res, 'POST')) wrap(register(req, res), res); return true; }
+    if (url === '/api/auth/logout') { if (method(req, res, 'POST')) wrap(logout(req, res), res); return true; }
+    if (url === '/api/auth/password') { if (method(req, res, 'POST')) wrap(changePassword(req, res), res); return true; }
+    if (url === '/api/admin/users') { if (method(req, res, 'GET')) wrap(adminUsers(req, res), res); return true; }
+    const m = /^\/api\/admin\/users\/([0-9a-f-]{36})\/(disable|enable)$/.exec(url);
+    if (m) { if (method(req, res, 'POST')) wrap(adminSetDisabled(req, res, m[1], m[2] === 'disable'), res); return true; }
+    if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { json(res, 404, { error: 'Not found.' }); return true; }
+    return false;
+  }
+  return { handle: handle, store: store, sessions: sessions, isSecure: isSecure };
+}
+
+/* Used by tools/create-admin.js */
+async function createAccount(store, email, password, role, name) {
+  email = normEmail(email);
+  if (!validEmail(email)) throw new Error('Enter a valid email address.');
+  const problem = passwordProblem(password, email);
+  if (problem) throw new Error(problem);
+  const hash = await hashPassword(password), existing = store.byEmail(email);
+  if (existing) return store.update(existing.id, { hash: hash, role: role, disabled: false, sessionVersion: (existing.sessionVersion || 1) + 1 });
+  return store.add({ id: crypto.randomUUID(), email: email, name: name || '', role: role, hash: hash, sessionVersion: 1, createdAt: new Date().toISOString(), lastLoginAt: null, disabled: false });
+}
+
+module.exports = { createAuth, createStore, createAccount, hashPassword, verifyPassword, passwordProblem, normEmail, validEmail, SESSION, LIMITS };

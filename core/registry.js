@@ -160,7 +160,6 @@
       author: r.author || AUTHOR,
       createdAt: r.added || DEFAULT_DATE,
       updatedAt: r.updated || r.added || DEFAULT_DATE,
-      tier: r.tier === 'pro' ? 'pro' : 'free',
       featured: featured,
       isSection: SECTION_CATS.indexOf(cat) !== -1 || r.p === 'full',
       isAnimation: ANIMATION_CATS.indexOf(cat) !== -1 || /@keyframes/.test(r.css || ''),
@@ -208,7 +207,6 @@
       if (q.category && rec.category !== q.category) return;
       if (q.tag && rec.tags.indexOf(q.tag) === -1) return;
       if (q.framework && rec.frameworks.indexOf(q.framework) === -1) return;
-      if (q.tier && rec.tier !== q.tier) return;
       if (q.difficulty && rec.difficulty !== q.difficulty) return;
       if (q.section && !rec.isSection) return;
       if (q.animation && !rec.isAnimation) return;
