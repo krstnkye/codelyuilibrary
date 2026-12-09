@@ -17,31 +17,37 @@
     { k: 'cards', n: 'Cards', cats: ['cards', 'glass'] },
     { k: 'navigation', n: 'Navigation', cats: ['navigation', 'pagination', 'tabs'] },
     { k: 'heroes', n: 'Hero sections', cats: ['heroes'] },
-    { k: 'pricing', n: 'Pricing', cats: ['pricing'] },
+    { k: 'pricing', n: 'Pricing', cats: ['pricing', 'compare'] },
     { k: 'testimonials', n: 'Testimonials', cats: ['testimonials', 'social', 'avatars'] },
     { k: 'forms', n: 'Forms', cats: ['forms', 'search', 'toggles'] },
     { k: 'accordions', n: 'Accordions', cats: ['faq'] },
-    { k: 'modals', n: 'Modals', cats: ['modals', 'tooltips', 'alerts'] },
+    { k: 'modals', n: 'Modals', cats: ['modals', 'tooltips', 'alerts', 'consent'] },
     { k: 'bento', n: 'Bento grids', cats: ['bento', 'features', 'rows', 'layouts'] },
     { k: 'footers', n: 'Footers', cats: ['footers'] },
     { k: 'auth', n: 'Authentication', cats: ['auth'] },
     { k: 'dashboards', n: 'Dashboards', cats: ['dashboards', 'stats', 'progress', 'timeline', 'tables', 'charts'] },
     { k: 'ecommerce', n: 'E-commerce', cats: ['ecommerce'] },
-    { k: 'community', n: 'Social & community', cats: ['community'] },
+    { k: 'community', n: 'Social & community', cats: ['community', 'chat'] },
     { k: 'loaders', n: 'Loaders', cats: ['loading'] },
     { k: 'empty', n: 'Empty states', cats: ['empty'] },
     { k: 'backgrounds', n: 'Animated backgrounds', cats: ['backgrounds', 'decor'] },
     { k: 'text', n: 'Text effects', cats: ['text'] },
     { k: 'motion', n: 'Entrance animations', cats: ['entrance'] },
     { k: 'hover', n: 'Hover effects', cats: ['hover', 'cursor'] },
-    { k: 'media', n: 'Images & video', cats: ['images', 'video'] },
+    { k: 'media', n: 'Images & video', cats: ['images', 'video', 'media'] },
+    { k: 'calendar', n: 'Calendar & dates', cats: ['calendar'] },
+    { k: 'maps', n: 'Maps & location', cats: ['maps'] },
+    { k: 'onboarding', n: 'Onboarding', cats: ['onboarding'] },
+    { k: 'errors', n: 'Error pages', cats: ['errors'] },
+    { k: 'blog', n: 'Blog & articles', cats: ['blog', 'print'] },
+    { k: 'about', n: 'Team & about', cats: ['team'] },
     { k: 'conversion', n: 'Conversion', cats: ['countdown', 'badges', 'dividers', 'scroll'] }
   ];
   var CAT_TO_GROUP = {};
   GROUPS.forEach(function (g) { g.cats.forEach(function (c) { CAT_TO_GROUP[c] = g.k; }); });
 
   var NAME_GROUPS = [[/accordion|\bfaq\b/i, 'accordions'], [/pricing|price table/i, 'pricing'], [/footer/i, 'footers'], [/\bhero\b/i, 'heroes'], [/testimonial|review/i, 'testimonials'], [/navbar|\bmenu\b|breadcrumb/i, 'navigation'], [/modal|popup|lightbox/i, 'modals'], [/sign[ -]?in|log[ -]?in|sign[ -]?up|password|two-factor|magic link/i, 'auth'], [/empty|no results|offline/i, 'empty']];
-  var SECTION_CATS = ['heroes', 'features', 'rows', 'pricing', 'testimonials', 'faq', 'footers', 'bento', 'auth', 'dashboards', 'empty', 'layouts'];
+  var SECTION_CATS = ['heroes', 'features', 'rows', 'pricing', 'testimonials', 'faq', 'footers', 'bento', 'auth', 'dashboards', 'empty', 'layouts', 'errors', 'onboarding', 'blog', 'team', 'compare'];
   var ANIMATION_CATS = ['entrance', 'loading', 'backgrounds', 'text', 'hover', 'scroll', 'cursor', 'decor'];
 
   var FEATURED = ['neon-glow-button', 'glassmorphism-card', 'gradient-headline', 'faq-accordion', 'highlighted-pricing-card',
@@ -160,6 +166,7 @@
       author: r.author || AUTHOR,
       createdAt: r.added || DEFAULT_DATE,
       updatedAt: r.updated || r.added || DEFAULT_DATE,
+      tier: r.tier === 'pro' ? 'pro' : 'free',
       featured: featured,
       isSection: SECTION_CATS.indexOf(cat) !== -1 || r.p === 'full',
       isAnimation: ANIMATION_CATS.indexOf(cat) !== -1 || /@keyframes/.test(r.css || ''),
@@ -207,6 +214,7 @@
       if (q.category && rec.category !== q.category) return;
       if (q.tag && rec.tags.indexOf(q.tag) === -1) return;
       if (q.framework && rec.frameworks.indexOf(q.framework) === -1) return;
+      if (q.tier && rec.tier !== q.tier) return;
       if (q.difficulty && rec.difficulty !== q.difficulty) return;
       if (q.section && !rec.isSection) return;
       if (q.animation && !rec.isAnimation) return;
