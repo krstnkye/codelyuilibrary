@@ -6,6 +6,30 @@
   var FW_LABEL = { html: 'HTML/CSS/JS', react: 'React', tsx: 'TypeScript React', next: 'Next.js', tailwind: 'Tailwind CSS', systeme: 'Systeme.io' };
   CX.FW_LABEL = FW_LABEL;
 
+  var BUILD_SUPPORT = [
+    { key: 'html', name: 'HTML/CSS/JS', note: 'Universal web', icon: 'code' },
+    { key: 'react', name: 'React', note: 'Component export', icon: 'grid' },
+    { key: 'tsx', name: 'TypeScript React', note: 'Typed component', icon: 'layers' },
+    { key: 'next', name: 'Next.js', note: 'App Router', icon: 'bolt' },
+    { key: 'tailwind', name: 'Tailwind CSS', note: 'Utility classes', icon: 'wide' },
+    { key: 'systeme', name: 'Systeme.io', note: 'Funnel builder', platform: 'systeme' },
+    { key: 'wordpress', name: 'WordPress', note: 'CMS', platform: 'wordpress' },
+    { key: 'webflow', name: 'Webflow', note: 'Visual builder', platform: 'webflow' },
+    { key: 'shopify', name: 'Shopify', note: 'Commerce', platform: 'shopify' },
+    { key: 'highlevel', name: 'HighLevel', note: 'CRM builder', platform: 'highlevel' }
+  ];
+
+  function buildSupportVisual(item) {
+    if (item.platform && window.CodelyPlatformIcon) return window.CodelyPlatformIcon({ k: item.platform }, 'cx-fw-logo');
+    return '<span class="cx-fw-visual cx-fw-' + esc(item.key) + '" aria-hidden="true">' + icon(item.icon) + '</span>';
+  }
+
+  function buildSupportCards() {
+    return BUILD_SUPPORT.map(function (item) {
+      return '<div class="cx-fw-card">' + buildSupportVisual(item) + '<span class="cx-fw-copy"><strong>' + esc(item.name) + '</strong><small>' + esc(item.note) + '</small></span></div>';
+    }).join('');
+  }
+
   function fmt(code) {
     var A = CX.API || {};
     return { name: code.name, html: code.html, css: A.fmtCSS && code.css && !/\n\s/.test(code.css) ? A.fmtCSS(code.css) : code.css, js: A.fmtJS && code.js && !/\n\s/.test(code.js) && CX.safeFmtJS ? A.fmtJS(code.js) : code.js, tailwind: code.tailwind };
@@ -52,7 +76,7 @@
       '<section class="cx-band" aria-labelledby="cx-h-ai"><div class="cx-split" style="align-items:center"><div><span class="cx-eyebrow">AI Studio</span><h2 id="cx-h-ai" style="font-size:clamp(24px,3vw,34px);margin:8px 0 10px">Seven focused modes instead of one vague chat</h2><p class="cx-muted">Generate, Remix, Repair, Explain, Convert, Match My Brand and Build a Page. Results come back as structured data (code, files, editable properties, accessibility notes) and always preview in an isolated sandbox.</p><a class="btn pri" href="#ai">' + icon('spark') + 'Try AI Studio</a></div><div class="cx-card" data-ai-demo></div></div></section>' +
 
       '<section class="cx-band" aria-labelledby="cx-h-fw"><span class="cx-eyebrow">Framework support</span><h2 id="cx-h-fw">Use it where you build</h2><p class="sub">Only formats with real, valid code are offered. Tailwind appears on components that ship a Tailwind version.</p><div class="cx-fw">' +
-      ['HTML/CSS/JS', 'React', 'TypeScript React', 'Next.js (App Router)', 'Tailwind CSS', 'Systeme.io', 'WordPress', 'Webflow', 'Shopify', 'HighLevel'].map(function (f) { return '<span>' + icon('code') + f + '</span>'; }).join('') + '</div></section>' +
+      buildSupportCards() + '</div></section>' +
 
       '<section class="cx-band" aria-labelledby="cx-h-price"><div class="cx-cta"><div><span class="cx-eyebrow">Pricing</span><h2 id="cx-h-price" style="margin:8px 0 6px">Free while Codely grows</h2><p class="cx-muted" style="margin:0">The full library, playground, demo AI and local workspace are free. Pro features are on the way.</p></div><div class="cx-row"><a class="btn" href="#pricing">See plans</a><a class="btn pri" href="#components">Explore Components</a></div></div></section>' +
       footer() + '</div>';

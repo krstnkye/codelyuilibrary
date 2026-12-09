@@ -276,6 +276,7 @@ function pfIcon(p,cls,style){
   if(!lg)return '<span class="pf-ic'+(cls?' '+cls:'')+'" style="background:'+p.bg+(style?';'+style:'')+'">'+esc(p.ab)+'</span>';
   return '<span class="pf-ic pf-logo'+(cls?' '+cls:'')+'" style="background:'+lg.bg+(style?';'+style:'')+'" aria-hidden="true">'+lg.svg+'</span>';
 }
+window.CodelyPlatformIcon=pfIcon;
 /* ===== DUOTONE NAV ICONS (lime + violet) ===== */
 var NAV_IC={
   home:'<path class="a" d="M2.5 8L9 2.8 15.5 8v6.6a1.4 1.4 0 0 1-1.4 1.4H3.9a1.4 1.4 0 0 1-1.4-1.4z"/><path class="b" d="M7 16v-4.2h4V16"/><circle class="f" cx="13.6" cy="4.4" r="1.3"/>',

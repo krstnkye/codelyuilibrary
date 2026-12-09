@@ -62,6 +62,16 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);
   }
+  await p.goto(base+'#home');await p.waitForTimeout(300);
+  ok(await p.locator('.cx-fw-card').count()===10,'framework support renders 10 visual cards');
+  ok(await p.locator('.cx-fw-visual,.cx-fw-logo').count()===10,'every framework support card has a visual mark');
+  for(const theme of ['dark','midnight','light']){
+    await p.evaluate(t=>document.documentElement.setAttribute('data-theme',t),theme);
+    ok(await p.locator('.cx-fw-card').first().isVisible(),'framework support remains visible in '+theme+' theme');
+  }
+  await p.setViewportSize({width:360,height:800});
+  ok(await p.locator('.cx-fw').evaluate(el=>{const p=el.getBoundingClientRect();return [...el.children].every(c=>{const r=c.getBoundingClientRect();return r.left>=p.left-1&&r.right<=p.right+1;});}),'framework support cards fit at 360px');
+  await p.setViewportSize({width:1200,height:800});
   await p.goto(base+'#prompts');await p.waitForTimeout(400);
   ok(await p.locator('[data-list] .cx-card').count()===40,'40 reviewed prompts render');
   await p.fill('#cx-pr-q','Shopify');await p.waitForTimeout(150);
