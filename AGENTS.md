@@ -10,6 +10,7 @@ Read `README.md` first for the architecture. These are the rules that keep Codel
   - globals: `CL_R`, `CL_CATS`, `R()`, `CX`, `CL_LAB`, `Codely` (event bus), `Codely*` core modules, `CODELY_LESSONS`
 - Never delete user data without a confirm dialog. Imports must add, never overwrite.
 - Never put API keys or secrets in client files. AI calls go through `/api/ai` and `/api/ai/chat` in `serve.js`.
+- The whole app is members-only. Without a session, `serve.js` sends only the sign-in page (`auth/`) and the files listed in `PUBLIC`; every other file and every `/api/` route answers 401. Never add app code, components or data to `PUBLIC`. Accounts and sessions: `server/auth.js`.
 - Never run user or AI code in the main page. Use `CX.stage()` or `CodelySandbox.mount()` (sandboxed iframe). Do not add `allow-same-origin` to the sandbox.
 - No fake numbers: no invented user counts, ratings, testimonials, prices or partners. Unfinished features say "Coming Soon" and are disabled, never dead buttons.
 - Brand: charcoal `#151719`, lime `#B9F36B`, violet `#A78BFA`, off-white `#F5F5F0`; Space Grotesk / Inter / JetBrains Mono. Use the tokens in `platform.css` (`var(--c-primary)`, `var(--sp-4)`, ...), not raw values.

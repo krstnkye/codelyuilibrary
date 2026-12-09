@@ -24,6 +24,10 @@ const RATE = { windowMs: 60000, max: +(process.env.CODELY_AI_RATE_LIMIT || 20) }
 const hits = new Map();
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.md': 'text/markdown; charset=utf-8' };
+/* Without a signed-in session only these files are served: the sign-in page and the pictures it shows.
+   Everything else (the app, components, data, AI) needs a member or admin session. */
+const PUBLIC = /^\/(auth\/(index\.html|auth\.js|auth\.css)|favicon\.svg|mascot\.webp|codely-brand\/mascot-covering-eyes\.svg|robots\.txt)$/;
+const SIGN_IN_PAGE = path.join(__dirname, 'auth', 'index.html');
 const BLOCKED = /(^|\/)(\.[^/]*|server|tests|node_modules|package(-lock)?\.json)(\/|$)/;
 const CSP = [
   "default-src 'self'",
@@ -144,15 +148,25 @@ function serveStatic(req, res, base) {
   const f = path.join(base, p);
   if (f !== base && !f.startsWith(base + path.sep)) return send(res, 403, 'Forbidden');
   if (BLOCKED.test(p)) return send(res, 404, 'Not found');
+  const signedIn = !!auth.member(req);
+  if (!signedIn && !PUBLIC.test(p)) {
+    if (p === '/index.html') return fs.readFile(SIGN_IN_PAGE, function (err, data) {
+      if (err) return send(res, 500, 'Sign-in page missing', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+      send(res, 200, data, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', Vary: 'Cookie' });
+    });
+    return send(res, 401, 'Sign in required', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', Vary: 'Cookie' });
+  }
   fs.readFile(f, function (err, data) {
     if (err) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
-    send(res, 200, data, { 'Content-Type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+    const ext = path.extname(f).toLowerCase();
+    send(res, 200, data, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': signedIn ? (ext === '.html' ? 'private, no-store' : 'private, no-cache') : 'no-cache', Vary: 'Cookie' });
   });
 }
 
 function handle(req, res, base) {
   const url = req.url.split('?')[0];
   if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { auth.handle(req, res, url); return; }
+  if (url.indexOf('/api/') === 0 && !auth.member(req)) return json(res, 401, { error: 'Sign in first.' });
   if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, provider.status()); }
   if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(e); }); }
   if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }

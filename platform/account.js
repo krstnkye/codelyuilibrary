@@ -35,8 +35,11 @@
       });
     }, function () { var e = new Error('Cannot reach the Codely server. Start it with npm start, then reload.'); e.status = 0; throw e; });
   };
+  /* The app is only served to signed-in members. When the session ends, reload: the server then sends
+     the sign-in page instead of the app, and nothing from the app stays on screen. */
+  function leave() { auth.user = null; try { location.replace('/#login'); } catch (e) {} location.reload(); }
   auth.signOut = function () {
-    return auth.post('/api/auth/logout', {}).then(function () { auth.user = null; changed(); CX.notify('You are signed out.'); location.hash = '#login'; }, function (e) { CX.notify(e.message, 'error'); });
+    return auth.post('/api/auth/logout', {}).then(leave, function (e) { CX.notify(e.message, 'error'); });
   };
 
   /* Only allow in-app routes as the place to return to after signing in. */
@@ -402,5 +405,13 @@
     auth.onChange(draw); draw();
   }
   var baseInit = CX.init;
-  CX.init = function (capi) { baseInit(capi); mountTopbar(); mountSidebar(); auth.refresh(); };
+  function watch() {
+    auth.refresh().then(function (u) { if (!u && !auth.offline) leave(); });
+  }
+  CX.init = function (capi) {
+    baseInit(capi); mountTopbar(); mountSidebar(); watch();
+    setInterval(watch, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) watch(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) watch(); }); // back button after signing out
+  };
 })();

@@ -1,12 +1,51 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict');
-const path = require('path');
+const path = require('path'), fs = require('fs'), os = require('os');
 delete process.env.ANTHROPIC_API_KEY;
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-server-'));
+process.env.CODELY_DATA_DIR = tmp;
 process.env.CODELY_AI_PROVIDER = 'none';
 const { server } = require(path.join(__dirname, '..', 'serve.js'));
-let base;
-test.before(function () { return new Promise(function (res) { server.listen(0, '127.0.0.1', function () { base = 'http://127.0.0.1:' + server.address().port; res(); }); }); });
-test.after(function () { server.close(); });
+const { createStore, createAccount } = require(path.join(__dirname, '..', 'server', 'auth.js'));
+let base, cookie = '';
+const rawFetch = global.fetch;
+/* Every request below is made as a signed-in member, except anon() requests. */
+global.fetch = function (url, opts) {
+  opts = Object.assign({}, opts || {}); opts.headers = Object.assign({}, opts.headers || {});
+  if (cookie && !opts.anon) opts.headers.cookie = cookie;
+  return rawFetch(url, opts);
+};
+function anon(url, opts) { return global.fetch(url, Object.assign({ anon: true }, opts || {})); }
+test.before(async function () {
+  await new Promise(function (res) { server.listen(0, '127.0.0.1', function () { base = 'http://127.0.0.1:' + server.address().port; res(); }); });
+  await createAccount(createStore(path.join(tmp, 'accounts.json')), 'member@example.com', 'correct horse battery staple', 'user');
+  const s = await rawFetch(base + '/api/auth/session');
+  const csrf = (await s.json()).csrfToken, csrfCookie = s.headers.getSetCookie()[0].split(';')[0];
+  const l = await rawFetch(base + '/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', origin: base, cookie: csrfCookie, 'x-csrf-token': csrf }, body: JSON.stringify({ email: 'member@example.com', password: 'correct horse battery staple' }) });
+  assert.equal(l.status, 200);
+  cookie = l.headers.getSetCookie().map(function (c) { return c.split(';')[0]; }).join('; ');
+});
+test.after(function () { server.close(); global.fetch = rawFetch; fs.rmSync(tmp, { recursive: true, force: true }); });
+
+test('without a session only the sign-in page is served', async function () {
+  let r = await anon(base + '/');
+  assert.equal(r.status, 200);
+  const html = await r.text();
+  assert.ok(html.includes('/auth/auth.js')); assert.ok(!html.includes('recipes-1.js') && !html.includes('app.js'));
+  assert.equal(r.headers.get('cache-control'), 'no-store');
+  for (const p of ['/index.html', '/app.js', '/recipes-1.js', '/platform/account.js', '/core/registry.js', '/data/component-registry.json', '/lab.js', '/style.css', '/content/learn.js', '/README.md']) {
+    r = await anon(base + p);
+    assert.ok(p === '/index.html' ? !(await r.text()).includes('recipes-1.js') : r.status === 401, p + ' must not be served without a session');
+  }
+  for (const p of ['/api/ai/status']) assert.equal((await anon(base + p)).status, 401, p);
+  assert.equal((await anon(base + '/api/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).status, 401);
+  assert.equal((await anon(base + '/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).status, 401);
+  for (const p of ['/auth/auth.js', '/auth/auth.css', '/favicon.svg', '/mascot.webp']) assert.equal((await anon(base + p)).status, 200, p);
+  // signed in: the app itself
+  r = await fetch(base + '/');
+  assert.ok((await r.text()).includes('recipes-1.js'));
+  assert.equal((await fetch(base + '/recipes-1.js')).status, 200);
+});
 
 test('serves the app with security headers', async function () {
   const r = await fetch(base + '/');

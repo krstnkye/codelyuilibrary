@@ -373,7 +373,10 @@ function createAuth(options) {
     if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { json(res, 404, { error: 'Not found.' }); return true; }
     return false;
   }
-  return { handle: handle, store: store, sessions: sessions, isSecure: isSecure };
+  /* The signed-in member or admin for this request, or null. A session that still has to replace its
+     temporary password does not count: it may only reach the sign-in pages. */
+  function member(req) { const c = readSession(req); return c && !c.user.mustChangePassword ? c.user : null; }
+  return { handle: handle, member: member, store: store, sessions: sessions, isSecure: isSecure };
 }
 
 /* Used by tools/create-admin.js */

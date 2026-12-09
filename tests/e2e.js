@@ -7,7 +7,12 @@ let chromium;
 try { chromium = require('playwright').chromium; } catch (e) { console.error('Playwright is not installed. Run: npm install && npx playwright install chromium'); process.exit(1); }
 const path = require('path');
 delete process.env.ANTHROPIC_API_KEY;
+/* The app is only served to signed-in members: use a throwaway account store with one member. */
+const fs = require('fs'), os = require('os');
+const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-e2e-'));
+process.env.CODELY_DATA_DIR = dataDir;
 const { server } = require(path.join(__dirname, '..', 'serve.js'));
+const { createStore, createAccount } = require(path.join(__dirname, '..', 'server', 'auth.js'));
 (async()=>{
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const base='http://127.0.0.1:'+server.address().port+'/';
@@ -19,6 +24,12 @@ const { server } = require(path.join(__dirname, '..', 'serve.js'));
   await p.addInitScript(()=>{try{localStorage.setItem('codely-intro-seen','true')}catch(e){}});
   let failed=0;
   const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)failed++;};
+  await createAccount(createStore(path.join(dataDir,'accounts.json')),'e2e@example.com','correct horse battery staple','user','E2E');
+  await p.goto(base+'#components');await p.waitForTimeout(600);
+  ok(await p.isVisible('text=Welcome') && !(await p.locator('script[src="recipes-1.js"]').count()),'signed out: only the sign-in page');
+  await p.fill('#au-email','e2e@example.com');await p.fill('#au-pass','correct horse battery staple');await p.click('button[type=submit]');
+  await p.waitForSelector('#cx-acct',{timeout:15000});await p.waitForTimeout(600);
+  ok(await p.locator('script[src="recipes-1.js"]').count()===1,'signed in: the app loads');
   for (const r of ['#home','#components','#component/neon-glow-button','#templates','#learn','#pricing','#about','#nope-404','#library','#explore']) {
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);
