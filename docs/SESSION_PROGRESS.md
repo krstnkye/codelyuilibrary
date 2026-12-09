@@ -111,3 +111,10 @@ The Claude-authored visual design remains intact. Initial recipe data fell from 
 3. Run a synthetic 2,000-record performance test and add generated preview thumbnails.
 4. Establish new category metadata for authentication, dashboards, tables, charts, e-commerce, AI chat, onboarding, and empty/error states.
 5. Produce the first reviewed 25-component expansion batch.
+
+## Session 2026-12-09: Codely AI agent foundations
+
+- Codely AI is no longer only a rule-based helper. New: provider-independent AI layer (Gemini default; Claude, OpenAI, DeepSeek, Ollama), Codely Knowledge Core built from the published registry, retrieval, 7 read-only agent tools, central identity, tool-calling orchestrator, streamed chat with verified component cards (View, Playground, Remix, Copy, Similar), instant registry answers with no model, daily cap and usage reporting, `npm run knowledge:sync`.
+- Tests: 45 unit/server tests pass (`npm test`), lint and `npm run check` pass. The chat was browser-tested against a simulated Gemini that makes a real tool call; no live model call yet (no API key on this PC).
+- Codely AI stays "in-progress" in `data/product-registry.json` until a live model check passes.
+- Details: `docs/CODELY_AI_ARCHITECTURE.md`; status and next steps: `docs/AI_AGENT_PLAN.md`.

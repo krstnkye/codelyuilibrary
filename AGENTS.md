@@ -28,7 +28,8 @@ Read `README.md` first for the architecture. These are the rules that keep Codel
 | Styles for platform UI | `platform.css`, classes prefixed `cx-`. The root wrapper class is `.cxp` (not `.cx`: lab.css uses `.cx`) |
 | AI Studio prompts | `server/ai-provider.js`. Result shape: `RESULT_SCHEMA` in `core/ai.js` (keep both in sync) |
 | AI provider / model | `server/ai/index.js` + `server/ai/providers/*.js` (one adapter interface; keys only from `.env`) |
-| Ask Codely AI chat agent | server: `server/ai/agent.js`; browser: `core/agent-client.js` + `chatSend` in `app.js` |
+| Ask Codely AI chat agent | identity `server/ai/identity.js`, orchestrator `server/ai/agent.js`, read-only tools `server/ai/tools.js`; browser `core/agent-client.js` + `chatSend` in `app.js` |
+| Codely Knowledge Core (what the AI knows) | `server/knowledge/` (built from recipes, lessons, product registry, `pages.js`). After publishing components run `npm run knowledge:sync`. Never ingest .env, .data, drafts |
 
 Script order in `index.html` matters: recipes, then `content/tailwind.js`, then `core/`, then `content/`, then `platform/shell.js` before the other platform files, then `lab.js`, then `app.js` (which calls `CX.init`).
 

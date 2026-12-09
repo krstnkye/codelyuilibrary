@@ -1,0 +1,10482 @@
+{
+ "schemaVersion": 1,
+ "syncedAt": "2026-12-09T10:21:37.027Z",
+ "stats": {
+  "components": 473,
+  "categories": 46,
+  "animated": 188,
+  "sections": 192,
+  "withTailwind": 26,
+  "withJavaScript": 219,
+  "lessons": 11,
+  "frameworks": [
+   {
+    "id": "html",
+    "count": 473
+   },
+   {
+    "id": "react",
+    "count": 473
+   },
+   {
+    "id": "tsx",
+    "count": 473
+   },
+   {
+    "id": "next",
+    "count": 473
+   },
+   {
+    "id": "tailwind",
+    "count": 26
+   },
+   {
+    "id": "systeme",
+    "count": 473
+   }
+  ]
+ },
+ "categories": [
+  {
+   "id": "buttons",
+   "name": "Buttons",
+   "count": 18,
+   "accessibility": "Interactive, keyboard focusable, needs visible focus state and aria-label for icon-only buttons."
+  },
+  {
+   "id": "images",
+   "name": "Images",
+   "count": 12,
+   "accessibility": "Requires alt text. Decorative images use alt=\"\"."
+  },
+  {
+   "id": "text",
+   "name": "Text & Headlines",
+   "count": 20,
+   "accessibility": "Use semantic headings (h1-h6). Check color contrast ratio ≥ 4.5:1."
+  },
+  {
+   "id": "scroll",
+   "name": "Scroll Effects",
+   "count": 23,
+   "accessibility": "Provide non-animated fallback. Respect prefers-reduced-motion."
+  },
+  {
+   "id": "rows",
+   "name": "Rows & Sections",
+   "count": 9,
+   "accessibility": "Use semantic landmarks (section, article). Ensure logical reading order."
+  },
+  {
+   "id": "cards",
+   "name": "Cards",
+   "count": 13,
+   "accessibility": "Card should be keyboard navigable. Interactive cards need role and label."
+  },
+  {
+   "id": "forms",
+   "name": "Forms",
+   "count": 10,
+   "accessibility": "Labels required for all inputs. Error messages linked with aria-describedby."
+  },
+  {
+   "id": "backgrounds",
+   "name": "Background Effects",
+   "count": 14,
+   "accessibility": "Decorative only. Ensure text contrast over backgrounds."
+  },
+  {
+   "id": "hover",
+   "name": "Hover Effects",
+   "count": 11,
+   "accessibility": "Provide keyboard equivalent. Never hide content behind hover-only."
+  },
+  {
+   "id": "navigation",
+   "name": "Navigation",
+   "count": 18,
+   "accessibility": "Use nav landmark. Indicate current page with aria-current."
+  },
+  {
+   "id": "modals",
+   "name": "Modals & Popups",
+   "count": 16,
+   "accessibility": "Focus trap, Escape to close, aria-modal, return focus on close."
+  },
+  {
+   "id": "countdown",
+   "name": "Countdown Timers",
+   "count": 8,
+   "accessibility": "Use aria-live for updates. Provide static fallback."
+  },
+  {
+   "id": "progress",
+   "name": "Progress & Steps",
+   "count": 11,
+   "accessibility": "Use role=progressbar with aria-valuenow/min/max."
+  },
+  {
+   "id": "social",
+   "name": "Social Proof",
+   "count": 9,
+   "accessibility": "Decorative ratings need aria-label for the value."
+  },
+  {
+   "id": "video",
+   "name": "Video",
+   "count": 8,
+   "accessibility": "Provide captions and transcript. Keyboard-accessible controls."
+  },
+  {
+   "id": "footers",
+   "name": "Footers",
+   "count": 8,
+   "accessibility": "Use contentinfo landmark. Links should be descriptive."
+  },
+  {
+   "id": "dividers",
+   "name": "Dividers",
+   "count": 8,
+   "accessibility": "Decorative, use role=separator or aria-hidden."
+  },
+  {
+   "id": "loading",
+   "name": "Loading & Animations",
+   "count": 20,
+   "accessibility": "Use aria-busy on container. Announce completion."
+  },
+  {
+   "id": "heroes",
+   "name": "Hero Sections",
+   "count": 16,
+   "accessibility": "Use one h1 per page. Background video must be muted with a pause option. Keep text contrast ≥ 4.5:1 over images."
+  },
+  {
+   "id": "glass",
+   "name": "Glass & Neumorphism",
+   "count": 8,
+   "accessibility": "Frosted panels lower contrast: test text contrast over the busiest part of the background. backdrop-filter needs a solid fallback."
+  },
+  {
+   "id": "pricing",
+   "name": "Pricing Tables",
+   "count": 7,
+   "accessibility": "Mark the recommended plan in text, not only colour. Use a real list for features and readable prices (no images)."
+  },
+  {
+   "id": "features",
+   "name": "Feature Grids",
+   "count": 8,
+   "accessibility": "Icons are decorative (aria-hidden). Each feature needs a heading so screen-reader users can jump between them."
+  },
+  {
+   "id": "testimonials",
+   "name": "Testimonials & Team",
+   "count": 7,
+   "accessibility": "Use blockquote + cite. Auto-rotating sliders need pause controls and must stop on hover/focus."
+  },
+  {
+   "id": "faq",
+   "name": "Accordions & FAQ",
+   "count": 8,
+   "accessibility": "Use <details>/<summary> or buttons with aria-expanded and aria-controls. Panels must be reachable by keyboard."
+  },
+  {
+   "id": "tabs",
+   "name": "Tabs & Carousels",
+   "count": 7,
+   "accessibility": "Tabs use role=tablist/tab/tabpanel with arrow-key support. Carousels need prev/next buttons and a pause control."
+  },
+  {
+   "id": "tooltips",
+   "name": "Tooltips & Popovers",
+   "count": 5,
+   "accessibility": "Show on focus as well as hover. Link with aria-describedby. Never put essential info only in a tooltip."
+  },
+  {
+   "id": "alerts",
+   "name": "Alerts & Toasts",
+   "count": 13,
+   "accessibility": "Use role=status for info and role=alert for errors. Toasts need a close button and should not disappear too fast."
+  },
+  {
+   "id": "badges",
+   "name": "Badges & Chips",
+   "count": 7,
+   "accessibility": "Status badges need text, not only colour. Removable chips need an accessible “Remove” label."
+  },
+  {
+   "id": "avatars",
+   "name": "Avatars & Profiles",
+   "count": 6,
+   "accessibility": "Avatar images need alt text with the person’s name; initials fallbacks should be aria-hidden with a visible name nearby."
+  },
+  {
+   "id": "cursor",
+   "name": "Cursor Effects",
+   "count": 7,
+   "accessibility": "Never hide the system cursor on touch devices. Disable trails for prefers-reduced-motion."
+  },
+  {
+   "id": "toggles",
+   "name": "Toggles & Switches",
+   "count": 11,
+   "accessibility": "Use a real checkbox or role=switch with aria-checked. The label must say what is toggled."
+  },
+  {
+   "id": "stats",
+   "name": "Counters & Stats",
+   "count": 10,
+   "accessibility": "Animated numbers must end on the real value in the HTML so screen readers and no-JS visitors see it."
+  },
+  {
+   "id": "timeline",
+   "name": "Timelines & Steps",
+   "count": 9,
+   "accessibility": "Use an ordered list (ol) so the order is announced. Mark the current step with aria-current=\"step\"."
+  },
+  {
+   "id": "pagination",
+   "name": "Breadcrumbs & Pagination",
+   "count": 9,
+   "accessibility": "Wrap in nav with aria-label. Mark the current page with aria-current=\"page\"."
+  },
+  {
+   "id": "search",
+   "name": "Search & Filters",
+   "count": 8,
+   "accessibility": "Search inputs need a label (visible or aria-label) and role=search on the wrapper. Announce result counts."
+  },
+  {
+   "id": "decor",
+   "name": "CSS Art & Decor",
+   "count": 7,
+   "accessibility": "Purely decorative: add aria-hidden=\"true\" and respect prefers-reduced-motion."
+  },
+  {
+   "id": "bento",
+   "name": "Bento Grids",
+   "count": 7,
+   "accessibility": "Keep a logical reading order in the HTML: the grid only changes the visual placement."
+  },
+  {
+   "id": "auth",
+   "name": "Authentication",
+   "count": 4,
+   "accessibility": "Use real <label>s, autocomplete attributes (email, current-password, one-time-code) and announce errors with role=\"alert\"."
+  },
+  {
+   "id": "dashboards",
+   "name": "Dashboards",
+   "count": 4,
+   "accessibility": "Charts need a text alternative: give each SVG a title or put the key numbers in text next to it."
+  },
+  {
+   "id": "empty",
+   "name": "Empty States",
+   "count": 4,
+   "accessibility": "Say what happened and what to do next, and give the main action a clear button label."
+  },
+  {
+   "id": "entrance",
+   "name": "Entrance Animations",
+   "count": 12,
+   "accessibility": "Content must be visible without JS and without motion: start hidden only after JS adds a class, and skip the animation for prefers-reduced-motion."
+  },
+  {
+   "id": "layouts",
+   "name": "Layout Patterns",
+   "count": 13,
+   "accessibility": "Keep the HTML source order the same as the reading order; CSS grid placement must not reorder meaning."
+  },
+  {
+   "id": "tables",
+   "name": "Data Tables",
+   "count": 8,
+   "accessibility": "Use real <table>, <caption>, <th scope>. Sortable headers are buttons inside <th> with aria-sort on the th."
+  },
+  {
+   "id": "charts",
+   "name": "Charts & Graphs",
+   "count": 8,
+   "accessibility": "Every chart needs a text alternative: an SVG <title>/<desc>, a visible summary, or a hidden data table."
+  },
+  {
+   "id": "ecommerce",
+   "name": "E-commerce",
+   "count": 14,
+   "accessibility": "Prices must be text. Quantity steppers need labelled buttons and a real input. Announce cart changes with role=\"status\"."
+  },
+  {
+   "id": "community",
+   "name": "Social & Community",
+   "count": 10,
+   "accessibility": "Give icon-only actions (like, reply, share) an aria-label and aria-pressed for toggles. Use <article> for each post or comment."
+  }
+ ],
+ "components": [
+  {
+   "id": "soft-bounce-button",
+   "name": "Soft Bounce Button",
+   "category": "buttons",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "deb3e204414f8acf",
+   "status": "published"
+  },
+  {
+   "id": "pulse-button",
+   "name": "Pulse Button",
+   "category": "buttons",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "9e430f180b77b674",
+   "status": "published"
+  },
+  {
+   "id": "neon-glow-button",
+   "name": "Neon Glow Button",
+   "category": "buttons",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "0e9d72148d62aa41",
+   "status": "published"
+  },
+  {
+   "id": "shine-sweep-button",
+   "name": "Shine Sweep Button",
+   "category": "buttons",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "254e6744d2a43042",
+   "status": "published"
+  },
+  {
+   "id": "arrow-slide-button",
+   "name": "Arrow Slide Button",
+   "category": "buttons",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "f61b5ed8ada27b2b",
+   "status": "published"
+  },
+  {
+   "id": "gradient-border-button",
+   "name": "Gradient Border Button",
+   "category": "buttons",
+   "tags": [
+    "transition",
+    "hover",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "8cc19a0c239c7299",
+   "status": "published"
+  },
+  {
+   "id": "ripple-click-button",
+   "name": "Ripple Click Button",
+   "category": "buttons",
+   "tags": [
+    "animated",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "45dfddcfd9ecb3fc",
+   "status": "published"
+  },
+  {
+   "id": "attention-shake-button",
+   "name": "Attention Shake Button",
+   "category": "buttons",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "78a6a8c7d8c8463b",
+   "status": "published"
+  },
+  {
+   "id": "outline-fill-button",
+   "name": "Outline Fill Button",
+   "category": "buttons",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "f18098a525b6d53e",
+   "status": "published"
+  },
+  {
+   "id": "3d-press-button",
+   "name": "3D Press Button",
+   "category": "buttons",
+   "tags": [
+    "transition",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "d2b584d46a194196",
+   "status": "published"
+  },
+  {
+   "id": "radar-ring-button",
+   "name": "Radar Ring Button",
+   "category": "buttons",
+   "tags": [
+    "animated",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "e4b482d1d5a644fc",
+   "status": "published"
+  },
+  {
+   "id": "magnetic-button",
+   "name": "Magnetic Button",
+   "category": "buttons",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "1ad14e5667c14d21",
+   "status": "published"
+  },
+  {
+   "id": "loading-state-button",
+   "name": "Loading State Button",
+   "category": "buttons",
+   "tags": [
+    "animated",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "02a74f5d1daf773d",
+   "status": "published"
+  },
+  {
+   "id": "hover-zoom-frame",
+   "name": "Hover Zoom Frame",
+   "category": "images",
+   "tags": [
+    "transition",
+    "hover",
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "3e72d6db5f45c3f5",
+   "status": "published"
+  },
+  {
+   "id": "3d-tilt-image",
+   "name": "3D Tilt Image",
+   "category": "images",
+   "tags": [
+    "transition",
+    "interactive",
+    "image"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "b5aea62fb4c472c6",
+   "status": "published"
+  },
+  {
+   "id": "clip-reveal-on-scroll",
+   "name": "Clip Reveal on Scroll",
+   "category": "images",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll",
+    "image"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "9d129defda16d434",
+   "status": "published"
+  },
+  {
+   "id": "glow-frame-image",
+   "name": "Glow Frame Image",
+   "category": "images",
+   "tags": [
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "61d0d7d12b3950b3",
+   "status": "published"
+  },
+  {
+   "id": "floating-product",
+   "name": "Floating Product",
+   "category": "images",
+   "tags": [
+    "animated",
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "e5eacee21cc2c8ed",
+   "status": "published"
+  },
+  {
+   "id": "corner-ribbon-badge",
+   "name": "Corner Ribbon Badge",
+   "category": "images",
+   "tags": [
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "6a40eea93326c150",
+   "status": "published"
+  },
+  {
+   "id": "grayscale-to-colour",
+   "name": "Grayscale to Colour",
+   "category": "images",
+   "tags": [
+    "transition",
+    "hover",
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "2c08b9bb9cc23825",
+   "status": "published"
+  },
+  {
+   "id": "before-after-slider",
+   "name": "Before / After Slider",
+   "category": "images",
+   "tags": [
+    "interactive",
+    "form",
+    "image"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "4767fb0cf4c814cf",
+   "status": "published"
+  },
+  {
+   "id": "polaroid-stack",
+   "name": "Polaroid Stack",
+   "category": "images",
+   "tags": [
+    "transition",
+    "hover",
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "345277c951d1371f",
+   "status": "published"
+  },
+  {
+   "id": "caption-slide-up-overlay",
+   "name": "Caption Slide-Up Overlay",
+   "category": "images",
+   "tags": [
+    "transition",
+    "hover",
+    "gradient",
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "330cacfe17af8ba6",
+   "status": "published"
+  },
+  {
+   "id": "ken-burns-pan",
+   "name": "Ken Burns Pan",
+   "category": "images",
+   "tags": [
+    "animated",
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "11dd8dae49c1d320",
+   "status": "published"
+  },
+  {
+   "id": "gradient-headline",
+   "name": "Gradient Headline",
+   "category": "text",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "d8a60ab28e92ec99",
+   "status": "published"
+  },
+  {
+   "id": "marker-highlight",
+   "name": "Marker Highlight",
+   "category": "text",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "b106154ea2e3f175",
+   "status": "published"
+  },
+  {
+   "id": "typewriter-headline",
+   "name": "Typewriter Headline",
+   "category": "text",
+   "tags": [
+    "animated",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "d4f2149909c53482",
+   "status": "published"
+  },
+  {
+   "id": "rotating-words",
+   "name": "Rotating Words",
+   "category": "text",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "4d214ce991fdb8cc",
+   "status": "published"
+  },
+  {
+   "id": "glitch-text",
+   "name": "Glitch Text",
+   "category": "text",
+   "tags": [
+    "animated",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "d2c1932b2b28f1e8",
+   "status": "published"
+  },
+  {
+   "id": "letter-fade-up",
+   "name": "Letter Fade-Up",
+   "category": "text",
+   "tags": [
+    "animated",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "f8e2ed077098009f",
+   "status": "published"
+  },
+  {
+   "id": "animated-link-underline",
+   "name": "Animated Link Underline",
+   "category": "text",
+   "tags": [
+    "transition",
+    "hover",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "b0e7445da84b9a1a",
+   "status": "published"
+  },
+  {
+   "id": "neon-flicker-text",
+   "name": "Neon Flicker Text",
+   "category": "text",
+   "tags": [
+    "animated",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "a43c0cf6a27613b6",
+   "status": "published"
+  },
+  {
+   "id": "price-strikethrough",
+   "name": "Price Strikethrough",
+   "category": "text",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "8492a2f2c3f67913",
+   "status": "published"
+  },
+  {
+   "id": "outlined-stroke-text",
+   "name": "Outlined Stroke Text",
+   "category": "text",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "b25932c4b5c4d40d",
+   "status": "published"
+  },
+  {
+   "id": "number-count-up",
+   "name": "Number Count-Up",
+   "category": "text",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "50e04f1beee16d3f",
+   "status": "published"
+  },
+  {
+   "id": "shimmer-text",
+   "name": "Shimmer Text",
+   "category": "text",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "6d8fd3d62c216188",
+   "status": "published"
+  },
+  {
+   "id": "eyebrow-pill-headline",
+   "name": "Eyebrow Pill + Headline",
+   "category": "text",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "cec9c06c983b3f14",
+   "status": "published"
+  },
+  {
+   "id": "fade-up-on-scroll",
+   "name": "Fade Up on Scroll",
+   "category": "scroll",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "c4348d67d1858730",
+   "status": "published"
+  },
+  {
+   "id": "slide-in-from-sides",
+   "name": "Slide In From Sides",
+   "category": "scroll",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "45b6b1168ca93d08",
+   "status": "published"
+  },
+  {
+   "id": "staggered-list-reveal",
+   "name": "Staggered List Reveal",
+   "category": "scroll",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "9282f4c85ada3bf7",
+   "status": "published"
+  },
+  {
+   "id": "reading-progress-bar",
+   "name": "Reading Progress Bar",
+   "category": "scroll",
+   "tags": [
+    "interactive",
+    "scroll",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "c2312b6b83da812c",
+   "status": "published"
+  },
+  {
+   "id": "zoom-in-on-scroll",
+   "name": "Zoom In on Scroll",
+   "category": "scroll",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "1950aa9fede506a1",
+   "status": "published"
+  },
+  {
+   "id": "back-to-top-button",
+   "name": "Back to Top Button",
+   "category": "scroll",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "50c22ac7058b179f",
+   "status": "published"
+  },
+  {
+   "id": "parallax-layer",
+   "name": "Parallax Layer",
+   "category": "scroll",
+   "tags": [
+    "interactive",
+    "scroll",
+    "gradient",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "9f0965269cd5db91",
+   "status": "published"
+  },
+  {
+   "id": "hide-on-scroll-header",
+   "name": "Hide-on-Scroll Header",
+   "category": "scroll",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll",
+    "glass",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "31c352bfd1ac86c5",
+   "status": "published"
+  },
+  {
+   "id": "count-up-when-visible",
+   "name": "Count-Up When Visible",
+   "category": "scroll",
+   "tags": [
+    "interactive",
+    "scroll",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "ea1ebb0ef683f526",
+   "status": "published"
+  },
+  {
+   "id": "wave-bottom-section",
+   "name": "Wave Bottom Section",
+   "category": "rows",
+   "tags": [
+    "svg",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "0e72afcd03beda7c",
+   "status": "published"
+  },
+  {
+   "id": "angled-section",
+   "name": "Angled Section",
+   "category": "rows",
+   "tags": [
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "3a48685b081c604d",
+   "status": "published"
+  },
+  {
+   "id": "two-column-hero",
+   "name": "Two-Column Hero",
+   "category": "rows",
+   "tags": [
+    "responsive-tuned",
+    "image",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "9e0a8e34c651c270",
+   "status": "published"
+  },
+  {
+   "id": "feature-grid",
+   "name": "Feature Grid",
+   "category": "rows",
+   "tags": [
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "8065aaa239b3f74e",
+   "status": "published"
+  },
+  {
+   "id": "faq-accordion",
+   "name": "FAQ Accordion",
+   "category": "rows",
+   "tags": [
+    "transition",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "29e2b0e5249e8bed",
+   "status": "published"
+  },
+  {
+   "id": "logo-marquee-strip",
+   "name": "Logo Marquee Strip",
+   "category": "rows",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "9518b86be6feb09a",
+   "status": "published"
+  },
+  {
+   "id": "stats-band",
+   "name": "Stats Band",
+   "category": "rows",
+   "tags": [
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "5470f19572cc8b19",
+   "status": "published"
+  },
+  {
+   "id": "split-image-text",
+   "name": "Split Image + Text",
+   "category": "rows",
+   "tags": [
+    "responsive-tuned",
+    "image",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "8a0bf184ec74ad7d",
+   "status": "published"
+  },
+  {
+   "id": "glow-spotlight-section",
+   "name": "Glow Spotlight Section",
+   "category": "rows",
+   "tags": [
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "74eb2879088e6396",
+   "status": "published"
+  },
+  {
+   "id": "lift-feature-card",
+   "name": "Lift Feature Card",
+   "category": "cards",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "67ad8a27b26758a0",
+   "status": "published"
+  },
+  {
+   "id": "highlighted-pricing-card",
+   "name": "Highlighted Pricing Card",
+   "category": "cards",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "675fe15bacb414e3",
+   "status": "published"
+  },
+  {
+   "id": "testimonial-card",
+   "name": "Testimonial Card",
+   "category": "cards",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "337d5e9a02732335",
+   "status": "published"
+  },
+  {
+   "id": "glassmorphism-card",
+   "name": "Glassmorphism Card",
+   "category": "cards",
+   "tags": [
+    "gradient",
+    "glass",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "b029633c504c8df9",
+   "status": "published"
+  },
+  {
+   "id": "flip-card",
+   "name": "Flip Card",
+   "category": "cards",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "7dedd7792fb53b76",
+   "status": "published"
+  },
+  {
+   "id": "spotlight-hover-card",
+   "name": "Spotlight Hover Card",
+   "category": "cards",
+   "tags": [
+    "transition",
+    "hover",
+    "interactive",
+    "gradient"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "00ee94e576689f51",
+   "status": "published"
+  },
+  {
+   "id": "animated-border-card",
+   "name": "Animated Border Card",
+   "category": "cards",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "9d90e54c6fa084da",
+   "status": "published"
+  },
+  {
+   "id": "team-profile-card",
+   "name": "Team Profile Card",
+   "category": "cards",
+   "tags": [
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "3ae0a3df16eed1be",
+   "status": "published"
+  },
+  {
+   "id": "comparison-card",
+   "name": "Comparison Card",
+   "category": "cards",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "8012bfeefa3d15a9",
+   "status": "published"
+  },
+  {
+   "id": "numbered-step-card",
+   "name": "Numbered Step Card",
+   "category": "cards",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "56801e178d246382",
+   "status": "published"
+  },
+  {
+   "id": "product-card-with-badge",
+   "name": "Product Card with Badge",
+   "category": "cards",
+   "tags": [
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-1.js",
+   "hash": "a80c7309fb630479",
+   "status": "published"
+  },
+  {
+   "id": "floating-label-input",
+   "name": "Floating Label Input",
+   "category": "forms",
+   "tags": [
+    "transition",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "9e5f730906a0622d",
+   "status": "published"
+  },
+  {
+   "id": "glow-focus-input",
+   "name": "Glow Focus Input",
+   "category": "forms",
+   "tags": [
+    "transition",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "5a32b4945a4e5bd7",
+   "status": "published"
+  },
+  {
+   "id": "custom-checkbox",
+   "name": "Custom Checkbox",
+   "category": "forms",
+   "tags": [
+    "transition",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "f8f07e8681553df1",
+   "status": "published"
+  },
+  {
+   "id": "toggle-switch",
+   "name": "Toggle Switch",
+   "category": "forms",
+   "tags": [
+    "transition",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "0cdbdc44084bd425",
+   "status": "published"
+  },
+  {
+   "id": "pill-radio-selector",
+   "name": "Pill Radio Selector",
+   "category": "forms",
+   "tags": [
+    "transition",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "0ab4f43d6ebdc7b3",
+   "status": "published"
+  },
+  {
+   "id": "submit-with-success-state",
+   "name": "Submit with Success State",
+   "category": "forms",
+   "tags": [
+    "transition",
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "796cf6589300f5d5",
+   "status": "published"
+  },
+  {
+   "id": "inline-opt-in-row",
+   "name": "Inline Opt-in Row",
+   "category": "forms",
+   "tags": [
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "74095cd0d3393c0b",
+   "status": "published"
+  },
+  {
+   "id": "error-shake-validation",
+   "name": "Error Shake Validation",
+   "category": "forms",
+   "tags": [
+    "animated",
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "196de2c96ac85602",
+   "status": "published"
+  },
+  {
+   "id": "password-show-hide",
+   "name": "Password Show / Hide",
+   "category": "forms",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "022d9899be9726da",
+   "status": "published"
+  },
+  {
+   "id": "styled-range-slider",
+   "name": "Styled Range Slider",
+   "category": "forms",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "76902a0470232a66",
+   "status": "published"
+  },
+  {
+   "id": "animated-gradient",
+   "name": "Animated Gradient",
+   "category": "backgrounds",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "b5b3d167ebd3b831",
+   "status": "published"
+  },
+  {
+   "id": "tech-grid-pattern",
+   "name": "Tech Grid Pattern",
+   "category": "backgrounds",
+   "tags": [
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "e2d70855f0532f7b",
+   "status": "published"
+  },
+  {
+   "id": "dot-matrix-pattern",
+   "name": "Dot Matrix Pattern",
+   "category": "backgrounds",
+   "tags": [
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "3fcf6bb2b8b1e118",
+   "status": "published"
+  },
+  {
+   "id": "floating-blobs",
+   "name": "Floating Blobs",
+   "category": "backgrounds",
+   "tags": [
+    "animated",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "e932d233b65264b8",
+   "status": "published"
+  },
+  {
+   "id": "film-grain-overlay",
+   "name": "Film Grain Overlay",
+   "category": "backgrounds",
+   "tags": [
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "3d5148dc5aab0326",
+   "status": "published"
+  },
+  {
+   "id": "aurora-glow",
+   "name": "Aurora Glow",
+   "category": "backgrounds",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "f8bb6bedaf0f283e",
+   "status": "published"
+  },
+  {
+   "id": "cursor-spotlight-background",
+   "name": "Cursor Spotlight Background",
+   "category": "backgrounds",
+   "tags": [
+    "interactive",
+    "gradient",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "7e61ac90b7888269",
+   "status": "published"
+  },
+  {
+   "id": "starfield-particles",
+   "name": "Starfield Particles",
+   "category": "backgrounds",
+   "tags": [
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "48f879f80270ae74",
+   "status": "published"
+  },
+  {
+   "id": "diagonal-stripes",
+   "name": "Diagonal Stripes",
+   "category": "backgrounds",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "db41a0b78ca6faa9",
+   "status": "published"
+  },
+  {
+   "id": "radial-vignette-glow",
+   "name": "Radial Vignette Glow",
+   "category": "backgrounds",
+   "tags": [
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "6a1b238f8bb8c120",
+   "status": "published"
+  },
+  {
+   "id": "lift-and-shadow",
+   "name": "Lift and Shadow",
+   "category": "hover",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "c82f61e1a181d9b9",
+   "status": "published"
+  },
+  {
+   "id": "center-out-underline",
+   "name": "Center-Out Underline",
+   "category": "hover",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "3f0f6771193b4824",
+   "status": "published"
+  },
+  {
+   "id": "border-draw",
+   "name": "Border Draw",
+   "category": "hover",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "77888358b42b97bf",
+   "status": "published"
+  },
+  {
+   "id": "icon-spin",
+   "name": "Icon Spin",
+   "category": "hover",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "c6765ec7ed448262",
+   "status": "published"
+  },
+  {
+   "id": "fill-from-bottom",
+   "name": "Fill From Bottom",
+   "category": "hover",
+   "tags": [
+    "transition",
+    "hover",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "db792287d700e789",
+   "status": "published"
+  },
+  {
+   "id": "text-swap-slide",
+   "name": "Text Swap Slide",
+   "category": "hover",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "051f658a0cfe74ec",
+   "status": "published"
+  },
+  {
+   "id": "focus-dim-siblings",
+   "name": "Focus Dim Siblings",
+   "category": "hover",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "a5e05a5045ba9800",
+   "status": "published"
+  },
+  {
+   "id": "hover-tooltip",
+   "name": "Hover Tooltip",
+   "category": "hover",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "6e13b87453819082",
+   "status": "published"
+  },
+  {
+   "id": "image-tint-overlay",
+   "name": "Image Tint Overlay",
+   "category": "hover",
+   "tags": [
+    "transition",
+    "hover",
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "365552eb1ab3415d",
+   "status": "published"
+  },
+  {
+   "id": "sticky-blur-navbar",
+   "name": "Sticky Blur Navbar",
+   "category": "navigation",
+   "tags": [
+    "glass",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "9e686d377de17203",
+   "status": "published"
+  },
+  {
+   "id": "mobile-hamburger-menu",
+   "name": "Mobile Hamburger Menu",
+   "category": "navigation",
+   "tags": [
+    "transition",
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "98541ba93fd42838",
+   "status": "published"
+  },
+  {
+   "id": "sliding-underline-nav",
+   "name": "Sliding Underline Nav",
+   "category": "navigation",
+   "tags": [
+    "transition",
+    "hover",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "a485f25fc9b6feb3",
+   "status": "published"
+  },
+  {
+   "id": "pill-navigation",
+   "name": "Pill Navigation",
+   "category": "navigation",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "dddfef9e86d361bb",
+   "status": "published"
+  },
+  {
+   "id": "dismissible-announcement-bar",
+   "name": "Dismissible Announcement Bar",
+   "category": "navigation",
+   "tags": [
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "8eaf771afe9c2689",
+   "status": "published"
+  },
+  {
+   "id": "breadcrumb-trail",
+   "name": "Breadcrumb Trail",
+   "category": "navigation",
+   "tags": [
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "1a7f52266cfaa2ac",
+   "status": "published"
+  },
+  {
+   "id": "smooth-scroll-anchors",
+   "name": "Smooth Scroll Anchors",
+   "category": "navigation",
+   "tags": [
+    "interactive",
+    "scroll",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "00de1bda023d0848",
+   "status": "published"
+  },
+  {
+   "id": "hover-dropdown-menu",
+   "name": "Hover Dropdown Menu",
+   "category": "navigation",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "18d86a6e4ec13363",
+   "status": "published"
+  },
+  {
+   "id": "content-tabs",
+   "name": "Content Tabs",
+   "category": "navigation",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "624afd697e9e5811",
+   "status": "published"
+  },
+  {
+   "id": "click-to-open-modal",
+   "name": "Click-to-Open Modal",
+   "category": "modals",
+   "tags": [
+    "animated",
+    "interactive",
+    "glass",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "9b485430a88abf4b",
+   "status": "published"
+  },
+  {
+   "id": "exit-intent-popup",
+   "name": "Exit-Intent Popup",
+   "category": "modals",
+   "tags": [
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "8823a99c14ade2c7",
+   "status": "published"
+  },
+  {
+   "id": "timed-popup",
+   "name": "Timed Popup",
+   "category": "modals",
+   "tags": [
+    "animated",
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "d404a538983a47c8",
+   "status": "published"
+  },
+  {
+   "id": "slide-in-corner-box",
+   "name": "Slide-In Corner Box",
+   "category": "modals",
+   "tags": [
+    "animated",
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "d483fa156edbe5be",
+   "status": "published"
+  },
+  {
+   "id": "cookie-consent-banner",
+   "name": "Cookie Consent Banner",
+   "category": "modals",
+   "tags": [
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "cb31605772db0bbf",
+   "status": "published"
+  },
+  {
+   "id": "mobile-bottom-sheet",
+   "name": "Mobile Bottom Sheet",
+   "category": "modals",
+   "tags": [
+    "transition",
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "1e827aab3c0a1d5c",
+   "status": "published"
+  },
+  {
+   "id": "image-lightbox",
+   "name": "Image Lightbox",
+   "category": "modals",
+   "tags": [
+    "animated",
+    "transition",
+    "hover",
+    "interactive",
+    "image"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "4a9e6a96d5692106",
+   "status": "published"
+  },
+  {
+   "id": "two-step-opt-in-popup",
+   "name": "Two-Step Opt-in Popup",
+   "category": "modals",
+   "tags": [
+    "interactive",
+    "form",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "b20c6c5ab28c0221",
+   "status": "published"
+  },
+  {
+   "id": "boxed-countdown-to-date",
+   "name": "Boxed Countdown to Date",
+   "category": "countdown",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "14c1f157ef6a94e9",
+   "status": "published"
+  },
+  {
+   "id": "evergreen-visitor-countdown",
+   "name": "Evergreen Visitor Countdown",
+   "category": "countdown",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "624e11b5035ed860",
+   "status": "published"
+  },
+  {
+   "id": "inline-offer-ends-in",
+   "name": "Inline \"Offer Ends In\"",
+   "category": "countdown",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "de90dd765fdcea69",
+   "status": "published"
+  },
+  {
+   "id": "circular-ring-countdown",
+   "name": "Circular Ring Countdown",
+   "category": "countdown",
+   "tags": [
+    "transition",
+    "interactive",
+    "svg"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "eb599336f028fa4f",
+   "status": "published"
+  },
+  {
+   "id": "flip-style-digits",
+   "name": "Flip-Style Digits",
+   "category": "countdown",
+   "tags": [
+    "animated",
+    "interactive",
+    "gradient"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "1198760e3e8f3b31",
+   "status": "published"
+  },
+  {
+   "id": "sticky-countdown-bar",
+   "name": "Sticky Countdown Bar",
+   "category": "countdown",
+   "tags": [
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "c575b9fd79d5861e",
+   "status": "published"
+  },
+  {
+   "id": "daily-midnight-countdown",
+   "name": "Daily Midnight Countdown",
+   "category": "countdown",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "dba7d3de203e5006",
+   "status": "published"
+  },
+  {
+   "id": "countdown-with-expiry-action",
+   "name": "Countdown with Expiry Action",
+   "category": "countdown",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-2.js",
+   "hash": "dc18c80e008483d3",
+   "status": "published"
+  },
+  {
+   "id": "animated-progress-bar",
+   "name": "Animated Progress Bar",
+   "category": "progress",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "91f144707dc5b662",
+   "status": "published"
+  },
+  {
+   "id": "step-indicator",
+   "name": "Step Indicator",
+   "category": "progress",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "224d52b03c276229",
+   "status": "published"
+  },
+  {
+   "id": "stock-spots-remaining-bar",
+   "name": "Stock / Spots Remaining Bar",
+   "category": "progress",
+   "tags": [
+    "transition",
+    "interactive",
+    "gradient"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "6b420a8db46c2e24",
+   "status": "published"
+  },
+  {
+   "id": "circular-percentage",
+   "name": "Circular Percentage",
+   "category": "progress",
+   "tags": [
+    "transition",
+    "interactive",
+    "svg"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "5012bee2f7d4374e",
+   "status": "published"
+  },
+  {
+   "id": "skill-bars-on-scroll",
+   "name": "Skill Bars on Scroll",
+   "category": "progress",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "4e28766badf95065",
+   "status": "published"
+  },
+  {
+   "id": "checkout-progress-breadcrumb",
+   "name": "Checkout Progress Breadcrumb",
+   "category": "progress",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "731bf755c8916b49",
+   "status": "published"
+  },
+  {
+   "id": "striped-animated-bar",
+   "name": "Striped Animated Bar",
+   "category": "progress",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "649cd489823dad7b",
+   "status": "published"
+  },
+  {
+   "id": "multi-step-form",
+   "name": "Multi-Step Form",
+   "category": "progress",
+   "tags": [
+    "transition",
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "3abbb66c50ede6d7",
+   "status": "published"
+  },
+  {
+   "id": "recent-activity-popup",
+   "name": "Recent Activity Popup",
+   "category": "social",
+   "tags": [
+    "animated",
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "7053fa5aec067888",
+   "status": "published"
+  },
+  {
+   "id": "star-rating-display",
+   "name": "Star Rating Display",
+   "category": "social",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "aa02795e96d11a9b",
+   "status": "published"
+  },
+  {
+   "id": "review-wall-grid",
+   "name": "Review Wall Grid",
+   "category": "social",
+   "tags": [
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "ff445abdc2d34050",
+   "status": "published"
+  },
+  {
+   "id": "trust-badge-row",
+   "name": "Trust Badge Row",
+   "category": "social",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "59fd7245d6204269",
+   "status": "published"
+  },
+  {
+   "id": "testimonial-slider",
+   "name": "Testimonial Slider",
+   "category": "social",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "46566900c5c5e1d3",
+   "status": "published"
+  },
+  {
+   "id": "rating-summary-bars",
+   "name": "Rating Summary Bars",
+   "category": "social",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "9ccec8693dac94af",
+   "status": "published"
+  },
+  {
+   "id": "avatar-stack",
+   "name": "Avatar Stack",
+   "category": "social",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "b60aae3fa680af5a",
+   "status": "published"
+  },
+  {
+   "id": "guarantee-seal",
+   "name": "Guarantee Seal",
+   "category": "social",
+   "tags": [
+    "animated",
+    "svg",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "6b517755216b02ed",
+   "status": "published"
+  },
+  {
+   "id": "-as-featured-in-strip",
+   "name": "\"As Featured In\" Strip",
+   "category": "social",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "5badc0c92f5ef727",
+   "status": "published"
+  },
+  {
+   "id": "pulsing-play-button",
+   "name": "Pulsing Play Button",
+   "category": "video",
+   "tags": [
+    "animated",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "02a9143013d0f5dd",
+   "status": "published"
+  },
+  {
+   "id": "video-thumbnail-overlay",
+   "name": "Video Thumbnail Overlay",
+   "category": "video",
+   "tags": [
+    "transition",
+    "hover",
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "c52cad8f7561a843",
+   "status": "published"
+  },
+  {
+   "id": "responsive-16-9-embed",
+   "name": "Responsive 16:9 Embed",
+   "category": "video",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "4d7cc95ee9e7b030",
+   "status": "published"
+  },
+  {
+   "id": "video-lightbox",
+   "name": "Video Lightbox",
+   "category": "video",
+   "tags": [
+    "interactive",
+    "image"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "5224bf73ea7c3205",
+   "status": "published"
+  },
+  {
+   "id": "device-frame-video",
+   "name": "Device Frame Video",
+   "category": "video",
+   "tags": [
+    "gradient",
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "a7bc13feb7e13b75",
+   "status": "published"
+  },
+  {
+   "id": "-sound-on-vsl-banner",
+   "name": "\"Sound On\" VSL Banner",
+   "category": "video",
+   "tags": [
+    "animated",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "2594926e7d6c15ba",
+   "status": "published"
+  },
+  {
+   "id": "video-chapter-list",
+   "name": "Video Chapter List",
+   "category": "video",
+   "tags": [
+    "transition",
+    "hover",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "1abec14fc6c0c1c5",
+   "status": "published"
+  },
+  {
+   "id": "delayed-cta-reveal",
+   "name": "Delayed CTA Reveal",
+   "category": "video",
+   "tags": [
+    "animated",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "e7798423e6fe49ba",
+   "status": "published"
+  },
+  {
+   "id": "centered-simple-footer",
+   "name": "Centered Simple Footer",
+   "category": "footers",
+   "tags": [
+    "hover",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "05315b2e88e80902",
+   "status": "published"
+  },
+  {
+   "id": "four-column-footer",
+   "name": "Four-Column Footer",
+   "category": "footers",
+   "tags": [
+    "hover",
+    "responsive-tuned",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "32a63c85426ec78a",
+   "status": "published"
+  },
+  {
+   "id": "legal-footer-bar",
+   "name": "Legal Footer Bar",
+   "category": "footers",
+   "tags": [
+    "hover",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "7cbcedbe2730ff6b",
+   "status": "published"
+  },
+  {
+   "id": "newsletter-footer",
+   "name": "Newsletter Footer",
+   "category": "footers",
+   "tags": [
+    "form",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "c74b606928c473d8",
+   "status": "published"
+  },
+  {
+   "id": "social-icon-row",
+   "name": "Social Icon Row",
+   "category": "footers",
+   "tags": [
+    "transition",
+    "hover",
+    "svg",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "235b43568705d837",
+   "status": "published"
+  },
+  {
+   "id": "income-disclaimer-footer",
+   "name": "Income Disclaimer Footer",
+   "category": "footers",
+   "tags": [
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "ea7da3f2e6bef6cf",
+   "status": "published"
+  },
+  {
+   "id": "footer-with-back-to-top",
+   "name": "Footer with Back-to-Top",
+   "category": "footers",
+   "tags": [
+    "transition",
+    "hover",
+    "interactive",
+    "scroll",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "5017c3d065cc2187",
+   "status": "published"
+  },
+  {
+   "id": "final-cta-footer-band",
+   "name": "Final CTA Footer Band",
+   "category": "footers",
+   "tags": [
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "1d6496b40aafc41e",
+   "status": "published"
+  },
+  {
+   "id": "gradient-fade-line",
+   "name": "Gradient Fade Line",
+   "category": "dividers",
+   "tags": [
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "9c36c60b96a96729",
+   "status": "published"
+  },
+  {
+   "id": "icon-center-divider",
+   "name": "Icon Center Divider",
+   "category": "dividers",
+   "tags": [
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "529eff7b652aaabe",
+   "status": "published"
+  },
+  {
+   "id": "-or-text-divider",
+   "name": "\"OR\" Text Divider",
+   "category": "dividers",
+   "tags": [
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "cb886cd9bcef8a8e",
+   "status": "published"
+  },
+  {
+   "id": "layered-wave-divider",
+   "name": "Layered Wave Divider",
+   "category": "dividers",
+   "tags": [
+    "svg",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "fb4ca227790d7bf7",
+   "status": "published"
+  },
+  {
+   "id": "zigzag-edge",
+   "name": "Zigzag Edge",
+   "category": "dividers",
+   "tags": [
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "286f09afbc72ca16",
+   "status": "published"
+  },
+  {
+   "id": "glowing-scan-line",
+   "name": "Glowing Scan Line",
+   "category": "dividers",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "e6456195fb91fa1a",
+   "status": "published"
+  },
+  {
+   "id": "curved-section-divider",
+   "name": "Curved Section Divider",
+   "category": "dividers",
+   "tags": [
+    "svg",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "5f544209685a8a71",
+   "status": "published"
+  },
+  {
+   "id": "arrow-notch-divider",
+   "name": "Arrow Notch Divider",
+   "category": "dividers",
+   "tags": [
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "fff147accdd72376",
+   "status": "published"
+  },
+  {
+   "id": "ring-spinner",
+   "name": "Ring Spinner",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "c252e4669dac4d6c",
+   "status": "published"
+  },
+  {
+   "id": "bouncing-dots",
+   "name": "Bouncing Dots",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "356a46a535b441e6",
+   "status": "published"
+  },
+  {
+   "id": "skeleton-shimmer",
+   "name": "Skeleton Shimmer",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "b2587b5992f7262e",
+   "status": "published"
+  },
+  {
+   "id": "page-fade-in",
+   "name": "Page Fade-In",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "c56baec56b52b4ac",
+   "status": "published"
+  },
+  {
+   "id": "top-loading-bar",
+   "name": "Top Loading Bar",
+   "category": "loading",
+   "tags": [
+    "transition",
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "4d00bdecc1203df1",
+   "status": "published"
+  },
+  {
+   "id": "pulse-logo-loader",
+   "name": "Pulse Logo Loader",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "c2b4eb26a5ba4f37",
+   "status": "published"
+  },
+  {
+   "id": "preloader-overlay",
+   "name": "Preloader Overlay",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "transition",
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "3c9d5ce328807d47",
+   "status": "published"
+  },
+  {
+   "id": "indeterminate-bar-loader",
+   "name": "Indeterminate Bar Loader",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "7f97832aea0b276c",
+   "status": "published"
+  },
+  {
+   "id": "staggered-section-entrance",
+   "name": "Staggered Section Entrance",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-3.js",
+   "hash": "78357d202a1316d8",
+   "status": "published"
+  },
+  {
+   "id": "cursor-highlight-animation",
+   "name": "Cursor Highlight Animation",
+   "category": "text",
+   "tags": [
+    "animated",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-4.js",
+   "hash": "675109051fc8365e",
+   "status": "published"
+  },
+  {
+   "id": "blur-reveal-text",
+   "name": "Blur Reveal Text",
+   "category": "text",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-4.js",
+   "hash": "a056f0b14e4bfe52",
+   "status": "published"
+  },
+  {
+   "id": "fade-up-headline",
+   "name": "Fade-Up Headline",
+   "category": "text",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-4.js",
+   "hash": "37b1d5072cb44a2d",
+   "status": "published"
+  },
+  {
+   "id": "word-accent-pill",
+   "name": "Word Accent Pill",
+   "category": "text",
+   "tags": [
+    "animated",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-4.js",
+   "hash": "f747e9c7c0093bb3",
+   "status": "published"
+  },
+  {
+   "id": "diagonal-image-reveal",
+   "name": "Diagonal Image Reveal",
+   "category": "images",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll",
+    "image"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-4.js",
+   "hash": "99eb6497a5036af0",
+   "status": "published"
+  },
+  {
+   "id": "slide-up-on-scroll",
+   "name": "Slide Up on Scroll",
+   "category": "scroll",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-4.js",
+   "hash": "ef10ed1175f90fe1",
+   "status": "published"
+  },
+  {
+   "id": "slide-right-on-scroll",
+   "name": "Slide Right on Scroll",
+   "category": "scroll",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-4.js",
+   "hash": "a6267985aba19c6c",
+   "status": "published"
+  },
+  {
+   "id": "multi-direction-scroll-reveal",
+   "name": "Multi-Direction Scroll Reveal",
+   "category": "scroll",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-4.js",
+   "hash": "758f04a27601ded4",
+   "status": "published"
+  },
+  {
+   "id": "glass-hero",
+   "name": "Glass Hero",
+   "category": "heroes",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "glass",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "65a5cb099496d530",
+   "status": "published"
+  },
+  {
+   "id": "split-hero-with-image",
+   "name": "Split Hero with Image",
+   "category": "heroes",
+   "tags": [
+    "responsive-tuned",
+    "image",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "1363e349e1888ce9",
+   "status": "published"
+  },
+  {
+   "id": "video-background-hero",
+   "name": "Video Background Hero",
+   "category": "heroes",
+   "tags": [
+    "interactive",
+    "gradient",
+    "image",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "f59a4d3dd96a19da",
+   "status": "published"
+  },
+  {
+   "id": "animated-gradient-hero",
+   "name": "Animated Gradient Hero",
+   "category": "heroes",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "a99a27390dd8c37f",
+   "status": "published"
+  },
+  {
+   "id": "parallax-layers-hero",
+   "name": "Parallax Layers Hero",
+   "category": "heroes",
+   "tags": [
+    "transition",
+    "interactive",
+    "gradient",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "a3fd8fa5649ec485",
+   "status": "published"
+  },
+  {
+   "id": "typewriter-hero",
+   "name": "Typewriter Hero",
+   "category": "heroes",
+   "tags": [
+    "animated",
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "7f23556e59781cf3",
+   "status": "published"
+  },
+  {
+   "id": "grid-spotlight-hero",
+   "name": "Grid Spotlight Hero",
+   "category": "heroes",
+   "tags": [
+    "interactive",
+    "gradient",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "d3a484d16783a631",
+   "status": "published"
+  },
+  {
+   "id": "centered-badge-hero",
+   "name": "Centered Badge Hero",
+   "category": "heroes",
+   "tags": [
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "18de73253acbb1f1",
+   "status": "published"
+  },
+  {
+   "id": "aurora-hero",
+   "name": "Aurora Hero",
+   "category": "heroes",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "4249c54a8e2492d4",
+   "status": "published"
+  },
+  {
+   "id": "hero-with-email-capture",
+   "name": "Hero with Email Capture",
+   "category": "heroes",
+   "tags": [
+    "gradient",
+    "form",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "4e59fc5d1b759ddc",
+   "status": "published"
+  },
+  {
+   "id": "frosted-glass-plan-card",
+   "name": "Frosted Glass Plan Card",
+   "category": "glass",
+   "tags": [
+    "gradient",
+    "glass",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "45717b207cc089d3",
+   "status": "published"
+  },
+  {
+   "id": "glass-navbar",
+   "name": "Glass Navbar",
+   "category": "glass",
+   "tags": [
+    "responsive-tuned",
+    "gradient",
+    "glass",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "6288f3cb9ae25ba0",
+   "status": "published"
+  },
+  {
+   "id": "neumorphic-button",
+   "name": "Neumorphic Button",
+   "category": "glass",
+   "tags": [
+    "transition",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "be7ec78e6f04b4a6",
+   "status": "published"
+  },
+  {
+   "id": "neumorphic-card",
+   "name": "Neumorphic Card",
+   "category": "glass",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "00dd12bfc731ec81",
+   "status": "published"
+  },
+  {
+   "id": "neumorphic-toggle",
+   "name": "Neumorphic Toggle",
+   "category": "glass",
+   "tags": [
+    "transition",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "8e283e0891b0b463",
+   "status": "published"
+  },
+  {
+   "id": "glass-login-panel",
+   "name": "Glass Login Panel",
+   "category": "glass",
+   "tags": [
+    "gradient",
+    "glass",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "66881402022dbbb6",
+   "status": "published"
+  },
+  {
+   "id": "frosted-stat-tiles",
+   "name": "Frosted Stat Tiles",
+   "category": "glass",
+   "tags": [
+    "gradient",
+    "glass",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "3d1cc2e5246aaae3",
+   "status": "published"
+  },
+  {
+   "id": "glass-icon-dock",
+   "name": "Glass Icon Dock",
+   "category": "glass",
+   "tags": [
+    "transition",
+    "hover",
+    "gradient",
+    "glass",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "1aaf988eb77002a3",
+   "status": "published"
+  },
+  {
+   "id": "three-tier-pricing-table",
+   "name": "Three-Tier Pricing Table",
+   "category": "pricing",
+   "tags": [
+    "responsive-tuned",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "972b493196f739cb",
+   "status": "published"
+  },
+  {
+   "id": "monthly-yearly-pricing-toggle",
+   "name": "Monthly / Yearly Pricing Toggle",
+   "category": "pricing",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "c4023fd746861302",
+   "status": "published"
+  },
+  {
+   "id": "single-offer-price-card",
+   "name": "Single Offer Price Card",
+   "category": "pricing",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "fea6dcccda083a56",
+   "status": "published"
+  },
+  {
+   "id": "pricing-comparison-table",
+   "name": "Pricing Comparison Table",
+   "category": "pricing",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "667a40dab19ec351",
+   "status": "published"
+  },
+  {
+   "id": "glass-pricing-card",
+   "name": "Glass Pricing Card",
+   "category": "pricing",
+   "tags": [
+    "gradient",
+    "glass",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "ed16e09460be78fb",
+   "status": "published"
+  },
+  {
+   "id": "pricing-slider-calculator",
+   "name": "Pricing Slider Calculator",
+   "category": "pricing",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "42ed814a5b1981e1",
+   "status": "published"
+  },
+  {
+   "id": "horizontal-plan-picker",
+   "name": "Horizontal Plan Picker",
+   "category": "pricing",
+   "tags": [
+    "transition",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "8900908703a45378",
+   "status": "published"
+  },
+  {
+   "id": "icon-feature-grid",
+   "name": "Icon Feature Grid",
+   "category": "features",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "d112dafea39c6b75",
+   "status": "published"
+  },
+  {
+   "id": "bento-grid",
+   "name": "Bento Grid",
+   "category": "features",
+   "tags": [
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "b6d89a2586ae89df",
+   "status": "published"
+  },
+  {
+   "id": "alternating-feature-rows",
+   "name": "Alternating Feature Rows",
+   "category": "features",
+   "tags": [
+    "responsive-tuned",
+    "image",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "3ecdef9c36ca18e4",
+   "status": "published"
+  },
+  {
+   "id": "numbered-benefits-list",
+   "name": "Numbered Benefits List",
+   "category": "features",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "58cf9d2b002c049d",
+   "status": "published"
+  },
+  {
+   "id": "spotlight-feature-cards",
+   "name": "Spotlight Feature Cards",
+   "category": "features",
+   "tags": [
+    "responsive-tuned",
+    "interactive",
+    "gradient"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "44f52ebbdf147fba",
+   "status": "published"
+  },
+  {
+   "id": "check-list-two-column",
+   "name": "Check List Two Column",
+   "category": "features",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "8249e8b5ccc1b0db",
+   "status": "published"
+  },
+  {
+   "id": "logo-cloud-grid",
+   "name": "Logo Cloud Grid",
+   "category": "features",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "ff929e1beb3a1c69",
+   "status": "published"
+  },
+  {
+   "id": "feature-tabs-with-preview",
+   "name": "Feature Tabs with Preview",
+   "category": "features",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "gradient"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-5.js",
+   "hash": "324f5d0baba0d528",
+   "status": "published"
+  },
+  {
+   "id": "fading-quote-carousel",
+   "name": "Fading Quote Carousel",
+   "category": "testimonials",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "aae464858b98a1c8",
+   "status": "published"
+  },
+  {
+   "id": "testimonial-card-with-stars",
+   "name": "Testimonial Card with Stars",
+   "category": "testimonials",
+   "tags": [
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "b2208e065c784db5",
+   "status": "published"
+  },
+  {
+   "id": "masonry-wall-of-love",
+   "name": "Masonry Wall of Love",
+   "category": "testimonials",
+   "tags": [
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "9c2e9351b5b843fa",
+   "status": "published"
+  },
+  {
+   "id": "team-member-grid",
+   "name": "Team Member Grid",
+   "category": "testimonials",
+   "tags": [
+    "transition",
+    "hover",
+    "gradient",
+    "image",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "bd5165b2344223ed",
+   "status": "published"
+  },
+  {
+   "id": "video-testimonial-card",
+   "name": "Video Testimonial Card",
+   "category": "testimonials",
+   "tags": [
+    "transition",
+    "hover",
+    "interactive",
+    "image"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "687fd061f6c99b52",
+   "status": "published"
+  },
+  {
+   "id": "infinite-testimonial-marquee",
+   "name": "Infinite Testimonial Marquee",
+   "category": "testimonials",
+   "tags": [
+    "animated",
+    "hover",
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "8cb800c479993bc5",
+   "status": "published"
+  },
+  {
+   "id": "quote-highlight-block",
+   "name": "Quote Highlight Block",
+   "category": "testimonials",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "029a7ec99c4ff185",
+   "status": "published"
+  },
+  {
+   "id": "plus-icon-faq",
+   "name": "Plus Icon FAQ",
+   "category": "faq",
+   "tags": [
+    "transition",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "f866b977557e40b4",
+   "status": "published"
+  },
+  {
+   "id": "single-open-accordion",
+   "name": "Single-Open Accordion",
+   "category": "faq",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "0a4cd2f6b1227b66",
+   "status": "published"
+  },
+  {
+   "id": "two-column-faq-section",
+   "name": "Two-Column FAQ Section",
+   "category": "faq",
+   "tags": [
+    "responsive-tuned",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "c7efdb8bb2b097a8",
+   "status": "published"
+  },
+  {
+   "id": "searchable-faq",
+   "name": "Searchable FAQ",
+   "category": "faq",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "b3702dd2fc9483ce",
+   "status": "published"
+  },
+  {
+   "id": "numbered-accordion",
+   "name": "Numbered Accordion",
+   "category": "faq",
+   "tags": [
+    "transition",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "8b2e2fda649cb4ef",
+   "status": "published"
+  },
+  {
+   "id": "glass-faq-cards",
+   "name": "Glass FAQ Cards",
+   "category": "faq",
+   "tags": [
+    "responsive-tuned",
+    "gradient",
+    "glass",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "6b0b375338ff25ac",
+   "status": "published"
+  },
+  {
+   "id": "underline-tabs",
+   "name": "Underline Tabs",
+   "category": "tabs",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "c328b656594421a6",
+   "status": "published"
+  },
+  {
+   "id": "pill-segmented-tabs",
+   "name": "Pill Segmented Tabs",
+   "category": "tabs",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "e5f1a050672865c8",
+   "status": "published"
+  },
+  {
+   "id": "vertical-tabs",
+   "name": "Vertical Tabs",
+   "category": "tabs",
+   "tags": [
+    "responsive-tuned",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "26b10d4887bcf13e",
+   "status": "published"
+  },
+  {
+   "id": "image-carousel",
+   "name": "Image Carousel",
+   "category": "tabs",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll",
+    "image"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "8e49fd62f18e0699",
+   "status": "published"
+  },
+  {
+   "id": "card-carousel-multi-item",
+   "name": "Card Carousel Multi-Item",
+   "category": "tabs",
+   "tags": [
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "gradient",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "50cbb0ea2f1af9e4",
+   "status": "published"
+  },
+  {
+   "id": "fade-slideshow",
+   "name": "Fade Slideshow",
+   "category": "tabs",
+   "tags": [
+    "transition",
+    "interactive",
+    "image"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "2ef8047bf42f0e81",
+   "status": "published"
+  },
+  {
+   "id": "3d-coverflow-carousel",
+   "name": "3D Coverflow Carousel",
+   "category": "tabs",
+   "tags": [
+    "transition",
+    "interactive",
+    "gradient"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "071ff2eab9d405dc",
+   "status": "published"
+  },
+  {
+   "id": "css-tooltip",
+   "name": "CSS Tooltip",
+   "category": "tooltips",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "9a736904ed83871c",
+   "status": "published"
+  },
+  {
+   "id": "four-direction-tooltips",
+   "name": "Four-Direction Tooltips",
+   "category": "tooltips",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "91e81dd27e07f44f",
+   "status": "published"
+  },
+  {
+   "id": "info-icon-popover",
+   "name": "Info Icon Popover",
+   "category": "tooltips",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "fc19e859cd82f67d",
+   "status": "published"
+  },
+  {
+   "id": "hover-card-preview",
+   "name": "Hover Card Preview",
+   "category": "tooltips",
+   "tags": [
+    "transition",
+    "hover",
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "77ffa0c1f7c82652",
+   "status": "published"
+  },
+  {
+   "id": "animated-bounce-tooltip",
+   "name": "Animated Bounce Tooltip",
+   "category": "tooltips",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "4dd1c6496de2a3bd",
+   "status": "published"
+  },
+  {
+   "id": "alert-banners-set",
+   "name": "Alert Banners Set",
+   "category": "alerts",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "b55e16b5fd2148d7",
+   "status": "published"
+  },
+  {
+   "id": "toast-notification-stack",
+   "name": "Toast Notification Stack",
+   "category": "alerts",
+   "tags": [
+    "animated",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "63191b99f0e799ce",
+   "status": "published"
+  },
+  {
+   "id": "announcement-top-bar",
+   "name": "Announcement Top Bar",
+   "category": "alerts",
+   "tags": [
+    "interactive",
+    "gradient",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "7c2a63cb40b53b91",
+   "status": "published"
+  },
+  {
+   "id": "recent-sale-popup",
+   "name": "Recent Sale Popup",
+   "category": "alerts",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "16de95fe47c47c27",
+   "status": "published"
+  },
+  {
+   "id": "floating-cookie-bar",
+   "name": "Floating Cookie Bar",
+   "category": "alerts",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "02292cb6186eb0fc",
+   "status": "published"
+  },
+  {
+   "id": "inline-form-error",
+   "name": "Inline Form Error",
+   "category": "alerts",
+   "tags": [
+    "animated",
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "f0114a565574b6e2",
+   "status": "published"
+  },
+  {
+   "id": "notification-bell-dropdown",
+   "name": "Notification Bell Dropdown",
+   "category": "alerts",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-6.js",
+   "hash": "2167254cd7326bff",
+   "status": "published"
+  },
+  {
+   "id": "status-badge-set",
+   "name": "Status Badge Set",
+   "category": "badges",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "80c787e161cc92ac",
+   "status": "published"
+  },
+  {
+   "id": "removable-filter-chips",
+   "name": "Removable Filter Chips",
+   "category": "badges",
+   "tags": [
+    "transition",
+    "hover",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "de88529e7835ba92",
+   "status": "published"
+  },
+  {
+   "id": "selectable-choice-chips",
+   "name": "Selectable Choice Chips",
+   "category": "badges",
+   "tags": [
+    "transition",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "47b07e374e857357",
+   "status": "published"
+  },
+  {
+   "id": "ribbon-corner-badge",
+   "name": "Ribbon Corner Badge",
+   "category": "badges",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "4e11d621314d6f9c",
+   "status": "published"
+  },
+  {
+   "id": "animated-new-badge",
+   "name": "Animated New Badge",
+   "category": "badges",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "e4ad90e4871b3c51",
+   "status": "published"
+  },
+  {
+   "id": "gradient-border-tags",
+   "name": "Gradient Border Tags",
+   "category": "badges",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "d363c231f0fb835e",
+   "status": "published"
+  },
+  {
+   "id": "notification-count-badge",
+   "name": "Notification Count Badge",
+   "category": "badges",
+   "tags": [
+    "animated",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "d929846242998f61",
+   "status": "published"
+  },
+  {
+   "id": "avatar-stack-with-counter",
+   "name": "Avatar Stack with Counter",
+   "category": "avatars",
+   "tags": [
+    "transition",
+    "hover",
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "6bd045857da4cd97",
+   "status": "published"
+  },
+  {
+   "id": "avatar-with-status-dot",
+   "name": "Avatar with Status Dot",
+   "category": "avatars",
+   "tags": [
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "121053c0673aec73",
+   "status": "published"
+  },
+  {
+   "id": "gradient-ring-avatar",
+   "name": "Gradient Ring Avatar",
+   "category": "avatars",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "gradient",
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "ffea54860f6da24f",
+   "status": "published"
+  },
+  {
+   "id": "initials-avatars",
+   "name": "Initials Avatars",
+   "category": "avatars",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "c17e224b812efe2a",
+   "status": "published"
+  },
+  {
+   "id": "profile-card",
+   "name": "Profile Card",
+   "category": "avatars",
+   "tags": [
+    "transition",
+    "interactive",
+    "gradient",
+    "image"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "faf871d3bdedec68",
+   "status": "published"
+  },
+  {
+   "id": "user-menu-dropdown",
+   "name": "User Menu Dropdown",
+   "category": "avatars",
+   "tags": [
+    "transition",
+    "hover",
+    "interactive",
+    "image"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "53c95f159cf01b05",
+   "status": "published"
+  },
+  {
+   "id": "smooth-follower-cursor",
+   "name": "Smooth Follower Cursor",
+   "category": "cursor",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "1f21e95d9c688984",
+   "status": "published"
+  },
+  {
+   "id": "sparkle-trail-cursor",
+   "name": "Sparkle Trail Cursor",
+   "category": "cursor",
+   "tags": [
+    "animated",
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "0cf979ccc3127b98",
+   "status": "published"
+  },
+  {
+   "id": "magnetic-buttons",
+   "name": "Magnetic Buttons",
+   "category": "cursor",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "de23286843ca0b2e",
+   "status": "published"
+  },
+  {
+   "id": "spotlight-reveal-cursor",
+   "name": "Spotlight Reveal Cursor",
+   "category": "cursor",
+   "tags": [
+    "responsive-tuned",
+    "interactive",
+    "gradient",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "d7ef95438fa0c0a3",
+   "status": "published"
+  },
+  {
+   "id": "cursor-label-bubble",
+   "name": "Cursor Label Bubble",
+   "category": "cursor",
+   "tags": [
+    "transition",
+    "interactive",
+    "image"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "4ebcc00ab0afd48a",
+   "status": "published"
+  },
+  {
+   "id": "click-ripple-burst",
+   "name": "Click Ripple Burst",
+   "category": "cursor",
+   "tags": [
+    "animated",
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "fde806b3f117ba1b",
+   "status": "published"
+  },
+  {
+   "id": "tilt-on-mouse-card",
+   "name": "Tilt on Mouse Card",
+   "category": "cursor",
+   "tags": [
+    "transition",
+    "interactive",
+    "gradient"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "87d12f489cc9e38a",
+   "status": "published"
+  },
+  {
+   "id": "dark-light-mode-toggle",
+   "name": "Dark Light Mode Toggle",
+   "category": "toggles",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "afbf8410d4465e14",
+   "status": "published"
+  },
+  {
+   "id": "ios-style-switch",
+   "name": "iOS Style Switch",
+   "category": "toggles",
+   "tags": [
+    "transition",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "1ae5069cdb392142",
+   "status": "published"
+  },
+  {
+   "id": "labeled-on-off-switch",
+   "name": "Labeled On Off Switch",
+   "category": "toggles",
+   "tags": [
+    "transition",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "a2267835c0bf0787",
+   "status": "published"
+  },
+  {
+   "id": "settings-toggle-list",
+   "name": "Settings Toggle List",
+   "category": "toggles",
+   "tags": [
+    "transition",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "c0bbdf77e6f6f241",
+   "status": "published"
+  },
+  {
+   "id": "animated-checkbox",
+   "name": "Animated Checkbox",
+   "category": "toggles",
+   "tags": [
+    "transition",
+    "svg",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "c667896926e84a97",
+   "status": "published"
+  },
+  {
+   "id": "radio-button-cards",
+   "name": "Radio Button Cards",
+   "category": "toggles",
+   "tags": [
+    "transition",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "3f20b44776eb069f",
+   "status": "published"
+  },
+  {
+   "id": "like-heart-toggle",
+   "name": "Like Heart Toggle",
+   "category": "toggles",
+   "tags": [
+    "animated",
+    "transition",
+    "interactive",
+    "svg"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "93a00fee19f645f6",
+   "status": "published"
+  },
+  {
+   "id": "animated-number-counter",
+   "name": "Animated Number Counter",
+   "category": "stats",
+   "tags": [
+    "interactive",
+    "scroll",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "39a756e99ff7db4d",
+   "status": "published"
+  },
+  {
+   "id": "kpi-dashboard-cards",
+   "name": "KPI Dashboard Cards",
+   "category": "stats",
+   "tags": [
+    "responsive-tuned",
+    "svg",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "bf7546d7fc5a010a",
+   "status": "published"
+  },
+  {
+   "id": "circular-stat-rings",
+   "name": "Circular Stat Rings",
+   "category": "stats",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll",
+    "svg"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "171c3f27b5ead51c",
+   "status": "published"
+  },
+  {
+   "id": "big-number-stat-strip",
+   "name": "Big Number Stat Strip",
+   "category": "stats",
+   "tags": [
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "e0dbcba6b1f1ff27",
+   "status": "published"
+  },
+  {
+   "id": "odometer-rolling-digits",
+   "name": "Odometer Rolling Digits",
+   "category": "stats",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "54255b83a4cb6920",
+   "status": "published"
+  },
+  {
+   "id": "progress-goal-tracker",
+   "name": "Progress Goal Tracker",
+   "category": "stats",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "910696e377e8bedb",
+   "status": "published"
+  },
+  {
+   "id": "vertical-timeline",
+   "name": "Vertical Timeline",
+   "category": "timeline",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "7c351175e011b4cb",
+   "status": "published"
+  },
+  {
+   "id": "alternating-center-timeline",
+   "name": "Alternating Center Timeline",
+   "category": "timeline",
+   "tags": [
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "239ba193e4abfe81",
+   "status": "published"
+  },
+  {
+   "id": "horizontal-stepper",
+   "name": "Horizontal Stepper",
+   "category": "timeline",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "af3fed6372069f37",
+   "status": "published"
+  },
+  {
+   "id": "interactive-step-wizard",
+   "name": "Interactive Step Wizard",
+   "category": "timeline",
+   "tags": [
+    "animated",
+    "transition",
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "5d7aac437b96018b",
+   "status": "published"
+  },
+  {
+   "id": "roadmap-columns",
+   "name": "Roadmap Columns",
+   "category": "timeline",
+   "tags": [
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "f436e71f40a751be",
+   "status": "published"
+  },
+  {
+   "id": "process-arrow-steps",
+   "name": "Process Arrow Steps",
+   "category": "timeline",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-7.js",
+   "hash": "bfeee55d43178bcc",
+   "status": "published"
+  },
+  {
+   "id": "chevron-breadcrumbs",
+   "name": "Chevron Breadcrumbs",
+   "category": "pagination",
+   "tags": [
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "6d9499b99bbb639e",
+   "status": "published"
+  },
+  {
+   "id": "pill-breadcrumbs",
+   "name": "Pill Breadcrumbs",
+   "category": "pagination",
+   "tags": [
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "44568ff68d36391c",
+   "status": "published"
+  },
+  {
+   "id": "numbered-pagination",
+   "name": "Numbered Pagination",
+   "category": "pagination",
+   "tags": [
+    "hover",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "521258101b86031d",
+   "status": "published"
+  },
+  {
+   "id": "dots-pagination",
+   "name": "Dots Pagination",
+   "category": "pagination",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "166e1f289d30bd9c",
+   "status": "published"
+  },
+  {
+   "id": "load-more-button",
+   "name": "Load More Button",
+   "category": "pagination",
+   "tags": [
+    "animated",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "bdd62ab29e18c87f",
+   "status": "published"
+  },
+  {
+   "id": "expanding-search-bar",
+   "name": "Expanding Search Bar",
+   "category": "search",
+   "tags": [
+    "transition",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "62023a81bb30e4f5",
+   "status": "published"
+  },
+  {
+   "id": "command-palette",
+   "name": "Command Palette",
+   "category": "search",
+   "tags": [
+    "animated",
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "6c23d04834367642",
+   "status": "published"
+  },
+  {
+   "id": "live-filter-grid",
+   "name": "Live Filter Grid",
+   "category": "search",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "aca46d7d1b4111cd",
+   "status": "published"
+  },
+  {
+   "id": "search-with-suggestions",
+   "name": "Search with Suggestions",
+   "category": "search",
+   "tags": [
+    "hover",
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "2b6762c30a58db03",
+   "status": "published"
+  },
+  {
+   "id": "price-range-filter",
+   "name": "Price Range Filter",
+   "category": "search",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "ef28d740670f30e9",
+   "status": "published"
+  },
+  {
+   "id": "sort-dropdown",
+   "name": "Sort Dropdown",
+   "category": "search",
+   "tags": [
+    "hover",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "3a9813263c0c2efd",
+   "status": "published"
+  },
+  {
+   "id": "morphing-blob-duo",
+   "name": "Morphing Blob Duo",
+   "category": "decor",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "1499310a5cd63402",
+   "status": "published"
+  },
+  {
+   "id": "orbiting-planets",
+   "name": "Orbiting Planets",
+   "category": "decor",
+   "tags": [
+    "animated",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "92688c09750bf7f4",
+   "status": "published"
+  },
+  {
+   "id": "css-robot-mascot",
+   "name": "CSS Robot Mascot",
+   "category": "decor",
+   "tags": [
+    "animated",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "1a7cfae02a89fee4",
+   "status": "published"
+  },
+  {
+   "id": "wavy-section-divider-animated",
+   "name": "Wavy Section Divider Animated",
+   "category": "decor",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "svg",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "73eed00f98469d01",
+   "status": "published"
+  },
+  {
+   "id": "starfield-twinkle",
+   "name": "Starfield Twinkle",
+   "category": "decor",
+   "tags": [
+    "animated",
+    "interactive",
+    "gradient",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "6b2b5bdcd706f8c5",
+   "status": "published"
+  },
+  {
+   "id": "animated-gradient-ring",
+   "name": "Animated Gradient Ring",
+   "category": "decor",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "e64add08834958af",
+   "status": "published"
+  },
+  {
+   "id": "retro-grid-floor",
+   "name": "Retro Grid Floor",
+   "category": "decor",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "7800eea9297f4ea2",
+   "status": "published"
+  },
+  {
+   "id": "skeleton-card-loader",
+   "name": "Skeleton Card Loader",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "877e4b4592fc87a1",
+   "status": "published"
+  },
+  {
+   "id": "skeleton-list-rows",
+   "name": "Skeleton List Rows",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "interactive",
+    "gradient"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "12738476b3047dfe",
+   "status": "published"
+  },
+  {
+   "id": "shimmer-text-loader",
+   "name": "Shimmer Text Loader",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "de9e06c049db0e3c",
+   "status": "published"
+  },
+  {
+   "id": "bouncing-dots-loader",
+   "name": "Bouncing Dots Loader",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "8a771ecaaa811c63",
+   "status": "published"
+  },
+  {
+   "id": "page-load-progress-bar",
+   "name": "Page Load Progress Bar",
+   "category": "loading",
+   "tags": [
+    "transition",
+    "interactive",
+    "gradient",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "3b106f3f1cc3d510",
+   "status": "published"
+  },
+  {
+   "id": "infinite-logo-marquee",
+   "name": "Infinite Logo Marquee",
+   "category": "scroll",
+   "tags": [
+    "animated",
+    "hover",
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "0179be96b8f351c9",
+   "status": "published"
+  },
+  {
+   "id": "big-text-ticker",
+   "name": "Big Text Ticker",
+   "category": "scroll",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "58d5c5ab6bd460b9",
+   "status": "published"
+  },
+  {
+   "id": "scroll-progress-bar",
+   "name": "Scroll Progress Bar",
+   "category": "scroll",
+   "tags": [
+    "interactive",
+    "scroll",
+    "gradient",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "a0d80612ffec5989",
+   "status": "published"
+  },
+  {
+   "id": "staggered-reveal-on-scroll",
+   "name": "Staggered Reveal on Scroll",
+   "category": "scroll",
+   "tags": [
+    "transition",
+    "interactive",
+    "scroll",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "6a97325f6fa23548",
+   "status": "published"
+  },
+  {
+   "id": "horizontal-scroll-section",
+   "name": "Horizontal Scroll Section",
+   "category": "scroll",
+   "tags": [
+    "interactive",
+    "scroll",
+    "gradient",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "356feef84a0829ef",
+   "status": "published"
+  },
+  {
+   "id": "mesh-gradient-background",
+   "name": "Mesh Gradient Background",
+   "category": "backgrounds",
+   "tags": [
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "8ef3d87a2f2accd0",
+   "status": "published"
+  },
+  {
+   "id": "animated-mesh-gradient",
+   "name": "Animated Mesh Gradient",
+   "category": "backgrounds",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "b76acc19d9179921",
+   "status": "published"
+  },
+  {
+   "id": "noise-grain-overlay",
+   "name": "Noise Grain Overlay",
+   "category": "backgrounds",
+   "tags": [
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "9466c98fc4c4d5ed",
+   "status": "published"
+  },
+  {
+   "id": "grid-lines-background",
+   "name": "Grid Lines Background",
+   "category": "backgrounds",
+   "tags": [
+    "gradient",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "4f38cd7b4c6dda50",
+   "status": "published"
+  },
+  {
+   "id": "mega-menu",
+   "name": "Mega Menu",
+   "category": "navigation",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "gradient",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "a180e9d2d507b2b9",
+   "status": "published"
+  },
+  {
+   "id": "collapsible-sidebar-layout",
+   "name": "Collapsible Sidebar Layout",
+   "category": "navigation",
+   "tags": [
+    "transition",
+    "hover",
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "2a33ed1cef316ac1",
+   "status": "published"
+  },
+  {
+   "id": "bottom-mobile-tab-bar",
+   "name": "Bottom Mobile Tab Bar",
+   "category": "navigation",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "8d518056c1608eaa",
+   "status": "published"
+  },
+  {
+   "id": "glass-button",
+   "name": "Glass Button",
+   "category": "buttons",
+   "tags": [
+    "transition",
+    "hover",
+    "gradient",
+    "glass",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "e012545c8f84b7c7",
+   "status": "published"
+  },
+  {
+   "id": "animated-gradient-border-button",
+   "name": "Animated Gradient Border Button",
+   "category": "buttons",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "5332b0e1fb30d882",
+   "status": "published"
+  },
+  {
+   "id": "spinner-to-success-button",
+   "name": "Spinner to Success Button",
+   "category": "buttons",
+   "tags": [
+    "animated",
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "e74cf463e7d4f164",
+   "status": "published"
+  },
+  {
+   "id": "gradient-animated-headline",
+   "name": "Gradient Animated Headline",
+   "category": "text",
+   "tags": [
+    "animated",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "bc850fef4f66dc1f",
+   "status": "published"
+  },
+  {
+   "id": "scramble-text-reveal",
+   "name": "Scramble Text Reveal",
+   "category": "text",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "5ca890d1e7e4e319",
+   "status": "published"
+  },
+  {
+   "id": "outline-fill-on-hover-text",
+   "name": "Outline Fill on Hover Text",
+   "category": "text",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "0af64a2e5b20772b",
+   "status": "published"
+  },
+  {
+   "id": "image-zoom-with-caption-slide",
+   "name": "Image Zoom with Caption Slide",
+   "category": "hover",
+   "tags": [
+    "transition",
+    "hover",
+    "gradient",
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "7cc94810e42f3e34",
+   "status": "published"
+  },
+  {
+   "id": "border-draw-on-hover",
+   "name": "Border Draw on Hover",
+   "category": "hover",
+   "tags": [
+    "transition",
+    "hover",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "609d74cfc21adfcb",
+   "status": "published"
+  },
+  {
+   "id": "flip-card-3d",
+   "name": "Flip Card 3D",
+   "category": "cards",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "9231cc026ac09c27",
+   "status": "published"
+  },
+  {
+   "id": "glow-border-product-card",
+   "name": "Glow Border Product Card",
+   "category": "cards",
+   "tags": [
+    "animated",
+    "transition",
+    "hover",
+    "gradient",
+    "image",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "98b68ece3ffef951",
+   "status": "published"
+  },
+  {
+   "id": "slide-in-side-drawer",
+   "name": "Slide-in Side Drawer",
+   "category": "modals",
+   "tags": [
+    "transition",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "3e7dfe4b07793d36",
+   "status": "published"
+  },
+  {
+   "id": "exit-intent-discount-popup",
+   "name": "Exit Intent Discount Popup",
+   "category": "modals",
+   "tags": [
+    "animated",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-8.js",
+   "hash": "b804343e597580e3",
+   "status": "published"
+  },
+  {
+   "id": "bento-feature-grid",
+   "name": "Bento Feature Grid",
+   "category": "bento",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "full-width",
+    "grid",
+    "features"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "0a1c54ea59ba794c",
+   "status": "published"
+  },
+  {
+   "id": "bento-stats-mosaic",
+   "name": "Bento Stats Mosaic",
+   "category": "bento",
+   "tags": [
+    "responsive-tuned",
+    "gradient",
+    "svg",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "177235a8f1791588",
+   "status": "published"
+  },
+  {
+   "id": "bento-integrations-grid",
+   "name": "Bento Integrations Grid",
+   "category": "bento",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "f484c9bf08b2fe1a",
+   "status": "published"
+  },
+  {
+   "id": "sign-in-card",
+   "name": "Sign-In Card",
+   "category": "auth",
+   "tags": [
+    "transition",
+    "hover",
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "48d2098c61929464",
+   "status": "published"
+  },
+  {
+   "id": "sign-up-with-password-strength",
+   "name": "Sign-Up with Password Strength",
+   "category": "auth",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "af53de6c243c21e7",
+   "status": "published"
+  },
+  {
+   "id": "magic-link-login",
+   "name": "Magic Link Login",
+   "category": "auth",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "b16786d6fe069a18",
+   "status": "published"
+  },
+  {
+   "id": "two-factor-code-input",
+   "name": "Two-Factor Code Input",
+   "category": "auth",
+   "tags": [
+    "responsive-tuned",
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "3f12dddbc9c7066a",
+   "status": "published"
+  },
+  {
+   "id": "analytics-stat-dashboard",
+   "name": "Analytics Stat Dashboard",
+   "category": "dashboards",
+   "tags": [
+    "responsive-tuned",
+    "svg",
+    "css-only",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "6fd9228056f4e25d",
+   "status": "published"
+  },
+  {
+   "id": "revenue-sparkline-card",
+   "name": "Revenue Sparkline Card",
+   "category": "dashboards",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "svg"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "f5a39ca889143be5",
+   "status": "published"
+  },
+  {
+   "id": "activity-feed-panel",
+   "name": "Activity Feed Panel",
+   "category": "dashboards",
+   "tags": [
+    "hover",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "019849b92ae2dbd0",
+   "status": "published"
+  },
+  {
+   "id": "dashboard-sidebar-layout",
+   "name": "Dashboard Sidebar Layout",
+   "category": "dashboards",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "full-width"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "74e736f92f2297d8",
+   "status": "published"
+  },
+  {
+   "id": "empty-inbox-state",
+   "name": "Empty Inbox State",
+   "category": "empty",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "svg",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "a1fb5c09c4eb87ef",
+   "status": "published"
+  },
+  {
+   "id": "no-search-results-state",
+   "name": "No Search Results State",
+   "category": "empty",
+   "tags": [
+    "hover",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "ed8f42500fa789ec",
+   "status": "published"
+  },
+  {
+   "id": "first-project-empty-state",
+   "name": "First Project Empty State",
+   "category": "empty",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "1d13a4480bcb25b6",
+   "status": "published"
+  },
+  {
+   "id": "offline-error-state",
+   "name": "Offline Error State",
+   "category": "empty",
+   "tags": [
+    "interactive",
+    "svg"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "745e4fb156da139b",
+   "status": "published"
+  },
+  {
+   "id": "plus-minus-accordion",
+   "name": "Plus-Minus Accordion",
+   "category": "faq",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "bcb881e2385573df",
+   "status": "published"
+  },
+  {
+   "id": "searchable-faq-accordion",
+   "name": "Searchable FAQ Accordion",
+   "category": "faq",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "0ff08a5df68582ff",
+   "status": "published"
+  },
+  {
+   "id": "orbit-dots-loader",
+   "name": "Orbit Dots Loader",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "5bdc360f1c93da11",
+   "status": "published"
+  },
+  {
+   "id": "electric-blue-button",
+   "name": "Electric Blue Button",
+   "category": "buttons",
+   "tags": [
+    "animated",
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "7b4b57885c8fff76",
+   "status": "published"
+  },
+  {
+   "id": "split-action-button",
+   "name": "Split Action Button",
+   "category": "buttons",
+   "tags": [
+    "hover",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-9.js",
+   "hash": "cfadd14364bc5d50",
+   "status": "published"
+  },
+  {
+   "id": "blur-in-entrance",
+   "name": "Blur-In Entrance",
+   "category": "entrance",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only",
+    "load",
+    "blur",
+    "stagger"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "e5a3c251a9ce5b7b",
+   "status": "published"
+  },
+  {
+   "id": "staggered-card-cascade",
+   "name": "Staggered Card Cascade",
+   "category": "entrance",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "full-width",
+    "stagger",
+    "grid"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "3a51839519154671",
+   "status": "published"
+  },
+  {
+   "id": "mask-wipe-headline",
+   "name": "Mask Wipe Headline",
+   "category": "entrance",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only",
+    "headline",
+    "mask",
+    "reveal"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "618064f08ec04594",
+   "status": "published"
+  },
+  {
+   "id": "pop-in-icon-row",
+   "name": "Pop-In Icon Row",
+   "category": "entrance",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only",
+    "icons",
+    "spring",
+    "stagger"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "05337a2b7f169d17",
+   "status": "published"
+  },
+  {
+   "id": "split-letter-drop",
+   "name": "Split Letter Drop",
+   "category": "entrance",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "letters",
+    "headline",
+    "split"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "2ab7b8a36eef3be9",
+   "status": "published"
+  },
+  {
+   "id": "draw-on-svg-icon",
+   "name": "Draw-On SVG Icon",
+   "category": "entrance",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "svg",
+    "css-only",
+    "stroke",
+    "icon"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "6d063dfda1e0693b",
+   "status": "published"
+  },
+  {
+   "id": "flip-up-3d-cards",
+   "name": "Flip-Up 3D Cards",
+   "category": "entrance",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "gradient",
+    "full-width",
+    "3d",
+    "cards"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "c67578fd6a1f5a78",
+   "status": "published"
+  },
+  {
+   "id": "counter-badge-slide-in",
+   "name": "Counter Badge Slide-In",
+   "category": "entrance",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "badge",
+    "delay",
+    "notice"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "0c3397af84c131da",
+   "status": "published"
+  },
+  {
+   "id": "spotlight-fade-section",
+   "name": "Spotlight Fade Section",
+   "category": "entrance",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "full-width",
+    "spotlight",
+    "reveal",
+    "section"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "8a6073b8b7d8f47f",
+   "status": "published"
+  },
+  {
+   "id": "typing-code-block",
+   "name": "Typing Code Block",
+   "category": "entrance",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "code",
+    "typewriter",
+    "terminal"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "7989d74dcd5bb391",
+   "status": "published"
+  },
+  {
+   "id": "gradient-sweep-reveal",
+   "name": "Gradient Sweep Reveal",
+   "category": "entrance",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "text",
+    "fill"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "c3fef853b80b84e5",
+   "status": "published"
+  },
+  {
+   "id": "scale-up-image-grid",
+   "name": "Scale-Up Image Grid",
+   "category": "entrance",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "image",
+    "full-width",
+    "images",
+    "grid"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "2673c10ce8573f7c",
+   "status": "published"
+  },
+  {
+   "id": "sticky-stacking-cards",
+   "name": "Sticky Stacking Cards",
+   "category": "scroll",
+   "tags": [
+    "css-only",
+    "full-width",
+    "sticky",
+    "cards",
+    "stack"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "20d9664142444adf",
+   "status": "published"
+  },
+  {
+   "id": "scroll-driven-progress-ring",
+   "name": "Scroll-Driven Progress Ring",
+   "category": "scroll",
+   "tags": [
+    "animated",
+    "interactive",
+    "scroll",
+    "svg",
+    "progress",
+    "scroll-timeline",
+    "ring"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "cceab78744472243",
+   "status": "published"
+  },
+  {
+   "id": "horizontal-snap-gallery",
+   "name": "Horizontal Snap Gallery",
+   "category": "scroll",
+   "tags": [
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "image",
+    "full-width",
+    "scroll-snap",
+    "carousel",
+    "gallery"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "e5460e296f4b6658",
+   "status": "published"
+  },
+  {
+   "id": "pinned-word-highlight",
+   "name": "Pinned Word Highlight",
+   "category": "scroll",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "full-width",
+    "sticky",
+    "scrollytelling",
+    "text"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "a58bedfda2ec30ef",
+   "status": "published"
+  },
+  {
+   "id": "zoom-out-hero-image",
+   "name": "Zoom-Out Hero Image",
+   "category": "scroll",
+   "tags": [
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "image",
+    "full-width",
+    "hero",
+    "zoom"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "e97a890d6210f700",
+   "status": "published"
+  },
+  {
+   "id": "scrollspy-table-of-contents",
+   "name": "Scrollspy Table of Contents",
+   "category": "scroll",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "full-width",
+    "toc",
+    "scrollspy",
+    "docs"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "62cd70774a8e4520",
+   "status": "published"
+  },
+  {
+   "id": "css-masonry-columns",
+   "name": "CSS Masonry Columns",
+   "category": "layouts",
+   "tags": [
+    "gradient",
+    "css-only",
+    "full-width",
+    "masonry",
+    "columns",
+    "gallery"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "4cc3cc1f5ae30995",
+   "status": "published"
+  },
+  {
+   "id": "magazine-editorial-layout",
+   "name": "Magazine Editorial Layout",
+   "category": "layouts",
+   "tags": [
+    "hover",
+    "responsive-tuned",
+    "image",
+    "css-only",
+    "full-width",
+    "editorial",
+    "blog",
+    "grid"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "63973c2f2a310615",
+   "status": "published"
+  },
+  {
+   "id": "sticky-split-screen",
+   "name": "Sticky Split Screen",
+   "category": "layouts",
+   "tags": [
+    "responsive-tuned",
+    "image",
+    "css-only",
+    "full-width",
+    "split",
+    "sticky",
+    "two-column"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "d44e260ae2438b21",
+   "status": "published"
+  },
+  {
+   "id": "holy-grail-page-layout",
+   "name": "Holy Grail Page Layout",
+   "category": "layouts",
+   "tags": [
+    "responsive-tuned",
+    "css-only",
+    "full-width",
+    "grid-areas",
+    "page",
+    "template"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "3d090c178f365933",
+   "status": "published"
+  },
+  {
+   "id": "auto-fit-card-grid",
+   "name": "Auto-Fit Card Grid",
+   "category": "layouts",
+   "tags": [
+    "css-only",
+    "full-width",
+    "grid",
+    "responsive",
+    "utility"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "f5593ab6072447b1",
+   "status": "published"
+  },
+  {
+   "id": "full-bleed-breakout-grid",
+   "name": "Full-Bleed Breakout Grid",
+   "category": "layouts",
+   "tags": [
+    "gradient",
+    "image",
+    "css-only",
+    "full-width",
+    "article",
+    "breakout",
+    "grid"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "5e7cf2119bae5dca",
+   "status": "published"
+  },
+  {
+   "id": "overlapping-cards-stack",
+   "name": "Overlapping Cards Stack",
+   "category": "layouts",
+   "tags": [
+    "responsive-tuned",
+    "image",
+    "css-only",
+    "full-width",
+    "overlap",
+    "grid",
+    "feature"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "3edb2c87184f0373",
+   "status": "published"
+  },
+  {
+   "id": "container-query-card",
+   "name": "Container Query Card",
+   "category": "layouts",
+   "tags": [
+    "responsive-tuned",
+    "image",
+    "css-only",
+    "full-width",
+    "container-queries",
+    "responsive",
+    "card"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "f0b4bc4ca61171ae",
+   "status": "published"
+  },
+  {
+   "id": "asymmetric-feature-grid",
+   "name": "Asymmetric Feature Grid",
+   "category": "layouts",
+   "tags": [
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "full-width",
+    "grid",
+    "asymmetric",
+    "features"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "ebb94afe438bc1d5",
+   "status": "published"
+  },
+  {
+   "id": "fluid-type-scale",
+   "name": "Fluid Type Scale",
+   "category": "layouts",
+   "tags": [
+    "css-only",
+    "typography",
+    "clamp",
+    "utility",
+    "responsive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "7a07dd1811605bb0",
+   "status": "published"
+  },
+  {
+   "id": "responsive-visibility-utilities",
+   "name": "Responsive Visibility Utilities",
+   "category": "layouts",
+   "tags": [
+    "responsive-tuned",
+    "css-only",
+    "utility",
+    "breakpoints",
+    "responsive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "38a8240646136946",
+   "status": "published"
+  },
+  {
+   "id": "aspect-ratio-boxes",
+   "name": "Aspect Ratio Boxes",
+   "category": "layouts",
+   "tags": [
+    "image",
+    "css-only",
+    "full-width",
+    "aspect-ratio",
+    "media",
+    "utility"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "0601fd5d810a10be",
+   "status": "published"
+  },
+  {
+   "id": "sidebar-stack-switcher",
+   "name": "Sidebar Stack Switcher",
+   "category": "layouts",
+   "tags": [
+    "form",
+    "css-only",
+    "full-width",
+    "flex",
+    "intrinsic",
+    "responsive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "55a4461f257ab89f",
+   "status": "published"
+  },
+  {
+   "id": "bento-product-showcase",
+   "name": "Bento Product Showcase",
+   "category": "bento",
+   "tags": [
+    "responsive-tuned",
+    "gradient",
+    "image",
+    "css-only",
+    "full-width",
+    "bento",
+    "product",
+    "launch"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "ae8a0f8abe576efb",
+   "status": "published"
+  },
+  {
+   "id": "bento-profile-card-grid",
+   "name": "Bento Profile Card Grid",
+   "category": "bento",
+   "tags": [
+    "animated",
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "gradient",
+    "image",
+    "css-only",
+    "full-width",
+    "bento",
+    "portfolio",
+    "link-in-bio"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "ba65ad893c551f45",
+   "status": "published"
+  },
+  {
+   "id": "bento-pricing-overview",
+   "name": "Bento Pricing Overview",
+   "category": "bento",
+   "tags": [
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "full-width",
+    "bento",
+    "pricing"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "51df866d1159f397",
+   "status": "published"
+  },
+  {
+   "id": "bento-hover-expand-grid",
+   "name": "Bento Hover Expand Grid",
+   "category": "bento",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "gradient",
+    "full-width",
+    "bento",
+    "hover"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-10.js",
+   "hash": "ffcd89b1eff16e3d",
+   "status": "published"
+  },
+  {
+   "id": "mega-menu-with-promo-panel",
+   "name": "Mega Menu with Promo Panel",
+   "category": "navigation",
+   "tags": [
+    "animated",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "gradient",
+    "full-width",
+    "mega-menu",
+    "dropdown",
+    "header"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "db61af12e943ea9f",
+   "status": "published"
+  },
+  {
+   "id": "floating-dock-navbar",
+   "name": "Floating Dock Navbar",
+   "category": "navigation",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "glass",
+    "dock",
+    "indicator",
+    "app"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "2742def922405b38",
+   "status": "published"
+  },
+  {
+   "id": "off-canvas-menu-with-overlay",
+   "name": "Off-Canvas Menu with Overlay",
+   "category": "navigation",
+   "tags": [
+    "animated",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "full-width",
+    "off-canvas",
+    "mobile",
+    "drawer"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "ac29ed49844e456f",
+   "status": "published"
+  },
+  {
+   "id": "vertical-icon-rail",
+   "name": "Vertical Icon Rail",
+   "category": "navigation",
+   "tags": [
+    "transition",
+    "hover",
+    "css-only",
+    "sidebar",
+    "icons",
+    "app"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "345c5c426b89f02b",
+   "status": "published"
+  },
+  {
+   "id": "scroll-progress-navbar",
+   "name": "Scroll Progress Navbar",
+   "category": "navigation",
+   "tags": [
+    "hover",
+    "interactive",
+    "scroll",
+    "gradient",
+    "glass",
+    "full-width",
+    "sticky",
+    "progress",
+    "header"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "8f65e30fc74a23d4",
+   "status": "published"
+  },
+  {
+   "id": "segmented-top-tabs-with-badges",
+   "name": "Segmented Top Tabs with Badges",
+   "category": "navigation",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "tabs",
+    "badges",
+    "app"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "80effc76935dd9a1",
+   "status": "published"
+  },
+  {
+   "id": "smart-ellipsis-pagination",
+   "name": "Smart Ellipsis Pagination",
+   "category": "pagination",
+   "tags": [
+    "transition",
+    "hover",
+    "interactive",
+    "pagination",
+    "ellipsis"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "4940965645f5bfe6",
+   "status": "published"
+  },
+  {
+   "id": "table-footer-pagination",
+   "name": "Table Footer Pagination",
+   "category": "pagination",
+   "tags": [
+    "interactive",
+    "form",
+    "table",
+    "rows-per-page"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "1d1cc0a7255157d9",
+   "status": "published"
+  },
+  {
+   "id": "infinite-scroll-loader",
+   "name": "Infinite Scroll Loader",
+   "category": "pagination",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "full-width",
+    "infinite-scroll",
+    "load-more",
+    "observer"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "a28eb15460c3f5f3",
+   "status": "published"
+  },
+  {
+   "id": "prev-next-article-cards",
+   "name": "Prev / Next Article Cards",
+   "category": "pagination",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only",
+    "blog",
+    "prev-next"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "ad4e9744856a139a",
+   "status": "published"
+  },
+  {
+   "id": "grouped-command-menu",
+   "name": "Grouped Command Menu",
+   "category": "search",
+   "tags": [
+    "interactive",
+    "scroll",
+    "form",
+    "command-palette",
+    "keyboard",
+    "search"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "54f589a5026a2a96",
+   "status": "published"
+  },
+  {
+   "id": "tag-token-search-input",
+   "name": "Tag Token Search Input",
+   "category": "search",
+   "tags": [
+    "animated",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "form",
+    "tokens",
+    "chips",
+    "filters"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "5c4e93e0bee8da14",
+   "status": "published"
+  },
+  {
+   "id": "sortable-data-table",
+   "name": "Sortable Data Table",
+   "category": "tables",
+   "tags": [
+    "hover",
+    "interactive",
+    "table",
+    "sort",
+    "data"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "b8e2661f5695d7b1",
+   "status": "published"
+  },
+  {
+   "id": "sticky-header-scroll-table",
+   "name": "Sticky Header Scroll Table",
+   "category": "tables",
+   "tags": [
+    "hover",
+    "css-only",
+    "table",
+    "sticky",
+    "scroll"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "0724ca900f0219d4",
+   "status": "published"
+  },
+  {
+   "id": "bulk-select-table",
+   "name": "Bulk Select Table",
+   "category": "tables",
+   "tags": [
+    "interactive",
+    "form",
+    "table",
+    "checkbox",
+    "bulk-actions"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "63911c658e135b0e",
+   "status": "published"
+  },
+  {
+   "id": "expandable-row-table",
+   "name": "Expandable Row Table",
+   "category": "tables",
+   "tags": [
+    "transition",
+    "interactive",
+    "table",
+    "expand",
+    "details"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "1934665b1325d18d",
+   "status": "published"
+  },
+  {
+   "id": "stacked-mobile-table",
+   "name": "Stacked Mobile Table",
+   "category": "tables",
+   "tags": [
+    "responsive-tuned",
+    "css-only",
+    "table",
+    "responsive",
+    "mobile"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "15fb436f51c4e90c",
+   "status": "published"
+  },
+  {
+   "id": "user-status-table",
+   "name": "User Status Table",
+   "category": "tables",
+   "tags": [
+    "hover",
+    "css-only",
+    "table",
+    "avatars",
+    "status"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "eafb8eb774b1c466",
+   "status": "published"
+  },
+  {
+   "id": "inline-editable-table",
+   "name": "Inline Editable Table",
+   "category": "tables",
+   "tags": [
+    "animated",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "table",
+    "editable",
+    "inline"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "495a5f37c52aee6d",
+   "status": "published"
+  },
+  {
+   "id": "leaderboard-table",
+   "name": "Leaderboard Table",
+   "category": "tables",
+   "tags": [
+    "css-only",
+    "table",
+    "ranking",
+    "gamification"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "35cd58e32ef30e31",
+   "status": "published"
+  },
+  {
+   "id": "animated-css-bar-chart",
+   "name": "Animated CSS Bar Chart",
+   "category": "charts",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "chart",
+    "bars"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "451d33ca08faa34b",
+   "status": "published"
+  },
+  {
+   "id": "svg-line-chart-with-tooltip",
+   "name": "SVG Line Chart with Tooltip",
+   "category": "charts",
+   "tags": [
+    "animated",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "svg",
+    "chart",
+    "line",
+    "tooltip"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "9ab53d8f37ee33f4",
+   "status": "published"
+  },
+  {
+   "id": "donut-chart-with-legend",
+   "name": "Donut Chart with Legend",
+   "category": "charts",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "svg",
+    "chart",
+    "donut"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "8e776afbd825e189",
+   "status": "published"
+  },
+  {
+   "id": "horizontal-ranking-bars",
+   "name": "Horizontal Ranking Bars",
+   "category": "charts",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "chart",
+    "bars",
+    "ranking"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "7db78a048e16ccf1",
+   "status": "published"
+  },
+  {
+   "id": "stacked-bar-comparison",
+   "name": "Stacked Bar Comparison",
+   "category": "charts",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only",
+    "chart",
+    "stacked",
+    "comparison"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "3cd54d5b71693788",
+   "status": "published"
+  },
+  {
+   "id": "contribution-heatmap",
+   "name": "Contribution Heatmap",
+   "category": "charts",
+   "tags": [
+    "interactive",
+    "chart",
+    "heatmap",
+    "calendar"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "c832339b8a98d0e4",
+   "status": "published"
+  },
+  {
+   "id": "semi-circle-gauge",
+   "name": "Semi-Circle Gauge",
+   "category": "charts",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "svg",
+    "chart",
+    "gauge",
+    "score"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "95626d1b4f25ae0a",
+   "status": "published"
+  },
+  {
+   "id": "sparkline-kpi-row",
+   "name": "Sparkline KPI Row",
+   "category": "charts",
+   "tags": [
+    "interactive",
+    "svg",
+    "chart",
+    "sparkline",
+    "kpi"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "06fcdabe2e6bbb33",
+   "status": "published"
+  },
+  {
+   "id": "trend-stat-cards",
+   "name": "Trend Stat Cards",
+   "category": "stats",
+   "tags": [
+    "css-only",
+    "kpi",
+    "dashboard",
+    "trend"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "ccca2cef9cf7d9fd",
+   "status": "published"
+  },
+  {
+   "id": "before-after-stat-compare",
+   "name": "Before / After Stat Compare",
+   "category": "stats",
+   "tags": [
+    "css-only",
+    "comparison",
+    "results",
+    "case-study"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "97895fbefe464933",
+   "status": "published"
+  },
+  {
+   "id": "mini-progress-stat-tiles",
+   "name": "Mini Progress Stat Tiles",
+   "category": "stats",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "goals",
+    "progress",
+    "kpi"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "751a9656fcfe8537",
+   "status": "published"
+  },
+  {
+   "id": "live-visitor-counter",
+   "name": "Live Visitor Counter",
+   "category": "stats",
+   "tags": [
+    "animated",
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "live",
+    "social-proof",
+    "counter"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "c629a27eab9e8f1a",
+   "status": "published"
+  },
+  {
+   "id": "order-tracking-timeline",
+   "name": "Order Tracking Timeline",
+   "category": "timeline",
+   "tags": [
+    "css-only",
+    "order",
+    "tracking",
+    "ecommerce"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "d4c26892fff0e1fd",
+   "status": "published"
+  },
+  {
+   "id": "changelog-feed",
+   "name": "Changelog Feed",
+   "category": "timeline",
+   "tags": [
+    "css-only",
+    "changelog",
+    "releases",
+    "updates"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "6a950b9b949114b8",
+   "status": "published"
+  },
+  {
+   "id": "animated-journey-timeline",
+   "name": "Animated Journey Timeline",
+   "category": "timeline",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "gradient",
+    "full-width",
+    "milestones",
+    "about"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "6ca0b6e10a4906e4",
+   "status": "published"
+  },
+  {
+   "id": "segmented-step-progress",
+   "name": "Segmented Step Progress",
+   "category": "progress",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "steps",
+    "segments",
+    "onboarding"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "61a6d0749ec3816a",
+   "status": "published"
+  },
+  {
+   "id": "file-upload-progress-list",
+   "name": "File Upload Progress List",
+   "category": "progress",
+   "tags": [
+    "transition",
+    "interactive",
+    "upload",
+    "files",
+    "progress"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "caf79475176a4b2c",
+   "status": "published"
+  },
+  {
+   "id": "gradient-goal-thermometer",
+   "name": "Gradient Goal Thermometer",
+   "category": "progress",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "goal",
+    "fundraising",
+    "vertical"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-11.js",
+   "hash": "a5c959796777a532",
+   "status": "published"
+  },
+  {
+   "id": "quick-add-product-card",
+   "name": "Quick-Add Product Card",
+   "category": "ecommerce",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "image",
+    "product",
+    "card",
+    "add-to-cart"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "c2520a131e1473bb",
+   "status": "published"
+  },
+  {
+   "id": "product-image-gallery",
+   "name": "Product Image Gallery",
+   "category": "ecommerce",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "image",
+    "product",
+    "gallery",
+    "thumbnails"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "3ad108a175458c4f",
+   "status": "published"
+  },
+  {
+   "id": "size-and-colour-picker",
+   "name": "Size and Colour Picker",
+   "category": "ecommerce",
+   "tags": [
+    "transition",
+    "interactive",
+    "form",
+    "variants",
+    "swatches",
+    "radio"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "282e633e70c7da41",
+   "status": "published"
+  },
+  {
+   "id": "quantity-stepper",
+   "name": "Quantity Stepper",
+   "category": "ecommerce",
+   "tags": [
+    "hover",
+    "interactive",
+    "form",
+    "quantity",
+    "stepper",
+    "cart"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "e40c2b933631abd1",
+   "status": "published"
+  },
+  {
+   "id": "slide-out-cart-drawer",
+   "name": "Slide-Out Cart Drawer",
+   "category": "ecommerce",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "image",
+    "full-width",
+    "cart",
+    "drawer",
+    "checkout"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "4fe368aff8f66885",
+   "status": "published"
+  },
+  {
+   "id": "free-shipping-progress-bar",
+   "name": "Free Shipping Progress Bar",
+   "category": "ecommerce",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "gradient",
+    "cart",
+    "upsell",
+    "progress"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "d6c77914dbcfcb08",
+   "status": "published"
+  },
+  {
+   "id": "coupon-code-field",
+   "name": "Coupon Code Field",
+   "category": "ecommerce",
+   "tags": [
+    "interactive",
+    "form",
+    "coupon",
+    "discount",
+    "checkout"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "345de3536cc008c2",
+   "status": "published"
+  },
+  {
+   "id": "order-summary-card",
+   "name": "Order Summary Card",
+   "category": "ecommerce",
+   "tags": [
+    "image",
+    "css-only",
+    "checkout",
+    "summary",
+    "totals"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "69f4f22763ae8931",
+   "status": "published"
+  },
+  {
+   "id": "one-page-checkout-form",
+   "name": "One-Page Checkout Form",
+   "category": "ecommerce",
+   "tags": [
+    "interactive",
+    "form",
+    "checkout",
+    "payment"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "8a554708ac54c9e4",
+   "status": "published"
+  },
+  {
+   "id": "star-rating-input",
+   "name": "Star Rating Input",
+   "category": "ecommerce",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "form",
+    "rating",
+    "reviews",
+    "radio"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "a67a476147bd5e35",
+   "status": "published"
+  },
+  {
+   "id": "sticky-add-to-cart-bar",
+   "name": "Sticky Add-to-Cart Bar",
+   "category": "ecommerce",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "glass",
+    "image",
+    "full-width",
+    "sticky",
+    "mobile",
+    "conversion"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "e7dc9c2226c3aa6a",
+   "status": "published"
+  },
+  {
+   "id": "shipping-method-selector",
+   "name": "Shipping Method Selector",
+   "category": "ecommerce",
+   "tags": [
+    "transition",
+    "form",
+    "css-only",
+    "shipping",
+    "radio-cards",
+    "checkout"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "7017b44f0adfe3ab",
+   "status": "published"
+  },
+  {
+   "id": "product-quick-view-modal",
+   "name": "Product Quick View Modal",
+   "category": "ecommerce",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "glass",
+    "form",
+    "image",
+    "modal",
+    "product",
+    "dialog"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "a3ada5bd36d6a1a4",
+   "status": "published"
+  },
+  {
+   "id": "product-compare-tray",
+   "name": "Product Compare Tray",
+   "category": "ecommerce",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "gradient",
+    "form",
+    "full-width",
+    "compare",
+    "tray",
+    "products"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "14beb859bbde1d6b",
+   "status": "published"
+  },
+  {
+   "id": "threaded-comment-section",
+   "name": "Threaded Comment Section",
+   "category": "community",
+   "tags": [
+    "hover",
+    "interactive",
+    "form",
+    "comments",
+    "threads",
+    "replies"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "ce0fda1c60f7470f",
+   "status": "published"
+  },
+  {
+   "id": "social-post-card",
+   "name": "Social Post Card",
+   "category": "community",
+   "tags": [
+    "animated",
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "gradient",
+    "image",
+    "feed",
+    "post",
+    "social"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "06f898608fad5b7f",
+   "status": "published"
+  },
+  {
+   "id": "story-circles-row",
+   "name": "Story Circles Row",
+   "category": "community",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "gradient",
+    "image",
+    "stories",
+    "avatars",
+    "social"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "cb67893e4c1d7823",
+   "status": "published"
+  },
+  {
+   "id": "profile-header-with-cover",
+   "name": "Profile Header with Cover",
+   "category": "community",
+   "tags": [
+    "hover",
+    "interactive",
+    "gradient",
+    "image",
+    "profile",
+    "cover",
+    "follow"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "135041dcfa338ac7",
+   "status": "published"
+  },
+  {
+   "id": "chat-message-thread",
+   "name": "Chat Message Thread",
+   "category": "community",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "form",
+    "chat",
+    "messages",
+    "bubbles"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "8c6ef8b646aa81e9",
+   "status": "published"
+  },
+  {
+   "id": "who-to-follow-card",
+   "name": "Who to Follow Card",
+   "category": "community",
+   "tags": [
+    "interactive",
+    "suggestions",
+    "follow",
+    "sidebar"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "7982a386e325c89e",
+   "status": "published"
+  },
+  {
+   "id": "emoji-reaction-bar",
+   "name": "Emoji Reaction Bar",
+   "category": "community",
+   "tags": [
+    "transition",
+    "hover",
+    "interactive",
+    "reactions",
+    "emoji",
+    "chips"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "03616179eabee3e2",
+   "status": "published"
+  },
+  {
+   "id": "notification-center-list",
+   "name": "Notification Center List",
+   "category": "community",
+   "tags": [
+    "hover",
+    "interactive",
+    "notifications",
+    "inbox",
+    "list"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "c0017a13b48e7a68",
+   "status": "published"
+  },
+  {
+   "id": "live-poll-card",
+   "name": "Live Poll Card",
+   "category": "community",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "form",
+    "poll",
+    "vote",
+    "engagement"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "03bdf18a93f8e875",
+   "status": "published"
+  },
+  {
+   "id": "community-feed-layout",
+   "name": "Community Feed Layout",
+   "category": "community",
+   "tags": [
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "form",
+    "full-width",
+    "feed",
+    "layout",
+    "community"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "fcc2e6351ee70f32",
+   "status": "published"
+  },
+  {
+   "id": "product-screenshot-hero",
+   "name": "Product Screenshot Hero",
+   "category": "heroes",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "gradient",
+    "image",
+    "full-width",
+    "hero",
+    "saas",
+    "screenshot"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "bb2fb5aadfd7a642",
+   "status": "published"
+  },
+  {
+   "id": "stats-strip-hero",
+   "name": "Stats Strip Hero",
+   "category": "heroes",
+   "tags": [
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "full-width",
+    "hero",
+    "stats",
+    "social-proof"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "7b811ffef3c4bf75",
+   "status": "published"
+  },
+  {
+   "id": "kinetic-marquee-hero",
+   "name": "Kinetic Marquee Hero",
+   "category": "heroes",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "glass",
+    "css-only",
+    "full-width",
+    "hero",
+    "marquee",
+    "kinetic-type"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "2cf8506bf7346202",
+   "status": "published"
+  },
+  {
+   "id": "minimal-serif-editorial-hero",
+   "name": "Minimal Serif Editorial Hero",
+   "category": "heroes",
+   "tags": [
+    "hover",
+    "css-only",
+    "full-width",
+    "hero",
+    "editorial",
+    "serif",
+    "minimal"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "9c0bada1c50c63a4",
+   "status": "published"
+  },
+  {
+   "id": "bento-hero-grid",
+   "name": "Bento Hero Grid",
+   "category": "heroes",
+   "tags": [
+    "responsive-tuned",
+    "gradient",
+    "image",
+    "css-only",
+    "full-width",
+    "hero",
+    "bento",
+    "grid"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "31d1f70316e1ebe8",
+   "status": "published"
+  },
+  {
+   "id": "app-download-hero",
+   "name": "App Download Hero",
+   "category": "heroes",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "full-width",
+    "hero",
+    "mobile-app",
+    "download"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-12.js",
+   "hash": "2644af7fa91203ae",
+   "status": "published"
+  },
+  {
+   "id": "undo-toast",
+   "name": "Undo Toast",
+   "category": "alerts",
+   "tags": [
+    "animated",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "toast",
+    "undo",
+    "timer"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "6001ce9f781862af",
+   "status": "published"
+  },
+  {
+   "id": "toast-position-playground",
+   "name": "Toast Position Playground",
+   "category": "alerts",
+   "tags": [
+    "animated",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "full-width",
+    "toast",
+    "positions",
+    "stack"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "6b3c71a26d9bb1f2",
+   "status": "published"
+  },
+  {
+   "id": "inline-callout-set",
+   "name": "Inline Callout Set",
+   "category": "alerts",
+   "tags": [
+    "css-only",
+    "callout",
+    "docs",
+    "admonition"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme",
+    "tailwind"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "d3b6e5a5e8c76df4",
+   "status": "published"
+  },
+  {
+   "id": "promo-banner-with-action",
+   "name": "Promo Banner with Action",
+   "category": "alerts",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "gradient",
+    "full-width",
+    "banner",
+    "promo",
+    "dismiss"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "2f452e2383f16ff1",
+   "status": "published"
+  },
+  {
+   "id": "material-snackbar",
+   "name": "Material Snackbar",
+   "category": "alerts",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "full-width",
+    "snackbar",
+    "queue",
+    "toast"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "c0351f7eac196bd1",
+   "status": "published"
+  },
+  {
+   "id": "session-timeout-warning",
+   "name": "Session Timeout Warning",
+   "category": "alerts",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "alertdialog",
+    "session",
+    "countdown"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "eca0db50380bb20d",
+   "status": "published"
+  },
+  {
+   "id": "native-confirm-dialog",
+   "name": "Native Confirm Dialog",
+   "category": "modals",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "form",
+    "dialog",
+    "confirm",
+    "native"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "d1907dd5c149ff1e",
+   "status": "published"
+  },
+  {
+   "id": "type-to-confirm-delete-modal",
+   "name": "Type-to-Confirm Delete Modal",
+   "category": "modals",
+   "tags": [
+    "interactive",
+    "form",
+    "dialog",
+    "destructive",
+    "confirm"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "f4f485320c378814",
+   "status": "published"
+  },
+  {
+   "id": "right-drawer-with-form",
+   "name": "Right Drawer with Form",
+   "category": "modals",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "form",
+    "full-width",
+    "drawer",
+    "panel"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "c87d319d55c43390",
+   "status": "published"
+  },
+  {
+   "id": "full-screen-takeover-modal",
+   "name": "Full-Screen Takeover Modal",
+   "category": "modals",
+   "tags": [
+    "animated",
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive",
+    "form",
+    "modal",
+    "fullscreen",
+    "focus"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "cbd5b25ec153326a",
+   "status": "published"
+  },
+  {
+   "id": "onboarding-steps-modal",
+   "name": "Onboarding Steps Modal",
+   "category": "modals",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "gradient",
+    "onboarding",
+    "wizard",
+    "modal"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "bb5765fbbfaf51d2",
+   "status": "published"
+  },
+  {
+   "id": "draggable-bottom-drawer",
+   "name": "Draggable Bottom Drawer",
+   "category": "modals",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "full-width",
+    "drawer",
+    "bottom-sheet",
+    "drag",
+    "mobile"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "3aa846166810933a",
+   "status": "published"
+  },
+  {
+   "id": "skeleton-data-table",
+   "name": "Skeleton Data Table",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "gradient",
+    "skeleton",
+    "table",
+    "shimmer"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "88039165e6da4693",
+   "status": "published"
+  },
+  {
+   "id": "skeleton-profile-card",
+   "name": "Skeleton Profile Card",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "interactive",
+    "gradient",
+    "skeleton",
+    "profile",
+    "pulse"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "872e0b8255df1c60",
+   "status": "published"
+  },
+  {
+   "id": "skeleton-article-page",
+   "name": "Skeleton Article Page",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "skeleton",
+    "article",
+    "blog"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "b66a5d1f2a5c522d",
+   "status": "published"
+  },
+  {
+   "id": "blur-up-image-loader",
+   "name": "Blur-Up Image Loader",
+   "category": "loading",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "scroll",
+    "gradient",
+    "image",
+    "lazy-load",
+    "images",
+    "blur"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "312c5e9f4ac2b5cc",
+   "status": "published"
+  },
+  {
+   "id": "dashboard-skeleton-layout",
+   "name": "Dashboard Skeleton Layout",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "gradient",
+    "css-only",
+    "full-width",
+    "skeleton",
+    "dashboard",
+    "layout"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "56826f1135fcf225",
+   "status": "published"
+  },
+  {
+   "id": "sun-moon-morph-toggle",
+   "name": "Sun Moon Morph Toggle",
+   "category": "toggles",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "svg",
+    "theme",
+    "dark-mode"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "cbe1258ac7ab7f30",
+   "status": "published"
+  },
+  {
+   "id": "three-way-theme-switch",
+   "name": "Three-Way Theme Switch",
+   "category": "toggles",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "form",
+    "theme",
+    "segmented",
+    "system"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "4511a216b5722638",
+   "status": "published"
+  },
+  {
+   "id": "day-night-scene-switch",
+   "name": "Day Night Scene Switch",
+   "category": "toggles",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "gradient",
+    "form",
+    "css-only",
+    "theme",
+    "switch",
+    "illustration"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "31ae671ef197c26a",
+   "status": "published"
+  },
+  {
+   "id": "accent-theme-picker",
+   "name": "Accent Theme Picker",
+   "category": "toggles",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "form",
+    "theme",
+    "accent",
+    "customization"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-13.js",
+   "hash": "6a414b9bbc29fbfd",
+   "status": "published"
+  }
+ ],
+ "docs": [
+  {
+   "id": "lesson:paste-into-a-page-builder",
+   "kind": "lesson",
+   "title": "Paste a component into any page builder",
+   "href": "#learn/paste-into-a-page-builder"
+  },
+  {
+   "id": "lesson:semantic-html",
+   "kind": "lesson",
+   "title": "Semantic HTML: pick the right element",
+   "href": "#learn/semantic-html"
+  },
+  {
+   "id": "lesson:responsive-layouts",
+   "kind": "lesson",
+   "title": "Responsive layouts with Grid and Flexbox",
+   "href": "#learn/responsive-layouts"
+  },
+  {
+   "id": "lesson:color-contrast",
+   "kind": "lesson",
+   "title": "Colour contrast that passes WCAG",
+   "href": "#learn/color-contrast"
+  },
+  {
+   "id": "lesson:accessible-forms",
+   "kind": "lesson",
+   "title": "Accessible forms",
+   "href": "#learn/accessible-forms"
+  },
+  {
+   "id": "lesson:keyboard-and-focus",
+   "kind": "lesson",
+   "title": "Keyboard navigation and focus styles",
+   "href": "#learn/keyboard-and-focus"
+  },
+  {
+   "id": "lesson:reduced-motion",
+   "kind": "lesson",
+   "title": "Animation and reduced motion",
+   "href": "#learn/reduced-motion"
+  },
+  {
+   "id": "lesson:design-tokens",
+   "kind": "lesson",
+   "title": "Design tokens and brand kits",
+   "href": "#learn/design-tokens"
+  },
+  {
+   "id": "lesson:html-to-react",
+   "kind": "lesson",
+   "title": "From HTML to React",
+   "href": "#learn/html-to-react"
+  },
+  {
+   "id": "lesson:nextjs-client-components",
+   "kind": "lesson",
+   "title": "Next.js App Router and \"use client\"",
+   "href": "#learn/nextjs-client-components"
+  },
+  {
+   "id": "lesson:safe-ai-code",
+   "kind": "lesson",
+   "title": "Using AI-generated code safely",
+   "href": "#learn/safe-ai-code"
+  },
+  {
+   "id": "product:ui",
+   "kind": "product",
+   "title": "Codely UI",
+   "href": "#explore"
+  },
+  {
+   "id": "product:ai",
+   "kind": "product",
+   "title": "Codely AI",
+   "href": ""
+  },
+  {
+   "id": "product:prompts",
+   "kind": "product",
+   "title": "Codely Prompts",
+   "href": ""
+  },
+  {
+   "id": "product:remix",
+   "kind": "product",
+   "title": "Codely Remix",
+   "href": "#remix"
+  },
+  {
+   "id": "product:playground",
+   "kind": "product",
+   "title": "Codely Playground",
+   "href": "#playground"
+  },
+  {
+   "id": "product:factory",
+   "kind": "product",
+   "title": "Codely Component Factory",
+   "href": ""
+  },
+  {
+   "id": "page:#home",
+   "kind": "page",
+   "title": "Home",
+   "href": "#home"
+  },
+  {
+   "id": "page:#components",
+   "kind": "page",
+   "title": "Components",
+   "href": "#components"
+  },
+  {
+   "id": "page:#sections",
+   "kind": "page",
+   "title": "Sections",
+   "href": "#sections"
+  },
+  {
+   "id": "page:#templates",
+   "kind": "page",
+   "title": "Templates",
+   "href": "#templates"
+  },
+  {
+   "id": "page:#animations",
+   "kind": "page",
+   "title": "Animations",
+   "href": "#animations"
+  },
+  {
+   "id": "page:#playground",
+   "kind": "page",
+   "title": "Playground",
+   "href": "#playground"
+  },
+  {
+   "id": "page:#ai",
+   "kind": "page",
+   "title": "AI Studio",
+   "href": "#ai"
+  },
+  {
+   "id": "page:#ai?mode=repair",
+   "kind": "page",
+   "title": "AI Studio: Repair",
+   "href": "#ai?mode=repair"
+  },
+  {
+   "id": "page:#ai?mode=convert",
+   "kind": "page",
+   "title": "AI Studio: Convert",
+   "href": "#ai?mode=convert"
+  },
+  {
+   "id": "page:#ai?mode=remix",
+   "kind": "page",
+   "title": "AI Studio: Remix",
+   "href": "#ai?mode=remix"
+  },
+  {
+   "id": "page:#ai?mode=page",
+   "kind": "page",
+   "title": "AI Studio: Page",
+   "href": "#ai?mode=page"
+  },
+  {
+   "id": "page:#a11y",
+   "kind": "page",
+   "title": "Accessibility checker",
+   "href": "#a11y"
+  },
+  {
+   "id": "page:#doctor",
+   "kind": "page",
+   "title": "Code Doctor",
+   "href": "#doctor"
+  },
+  {
+   "id": "page:#checker",
+   "kind": "page",
+   "title": "Code Checker",
+   "href": "#checker"
+  },
+  {
+   "id": "page:#brand-kits",
+   "kind": "page",
+   "title": "Brand kits",
+   "href": "#brand-kits"
+  },
+  {
+   "id": "page:#projects",
+   "kind": "page",
+   "title": "Projects",
+   "href": "#projects"
+  },
+  {
+   "id": "page:#collections",
+   "kind": "page",
+   "title": "Collections",
+   "href": "#collections"
+  },
+  {
+   "id": "page:#favorites",
+   "kind": "page",
+   "title": "Favorites",
+   "href": "#favorites"
+  },
+  {
+   "id": "page:#learn",
+   "kind": "page",
+   "title": "Learn",
+   "href": "#learn"
+  },
+  {
+   "id": "page:#finder",
+   "kind": "page",
+   "title": "Find My Component",
+   "href": "#finder"
+  },
+  {
+   "id": "page:#studio",
+   "kind": "page",
+   "title": "Mascot Studio",
+   "href": "#studio"
+  },
+  {
+   "id": "page:#settings",
+   "kind": "page",
+   "title": "Settings",
+   "href": "#settings"
+  },
+  {
+   "id": "page:#pricing",
+   "kind": "page",
+   "title": "Pricing",
+   "href": "#pricing"
+  },
+  {
+   "id": "page:#about",
+   "kind": "page",
+   "title": "About Codely",
+   "href": "#about"
+  }
+ ]
+}

@@ -107,8 +107,10 @@ core/agent-client.js  Ask Codely AI client: status, library-grounded context, SS
 serve.js              Static server with security headers + /api/ai, /api/ai/status and /api/ai/chat (SSE)
 server/ai-provider.js AI Studio prompts, structured JSON output, validation, refusal handling
 server/ai/index.js    Provider registry (CODELY_AI_PROVIDER): picks Gemini or Claude, one adapter interface
-server/ai/providers/  gemini.js (REST, no SDK), anthropic.js (official SDK)
-server/ai/agent.js    The Codely chat agent: system prompt, input checks, component grounding
+server/ai/providers/  gemini.js (REST), anthropic.js (SDK), openai-compatible.js (OpenAI, DeepSeek, Ollama)
+server/ai/agent.js    Codely AI orchestrator: instant registry answers, retrieval, bounded tool loop, link checks
+server/ai/tools.js    Read-only agent tools over the Knowledge Core; server/ai/identity.js = Codely AI identity
+server/knowledge/     Codely Knowledge Core + search (see docs/CODELY_AI_ARCHITECTURE.md); npm run knowledge:sync
 tests/                node:test unit/server tests, lint script, Playwright e2e
 ```
 

@@ -8,7 +8,9 @@
   "scripts": {
     "start": "node serve.js . 8080",
     "serve": "node serve.js . 8080",
-    "check": "node --check app.js && node --check lab.js && node --check runtime-loader.js && node tools/component-factory.js validate && node tools/runtime-check.js && node tools/ecosystem-check.js && node tools/server-check.js",
+    "check": "node --check app.js && node --check lab.js && node --check runtime-loader.js && node tools/component-factory.js validate && node tools/runtime-check.js && node tools/ecosystem-check.js && node tools/server-check.js && node tools/knowledge-sync.js --check",
+    "knowledge:sync": "node tools/knowledge-sync.js",
+    "knowledge:check": "node tools/knowledge-sync.js --check",
     "components:audit": "node tools/component-factory.js audit",
     "components:validate": "node tools/component-factory.js validate",
     "components:export": "node tools/component-factory.js export",
