@@ -22,7 +22,7 @@ const crypto = require('crypto'), fs = require('fs'), path = require('path');
 
 const SCRYPT = { N: 32768, r: 8, p: 1, keylen: 64, maxmem: 96 * 1024 * 1024 };
 const TEMP_TTL = 72 * 60 * 60 * 1000, FORCED_CHANGE_GRACE = 15 * 60 * 1000;
-const PW_MIN = 12, PW_MAX = 128, BODY_LIMIT = 8 * 1024;
+const PW_MIN = 12, PW_MAX = 128, BODY_LIMIT = 96 * 1024, AVATAR_MAX = 64 * 1024;
 const MIN = 60 * 1000, HOUR = 60 * MIN, DAY = 24 * HOUR;
 const SESSION = {
   user: { idle: 24 * HOUR, max: 7 * DAY },
@@ -117,10 +117,12 @@ function createStore(file) {
 }
 
 function publicUser(u) {
-  return { id: u.id, email: u.email, name: u.name || '', role: u.role, status: statusOf(u), createdAt: u.createdAt, lastLoginAt: u.lastLoginAt || null, disabled: !!u.disabled, mustChangePassword: !!u.mustChangePassword };
+  return { id: u.id, email: u.email, name: u.name || '', avatar: u.avatar || '', role: u.role, status: statusOf(u), createdAt: u.createdAt, lastLoginAt: u.lastLoginAt || null, disabled: !!u.disabled, mustChangePassword: !!u.mustChangePassword };
 }
 function adminView(u) {
-  return Object.assign(publicUser(u), { paymentConfirmed: !!u.paymentConfirmed, approvedAt: u.approvedAt || null, approvedBy: u.approvedBy || null, tempExpiresAt: u.mustChangePassword ? u.tempExpiresAt || null : null });
+  const v = Object.assign(publicUser(u), { paymentConfirmed: !!u.paymentConfirmed, approvedAt: u.approvedAt || null, approvedBy: u.approvedBy || null, tempExpiresAt: u.mustChangePassword ? u.tempExpiresAt || null : null });
+  delete v.avatar;
+  return v;
 }
 
 /* ---------------- HTTP helpers ---------------- */
@@ -303,6 +305,39 @@ function createAuth(options) {
     const csrf = startSession(req, res, u);
     json(res, 200, { ok: true, user: publicUser(u), csrfToken: csrf });
   }
+  function validAvatar(value) {
+    if (value === '') return '';
+    if (typeof value !== 'string') return null;
+    const m = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(value);
+    if (!m) return null;
+    const bytes = Buffer.from(m[2], 'base64');
+    if (!bytes.length || bytes.length > AVATAR_MAX) return null;
+    const jpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+    const png = bytes.length > 8 && bytes.slice(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+    const webp = bytes.length > 12 && bytes.slice(0, 4).toString('ascii') === 'RIFF' && bytes.slice(8, 12).toString('ascii') === 'WEBP';
+    return ((m[1] === 'jpeg' && jpeg) || (m[1] === 'png' && png) || (m[1] === 'webp' && webp)) ? value : null;
+  }
+  async function updateProfile(req, res) {
+    const body = await readPost(req, res); if (body === undefined) return;
+    const cur = readSession(req);
+    if (!cur) return json(res, 401, { error: 'Sign in first.' });
+    if (Object.prototype.hasOwnProperty.call(body, 'email')) return json(res, 400, { error: 'Your sign-in email cannot be changed.' });
+    const patch = {};
+    if (Object.prototype.hasOwnProperty.call(body, 'name')) {
+      if (cur.user.name) return json(res, 409, { error: 'Your name has already been set and cannot be changed.', field: 'name' });
+      const name = typeof body.name === 'string' ? body.name.trim().replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').slice(0, 80) : '';
+      if (name.length < 2) return json(res, 400, { error: 'Use at least 2 characters for your name.', field: 'name' });
+      patch.name = name;
+    }
+    if (Object.prototype.hasOwnProperty.call(body, 'avatar')) {
+      const avatar = validAvatar(body.avatar);
+      if (avatar === null) return json(res, 400, { error: 'Use a JPG, PNG or WebP profile photo smaller than 64 KB after resizing.', field: 'avatar' });
+      patch.avatar = avatar;
+    }
+    if (!Object.keys(patch).length) return json(res, 400, { error: 'Choose a profile detail to update.' });
+    const u = store.update(cur.user.id, patch);
+    json(res, 200, { ok: true, user: publicUser(u) });
+  }
   function sessionInfo(req, res) {
     const cur = readSession(req), csrf = ensureCsrf(req, res);
     json(res, 200, { user: cur ? publicUser(cur.user) : null, csrfToken: csrf, signup: allowSignup });
@@ -365,6 +400,7 @@ function createAuth(options) {
     if (url === '/api/auth/register') { if (method(req, res, 'POST')) wrap(register(req, res), res); return true; }
     if (url === '/api/auth/logout') { if (method(req, res, 'POST')) wrap(logout(req, res), res); return true; }
     if (url === '/api/auth/password') { if (method(req, res, 'POST')) wrap(changePassword(req, res), res); return true; }
+    if (url === '/api/auth/profile') { if (method(req, res, 'POST')) wrap(updateProfile(req, res), res); return true; }
     if (url === '/api/admin/users') { if (method(req, res, 'GET')) wrap(adminUsers(req, res), res); return true; }
     const m = /^\/api\/admin\/users\/([0-9a-f-]{36})\/(disable|enable)$/.exec(url);
     if (m) { if (method(req, res, 'POST')) wrap(adminSetDisabled(req, res, m[1], m[2] === 'disable'), res); return true; }

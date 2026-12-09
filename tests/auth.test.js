@@ -153,6 +153,26 @@ test('sign out, change password and other devices', async function () {
   assert.equal((await other.session()).user, null, 'other devices are signed out');
 });
 
+test('profile name is set once, email never changes, and the photo can be replaced or removed', async function () {
+  const store = createStore(path.join(tmp, 'accounts.json'));
+  await createAccount(store, 'profile@example.com', GOOD, 'user');
+  const b = browser(); await b.session();
+  assert.equal((await b.post('/api/auth/login', { email: 'profile@example.com', password: GOOD })).status, 200);
+  let r = await b.post('/api/auth/profile', { name: '  Alex   Rivera  ' });
+  assert.equal(r.status, 200); assert.equal(r.body.user.name, 'Alex Rivera');
+  r = await b.post('/api/auth/profile', { name: 'A different name' });
+  assert.equal(r.status, 409); assert.equal(store.byEmail('profile@example.com').name, 'Alex Rivera');
+  r = await b.post('/api/auth/profile', { email: 'new@example.com' });
+  assert.equal(r.status, 400); assert.equal(store.byEmail('profile@example.com').email, 'profile@example.com');
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+  r = await b.post('/api/auth/profile', { avatar: png });
+  assert.equal(r.status, 200); assert.equal(r.body.user.avatar, png);
+  assert.ok(!JSON.stringify((await admin.get('/api/admin/users')).body).includes('data:image'), 'admin list does not send profile photos');
+  r = await b.post('/api/auth/profile', { avatar: '' });
+  assert.equal(r.status, 200); assert.equal(r.body.user.avatar, '');
+  assert.equal((await b.post('/api/auth/profile', { avatar: 'data:image/png;base64,bm90IGFuIGltYWdl' })).status, 400);
+});
+
 test('admin can reject, disable and reset; accounts file is never served', async function () {
   const v = browser(); await v.session();
   await v.post('/api/auth/register', { name: 'Rex', email: 'rex@example.com' });

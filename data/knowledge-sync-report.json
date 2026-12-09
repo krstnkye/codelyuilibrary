@@ -1,24 +1,46 @@
 {
-  "syncedAt": "2026-12-09T12:10:33.113Z",
-  "previousSync": "2026-12-09T12:09:43.267Z",
-  "durationMs": 254,
+  "syncedAt": "2026-12-09T17:07:26.244Z",
+  "previousSync": "2026-12-09T12:10:33.113Z",
+  "durationMs": 387,
   "totals": {
     "components": 809,
     "categories": 57,
-    "prompts": 16,
-    "docs": 57
+    "prompts": 40,
+    "docs": 81
   },
   "changes": {
     "added": [],
-    "updated": [
-      "emoji-trail-cursor",
-      "click-shockwave-cursor"
-    ],
+    "updated": [],
     "renamed": [],
     "removed": []
   },
   "promptChanges": {
-    "added": [],
+    "added": [
+      "responsive-navigation",
+      "accessible-form-from-fields",
+      "dashboard-widget-from-data",
+      "page-wireframe-from-content",
+      "onboarding-flow-plan",
+      "feature-state-inventory",
+      "frontend-performance-review",
+      "client-security-review",
+      "responsive-edge-case-review",
+      "convert-to-vanilla",
+      "convert-to-web-component",
+      "design-system-tokens",
+      "responsive-layout-plan",
+      "usability-heuristic-review",
+      "state-microcopy-set",
+      "faq-from-verified-facts",
+      "simplify-technical-copy",
+      "interaction-feedback-motion",
+      "scroll-section-storyboard",
+      "webflow-embed",
+      "shopify-theme-section",
+      "wix-custom-element",
+      "accessible-image-brief",
+      "image-variation-set"
+    ],
     "updated": [],
     "renamed": [],
     "removed": []

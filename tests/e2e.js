@@ -24,16 +24,27 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   await p.addInitScript(()=>{try{localStorage.setItem('codely-intro-seen','true')}catch(e){}});
   let failed=0;
   const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)failed++;};
-  await createAccount(createStore(path.join(dataDir,'accounts.json')),'e2e@example.com','correct horse battery staple','user','E2E');
+  await createAccount(createStore(path.join(dataDir,'accounts.json')),'e2e@example.com','correct horse battery staple','user');
   await p.goto(base+'#components');await p.waitForTimeout(600);
   ok(await p.isVisible('text=Welcome') && !(await p.locator('script[src="recipes-1.js"]').count()),'signed out: only the sign-in page');
   await p.fill('#au-email','e2e@example.com');await p.fill('#au-pass','correct horse battery staple');await p.click('button[type=submit]');
   await p.waitForSelector('#cx-acct',{timeout:15000});await p.waitForTimeout(600);
   ok(await p.locator('script[src="recipes-1.js"]').count()===1,'signed in: the app loads');
+  await p.goto(base+'#account');await p.waitForTimeout(500);
+  ok(await p.locator('input[type="email"]:visible').count()===0&&await p.isVisible('text=Your sign-in email cannot be changed.'),'account email is read-only');
+  await p.fill('#ac-name','E2E Profile');await p.click('[data-name-form] button[type="submit"]');await p.waitForSelector('text=Your name was set once and is now locked.');
+  ok(await p.locator('#ac-name').count()===0&&await p.isVisible('text=E2E Profile'),'profile name can be set only once');
+  const avatar=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64');
+  await p.setInputFiles('#ac-photo',{name:'avatar.png',mimeType:'image/png',buffer:avatar});await p.waitForSelector('.cx-acct-av img',{timeout:5000});
+  ok(await p.locator('.cx-acct-av img').count()>0,'profile photo appears across account surfaces');
   for (const r of ['#home','#components','#component/neon-glow-button','#templates','#learn','#pricing','#about','#nope-404','#library','#explore']) {
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);
   }
+  await p.goto(base+'#prompts');await p.waitForTimeout(400);
+  ok(await p.locator('[data-list] .cx-card').count()===40,'40 reviewed prompts render');
+  await p.fill('#cx-pr-q','Shopify');await p.waitForTimeout(150);
+  ok(await p.locator('[data-list] .cx-card').count()===1&&await p.isVisible('text=Plan a Shopify theme section'),'prompt search finds the new platform option');
   await p.goto(base+'#component/sign-in-card');await p.waitForTimeout(1200);
   // add to new project through menu
   await p.click('[data-proj]');await p.click('.cx-menu button:has-text("New project")');

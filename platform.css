@@ -515,6 +515,17 @@ html[data-motion=reduced] .cxp .cx-marq-track{width:auto}
 .cx-auth-dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:0;font-size:var(--fs-sm)}
 .cx-auth-dl dt{color:var(--c-muted)}
 .cx-auth-dl dd{margin:0;word-break:break-word}
+.cx-profile-photo{display:flex;align-items:center;gap:var(--sp-4);padding-bottom:var(--sp-4);border-bottom:1px solid var(--c-border)}
+.cx-profile-photo>div{display:flex;align-items:flex-start;flex-direction:column;gap:6px;min-width:0}
+.cx-acct-av img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
+.cx-acct-av.lg{width:76px;height:76px;font-size:26px;border:2px solid var(--c-border-strong);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.cx-profile-name{display:flex;flex-direction:column;gap:8px}
+.cx-profile-name label{font-weight:600;font-size:var(--fs-sm)}
+.cx-profile-name .cx-row{align-items:stretch;flex-wrap:wrap}
+.cx-profile-name .cx-input{flex:1;min-width:180px}
+.cx-profile-fixed{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;align-items:baseline;font-size:var(--fs-sm)}
+.cx-profile-fixed strong{overflow-wrap:anywhere}
+.cx-profile-fixed small{grid-column:2}
 .cx-auth-tablewrap{overflow-x:auto;margin-top:var(--sp-3)}
 .cx-auth-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
 .cx-auth-table th{text-align:left;font-weight:600;color:var(--c-muted);padding:8px 10px;border-bottom:1px solid var(--c-border);white-space:nowrap}
@@ -529,6 +540,7 @@ html[data-motion=reduced] .cxp .cx-marq-track{width:auto}
 .cx-acct-name{max-width:120px;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:720px){.top .cx-acct span:not(.cx-acct-av){display:none}.top .cx-acct{padding:0 9px}}
 @media (max-width:480px){.cx-auth{padding:var(--sp-6) var(--sp-3)}.cx-auth-card{padding:var(--sp-6) var(--sp-4);border-radius:var(--radius-lg)}}
+@media (max-width:480px){.cx-profile-photo{align-items:flex-start}.cx-acct-av.lg{width:64px;height:64px}.cx-profile-fixed{grid-template-columns:1fr}.cx-profile-fixed small{grid-column:1}}
 @media (prefers-reduced-motion:reduce){.cx-auth-spin{animation-duration:2s}.cx-auth-meter i{transition:none}}
 html[data-motion=reduce] .cx-auth-spin,html[data-motion=reduced] .cx-auth-spin{animation-duration:2s}
 /* access requests + first sign-in */

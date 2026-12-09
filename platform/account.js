@@ -77,6 +77,35 @@
     else { btn.disabled = false; if (btn.dataset.label) btn.innerHTML = btn.dataset.label; }
     $$('input', form).forEach(function (i) { i.readOnly = on; });
   }
+  function avatar(u, extra) {
+    var initial = (u.name || u.email || '?').trim().charAt(0).toUpperCase();
+    return '<span class="cx-acct-av' + (u.role === 'admin' ? ' vio' : '') + (extra ? ' ' + extra : '') + '" aria-hidden="true">' +
+      (u.avatar ? '<img src="' + esc(u.avatar) + '" alt="">' : esc(initial)) + '</span>';
+  }
+  function resizeAvatar(file) {
+    return new Promise(function (resolve, reject) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type || '')) return reject(new Error('Choose a JPG, PNG or WebP image.'));
+      if (file.size > 5 * 1024 * 1024) return reject(new Error('Choose an image smaller than 5 MB.'));
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error('Codely could not read that image.')); };
+      reader.onload = function () {
+        var img = new Image();
+        img.onerror = function () { reject(new Error('Choose a valid image file.')); };
+        img.onload = function () {
+          if (img.naturalWidth > 8192 || img.naturalHeight > 8192) return reject(new Error('Choose a photo no larger than 8192 pixels on either side.'));
+          var size = 192, side = Math.min(img.naturalWidth, img.naturalHeight), sx = (img.naturalWidth - side) / 2, sy = (img.naturalHeight - side) / 2;
+          var canvas = document.createElement('canvas'); canvas.width = size; canvas.height = size;
+          canvas.getContext('2d').drawImage(img, sx, sy, side, side, 0, 0, size, size);
+          var data = canvas.toDataURL('image/webp', .82);
+          if (!/^data:image\/webp/.test(data)) data = canvas.toDataURL('image/jpeg', .82);
+          if (data.length > 88 * 1024) return reject(new Error('This photo is still too large after resizing. Try a simpler image.'));
+          resolve(data);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
   /* The member mascot waving: the raised arm of mascot.webp is cut out and swung from the shoulder,
      and the little motion lines pulse. Same picture, three clipped layers, so nothing new to load. */
   var WAVE_ARM = 'M262 180L285 176L303 184L312 203L312 229L302 252L285 264L268 271L252 283L240 293L225 287L229 266L235 240L242 220L250 199Z';
@@ -255,7 +284,11 @@
       var since = u.createdAt ? new Date(u.createdAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) : '';
       root.innerHTML = '<div class="cx-page cx-narrow"><div class="cx-head"><div><span class="cx-eyebrow">Account</span><h1>Your account</h1><p>Signed in as ' + esc(u.email) + '.</p></div><div class="cx-row">' + (u.role === 'admin' ? '<a class="btn sm vio" href="#admin">' + SVG_SHIELD + 'Admin console</a>' : '') + '<button type="button" class="btn sm" data-out>Sign out</button></div></div>' +
         '<div class="cx-grid" style="--min:280px">' +
-        '<section class="cx-card cx-stack" aria-labelledby="ac-h1"><h2 id="ac-h1" style="font-size:18px">Profile</h2><dl class="cx-auth-dl"><dt>Name</dt><dd>' + esc(u.name || 'Not set') + '</dd><dt>Email</dt><dd>' + esc(u.email) + '</dd><dt>Role</dt><dd><span class="cx-badge ' + (u.role === 'admin' ? 'vio' : 'pri') + '">' + (u.role === 'admin' ? 'Admin' : 'Member') + '</span></dd>' + (since ? '<dt>Member since</dt><dd>' + esc(since) + '</dd>' : '') + '</dl></section>' +
+        '<section class="cx-card cx-stack cx-profile" aria-labelledby="ac-h1"><h2 id="ac-h1" style="font-size:18px">Profile</h2>' +
+        '<div class="cx-profile-photo">' + avatar(u, 'lg') + '<div><input id="ac-photo" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" class="btn sm" data-photo>' + icon('upload') + (u.avatar ? 'Change photo' : 'Add photo') + '</button><small class="cx-auth-hint">JPG, PNG or WebP. Codely crops and resizes it before saving.</small><small class="cx-auth-err" data-photo-error role="alert"></small></div></div>' +
+        (u.name ? '<div class="cx-profile-fixed"><span class="cx-muted">Name</span><strong>' + esc(u.name) + '</strong><small class="cx-auth-hint">Your name was set once and is now locked.</small></div>' : '<form class="cx-profile-name" data-name-form novalidate><label for="ac-name">Name</label><div class="cx-row"><input class="cx-input" id="ac-name" autocomplete="name" maxlength="80" placeholder="Your display name"><button type="submit" class="btn sm pri">Set name</button></div><small class="cx-auth-hint">Choose carefully. Your name can only be set once.</small><small class="cx-auth-err" id="ac-name-err" role="alert"></small></form>') +
+        '<div class="cx-profile-fixed"><span class="cx-muted">Email</span><strong>' + esc(u.email) + '</strong><small class="cx-auth-hint">Your sign-in email cannot be changed.</small></div>' +
+        '<dl class="cx-auth-dl"><dt>Role</dt><dd><span class="cx-badge ' + (u.role === 'admin' ? 'vio' : 'pri') + '">' + (u.role === 'admin' ? 'Admin' : 'Member') + '</span></dd>' + (since ? '<dt>Member since</dt><dd>' + esc(since) + '</dd>' : '') + '</dl></section>' +
         '<section class="cx-card" aria-labelledby="ac-h2"><h2 id="ac-h2" style="font-size:18px">Change password</h2><p class="cx-muted" style="margin:4px 0 12px">This signs you out on every other device.</p>' +
         '<form class="cx-auth-form" novalidate><p class="cx-auth-banner err" data-banner role="alert" hidden></p>' +
         '<input type="email" autocomplete="username" value="' + esc(u.email) + '" hidden readonly>' +
@@ -264,7 +297,23 @@
         '<button type="submit" class="btn pri">Update password</button></form></section></div>' + CX.footer() + '</div>';
       wireEyes(root);
       $('[data-out]', root).onclick = auth.signOut;
-      var form = $('form', root); meter(form, 'ac-new');
+      var photo = $('#ac-photo', root), photoBtn = $('[data-photo]', root), photoErr = $('[data-photo-error]', root);
+      photoBtn.onclick = function () { photo.click(); };
+      photo.onchange = function () {
+        var file = photo.files && photo.files[0]; if (!file) return;
+        photoErr.textContent = ''; photoBtn.disabled = true; photoBtn.textContent = 'Preparing…';
+        resizeAvatar(file).then(function (data) { return auth.post('/api/auth/profile', { avatar: data }); }).then(function (j) {
+          auth.user = j.user; changed(); CX.notify(u.avatar ? 'Profile photo changed.' : 'Profile photo added.'); V.account(root);
+        }, function (err) { photoBtn.disabled = false; photoBtn.innerHTML = icon('upload') + (u.avatar ? 'Change photo' : 'Add photo'); photoErr.textContent = err.message; photo.value = ''; });
+      };
+      var nameForm = $('[data-name-form]', root);
+      if (nameForm) nameForm.onsubmit = function (e) {
+        e.preventDefault(); var inp = $('#ac-name', nameForm), err = $('#ac-name-err', nameForm), name = inp.value.trim(); err.textContent = '';
+        if (name.length < 2) { err.textContent = 'Use at least 2 characters.'; inp.focus(); return; }
+        busy(nameForm, true, 'Saving…');
+        auth.post('/api/auth/profile', { name: name }).then(function (j) { auth.user = j.user; changed(); CX.notify('Your name is set.'); V.account(root); }, function (x) { busy(nameForm, false); err.textContent = x.message; inp.focus(); });
+      };
+      var form = $('#ac-cur', root).form; meter(form, 'ac-new');
       form.onsubmit = function (e) {
         e.preventDefault(); clearErrors(form);
         var cur = $('#ac-cur', form).value, pw = $('#ac-new', form).value;
@@ -370,9 +419,8 @@
     function draw() {
       var u = auth.user;
       if (!u) { b.setAttribute('href', '#login'); b.removeAttribute('aria-haspopup'); b.innerHTML = SVG_LOCK + '<span>Sign in</span>'; b.onclick = null; return; }
-      var initial = (u.name || u.email || '?').trim().charAt(0).toUpperCase();
       b.setAttribute('href', '#account'); b.setAttribute('aria-haspopup', 'menu');
-      b.innerHTML = '<span class="cx-acct-av' + (u.role === 'admin' ? ' vio' : '') + '" aria-hidden="true">' + esc(initial) + '</span><span class="cx-acct-name">' + esc(u.name || u.email.split('@')[0]) + '</span>';
+      b.innerHTML = avatar(u) + '<span class="cx-acct-name">' + esc(u.name || u.email.split('@')[0]) + '</span>';
       b.setAttribute('aria-label', 'Account menu for ' + u.email);
       b.onclick = function (e) {
         e.preventDefault();
@@ -396,8 +444,7 @@
         box.innerHTML = '<a class="cx-sbacct-in" href="#login">' + SVG_LOCK + '<span>Sign in</span></a>';
         return;
       }
-      var initial = (u.name || u.email || '?').trim().charAt(0).toUpperCase();
-      box.innerHTML = '<a class="cx-sbacct-who" href="#account" title="Your account"><span class="cx-acct-av' + (u.role === 'admin' ? ' vio' : '') + '" aria-hidden="true">' + esc(initial) + '</span><span class="cx-sbacct-t"><b>' + esc(u.name || u.email.split('@')[0]) + '</b><small>' + esc(u.email) + '</small></span></a>' +
+      box.innerHTML = '<a class="cx-sbacct-who" href="#account" title="Your account">' + avatar(u) + '<span class="cx-sbacct-t"><b>' + esc(u.name || u.email.split('@')[0]) + '</b><small>' + esc(u.email) + '</small></span></a>' +
         (u.role === 'admin' ? '<a class="cx-sbacct-btn" href="#admin">' + SVG_SHIELD + '<span>Admin console</span></a>' : '') +
         '<button type="button" class="cx-sbacct-btn cx-sbacct-out" data-signout><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5H5a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 5 16.5h3"/><path d="M12.5 6.5L16 10l-3.5 3.5M16 10H8"/></svg><span>Sign out</span></button>';
       $('[data-signout]', box).onclick = auth.signOut;

@@ -131,6 +131,198 @@
       variables: [{ key: 'page', label: 'The page', example: 'my sales page for a cooking class' }, { key: 'goal', label: 'Its goal', example: 'get people to book a seat' }],
       prompt: 'Review {{page}} (screenshot attached). Its goal is to {{goal}}.\nBe specific and honest. Give the 5 most important improvements, ordered by impact, each with: what you see, why it hurts the goal, and the exact change. Then list what already works well in at most three bullets. Cover hierarchy, clarity of the call to action, readability, spacing, trust and mobile layout.',
       related: []
+    },
+    {
+      id: 'responsive-navigation', title: 'Build accessible responsive navigation', category: 'Components', use: 'Any AI coding tool',
+      summary: 'Creates navigation that works with a keyboard, screen reader, touch and small screens without relying on a framework.',
+      tags: ['navigation', 'responsive', 'accessibility', 'menu'],
+      variables: [{ key: 'nav_type', label: 'Navigation type', example: 'a product header with logo, five links and one call to action' }, { key: 'platform', label: 'Where it will run', example: 'a plain HTML marketing site' }],
+      prompt: 'Build {{nav_type}} for {{platform}}.\nReturn separate HTML, CSS and JavaScript blocks. Use a real nav landmark, a labelled menu button with aria-expanded and aria-controls, logical tab order, Escape to close, focus-visible styles and a 44px minimum touch target. Keep the current page visible with aria-current. Prevent layout overflow at 360px and close the mobile menu after a link is chosen. Include a prefers-reduced-motion fallback. Use no framework or external dependency.',
+      related: []
+    },
+    {
+      id: 'accessible-form-from-fields', title: 'Build an accessible form from a field list', category: 'Components', use: 'Any AI coding tool',
+      summary: 'Turns a list of fields into a usable form with clear validation, recovery and success states.',
+      tags: ['form', 'validation', 'accessibility', 'states'],
+      variables: [{ key: 'goal', label: 'Form goal', example: 'request a project estimate' }, { key: 'fields', label: 'Fields needed', example: 'name, email, project type, budget range and message' }, { key: 'platform', label: 'Platform', example: 'a WordPress Custom HTML block' }],
+      prompt: 'Build a form whose goal is to {{goal}} with these fields: {{fields}}. It will run in {{platform}}.\nUse visible labels, correct input types and autocomplete values, helpful descriptions and one clear submit button. Show inline errors next to their fields, move focus to an error summary after a failed submit, preserve entered values and provide a clear success state. Do not claim that data was sent unless a real endpoint is provided. Return scoped HTML, CSS and minimal JavaScript, responsive to 360px.',
+      related: []
+    },
+    {
+      id: 'dashboard-widget-from-data', title: 'Design a dashboard widget around a decision', category: 'Components', use: 'ChatGPT, Claude, Gemini',
+      summary: 'Produces a focused dashboard widget that helps someone decide or act instead of displaying decorative metrics.',
+      tags: ['dashboard', 'data', 'chart', 'decision'],
+      variables: [{ key: 'data', label: 'Available data', example: 'weekly signups, trial conversions and cancellations' }, { key: 'decision', label: 'Decision it supports', example: 'which onboarding step needs attention' }],
+      prompt: 'Design one dashboard widget using {{data}} to help a user decide {{decision}}.\nDefine the primary question, the minimum data needed, the best display (number, table or chart) and one useful action. Include loading, empty, stale-data and error states. Explain the accessible text alternative for any chart and how keyboard users reach details. Do not invent sample performance numbers; label any illustrative values clearly. End with a compact HTML structure and the data shape it expects.',
+      related: []
+    },
+    {
+      id: 'page-wireframe-from-content', title: 'Turn real content into a page wireframe', category: 'Pages', use: 'ChatGPT, Claude, Gemini',
+      summary: 'Organises supplied content into a responsive page without inventing proof, claims or extra sections.',
+      tags: ['wireframe', 'content', 'information architecture', 'page'],
+      variables: [{ key: 'page', label: 'Page type', example: 'a service page for brand identity design' }, { key: 'audience', label: 'Audience', example: 'small business owners preparing to launch' }, { key: 'content', label: 'Content you already have', example: 'service overview, process, deliverables, timeline, price range and contact link' }],
+      prompt: 'Create a low-fidelity content wireframe for {{page}}, for {{audience}}. Use only this supplied content: {{content}}.\nOrder the sections by the questions a visitor needs answered. For each section give its purpose, heading, content blocks and mobile stacking order. Identify missing information as a question for me instead of inventing it. Include one primary action, useful landmarks, a logical heading hierarchy and the empty/error states for any dynamic block.',
+      related: []
+    },
+    {
+      id: 'onboarding-flow-plan', title: 'Plan a short onboarding flow', category: 'Pages', use: 'ChatGPT, Claude, Gemini',
+      summary: 'Designs a focused first-run journey that gets users to one meaningful success without unnecessary steps.',
+      tags: ['onboarding', 'activation', 'flow', 'ux'],
+      variables: [{ key: 'product', label: 'Product', example: 'a website component library for freelancers' }, { key: 'user', label: 'New user', example: 'a designer who knows basic HTML' }, { key: 'success', label: 'First meaningful success', example: 'copying and customizing a component that works on their site' }],
+      prompt: 'Plan onboarding for {{product}}. The new user is {{user}} and their first meaningful success is {{success}}.\nUse at most 4 steps. For each step give the user goal, screen content, primary action, what can be skipped and how progress is saved. Include first-run, returning, no-data, error and completion states. Ask only for information required for the first success; defer preferences that can be learned later. Finish with one measurable activation event.',
+      related: []
+    },
+    {
+      id: 'feature-state-inventory', title: 'Design loading, empty, error and success states', category: 'Pages', use: 'ChatGPT, Claude, Gemini',
+      summary: 'Fills the overlooked states of a feature with useful copy, recovery actions and accessible behaviour.',
+      tags: ['empty state', 'error state', 'loading', 'success', 'ux'],
+      variables: [{ key: 'feature', label: 'Feature', example: 'a saved component collection' }, { key: 'context', label: 'User context', example: 'a first-time user building a client landing page' }],
+      prompt: 'Design the complete state inventory for {{feature}} in this context: {{context}}.\nCover first use, empty, loading, partial data, offline, permission denied, validation error, server error, success and destructive-action confirmation. For each state give: what happened, the exact user-facing copy, primary recovery action, secondary action and accessibility behaviour for focus or live announcements. Keep the tone direct and never blame the user. Do not show a success state unless the action is confirmed.',
+      related: []
+    },
+    {
+      id: 'frontend-performance-review', title: 'Review frontend performance by impact', category: 'Code review', use: 'Any AI coding tool',
+      summary: 'Finds measurable slow paths and separates real user-impact problems from speculative micro-optimisations.',
+      tags: ['performance', 'web vitals', 'review', 'speed'],
+      variables: [{ key: 'page', label: 'Page or feature', example: 'a component gallery with hundreds of live previews' }, { key: 'symptom', label: 'Observed problem', example: 'scrolling becomes slow and the first load takes several seconds' }],
+      prompt: 'Review the code for {{page}}. Observed problem: {{symptom}}.\nRank findings by likely user impact. For each finding give the concrete cause, how to measure it, the smallest fix and the trade-off. Check render-blocking assets, repeated DOM work, unbounded listeners or memory, large images, layout shifts, unnecessary animation and work done for off-screen content. Do not suggest a framework migration or caching layer without evidence. End with a before/after measurement checklist.\n\n[paste code and any performance measurements here]',
+      related: []
+    },
+    {
+      id: 'client-security-review', title: 'Check client code for practical security risks', category: 'Code review', use: 'Any AI coding tool',
+      summary: 'Reviews browser code for data exposure and injection risks while keeping security claims appropriately limited.',
+      tags: ['security', 'xss', 'privacy', 'review'],
+      variables: [{ key: 'feature', label: 'Feature', example: 'a form that previews user-entered HTML' }, { key: 'platform', label: 'Runtime', example: 'a static site with a small Node server' }],
+      prompt: 'Review this {{feature}} running on {{platform}} for practical security and privacy risks.\nTrace untrusted input from entry to output. Check HTML injection, unsafe innerHTML, URL handling, secrets in client code, storage of personal data, cross-origin requests, sandbox boundaries, form submission and overly broad permissions. For each confirmed issue give an example input that triggers it, the smallest fix and a test. Separate browser-side fixes from protections that require a server. Do not call the code secure based only on this review.\n\n[paste the relevant code here]',
+      related: []
+    },
+    {
+      id: 'responsive-edge-case-review', title: 'Find responsive layout edge cases', category: 'Code review', use: 'Any AI coding tool',
+      summary: 'Checks a layout against narrow screens, zoom, long content and interaction states—not only standard device widths.',
+      tags: ['responsive', 'mobile', 'overflow', 'review'],
+      variables: [{ key: 'layout', label: 'Layout', example: 'a pricing comparison with four plans' }, { key: 'devices', label: 'Priority devices', example: 'mobile from 320px, tablet and desktop' }],
+      prompt: 'Review this {{layout}} for responsive behaviour on {{devices}}.\nCheck 200% browser zoom, 320px width, long headings, translated text, empty values, large text settings, landscape mobile, touch targets, sticky elements, tables and horizontal overflow. List only reproducible issues. For each: the failing condition, why it fails and the smallest CSS or markup change. Preserve content order and keyboard access. End with a viewport and content test matrix.\n\n[paste HTML and CSS here]',
+      related: []
+    },
+    {
+      id: 'convert-to-vanilla', title: 'Convert a component to dependency-free HTML', category: 'Code conversion', use: 'Any AI coding tool',
+      summary: 'Turns framework code into portable HTML, scoped CSS and plain JavaScript without losing behaviour.',
+      tags: ['vanilla js', 'html', 'convert', 'portable'],
+      variables: [{ key: 'source', label: 'Source framework', example: 'React with Tailwind CSS' }, { key: 'constraints', label: 'Target constraints', example: 'one embeddable snippet with no build step' }],
+      prompt: 'Convert this component from {{source}} to plain semantic HTML, scoped CSS and ES5-style JavaScript. Target constraints: {{constraints}}.\nPreserve behaviour, responsive layout, keyboard use, focus styles and reduced-motion handling. Replace framework state with a small IIFE and data attributes. Do not add dependencies, global variables or inline event handlers. Return the complete code and a short mapping from the original concepts to the vanilla version.\n\n[paste source code here]',
+      related: []
+    },
+    {
+      id: 'convert-to-web-component', title: 'Package a component as a Web Component', category: 'Code conversion', use: 'Any AI coding tool',
+      summary: 'Wraps portable UI in a custom element with documented attributes, events and accessible defaults.',
+      tags: ['web component', 'custom element', 'convert', 'javascript'],
+      variables: [{ key: 'component', label: 'Component', example: 'a dismissible announcement banner' }, { key: 'support', label: 'Browser support', example: 'current Chrome, Edge, Firefox and Safari' }],
+      prompt: 'Convert the supplied {{component}} into one dependency-free Web Component for {{support}}.\nUse a unique hyphenated element name. Document its attributes, properties, slots, CSS custom properties and custom events. Keep meaningful content available before upgrade, preserve labels and keyboard behaviour, and avoid hiding user content in closed shadow DOM. Return the JavaScript module, usage example and a no-JavaScript fallback.\n\n[paste the current component here]',
+      related: []
+    },
+    {
+      id: 'design-system-tokens', title: 'Create a small design-token foundation', category: 'Design', use: 'ChatGPT, Claude, Gemini',
+      summary: 'Creates a practical token set for colour, type, spacing, radius and elevation without building an oversized design system.',
+      tags: ['design system', 'tokens', 'css variables', 'brand'],
+      variables: [{ key: 'product', label: 'Product', example: 'a friendly project-management tool for small teams' }, { key: 'mood', label: 'Visual direction', example: 'clear, optimistic and calm' }, { key: 'mode', label: 'Theme', example: 'light with an optional dark theme' }],
+      prompt: 'Create the smallest useful design-token foundation for {{product}}. Direction: {{mood}}. Theme: {{mode}}.\nProvide CSS custom properties for semantic colours, type scale, spacing, radii, borders, focus ring and three elevation levels. Use role names such as --color-surface instead of colour names. Show accessible foreground/background pairs with contrast notes and include hover, focus, disabled, success, warning and danger states. End with one button and one card example using only the tokens.',
+      related: []
+    },
+    {
+      id: 'responsive-layout-plan', title: 'Plan a responsive layout before styling', category: 'Design', use: 'ChatGPT, Claude, Gemini',
+      summary: 'Defines content priority and layout behaviour across widths before visual polish begins.',
+      tags: ['layout', 'responsive', 'mobile first', 'design'],
+      variables: [{ key: 'page', label: 'Page', example: 'an analytics dashboard with filters, charts and a data table' }, { key: 'priority', label: 'Most important task', example: 'spot a change and inspect the affected records' }],
+      prompt: 'Plan the responsive layout for {{page}}. The most important user task is to {{priority}}.\nStart with the 320px content order, then describe changes at content-driven breakpoints rather than named devices. Define which controls wrap, collapse or become scrollable; never hide required information. Include keyboard order, sticky behaviour, table handling, long-content cases and touch targets. Finish with a concise CSS Grid/Flexbox structure and suggested max-widths.',
+      related: []
+    },
+    {
+      id: 'usability-heuristic-review', title: 'Run a task-focused usability review', category: 'Design', use: 'ChatGPT, Claude, Gemini (with screenshots)',
+      summary: 'Reviews a real user flow for clarity, feedback, recovery and unnecessary effort.',
+      tags: ['usability', 'heuristics', 'ux review', 'flow'],
+      variables: [{ key: 'flow', label: 'Flow', example: 'finding a component, customizing it and copying the code' }, { key: 'goal', label: 'User goal', example: 'publish a working section without reading documentation' }],
+      prompt: 'Review the attached screens for this flow: {{flow}}. The user goal is to {{goal}}.\nWalk through the flow step by step. Find issues in visibility of status, match with user language, control and undo, consistency, error prevention, recognition over recall, efficiency and recovery. Rank at most 7 findings by impact. For each give the exact screen evidence, affected user, recommended change and a way to verify the improvement. Do not invent behaviour that is not visible; list questions where evidence is missing.',
+      related: []
+    },
+    {
+      id: 'state-microcopy-set', title: 'Write error, empty and success messages', category: 'Copywriting', use: 'ChatGPT, Claude, Gemini',
+      summary: 'Creates concise state messages that explain what happened and what the user can do next.',
+      tags: ['microcopy', 'errors', 'empty state', 'success'],
+      variables: [{ key: 'feature', label: 'Feature', example: 'importing a component ZIP file' }, { key: 'tone', label: 'Tone', example: 'calm, capable and direct' }],
+      prompt: 'Write state microcopy for {{feature}} in a {{tone}} tone.\nCover: first-use empty, no search results, loading, validation error, offline, permission denied, partial success, complete success and unexpected failure. For each provide a short heading, one sentence of explanation, primary action label and optional secondary action. Name the problem and recovery without blame or vague phrases such as "Something went wrong". Do not promise completion unless it is confirmed.',
+      related: []
+    },
+    {
+      id: 'faq-from-verified-facts', title: 'Turn verified facts into a useful FAQ', category: 'Copywriting', use: 'ChatGPT, Claude, Gemini',
+      summary: 'Builds concise questions and answers from supplied facts without inventing policies, guarantees or proof.',
+      tags: ['faq', 'copy', 'trust', 'content'],
+      variables: [{ key: 'offer', label: 'Offer', example: 'a downloadable website template pack' }, { key: 'audience', label: 'Audience', example: 'freelancers building client sites' }, { key: 'facts', label: 'Verified facts', example: 'includes 12 templates; HTML and CSS; updates for one year; email support; no refunds after download' }],
+      prompt: 'Write an FAQ for {{offer}}, for {{audience}}, using only these verified facts: {{facts}}.\nCreate 8 to 12 questions ordered by purchase importance. Answers should be 1 to 3 sentences, direct and easy to scan. Cover fit, requirements, delivery, support, updates and limitations only when the supplied facts support them. If an important answer is missing, write "Information needed:" followed by the question instead of inventing a policy or guarantee.',
+      related: []
+    },
+    {
+      id: 'simplify-technical-copy', title: 'Rewrite technical copy in plain language', category: 'Copywriting', use: 'ChatGPT, Claude, Gemini',
+      summary: 'Makes instructions easier to understand while preserving technical accuracy and necessary terms.',
+      tags: ['plain language', 'documentation', 'rewrite', 'clarity'],
+      variables: [{ key: 'audience', label: 'Audience', example: 'designers who know basic HTML but not JavaScript' }, { key: 'tone', label: 'Tone', example: 'helpful and professional' }],
+      prompt: 'Rewrite the text below for {{audience}} in a {{tone}} tone.\nPreserve every fact, warning, requirement, command and code identifier. Use short sentences, active voice, descriptive headings and numbered steps when order matters. Define necessary technical terms the first time. Do not replace precise instructions with vague summaries. Return: revised copy, then a short list of any ambiguity or missing information that prevented a confident rewrite.\n\n[paste the original text here]',
+      related: []
+    },
+    {
+      id: 'interaction-feedback-motion', title: 'Add motion that explains an interaction', category: 'Motion', use: 'Any AI coding tool',
+      summary: 'Uses motion to show cause, state and continuity while keeping the interface usable without animation.',
+      tags: ['interaction', 'feedback', 'motion', 'accessibility'],
+      variables: [{ key: 'action', label: 'User action', example: 'saving a component to a collection' }, { key: 'feel', label: 'Desired feel', example: 'quick, precise and reassuring' }],
+      prompt: 'Design motion feedback for this action: {{action}}. It should feel {{feel}}.\nExplain what changes immediately, what confirms completion and what happens on failure. Use one purposeful motion sequence with duration and easing; content must be visible and usable before animation. Provide CSS and minimal JavaScript, plus a prefers-reduced-motion version that communicates the same state without movement. Avoid looping, pulsing and decorative delay.',
+      related: []
+    },
+    {
+      id: 'scroll-section-storyboard', title: 'Storyboard one scroll-led section', category: 'Motion', use: 'Any AI coding tool',
+      summary: 'Plans a scroll effect around content comprehension, performance and a complete static fallback.',
+      tags: ['scroll', 'storyboard', 'animation', 'performance'],
+      variables: [{ key: 'section', label: 'Section content', example: 'three steps showing how a design becomes production code' }, { key: 'goal', label: 'Communication goal', example: 'make the sequence easy to understand without slowing reading' }],
+      prompt: 'Storyboard one scroll-led section about {{section}}. Its communication goal is to {{goal}}.\nGive the default static layout first, then at most 4 scroll states with trigger, visual change and content emphasis. Keep text readable throughout, avoid scroll hijacking and make progress reversible when scrolling up. Use IntersectionObserver or CSS scroll-driven animation with a supported fallback. Include reduced-motion, keyboard, mobile and low-performance behaviour.',
+      related: []
+    },
+    {
+      id: 'webflow-embed', title: 'Prepare a component for Webflow Embed', category: 'Platforms', use: 'Any AI coding tool',
+      summary: 'Creates scoped code for a Webflow Embed while preserving editor-friendly content and responsive behaviour.',
+      tags: ['webflow', 'embed', 'html', 'platform'],
+      variables: [{ key: 'component', label: 'Component', example: 'a filterable portfolio grid' }],
+      prompt: 'Build {{component}} for one Webflow Embed element.\nReturn a single snippet with scoped HTML, a <style> block and minimal JavaScript. Prefix every class and query only inside the wrapper. Do not depend on Webflow internal class names, jQuery or editor-only APIs. Keep important text editable in the HTML, support 360px width, keyboard use and reduced motion. Explain any setup Webflow must provide, such as CMS data attributes, without pretending static embed code can access unavailable CMS data.',
+      related: []
+    },
+    {
+      id: 'shopify-theme-section', title: 'Plan a Shopify theme section', category: 'Platforms', use: 'Any AI coding tool',
+      summary: 'Produces a merchant-editable Shopify section with safe defaults, responsive output and clear schema settings.',
+      tags: ['shopify', 'liquid', 'theme section', 'ecommerce'],
+      variables: [{ key: 'section', label: 'Section', example: 'a featured collection with promotional copy' }, { key: 'theme', label: 'Theme context', example: 'Online Store 2.0 theme with no external JavaScript library' }],
+      prompt: 'Create a Shopify Liquid section for {{section}} in this context: {{theme}}.\nProvide the .liquid file with semantic markup, scoped CSS and the {% schema %} settings merchants actually need. Use Shopify image_url and image_tag where appropriate, responsive image sizes, block limits and helpful defaults. Include empty-state editor guidance without fake products or reviews. Keep JavaScript optional and isolated to this section. List the file location and how to add it in the theme editor.',
+      related: []
+    },
+    {
+      id: 'wix-custom-element', title: 'Adapt a component for Wix', category: 'Platforms', use: 'Any AI coding tool',
+      summary: 'Chooses an honest Wix integration path and separates embeddable UI from features that require Velo.',
+      tags: ['wix', 'velo', 'embed', 'platform'],
+      variables: [{ key: 'component', label: 'Component', example: 'an interactive pricing calculator' }],
+      prompt: 'Adapt {{component}} for Wix.\nFirst choose the simplest valid path: an HTML Embed for self-contained presentation, or a Custom Element with Velo when page data or Wix APIs are required. Explain the choice. Return scoped code, responsive sizing instructions, accessible labels and keyboard behaviour. If Velo is needed, separate browser code from page code and name the data passed between them. Do not claim an embed can access Wix page data unless the integration explicitly sends it.',
+      related: []
+    },
+    {
+      id: 'accessible-image-brief', title: 'Write an image brief with accessible fallback', category: 'Images', use: 'Image generators',
+      summary: 'Creates a purposeful image prompt plus alt text guidance and a layout-safe fallback.',
+      tags: ['image prompt', 'alt text', 'accessibility', 'art direction'],
+      variables: [{ key: 'subject', label: 'Subject', example: 'a freelancer arranging reusable interface blocks on a large screen' }, { key: 'context', label: 'Where it appears', example: 'the right side of a product landing-page hero' }, { key: 'space', label: 'Layout space', example: 'open negative space on the left for the headline' }],
+      prompt: 'Create an image-generation brief for {{subject}}. It appears in {{context}} and needs {{space}}.\nSpecify composition, camera or viewpoint, lighting, material, colour direction, background, aspect ratio and what must not appear. Avoid logos, readable generated text and misleading UI details. Then write: (1) concise alt text if the image communicates meaning, (2) an empty alt recommendation if it is decorative, and (3) a CSS fallback background colour that keeps overlaid text readable.',
+      related: []
+    },
+    {
+      id: 'image-variation-set', title: 'Create a consistent image variation set', category: 'Images', use: 'Image generators',
+      summary: 'Generates a coordinated set of visuals with controlled variation instead of unrelated one-off images.',
+      tags: ['image set', 'art direction', 'campaign', 'consistency'],
+      variables: [{ key: 'subject', label: 'Core subject', example: 'modular website sections represented as physical tiles' }, { key: 'brand', label: 'Brand direction', example: 'premium charcoal, lime and violet with soft studio light' }, { key: 'formats', label: 'Required formats', example: '16:9 hero, 4:5 social post and 1:1 thumbnail' }],
+      prompt: 'Plan a consistent image set around {{subject}} with this brand direction: {{brand}}. Required formats: {{formats}}.\nDefine the visual constants shared by every image: palette, lighting, material, lens, background and level of detail. Then write 5 distinct prompts that vary composition or use case while preserving those constants. For each, state crop-safe areas and the intended format. No logos, watermarks, fake interface text or invented people presented as real customers.',
+      related: []
     }
   ];
 })(typeof window !== 'undefined' ? window : this);

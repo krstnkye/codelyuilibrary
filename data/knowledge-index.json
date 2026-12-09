@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "syncedAt": "2026-12-09T12:10:33.113Z",
+ "syncedAt": "2026-12-09T17:07:26.244Z",
  "stats": {
   "components": 809,
   "categories": 57,
@@ -9,7 +9,7 @@
   "withTailwind": 26,
   "withJavaScript": 437,
   "lessons": 11,
-  "prompts": 16,
+  "prompts": 40,
   "frameworks": [
    {
     "id": "html",
@@ -18341,6 +18341,174 @@
    "category": "Design",
    "hash": "3fc1a61be4bd5f50",
    "status": "published"
+  },
+  {
+   "id": "responsive-navigation",
+   "title": "Build accessible responsive navigation",
+   "category": "Components",
+   "hash": "156c610951f6a5aa",
+   "status": "published"
+  },
+  {
+   "id": "accessible-form-from-fields",
+   "title": "Build an accessible form from a field list",
+   "category": "Components",
+   "hash": "d5e3b3ecb1e056d9",
+   "status": "published"
+  },
+  {
+   "id": "dashboard-widget-from-data",
+   "title": "Design a dashboard widget around a decision",
+   "category": "Components",
+   "hash": "a60fa8ca5fe6f94b",
+   "status": "published"
+  },
+  {
+   "id": "page-wireframe-from-content",
+   "title": "Turn real content into a page wireframe",
+   "category": "Pages",
+   "hash": "75d9a77e1033dd5a",
+   "status": "published"
+  },
+  {
+   "id": "onboarding-flow-plan",
+   "title": "Plan a short onboarding flow",
+   "category": "Pages",
+   "hash": "94ffb01dd060427a",
+   "status": "published"
+  },
+  {
+   "id": "feature-state-inventory",
+   "title": "Design loading, empty, error and success states",
+   "category": "Pages",
+   "hash": "6006732a83bf9fd9",
+   "status": "published"
+  },
+  {
+   "id": "frontend-performance-review",
+   "title": "Review frontend performance by impact",
+   "category": "Code review",
+   "hash": "ec02a21b48391fc5",
+   "status": "published"
+  },
+  {
+   "id": "client-security-review",
+   "title": "Check client code for practical security risks",
+   "category": "Code review",
+   "hash": "1f691e48eea275f9",
+   "status": "published"
+  },
+  {
+   "id": "responsive-edge-case-review",
+   "title": "Find responsive layout edge cases",
+   "category": "Code review",
+   "hash": "f3741777d3cec779",
+   "status": "published"
+  },
+  {
+   "id": "convert-to-vanilla",
+   "title": "Convert a component to dependency-free HTML",
+   "category": "Code conversion",
+   "hash": "6a84e49c2cec1b6f",
+   "status": "published"
+  },
+  {
+   "id": "convert-to-web-component",
+   "title": "Package a component as a Web Component",
+   "category": "Code conversion",
+   "hash": "df1cf9aedb8446f5",
+   "status": "published"
+  },
+  {
+   "id": "design-system-tokens",
+   "title": "Create a small design-token foundation",
+   "category": "Design",
+   "hash": "72a7d3f5cba387cf",
+   "status": "published"
+  },
+  {
+   "id": "responsive-layout-plan",
+   "title": "Plan a responsive layout before styling",
+   "category": "Design",
+   "hash": "377706d75297a785",
+   "status": "published"
+  },
+  {
+   "id": "usability-heuristic-review",
+   "title": "Run a task-focused usability review",
+   "category": "Design",
+   "hash": "baeb9fffa11c360a",
+   "status": "published"
+  },
+  {
+   "id": "state-microcopy-set",
+   "title": "Write error, empty and success messages",
+   "category": "Copywriting",
+   "hash": "7f049ffa07c753f8",
+   "status": "published"
+  },
+  {
+   "id": "faq-from-verified-facts",
+   "title": "Turn verified facts into a useful FAQ",
+   "category": "Copywriting",
+   "hash": "69d8381fdf814695",
+   "status": "published"
+  },
+  {
+   "id": "simplify-technical-copy",
+   "title": "Rewrite technical copy in plain language",
+   "category": "Copywriting",
+   "hash": "2878ba5b815b6d58",
+   "status": "published"
+  },
+  {
+   "id": "interaction-feedback-motion",
+   "title": "Add motion that explains an interaction",
+   "category": "Motion",
+   "hash": "b82a566123c85d4d",
+   "status": "published"
+  },
+  {
+   "id": "scroll-section-storyboard",
+   "title": "Storyboard one scroll-led section",
+   "category": "Motion",
+   "hash": "87ca7e75a4d95166",
+   "status": "published"
+  },
+  {
+   "id": "webflow-embed",
+   "title": "Prepare a component for Webflow Embed",
+   "category": "Platforms",
+   "hash": "67b197ff0cc6b0ea",
+   "status": "published"
+  },
+  {
+   "id": "shopify-theme-section",
+   "title": "Plan a Shopify theme section",
+   "category": "Platforms",
+   "hash": "9889ce561b0ec3a0",
+   "status": "published"
+  },
+  {
+   "id": "wix-custom-element",
+   "title": "Adapt a component for Wix",
+   "category": "Platforms",
+   "hash": "b355c9f42632709b",
+   "status": "published"
+  },
+  {
+   "id": "accessible-image-brief",
+   "title": "Write an image brief with accessible fallback",
+   "category": "Images",
+   "hash": "1807549853b1a6d1",
+   "status": "published"
+  },
+  {
+   "id": "image-variation-set",
+   "title": "Create a consistent image variation set",
+   "category": "Images",
+   "hash": "1d6e20095380d5fd",
+   "status": "published"
   }
  ],
  "docs": [
@@ -18541,6 +18709,150 @@
    "kind": "prompt",
    "title": "Get an honest review of a page design",
    "href": "#prompts/review-my-page"
+  },
+  {
+   "id": "prompt:responsive-navigation",
+   "kind": "prompt",
+   "title": "Build accessible responsive navigation",
+   "href": "#prompts/responsive-navigation"
+  },
+  {
+   "id": "prompt:accessible-form-from-fields",
+   "kind": "prompt",
+   "title": "Build an accessible form from a field list",
+   "href": "#prompts/accessible-form-from-fields"
+  },
+  {
+   "id": "prompt:dashboard-widget-from-data",
+   "kind": "prompt",
+   "title": "Design a dashboard widget around a decision",
+   "href": "#prompts/dashboard-widget-from-data"
+  },
+  {
+   "id": "prompt:page-wireframe-from-content",
+   "kind": "prompt",
+   "title": "Turn real content into a page wireframe",
+   "href": "#prompts/page-wireframe-from-content"
+  },
+  {
+   "id": "prompt:onboarding-flow-plan",
+   "kind": "prompt",
+   "title": "Plan a short onboarding flow",
+   "href": "#prompts/onboarding-flow-plan"
+  },
+  {
+   "id": "prompt:feature-state-inventory",
+   "kind": "prompt",
+   "title": "Design loading, empty, error and success states",
+   "href": "#prompts/feature-state-inventory"
+  },
+  {
+   "id": "prompt:frontend-performance-review",
+   "kind": "prompt",
+   "title": "Review frontend performance by impact",
+   "href": "#prompts/frontend-performance-review"
+  },
+  {
+   "id": "prompt:client-security-review",
+   "kind": "prompt",
+   "title": "Check client code for practical security risks",
+   "href": "#prompts/client-security-review"
+  },
+  {
+   "id": "prompt:responsive-edge-case-review",
+   "kind": "prompt",
+   "title": "Find responsive layout edge cases",
+   "href": "#prompts/responsive-edge-case-review"
+  },
+  {
+   "id": "prompt:convert-to-vanilla",
+   "kind": "prompt",
+   "title": "Convert a component to dependency-free HTML",
+   "href": "#prompts/convert-to-vanilla"
+  },
+  {
+   "id": "prompt:convert-to-web-component",
+   "kind": "prompt",
+   "title": "Package a component as a Web Component",
+   "href": "#prompts/convert-to-web-component"
+  },
+  {
+   "id": "prompt:design-system-tokens",
+   "kind": "prompt",
+   "title": "Create a small design-token foundation",
+   "href": "#prompts/design-system-tokens"
+  },
+  {
+   "id": "prompt:responsive-layout-plan",
+   "kind": "prompt",
+   "title": "Plan a responsive layout before styling",
+   "href": "#prompts/responsive-layout-plan"
+  },
+  {
+   "id": "prompt:usability-heuristic-review",
+   "kind": "prompt",
+   "title": "Run a task-focused usability review",
+   "href": "#prompts/usability-heuristic-review"
+  },
+  {
+   "id": "prompt:state-microcopy-set",
+   "kind": "prompt",
+   "title": "Write error, empty and success messages",
+   "href": "#prompts/state-microcopy-set"
+  },
+  {
+   "id": "prompt:faq-from-verified-facts",
+   "kind": "prompt",
+   "title": "Turn verified facts into a useful FAQ",
+   "href": "#prompts/faq-from-verified-facts"
+  },
+  {
+   "id": "prompt:simplify-technical-copy",
+   "kind": "prompt",
+   "title": "Rewrite technical copy in plain language",
+   "href": "#prompts/simplify-technical-copy"
+  },
+  {
+   "id": "prompt:interaction-feedback-motion",
+   "kind": "prompt",
+   "title": "Add motion that explains an interaction",
+   "href": "#prompts/interaction-feedback-motion"
+  },
+  {
+   "id": "prompt:scroll-section-storyboard",
+   "kind": "prompt",
+   "title": "Storyboard one scroll-led section",
+   "href": "#prompts/scroll-section-storyboard"
+  },
+  {
+   "id": "prompt:webflow-embed",
+   "kind": "prompt",
+   "title": "Prepare a component for Webflow Embed",
+   "href": "#prompts/webflow-embed"
+  },
+  {
+   "id": "prompt:shopify-theme-section",
+   "kind": "prompt",
+   "title": "Plan a Shopify theme section",
+   "href": "#prompts/shopify-theme-section"
+  },
+  {
+   "id": "prompt:wix-custom-element",
+   "kind": "prompt",
+   "title": "Adapt a component for Wix",
+   "href": "#prompts/wix-custom-element"
+  },
+  {
+   "id": "prompt:accessible-image-brief",
+   "kind": "prompt",
+   "title": "Write an image brief with accessible fallback",
+   "href": "#prompts/accessible-image-brief"
+  },
+  {
+   "id": "prompt:image-variation-set",
+   "kind": "prompt",
+   "title": "Create a consistent image variation set",
+   "href": "#prompts/image-variation-set"
   },
   {
    "id": "page:#home",
