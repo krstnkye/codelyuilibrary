@@ -143,6 +143,7 @@ body.booting{overflow:hidden}
 .boot-enter{opacity:0;transform:translateY(8px);height:48px;padding:0 22px;font-size:15px}
 .boot-opts{position:fixed;top:16px;right:16px;display:flex;gap:8px}
 .boot-opts .btn{height:44px}
+.boot-opts .btn.active{background:var(--c-primary);color:var(--c-on-primary);box-shadow:0 0 12px rgba(185,243,107,.5),0 0 24px rgba(185,243,107,.25)}
 .boot.run .b0{animation:bln 300ms var(--ease-out) 150ms forwards}
 .boot.run .b1{animation:bln 300ms var(--ease-out) 600ms forwards}
 .boot.run .b2{animation:bln 300ms var(--ease-out) 1000ms forwards}

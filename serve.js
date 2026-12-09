@@ -28,7 +28,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
    Everything else (the app, components, data, AI) needs a member or admin session. */
 const PUBLIC = /^\/(auth\/(index\.html|auth\.js|auth\.css)|favicon\.svg|mascot\.webp|codely-brand\/mascot-covering-eyes\.svg|robots\.txt)$/;
 const SIGN_IN_PAGE = path.join(__dirname, 'auth', 'index.html');
-const BLOCKED = /(^|\/)(\.[^/]*|server|tests|node_modules|package(-lock)?\.json)(\/|$)/;
+const BLOCKED = /(^|\/)(\.[^/]*|server|tests|node_modules|package(-lock)?\.json|api)(\/|$)/;
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
@@ -200,4 +200,4 @@ if (require.main === module) {
     console.log(s.configured ? 'AI Studio: connected to ' + s.provider + ' (' + s.model + ')' : 'AI Studio: demo mode (' + s.reason + ')');
   });
 }
-module.exports = { server: server, createServer: createServer, loadEnv: loadEnv, auth: auth };
+module.exports = { server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, handle: handle };

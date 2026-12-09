@@ -293,9 +293,18 @@ function showBoot(onDone){
   }
   div.querySelector('#boot-go').onclick=finish;
   div.querySelector('#boot-skip').onclick=finish;
-  div.querySelector('#boot-simple').onclick=function(){
-    setMotion('reduce');
-    div.className='boot static';
+  var simpleBtn=div.querySelector('#boot-simple');
+  simpleBtn.onclick=function(){
+    var active=simpleBtn.classList.toggle('active');
+    if(active){
+      setMotion('reduce');
+      div.className='boot static';
+      simpleBtn.setAttribute('aria-pressed','true');
+    }else{
+      setMotion('full');
+      div.className='boot run';
+      simpleBtn.setAttribute('aria-pressed','false');
+    }
   };
   div.addEventListener('keydown',function(e){if(e.key==='Escape')finish()});
   if(reduced){
