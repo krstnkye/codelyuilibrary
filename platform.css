@@ -570,7 +570,7 @@ html[data-motion=reduce] .cx-auth-spin,html[data-motion=reduced] .cx-auth-spin{a
 .cx-auth-days{width:88px;height:34px;padding:5px 8px;font-variant-numeric:tabular-nums}
 .cx-auth-renew{display:inline-flex;align-items:center;gap:6px}
 .cx-auth-renew+.btn{margin-left:6px}
-@media (max-width:1100px){.cx-admin-create{grid-template-columns:1fr;gap:var(--sp-4)}.cx-admin-create form{grid-template-columns:repeat(2,minmax(180px,1fr))}.cx-admin-create form .btn[type=submit]{align-self:start}}
+@media (max-width:1500px){.cx-admin-create{grid-template-columns:1fr;gap:var(--sp-4)}.cx-admin-create form{grid-template-columns:repeat(2,minmax(180px,1fr))}.cx-admin-create form .btn[type=submit]{align-self:start}}
 @media (max-width:640px){.cx-admin-create form{grid-template-columns:1fr}.cx-admin-create form .btn[type=submit]{width:100%;margin-top:0}}
 /* sidebar account block */
 .cx-sbacct{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-top:1px solid var(--c-border)}

@@ -43,6 +43,7 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   await ap.addInitScript(()=>{try{localStorage.setItem('codely-intro-seen','true')}catch(e){}});
   await ap.goto(base+'#admin');await ap.fill('#au-email','admin-e2e@example.com');await ap.fill('#au-pass','correct horse battery staple');await ap.click('button[type=submit]');
   await ap.waitForSelector('[data-create-form]',{timeout:15000});
+  ok(await ap.locator('[data-create-form] button[type=submit]').evaluate(el=>el.scrollWidth<=el.clientWidth),'admin create button label fits with the sidebar open');
   await ap.fill('#ad-name','New Paid Member');await ap.fill('#ad-email','new-paid@example.com');await ap.fill('#ad-days','45');await ap.click('[data-create-form] button[type=submit]');
   await ap.waitForSelector('[data-temp]');
   ok(await ap.isVisible('text=Temporary password for new-paid@example.com'),'admin can create a paid member with a chosen access period');
