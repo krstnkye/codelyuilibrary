@@ -1,38 +1,24 @@
 {
-  "syncedAt": "2026-12-09T11:31:45.118Z",
-  "previousSync": "2026-12-09T10:46:31.831Z",
-  "durationMs": 282,
+  "syncedAt": "2026-12-09T12:10:33.113Z",
+  "previousSync": "2026-12-09T12:09:43.267Z",
+  "durationMs": 254,
   "totals": {
-    "components": 634,
+    "components": 809,
     "categories": 57,
     "prompts": 16,
     "docs": 57
   },
   "changes": {
     "added": [],
-    "updated": [],
+    "updated": [
+      "emoji-trail-cursor",
+      "click-shockwave-cursor"
+    ],
     "renamed": [],
     "removed": []
   },
   "promptChanges": {
-    "added": [
-      "ui-component-from-brief",
-      "landing-page-outline",
-      "restyle-existing-component",
-      "fix-broken-code",
-      "accessibility-review",
-      "convert-to-react",
-      "tailwind-version",
-      "color-palette",
-      "font-pairing",
-      "microcopy-buttons",
-      "hero-headlines",
-      "animation-concept",
-      "systeme-section",
-      "wordpress-block",
-      "product-mockup-image",
-      "review-my-page"
-    ],
+    "added": [],
     "updated": [],
     "renamed": [],
     "removed": []
