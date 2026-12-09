@@ -89,7 +89,7 @@
   function shell(root, opts) {
     root.innerHTML = '<div class="cx-auth' + (opts.admin ? ' is-admin' : '') + '"><div class="cx-auth-glow" aria-hidden="true"></div>' +
       '<div class="cx-auth-card">' +
-      '<div class="cx-auth-brand">' + (opts.admin ? '<span class="cx-auth-badge vio">' + SVG_SHIELD + 'Admin console</span>' : '<span class="cx-auth-badge">' + SVG_LOCK + 'Members</span>') + '</div>' +
+      '<div class="cx-auth-brand">' + (opts.admin ? '<span class="cx-auth-badge vio">' + SVG_SHIELD + 'Admin only</span>' : '<span class="cx-auth-badge">' + SVG_LOCK + 'Members</span>') + '</div>' +
       '<div class="cx-auth-m" data-m></div>' +
       '<h1>' + esc(opts.title) + '</h1><p class="cx-muted cx-auth-sub">' + esc(opts.sub) + '</p>' +
       '<p class="cx-auth-banner" data-offline hidden></p>' +

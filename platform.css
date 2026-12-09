@@ -565,7 +565,7 @@ html[data-motion=reduce] .cx-auth-spin,html[data-motion=reduced] .cx-auth-spin{a
 .cx-sbacct-in:hover{background:color-mix(in srgb,var(--c-primary) 18%,transparent)}
 .cx-sbacct-btn:focus-visible,.cx-sbacct-in:focus-visible,.cx-sbacct-who:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
 /* admin sign-in mascot: covering its eyes while you type */
-.cx-auth-shy{display:block;width:84px;height:80px;margin:2px auto 0;animation:cxShyBob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.cx-auth-shy{display:block;width:84px;height:80px;margin:10px auto 0;animation:cxShyBob 3.2s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes cxShyBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-2deg)}}
 @media (prefers-reduced-motion:reduce){.cx-auth-shy{animation:none}}
 html[data-motion=reduce] .cx-auth-shy,html[data-motion=reduced] .cx-auth-shy{animation:none}
