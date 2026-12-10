@@ -8,7 +8,7 @@ Updated: 2026-12-11
 
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
-| Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | No active implementation batch | Available; exact continuation is runtime-catalog reconciliation unless Agent 02 publishes a higher-priority backend dependency |
+| Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | Milestone 3 runtime-catalog and Factory reconciliation | Active; synchronizing generated registry/index/chunks with the 809-recipe source and strengthening drift checks |
 | Agent 02 — Principal Creative Product Engineer | Not published in the visible remote | Creative frontend and user-facing products | Active per owner; exact branch and batch must be recorded by Agent 02 |
 
 ## Shared-file ownership
@@ -28,6 +28,7 @@ Updated: 2026-12-11
 
 ## Current locks
 
+- Agent 01 owns this batch's generated catalog contract: `tools/component-factory.js`, `tools/runtime-check.js`, matching tests, `data/component-registry.json`, `data/component-inventory.csv`, `data/runtime-index.js`, `data/chunks/`, and checkpoint documentation. No application entry point or frontend view is included.
 - Agent 01 completed the additive Quality Engine, platform-engine tests and matching contracts at `7fdd408`; there is no active Quality Engine file lock.
 - Agent 01 owns Batch 2 changes in the canonical project schema, project API/store, AI request context, Project Brain tests and matching contracts. No user-facing view or global style is included.
 - Agent 01 owns this batch's additive resource registry and the matching changes in `server/knowledge/`, `server/ai/`, knowledge-sync tooling/tests, schemas, integration records and verified schema-only corrections in `codely2050/src/experiences-concepts-2.js`. No frontend entry point is included.
