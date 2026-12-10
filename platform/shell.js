@@ -398,7 +398,7 @@
   /* ---------------- command palette ---------------- */
   var PAGES = [
     ['Home', '#home', 'home'], ['Components', '#components', 'grid'], ['Sections', '#sections', 'layers'], ['Templates', '#templates', 'layers'], ['Animations', '#animations', 'spark'],
-    ['Playground', '#playground', 'code'], ['AI Studio', '#ai', 'spark'], ['Learn', '#learn', 'book'], ['Accessibility checker', '#a11y', 'a11y'], ['Dashboard', '#dashboard', 'home'],
+    ['Create a website or funnel', '#create', 'plus'], ['Playground', '#playground', 'code'], ['AI Studio', '#ai', 'spark'], ['Learn', '#learn', 'book'], ['Accessibility checker', '#a11y', 'a11y'], ['Dashboard', '#dashboard', 'home'],
     ['Projects', '#projects', 'folder'], ['Collections', '#collections', 'layers'], ['Favorites', '#favorites', 'star'], ['Brand kits', '#brand-kits', 'palette'], ['Settings', '#settings', 'gear'],
     ['Pricing', '#pricing', 'bolt'], ['About Codely', '#about', 'user'], ['Code Library (classic)', '#library', 'list'], ['Explorer (lab)', '#explore', 'grid'], ['Find My Component', '#finder', 'search'],
     ['Mascot Studio', '#studio', 'user'], ['Code Doctor', '#doctor', 'a11y'], ['Code Checker', '#checker', 'check'], ['Showcase (immersive home)', '#showcase', 'spark']
@@ -412,7 +412,8 @@
     var input = $('input', scrim), list = $('.cx-pal-list', scrim), items = [], sel = 0;
     var ACTIONS = [
       ['Switch theme', function () { var i = THEMES.map(function (t) { return t.k; }).indexOf(document.documentElement.getAttribute('data-theme')); applyTheme(THEMES[(i + 1) % THEMES.length].k); }, 'moon'],
-      ['New project', function () { location.hash = '#projects'; setTimeout(function () { CX.newProject && CX.newProject(); }, 50); }, 'plus'],
+      ['Create a website or funnel', function () { location.hash = '#create'; }, 'plus'],
+      ['New component project', function () { location.hash = '#projects'; setTimeout(function () { CX.newProject && CX.newProject(); }, 50); }, 'folder'],
       ['New brand kit', function () { location.hash = '#brand-kits?new=1'; }, 'palette'],
       ['Generate a component with AI', function () { location.hash = '#ai'; }, 'spark'],
       ['Open the classic Ask Codely chat', function () { var b = $('#ask-btn'); if (b) b.click(); }, 'spark']
@@ -456,7 +457,7 @@
   function buildTopbar() {
     var top = $('.top'); if (!top || $('.cx-topnav', top)) return;
     var nav = el('nav', { class: 'cx-topnav', 'aria-label': 'Primary' },
-      '<a href="#components" data-nav="components">Components</a><a href="#playground" data-nav="playground">Playground</a><a href="#templates" data-nav="templates" class="opt">Templates</a><a href="#learn" data-nav="learn" class="opt">Learn</a><a href="#projects" data-nav="projects" class="opt">Projects</a>');
+      '<a href="#create" data-nav="create">Create</a><a href="#components" data-nav="components">Components</a><a href="#playground" data-nav="playground">Playground</a><a href="#templates" data-nav="templates" class="opt">Templates</a><a href="#learn" data-nav="learn" class="opt">Learn</a><a href="#projects" data-nav="projects" class="opt">Projects</a>');
     var search = $('.search', top);
     if (search) search.after(nav); else top.appendChild(nav);
     var q = $('#q');
