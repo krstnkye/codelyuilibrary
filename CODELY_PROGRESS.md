@@ -7,7 +7,7 @@ Updated: 2026-12-10
 ## Git state
 
 - `origin/main`: `e677e7b` — admin account search and 20-row pagination.
-- `origin/codex/codely-platform-core`: `1c96a36` — universal platform engine slice, built on the project foundation.
+- `origin/codex/codely-platform-core`: universal platform engine slice and integration contracts through `72dfd82`, with the final checkpoint at the branch tip.
 - No visible remote branch for Agent 02 at this checkpoint.
 
 ## Validated batches
@@ -19,6 +19,7 @@ Updated: 2026-12-10
 | Project integration documentation | `codex/codely-platform-core` / `e1c25ea` | API and Agent 02 integration sequence | Diff checked; references tested implementation |
 | Multi-agent coordination baseline | `codex/codely-platform-core` / `ab36038` | Feature matrix, ownership, contract index, progress and handoff records | Git state inspected; documentation links and whitespace checked |
 | Universal platform engine slice | `codex/codely-platform-core` / `1c96a36` | Project migration/state, Smart Blocks, compatibility, HTML/Blueprint compiler, funnels/forms and independent export proof | Lint 170/809; 76 tests; repository check; complete browser suite |
+| Universal engine integration contracts | `codex/codely-platform-core` / `72dfd82` | Stable project, Smart Block, compatibility, state, compiler, funnel/form and duplication contracts | Documentation references and whitespace checked against the validated implementation |
 
 ## Current blockers and decisions
 
