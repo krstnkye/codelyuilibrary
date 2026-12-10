@@ -7,7 +7,7 @@ Updated: 2026-12-11
 ## Git state
 
 - `origin/main`: `e527c26` — admin duration dropdown overlap fixed in the primary branch.
-- `origin/codex/codely-platform-core`: product-readiness review through `fb60dca`; runtime/Factory reconciliation is the active batch.
+- `codex/codely-platform-core`: runtime/Factory reconciliation implemented at `faac935`; this checkpoint commit follows it.
 - No visible remote branch for Agent 02 at this checkpoint.
 
 ## Validated batches
@@ -22,7 +22,7 @@ Updated: 2026-12-11
 | Universal engine integration contracts | `codex/codely-platform-core` / `72dfd82` | Stable project, Smart Block, compatibility, state, compiler, funnel/form and duplication contracts | Documentation references and whitespace checked against the validated implementation |
 | Admin access-period dropdown hotfix | `codex/codely-platform-core` / `63e93f2` | Native duration controls inside scrolling admin tables prevent clipped option panels from overlapping adjacent rows and headers | Lint; 81 tests; repository check; full browser suite including three themes and 360px |
 | Product-readiness Quality Engine | `codex/codely-platform-core` / `7fdd408` | Pre-export reports distinguish measured failures from heuristics and catch missing files, broken links, heading/label defects, contrast, motion and overflow risks; official website/funnel examples now pass | Lint 177/809; 82 tests; repository check; complete browser suite; independent multipage export serving |
-| Runtime catalog and Factory reconciliation | `codex/codely-platform-core` / pending | Generated component registry, inventory, metadata index and 57 chunks now cover all 809 recipe records; checks reject source/generated drift; a synthetic 2,000-record build/search budget is enforced | Lint 198/809; 83 tests; repository and server checks; complete browser suite |
+| Runtime catalog and Factory reconciliation | `codex/codely-platform-core` / `faac935` | Generated component registry, inventory, metadata index and 57 chunks now cover all 809 recipe records; checks reject source/generated drift; a synthetic 2,000-record build/search budget is enforced | Lint 198/809; 83 tests; repository and server checks; complete browser suite |
 
 ## Current blockers and decisions
 

@@ -10,6 +10,7 @@ Agent 01's project foundation is available on `origin/codex/codely-platform-core
 - `e1c25ea` — detailed project/API contract and integration sequence.
 - `1c96a36` — Milestone 2 project/Smart Block/state/compatibility/compiler/funnel engine slice and tests.
 - `7fdd408` — deterministic professional-project findings from `core/quality.js`, repaired reference exports and the consolidated readiness matrix.
+- `faac935` — generated runtime registry, inventory and 57 chunks synchronized with all 809 recipe records, with source-drift and 2,000-record performance checks.
 
 Read `docs/PLATFORM_CORE_CHECKPOINT.md` before building project sync. The frontend must remain local-first until an explicit sync action exists. Do not silently replace `codely-ws-v1`, overwrite local projects, accept client-supplied ownership, or resolve `409 revision_conflict` by forcing a save.
 
