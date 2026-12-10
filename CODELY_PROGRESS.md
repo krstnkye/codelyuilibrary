@@ -6,9 +6,9 @@ Updated: 2026-12-11
 
 ## Git state
 
-- `origin/main`: `e527c26` — admin duration dropdown overlap fixed in the primary branch.
+- `origin/main`: `3c77ea8` — Agent 01, Agent 02, Claude frontend checkpoint and latest About/Vibe work integrated and pushed.
 - `origin/codex/codely-platform-core`: `ee21b71` — runtime/Factory reconciliation checkpoint.
-- Agent 02 worktree branch: `feature/codely-creative-experience`; latest validated creator commit `a81040a`, now integrating Agent 01 through `ee21b71`.
+- Agent 02 worktree branch: `feature/codely-creative-experience` at the same integrated tree as `main` before this handoff-only checkpoint.
 
 ## Validated batches
 
@@ -30,20 +30,21 @@ Updated: 2026-12-11
 | Runtime catalog and Factory reconciliation | `codex/codely-platform-core` / `faac935` | Generated component registry, inventory, metadata index and 57 chunks now cover all 809 recipe records; checks reject source/generated drift; a synthetic 2,000-record build/search budget is enforced | Lint 198/809; 83 tests; repository and server checks; complete browser suite |
 | Vibe prompt workflow optimization | `feature/codely-creative-experience` after Agent 01 tip `ee21b71` | Real saved-project and component context, concise/comprehensive portable briefs, focused-change and continuation prompts, Markdown export and component handoff link | 94 unit/server tests; repository check; complete browser suite including downloaded-file inspection; Impeccable detector clean |
 | About Codely verification | `feature/codely-creative-experience` after frontend checkpoint `4e37f85` | Approved founder identity and role, fellow-creator story, AI-era positioning, original plus vibe-coding audiences, working ecosystem links and explicit future limitations | 94 unit/server tests; repository check; all About links resolved; dark/midnight/light and 360px browser checks; no console errors |
+| Milestone 5 dependency review | documentation-only handoff checkpoint | Confirmed existing project/revision/export foundations and recorded missing client, brief, Brand Vault, preview grant, feedback, approval and handoff contracts without simulating them | Git/worktree reconciliation; contract/code inspection; existing combined validation retained |
 
 ## Current blockers and decisions
 
-- Agent 01's latest foundation is integrated in Agent 02's isolated branch; neither branch is merged to `main` by this checkpoint.
-- Agent 02's branch and Milestone 4.5 file locks are recorded in `CODELY_TASK_OWNERSHIP.md`; mainline integration still requires explicit authorization and conflict review.
+- Agent 01 and Agent 02 work through `3c77ea8` is integrated into `main`; no remote agent commit is outside `main` at this checkpoint.
+- Milestone 5 client/agency product UI remains unimplemented pending the authorization and persistence contracts recorded in `CODELY_HANDOFF.md`.
 - Generated runtime data is synchronized at 809 recipe records and 57 chunks, but `index.html` still loads recipes eagerly. Do not claim incremental startup until Agent 02 coordinates the entry-point migration.
 - Live-model AI evaluation still needs a configured provider key; demo/simulated results must remain labelled honestly.
-- No Agent 02 branch, current file lock or handoff is visible after fetching all remotes on 2026-12-11, so frontend sync, export and quality-result UI integration cannot be safely completed by Agent 01.
+- Agent 02's worktree is clean at the integrated baseline and this handoff releases frontend files for the next authorized batch.
 - The canonical project compiler intentionally supports complete-project standalone HTML/Blueprint only. Component converters do not prove WordPress, GoHighLevel, Systeme.io or framework project compatibility.
 - Hosted form submission and leads remain unavailable pending an approved privacy/retention contract and production persistence.
 
 ## Next coordinated batch
 
-1. Connect approved Smart Block records, Quality Engine findings and canonical compiler exports to the creator without changing their contracts.
-2. Define the Agent Pack manifest/generator contract requested in `CODELY_INTEGRATION_CONTRACTS.md`; keep the current Markdown workflow manual until it exists.
-3. Define and implement the explicit local-to-account sync/conflict UX documented in `CODELY_INTEGRATION_CONTRACTS.md`.
-4. Review and authorize mainline integration without overwriting either worktree.
+1. Publish the Milestone 5 Client/Brief/BrandProfile/PreviewGrant/Feedback/Approval/DeliverableManifest contracts and authorization tests.
+2. Implement explicit local-to-account project sync/conflict UX against the existing project API.
+3. Connect approved Smart Blocks, Quality findings and canonical compiler exports to the Creator.
+4. Define the Agent Pack manifest/generator contract; keep the current Markdown workflow manual until it exists.

@@ -9,7 +9,7 @@ Updated: 2026-12-11
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
 | Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | No active batch after `faac935` | Available; next independent Factory task is the provenance/publication gate unless Agent 02 publishes a higher-priority dependency |
-| Agent 02 — Principal Creative Product Engineer | `feature/codely-creative-experience` / `C:\\Users\\Kristine\\.codex\\worktrees\\agent02\\codelyuilibrary` | About Codely verification and authorized main integration | About changes validated; files released for final main integration |
+| Agent 02 — Principal Creative Product Engineer | `feature/codely-creative-experience` / `C:\\Users\\Kristine\\.codex\\worktrees\\agent02\\codelyuilibrary` | Milestone 5 technical handoff | Documentation-only checkpoint; no product-file lock remains after commit |
 
 ## Shared-file ownership
 
