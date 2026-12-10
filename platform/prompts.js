@@ -13,7 +13,7 @@
   }
 
   V.prompts = function (root, r) {
-    if (r.sub) return detail(root, r.sub);
+    if (r.sub) return detail(root, r.sub, r.q || {});
     CX.setMeta('Prompts', 'Reusable, reviewed AI prompts for building components, pages, copy and designs. Fill in your details and copy.');
     var cat = r.q.cat || '', q = r.q.q || '';
     root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Codely Prompts</span><h1>Prompts</h1><p>Reusable instructions for AI tools, written and reviewed by the Codely Team. Fill in your details, then copy into the AI tool you use.</p></div></div>' +
@@ -33,24 +33,35 @@
     render();
   };
 
-  function detail(root, id) {
+  function detail(root, id, query) {
     var p = all().filter(function (x) { return x.id === id; })[0];
     if (!p) return V['404'](root);
     CX.setMeta(p.title + ' (prompt)', p.summary);
-    var vars = p.variables || [];
+    var vars = p.variables || [], records = CX.store.setting('creativeProjects'), mode = query.mode === 'comprehensive' ? 'comprehensive' : 'concise';
+    records = Array.isArray(records) ? records.filter(function (record) { return record && record.id && record.project; }) : [];
+    var selectedId = records.some(function (record) { return record.id === query.project; }) ? query.project : '', component = query.component && CX.reg.byId[query.component] || null;
     root.innerHTML = '<div class="cx-page"><nav class="cx-crumbs" aria-label="Breadcrumb"><a href="#prompts">Prompts</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(p.title) + '</span></nav>' +
       '<article class="cx-lesson"><span class="cx-eyebrow">' + esc(p.category) + ' · works with ' + esc(p.use) + '</span><h1>' + esc(p.title) + '</h1><p style="font-size:18px">' + esc(p.summary) + '</p>' +
       (vars.length ? '<h2>Your details</h2><form class="cx-pr-form" data-form onsubmit="return false">' + vars.map(function (v) { return '<div class="cx-field"><label for="pv-' + esc(v.key) + '">' + esc(v.label) + '</label><input class="cx-input" id="pv-' + esc(v.key) + '" data-key="' + esc(v.key) + '" maxlength="300" placeholder="' + esc(v.example) + '"></div>'; }).join('') + '</form>' : '') +
-      '<h2>Prompt</h2><pre class="cx-pr-out" data-out tabindex="0" aria-live="polite"></pre>' +
-      '<div class="cx-row" style="flex-wrap:wrap;gap:8px"><button type="button" class="btn pri sm" data-copy>' + icon('copy') + 'Copy prompt</button>' +
+      '<h2>Project context</h2><div class="cx-card cx-stack"><label class="cx-field">Use a saved creative project<select class="cx-select" data-project-context><option value="">No project context</option>' + records.map(function (record) { return '<option value="' + esc(record.id) + '"' + (record.id === selectedId ? ' selected' : '') + '>' + esc(record.project.name) + ' · ' + esc(record.project.type) + '</option>'; }).join('') + '</select></label>' +
+      (!records.length ? '<p class="cx-hint">No local creative projects yet. <a href="#create">Create a website or funnel</a>, then return here to include its real structure and design tokens.</p>' : '<p class="cx-hint">Only the selected project name, objective, structure and verified design tokens are included. Private account data and credentials are never added.</p>') +
+      (component ? '<p class="cx-hint"><b>Component context:</b> ' + esc(component.name) + ' <code>' + esc(component.id) + '</code>. Only recorded dependencies are included.</p>' : '') +
+      '<div><span class="cx-field-label">Output detail</span><div class="cx-seg" role="group" aria-label="Output detail"><button type="button" data-mode="concise" aria-pressed="' + (mode === 'concise') + '">Concise</button><button type="button" data-mode="comprehensive" aria-pressed="' + (mode === 'comprehensive') + '">Comprehensive</button></div></div></div>' +
+      '<div class="cx-row" style="justify-content:space-between;align-items:end"><div><h2 style="margin-bottom:4px">Portable instruction</h2><p class="cx-hint" style="margin:0">Manual Markdown export — this does not claim a native connection to any coding agent.</p></div><span class="cx-badge" data-size></span></div><pre class="cx-pr-out" data-out tabindex="0" aria-live="polite"></pre>' +
+      '<div class="cx-row" style="flex-wrap:wrap;gap:8px"><button type="button" class="btn pri sm" data-copy>' + icon('copy') + 'Copy instruction</button><button type="button" class="btn sm" data-download>' + icon('download') + 'Download .md</button>' +
       (document.getElementById('chat') ? '<button type="button" class="btn sm" data-adapt>' + icon('spark') + 'Adapt with Codely AI</button>' : '') + '</div>' +
-      '<p class="cx-hint">Empty fields use the example in [brackets]. Your details stay in this browser until you copy them or send them to Codely AI.</p>' +
+      '<p class="cx-hint">Empty fields use the example in [brackets]. Concise includes the essential context; Comprehensive also lists page sections and design-system checks. Your details stay in this browser until you copy, download or send them to Codely AI.</p>' +
       ((p.related || []).length ? '<h2>Components to try it with</h2><div class="cx-results grid" data-rel></div>' : '') + '</article></div>';
     function values() { var v = {}; $$('[data-key]', root).forEach(function (i) { v[i.getAttribute('data-key')] = i.value; }); return v; }
-    function update() { $('[data-out]', root).textContent = CodelyPrompts.fill(p, values()).text; }
+    function project() { var record = records.filter(function (item) { return item.id === selectedId; })[0]; return record ? record.project : null; }
+    function composed() { return CodelyPrompts.compose(p, values(), { mode: mode, project: project(), component: component }); }
+    function update() { var out = composed().text; $('[data-out]', root).textContent = out; $('[data-size]', root).textContent = out.trim().split(/\s+/).length + ' words'; }
     $$('[data-key]', root).forEach(function (i) { i.addEventListener('input', update); });
+    $('[data-project-context]', root).onchange = function () { selectedId = this.value; update(); };
+    $$('[data-mode]', root).forEach(function (button) { button.onclick = function () { mode = button.getAttribute('data-mode'); $$('[data-mode]', root).forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); }); update(); }; });
     update();
-    $('[data-copy]', root).onclick = function () { CX.copy(CodelyPrompts.fill(p, values()).text, 'Prompt'); };
+    $('[data-copy]', root).onclick = function () { CX.copy(composed().text, 'Instruction'); };
+    $('[data-download]', root).onclick = function () { CX.download(p.id + '-codely-instruction.md', composed().text, 'text/markdown;charset=utf-8'); };
     var ad = $('[data-adapt]', root);
     /* the button only shows when an AI model is connected; the offline helper cannot adapt prompts */
     if (ad) { ad.hidden = true; if (window.CodelyAgent) CodelyAgent.status().then(function (s) { ad.hidden = !s.connected; }); }

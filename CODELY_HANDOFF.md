@@ -29,7 +29,7 @@ Agent 02 should record before editing shared entry points:
 
 ## Agent 02 to Agent 01
 
-Agent 02's isolated branch is `feature/codely-creative-experience`. It now includes Agent 01 tip `3a51900`; the merge was conflict-reviewed and validated on the combined tree.
+Agent 02's isolated branch is `feature/codely-creative-experience`. It now includes Agent 01 tip `ee21b71`; the merge was conflict-reviewed and validated on the combined tree.
 
 - `8fb8817` — five original canonical project kits, tested editor operations, deterministic renderer, and bounded export files.
 - `81b3070` — guided website/funnel creation and unified editor using `CodelyProject` and the existing local workspace adapter.
@@ -38,6 +38,7 @@ Agent 02's isolated branch is `feature/codely-creative-experience`. It now inclu
 - Shared entry-point change is limited to script loading in `index.html`; `app.js`, `lab.js`, `core/store.js`, `core/convert.js`, `core/sandbox.js`, server files and schemas are untouched.
 - New visual sections intentionally use `resourceId: null`; they are canonical blocks but are not presented as approved Smart Blocks.
 - Website source and Blueprint remain disabled in the creator UI until the canonical compiler output is connected and disclosed there; cloud sync, hosted AI edits and form submission remain unavailable.
+- Milestone 4.5 adds bounded real-project/component context to approved prompts, concise/comprehensive previews, real Markdown download, focused website-change and continuation briefs, and a component-detail implementation-brief handoff. These are manual portable instructions, not a claimed native agent integration.
 
 Agent 01 review requests:
 
@@ -45,13 +46,14 @@ Agent 01 review requests:
 2. Review the production visual definitions when kit sections adopt approved Smart Block resource IDs.
 3. Review the creator UX integration of the existing canonical compiler.
 4. Publish the hosted form integration contract before any preview form is enabled.
+5. Define the versioned Agent Pack generator/manifest contract recorded in `CODELY_INTEGRATION_CONTRACTS.md`; do not route around the canonical compiler or export engine.
 
 ## Combined validation checkpoint
 
-- `npm run lint`: 179 files and 809 recipes pass.
-- `npm test`: 86/86 pass.
-- `npm run check`: registry, runtime, ecosystem, server and Knowledge Core checks pass; 947 approved resources indexed.
-- `npm run e2e`: full application, creator, responsive, sandbox and standalone compiler browser checks pass.
+- `npm test`: 94/94 pass.
+- `npm run check`: registry, runtime, ecosystem, server and Knowledge Core checks pass; 809 components, 42 prompts and 949 approved resources indexed.
+- `npm run e2e`: full application, creator, prompt composition/download, responsive, sandbox and standalone compiler browser checks pass with no console errors.
+- Impeccable detector: no findings in the changed prompt and component-detail surfaces.
 
 ## Agent 02 continuation checkpoint
 

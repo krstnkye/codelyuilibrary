@@ -28,6 +28,7 @@ Updated: 2026-12-11
 | Admin access-period dropdown hotfix | `codex/codely-platform-core` / `63e93f2` | Native duration controls inside scrolling admin tables prevent clipped option panels from overlapping adjacent rows and headers | Lint; 81 tests; repository check; full browser suite including three themes and 360px |
 | Product-readiness Quality Engine | `codex/codely-platform-core` / `7fdd408` | Pre-export reports distinguish measured failures from heuristics and catch missing files, broken links, heading/label defects, contrast, motion and overflow risks; official website/funnel examples now pass | Lint 177/809; 82 tests; repository check; complete browser suite; independent multipage export serving |
 | Runtime catalog and Factory reconciliation | `codex/codely-platform-core` / `faac935` | Generated component registry, inventory, metadata index and 57 chunks now cover all 809 recipe records; checks reject source/generated drift; a synthetic 2,000-record build/search budget is enforced | Lint 198/809; 83 tests; repository and server checks; complete browser suite |
+| Vibe prompt workflow optimization | `feature/codely-creative-experience` after Agent 01 tip `ee21b71` | Real saved-project and component context, concise/comprehensive portable briefs, focused-change and continuation prompts, Markdown export and component handoff link | 94 unit/server tests; repository check; complete browser suite including downloaded-file inspection; Impeccable detector clean |
 
 ## Current blockers and decisions
 
@@ -41,7 +42,7 @@ Updated: 2026-12-11
 
 ## Next coordinated batch
 
-1. Optimize the existing prompt workflow with bounded project/component context and concise/comprehensive portable output.
-2. Connect approved Smart Block records, Quality Engine findings and canonical compiler exports to the creator without changing their contracts.
+1. Connect approved Smart Block records, Quality Engine findings and canonical compiler exports to the creator without changing their contracts.
+2. Define the Agent Pack manifest/generator contract requested in `CODELY_INTEGRATION_CONTRACTS.md`; keep the current Markdown workflow manual until it exists.
 3. Define and implement the explicit local-to-account sync/conflict UX documented in `CODELY_INTEGRATION_CONTRACTS.md`.
 4. Review and authorize mainline integration without overwriting either worktree.

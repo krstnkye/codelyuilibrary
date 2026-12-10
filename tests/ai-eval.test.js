@@ -40,6 +40,39 @@ test('prompt fill caps value length and the original prompt is unchanged', funct
   assert.deepEqual(Prompts.parseValues('a=1; b: two\nc = three'), { a: '1', b: 'two', c: 'three' });
 });
 
+test('portable prompt composition keeps selected project context bounded and mode-specific', function () {
+  const prompt = k.promptById['restyle-existing-component'];
+  const project = {
+    name: 'Northstar Client Portal', type: 'website',
+    settings: { creator: { objective: 'Help clients approve work without email threads.' } },
+    designSystem: { direction: 'luxury-editorial', colors: { primary: '#B9F36B', background: '#151719' }, fonts: { heading: 'Manrope', body: 'Inter' } },
+    pages: [{ name: 'Home', blocks: [{ kind: 'hero' }, { kind: 'features' }] }, { name: 'About', blocks: [{ kind: 'content' }] }]
+  };
+  const concise = Prompts.compose(prompt, { direction: 'editorial', keep: 'content' }, { mode: 'concise', project: project });
+  const full = Prompts.compose(prompt, { direction: 'editorial', keep: 'content' }, { mode: 'comprehensive', project: project, component: { id: 'glass-pricing-card', name: 'Glass pricing card', category: 'Pricing', dependencies: [{ name: 'Lucide icons' }] } });
+  assert.match(concise.text, /Northstar Client Portal/);
+  assert.match(concise.text, /luxury-editorial/);
+  assert.doesNotMatch(concise.text, /Home: hero, features/);
+  assert.match(full.text, /Home: hero, features/);
+  assert.match(full.text, /glass-pricing-card/);
+  assert.match(full.text, /Lucide icons/);
+  assert.doesNotMatch(full.text, /\[object Object\]/);
+  assert.match(full.text, /Acceptance checks/);
+  assert.equal(full.mode, 'comprehensive');
+});
+
+test('portable prompt composition rejects unbounded or secret-bearing context', function () {
+  const prompt = k.promptById['fix-broken-code'];
+  const output = Prompts.compose(prompt, { symptom: 'broken layout' }, { project: { name: 'x'.repeat(1000), apiKey: 'secret-value', pages: [] } });
+  assert.ok(output.text.length < 7000);
+  assert.doesNotMatch(output.text, /secret-value|apiKey/i);
+});
+
+test('focused change and continuation prompts are available without hosted AI', function () {
+  assert.ok(k.promptById['focused-website-change']);
+  assert.ok(k.promptById['continue-unfinished-project']);
+});
+
 test('retrieval: typos and Taglish still find the right components', function () {
   function top(q) { return Search.searchComponents(k, q, { limit: 3 }).map(function (h) { return h.doc.id; }); }
   assert.ok(top('pricng card').indexOf('glass-pricing-card') !== -1);

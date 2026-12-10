@@ -29,6 +29,22 @@
       related: []
     },
     {
+      id: 'focused-website-change', title: 'Make one focused website change', category: 'Code review', use: 'Any AI coding tool',
+      summary: 'Creates a bounded modification brief that preserves the rest of an existing website.',
+      tags: ['existing website', 'targeted edit', 'preserve', 'implementation'],
+      variables: [{ key: 'change', label: 'Requested change', example: 'replace the hero headline and make the primary action clearer' }, { key: 'target', label: 'Exact target', example: 'the homepage hero only' }, { key: 'preserve', label: 'What must stay unchanged', example: 'navigation, forms, analytics, responsive layout and all other pages' }],
+      prompt: 'Modify this existing website with one bounded change: {{change}}.\nTarget only: {{target}}.\nPreserve: {{preserve}}.\n\nInspect the current implementation before editing. Reuse its components and design tokens. Do not rewrite unrelated files, replace working infrastructure or change content outside the target. Show a concise proposed-change summary, then the exact implementation. Finish with focused tests for the changed behavior and a list of files touched.\n\n[paste or attach the relevant current files here]',
+      related: []
+    },
+    {
+      id: 'continue-unfinished-project', title: 'Continue an unfinished development project', category: 'Code review', use: 'Claude Code, ChatGPT Codex, Cursor, Gemini CLI, Windsurf or another coding agent',
+      summary: 'Produces a safe continuation brief grounded in the current repository state and documented constraints.',
+      tags: ['continuation', 'handoff', 'existing project', 'checkpoint'],
+      variables: [{ key: 'outcome', label: 'Next required outcome', example: 'finish the responsive project editor and verify export' }, { key: 'checkpoint', label: 'Known checkpoint', example: 'the latest committed branch and progress document' }, { key: 'constraints', label: 'Important constraints', example: 'preserve existing schemas, do not deploy, and avoid unrelated redesigns' }],
+      prompt: 'Continue the existing project toward this outcome: {{outcome}}.\nStart from: {{checkpoint}}.\nConstraints: {{constraints}}.\n\nBefore editing, inspect Git status, repository instructions, current tests, progress notes and the files directly involved. Identify completed work and do not repeat it. Preserve uncommitted and unrelated changes. Implement the smallest coherent next batch, run focused tests plus the relevant integration checks, then report: files changed, test evidence, remaining blockers and the exact continuation point. Do not claim integrations or deployment that were not verified.',
+      related: []
+    },
+    {
       id: 'fix-broken-code', title: 'Find and fix what is broken', category: 'Code review', use: 'Any AI coding tool',
       summary: 'A careful debugging prompt that asks for the cause of each bug before the fix.',
       tags: ['debug', 'fix', 'error', 'bug'],

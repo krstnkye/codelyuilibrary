@@ -134,10 +134,22 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   ok(await p.locator('.cx-fw').evaluate(el=>{const p=el.getBoundingClientRect();return [...el.children].every(c=>{const r=c.getBoundingClientRect();return r.left>=p.left-1&&r.right<=p.right+1;});}),'framework support cards fit at 360px');
   await p.setViewportSize({width:1200,height:800});
   await p.goto(base+'#prompts');await p.waitForTimeout(400);
-  ok(await p.locator('[data-list] .cx-card').count()===40,'40 reviewed prompts render');
+  ok(await p.locator('[data-list] .cx-card').count()===42,'42 reviewed prompts render');
   await p.fill('#cx-pr-q','Shopify');await p.waitForTimeout(150);
   ok(await p.locator('[data-list] .cx-card').count()===1&&await p.isVisible('text=Plan a Shopify theme section'),'prompt search finds the new platform option');
+  await p.goto(base+'#prompts/focused-website-change');await p.waitForTimeout(250);
+  ok(await p.locator('[data-project-context] option').count()===3,'prompt composer lists the two real saved creative projects plus no-context');
+  await p.selectOption('[data-project-context]',{index:1});
+  ok((await p.textContent('[data-out]')).includes('Project context'),'portable instruction includes selected project context');
+  await p.click('[data-mode="comprehensive"]');
+  ok((await p.textContent('[data-out]')).includes(': hero'),'comprehensive output includes the selected project page structure');
+  const promptDownloadPromise=p.waitForEvent('download');await p.click('[data-download]');const promptDownload=await promptDownloadPromise;
+  const promptDownloadPath=await promptDownload.path();const promptMarkdown=fs.readFileSync(promptDownloadPath,'utf8');
+  ok(promptDownload.suggestedFilename()==='focused-website-change-codely-instruction.md'&&promptMarkdown.includes('## Acceptance checks'),'portable Markdown downloads with complete implementation guidance');
+  await p.goto(base+'#prompts/continue-unfinished-project');await p.waitForTimeout(200);
+  ok(await p.isVisible('h1:has-text("Continue an unfinished development project")'),'continuation brief works without hosted AI');
   await p.goto(base+'#component/sign-in-card');await p.waitForTimeout(1200);
+  ok(await p.isVisible('a:has-text("Implementation brief")'),'component detail links to a contextual implementation brief');
   // add to new project through menu
   await p.click('[data-proj]');await p.click('.cx-menu button:has-text("New project")');
   await p.fill('#cx-prompt-in','Launch site');await p.click('.cx-dialog-f .btn.pri');await p.waitForTimeout(300);

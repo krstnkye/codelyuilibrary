@@ -37,6 +37,52 @@
     return out;
   }
 
+  function clean(value, max) {
+    return String(value == null ? '' : value).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max || 180);
+  }
+
+  function projectLines(project, mode) {
+    if (!project || typeof project !== 'object') return [];
+    var creator = project.settings && project.settings.creator || {}, design = project.designSystem || {}, colors = design.colors || {}, fonts = design.fonts || {}, lines = [];
+    if (clean(project.name, 100)) lines.push('- Project: ' + clean(project.name, 100));
+    if (clean(project.type, 40)) lines.push('- Type: ' + clean(project.type, 40));
+    if (clean(creator.objective, 240)) lines.push('- Objective: ' + clean(creator.objective, 240));
+    if (clean(design.direction, 80)) lines.push('- Design direction: ' + clean(design.direction, 80));
+    var palette = ['primary', 'secondary', 'background', 'surface', 'text'].filter(function (key) { return /^#[0-9a-f]{6}$/i.test(colors[key] || ''); }).map(function (key) { return key + ' ' + colors[key].toUpperCase(); });
+    if (palette.length) lines.push('- Verified palette: ' + palette.join(', '));
+    var type = ['heading', 'body'].filter(function (key) { return clean(fonts[key], 60); }).map(function (key) { return key + ' ' + clean(fonts[key], 60); });
+    if (type.length) lines.push('- Typography: ' + type.join(', '));
+    var pages = Array.isArray(project.pages) ? project.pages.slice(0, 12) : [];
+    if (mode === 'comprehensive' && pages.length) pages.forEach(function (page) {
+      var kinds = (Array.isArray(page.blocks) ? page.blocks : []).slice(0, 20).map(function (block) { return clean(block && block.kind, 40); }).filter(Boolean);
+      lines.push('- ' + clean(page.name || page.id || 'Page', 80) + ': ' + (kinds.length ? kinds.join(', ') : 'no sections recorded'));
+    });
+    else if (pages.length) lines.push('- Structure: ' + pages.length + ' page' + (pages.length === 1 ? '' : 's'));
+    return lines;
+  }
+
+  function componentLines(component) {
+    if (!component || typeof component !== 'object') return [];
+    var lines = [], id = clean(component.id, 100), name = clean(component.name || component.title, 100), category = clean(component.category, 80);
+    if (name || id) lines.push('- Component: ' + (name || id) + (id && name ? ' (`' + id + '`)' : ''));
+    if (category) lines.push('- Category: ' + category);
+    var deps = Array.isArray(component.dependencies) ? component.dependencies.slice(0, 12).map(function (v) { return clean(v && typeof v === 'object' ? v.name : v, 80); }).filter(Boolean) : [];
+    if (deps.length) lines.push('- Declared dependencies: ' + deps.join(', '));
+    return lines;
+  }
+
+  /* Builds portable Markdown from an approved prompt plus allowlisted, bounded project context. */
+  function compose(p, values, options) {
+    options = options || {};
+    var mode = options.mode === 'comprehensive' ? 'comprehensive' : 'concise', filled = fill(p, values);
+    var context = projectLines(options.project, mode).concat(componentLines(options.component));
+    var out = ['# ' + clean(p.title || 'Codely implementation brief', 120), '', '> Portable manual instruction for ' + clean(p.use || 'a compatible coding tool', 100) + '. Review the generated code before applying it.'];
+    if (context.length) out = out.concat(['', '## Project context', ''].concat(context));
+    out = out.concat(['', '## Instructions', '', filled.text, '', '## Acceptance checks', '', '- Preserve existing working content and behavior unless the instructions explicitly change them.', '- Verify keyboard use, responsive behavior at 360px, and a reduced-motion alternative.', '- List changed files, dependencies, setup steps, and anything that still requires manual configuration.', '- Do not claim authentication, database, payment, form submission, AI, or platform integration unless it is actually implemented and tested.']);
+    if (mode === 'comprehensive') out.push('- Explain how the result follows the supplied design direction, palette, typography, and page structure.');
+    return { text: out.join('\n'), mode: mode, missing: filled.missing, unknown: filled.unknown };
+  }
+
   /* Checks the prompt registry; returns a list of problems (used by lint and knowledge sync). */
   function validate(list, componentIds) {
     var errors = [], seen = {};
@@ -54,5 +100,5 @@
     return errors;
   }
 
-  return { fill: fill, parseValues: parseValues, validate: validate, keysOf: keysOf, MAX_VALUE: MAX_VALUE };
+  return { fill: fill, compose: compose, parseValues: parseValues, validate: validate, keysOf: keysOf, MAX_VALUE: MAX_VALUE };
 });
