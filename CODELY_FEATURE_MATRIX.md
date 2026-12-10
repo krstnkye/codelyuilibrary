@@ -2,7 +2,7 @@
 
 This is the shared implementation-status view. Product direction remains in `CODELY_MASTER_PLAN.md`; evidence and ownership live in the linked coordination files. Status means actual repository behavior, not planned capability.
 
-Updated: 2026-12-10
+Updated: 2026-12-11
 
 | Capability | Status | Current evidence | Owner / next dependency |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Updated: 2026-12-10
 | Canonical project configuration | Functional on Agent 01 branch | Schema v1 now covers pages, layouts, blocks, design systems, assets, dependencies, forms and funnels; additive local migration | Agent 01; contract in `docs/PLATFORM_ENGINE_CONTRACTS.md` |
 | Account project persistence | Ready on Agent 01 branch | Tenant isolation, atomic storage, CSRF, optimistic revisions, restore/archive | Agent 01; Agent 02 integration pending authorized merge |
 | Cross-device project sync | Not user-facing | Frontend remains on `codely-ws-v1`; no migration or sync UX | Agent 02 defines UX against Agent 01 project API |
-| Website and funnel creator | Functional on Agent 02 branch | Three website kits, two funnel kits, canonical page/section editing, design directions, gradients, motion, responsive sandbox previews, local save/reopen and bounded exports | Agent 02; cloud sync and source export remain contract dependencies |
+| Website and funnel creator | Functional on Agent 02 branch | Three website kits, two funnel kits, canonical page/section editing, design directions, gradients, motion, responsive sandbox previews, unsaved-work recovery, local save/reopen and bounded exports | Agent 02; cloud sync and source export remain contract dependencies |
 | Project Time Machine | Engine functional, creator UI partial | Scoped proposals, accept/reject, undo/redo, snapshots, server named revisions, restore, duplicate and conflict detection; creator exposes local undo and revision restore | Agent 01 engine; Agent 02 account-sync/conflict UX |
 | Unified resource registry | Partial | Component, prompt and product registries exist separately | Agent 01 defines shared contract before Agent 02 consumers |
 | Smart Block contract | Functional foundation | Versioned schema, typed properties, variants, dependencies, approved renderers and four working examples | Agent 01 contract; Agent 02 production visual definitions |

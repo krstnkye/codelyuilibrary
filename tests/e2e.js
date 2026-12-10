@@ -84,6 +84,8 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);
   }
+  await p.goto(base+'#about');await p.waitForTimeout(250);
+  ok(await p.isVisible('text=Kristine Danan')&&await p.isVisible('text=Socials by Tine')&&await p.isVisible('text=Built by a creator, for creators.'),'about page presents the approved founder story');
   await p.goto(base+'#create');await p.waitForTimeout(500);
   ok(await p.isVisible('h1:has-text("What are you creating?")')&&await p.locator('[data-creative-kit]').count()===5,'creator opens with five complete kits');
   await p.click('[data-creative-kit="signal-saas"] [data-choose-kit]');
@@ -91,6 +93,12 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.click('[data-create-project]');await p.waitForSelector('[data-creative-editor]');
   ok(await p.locator('[data-page]').count()===3&&await p.locator('[data-section]').count()>=5,'website kit opens as an editable multi-page project');
   await p.fill('[data-content="title"]','Northstar makes product decisions visible');await p.locator('[data-content="title"]').blur();await p.waitForTimeout(200);
+  await p.reload();await p.waitForSelector('[data-recovery-banner]');await p.click('[data-section]:has-text("hero")');
+  ok((await p.inputValue('[data-content="title"]'))==='Northstar makes product decisions visible','unsaved creator work recovers after refresh');
+  ok((await p.locator('[data-recovery-banner]').evaluate(el=>getComputedStyle(el).backgroundColor))!=='rgba(0, 0, 0, 0)','recovery notice remains visually distinct');
+  await p.click('[data-discard-recovery]');await p.click('[data-section]:has-text("hero")');
+  ok((await p.inputValue('[data-content="title"]')).includes('turns scattered product work'),'recovered work can be discarded without changing the saved project');
+  await p.fill('[data-content="title"]','Northstar makes product decisions visible');await p.locator('[data-content="title"]').blur();
   await p.selectOption('#cr-direction','futurist');await p.selectOption('#cr-insert-kind','faq');await p.click('[data-insert]');
   await p.fill('#cr-gradient-angle','118');await p.locator('#cr-gradient-angle').blur();await p.selectOption('#cr-motion','reveal');
   await p.click('[data-dev="mobile"]');await p.click('[data-creator-save]');await p.waitForTimeout(200);
@@ -99,7 +107,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   const creativeUrl=p.url();await p.goto(base+'#home');await p.goto(creativeUrl);await p.waitForSelector('[data-creative-editor]');
   await p.click('[data-section]:has-text("hero")');
   ok((await p.inputValue('[data-content="title"]'))==='Northstar makes product decisions visible','saved website reopens with edited content');
-  await p.click('[data-export]');const downloadPromise=p.waitForEvent('download');await p.click('[data-export-all]');const download=await downloadPromise;
+  await p.click('[data-export]');ok(await p.isVisible('text=requires compiler-ready Smart Blocks'),'export dialog explains the current source-export dependency');const downloadPromise=p.waitForEvent('download');await p.click('[data-export-all]');const download=await downloadPromise;
   ok((await download.suggestedFilename()).endsWith('.zip'),'supported project package downloads as a real ZIP');
   await p.click('[data-history]');ok(await p.locator('[data-revision]').count()>=1,'creative project history lists saved revisions');
   await p.click('[data-revision] [data-restore-revision]');await p.waitForTimeout(200);await p.click('[data-section]:has-text("hero")');
@@ -202,7 +210,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.goto(base+'#learn');await p.waitForTimeout(400);ok(await p.locator('[data-list] a').count()===11,'11 lessons');
   await p.goto(base+'#learn/accessible-forms');await p.waitForTimeout(600);ok(await p.isVisible('text=Try it in the Playground'),'lesson renders with try-it');
   await p.goto(base+'#pricing');await p.waitForTimeout(300);ok(await p.isVisible('text=Free while Codely grows'),'pricing');
-  await p.goto(base+'#about');await p.waitForTimeout(300);ok(await p.isVisible('h1:has-text("About Codely")'),'about');
+  await p.goto(base+'#about');await p.waitForTimeout(300);ok(await p.isVisible('h1:has-text("Built by a creator, for creators.")'),'about');
   // Dec 9 additions: Tailwind tab, editor colouring, skip link, legacy previews sandboxed
   await p.goto(base+'#component/plus-icon-faq');await p.waitForTimeout(800);
   ok(await p.locator('[data-f="tailwind"]').count()===1,'Tailwind tab on a component with a Tailwind version');

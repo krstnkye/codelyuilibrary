@@ -2,7 +2,7 @@
 
 This is the live multi-agent checkpoint. Historical expansion results remain in `docs/SESSION_PROGRESS.md`; AI detail remains in `docs/AI_AGENT_PLAN.md`; platform-core detail remains in `docs/PLATFORM_CORE_CHECKPOINT.md`.
 
-Updated: 2026-12-10
+Updated: 2026-12-11
 
 ## Git state
 
@@ -24,6 +24,7 @@ Updated: 2026-12-10
 | Universal platform engine slice | `codex/codely-platform-core` / `1c96a36` | Project migration/state, Smart Blocks, compatibility, HTML/Blueprint compiler, funnels/forms and independent export proof | Lint 170/809; 76 tests; repository check; complete browser suite |
 | Universal engine integration contracts | `codex/codely-platform-core` / `72dfd82` | Stable project, Smart Block, compatibility, state, compiler, funnel/form and duplication contracts | Documentation references and whitespace checked against the validated implementation |
 | Agent 01 + Agent 02 combined tree | `feature/codely-creative-experience` merge checkpoint | Canonical fonts, creative kits/editor, platform engines, approved resources and compiler coexist without parallel contracts | Lint 179/809; 86 tests; repository check; complete browser suite |
+| Creator readiness and founder story | `feature/codely-creative-experience` after Agent 01 tip `5522ed0` | Unsaved project recovery with discard, honest compiler dependency messaging, connected creative-tool label, and approved Kristine Danan / Socials by Tine About content | Lint 181/809; 89 tests; repository check; full browser suite |
 
 ## Current blockers and decisions
 
@@ -34,7 +35,7 @@ Updated: 2026-12-10
 
 ## Next coordinated batch
 
-1. Run the combined lint, unit/server, repository and browser matrix after this branch integration.
-2. Connect approved Smart Block records and canonical compiler exports to the creator without changing their contracts.
-3. Define and implement the explicit local-to-account sync/conflict UX documented in `CODELY_INTEGRATION_CONTRACTS.md`.
+1. Connect approved Smart Block records and canonical compiler exports to the creator without changing their contracts.
+2. Define and implement the explicit local-to-account sync/conflict UX documented in `CODELY_INTEGRATION_CONTRACTS.md`.
+3. Consume Agent 01's Quality Engine in the creator after its contract is committed; do not recreate the unfinished engine.
 4. Review and authorize mainline integration without overwriting either worktree.

@@ -1,6 +1,6 @@
 # Codely multi-agent handoff
 
-Updated: 2026-12-10
+Updated: 2026-12-11
 
 ## Agent 01 to Agent 02
 
@@ -46,6 +46,13 @@ Agent 01 review requests:
 - `npm test`: 86/86 pass.
 - `npm run check`: registry, runtime, ecosystem, server and Knowledge Core checks pass; 947 approved resources indexed.
 - `npm run e2e`: full application, creator, responsive, sandbox and standalone compiler browser checks pass.
+
+## Agent 02 continuation checkpoint
+
+- Creator mutations now write bounded local recovery snapshots through the existing `codely-ws-v1` workspace; refresh restores them visibly, explicit Save clears them, and Discard returns to the saved project.
+- The About page uses only approved founder information for Kristine Danan / Socials by Tine and states Codely's mission, vision, values and promise.
+- Source/Blueprint remains disabled in the creator because current kit sections still use `resourceId: null`; the UI now names this Smart Block dependency accurately.
+- Agent 01's Quality Engine remains owned by Agent 01 and was not recreated. Agent 02's next integration point is its committed browser contract, followed by production Smart Block IDs and canonical compiler export.
 
 ## Authorized integration checklist
 

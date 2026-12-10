@@ -2,14 +2,14 @@
 
 This registry prevents simultaneous incompatible work. Claim a batch before editing; completed batches move to `CODELY_PROGRESS.md`.
 
-Updated: 2026-12-10
+Updated: 2026-12-11
 
 ## Active agents
 
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
 | Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | Milestone 3 batch 3: deterministic project Quality Engine and acceptance workflow | Active; adding pure validation contracts without frontend changes |
-| Agent 02 — Principal Creative Product Engineer | `feature/codely-creative-experience` / `C:\\Users\\Kristine\\.codex\\worktrees\\agent02\\codelyuilibrary` | Creator recovery, About completion and contextual creator guidance | Active; frontend-only readiness batch after integrating Agent 01 tip `5522ed0` |
+| Agent 02 — Principal Creative Product Engineer | `feature/codely-creative-experience` / `C:\\Users\\Kristine\\.codex\\worktrees\\agent02\\codelyuilibrary` | Creator recovery, About completion and contextual creator guidance | Completed and validated after Agent 01 tip `5522ed0`; awaiting authorized integration |
 
 ## Shared-file ownership
 
