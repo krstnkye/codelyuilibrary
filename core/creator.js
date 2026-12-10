@@ -1,0 +1,105 @@
+/* Codely — canonical creative project operations.
+   Pure and deterministic: the platform view owns persistence and the existing sandbox owns execution. */
+(function (root, factory) {
+  var m = factory(
+    typeof module === 'object' && module.exports ? require('./project.js') : root.CodelyProject,
+    typeof module === 'object' && module.exports ? require('../content/creative-kits.js') : root.CodelyCreativeKits
+  );
+  if (typeof module === 'object' && module.exports) module.exports = m;
+  else root.CodelyCreator = m;
+})(typeof self !== 'undefined' ? self : this, function (Project, Kits) {
+  'use strict';
+
+  var DIRECTIONS = {
+    'modern-saas': { name: 'Modern SaaS', colors: { background: '#0D1011', surface: '#171C1E', text: '#F5F5F0', muted: '#9AA4A7', primary: '#B9F36B', secondary: '#77BDFB' }, typography: { heading: 'Space Grotesk', body: 'Inter', code: 'JetBrains Mono' }, spacing: 'comfortable', radius: 14, shadow: 'soft', motion: 'precise' },
+    'luxury-editorial': { name: 'Luxury editorial', colors: { background: '#E8E3D8', surface: '#F7F4ED', text: '#171816', muted: '#66665F', primary: '#282D24', secondary: '#9B6B4A' }, typography: { heading: 'Space Grotesk', body: 'Inter', code: 'JetBrains Mono' }, spacing: 'spacious', radius: 2, shadow: 'none', motion: 'editorial' },
+    minimalist: { name: 'Minimalist', colors: { background: '#F5F5F0', surface: '#FFFFFF', text: '#151719', muted: '#666B6D', primary: '#151719', secondary: '#C6C9C4' }, typography: { heading: 'Inter', body: 'Inter', code: 'JetBrains Mono' }, spacing: 'spacious', radius: 0, shadow: 'none', motion: 'gentle' },
+    futurist: { name: 'Futuristic 2050', colors: { background: '#090B10', surface: '#141723', text: '#F1F3FF', muted: '#9097B3', primary: '#B9F36B', secondary: '#9A7CFF' }, typography: { heading: 'Space Grotesk', body: 'Inter', code: 'JetBrains Mono' }, spacing: 'comfortable', radius: 18, shadow: 'glow', motion: 'cinematic' },
+    organic: { name: 'Organic', colors: { background: '#F3F0E6', surface: '#FEFCF5', text: '#1D2521', muted: '#69716C', primary: '#2E5B48', secondary: '#E0A64B' }, typography: { heading: 'Space Grotesk', body: 'Inter', code: 'JetBrains Mono' }, spacing: 'comfortable', radius: 10, shadow: 'soft', motion: 'gentle' },
+    'creative-experimental': { name: 'Creative experimental', colors: { background: '#F2EFE7', surface: '#FFFFFF', text: '#161616', muted: '#69645C', primary: '#6C4BFF', secondary: '#F05D3A' }, typography: { heading: 'Space Grotesk', body: 'Inter', code: 'JetBrains Mono' }, spacing: 'spacious', radius: 22, shadow: 'strong', motion: 'playful' }
+  };
+  var BLOCKS = {
+    hero: { title: 'A clear headline for the work', body: 'Explain the value in plain language.', primaryAction: 'Get started' },
+    features: { title: 'What makes this useful', items: ['A focused benefit', 'A practical capability', 'A clear outcome'] },
+    services: { title: 'How we can help', items: ['Strategy', 'Design', 'Implementation'] },
+    pricing: { title: 'Choose the right fit', items: ['Starter — configure details', 'Team — configure details'], note: 'Add verified pricing before publishing.' },
+    faq: { title: 'Common questions', items: ['What is included?', 'How does the process work?', 'What happens next?'] },
+    cta: { title: 'Ready for the next step?', body: 'Give people one clear action.', primaryAction: 'Continue' },
+    footer: { brand: 'Your brand', note: 'Add legal and contact details before publishing.' },
+    'lead-form': { title: 'Tell us about your project', fields: ['Name', 'Email', 'Message'], action: 'Continue', submissionMode: 'integration-required' }
+  };
+
+  function clone(value) { return Project.copy(value); }
+  function interpolate(value, vars) {
+    if (typeof value === 'string') return value.replace(/\{\{business\}\}/g, vars.businessName).replace(/\{\{objective\}\}/g, vars.objective);
+    if (Array.isArray(value)) return value.map(function (item) { return interpolate(item, vars); });
+    if (value && typeof value === 'object') { var out = {}; Object.keys(value).forEach(function (key) { out[key] = interpolate(value[key], vars); }); return out; }
+    return value;
+  }
+  function blockFrom(def, index) {
+    return { id: def.kind.replace(/[^A-Za-z0-9_-]/g, '-') + '-' + (index + 1), resourceId: null, kind: def.kind, content: clone(def.content || {}), customization: clone(def.customization || {}), responsive: { hideOn: [] }, motion: { preset: 'none', duration: 300, delay: 0, easing: 'ease-out' }, dependencies: [] };
+  }
+  function createFromKit(id, answers) {
+    var kit = Kits.byId(id); if (!kit) throw new Error('Creative kit not found.');
+    answers = answers || {};
+    var vars = { businessName: String(answers.businessName || 'Your studio').trim() || 'Your studio', objective: String(answers.objective || 'Help the right people understand the work and take a clear next step.').trim() };
+    var pages = kit.pages.map(function (source) {
+      return { id: source.id, name: source.name, slug: source.slug, settings: clone(source.settings || {}), blocks: source.blocks.map(blockFrom) };
+    });
+    var project = { name: String(answers.name || vars.businessName + ' — ' + kit.name).trim(), description: kit.summary, type: kit.projectType, visibility: 'private', pages: pages, designSystem: clone(kit.designSystem), assets: [], dependencies: [], settings: { creator: { kitId: kit.id, kitName: kit.name, artDirection: kit.artDirection, objective: vars.objective, businessName: vars.businessName, mode: 'beginner' }, forms: { status: 'not-connected' }, export: { contract: 'project-config-v1', source: 'unavailable', blueprint: 'unavailable' } } };
+    project = interpolate(project, vars);
+    return Project.normalize(project);
+  }
+  function page(project, pageId) { var found = project.pages.filter(function (item) { return item.id === pageId; })[0]; if (!found) throw new Error('Page not found.'); return found; }
+  function withProject(project, fn) { var next = clone(project); fn(next); return Project.normalize(next); }
+  function uniqueId(records, prefix) { var n = 1, id = prefix + '-' + n; while (records.some(function (item) { return item.id === id; })) { n++; id = prefix + '-' + n; } return id; }
+  function insertBlock(project, pageId, kind, index) {
+    if (!BLOCKS[kind]) throw new Error('Unsupported section type.');
+    return withProject(project, function (next) { var p = page(next, pageId), id = uniqueId(p.blocks, kind); var b = { id: id, resourceId: null, kind: kind, content: clone(BLOCKS[kind]), customization: {}, responsive: { hideOn: [] }, motion: { preset: 'none', duration: 300, delay: 0, easing: 'ease-out' }, dependencies: [] }; p.blocks.splice(index == null ? p.blocks.length : Math.max(0, Math.min(p.blocks.length, index)), 0, b); });
+  }
+  function removeBlock(project, pageId, blockId) { return withProject(project, function (next) { var p = page(next, pageId); if (p.blocks.length <= 1) throw new Error('A page needs at least one section.'); var i = p.blocks.findIndex(function (b) { return b.id === blockId; }); if (i < 0) throw new Error('Section not found.'); p.blocks.splice(i, 1); }); }
+  function duplicateBlock(project, pageId, blockId) { return withProject(project, function (next) { var p = page(next, pageId), i = p.blocks.findIndex(function (b) { return b.id === blockId; }); if (i < 0) throw new Error('Section not found.'); var copy = clone(p.blocks[i]); copy.id = uniqueId(p.blocks, copy.kind); p.blocks.splice(i + 1, 0, copy); }); }
+  function moveBlock(project, pageId, blockId, direction) { return withProject(project, function (next) { var p = page(next, pageId), i = p.blocks.findIndex(function (b) { return b.id === blockId; }), j = i + (direction < 0 ? -1 : 1); if (i < 0) throw new Error('Section not found.'); if (j < 0 || j >= p.blocks.length) return; var b = p.blocks[i]; p.blocks[i] = p.blocks[j]; p.blocks[j] = b; }); }
+  function merge(target, patch) { Object.keys(patch || {}).forEach(function (key) { if (patch[key] && typeof patch[key] === 'object' && !Array.isArray(patch[key])) target[key] = merge(target[key] && typeof target[key] === 'object' ? target[key] : {}, patch[key]); else target[key] = patch[key]; }); return target; }
+  function updateBlock(project, pageId, blockId, changes) { return withProject(project, function (next) { var b = page(next, pageId).blocks.filter(function (item) { return item.id === blockId; })[0]; if (!b) throw new Error('Section not found.'); ['content', 'customization', 'responsive', 'motion'].forEach(function (key) { if (changes && changes[key]) merge(b[key], clone(changes[key])); }); }); }
+  function applyDirection(project, directionId) {
+    var direction = DIRECTIONS[directionId]; if (!direction) throw new Error('Design direction not found.');
+    var before = clone(project.designSystem), next = withProject(project, function (copy) { copy.designSystem = merge({ direction: directionId }, clone(direction)); });
+    return { project: next, before: before };
+  }
+  function restoreDirection(project, designSystem) { return withProject(project, function (next) { next.designSystem = clone(designSystem); }); }
+
+  function esc(value) { return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function list(items, cls) { return '<ul class="' + (cls || 'items') + '">' + (items || []).map(function (item, i) { return '<li><span>' + String(i + 1).padStart(2, '0') + '</span>' + esc(item) + '</li>'; }).join('') + '</ul>'; }
+  function action(content) { return content.primaryAction ? '<a class="action" href="#next">' + esc(content.primaryAction) + '<span aria-hidden="true">↗</span></a>' : ''; }
+  function renderBlock(block) {
+    var c = block.content || {}, kind = block.kind, inside = '';
+    if (kind === 'navigation') inside = '<nav aria-label="Primary"><strong>' + esc(c.brand) + '</strong><div>' + (c.links || []).map(function (x) { return '<a href="#">' + esc(x) + '</a>'; }).join('') + '</div><a class="nav-action" href="#next">' + esc(c.action || 'Contact') + '</a></nav>';
+    else if (kind === 'hero') inside = '<div class="measure"><p class="eyebrow">' + esc(c.eyebrow || 'Introduction') + '</p><h1>' + esc(c.title) + '</h1><p class="lede">' + esc(c.body) + '</p>' + action(c) + '</div><div class="hero-art" aria-hidden="true"><span>' + esc(c.visual || 'PROJECT / 01') + '</span><i></i><b></b></div>';
+    else if (kind === 'lead-form' || kind === 'contact') inside = '<div><p class="eyebrow">' + esc(c.eyebrow || 'Details') + '</p><h2>' + esc(c.title) + '</h2><p>' + esc(c.body || 'Complete the fields below.') + '</p></div><form aria-label="' + esc(c.title || 'Project details') + '">' + (c.fields || []).map(function (field) { return '<label>' + esc(field) + '<input disabled aria-describedby="form-note" placeholder="Connect a form provider"></label>'; }).join('') + '<button type="button" disabled>' + esc(c.action || 'Integration required') + '</button><small id="form-note">Preview only — no information is stored or submitted.</small></form>';
+    else if (kind === 'confirmation') inside = '<div class="measure"><p class="eyebrow">Not submitted</p><h1>' + esc(c.title) + '</h1><p class="lede">' + esc(c.body) + '</p>' + (c.action ? '<a class="action" href="#">' + esc(c.action) + '</a>' : '') + '</div>';
+    else if (kind === 'footer') inside = '<footer><strong>' + esc(c.brand) + '</strong><p>' + esc(c.note || 'Built with Codely.') + '</p><span>© ' + new Date().getFullYear() + '</span></footer>';
+    else if (kind === 'progress') inside = '<div class="progress"><span>' + esc(c.label) + '</span><b>' + esc(c.current) + ' / ' + esc(c.total) + '</b><i style="--progress:' + Math.round((+c.current || 1) / (+c.total || 1) * 100) + '%"></i></div>';
+    else inside = '<div class="section-head"><p class="eyebrow">' + esc(c.eyebrow || kind.replace(/-/g, ' ')) + '</p><h2>' + esc(c.title || 'Section title') + '</h2><p>' + esc(c.body || c.note || '') + '</p>' + action(c) + '</div>' + list(c.items || [], kind === 'project-index' || kind === 'gallery' ? 'index-list' : 'items');
+    return '<section class="block block-' + esc(kind) + ' motion-' + esc((block.motion || {}).preset || 'none') + '" data-block="' + esc(block.id) + '">' + inside + '</section>';
+  }
+  function render(project, pageId) {
+    project = Project.normalize(project); var p = page(project, pageId || project.pages[0].id), ds = project.designSystem || {}, colors = ds.colors || {}, typo = ds.typography || {};
+    var hero = p.blocks.filter(function (b) { return b.kind === 'hero'; })[0], bg = hero && hero.customization && hero.customization.background, gradient = bg && bg.type === 'gradient' ? 'linear-gradient(' + (+bg.angle || 135) + 'deg,' + (bg.from || colors.background) + ',' + (bg.to || colors.surface) + ')' : (colors.background || '#111315');
+    var css = ':root{--bg:' + (colors.background || '#111315') + ';--surface:' + (colors.surface || '#1B1E21') + ';--text:' + (colors.text || '#F5F5F0') + ';--muted:' + (colors.muted || '#A7A39B') + ';--primary:' + (colors.primary || '#B9F36B') + ';--secondary:' + (colors.secondary || '#A78BFA') + ';--radius:' + (+ds.radius || 0) + 'px;--hero-bg:' + gradient + ';--heading:' + (typo.heading || 'Inter') + ';--body:' + (typo.body || 'Inter') + '}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--body),system-ui,sans-serif}.site{overflow:hidden}.block{padding:clamp(3.5rem,8vw,8rem) clamp(1.25rem,6vw,7rem);border-bottom:1px solid color-mix(in srgb,var(--text) 13%,transparent)}.block-navigation{padding:1.1rem clamp(1.25rem,6vw,7rem)}nav,footer{display:flex;align-items:center;justify-content:space-between;gap:2rem}nav div{display:flex;gap:1.25rem}a{color:inherit;text-decoration:none}nav a:not(.nav-action){color:var(--muted)}.nav-action,.action{display:inline-flex;gap:.8rem;align-items:center;background:var(--primary);color:var(--bg);padding:.8rem 1rem;border-radius:999px;font-weight:750}.block-hero{min-height:76vh;background:var(--hero-bg);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);align-items:center;gap:clamp(2rem,8vw,8rem)}h1,h2{font-family:var(--heading),system-ui,sans-serif;line-height:.98;letter-spacing:-.045em;margin:.2em 0}h1{font-size:clamp(3rem,7.5vw,7.8rem);max-width:11ch}h2{font-size:clamp(2.2rem,4.8vw,5rem);max-width:13ch}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font:700 .72rem/1 var(--body);color:var(--primary)}.lede{font-size:clamp(1.05rem,1.8vw,1.35rem);max-width:55ch;color:var(--muted);margin:1.5rem 0 2rem}.hero-art{aspect-ratio:4/5;border:1px solid color-mix(in srgb,var(--text) 28%,transparent);border-radius:var(--radius);position:relative;display:grid;place-items:center;background:color-mix(in srgb,var(--surface) 84%,transparent);overflow:hidden}.hero-art span{font:700 .75rem/1 monospace;letter-spacing:.16em;position:absolute;top:1.2rem;left:1.2rem}.hero-art i{width:62%;aspect-ratio:1;border-radius:50%;background:var(--secondary);filter:blur(1px);box-shadow:0 0 80px color-mix(in srgb,var(--secondary) 60%,transparent)}.hero-art b{position:absolute;width:82%;height:1px;background:var(--primary);transform:rotate(-24deg)}.block:not(.block-hero):not(.block-navigation):not(.block-footer):not(.block-progress){display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(2rem,8vw,8rem)}.items,.index-list{list-style:none;padding:0;margin:0;border-top:1px solid color-mix(in srgb,var(--text) 20%,transparent)}.items li,.index-list li{display:flex;gap:1.25rem;padding:1.15rem 0;border-bottom:1px solid color-mix(in srgb,var(--text) 20%,transparent);font-size:1.05rem}.index-list li{font:600 clamp(1.3rem,2.5vw,2.5rem)/1.15 var(--heading)}li span{font:.7rem monospace;color:var(--primary)}.block-contact form,.block-lead-form form{display:grid;gap:1rem}.block label{display:grid;gap:.35rem;color:var(--muted);font-size:.8rem}.block input{border:1px solid color-mix(in srgb,var(--text) 22%,transparent);background:var(--surface);color:var(--text);padding:.9rem;border-radius:max(4px,var(--radius))}.block button{padding:.9rem;border:0;border-radius:999px}.block small{color:var(--muted)}.block-footer{padding-top:2rem;padding-bottom:2rem}.block-footer footer p{color:var(--muted)}.block-progress{padding-top:1.2rem;padding-bottom:1.2rem}.progress{display:grid;grid-template-columns:1fr auto;gap:.75rem}.progress i{grid-column:1/-1;height:2px;background:linear-gradient(90deg,var(--primary) var(--progress),color-mix(in srgb,var(--text) 15%,transparent) 0)}.motion-reveal{opacity:0;transform:translateY(22px);transition:opacity .54s cubic-bezier(.2,.8,.2,1),transform .54s cubic-bezier(.2,.8,.2,1)}.motion-reveal.is-visible{opacity:1;transform:none}@media(max-width:720px){nav div{display:none}.block{padding:3.5rem 1.25rem}.block-hero{grid-template-columns:1fr;min-height:auto}.hero-art{max-height:54vh}.block:not(.block-hero):not(.block-navigation):not(.block-footer):not(.block-progress){grid-template-columns:1fr;gap:2rem}footer{align-items:flex-start;flex-direction:column;gap:.35rem}h1{font-size:clamp(2.7rem,14vw,4.6rem)}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.motion-reveal{opacity:1;transform:none;transition:none!important}}';
+    var js = '(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll(".motion-reveal").forEach(function(el){el.classList.add("is-visible")});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll(".motion-reveal").forEach(function(el){io.observe(el)})})();';
+    return { html: '<main class="site" data-direction="' + esc(ds.direction || 'custom') + '">' + p.blocks.map(renderBlock).join('') + '</main>', css: css, js: js };
+  }
+  function designMarkdown(project) {
+    var d = project.designSystem || {}, c = d.colors || {}, t = d.typography || {};
+    return '# ' + project.name + ' — Design System\n\n## Direction\n\n' + (d.name || d.direction || 'Custom') + '\n\n## Colors\n\n' + Object.keys(c).map(function (key) { return '- `' + key + '`: `' + c[key] + '`'; }).join('\n') + '\n\n## Typography\n\n- Heading: ' + (t.heading || 'inherit') + '\n- Body: ' + (t.body || 'inherit') + '\n- Code: ' + (t.code || 'inherit') + '\n\n## Shape and spacing\n\n- Spacing: ' + (d.spacing || 'comfortable') + '\n- Radius: ' + (+d.radius || 0) + 'px\n- Shadow: ' + (d.shadow || 'none') + '\n- Motion: ' + (d.motion || 'none') + '\n\n## Responsive behavior\n\nSections collapse to one column below 720px. Motion is removed when the visitor prefers reduced motion.\n';
+  }
+  function exportFiles(project) {
+    project = Project.normalize(project);
+    var files = [{ path: 'project.json', content: JSON.stringify(project, null, 2) }, { path: 'design-tokens.json', content: JSON.stringify(project.designSystem, null, 2) }, { path: 'DESIGN.md', content: designMarkdown(project) }];
+    if (project.type === 'funnel') files.push({ path: 'funnel-specification.json', content: JSON.stringify({ name: project.name, pages: project.pages.map(function (p, i) { return { order: i + 1, id: p.id, name: p.name, slug: p.slug, step: p.settings.funnelStep || null, blocks: p.blocks.map(function (b) { return b.kind; }) }; }), forms: project.settings.forms }, null, 2) });
+    return files;
+  }
+
+  return { directions: DIRECTIONS, blockTypes: BLOCKS, createFromKit: createFromKit, insertBlock: insertBlock, removeBlock: removeBlock, duplicateBlock: duplicateBlock, moveBlock: moveBlock, updateBlock: updateBlock, applyDirection: applyDirection, restoreDirection: restoreDirection, render: render, exportFiles: exportFiles, designMarkdown: designMarkdown };
+});

@@ -1,0 +1,101 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const Project = require('../core/project.js');
+const Kits = require('../content/creative-kits.js');
+const Creator = require('../core/creator.js');
+
+function collectContent(project) {
+  return project.pages.map(page => page.blocks.map(block => block.content));
+}
+
+test('creative catalog ships three website kits and two connected funnel kits', function () {
+  assert.equal(Kits.all.length, 5);
+  assert.equal(new Set(Kits.all.map(kit => kit.id)).size, 5);
+  assert.equal(Kits.all.filter(kit => kit.projectType === 'website').length, 3);
+  assert.equal(Kits.all.filter(kit => kit.projectType === 'funnel').length, 2);
+  Kits.all.forEach(function (kit) {
+    assert.ok(kit.name && kit.summary && kit.artDirection);
+    assert.ok(kit.pages.length >= 3, kit.name + ' has a complete multi-page structure');
+  });
+});
+
+test('kit creation returns a canonical project and uses the supplied business context', function () {
+  const project = Creator.createFromKit('signal-saas', {
+    name: 'Northstar launch',
+    businessName: 'Northstar',
+    objective: 'Invite product teams to join the private beta'
+  });
+  const validated = Project.validate(project);
+  assert.equal(validated.ok, true, JSON.stringify(validated.errors));
+  assert.equal(project.name, 'Northstar launch');
+  assert.equal(project.type, 'website');
+  assert.match(JSON.stringify(project.pages), /Northstar/);
+  assert.match(JSON.stringify(project.settings), /private beta/);
+  assert.equal(project.settings.creator.kitId, 'signal-saas');
+});
+
+test('funnel kits expose connected pages and never simulate a submitted form', function () {
+  const project = Creator.createFromKit('field-notes-lead', { businessName: 'Field Notes Studio' });
+  assert.equal(project.type, 'funnel');
+  assert.deepEqual(project.pages.map(page => page.settings.funnelStep), ['landing', 'qualify', 'confirmation']);
+  const form = project.pages.flatMap(page => page.blocks).find(block => block.kind === 'lead-form');
+  assert.ok(form);
+  assert.equal(form.content.submissionMode, 'integration-required');
+  assert.equal(project.settings.forms.status, 'not-connected');
+});
+
+test('visual direction changes preserve content and can be restored', function () {
+  const original = Creator.createFromKit('atelier-architecture', { businessName: 'Tide Atelier' });
+  const content = collectContent(original);
+  const changed = Creator.applyDirection(original, 'futurist');
+  assert.deepEqual(collectContent(changed.project), content);
+  assert.notDeepEqual(changed.project.designSystem, original.designSystem);
+  assert.deepEqual(changed.before, original.designSystem);
+  const restored = Creator.restoreDirection(changed.project, changed.before);
+  assert.deepEqual(restored.designSystem, original.designSystem);
+  assert.deepEqual(collectContent(restored), content);
+});
+
+test('section operations are immutable, canonical and maintain unique ids', function () {
+  const original = Creator.createFromKit('signal-saas', {});
+  const pageId = original.pages[0].id;
+  const inserted = Creator.insertBlock(original, pageId, 'faq');
+  assert.equal(inserted.pages[0].blocks.length, original.pages[0].blocks.length + 1);
+  const added = inserted.pages[0].blocks.at(-1);
+  const duplicated = Creator.duplicateBlock(inserted, pageId, added.id);
+  const ids = duplicated.pages[0].blocks.map(block => block.id);
+  assert.equal(new Set(ids).size, ids.length);
+  const moved = Creator.moveBlock(duplicated, pageId, added.id, -1);
+  assert.notEqual(moved.pages[0].blocks.findIndex(block => block.id === added.id), duplicated.pages[0].blocks.findIndex(block => block.id === added.id));
+  const removed = Creator.removeBlock(moved, pageId, added.id);
+  assert.equal(removed.pages[0].blocks.some(block => block.id === added.id), false);
+  assert.equal(Project.validate(removed).ok, true);
+  assert.notEqual(original, inserted);
+});
+
+test('content, gradient and motion edits update the rendered project', function () {
+  let project = Creator.createFromKit('canvas-portfolio', { businessName: 'Mara Vale' });
+  const page = project.pages[0], hero = page.blocks.find(block => block.kind === 'hero');
+  project = Creator.updateBlock(project, page.id, hero.id, {
+    content: { title: 'Objects, systems, and stories' },
+    customization: { background: { type: 'gradient', angle: 132, from: '#151719', to: '#6C4BFF' } },
+    motion: { preset: 'reveal', duration: 540, easing: 'cubic-bezier(.2,.8,.2,1)' }
+  });
+  const code = Creator.render(project, page.id);
+  assert.match(code.html, /Objects, systems, and stories/);
+  assert.match(code.css, /132deg/);
+  assert.match(code.css, /prefers-reduced-motion/);
+  assert.match(code.js, /IntersectionObserver/);
+});
+
+test('supported exports are real and unsupported source formats are absent', function () {
+  const website = Creator.createFromKit('atelier-architecture', {});
+  const files = Creator.exportFiles(website);
+  assert.deepEqual(files.map(file => file.path), ['project.json', 'design-tokens.json', 'DESIGN.md']);
+  assert.equal(JSON.parse(files[0].content).schemaVersion, 1);
+  assert.match(files[2].content, /Typography/);
+  assert.equal(files.some(file => /index\.html|blueprint/i.test(file.path)), false);
+  const funnel = Creator.createFromKit('field-notes-lead', {});
+  assert.equal(Creator.exportFiles(funnel).at(-1).path, 'funnel-specification.json');
+});
