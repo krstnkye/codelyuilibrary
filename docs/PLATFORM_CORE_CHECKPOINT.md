@@ -1,0 +1,129 @@
+# Codely platform core checkpoint
+
+Updated: 2026-12-10
+Branch: `codex/codely-platform-core`
+Owner: Development Agent 01 (systems engineering)
+
+## Completed infrastructure
+
+- Canonical, versioned project configuration in `core/project.js` with a matching JSON Schema in `schemas/project.schema.json`.
+- Tenant-isolated server persistence in `.data/projects.json` using atomic file replacement. The file remains behind the existing static-file deny rules.
+- Optimistic concurrency through a required `baseRevision`; stale saves return `409 revision_conflict` instead of overwriting newer work.
+- Bounded project history (30 prior revisions), revision restoration, and non-destructive archiving.
+- Authenticated project endpoints using the existing member session and CSRF boundary.
+- Validation for duplicate IDs, size limits, JSON-only configuration fields, and prototype-pollution keys.
+
+The existing frontend still uses `core/store.js` and `codely-ws-v1`. This work deliberately does not switch or migrate the UI while Agent 02 is changing user-facing products. No local project is deleted or overwritten.
+
+## Stable project contract for Agent 02
+
+`core/project.js` is a UMD module. In Node use `require('./core/project.js')`; in the browser, load it before the product modules that need it and use `window.CodelyProject`.
+
+The public project configuration contains:
+
+```text
+schemaVersion: 1
+name, description, type, visibility
+pages[]
+  id, name, slug, settings
+  blocks[]
+    id, resourceId, kind
+    content, customization, responsive, motion
+    dependencies[]
+designSystem
+assets[]
+dependencies[]
+settings
+```
+
+Project `type` is one of `website`, `funnel`, `application`, `design-system`, or `blueprint`. Visibility is `private` or `link`. IDs are stable strings containing letters, numbers, underscores, and hyphens. Product-specific data belongs in the JSON-only `settings` objects until a reviewed schema version adds a first-class field.
+
+Use `CodelyProject.normalize(value)` before sending a project. It returns a clean configuration or throws `ProjectValidationError`. `CodelyProject.validate(value)` returns `{ok, value, errors}` for forms that should not throw.
+
+Server response envelope:
+
+```json
+{
+  "project": {
+    "id": "server-owned UUID",
+    "revision": 1,
+    "archived": false,
+    "createdAt": "ISO timestamp",
+    "updatedAt": "ISO timestamp",
+    "project": { "schemaVersion": 1 }
+  }
+}
+```
+
+Ownership is derived from the authenticated session. Clients must never send or trust an `ownerId`.
+
+## Available APIs
+
+All routes require a current member session. Every write also requires the same `Origin` and `X-CSRF-Token` used by the existing account API.
+
+| Method | Route | Body / result |
+|---|---|---|
+| `GET` | `/api/projects` | Active project summaries for the signed-in user. Add `?archived=1` to include archived projects. |
+| `POST` | `/api/projects` | `{project}`; creates revision 1. A bare project configuration is also accepted. |
+| `GET` | `/api/projects/:id` | Full current project envelope. Cross-tenant IDs return the same 404 as missing IDs. |
+| `POST` | `/api/projects/:id/save` | `{baseRevision, project, label?}`; checkpoints the old state and saves the next revision. |
+| `GET` | `/api/projects/:id/history` | Revision metadata without duplicating full project bodies. |
+| `POST` | `/api/projects/:id/restore` | `{baseRevision, revision}`; restores an available historical snapshot as a new revision. |
+| `POST` | `/api/projects/:id/archive` | `{baseRevision}`; non-destructive removal from the active list. |
+| `POST` | `/api/projects/:id/unarchive` | `{baseRevision}`; restores an archived project to the active list. |
+
+Important errors:
+
+- `400 invalid_project` — schema or size validation failed; `field` may identify the input.
+- `403 csrf` — reload the session token before retrying.
+- `404` — missing project, unavailable old revision, or a project owned by a different user.
+- `409 revision_conflict` — reload; `currentRevision` reports the server revision.
+- `409 project_archived` — unarchive before saving.
+
+### Integration sequence for Agent 02
+
+1. Keep `codely-ws-v1` as the offline/local source until the user explicitly enables account sync.
+2. Add `core/project.js` to `index.html` in the core-module section.
+3. Map each local project to schema version 1 without changing its existing local ID or versions.
+4. Create the server copy, store its server `id` and `revision` as sync metadata, and continue local autosave.
+5. Send `baseRevision` on every remote save. On `revision_conflict`, show a choice to reload or duplicate; never silently overwrite.
+6. Imports remain additive. Archiving requires the existing confirmation-dialog convention.
+
+## Files modified
+
+- `core/project.js`
+- `schemas/project.schema.json`
+- `server/project-store.js`
+- `server/projects.js`
+- `server/auth.js`
+- `serve.js`
+- `tests/projects.test.js`
+- `tests/server.test.js`
+- `CODELY_ARCHITECTURE.md`
+- `docs/PLATFORM_CORE_CHECKPOINT.md`
+
+## Test results
+
+- `npm run lint`: passing (158 JavaScript files and 809 recipes).
+- `npm test`: passing (70 unit and server tests).
+- `npm run check`: passing (Factory, runtime, ecosystem, development-server security, and Knowledge Core checks).
+- `npm run e2e`: passing (all existing authenticated app, account/admin, project, AI, theme, responsive, accessibility-navigation, and sandbox browser checks).
+
+## Known limitations
+
+- This is a single-node JSON persistence adapter, suitable for the current server. Horizontal deployment needs a transactional database implementation behind the same contract.
+- The frontend is not yet connected, so this adds no cloud-sync claim to the UI.
+- Revision history is bounded to 30 prior states; asset binaries should eventually move to object storage and remain referenced by ID.
+- Block composition constraints and export adapters will build on this schema in later platform-core slices.
+
+## Tasks currently owned
+
+- Agent 01: server project persistence, project schema, security boundary, revision contract, backend tests.
+- Agent 02: product UI, local-to-account sync UX, block editing experiences, visual design. Agent 02 should not edit `.data/projects.json` directly.
+
+## Next development priorities
+
+1. Add an additive local-to-account sync adapter using this API after Agent 02 confirms the UI integration point.
+2. Define and validate the shared resource and Smart Block records referenced by `resourceId`.
+3. Add export adapters that consume the canonical project configuration and prove deterministic HTML/CSS/JS and Blueprint output.
+4. Move the persistence adapter to a migration-capable database before multi-instance hosting or team collaboration.

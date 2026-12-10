@@ -57,7 +57,11 @@ The Remix workspace changes the actual exported HTML/CSS, stores up to 50 local 
 
 ## Persistence
 
-Current user state is local browser storage: favorites, recent history, brand settings, Explorer filters, preferences, and remixes. This is intentionally local-first. Accounts, cross-device sync, collaboration, protected remote Factory access, and durable AI history require an approved backend and data-retention policy.
+The current product UI remains local-first: favorites, recent history, brand settings, Explorer filters, preferences, remixes, and the existing workspace stay in browser storage.
+
+The platform-core branch adds a server-side project foundation without silently migrating that local data: `core/project.js` defines schema version 1, `server/project-store.js` persists tenant-isolated records with atomic writes and bounded revision history, and `server/projects.js` exposes authenticated project APIs with CSRF validation and optimistic concurrency. Archived projects are retained; stale clients cannot overwrite a newer revision. See `docs/PLATFORM_CORE_CHECKPOINT.md` for the contract and Agent 02 integration sequence.
+
+Cross-device sync is not a user-facing capability until the local workspace is explicitly connected to these APIs. Collaboration, shared editing, protected remote Factory access, and durable AI history still require approved retention policies and, before horizontal deployment, a transactional database adapter.
 
 ## Scale path
 
