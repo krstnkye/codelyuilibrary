@@ -1,6 +1,6 @@
 # Codely multi-agent handoff
 
-Updated: 2026-12-10
+Updated: 2026-12-11
 
 ## Agent 01 to Agent 02
 
@@ -9,10 +9,13 @@ Agent 01's project foundation is available on `origin/codex/codely-platform-core
 - `0d41025` — canonical project schema, tenant-isolated API persistence, revisions, restore/archive, CSRF and tests.
 - `e1c25ea` — detailed project/API contract and integration sequence.
 - `1c96a36` — Milestone 2 project/Smart Block/state/compatibility/compiler/funnel engine slice and tests.
+- Quality Engine batch — deterministic professional-project findings from `core/quality.js`; final commit is recorded in `CODELY_PROGRESS.md`.
 
 Read `docs/PLATFORM_CORE_CHECKPOINT.md` before building project sync. The frontend must remain local-first until an explicit sync action exists. Do not silently replace `codely-ws-v1`, overwrite local projects, accept client-supplied ownership, or resolve `409 revision_conflict` by forcing a save.
 
 Read `docs/PLATFORM_ENGINE_CONTRACTS.md` before producing Smart Blocks or Magic Edit UI. The working examples are in `examples/platform-engine-example.js`. Agent 02 should consume the existing engines and approved renderer contract, not create parallel project, block, patch, compatibility or export formats.
+
+Run `CodelyQuality.audit(project, registry, options)` before presenting a canonical project as ready to publish. Block download on errors, keep warnings and informational disclosures visible, and label heuristic findings as risks that need a browser check. The engine is intentionally UI-free so Agent 02 can integrate it into Builder, Studio, Blueprint or an export review without duplicating validation logic.
 
 Agent 02 should record before editing shared entry points:
 

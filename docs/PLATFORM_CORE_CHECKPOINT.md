@@ -139,3 +139,10 @@ Important errors:
 2. Define and validate the shared resource and Smart Block records referenced by `resourceId`.
 3. Add export adapters that consume the canonical project configuration and prove deterministic HTML/CSS/JS and Blueprint output.
 4. Move the persistence adapter to a migration-capable database before multi-instance hosting or team collaboration.
+
+## 2026-12-11 product-readiness continuation
+
+- Added `core/quality.js` as the shared deterministic pre-export gate for canonical website and funnel projects.
+- Repaired the reference website and funnel so every exported page has exactly one level-one heading.
+- Added regression coverage for missing export files, broken internal links, missing form labels, heading failures, likely mobile overflow and unsupported complete-project adapters.
+- Exact continuation: Agent 02 should consume this report contract in the canonical project export review. Agent 01 should next reconcile the generated runtime catalog unless Agent 02 publishes a higher-priority backend dependency.

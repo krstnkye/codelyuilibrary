@@ -2,13 +2,13 @@
 
 This registry prevents simultaneous incompatible work. Claim a batch before editing; completed batches move to `CODELY_PROGRESS.md`.
 
-Updated: 2026-12-10
+Updated: 2026-12-11
 
 ## Active agents
 
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
-| Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | Milestone 3 batch 3: deterministic project Quality Engine and acceptance workflow | Active; admin dropdown hotfix completed, resuming the preserved Quality Engine draft |
+| Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | Product-readiness review and deterministic Project Quality Engine | Finalizing validated implementation and integration contracts |
 | Agent 02 — Principal Creative Product Engineer | Not published in the visible remote | Creative frontend and user-facing products | Active per owner; exact branch and batch must be recorded by Agent 02 |
 
 ## Shared-file ownership

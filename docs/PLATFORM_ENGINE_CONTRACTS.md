@@ -16,8 +16,9 @@ When Agent 02 integrates these engines, load them in the core-module section in 
 4. `core/project-state.js`
 5. Existing `core/brand.js` and `core/zip.js`
 6. `core/project-compiler.js`
+7. `core/quality.js`
 
-The modules expose `CodelyProject`, `CodelySmartBlock`, `CodelyCompatibility`, `CodelyProjectState`, and `CodelyProjectCompiler`. Node tests use the same files through `require()`.
+The modules expose `CodelyProject`, `CodelySmartBlock`, `CodelyCompatibility`, `CodelyProjectState`, `CodelyProjectCompiler`, and `CodelyQuality`. Node tests use the same files through `require()`.
 
 ## Universal Project Engine
 
@@ -103,3 +104,17 @@ The copy receives a new server ID and revision 1. Cross-tenant IDs still return 
 `tests/platform-engines.test.js` and the browser suite prove the requested offline path: create a website, attach a design system, compose Smart Blocks, patch text/colour/gradient/motion, accept and undo/redo edits, save/reopen/restore/duplicate revisions, preview through the sandbox contract, export standalone source and Blueprint ZIP, serve the output independently, and validate a three-page funnel.
 
 The exported form browser test confirms no POST occurs and no success is simulated without hosted infrastructure.
+
+## Project Quality Engine
+
+Authority: `core/quality.js`.
+
+`audit(project, registry, options)` returns `{ok, project, findings, counts}`. It validates the canonical project, runs the Compatibility Engine, compiles when no compiled package is supplied, and checks the complete export. Findings contain `severity`, `code`, `certainty`, `scope`, `message`, and `recommendation`.
+
+- `certainty: "measured"` means the engine found the issue directly in configuration or generated source.
+- `certainty: "heuristic"` means source suggests a risk that needs a rendered browser check.
+- `ok` is false only when at least one error exists; informational disclosures such as display-only forms remain visible without blocking export.
+
+Current deterministic checks cover supported project adapters, compatibility, required export files, compiler verification, internal and JavaScript links, exactly one `h1` per exported page, heading-level skips, accessible form labels, declared token contrast, reduced-motion CSS and likely 360px overflow. Complete-project adapters other than standalone HTML are rejected until implemented and verified.
+
+Agent 02 should run this contract before exposing the final download action. The UI may group or filter findings, but must preserve codes, severity and certainty.
