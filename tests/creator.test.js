@@ -84,6 +84,8 @@ test('content, gradient and motion edits update the rendered project', function 
   });
   const code = Creator.render(project, page.id);
   assert.match(code.html, /Objects, systems, and stories/);
+  assert.ok(code.html.indexOf('<h1>') < code.html.indexOf('class="eyebrow"'), 'context label follows the primary heading instead of becoming a generic kicker');
+  assert.doesNotMatch(code.html, /↗/, 'actions use the established SVG icon language instead of a Unicode glyph');
   assert.match(code.css, /132deg/);
   assert.match(code.css, /prefers-reduced-motion/);
   assert.match(code.js, /IntersectionObserver/);
@@ -98,4 +100,15 @@ test('supported exports are real and unsupported source formats are absent', fun
   assert.equal(files.some(file => /index\.html|blueprint/i.test(file.path)), false);
   const funnel = Creator.createFromKit('field-notes-lead', {});
   assert.equal(Creator.exportFiles(funnel).at(-1).path, 'funnel-specification.json');
+});
+
+test('preview rendering rejects unsafe imported design tokens', function () {
+  const project = Creator.createFromKit('signal-saas', { businessName: 'Safe Studio' });
+  project.designSystem.colors.background = 'red;}body{display:none}/*';
+  project.designSystem.typography.heading = 'Inter;display:none';
+  const rendered = Creator.render(project, project.pages[0].id);
+  assert.doesNotMatch(rendered.css, /red;}body/);
+  assert.doesNotMatch(rendered.css, /Inter;display/);
+  assert.match(rendered.css, /--bg:#111315/);
+  assert.match(rendered.css, /--heading:Inter/);
 });

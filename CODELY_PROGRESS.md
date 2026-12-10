@@ -8,7 +8,7 @@ Updated: 2026-12-10
 
 - `origin/main`: `e677e7b` — admin account search and 20-row pagination.
 - `origin/codex/codely-platform-core`: `977c6ee` — platform foundation and coordination checkpoint.
-- Agent 02 worktree branch: `feature/codely-creative-experience`, based on `977c6ee`; current implementation through `81b3070` before final evidence commit.
+- Agent 02 worktree branch: `feature/codely-creative-experience`, based on `977c6ee`; workflow evidence is committed through `43e1393` with the final rendering hardening batch ready to integrate.
 
 ## Validated batches
 
@@ -20,6 +20,7 @@ Updated: 2026-12-10
 | Multi-agent coordination baseline | `codex/codely-platform-core` / `ab36038` | Feature matrix, ownership, contract index, progress and handoff records | Git state inspected; documentation links and whitespace checked |
 | Canonical creative kits | `feature/codely-creative-experience` / `8fb8817` | Three distinct website kits, two connected funnel kits, immutable section operations, deterministic sandbox renderer and bounded exports | 7 creator-domain tests; full unit suite |
 | Unified creative workspace | `feature/codely-creative-experience` / `81b3070` | Guided creation, page/section management, content/design/gradient/motion editing, responsive preview, undo, local save/reopen, revision restore and honest export UI | Full browser suite; dark/midnight/light; 360px; opaque-origin sandbox |
+| Creative workflow evidence and rendering hardening | `feature/codely-creative-experience` / `43e1393` plus final polish | Website and funnel journeys, real ZIP export, safe imported design tokens, refined preview hierarchy and responsive evidence | Lint; 78 tests; repository check; full browser suite |
 
 ## Current blockers and decisions
 

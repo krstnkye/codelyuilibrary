@@ -109,7 +109,7 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   await p.evaluate(()=>document.documentElement.setAttribute('data-theme','dark'));if(reviewDir)await p.screenshot({path:path.join(reviewDir,'desktop.png'),fullPage:true});
   await p.setViewportSize({width:360,height:800});await p.waitForTimeout(200);
   ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'creative editor fits at 360px without page overflow');
-  if(reviewDir){await p.locator('.cr-canvas').scrollIntoViewIfNeeded();await p.waitForTimeout(600);await p.evaluate(()=>{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();scrollTo(0,0)});await p.waitForTimeout(200);await p.screenshot({path:path.join(reviewDir,'mobile.png'),fullPage:true});}
+  if(reviewDir){await p.locator('.cr-canvas').scrollIntoViewIfNeeded();await p.waitForTimeout(600);await p.evaluate(()=>{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();const skip=document.querySelector('.skip-link');if(skip)skip.style.setProperty('display','none','important');const s=document.createElement('style');s.id='review-static';s.textContent='.top,.cr-editor-top{position:static!important}.sb{position:absolute!important}.skip-link{display:none!important}';document.head.appendChild(s)});await p.screenshot({path:path.join(reviewDir,'mobile.png'),fullPage:true});await p.evaluate(()=>document.querySelector('#review-static').remove());}
   await p.setViewportSize({width:1200,height:800});
   await p.goto(base+'#home');await p.waitForTimeout(300);
   ok(await p.locator('.cx-fw-card').count()===10,'framework support renders 10 visual cards');

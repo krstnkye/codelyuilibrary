@@ -76,6 +76,7 @@
     CX.setMeta(state.draft.name + ' — Creator', 'Edit a canonical Codely website or funnel project.');
     root.innerHTML = editorShell(state, record, selected);
     var stage = CX.stage({ getCode: function () { return Creator.render(state.draft, state.pageId); }, layout: 'full', title: 'Preview of ' + state.draft.name, height: 620, device: state.device || 'fit' });
+    stage.frame.removeAttribute('loading');
     U.$('[data-stage]', root).appendChild(stage); stage.refresh();
     function redraw() { renderEditor(root, record); }
     function change(fn) { mutate(state, fn); redraw(); }
