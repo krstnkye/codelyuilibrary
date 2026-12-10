@@ -52,6 +52,7 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   ok(await ap.isVisible('text=new-paid@example.com')&&await ap.isVisible('text=Waiting for first sign-in'),'created member appears in the account list');
   ok(await ap.locator('[data-rows] .cx-auth-actionset').first().evaluate(el=>el.scrollWidth<=el.clientWidth),'admin account actions fit without overlap');
   ok(await ap.locator('[data-rows] .cx-auth-actionset .btn').evaluateAll(btns=>btns.every(el=>el.scrollWidth<=el.clientWidth)),'admin account action labels stay inside their buttons');
+  ok(await ap.locator('[data-rows] .cx-auth-renew').first().evaluate(el=>{const a=el.children[0].getBoundingClientRect(),b=el.children[1].getBoundingClientRect();return a.right<=b.left;}),'renewal selector and button do not overlap');
   for(const theme of ['dark','midnight','light']){
     await ap.evaluate(t=>document.documentElement.setAttribute('data-theme',t),theme);
     ok(await ap.locator('[data-rows] .cx-auth-actionset').first().isVisible(),'admin account actions remain visible in '+theme+' theme');
