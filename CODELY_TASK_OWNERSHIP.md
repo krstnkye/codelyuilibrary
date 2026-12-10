@@ -1,0 +1,37 @@
+# Codely task ownership
+
+This registry prevents simultaneous incompatible work. Claim a batch before editing; completed batches move to `CODELY_PROGRESS.md`.
+
+Updated: 2026-12-10
+
+## Active agents
+
+| Agent | Branch / worktree | Current batch | State |
+|---|---|---|---|
+| Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | Canonical project schema, persistence, security and integration contract | Implemented and pushed; awaiting authorized integration |
+| Agent 02 — Principal Creative Product Engineer | Not published in the visible remote | Creative frontend and user-facing products | Active per owner; exact branch and batch must be recorded by Agent 02 |
+
+## Shared-file ownership
+
+| Area | Default owner | Coordination rule |
+|---|---|---|
+| `server/`, authentication, API security, persistence adapters | Agent 01 | Agent 02 submits an interface requirement before backend changes |
+| `schemas/`, project/resource/Smart Block contracts | Agent 01 | Agent 02 reviews consumer needs; no parallel schema |
+| `core/project.js`, future server project adapters | Agent 01 | Versioned changes only; backward-compatible migration required |
+| `platform/`, user-facing product views, `platform.css` | Agent 02 | Agent 01 changes only for a documented security/integration requirement |
+| Component and page visual implementation | Agent 02 | Factory gates and registry invariants remain mandatory |
+| `index.html`, `app.js`, `lab.js`, routing and global script order | Batch owner must be explicitly recorded | These are shared entry points; never edit concurrently |
+| `core/store.js`, `core/convert.js`, `core/sandbox.js` | Explicit per-batch claim | Shared local data/export/rendering boundaries; review both agents' callers |
+| `package.json`, lockfiles, deployment config | Agent 01 | Agent 02 requests dependencies; no dependency added without repository need |
+| `CODELY_ARCHITECTURE.md` and coordination records | Agent 01 maintains structure; both contribute evidence | Resolve facts from code/tests, not competing plans |
+| `CODELY_MASTER_PLAN.md` | Product owner / authorized integration | Do not rewrite the roadmap independently |
+
+## Current locks
+
+- Agent 01 owns the unmerged changes in `serve.js`, `server/auth.js`, `server/project-store.js`, `server/projects.js`, `core/project.js`, and `schemas/project.schema.json` through branch commit `0d41025`.
+- Agent 01 owns this coordination-document batch until its commit is pushed.
+- No Agent 02 file lock is visible yet. Absence of a visible lock is not permission to overwrite Agent 02's work; fetch and inspect before every batch.
+
+## Dependency request format
+
+An agent requesting shared infrastructure records: workflow, caller, route or module, input, output, permissions, expected errors, scale limit, and acceptance test. The providing agent records the versioned contract in `CODELY_INTEGRATION_CONTRACTS.md` before the consumer invents a substitute.
