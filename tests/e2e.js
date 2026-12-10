@@ -10,6 +10,8 @@ delete process.env.ANTHROPIC_API_KEY;
 /* The app is only served to signed-in members: use a throwaway account store with one member. */
 const fs = require('fs'), os = require('os');
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-e2e-'));
+const reviewDir = process.env.CODELY_CAPTURE_REVIEW ? path.join(__dirname, '..', '.impeccable', 'review') : null;
+if (reviewDir) fs.mkdirSync(reviewDir, { recursive: true });
 process.env.CODELY_DATA_DIR = dataDir;
 const { server } = require(path.join(__dirname, '..', 'serve.js'));
 const { createStore, createAccount } = require(path.join(__dirname, '..', 'server', 'auth.js'));
@@ -80,6 +82,35 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);
   }
+  await p.goto(base+'#create');await p.waitForTimeout(500);
+  ok(await p.isVisible('h1:has-text("What are you creating?")')&&await p.locator('[data-creative-kit]').count()===5,'creator opens with five complete kits');
+  await p.click('[data-creative-kit="signal-saas"] [data-choose-kit]');
+  await p.fill('#cr-project-name','Northstar launch');await p.fill('#cr-business','Northstar');await p.fill('#cr-objective','Invite product teams to join the private beta');
+  await p.click('[data-create-project]');await p.waitForSelector('[data-creative-editor]');
+  ok(await p.locator('[data-page]').count()===3&&await p.locator('[data-section]').count()>=5,'website kit opens as an editable multi-page project');
+  await p.fill('[data-content="title"]','Northstar makes product decisions visible');await p.locator('[data-content="title"]').blur();await p.waitForTimeout(200);
+  await p.selectOption('#cr-direction','futurist');await p.selectOption('#cr-insert-kind','faq');await p.click('[data-insert]');
+  await p.fill('#cr-gradient-angle','118');await p.locator('#cr-gradient-angle').blur();await p.selectOption('#cr-motion','reveal');
+  await p.click('[data-dev="mobile"]');await p.click('[data-creator-save]');await p.waitForTimeout(200);
+  let creative=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects);
+  ok(creative.length===1&&creative[0].project.pages[0].blocks.some(b=>b.kind==='faq'),'website edits save to the canonical local project');
+  const creativeUrl=p.url();await p.goto(base+'#home');await p.goto(creativeUrl);await p.waitForSelector('[data-creative-editor]');
+  await p.click('[data-section]:has-text("hero")');
+  ok((await p.inputValue('[data-content="title"]'))==='Northstar makes product decisions visible','saved website reopens with edited content');
+  await p.click('[data-export]');const downloadPromise=p.waitForEvent('download');await p.click('[data-export-all]');const download=await downloadPromise;
+  ok((await download.suggestedFilename()).endsWith('.zip'),'supported project package downloads as a real ZIP');
+  await p.click('[data-history]');ok(await p.locator('[data-revision]').count()>=1,'creative project history lists saved revisions');
+  await p.click('[data-revision] [data-restore-revision]');await p.waitForTimeout(200);await p.click('[data-section]:has-text("hero")');
+  ok((await p.inputValue('[data-content="title"]')).includes('turns scattered product work'),'a saved creative revision can be restored');
+  await p.goto(base+'#create');await p.click('[data-creative-kit="field-notes-lead"] [data-choose-kit]');await p.fill('#cr-business','Field Notes Studio');await p.click('[data-create-project]');await p.waitForSelector('[data-funnel-map]');
+  ok(await p.locator('[data-funnel-step]').count()===3&&await p.isVisible('text=Form integration not connected'),'funnel kit opens with a transparent connected flow');
+  ok((await p.locator('.cr-canvas iframe').getAttribute('sandbox'))==='allow-scripts','creative previews keep the opaque-origin sandbox boundary');
+  for(const theme of ['dark','midnight','light']){await p.evaluate(t=>document.documentElement.setAttribute('data-theme',t),theme);ok(await p.locator('[data-creative-editor]').isVisible(),'creative editor remains usable in '+theme+' theme');}
+  await p.evaluate(()=>document.documentElement.setAttribute('data-theme','dark'));if(reviewDir)await p.screenshot({path:path.join(reviewDir,'desktop.png'),fullPage:true});
+  await p.setViewportSize({width:360,height:800});await p.waitForTimeout(200);
+  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'creative editor fits at 360px without page overflow');
+  if(reviewDir){await p.locator('.cr-canvas').scrollIntoViewIfNeeded();await p.waitForTimeout(600);await p.evaluate(()=>{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();scrollTo(0,0)});await p.waitForTimeout(200);await p.screenshot({path:path.join(reviewDir,'mobile.png'),fullPage:true});}
+  await p.setViewportSize({width:1200,height:800});
   await p.goto(base+'#home');await p.waitForTimeout(300);
   ok(await p.locator('.cx-fw-card').count()===10,'framework support renders 10 visual cards');
   ok(await p.locator('.cx-fw-visual,.cx-fw-logo').count()===10,'every framework support card has a visual mark');

@@ -20,7 +20,20 @@ Agent 02 should record before editing shared entry points:
 
 ## Agent 02 to Agent 01
 
-No branch-specific handoff is visible in Git yet. Agent 01 will not infer or duplicate Agent 02's active frontend work. Once Agent 02 publishes a handoff, Agent 01 should review its dependencies before starting the next shared contract.
+Agent 02's isolated branch is `feature/codely-creative-experience`, based on Agent 01 checkpoint `977c6ee`.
+
+- `8fb8817` — five original canonical project kits, tested editor operations, deterministic renderer, and bounded export files.
+- `81b3070` — guided website/funnel creation and unified editor using `CodelyProject` and the existing local workspace adapter.
+- Shared entry-point change is limited to script loading in `index.html`; `app.js`, `lab.js`, `core/store.js`, `core/convert.js`, `core/sandbox.js`, server files and schemas are untouched.
+- New visual sections intentionally use `resourceId: null`; they are canonical blocks but are not presented as approved Smart Blocks.
+- Website source, Blueprint, cloud sync, hosted AI edits and form submission are explicitly unavailable until their contracts exist.
+
+Agent 01 review requests:
+
+1. Confirm the local sync metadata shape and publish the project API client boundary.
+2. Publish the Smart Block/resource record so kit sections can receive stable resource IDs.
+3. Publish the canonical export manifest and deterministic project source adapter.
+4. Publish the form integration contract before any preview form is enabled.
 
 ## Authorized integration checklist
 
