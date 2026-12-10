@@ -36,7 +36,7 @@ function createProjects(options) {
         const input = await body(req, res); if (input === undefined) return;
         return json(res, 201, { project: store.create(user.id, input.project || input) });
       }
-      const match = /^\/api\/projects\/([0-9a-f-]{36})(?:\/(save|history|restore|duplicate|archive|unarchive))?$/.exec(url);
+      const match = /^\/api\/projects\/([0-9a-f-]{36})(?:\/(save|history|restore|duplicate|archive|unarchive|brain))?$/.exec(url);
       if (!match) return missing(res);
       const id = match[1], action = match[2] || '';
       if (!action) {
@@ -46,6 +46,16 @@ function createProjects(options) {
       if (action === 'history') {
         if (!method(req, res, 'GET')) return;
         const history = store.history(user.id, id); return history ? json(res, 200, { revisions: history }) : missing(res);
+      }
+      if (action === 'brain') {
+        if (req.method === 'GET') {
+          const project = store.get(user.id, id);
+          return project ? json(res, 200, { revision: project.revision, brain: project.brain, summary: project.brainSummary }) : missing(res);
+        }
+        if (req.method !== 'POST' && req.method !== 'DELETE') return json(res, 405, { error: 'Use GET, POST or DELETE.' });
+        const input = await body(req, res); if (input === undefined) return;
+        const result = req.method === 'DELETE' ? store.clearBrain(user.id, id, input.baseRevision) : store.updateBrain(user.id, id, input.baseRevision, input.brain);
+        return result ? json(res, 200, { project: result }) : missing(res);
       }
       if (!method(req, res, 'POST')) return;
       const input = await body(req, res); if (input === undefined) return;

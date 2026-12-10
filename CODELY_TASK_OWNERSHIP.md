@@ -8,8 +8,8 @@ Updated: 2026-12-10
 
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
-| Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | Milestone 3 batch 2: tenant-safe Project Brain context and authorized AI handoff | Active; preserving canonical project revision and ownership contracts |
-| Agent 02 — Principal Creative Product Engineer | `feature/codely-creative-experience` / `C:\\Users\\Kristine\\.codex\\worktrees\\agent02\\codelyuilibrary` | Canonical website/funnel kits and unified local-first editor | Creative batch complete; Agent 01 tip `3a51900` merged and combined validation passed |
+| Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | Milestone 3 batch 3: deterministic project Quality Engine and acceptance workflow | Active; adding pure validation contracts without frontend changes |
+| Agent 02 — Principal Creative Product Engineer | `feature/codely-creative-experience` / `C:\\Users\\Kristine\\.codex\\worktrees\\agent02\\codelyuilibrary` | Creator recovery, About completion and contextual creator guidance | Active; frontend-only readiness batch after integrating Agent 01 tip `5522ed0` |
 
 ## Shared-file ownership
 
@@ -28,6 +28,7 @@ Updated: 2026-12-10
 
 ## Current locks
 
+- Agent 01 owns Batch 3 changes in the additive Quality Engine, platform-engine tests and matching contracts. Canonical schemas and frontend entry points are not included.
 - Agent 01 owns Batch 2 changes in the canonical project schema, project API/store, AI request context, Project Brain tests and matching contracts. No user-facing view or global style is included.
 - Agent 01 owns this batch's additive resource registry and the matching changes in `server/knowledge/`, `server/ai/`, knowledge-sync tooling/tests, schemas, integration records and verified schema-only corrections in `codely2050/src/experiences-concepts-2.js`. No frontend entry point is included.
 - Agent 01 owns the unmerged changes in `serve.js`, `server/auth.js`, `server/project-store.js`, `server/projects.js`, `core/project.js`, and `schemas/project.schema.json` through branch commit `0d41025`.
@@ -37,7 +38,7 @@ Updated: 2026-12-10
 
 ## Agent 02 active batch locks
 
-- Owned frontend files for this batch: new `content/creative-kits.js`, new `core/creator.js`, new `platform/creator.js`, `platform.css`, `tests/creator.test.js`, and the creator workflow additions in `tests/e2e.js`.
+- Owned frontend files for this batch: `platform/creator.js`, `platform/studio.js`, `platform.css`, and focused creator/About additions in `tests/e2e.js`.
 - Shared entry-point claim: `index.html` script order only, to load Agent 01's `core/project.js` plus the new creator modules. Agent 02 will not change `app.js`, `lab.js`, routing internals, `core/store.js`, `core/convert.js`, or `core/sandbox.js` in this batch.
 - Persistence ruling: canonical creator projects remain local-first inside the existing `codely-ws-v1` store through `CX.store.setting`; no existing local project is migrated, replaced, or deleted. Account sync remains an explicit future action using Agent 01's API.
 - Export ruling: this batch exports only validated project configuration, design tokens, DESIGN.md, and funnel specification. Website source and Blueprint exports remain unavailable until Agent 01 publishes the canonical export manifest contract.

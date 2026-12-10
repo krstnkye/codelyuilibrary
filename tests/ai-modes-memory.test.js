@@ -60,6 +60,15 @@ test('memory notes and the open component reach the system prompt, bounded', asy
   assert.equal(bad.context.component, '');
 });
 
+test('authorized Project Brain context reaches the model as bounded private data', async function () {
+  const r = recorder();
+  await Agent.chat(r.adapter, k, { messages: [{ role: 'user', content: 'suggest a hero' }], projectBrain: { revision: 7, text: 'AUTHORIZED PRIVATE PROJECT CONTEXT:\nBrand: Northstar\nAudience: founders' } }, function () {});
+  assert.ok(r.seen[0].system.includes('Brand: Northstar'));
+  assert.ok(r.seen[0].system.includes('private user data'));
+  const checked = Agent.checkInput({ messages: [{ role: 'user', content: 'hi' }], projectBrain: { revision: 1, text: 'x'.repeat(9000) } });
+  assert.ok(checked.projectBrain.text.length <= 8001);
+});
+
 function fakeStorage() { const m = {}; return { getItem: function (key) { return key in m ? m[key] : null; }, setItem: function (key, v) { m[key] = String(v); } }; }
 
 test('memory: add, edit, delete, clear, switch off; persists', function () {

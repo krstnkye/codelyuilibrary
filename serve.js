@@ -117,10 +117,17 @@ async function handleAI(req, res) {
 
 /* Ask Codely AI chat. Streams Server-Sent Events: {"t":"delta","text"} ... then {"t":"done"} or {"t":"error","error"}.
    Errors found before streaming starts are sent as normal JSON with an HTTP error status. */
-async function handleChat(req, res) {
+async function handleChat(req, res, member) {
   const body = await readAIBody(req, res);
   if (body === undefined) return;
   if (!body || typeof body !== 'object') return json(res, 400, { error: 'Expected {messages, context}.' });
+  delete body.projectBrain;
+  if (body.projectId != null) {
+    if (typeof body.projectId !== 'string' || !/^[0-9a-f-]{36}$/.test(body.projectId)) return json(res, 400, { error: 'projectId must be a project UUID.' });
+    const projectContext = projects.store.projectContext(member.id, body.projectId);
+    if (!projectContext) return json(res, 404, { error: 'Project not found.' });
+    body.projectBrain = projectContext;
+  }
   const ac = new AbortController();
   res.on('close', function () { if (!res.writableEnded) ac.abort(); });
   let started = false;
@@ -173,7 +180,7 @@ function handle(req, res, base) {
   if (url.indexOf('/api/') === 0 && !member) return json(res, 401, { error: 'Sign in first.' });
   if (url === '/api/projects' || url.indexOf('/api/projects/') === 0) { projects.handle(req, res, url, member); return; }
   if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, provider.status()); }
-  if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(e); }); }
+  if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res, member).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(e); }); }
   if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   serveStatic(req, res, base);
