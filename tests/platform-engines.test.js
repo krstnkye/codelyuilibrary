@@ -5,6 +5,7 @@ const Project = require('../core/project.js');
 const State = require('../core/project-state.js');
 const Compatibility = require('../core/compatibility.js');
 const Compiler = require('../core/project-compiler.js');
+const Quality = require('../core/quality.js');
 const Sandbox = require('../core/sandbox.js');
 const { createProjectStore } = require('../server/project-store.js');
 const Example = require('../examples/platform-engine-example.js');
@@ -76,6 +77,26 @@ test('supported three-page funnel has valid navigation and exports every step', 
   assert.match(file(result, 'index.html'), /href="\/offer\/"/); assert.match(file(result, 'offer/index.html'), /href="\/complete\/"/);
   const broken = Project.copy(project); broken.funnel.steps[1].nextStepId = 'landing-step';
   const failure = Compatibility.audit(broken, registry); assert.equal(failure.ok, false); assert.ok(failure.findings.some(function (item) { return item.code === 'funnel_cycle'; }));
+});
+
+test('quality engine gates professional exports with measured and heuristic findings', function () {
+  const registry = Example.registry(), website = Project.normalize(Example.websiteProject()), funnel = Project.normalize(Example.funnelProject());
+  const websiteReport = Quality.audit(website, registry), funnelReport = Quality.audit(funnel, registry);
+  assert.equal(websiteReport.ok, true, JSON.stringify(websiteReport.findings));
+  assert.equal(funnelReport.ok, true, JSON.stringify(funnelReport.findings));
+  assert.ok(websiteReport.findings.some(function (item) { return item.code === 'form_submission_disabled'; }), 'display-only form disclosure remains visible');
+
+  const compiled = Compiler.compile(website, registry), files = compiled.files.map(function (item) { return { path: item.path, content: item.content }; });
+  const page = files.filter(function (item) { return item.path === 'features/index.html'; })[0];
+  page.content = page.content.replace(/<h1>/, '<h2>').replace(/<\/h1>/, '</h2>').replace('</body>', '<input type="text"><a href="/missing/">Missing</a></body>');
+  files.splice(files.findIndex(function (item) { return item.path === 'DEPENDENCIES.md'; }), 1);
+  files.filter(function (item) { return item.path === 'assets/style.css'; })[0].content += '\n.risky{min-width:480px}';
+  const report = Quality.audit(website, registry, { compiled: { files: files } });
+  ['missing_h1', 'missing_form_label', 'broken_internal_link', 'missing_export_file'].forEach(function (code) { assert.ok(report.findings.some(function (item) { return item.code === code && item.certainty === 'measured'; }), code); });
+  assert.ok(report.findings.some(function (item) { return item.code === 'possible_mobile_overflow' && item.certainty === 'heuristic'; }));
+  assert.equal(Quality.audit(website, registry, { platform: 'wordpress' }).findings.some(function (item) { return item.code === 'unsupported_project_adapter'; }), true);
+  const lowContrast = Project.copy(website); lowContrast.designSystem.colors.text = lowContrast.designSystem.colors.background;
+  assert.ok(Quality.audit(lowContrast, registry).findings.some(function (item) { return item.code === 'low_color_contrast' && item.certainty === 'measured'; }));
 });
 
 test('compatibility engine rejects unknown blocks, missing assets, dependency conflicts and unauthorized form endpoints', function () {

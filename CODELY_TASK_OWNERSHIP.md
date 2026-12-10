@@ -8,8 +8,8 @@ Updated: 2026-12-11
 
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
-| Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | Milestone 3 batch 3: deterministic project Quality Engine and acceptance workflow | Active; adding pure validation contracts without frontend changes |
-| Agent 02 — Principal Creative Product Engineer | `feature/codely-creative-experience` / `C:\\Users\\Kristine\\.codex\\worktrees\\agent02\\codelyuilibrary` | Creator recovery, About completion and contextual creator guidance | Completed and validated after Agent 01 tip `5522ed0`; awaiting authorized integration |
+| Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | No active batch after `faac935` | Available; next independent Factory task is the provenance/publication gate unless Agent 02 publishes a higher-priority dependency |
+| Agent 02 — Principal Creative Product Engineer | `feature/codely-creative-experience` / `C:\\Users\\Kristine\\.codex\\worktrees\\agent02\\codelyuilibrary` | Milestone 4.5: project-aware prompt composition and portable prompt export | Active; owns `core/prompts.js`, `platform/prompts.js`, focused prompt tests and corresponding coordination docs for this batch |
 
 ## Shared-file ownership
 
@@ -28,7 +28,8 @@ Updated: 2026-12-11
 
 ## Current locks
 
-- Agent 01 owns Batch 3 changes in the additive Quality Engine, platform-engine tests and matching contracts. Canonical schemas and frontend entry points are not included.
+- Agent 01 completed the generated catalog reconciliation at `faac935`; there is no active catalog file lock. The application entry point and frontend views were not changed.
+- Agent 01 completed the additive Quality Engine, platform-engine tests and matching contracts at `7fdd408`; there is no active Quality Engine file lock.
 - Agent 01 owns Batch 2 changes in the canonical project schema, project API/store, AI request context, Project Brain tests and matching contracts. No user-facing view or global style is included.
 - Agent 01 owns this batch's additive resource registry and the matching changes in `server/knowledge/`, `server/ai/`, knowledge-sync tooling/tests, schemas, integration records and verified schema-only corrections in `codely2050/src/experiences-concepts-2.js`. No frontend entry point is included.
 - Agent 01 owns the unmerged changes in `serve.js`, `server/auth.js`, `server/project-store.js`, `server/projects.js`, `core/project.js`, and `schemas/project.schema.json` through branch commit `0d41025`.

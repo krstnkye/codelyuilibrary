@@ -57,6 +57,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   ok(await ap.isVisible('text=new-paid@example.com')&&await ap.isVisible('text=Waiting for first sign-in'),'created member appears in the account list');
   ok(await ap.locator('[data-rows] .cx-auth-actionset').first().evaluate(el=>el.scrollWidth<=el.clientWidth),'admin account actions fit without overlap');
   ok(await ap.locator('[data-rows] .cx-auth-actionset .btn').evaluateAll(btns=>btns.every(el=>el.scrollWidth<=el.clientWidth)),'admin account action labels stay inside their buttons');
+  ok(await ap.locator('[data-renew-months]').first().evaluate(el=>!el.closest('.csel')&&getComputedStyle(el).display!=='none'),'admin access-period dropdown stays native inside the scrolling table');
   ok(await ap.locator('[data-rows] .cx-auth-renew').first().evaluate(el=>{const a=el.children[0].getBoundingClientRect(),b=el.children[1].getBoundingClientRect();return a.right<=b.left;}),'renewal selector and button do not overlap');
   ok(await ap.locator('[data-rows] tr').count()===20&&await ap.getByText('Page 1 of 2',{exact:true}).isVisible(),'admin accounts are limited to 20 per page');
   await ap.fill('#ad-account-q','new-paid@example.com');await ap.click('[data-account-search] button[type=submit]');

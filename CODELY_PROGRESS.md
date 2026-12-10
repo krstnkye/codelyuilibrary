@@ -6,9 +6,9 @@ Updated: 2026-12-11
 
 ## Git state
 
-- `origin/main`: `e677e7b` — admin account search and 20-row pagination.
-- `origin/codex/codely-platform-core`: `3a51900` — universal engines, approved resources and Project Brain checkpoint.
-- Agent 02 worktree branch: `feature/codely-creative-experience`; creative workflow commits through `3386137`, now integrating the latest Agent 01 branch.
+- `origin/main`: `e527c26` — admin duration dropdown overlap fixed in the primary branch.
+- `origin/codex/codely-platform-core`: `ee21b71` — runtime/Factory reconciliation checkpoint.
+- Agent 02 worktree branch: `feature/codely-creative-experience`; latest validated creator commit `a81040a`, now integrating Agent 01 through `ee21b71`.
 
 ## Validated batches
 
@@ -25,17 +25,23 @@ Updated: 2026-12-11
 | Universal engine integration contracts | `codex/codely-platform-core` / `72dfd82` | Stable project, Smart Block, compatibility, state, compiler, funnel/form and duplication contracts | Documentation references and whitespace checked against the validated implementation |
 | Agent 01 + Agent 02 combined tree | `feature/codely-creative-experience` merge checkpoint | Canonical fonts, creative kits/editor, platform engines, approved resources and compiler coexist without parallel contracts | Lint 179/809; 86 tests; repository check; complete browser suite |
 | Creator readiness and founder story | `feature/codely-creative-experience` after Agent 01 tip `5522ed0` | Unsaved project recovery with discard, honest compiler dependency messaging, connected creative-tool label, and approved Kristine Danan / Socials by Tine About content | Lint 181/809; 89 tests; repository check; full browser suite |
+| Admin access-period dropdown hotfix | `codex/codely-platform-core` / `63e93f2` | Native duration controls inside scrolling admin tables prevent clipped option panels from overlapping adjacent rows and headers | Lint; 81 tests; repository check; full browser suite including three themes and 360px |
+| Product-readiness Quality Engine | `codex/codely-platform-core` / `7fdd408` | Pre-export reports distinguish measured failures from heuristics and catch missing files, broken links, heading/label defects, contrast, motion and overflow risks; official website/funnel examples now pass | Lint 177/809; 82 tests; repository check; complete browser suite; independent multipage export serving |
+| Runtime catalog and Factory reconciliation | `codex/codely-platform-core` / `faac935` | Generated component registry, inventory, metadata index and 57 chunks now cover all 809 recipe records; checks reject source/generated drift; a synthetic 2,000-record build/search budget is enforced | Lint 198/809; 83 tests; repository and server checks; complete browser suite |
 
 ## Current blockers and decisions
 
-- Agent 01's latest foundation is merged and validated in Agent 02's isolated branch; neither branch is merged to `main` by this checkpoint.
-- Agent 02's branch and file locks are recorded in `CODELY_TASK_OWNERSHIP.md`; mainline integration still requires explicit authorization and conflict review.
-- Generated runtime data reports 329 records while the current recipes and Knowledge Core report 809. Treat 809 as the live recipe count and do not claim the generated lazy runtime is synchronized until reconciled.
+- Agent 01's latest foundation is integrated in Agent 02's isolated branch; neither branch is merged to `main` by this checkpoint.
+- Agent 02's branch and Milestone 4.5 file locks are recorded in `CODELY_TASK_OWNERSHIP.md`; mainline integration still requires explicit authorization and conflict review.
+- Generated runtime data is synchronized at 809 recipe records and 57 chunks, but `index.html` still loads recipes eagerly. Do not claim incremental startup until Agent 02 coordinates the entry-point migration.
 - Live-model AI evaluation still needs a configured provider key; demo/simulated results must remain labelled honestly.
+- No Agent 02 branch, current file lock or handoff is visible after fetching all remotes on 2026-12-11, so frontend sync, export and quality-result UI integration cannot be safely completed by Agent 01.
+- The canonical project compiler intentionally supports complete-project standalone HTML/Blueprint only. Component converters do not prove WordPress, GoHighLevel, Systeme.io or framework project compatibility.
+- Hosted form submission and leads remain unavailable pending an approved privacy/retention contract and production persistence.
 
 ## Next coordinated batch
 
-1. Connect approved Smart Block records and canonical compiler exports to the creator without changing their contracts.
-2. Define and implement the explicit local-to-account sync/conflict UX documented in `CODELY_INTEGRATION_CONTRACTS.md`.
-3. Consume Agent 01's Quality Engine in the creator after its contract is committed; do not recreate the unfinished engine.
+1. Optimize the existing prompt workflow with bounded project/component context and concise/comprehensive portable output.
+2. Connect approved Smart Block records, Quality Engine findings and canonical compiler exports to the creator without changing their contracts.
+3. Define and implement the explicit local-to-account sync/conflict UX documented in `CODELY_INTEGRATION_CONTRACTS.md`.
 4. Review and authorize mainline integration without overwriting either worktree.
