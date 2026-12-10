@@ -8,7 +8,7 @@ Updated: 2026-12-10
 
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
-| Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | Milestone 3 batch 1: approved resource registry, relationship-aware Knowledge Core retrieval and read-only AI tools | Active; auditing existing public registries before additive implementation |
+| Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | Milestone 3 batch 2: tenant-safe Project Brain context and authorized AI handoff | Active; preserving canonical project revision and ownership contracts |
 | Agent 02 — Principal Creative Product Engineer | Not published in the visible remote | Creative frontend and user-facing products | Active per owner; exact branch and batch must be recorded by Agent 02 |
 
 ## Shared-file ownership
@@ -28,6 +28,7 @@ Updated: 2026-12-10
 
 ## Current locks
 
+- Agent 01 owns Batch 2 changes in the canonical project schema, project API/store, AI request context, Project Brain tests and matching contracts. No user-facing view or global style is included.
 - Agent 01 owns this batch's additive resource registry and the matching changes in `server/knowledge/`, `server/ai/`, knowledge-sync tooling/tests, schemas, integration records and verified schema-only corrections in `codely2050/src/experiences-concepts-2.js`. No frontend entry point is included.
 - Agent 01 owns the unmerged changes in `serve.js`, `server/auth.js`, `server/project-store.js`, `server/projects.js`, `core/project.js`, and `schemas/project.schema.json` through branch commit `0d41025`.
 - Agent 01 completed the Milestone 2 engine files at `1c96a36` and the matching integration contracts at `72dfd82`; there is no active Milestone 2 code or documentation lock. `index.html`, platform views, global styles and routing remain untouched.
