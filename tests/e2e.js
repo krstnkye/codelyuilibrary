@@ -50,6 +50,15 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   ok(await ap.isVisible('text=Temporary password for new-paid@example.com'),'admin can create a paid member with a chosen access period');
   await ap.click('.cx-dialog-f .btn.pri');await ap.waitForTimeout(300);
   ok(await ap.isVisible('text=new-paid@example.com')&&await ap.isVisible('text=Waiting for first sign-in'),'created member appears in the account list');
+  ok(await ap.locator('[data-rows] .cx-auth-actionset').first().evaluate(el=>el.scrollWidth<=el.clientWidth),'admin account actions fit without overlap');
+  ok(await ap.locator('[data-rows] .cx-auth-actionset .btn').evaluateAll(btns=>btns.every(el=>el.scrollWidth<=el.clientWidth)),'admin account action labels stay inside their buttons');
+  for(const theme of ['dark','midnight','light']){
+    await ap.evaluate(t=>document.documentElement.setAttribute('data-theme',t),theme);
+    ok(await ap.locator('[data-rows] .cx-auth-actionset').first().isVisible(),'admin account actions remain visible in '+theme+' theme');
+  }
+  await ap.setViewportSize({width:360,height:800});
+  ok(await ap.locator('[data-rows] .cx-auth-actionset').first().evaluate(el=>el.scrollWidth<=el.clientWidth),'admin account actions stay grouped at 360px');
+  await ap.setViewportSize({width:1366,height:900});
   await adminContext.close();
   const expired=await createAccount(accountStore,'expired-e2e@example.com','correct horse battery staple','user','Expired E2E');
   accountStore.update(expired.id,{accessExpiresAt:new Date(Date.now()-1000).toISOString()});

@@ -568,7 +568,7 @@ html[data-motion=reduce] .cx-auth-spin,html[data-motion=reduced] .cx-auth-spin{a
 .cx-auth-req{border-color:var(--c-secondary-line)}
 .cx-auth-paid{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;font-size:var(--fs-sm)}
 .cx-auth-paid input{width:16px;height:16px;accent-color:var(--c-primary)}
-.cx-auth-actions{white-space:nowrap}
+.cx-auth-actions{white-space:normal}
 .cx-auth-actions .btn+.btn{margin-left:6px}
 .cx-admin-create{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(520px,1.5fr);gap:var(--sp-8);align-items:start;margin-bottom:var(--sp-4)}
 .cx-admin-create>div>p{margin:4px 0 0;font-size:var(--fs-sm);max-width:48ch}
@@ -579,6 +579,10 @@ html[data-motion=reduce] .cx-auth-spin,html[data-motion=reduced] .cx-auth-spin{a
 .cx-auth-period{width:128px;height:34px;padding:5px 28px 5px 8px;font-variant-numeric:tabular-nums}
 .cx-auth-renew{display:inline-flex;align-items:center;gap:6px}
 .cx-auth-renew+.btn{margin-left:6px}
+.cx-auth-actionset{display:inline-grid;grid-template-columns:minmax(180px,1fr) auto;gap:6px;min-width:260px;vertical-align:middle}
+.cx-auth-actionset .cx-auth-renew{display:grid;grid-template-columns:128px minmax(0,1fr);grid-column:1/-1}
+.cx-auth-actionset .btn,.cx-auth-actionset .cx-auth-renew+.btn{margin:0}
+.cx-auth-actionset .cx-auth-period{width:100%}
 @media (max-width:1500px){.cx-admin-create{grid-template-columns:1fr;gap:var(--sp-4)}.cx-admin-create form{grid-template-columns:repeat(2,minmax(180px,1fr))}.cx-admin-create form .btn[type=submit]{align-self:start}}
 @media (max-width:640px){.cx-admin-create form{grid-template-columns:1fr}.cx-admin-create form .btn[type=submit]{width:100%;margin-top:0}}
 /* sidebar account block */
