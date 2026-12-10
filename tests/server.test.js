@@ -7,7 +7,7 @@ process.env.CODELY_DATA_DIR = tmp;
 process.env.CODELY_AI_PROVIDER = 'none';
 const { server } = require(path.join(__dirname, '..', 'serve.js'));
 const { createStore, createAccount } = require(path.join(__dirname, '..', 'server', 'auth.js'));
-let base, cookie = '', csrf = '';
+let base, cookie = '', csrf = '', savedProjectId = '';
 const rawFetch = global.fetch;
 /* Every request below is made as a signed-in member, except anon() requests. */
 global.fetch = function (url, opts) {
@@ -52,6 +52,7 @@ test('project API validates CSRF and preserves optimistic revisions', async func
   const headers = { 'content-type': 'application/json', origin: base, 'x-csrf-token': csrf };
   let r = await fetch(base + '/api/projects', { method: 'POST', headers: headers, body: JSON.stringify({ project: { name: 'Launch site', pages: [{ id: 'home', name: 'Home', slug: '/', blocks: [] }] } }) });
   assert.equal(r.status, 201); const made = (await r.json()).project;
+  savedProjectId = made.id;
   assert.equal(made.revision, 1); assert.equal(made.project.schemaVersion, 1);
   r = await fetch(base + '/api/projects'); assert.equal(r.status, 200); assert.equal((await r.json()).projects.length, 1);
   const changed = Object.assign({}, made.project, { name: 'Launch site v2' });
@@ -61,6 +62,12 @@ test('project API validates CSRF and preserves optimistic revisions', async func
   assert.equal(r.status, 409); assert.equal((await r.json()).code, 'revision_conflict');
   r = await fetch(base + '/api/projects/' + made.id + '/duplicate', { method: 'POST', headers: headers, body: JSON.stringify({ baseRevision: 2, name: 'Launch site copy' }) });
   assert.equal(r.status, 201); const duplicate = (await r.json()).project; assert.notEqual(duplicate.id, made.id); assert.equal(duplicate.project.name, 'Launch site copy'); assert.equal(duplicate.revision, 1);
+  const brain = { objectives: ['Sell the launch service'], brand: { name: 'Northstar' }, audience: { summary: 'Independent founders' }, selectedResources: [{ key: 'smart-block:codely-hero', purpose: 'Homepage' }] };
+  r = await fetch(base + '/api/projects/' + made.id + '/brain', { method: 'POST', headers: headers, body: JSON.stringify({ baseRevision: 2, brain: brain }) });
+  assert.equal(r.status, 200); assert.equal((await r.json()).project.revision, 3);
+  r = await fetch(base + '/api/projects/' + made.id + '/brain'); assert.equal(r.status, 200); const storedBrain = await r.json(); assert.equal(storedBrain.brain.brand.name, 'Northstar'); assert.equal(storedBrain.summary.configured, true);
+  r = await fetch(base + '/api/projects/' + made.id + '/brain', { method: 'POST', headers: headers, body: JSON.stringify({ baseRevision: 2, brain: brain }) }); assert.equal(r.status, 409);
+  r = await fetch(base + '/api/projects/' + made.id + '/brain', { method: 'DELETE', headers: headers, body: JSON.stringify({ baseRevision: 3 }) }); assert.equal(r.status, 200); assert.equal((await r.json()).project.brainSummary.configured, false);
   r = await fetch(base + '/api/projects', { method: 'POST', headers: { 'content-type': 'application/json', origin: base }, body: '{}' });
   assert.equal(r.status, 403, 'writes require the session CSRF token');
 });
@@ -104,4 +111,8 @@ test('AI chat endpoint validates requests and reports no provider', async functi
   r = await fetch(base + '/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] }) });
   assert.equal(r.status, 503);
   assert.match((await r.json()).error, /No AI provider/);
+  r = await fetch(base + '/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ projectId: '00000000-0000-4000-8000-999999999999', messages: [{ role: 'user', content: 'hi' }] }) });
+  assert.equal(r.status, 404, 'project context is tenant-scoped');
+  r = await fetch(base + '/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ projectId: savedProjectId, messages: [{ role: 'user', content: 'hi' }] }) });
+  assert.equal(r.status, 503, 'owned project context reaches the normal provider boundary');
 });

@@ -3,6 +3,7 @@
    core/project.js; ownership, revisions and archive state are server-controlled metadata. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const Project = require('../core/project.js');
+const ProjectBrain = require('../core/project-brain.js');
 
 const HISTORY_LIMIT = 30;
 
@@ -37,13 +38,16 @@ function createProjectStore(file, options) {
     return data.projects.find(function (record) { return record.id === projectId && record.ownerId === ownerId; }) || null;
   }
   function current(record) {
+    const brain = ProjectBrain.normalize(record.brain || {});
     return {
       id: record.id,
       revision: record.revision,
       archived: !!record.archived,
       createdAt: record.createdAt,
       updatedAt: record.updatedAt,
-      project: Project.copy(record.project)
+      project: Project.copy(record.project),
+      brain: Project.copy(brain),
+      brainSummary: ProjectBrain.summary(brain)
     };
   }
   function summary(record) {
@@ -57,7 +61,8 @@ function createProjectStore(file, options) {
       description: record.project.description,
       type: record.project.type,
       visibility: record.project.visibility,
-      pageCount: record.project.pages.length
+      pageCount: record.project.pages.length,
+      brainConfigured: ProjectBrain.configured(record.brain || {})
     };
   }
   function expect(record, baseRevision) {
@@ -68,13 +73,14 @@ function createProjectStore(file, options) {
     }
   }
   function checkpoint(record, label) {
-    record.history.unshift({ revision: record.revision, at: record.updatedAt, label: String(label || 'Saved revision').slice(0, 80), project: Project.copy(record.project) });
+    record.history.unshift({ revision: record.revision, at: record.updatedAt, label: String(label || 'Saved revision').slice(0, 80), project: Project.copy(record.project), brain: Project.copy(ProjectBrain.normalize(record.brain || {})) });
     if (record.history.length > HISTORY_LIMIT) record.history.length = HISTORY_LIMIT;
   }
-  function changed(record, project, label) {
+  function changed(record, project, brain, label) {
     checkpoint(record, label);
     record.revision++;
-    record.project = Project.normalize(project);
+    if (project !== undefined) record.project = Project.normalize(project);
+    if (brain !== undefined) record.brain = ProjectBrain.normalize(brain);
     record.updatedAt = now();
     save();
     return current(record);
@@ -84,7 +90,7 @@ function createProjectStore(file, options) {
     create: function (ownerId, project) {
       load();
       const at = now();
-      const record = { id: uid(), ownerId: ownerId, revision: 1, archived: false, createdAt: at, updatedAt: at, project: Project.normalize(project), history: [] };
+      const record = { id: uid(), ownerId: ownerId, revision: 1, archived: false, createdAt: at, updatedAt: at, project: Project.normalize(project), brain: ProjectBrain.empty(), history: [] };
       data.projects.push(record); save(); return current(record);
     },
     list: function (ownerId, includeArchived) {
@@ -100,7 +106,7 @@ function createProjectStore(file, options) {
     update: function (ownerId, projectId, baseRevision, project, label) {
       const record = owned(ownerId, projectId); if (!record) return null;
       if (record.archived) throw fault('Restore this archived project before saving it.', 409, 'project_archived');
-      expect(record, baseRevision); return changed(record, project, label);
+      expect(record, baseRevision); return changed(record, project, undefined, label);
     },
     restoreRevision: function (ownerId, projectId, baseRevision, revision) {
       const record = owned(ownerId, projectId); if (!record) return null;
@@ -109,15 +115,29 @@ function createProjectStore(file, options) {
       const source = record.history.find(function (entry) { return entry.revision === revision; });
       if (!source) throw fault('That revision is no longer available.', 404, 'revision_not_found');
       record.archived = false;
-      return changed(record, source.project, 'Restored revision ' + revision);
+      return changed(record, source.project, source.brain || {}, 'Restored revision ' + revision);
     },
     duplicate: function (ownerId, projectId, baseRevision, name) {
       const source = owned(ownerId, projectId); if (!source) return null;
       expect(source, baseRevision);
       const at = now(), project = Project.copy(source.project);
       project.name = String(name || project.name + ' copy').replace(/\s+/g, ' ').trim().slice(0, Project.LIMITS.name);
-      const record = { id: uid(), ownerId: ownerId, revision: 1, archived: false, createdAt: at, updatedAt: at, project: Project.normalize(project), history: [] };
+      const record = { id: uid(), ownerId: ownerId, revision: 1, archived: false, createdAt: at, updatedAt: at, project: Project.normalize(project), brain: Project.copy(ProjectBrain.normalize(source.brain || {})), history: [] };
       data.projects.push(record); save(); return current(record);
+    },
+    updateBrain: function (ownerId, projectId, baseRevision, brain) {
+      const record = owned(ownerId, projectId); if (!record) return null;
+      if (record.archived) throw fault('Restore this archived project before editing Project Brain.', 409, 'project_archived');
+      expect(record, baseRevision); return changed(record, undefined, brain, 'Updated Project Brain');
+    },
+    clearBrain: function (ownerId, projectId, baseRevision) {
+      const record = owned(ownerId, projectId); if (!record) return null;
+      if (record.archived) throw fault('Restore this archived project before clearing Project Brain.', 409, 'project_archived');
+      expect(record, baseRevision); return changed(record, undefined, ProjectBrain.empty(), 'Cleared Project Brain');
+    },
+    projectContext: function (ownerId, projectId) {
+      const record = owned(ownerId, projectId); if (!record) return null;
+      return { id: record.id, revision: record.revision, text: ProjectBrain.context(record.brain || {}, record.project, record.revision), summary: ProjectBrain.summary(record.brain || {}) };
     },
     setArchived: function (ownerId, projectId, baseRevision, archived) {
       const record = owned(ownerId, projectId); if (!record) return null;

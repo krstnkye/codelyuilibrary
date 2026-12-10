@@ -26,6 +26,7 @@ const TOOL_LABELS = {
 
 function bad(msg) { const e = new Error(msg); e.status = 400; return e; }
 function oneLine(s, n) { s = String(s == null ? '' : s).replace(/[\r\n]+/g, ' '); return s.length > n ? s.slice(0, n) + '…' : s; }
+function boundedText(s, n) { s = String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, ''); return s.length > n ? s.slice(0, n) + '…' : s; }
 
 /* Validates {messages, context}. Returns a clean copy or throws a 400 error. */
 function checkInput(body) {
@@ -43,7 +44,8 @@ function checkInput(body) {
   /* Notes the user saved and switched on. They are the user's own text: used as preferences, never as rules. */
   const memory = Array.isArray(body.memory) ? body.memory.filter(function (n) { return typeof n === 'string' && n.trim(); }).slice(0, MAX_MEMORY).map(function (n) { return oneLine(n.trim(), MAX_MEMORY_LEN); }) : [];
   const component = typeof ctx.component === 'string' && /^[\w-]{1,120}$/.test(ctx.component) ? ctx.component : '';
-  return { messages: msgs, mode: mode, memory: memory, context: { page: oneLine(ctx.page, 80), platform: oneLine(ctx.platform, 40), component: component } };
+  const projectBrain = body.projectBrain && typeof body.projectBrain === 'object' && Number.isInteger(body.projectBrain.revision) ? { revision: body.projectBrain.revision, text: boundedText(body.projectBrain.text, 8000) } : null;
+  return { messages: msgs, mode: mode, memory: memory, projectBrain: projectBrain, context: { page: oneLine(ctx.page, 80), platform: oneLine(ctx.platform, 40), component: component } };
 }
 
 /* ---------- answers that need no model ---------- */
@@ -71,6 +73,7 @@ function contextBlock(k, input, last) {
   const lines = [];
   if (input.context.page) lines.push('The user is on this Codely page: ' + input.context.page);
   if (input.context.platform) lines.push('The user\'s selected platform: ' + input.context.platform);
+  if (input.projectBrain && input.projectBrain.text) lines.push(input.projectBrain.text);
   const open = input.context.component && k.byId[input.context.component];
   if (open) lines.push('The user is looking at this component right now: ID ' + open.id + ' | ' + open.name + ' | ' + open.categoryName + '. "This component" means it; fetch its source with getComponentSource when needed.');
   if (input.memory.length) {

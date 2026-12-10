@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codely.example/schemas/project-brain.schema.json",
+  "title": "Codely Project Brain",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "objectives", "brand", "audience", "architecture", "funnel", "design", "approvedContent", "technical", "selectedResources", "notes"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "objectives": { "$ref": "#/$defs/textList" },
+    "brand": { "$ref": "#/$defs/brand" },
+    "audience": { "$ref": "#/$defs/audience" },
+    "architecture": { "$ref": "#/$defs/architecture" },
+    "funnel": { "$ref": "#/$defs/funnel" },
+    "design": { "$ref": "#/$defs/design" },
+    "approvedContent": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/content" } },
+    "technical": { "$ref": "#/$defs/technical" },
+    "selectedResources": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/resource" } },
+    "notes": { "$ref": "#/$defs/textList" }
+  },
+  "$defs": {
+    "text": { "type": "string", "maxLength": 1200 },
+    "textList": { "type": "array", "maxItems": 40, "items": { "type": "string", "maxLength": 500 } },
+    "brand": { "type": "object", "additionalProperties": false, "required": ["name", "summary", "voice", "values", "avoid"], "properties": { "name": { "$ref": "#/$defs/text" }, "summary": { "$ref": "#/$defs/text" }, "voice": { "$ref": "#/$defs/text" }, "values": { "$ref": "#/$defs/textList" }, "avoid": { "$ref": "#/$defs/textList" } } },
+    "audience": { "type": "object", "additionalProperties": false, "required": ["summary", "segments", "needs"], "properties": { "summary": { "$ref": "#/$defs/text" }, "segments": { "$ref": "#/$defs/textList" }, "needs": { "$ref": "#/$defs/textList" } } },
+    "architecture": { "type": "object", "additionalProperties": false, "required": ["summary", "primaryAction", "contentPriorities"], "properties": { "summary": { "$ref": "#/$defs/text" }, "primaryAction": { "$ref": "#/$defs/text" }, "contentPriorities": { "$ref": "#/$defs/textList" } } },
+    "funnel": { "type": "object", "additionalProperties": false, "required": ["goal", "offer", "stages"], "properties": { "goal": { "$ref": "#/$defs/text" }, "offer": { "$ref": "#/$defs/text" }, "stages": { "$ref": "#/$defs/textList" } } },
+    "design": { "type": "object", "additionalProperties": false, "required": ["summary", "preferences", "avoid"], "properties": { "summary": { "$ref": "#/$defs/text" }, "preferences": { "$ref": "#/$defs/textList" }, "avoid": { "$ref": "#/$defs/textList" } } },
+    "technical": { "type": "object", "additionalProperties": false, "required": ["platforms", "requirements", "constraints"], "properties": { "platforms": { "$ref": "#/$defs/textList" }, "requirements": { "$ref": "#/$defs/textList" }, "constraints": { "$ref": "#/$defs/textList" } } },
+    "content": { "type": "object", "additionalProperties": false, "required": ["id", "label", "text"], "properties": { "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$" }, "label": { "type": "string", "maxLength": 120 }, "text": { "type": "string", "maxLength": 5000 } } },
+    "resource": { "type": "object", "additionalProperties": false, "required": ["key", "purpose"], "properties": { "key": { "type": "string", "pattern": "^[a-z0-9-]+:[a-z0-9-]{2,120}$" }, "purpose": { "type": "string", "maxLength": 500 } } }
+  }
+}
