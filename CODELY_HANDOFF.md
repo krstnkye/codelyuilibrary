@@ -9,7 +9,7 @@ Agent 01's project foundation is available on `origin/codex/codely-platform-core
 - `0d41025` — canonical project schema, tenant-isolated API persistence, revisions, restore/archive, CSRF and tests.
 - `e1c25ea` — detailed project/API contract and integration sequence.
 - `1c96a36` — Milestone 2 project/Smart Block/state/compatibility/compiler/funnel engine slice and tests.
-- Quality Engine batch — deterministic professional-project findings from `core/quality.js`; final commit is recorded in `CODELY_PROGRESS.md`.
+- `7fdd408` — deterministic professional-project findings from `core/quality.js`, repaired reference exports and the consolidated readiness matrix.
 
 Read `docs/PLATFORM_CORE_CHECKPOINT.md` before building project sync. The frontend must remain local-first until an explicit sync action exists. Do not silently replace `codely-ws-v1`, overwrite local projects, accept client-supplied ownership, or resolve `409 revision_conflict` by forcing a save.
 
