@@ -17,6 +17,8 @@ Read `docs/PLATFORM_ENGINE_CONTRACTS.md` before producing Smart Blocks or Magic 
 
 Run `CodelyQuality.audit(project, registry, options)` before presenting a canonical project as ready to publish. Block download on errors, keep warnings and informational disclosures visible, and label heuristic findings as risks that need a browser check. The engine is intentionally UI-free so Agent 02 can integrate it into Builder, Studio, Blueprint or an export review without duplicating validation logic.
 
+The generated runtime package now mirrors the 809-recipe source across 57 chunks. It remains deliberately disconnected from `index.html`; Agent 02 must claim the shared entry point and preserve routes, IDs and lazy-source behavior before replacing eager recipe scripts with `runtime-loader.js`.
+
 Agent 02 should record before editing shared entry points:
 
 1. Branch/worktree and current creative batch.

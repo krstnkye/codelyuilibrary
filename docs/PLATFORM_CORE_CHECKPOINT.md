@@ -146,3 +146,10 @@ Important errors:
 - Repaired the reference website and funnel so every exported page has exactly one level-one heading.
 - Added regression coverage for missing export files, broken internal links, missing form labels, heading failures, likely mobile overflow and unsupported complete-project adapters.
 - Exact continuation: Agent 02 should consume this report contract in the canonical project export review. Agent 01 should next reconcile the generated runtime catalog unless Agent 02 publishes a higher-priority backend dependency.
+
+## 2026-12-11 Factory/runtime continuation
+
+- Reconciled `data/component-registry.json`, `data/component-inventory.csv`, `data/runtime-index.js` and 57 category chunks with all 809 current recipe records.
+- Strengthened `npm run runtime:check` so a self-consistent but stale generated package fails when its IDs, counts or categories drift from the editable recipe source.
+- Added a synthetic 2,000-record registry build and 50-query performance budget.
+- Lazy runtime startup is not yet claimed: `index.html` still loads recipe files directly and remains an Agent 02/shared-entry-point integration task.

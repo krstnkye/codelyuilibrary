@@ -41,7 +41,7 @@ Codely is a static vanilla-JS app plus a small Node server (`serve.js`). Everyth
 
 Never ingested: `.env`, `.data/` (accounts), `server/` code, git data, `factory/drafts/` (unapproved drafts), user projects. Source code is never put in the system prompt: the model gets a short list of the best matches and asks for code with a tool only when needed.
 
-Search (`server/knowledge/search.js`): weighted BM25 keyword search over name, tags, category, description and class names, with synonyms (btn → button, modal → dialog...) and filters (category, framework, tag, difficulty, animated, section). It indexes all 473 components in about 150 ms and stays fast well past 2,000. A vector database is **not** needed yet; add embeddings only if keyword search misses too often (see Phase 10).
+Search (`server/knowledge/search.js`): weighted BM25 keyword search over name, tags, category, description and class names, with synonyms (btn → button, modal → dialog...) and filters (category, framework, tag, difficulty, animated, section). It indexes all 809 current recipe records locally and stays fast under the automated 2,000-record performance budget. A vector database is **not** needed yet; add embeddings only if keyword search misses too often (see Phase 10).
 
 ### How knowledge updates automatically
 

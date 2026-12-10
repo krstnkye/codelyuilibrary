@@ -17,6 +17,7 @@ Updated: 2026-12-11
 | Canonical project | Version 1: `core/project.js`, `schemas/project.schema.json` on `codex/codely-platform-core` | Full schema, endpoints, errors and Agent 02 sequence: `docs/PLATFORM_CORE_CHECKPOINT.md` |
 | Universal platform engines | Milestone 2: project/Smart Block/state/compatibility/compiler contracts at `1c96a36` | Exact APIs, module order, examples and supported limitations: `docs/PLATFORM_ENGINE_CONTRACTS.md` |
 | Project Quality Engine | `core/quality.js`; deterministic report contract | Run before offering a professional export; block on `error`, show `warning` and `info`, and distinguish `certainty: measured` from `heuristic` |
+| Generated runtime catalog | `tools/component-factory.js`, `data/runtime-index.js`, `data/chunks/`, `runtime-loader.js` | Generated IDs and category chunks must match the published recipe source; run `npm run components:export` after recipe changes and `npm run runtime:check` before integration |
 
 ## Contract-change rules
 
@@ -34,3 +35,4 @@ Updated: 2026-12-11
 - Agent 02 must claim `index.html` before loading the engine modules and keep previews routed through `CodelySandbox`.
 - Hosted form submission still needs a separate authorized server contract, privacy/retention decision and rate-limit tests before any UI enables it.
 - Agent 02 should expose `CodelyQuality.audit(project, registry, options)` beside export when integrating canonical projects; do not relabel heuristic overflow findings as measured browser failures.
+- Agent 02 must claim `index.html` before switching from eager recipe scripts to `data/runtime-index.js` plus `runtime-loader.js`; preserve stable IDs and verify every route and lazy source-loading action in the browser suite.

@@ -6,8 +6,8 @@ Updated: 2026-12-11
 
 ## Git state
 
-- `origin/main`: `e677e7b` — admin account search and 20-row pagination.
-- `origin/codex/codely-platform-core`: product-readiness review and Project Quality Engine through `7fdd408`.
+- `origin/main`: `e527c26` — admin duration dropdown overlap fixed in the primary branch.
+- `origin/codex/codely-platform-core`: product-readiness review through `fb60dca`; runtime/Factory reconciliation is the active batch.
 - No visible remote branch for Agent 02 at this checkpoint.
 
 ## Validated batches
@@ -22,12 +22,13 @@ Updated: 2026-12-11
 | Universal engine integration contracts | `codex/codely-platform-core` / `72dfd82` | Stable project, Smart Block, compatibility, state, compiler, funnel/form and duplication contracts | Documentation references and whitespace checked against the validated implementation |
 | Admin access-period dropdown hotfix | `codex/codely-platform-core` / `63e93f2` | Native duration controls inside scrolling admin tables prevent clipped option panels from overlapping adjacent rows and headers | Lint; 81 tests; repository check; full browser suite including three themes and 360px |
 | Product-readiness Quality Engine | `codex/codely-platform-core` / `7fdd408` | Pre-export reports distinguish measured failures from heuristics and catch missing files, broken links, heading/label defects, contrast, motion and overflow risks; official website/funnel examples now pass | Lint 177/809; 82 tests; repository check; complete browser suite; independent multipage export serving |
+| Runtime catalog and Factory reconciliation | `codex/codely-platform-core` / pending | Generated component registry, inventory, metadata index and 57 chunks now cover all 809 recipe records; checks reject source/generated drift; a synthetic 2,000-record build/search budget is enforced | Lint 198/809; 83 tests; repository and server checks; complete browser suite |
 
 ## Current blockers and decisions
 
 - Agent 01's project foundation is pushed but not merged. No automatic merge is authorized by this protocol.
 - Agent 02's exact branch, active batch and shared-file locks are not visible; record them before integration.
-- Generated runtime data reports 329 records while the current recipes and Knowledge Core report 809. Treat 809 as the live recipe count and do not claim the generated lazy runtime is synchronized until reconciled.
+- Generated runtime data is synchronized at 809 recipe records and 57 chunks, but `index.html` still loads recipes eagerly. Do not claim incremental startup until Agent 02 coordinates the entry-point migration.
 - Live-model AI evaluation still needs a configured provider key; demo/simulated results must remain labelled honestly.
 - No Agent 02 branch, current file lock or handoff is visible after fetching all remotes on 2026-12-11, so frontend sync, export and quality-result UI integration cannot be safely completed by Agent 01.
 - The canonical project compiler intentionally supports complete-project standalone HTML/Blueprint only. Component converters do not prove WordPress, GoHighLevel, Systeme.io or framework project compatibility.
@@ -38,4 +39,4 @@ Updated: 2026-12-11
 1. Record Agent 02's branch, batch and entry-point locks.
 2. Review and authorize integration of `codex/codely-platform-core` without overwriting Agent 02.
 3. Agent 02 integrates the canonical project, sync/conflict UX and `CodelyQuality` report contract without replacing `codely-ws-v1` silently.
-4. Reconcile the generated 329-record runtime catalog with the 809-recipe source before claiming incremental catalog loading.
+4. Agent 01's next independent Factory task is a provenance/publication gate unless Agent 02 publishes a higher-priority backend dependency.

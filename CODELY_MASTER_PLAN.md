@@ -4,9 +4,13 @@
 
 Build one coherent creative-development ecosystem around six mandatory products while preserving the working Codely UI and its dependency-light architecture.
 
+## Primary audiences
+
+Codely serves freelancers, designers and funnel builders, with vibe coders and AI-assisted application developers now included as primary audiences. Shared projects, safe code execution, deterministic validation and honest exports should support both visual workflows and prompt-driven development without creating separate product architectures.
+
 ## Current phase
 
-Foundation. The verified baseline is 329 components across 36 categories. The scalable metadata/source runtime, Factory validation, fuzzy discovery, first Remix workflow, and product contracts exist. No new component is counted until it passes the established review gates.
+Foundation. The repository contains 809 recipe records across 57 categories, while 329 remains the historical independently reviewed baseline. The generated metadata/source runtime, Factory validation, fuzzy discovery, first Remix workflow, and product contracts exist. Recipe volume is not a claim of independent visual, accessibility, provenance or browser approval; no new component is counted as verified until it passes the established review gates.
 
 ## Delivery order
 

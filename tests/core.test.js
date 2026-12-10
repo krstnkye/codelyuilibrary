@@ -1,5 +1,6 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict');
+const { performance } = require('node:perf_hooks');
 const { loadRecipes, core } = require('./helpers.js');
 const Registry = core('registry'), Convert = core('convert'), Store = core('store'), Brand = core('brand'),
   Customize = core('customize'), AI = core('ai'), Zip = core('zip'), Sandbox = core('sandbox'), A11y = core('a11y');
@@ -21,6 +22,16 @@ test('registry: query filters and sorts', function () {
   auth.forEach(function (r) { assert.equal(r.group, 'auth'); });
   const q = Registry.query(reg, { q: 'pricing' });
   assert.ok(q.length > 0 && /pricing/i.test(q[0].name + q[0].description + q[0].tags.join(' ')));
+});
+test('registry: 2,000-record build and search stay within the performance budget', function () {
+  const recipes = Array.from({ length: 2000 }, function (_, i) { return { c: i % 2 ? 'buttons' : 'cards', n: 'Synthetic component ' + i, d: 'Searchable interface pattern ' + i, l: 'Easy', h: '<div>Pattern ' + i + '</div>', css: '.synthetic-' + i + '{display:block}', js: '' }; });
+  const buildStart = performance.now(), large = Registry.build(recipes, {}), buildMs = performance.now() - buildStart;
+  const searchStart = performance.now();
+  for (let i = 0; i < 50; i++) assert.equal(Registry.query(large, { q: 'pattern ' + (i * 31) }).length > 0, true);
+  const searchMs = performance.now() - searchStart;
+  assert.equal(large.list.length, 2000);
+  assert.ok(buildMs < 1500, '2,000-record registry build took ' + Math.round(buildMs) + ' ms');
+  assert.ok(searchMs < 750, '50 searches took ' + Math.round(searchMs) + ' ms');
 });
 test('convert: every component exports to React without class= or inline handlers', function () {
   reg.list.forEach(function (r) {

@@ -2,6 +2,8 @@
 
 Audit baseline: 329 registered components in 36 categories.
 
+Current Factory checkpoint (2026-12-11): the editable source contains 809 recipe records across 57 categories, and the generated component registry, metadata index and source chunks now match that source. The 329 figure remains the historical independently reviewed baseline; generated recipe volume is not a substitute for visual, accessibility, provenance or browser approval. `index.html` still loads recipe scripts eagerly, so lazy startup remains an integration task rather than a shipped performance claim. An automated synthetic 2,000-record build/search budget now guards the registry path.
+
 The complete component-by-component inventory is available in:
 
 - `data/component-inventory.csv` for review and filtering.
