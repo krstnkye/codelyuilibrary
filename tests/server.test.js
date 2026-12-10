@@ -7,7 +7,7 @@ process.env.CODELY_DATA_DIR = tmp;
 process.env.CODELY_AI_PROVIDER = 'none';
 const { server } = require(path.join(__dirname, '..', 'serve.js'));
 const { createStore, createAccount } = require(path.join(__dirname, '..', 'server', 'auth.js'));
-let base, cookie = '';
+let base, cookie = '', csrf = '';
 const rawFetch = global.fetch;
 /* Every request below is made as a signed-in member, except anon() requests. */
 global.fetch = function (url, opts) {
@@ -20,9 +20,10 @@ test.before(async function () {
   await new Promise(function (res) { server.listen(0, '127.0.0.1', function () { base = 'http://127.0.0.1:' + server.address().port; res(); }); });
   await createAccount(createStore(path.join(tmp, 'accounts.json')), 'member@example.com', 'correct horse battery staple', 'user');
   const s = await rawFetch(base + '/api/auth/session');
-  const csrf = (await s.json()).csrfToken, csrfCookie = s.headers.getSetCookie()[0].split(';')[0];
+  csrf = (await s.json()).csrfToken; const csrfCookie = s.headers.getSetCookie()[0].split(';')[0];
   const l = await rawFetch(base + '/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', origin: base, cookie: csrfCookie, 'x-csrf-token': csrf }, body: JSON.stringify({ email: 'member@example.com', password: 'correct horse battery staple' }) });
   assert.equal(l.status, 200);
+  csrf = (await l.clone().json()).csrfToken;
   cookie = l.headers.getSetCookie().map(function (c) { return c.split(';')[0]; }).join('; ');
 });
 test.after(function () { server.close(); global.fetch = rawFetch; fs.rmSync(tmp, { recursive: true, force: true }); });
@@ -37,7 +38,7 @@ test('without a session only the sign-in page is served', async function () {
     r = await anon(base + p);
     assert.ok(p === '/index.html' ? !(await r.text()).includes('recipes-1.js') : r.status === 401, p + ' must not be served without a session');
   }
-  for (const p of ['/api/ai/status']) assert.equal((await anon(base + p)).status, 401, p);
+  for (const p of ['/api/ai/status', '/api/projects']) assert.equal((await anon(base + p)).status, 401, p);
   assert.equal((await anon(base + '/api/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).status, 401);
   assert.equal((await anon(base + '/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).status, 401);
   for (const p of ['/auth/auth.js', '/auth/auth.css', '/favicon.svg', '/mascot.webp']) assert.equal((await anon(base + p)).status, 200, p);
@@ -45,6 +46,21 @@ test('without a session only the sign-in page is served', async function () {
   r = await fetch(base + '/');
   assert.ok((await r.text()).includes('recipes-1.js'));
   assert.equal((await fetch(base + '/recipes-1.js')).status, 200);
+});
+
+test('project API validates CSRF and preserves optimistic revisions', async function () {
+  const headers = { 'content-type': 'application/json', origin: base, 'x-csrf-token': csrf };
+  let r = await fetch(base + '/api/projects', { method: 'POST', headers: headers, body: JSON.stringify({ project: { name: 'Launch site', pages: [{ id: 'home', name: 'Home', slug: '/', blocks: [] }] } }) });
+  assert.equal(r.status, 201); const made = (await r.json()).project;
+  assert.equal(made.revision, 1); assert.equal(made.project.schemaVersion, 1);
+  r = await fetch(base + '/api/projects'); assert.equal(r.status, 200); assert.equal((await r.json()).projects.length, 1);
+  const changed = Object.assign({}, made.project, { name: 'Launch site v2' });
+  r = await fetch(base + '/api/projects/' + made.id + '/save', { method: 'POST', headers: headers, body: JSON.stringify({ baseRevision: 1, project: changed }) });
+  assert.equal(r.status, 200); assert.equal((await r.json()).project.revision, 2);
+  r = await fetch(base + '/api/projects/' + made.id + '/save', { method: 'POST', headers: headers, body: JSON.stringify({ baseRevision: 1, project: changed }) });
+  assert.equal(r.status, 409); assert.equal((await r.json()).code, 'revision_conflict');
+  r = await fetch(base + '/api/projects', { method: 'POST', headers: { 'content-type': 'application/json', origin: base }, body: '{}' });
+  assert.equal(r.status, 403, 'writes require the session CSRF token');
 });
 
 test('serves the app with security headers', async function () {

@@ -18,7 +18,10 @@ const host = process.env.HOST || '127.0.0.1';
 const { createProvider } = require('./server/ai-provider.js');
 const provider = createProvider({ env: process.env });
 const { createAuth } = require('./server/auth.js');
-const auth = createAuth({ dataDir: path.resolve(process.env.CODELY_DATA_DIR || path.join(__dirname, '.data')), env: process.env, json: json });
+const dataDir = path.resolve(process.env.CODELY_DATA_DIR || path.join(__dirname, '.data'));
+const auth = createAuth({ dataDir: dataDir, env: process.env, json: json });
+const { createProjects } = require('./server/projects.js');
+const projects = createProjects({ dataDir: dataDir, auth: auth, json: json });
 const BODY_LIMIT = 200 * 1024;
 const RATE = { windowMs: 60000, max: +(process.env.CODELY_AI_RATE_LIMIT || 20) };
 const hits = new Map();
@@ -166,7 +169,9 @@ function serveStatic(req, res, base) {
 function handle(req, res, base) {
   const url = req.url.split('?')[0];
   if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { auth.handle(req, res, url); return; }
-  if (url.indexOf('/api/') === 0 && !auth.member(req)) return json(res, 401, { error: 'Sign in first.' });
+  const member = url.indexOf('/api/') === 0 ? auth.member(req) : null;
+  if (url.indexOf('/api/') === 0 && !member) return json(res, 401, { error: 'Sign in first.' });
+  if (url === '/api/projects' || url.indexOf('/api/projects/') === 0) { projects.handle(req, res, url, member); return; }
   if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, provider.status()); }
   if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(e); }); }
   if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }
@@ -200,4 +205,4 @@ if (require.main === module) {
     console.log(s.configured ? 'AI Studio: connected to ' + s.provider + ' (' + s.model + ')' : 'AI Studio: demo mode (' + s.reason + ')');
   });
 }
-module.exports = { server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, handle: handle };
+module.exports = { server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, projects: projects, handle: handle };

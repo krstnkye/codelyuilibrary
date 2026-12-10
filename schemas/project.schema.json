@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codely.local/schemas/project.schema.json",
+  "title": "Codely canonical project configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "name", "description", "type", "visibility", "pages", "designSystem", "assets", "dependencies", "settings"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "description": { "type": "string", "maxLength": 400 },
+    "type": { "enum": ["website", "funnel", "application", "design-system", "blueprint"] },
+    "visibility": { "enum": ["private", "link"] },
+    "pages": {
+      "type": "array", "maxItems": 100,
+      "items": { "$ref": "#/$defs/page" }
+    },
+    "designSystem": { "type": "object" },
+    "assets": {
+      "type": "array", "maxItems": 500,
+      "items": { "$ref": "#/$defs/asset" }
+    },
+    "dependencies": {
+      "type": "array", "maxItems": 100,
+      "items": { "$ref": "#/$defs/dependency" }
+    },
+    "settings": { "type": "object" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$" },
+    "page": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "slug", "blocks", "settings"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "blocks": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/block" } },
+        "settings": { "type": "object" }
+      }
+    },
+    "block": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "resourceId", "kind", "content", "customization", "responsive", "motion", "dependencies"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "resourceId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+        "kind": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "content": { "type": "object" }, "customization": { "type": "object" }, "responsive": { "type": "object" }, "motion": { "type": "object" },
+        "dependencies": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/id" } }
+      }
+    },
+    "asset": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name", "type", "source", "meta"],
+      "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "type": "string", "minLength": 1, "maxLength": 80 }, "type": { "type": "string", "minLength": 1, "maxLength": 80 }, "source": { "type": "string", "minLength": 1, "maxLength": 20000 }, "meta": { "type": "object" } }
+    },
+    "dependency": {
+      "type": "object", "additionalProperties": false, "required": ["id", "version", "source"],
+      "properties": { "id": { "$ref": "#/$defs/id" }, "version": { "type": "string", "maxLength": 80 }, "source": { "type": "string", "minLength": 1, "maxLength": 80 } }
+    }
+  }
+}

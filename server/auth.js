@@ -480,7 +480,11 @@ function createAuth(options) {
   /* The signed-in member or admin for this request, or null. A session that still has to replace its
      temporary password does not count: it may only reach the sign-in pages. */
   function member(req) { const c = readSession(req); return c && !c.user.mustChangePassword ? c.user : null; }
-  return { handle: handle, member: member, store: store, sessions: sessions, isSecure: isSecure };
+  function csrfValid(req) {
+    const sent = req.headers['x-csrf-token'], have = csrfFromCookie(req);
+    return sameOriginStrict(req) && !!have && safeEqual(String(sent || ''), have);
+  }
+  return { handle: handle, member: member, csrfValid: csrfValid, store: store, sessions: sessions, isSecure: isSecure };
 }
 
 /* Used by tools/create-admin.js */
