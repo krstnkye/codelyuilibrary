@@ -111,6 +111,15 @@ function indexDocs(docs) {
     { w: 1, get: function (d) { return d.body; } }
   ]);
 }
+function indexResources(resources) {
+  return buildIndex(resources, [
+    { w: 4, get: function (r) { return r.name; } },
+    { w: 2.5, get: function (r) { return r.type + ' ' + r.tags.join(' '); } },
+    { w: 2, get: function (r) { return r.summary; } },
+    { w: 1.5, get: function (r) { return r.capabilities.join(' ') + ' ' + r.platforms.join(' '); } },
+    { w: 0.5, get: function (r) { return r.limitations.join(' '); } }
+  ]);
+}
 
 /* Component search with filters: {category, group, framework, tag, difficulty, animated, section, limit}. */
 function searchComponents(k, q, f) {
@@ -131,5 +140,14 @@ function searchDocs(k, q, f) {
   f = f || {};
   return search(k.docIndex, q, { filter: f.kind ? function (d) { return d.kind === f.kind; } : null }).filter(function (h) { return h.score > 0; }).slice(0, Math.min(f.limit || 4, 10));
 }
+function searchResources(k, q, f) {
+  f = f || {};
+  return search(k.resourceIndex, q, { filter: function (resource) {
+    if (f.type && resource.type !== f.type) return false;
+    if (f.status && resource.status !== f.status) return false;
+    if (f.platform && resource.platforms.indexOf(f.platform) === -1) return false;
+    return true;
+  } }).filter(function (hit) { return hit.score > 0 || !q; }).slice(0, Math.min(f.limit || 8, 20));
+}
 
-module.exports = { editDistance: editDistance, tokenize: tokenize, queryTerms: queryTerms, indexComponents: indexComponents, indexDocs: indexDocs, searchComponents: searchComponents, searchDocs: searchDocs };
+module.exports = { editDistance: editDistance, tokenize: tokenize, queryTerms: queryTerms, indexComponents: indexComponents, indexDocs: indexDocs, indexResources: indexResources, searchComponents: searchComponents, searchDocs: searchDocs, searchResources: searchResources };

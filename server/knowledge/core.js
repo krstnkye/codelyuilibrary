@@ -7,6 +7,7 @@
      - lessons (content/learn.js)
      - the product registry (data/product-registry.json)
      - the map of Codely pages (server/knowledge/pages.js)
+     - the approved resource registry, validated Smart Block examples and valid Codely 2050 blueprints
    Never read: .env, server code, git data, factory/drafts (unapproved), user data.
    The knowledge is rebuilt automatically when any of those files change (see createKnowledge). */
 'use strict';
@@ -18,8 +19,9 @@ const { loadRegistry } = require('../../tools/lib/registry.js');
 const Registry = require('../../core/registry.js');
 const { PAGES } = require('./pages.js');
 const Search = require('./search.js');
+const Resources = require('./resources.js');
 
-const SOURCE_PATTERNS = [/^recipes-\d+\.js$/, /^content[\\/](tailwind|learn|prompts)\.js$/, /^data[\\/]product-registry\.json$/, /^app\.js$/, /^lab\.js$/];
+const SOURCE_PATTERNS = [/^recipes-\d+\.js$/, /^content[\\/](tailwind|learn|prompts)\.js$/, /^data[\\/](product|resource)-registry\.json$/, /^examples[\\/]platform-engine-example\.js$/, /^codely2050[\\/]src[\\/].+\.js$/, /^app\.js$/, /^lab\.js$/];
 
 function hash(s) { return crypto.createHash('sha256').update(s).digest('hex').slice(0, 16); }
 
@@ -45,7 +47,7 @@ function loadProducts(root) {
 }
 function sourceFiles(root) {
   const files = fs.readdirSync(root).filter(function (n) { return /^recipes-\d+\.js$/.test(n); });
-  return files.concat(['app.js', 'lab.js', path.join('content', 'tailwind.js'), path.join('content', 'learn.js'), path.join('content', 'prompts.js'), path.join('data', 'product-registry.json')])
+  return files.concat(['app.js', 'lab.js', path.join('content', 'tailwind.js'), path.join('content', 'learn.js'), path.join('content', 'prompts.js'), path.join('data', 'product-registry.json'), path.join('data', 'resource-registry.json'), path.join('examples', 'platform-engine-example.js'), path.join('codely2050', 'src', 'universes.js'), path.join('codely2050', 'src', 'experiences-flagship.js'), path.join('codely2050', 'src', 'experiences-concepts-1.js'), path.join('codely2050', 'src', 'experiences-concepts-2.js')])
     .filter(function (f) { return fs.existsSync(path.join(root, f)); });
 }
 function fingerprint(root) {
@@ -96,6 +98,10 @@ function buildKnowledge(rootDirectory) {
   });
   PAGES.forEach(function (p) { docs.push({ id: 'page:' + p.href, kind: 'page', title: p.title, summary: p.summary, body: p.keywords || '', href: p.href }); });
 
+  const componentById = {};
+  components.forEach(function (component) { componentById[component.id] = component; });
+  const resourceRegistry = Resources.build(root, { components: components, componentById: componentById, prompts: prompts, docs: docs });
+
   const stats = {
     components: components.length,
     categories: categories.length,
@@ -105,13 +111,17 @@ function buildKnowledge(rootDirectory) {
     withJavaScript: components.filter(function (c) { return c.size.js > 0; }).length,
     lessons: docs.filter(function (d) { return d.kind === 'lesson'; }).length,
     prompts: prompts.length,
+    resources: resourceRegistry.resources.length,
+    resourceTypes: resourceRegistry.types,
+    resourceDiagnostics: resourceRegistry.diagnostics.length,
     frameworks: ['html', 'react', 'tsx', 'next', 'tailwind', 'systeme'].map(function (f) { return { id: f, count: components.filter(function (c) { return c.frameworks.indexOf(f) !== -1; }).length }; })
   };
-  const k = { builtAt: new Date().toISOString(), components: components, byId: {}, categories: categories, docs: docs, stats: stats, sources: sources, prompts: prompts, promptById: {} };
+  const k = { builtAt: new Date().toISOString(), components: components, byId: {}, categories: categories, docs: docs, stats: stats, sources: sources, prompts: prompts, promptById: {}, resources: resourceRegistry.resources, resourceByKey: resourceRegistry.byKey, resourceInbound: resourceRegistry.inbound, resourceDiagnostics: resourceRegistry.diagnostics };
   components.forEach(function (c) { k.byId[c.id] = c; });
   prompts.forEach(function (p) { k.promptById[p.id] = p; });
   k.componentIndex = Search.indexComponents(components, sources);
   k.docIndex = Search.indexDocs(docs);
+  k.resourceIndex = Search.indexResources(k.resources);
   return k;
 }
 

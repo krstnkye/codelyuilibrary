@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "resources": [
+    {
+      "id": "codely-engine",
+      "type": "design-system",
+      "name": "Codely Engine Design System",
+      "summary": "The validated design tokens used by the platform-engine website and funnel examples.",
+      "status": "published",
+      "source": "examples/platform-engine-example.js",
+      "href": "#brand-kits",
+      "tags": ["brand-dna", "tokens", "dark", "accessible"],
+      "platforms": ["html"],
+      "capabilities": ["color tokens", "font tokens", "spacing", "radius", "shadow", "CSS variables", "JSON export"],
+      "limitations": ["This is a source example, not a saved user Brand DNA record."],
+      "relations": [
+        { "type": "used-by", "target": "website-kit:platform-engine-demo" },
+        { "type": "used-by", "target": "funnel-kit:three-step-launch" }
+      ]
+    },
+    {
+      "id": "platform-engine-demo",
+      "type": "website-kit",
+      "name": "Platform Engine Website Demo",
+      "summary": "A working three-page canonical website assembled from approved Smart Blocks.",
+      "status": "published",
+      "source": "examples/platform-engine-example.js",
+      "href": "#projects",
+      "tags": ["website", "three-page", "smart-blocks", "standalone-export"],
+      "platforms": ["html"],
+      "capabilities": ["canonical project", "preview", "standalone HTML export", "Blueprint ZIP", "revision restore"],
+      "limitations": ["No complete-project React or Next.js adapter is implemented."],
+      "relations": [
+        { "type": "uses", "target": "design-system:codely-engine" },
+        { "type": "uses", "target": "smart-block:codely-nav" },
+        { "type": "uses", "target": "smart-block:codely-hero" },
+        { "type": "uses", "target": "smart-block:codely-cta" },
+        { "type": "uses", "target": "gradient:codely-lime-violet" },
+        { "type": "uses", "target": "animation:fade-up" }
+      ]
+    },
+    {
+      "id": "three-step-launch",
+      "type": "funnel-kit",
+      "name": "Three-step Launch Funnel",
+      "summary": "A working landing, offer and thank-you funnel with validated step navigation.",
+      "status": "published",
+      "source": "examples/platform-engine-example.js",
+      "href": "#projects",
+      "tags": ["funnel", "three-step", "navigation", "form"],
+      "platforms": ["html"],
+      "capabilities": ["canonical funnel", "step validation", "display-only form", "standalone export"],
+      "limitations": ["The included form does not transmit or store leads without separately authorized hosted infrastructure."],
+      "relations": [
+        { "type": "uses", "target": "design-system:codely-engine" },
+        { "type": "uses", "target": "smart-block:codely-hero" },
+        { "type": "uses", "target": "smart-block:codely-cta" },
+        { "type": "uses", "target": "smart-block:codely-form" }
+      ]
+    },
+    {
+      "id": "codely-lime-violet",
+      "type": "gradient",
+      "name": "Codely Lime–Violet Gradient",
+      "summary": "The CSS linear gradient configured by the working Codely Hero Smart Block example.",
+      "status": "published",
+      "source": "examples/platform-engine-example.js",
+      "href": "#projects",
+      "tags": ["lime", "violet", "hero", "CSS"],
+      "platforms": ["html"],
+      "capabilities": ["CSS linear-gradient", "editable Smart Block property", "standalone export"],
+      "limitations": [],
+      "relations": [
+        { "type": "configured-by", "target": "smart-block:codely-hero" }
+      ]
+    },
+    {
+      "id": "codely-gradient-field",
+      "type": "background",
+      "name": "Codely Gradient Field",
+      "summary": "A working hero background using the approved lime–violet gradient configuration.",
+      "status": "published",
+      "source": "examples/platform-engine-example.js",
+      "href": "#projects",
+      "tags": ["background", "gradient", "hero"],
+      "platforms": ["html"],
+      "capabilities": ["responsive CSS background", "design-token compatible", "standalone export"],
+      "limitations": [],
+      "relations": [
+        { "type": "uses", "target": "gradient:codely-lime-violet" },
+        { "type": "configured-by", "target": "smart-block:codely-hero" }
+      ]
+    },
+    {
+      "id": "fade-up",
+      "type": "animation",
+      "name": "Fade Up",
+      "summary": "The supported Smart Block entrance animation with configurable duration and reduced-motion handling.",
+      "status": "published",
+      "source": "examples/platform-engine-example.js",
+      "href": "#animations",
+      "tags": ["motion", "entrance", "reduced-motion"],
+      "platforms": ["html"],
+      "capabilities": ["configurable duration", "preview and export parity", "prefers-reduced-motion fallback"],
+      "limitations": ["Available only on Smart Blocks whose motion schema includes the fade-up preset."],
+      "relations": [
+        { "type": "supported-by", "target": "smart-block:codely-hero" },
+        { "type": "supported-by", "target": "smart-block:codely-cta" }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@
    Arguments from the model are validated against each tool's schema before anything runs. */
 'use strict';
 const Search = require('../knowledge/search.js');
+const Resources = require('../knowledge/resources.js');
 const Prompts = require('../../core/prompts.js');
 
 const FRAMEWORKS = ['html', 'react', 'tsx', 'next', 'tailwind', 'systeme'];
@@ -14,6 +15,10 @@ function card(c) {
   return { id: c.id, name: c.name, category: c.categoryName, description: c.description, tags: c.tags.slice(0, 6), difficulty: c.difficulty, frameworks: c.frameworks, animated: c.isAnimation, href: '#component/' + c.id };
 }
 function notFound(id) { return { error: 'No published Codely component has the id "' + id + '". Use searchComponents to find real ids.' }; }
+function resourceCard(resource) {
+  return { key: resource.key, id: resource.id, type: resource.type, name: resource.name, summary: resource.summary, status: resource.status, tags: resource.tags.slice(0, 8), platforms: resource.platforms, href: resource.href || null };
+}
+function resourceNotFound(key) { return { error: 'No approved Codely resource has the key "' + key + '". Use searchResources to find real keys.' }; }
 
 const TOOLS = [
   {
@@ -79,6 +84,7 @@ const TOOLS = [
     run: function (k) {
       return Object.assign({}, k.stats, {
         frameworkNote: 'HTML is the source of every component; React, TSX, Next.js and Systeme.io versions are produced by Codely\'s converter. Tailwind versions are hand-written for the listed number only.',
+        componentCountNote: 'The component count is the number of published recipe records. It is not a claim that every recipe is an independently designed or manually browser-verified component.',
         products: k.docs.filter(function (d) { return d.kind === 'product'; }).map(function (d) { return { name: d.title, status: d.status, href: d.href || null }; }),
         knowledgeBuiltAt: k.builtAt
       });
@@ -90,6 +96,46 @@ const TOOLS = [
     parameters: { type: 'object', properties: { query: { type: 'string', maxLength: 200 }, kind: { type: 'string', enum: ['lesson', 'product', 'page', 'prompt'] } }, required: ['query'] },
     run: function (k, a) {
       return { results: Search.searchDocs(k, a.query, { kind: a.kind, limit: 4 }).map(function (h) { const d = h.doc; return { title: d.title, kind: d.kind, summary: d.summary, excerpt: d.body.slice(0, 600), href: d.href }; }) };
+    }
+  },
+  {
+    name: 'searchResources',
+    description: 'Search Codely\'s unified approved resource registry across Smart Blocks, kits, design systems, backgrounds, gradients, animations, Codely 2050 blueprints, scene and shader specifications, documentation, prompts and components. Status and limitations distinguish working source from specifications.',
+    parameters: { type: 'object', properties: {
+      query: { type: 'string', maxLength: 200, description: 'What the user needs.' },
+      type: { type: 'string', enum: Resources.TYPES, description: 'Optional approved resource type.' },
+      status: { type: 'string', enum: Resources.STATUSES, description: 'Optional publication/implementation status.' },
+      platform: { type: 'string', maxLength: 80, description: 'Optional supported platform or export adapter.' },
+      limit: { type: 'integer', minimum: 1, maximum: 12 }
+    }, required: ['query'] },
+    run: function (k, a) {
+      const hits = Search.searchResources(k, a.query, { type: a.type, status: a.status, platform: a.platform, limit: a.limit || 8 });
+      return { total: hits.length, results: hits.map(function (hit) { return resourceCard(hit.doc); }), availableTypes: Object.assign({}, k.stats.resourceTypes) };
+    }
+  },
+  {
+    name: 'getResourceDetails',
+    description: 'Get one approved resource by its typed key, including capabilities, limitations, source record and verified relationships. This returns metadata, not private project data.',
+    parameters: { type: 'object', properties: { key: { type: 'string', maxLength: 160, description: 'Typed key from searchResources, for example smart-block:codely-hero.' } }, required: ['key'] },
+    run: function (k, a) {
+      const resource = k.resourceByKey[a.key]; if (!resource) return resourceNotFound(a.key);
+      return Object.assign(resourceCard(resource), { capabilities: resource.capabilities, limitations: resource.limitations, source: resource.source, relationships: resource.relations, referencedBy: k.resourceInbound[resource.key] || [], metadata: resource.metadata });
+    }
+  },
+  {
+    name: 'getRelatedResources',
+    description: 'Follow validated relationships between approved Codely resources without guessing. Returns both resources referenced by this record and records that reference it.',
+    parameters: { type: 'object', properties: { key: { type: 'string', maxLength: 160 }, relation: { type: 'string', maxLength: 40 }, limit: { type: 'integer', minimum: 1, maximum: 20 } }, required: ['key'] },
+    run: function (k, a) {
+      const resource = k.resourceByKey[a.key]; if (!resource) return resourceNotFound(a.key);
+      const found = [], limit = a.limit || 10;
+      resource.relations.forEach(function (relation) {
+        if ((!a.relation || relation.type === a.relation) && k.resourceByKey[relation.target]) found.push({ direction: 'outbound', relation: relation.type, resource: resourceCard(k.resourceByKey[relation.target]) });
+      });
+      (k.resourceInbound[resource.key] || []).forEach(function (relation) {
+        if ((!a.relation || relation.type === a.relation) && k.resourceByKey[relation.source]) found.push({ direction: 'inbound', relation: relation.type, resource: resourceCard(k.resourceByKey[relation.source]) });
+      });
+      return { for: resource.key, results: found.slice(0, limit) };
     }
   },
   {

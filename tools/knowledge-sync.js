@@ -34,20 +34,30 @@ function validate(k) {
   });
   k.docs.forEach(function (d) { if (!d.title) errors.push(d.id + ': document without a title'); });
   Prompts.validate(k.prompts, k.byId).forEach(function (e) { errors.push(e); });
+  k.resources.forEach(function (resource) {
+    if (!resource.key || !resource.name || !resource.source) errors.push((resource.key || 'resource') + ': incomplete approved resource');
+    resource.relations.forEach(function (relation) { if (!k.resourceByKey[relation.target]) errors.push(resource.key + ': missing relationship target ' + relation.target); });
+  });
+  k.resourceDiagnostics.forEach(function (diagnostic) {
+    const message = (diagnostic.key || diagnostic.source) + ': ' + diagnostic.message;
+    if (/^(data\/resource-registry\.json|examples\/platform-engine-example\.js)/.test(diagnostic.source)) errors.push(message);
+    else warnings.push(message);
+  });
   return { errors: errors, warnings: warnings };
 }
 
-function diff(prevList, next) {
+function diff(prevList, next, keyField) {
+  keyField = keyField || 'id';
   const before = {}, after = {};
-  (prevList || []).forEach(function (c) { before[c.id] = c; });
-  next.forEach(function (c) { after[c.id] = c; });
-  let added = next.filter(function (c) { return !before[c.id]; }).map(function (c) { return c.id; });
+  (prevList || []).forEach(function (c) { before[c[keyField]] = c; });
+  next.forEach(function (c) { after[c[keyField]] = c; });
+  let added = next.filter(function (c) { return !before[c[keyField]]; }).map(function (c) { return c[keyField]; });
   let removed = Object.keys(before).filter(function (id) { return !after[id]; });
-  const updated = next.filter(function (c) { return before[c.id] && before[c.id].hash !== c.hash; }).map(function (c) { return c.id; });
+  const updated = next.filter(function (c) { return before[c[keyField]] && before[c[keyField]].hash !== c.hash; }).map(function (c) { return c[keyField]; });
   const renamed = [];
   removed.forEach(function (oldId) {
-    const match = next.find(function (c) { return added.indexOf(c.id) !== -1 && c.hash === before[oldId].hash; });
-    if (match) renamed.push({ from: oldId, to: match.id });
+    const match = next.find(function (c) { return added.indexOf(c[keyField]) !== -1 && c.hash === before[oldId].hash; });
+    if (match) renamed.push({ from: oldId, to: match[keyField] });
   });
   added = added.filter(function (id) { return !renamed.some(function (r) { return r.to === id; }); });
   removed = removed.filter(function (id) { return !renamed.some(function (r) { return r.from === id; }); });
@@ -60,8 +70,9 @@ let prev = null; try { prev = JSON.parse(fs.readFileSync(indexFile, 'utf8')); } 
 const v = validate(k);
 const changes = diff(prev && prev.components, k.components);
 const promptChanges = diff(prev && prev.prompts, k.prompts);
+const resourceChanges = diff(prev && prev.resources, k.resources, 'key');
 const index = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   syncedAt: new Date().toISOString(),
   stats: k.stats,
   categories: k.categories,
@@ -69,19 +80,21 @@ const index = {
     return { id: c.id, name: c.name, category: c.category, tags: c.tags, frameworks: c.frameworks, sourceFile: c.sourceFile, hash: c.hash, status: c.status };
   }),
   prompts: k.prompts.map(function (p) { return { id: p.id, title: p.title, category: p.category, hash: p.hash, status: p.status }; }),
-  docs: k.docs.map(function (d) { return { id: d.id, kind: d.kind, title: d.title, href: d.href }; })
+  docs: k.docs.map(function (d) { return { id: d.id, kind: d.kind, title: d.title, href: d.href }; }),
+  resources: k.resources.map(function (resource) { return { key: resource.key, id: resource.id, type: resource.type, name: resource.name, summary: resource.summary, status: resource.status, source: resource.source, href: resource.href, tags: resource.tags, platforms: resource.platforms, capabilities: resource.capabilities, limitations: resource.limitations, relations: resource.relations, hash: resource.hash }; })
 };
 const report = {
   syncedAt: index.syncedAt, previousSync: prev ? prev.syncedAt : null, durationMs: Date.now() - started,
-  totals: { components: k.stats.components, categories: k.stats.categories, prompts: k.stats.prompts, docs: k.docs.length },
-  changes: changes, promptChanges: promptChanges, validation: { errors: v.errors, warnings: v.warnings.length, warningSamples: v.warnings.slice(0, 20) }
+  totals: { components: k.stats.components, categories: k.stats.categories, prompts: k.stats.prompts, docs: k.docs.length, resources: k.stats.resources, resourceTypes: k.stats.resourceTypes },
+  changes: changes, promptChanges: promptChanges, resourceChanges: resourceChanges, validation: { errors: v.errors, warnings: v.warnings.length, warningSamples: v.warnings.slice(0, 20) }
 };
 
-console.log('Codely Knowledge Core: ' + k.stats.components + ' components, ' + k.stats.categories + ' categories, ' + k.stats.prompts + ' prompts, ' + k.docs.length + ' docs.');
+console.log('Codely Knowledge Core: ' + k.stats.components + ' component recipes, ' + k.stats.categories + ' categories, ' + k.stats.prompts + ' prompts, ' + k.docs.length + ' docs, ' + k.stats.resources + ' approved resources.');
 console.log('Changes since ' + (prev ? prev.syncedAt : 'never') + ': +' + changes.added.length + ' added, ~' + changes.updated.length + ' updated, ' + changes.renamed.length + ' renamed, -' + changes.removed.length + ' removed.');
 ['added', 'updated', 'removed'].forEach(function (key) { if (changes[key].length) console.log('  ' + key + ': ' + changes[key].slice(0, 15).join(', ') + (changes[key].length > 15 ? ' ...' : '')); });
 changes.renamed.forEach(function (r) { console.log('  renamed: ' + r.from + ' -> ' + r.to); });
 console.log('Prompts: +' + promptChanges.added.length + ' added, ~' + promptChanges.updated.length + ' updated, -' + promptChanges.removed.length + ' removed.');
+console.log('Resources: +' + resourceChanges.added.length + ' added, ~' + resourceChanges.updated.length + ' updated, -' + resourceChanges.removed.length + ' removed.');
 console.log('Validation: ' + v.errors.length + ' errors, ' + v.warnings.length + ' warnings.');
 v.errors.slice(0, 20).forEach(function (e) { console.log('  error: ' + e); });
 

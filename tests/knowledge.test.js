@@ -15,9 +15,39 @@ const fixedKnowledge = { get: function () { return k; } };
 test('knowledge matches the real registry and holds no secrets', function () {
   assert.equal(k.stats.components, loadRegistry(root).recipes.length);
   assert.equal(k.categories.reduce(function (s, c) { return s + c.count; }, 0), k.stats.components);
-  const meta = JSON.stringify(k.components) + JSON.stringify(k.docs);
+  const meta = JSON.stringify(k.components) + JSON.stringify(k.docs) + JSON.stringify(k.resources);
   assert.ok(!/API_KEY|sk-[a-z0-9]{10}/i.test(meta));
   assert.ok(k.docs.some(function (d) { return d.kind === 'lesson'; }));
+});
+
+test('approved resource registry is typed, connected and excludes invalid Codely 2050 records', function () {
+  assert.equal(k.stats.resourceTypes.component, k.stats.components);
+  assert.equal(k.stats.resourceTypes['smart-block'], 4);
+  assert.ok(k.stats.resourceTypes['website-kit'] >= 1);
+  assert.ok(k.stats.resourceTypes['funnel-kit'] >= 1);
+  assert.ok(k.stats.resourceTypes.shader >= 1);
+  assert.ok(k.stats.resourceTypes['3d-scene'] >= 1);
+  assert.equal(Object.keys(k.resourceByKey).length, k.resources.length);
+  k.resources.forEach(function (resource) {
+    assert.ok(!/^\.data|^\.env|factory\/drafts/.test(resource.source));
+    resource.relations.forEach(function (relation) { assert.ok(k.resourceByKey[relation.target], resource.key + ' -> ' + relation.target); });
+  });
+  assert.ok(k.resourceDiagnostics.some(function (diagnostic) { return /needs at least 4 sections/.test(diagnostic.message); }));
+  assert.equal(k.resourceByKey['template:kinetic-type'], undefined, 'invalid blueprints do not enter approved knowledge');
+});
+
+test('eval: resource search and relationship tools return honest approved records', function () {
+  const search = Tools.runTool(k, 'searchResources', { query: 'lime violet gradient', type: 'gradient' });
+  assert.equal(search.results[0].key, 'gradient:codely-lime-violet');
+  const kit = Tools.runTool(k, 'getResourceDetails', { key: 'website-kit:platform-engine-demo' });
+  assert.ok(kit.capabilities.indexOf('standalone HTML export') !== -1);
+  assert.ok(kit.limitations.some(function (item) { return /React or Next/.test(item); }));
+  const related = Tools.runTool(k, 'getRelatedResources', { key: 'smart-block:codely-hero' });
+  assert.ok(related.results.some(function (item) { return item.resource.key === 'gradient:codely-lime-violet'; }));
+  const shader = Tools.runTool(k, 'searchResources', { query: 'shader', type: 'shader', limit: 1 }).results[0];
+  assert.equal(shader.status, 'blueprint');
+  assert.match(Tools.runTool(k, 'getResourceDetails', { key: shader.key }).limitations.join(' '), /no executable shader source/i);
+  assert.match(Tools.runTool(k, 'getResourceDetails', { key: 'shader:not-real' }).error, /No approved Codely resource/);
 });
 
 test('eval: actual component count and categories come from the registry with no model', async function () {
@@ -63,6 +93,7 @@ test('eval: invalid tool arguments and unknown tools are rejected, never execute
   assert.match(Tools.runTool(k, 'searchComponents', {}).error, /missing query/);
   assert.match(Tools.runTool(k, 'searchComponents', { query: 'x', limit: 999 }).error, /out of range/);
   assert.match(Tools.runTool(k, 'searchComponents', { query: 'x', framework: 'cobol' }).error, /must be one of/);
+  assert.match(Tools.runTool(k, 'searchResources', { query: 'x', type: 'imaginary' }).error, /must be one of/);
   assert.match(Tools.runTool(k, 'searchComponents', { query: 'x', admin: true }).error, /unknown argument/);
   assert.match(Tools.runTool(k, 'deleteComponent', { id: 'x' }).error, /Unknown tool/);
   assert.match(Tools.runTool(k, 'getComponentDetails', '{not json').error, /not valid JSON/);

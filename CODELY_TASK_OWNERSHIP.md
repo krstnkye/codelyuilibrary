@@ -28,7 +28,7 @@ Updated: 2026-12-10
 
 ## Current locks
 
-- Agent 01 owns this batch's additive resource registry and the matching changes in `server/knowledge/`, `server/ai/tools.js`, knowledge-sync tooling/tests, schemas and integration records. No frontend entry point is included.
+- Agent 01 owns this batch's additive resource registry and the matching changes in `server/knowledge/`, `server/ai/`, knowledge-sync tooling/tests, schemas, integration records and verified schema-only corrections in `codely2050/src/experiences-concepts-2.js`. No frontend entry point is included.
 - Agent 01 owns the unmerged changes in `serve.js`, `server/auth.js`, `server/project-store.js`, `server/projects.js`, `core/project.js`, and `schemas/project.schema.json` through branch commit `0d41025`.
 - Agent 01 completed the Milestone 2 engine files at `1c96a36` and the matching integration contracts at `72dfd82`; there is no active Milestone 2 code or documentation lock. `index.html`, platform views, global styles and routing remain untouched.
 - The coordination baseline is committed at `ab36038`; no coordination-document edit is currently locked after this checkpoint update.

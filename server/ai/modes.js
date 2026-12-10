@@ -2,7 +2,7 @@
    chooses which read-only tools it may use. "auto" picks a mode from the message. */
 'use strict';
 
-const ALL = ['searchComponents', 'getComponentDetails', 'getComponentSource', 'getRelatedComponents', 'listCategories', 'getLibraryStats', 'searchDocumentation', 'searchPrompts', 'getPromptDetails', 'customizePrompt'];
+const ALL = ['searchComponents', 'getComponentDetails', 'getComponentSource', 'getRelatedComponents', 'listCategories', 'getLibraryStats', 'searchDocumentation', 'searchResources', 'getResourceDetails', 'getRelatedResources', 'searchPrompts', 'getPromptDetails', 'customizePrompt'];
 
 const MODES = [
   { id: 'guide', name: 'Codely Guide', short: 'Find your way around Codely',
