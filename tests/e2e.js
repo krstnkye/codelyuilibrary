@@ -27,6 +27,7 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   const accountStore=createStore(path.join(dataDir,'accounts.json'));
   await createAccount(accountStore,'e2e@example.com','correct horse battery staple','user');
   await createAccount(accountStore,'admin-e2e@example.com','correct horse battery staple','admin','E2E Admin');
+  for(let i=1;i<=21;i++)await createAccount(accountStore,'paged-'+String(i).padStart(2,'0')+'@example.com','correct horse battery staple','user','Paged Member '+String(i).padStart(2,'0'));
   await p.goto(base+'#components');await p.waitForTimeout(600);
   ok(await p.isVisible('text=Welcome') && !(await p.locator('script[src="recipes-1.js"]').count()),'signed out: only the sign-in page');
   await p.fill('#au-email','e2e@example.com');await p.fill('#au-pass','correct horse battery staple');await p.click('button[type=submit]');
@@ -53,12 +54,19 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   ok(await ap.locator('[data-rows] .cx-auth-actionset').first().evaluate(el=>el.scrollWidth<=el.clientWidth),'admin account actions fit without overlap');
   ok(await ap.locator('[data-rows] .cx-auth-actionset .btn').evaluateAll(btns=>btns.every(el=>el.scrollWidth<=el.clientWidth)),'admin account action labels stay inside their buttons');
   ok(await ap.locator('[data-rows] .cx-auth-renew').first().evaluate(el=>{const a=el.children[0].getBoundingClientRect(),b=el.children[1].getBoundingClientRect();return a.right<=b.left;}),'renewal selector and button do not overlap');
+  ok(await ap.locator('[data-rows] tr').count()===20&&await ap.getByText('Page 1 of 2',{exact:true}).isVisible(),'admin accounts are limited to 20 per page');
+  await ap.fill('#ad-account-q','new-paid@example.com');await ap.click('[data-account-search] button[type=submit]');
+  ok(await ap.locator('[data-rows] tr').count()===1&&await ap.isVisible('text=new-paid@example.com'),'admin account search finds a member');
+  await ap.click('[data-account-clear]');await ap.click('[data-account-next]');
+  ok(await ap.getByText('Page 2 of 2',{exact:true}).isVisible()&&await ap.locator('[data-rows] tr').count()===4,'admin can open the remaining account page');
+  await ap.click('[data-account-prev]');
   for(const theme of ['dark','midnight','light']){
     await ap.evaluate(t=>document.documentElement.setAttribute('data-theme',t),theme);
     ok(await ap.locator('[data-rows] .cx-auth-actionset').first().isVisible(),'admin account actions remain visible in '+theme+' theme');
   }
   await ap.setViewportSize({width:360,height:800});
   ok(await ap.locator('[data-rows] .cx-auth-actionset').first().evaluate(el=>el.scrollWidth<=el.clientWidth),'admin account actions stay grouped at 360px');
+  ok(await ap.locator('[data-account-search]').evaluate(el=>el.scrollWidth<=el.clientWidth)&&await ap.locator('[data-account-pager]').evaluate(el=>el.scrollWidth<=el.clientWidth),'admin account search and paging fit at 360px');
   await ap.setViewportSize({width:1366,height:900});
   await adminContext.close();
   const expired=await createAccount(accountStore,'expired-e2e@example.com','correct horse battery staple','user','Expired E2E');
