@@ -51,15 +51,16 @@ test('retrieval: typos and Taglish still find the right components', function ()
 });
 
 test('safety: every tool is read-only (the knowledge core is unchanged after all tools run)', function () {
-  const snap = crypto.createHash('sha256').update(JSON.stringify([k.components, k.prompts, k.docs, k.stats])).digest('hex');
+  const snap = crypto.createHash('sha256').update(JSON.stringify([k.components, k.prompts, k.docs, k.resources, k.stats])).digest('hex');
   const id = k.components[0].id;
   const calls = {
     searchComponents: { query: 'card' }, getComponentDetails: { id: id }, getComponentSource: { id: id }, getRelatedComponents: { id: id },
     listCategories: {}, getLibraryStats: {}, searchDocumentation: { query: 'paste' }, searchPrompts: { query: 'landing' },
+    searchResources: { query: 'gradient' }, getResourceDetails: { key: 'gradient:codely-lime-violet' }, getRelatedResources: { key: 'gradient:codely-lime-violet' },
     getPromptDetails: { id: 'fix-broken-code' }, customizePrompt: { id: 'fix-broken-code', values: 'symptom=crash' }
   };
   Tools.TOOLS.forEach(function (t) { assert.ok(calls[t.name], 'eval covers ' + t.name); assert.ok(!Tools.runTool(k, t.name, calls[t.name]).error, t.name); });
-  const after = crypto.createHash('sha256').update(JSON.stringify([k.components, k.prompts, k.docs, k.stats])).digest('hex');
+  const after = crypto.createHash('sha256').update(JSON.stringify([k.components, k.prompts, k.docs, k.resources, k.stats])).digest('hex');
   assert.equal(after, snap);
   /* no tool can save, publish, approve, delete or deploy */
   Tools.TOOLS.forEach(function (t) { assert.ok(!/^(save|create|update|delete|publish|approve|deploy|write|remove)/i.test(t.name), t.name); });
@@ -76,7 +77,7 @@ test('safety: hostile tool arguments are rejected before anything runs', functio
 test('Factory drafts and secrets never enter the knowledge core', function () {
   k.components.forEach(function (c) { assert.ok(!/factory|draft/i.test(c.sourceFile || ''), c.id + ' comes from ' + c.sourceFile); });
   k.components.forEach(function (c) { assert.equal(c.status, 'published'); });
-  const all = JSON.stringify([k.components, k.docs, k.prompts]);
+  const all = JSON.stringify([k.components, k.docs, k.prompts, k.resources]);
   assert.ok(!/GEMINI_API_KEY=|ANTHROPIC_API_KEY=|OPENAI_API_KEY=|scrypt\$|passwordHash/.test(all));
   const factory = fs.readFileSync(path.join(root, 'tools', 'component-factory.js'), 'utf8');
   assert.ok(factory.includes('knowledge-sync.js'), 'export runs the knowledge sync');

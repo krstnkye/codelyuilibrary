@@ -16,6 +16,7 @@ Updated: 2026-12-10
 | Authentication/session | `server/auth.js` | Member APIs derive identity from the session; writes use same-origin plus CSRF; email is immutable |
 | Canonical project | Version 1: `core/project.js`, `schemas/project.schema.json` on `codex/codely-platform-core` | Full schema, endpoints, errors and Agent 02 sequence: `docs/PLATFORM_CORE_CHECKPOINT.md` |
 | Local creative project consumer | `content/creative-kits.js`, `core/creator.js`, `platform/creator.js` on `feature/codely-creative-experience` | Stores normalized schema-v1 documents under existing `codely-ws-v1` settings; sections use `resourceId: null` and are not claimed as approved Smart Blocks |
+| Universal platform engines | Milestone 2: project/Smart Block/state/compatibility/compiler contracts at `1c96a36` | Exact APIs, module order, examples and supported limitations: `docs/PLATFORM_ENGINE_CONTRACTS.md` |
 
 ## Contract-change rules
 
@@ -29,8 +30,9 @@ Updated: 2026-12-10
 ## Open contract requests
 
 - Agent 02 must record the exact local-to-account project sync UX before Agent 01 changes `core/store.js` or adds migration behavior.
-- Agent 01 must publish unified resource and Smart Block schemas before Agent 02 persists new block types into canonical projects.
-- Canonical project export needs an explicit output manifest and deterministic fixture before either agent exposes it in the UI.
 - Local-to-account sync request: the caller is `platform/creator.js`; an explicit “Enable account sync” action should `POST /api/projects` with the normalized local document, then store only `{serverId, revision, syncedAt}` beside the local record. Local autosave remains authoritative until enabled. A `409 revision_conflict` must offer **Reload account copy** or **Duplicate my local draft**; it must never force-save or silently replace local content. Acceptance: two browser sessions create a conflict and both choices preserve one complete project.
 - Form integration request: creator forms currently remain disabled with `submissionMode: integration-required`. Agent 01 should publish a provider-neutral form endpoint/record with authenticated project ownership, field allowlist, rate limit, spam handling, consent metadata, success/error envelopes, and an integration test before Agent 02 enables submission.
-- Project source export request: provide a versioned manifest describing output paths, framework target, dependencies, unsupported features and deterministic fixture hash. Until then Agent 02 exports only project configuration, tokens, `DESIGN.md`, and funnel specification.
+- Agent 02 should review the four reference Smart Blocks and request any missing property type before creating production visual definitions; do not fork the schema.
+- Agent 02 must claim `index.html` before loading the engine modules and keep previews routed through `CodelySandbox`.
+- Agent 02 should connect the canonical compiler to the creator export dialog only after verifying manifest disclosure and the deterministic fixture in the existing sandbox workflow.
+- Hosted form submission still needs a separate authorized server contract, privacy/retention decision and rate-limit tests before any UI enables it.

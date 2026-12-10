@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codely.example/schemas/resource.schema.json",
+  "title": "Codely approved resource",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "name", "summary", "status", "source", "tags", "platforms", "capabilities", "limitations", "relations"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,79}$" },
+    "type": { "enum": ["animation", "background", "design-system", "funnel-kit", "gradient", "template", "website-kit"] },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "status": { "enum": ["published", "validated", "blueprint", "documented"] },
+    "source": { "type": "string", "pattern": "^(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9_./-]+$", "maxLength": 240 },
+    "href": { "type": "string", "pattern": "^#[A-Za-z0-9?&=/_<>:-]*$", "maxLength": 240 },
+    "tags": { "$ref": "#/$defs/shortList" },
+    "platforms": { "$ref": "#/$defs/shortList" },
+    "capabilities": { "$ref": "#/$defs/textList" },
+    "limitations": { "$ref": "#/$defs/textList" },
+    "relations": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "target"],
+        "properties": {
+          "type": { "type": "string", "pattern": "^[a-z][a-z-]{1,39}$" },
+          "target": { "type": "string", "pattern": "^[a-z0-9-]+:[a-z0-9][a-z0-9-]{1,119}$" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "shortList": { "type": "array", "maxItems": 50, "items": { "type": "string", "minLength": 1, "maxLength": 80 } },
+    "textList": { "type": "array", "maxItems": 50, "items": { "type": "string", "minLength": 1, "maxLength": 500 } }
+  }
+}

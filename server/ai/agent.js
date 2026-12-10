@@ -20,6 +20,7 @@ const MAX_MEMORY_LEN = 240;
 const TOOL_LABELS = {
   searchComponents: 'Searching the Codely library', getComponentDetails: 'Reading component details', getComponentSource: 'Reading the component source',
   getRelatedComponents: 'Finding similar components', listCategories: 'Listing categories', getLibraryStats: 'Checking library stats', searchDocumentation: 'Searching Codely docs',
+  searchResources: 'Searching approved Codely resources', getResourceDetails: 'Reading resource details', getRelatedResources: 'Following resource relationships',
   searchPrompts: 'Searching Codely Prompts', getPromptDetails: 'Reading a Codely prompt', customizePrompt: 'Adapting a Codely prompt'
 };
 

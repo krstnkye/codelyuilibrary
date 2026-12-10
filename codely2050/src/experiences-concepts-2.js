@@ -183,7 +183,7 @@
     experience: 'Looking through frosted windows at a beautiful sky that never stops changing.',
     signature: { name: 'Frosted Panels', how: 'backdrop-filter: blur(20px) saturate(1.5) on cards with semi-transparent white backgrounds. The sky is a CSS gradient animated with @keyframes (hue rotation). Scroll position maps to time-of-day, shifting gradient stops. Cards have CSS perspective transform driven by mouse position for a floating effect.' },
     tone: 'light', mood: ['airy', 'modern', 'clean'],
-    palette: [['bg','Sky','#E8F0FF','Dawn sky start'],['surface','Glass','rgba(255,255,255,0.3)','Frosted card'],['ink','Dark Blue','#1A2A4A','Text'],['muted','Cloud Grey','#7A8AA0','Secondary'],['accent','Sun Gold','#FFCC44','Temperature, highlights'],['accent2','Rain Blue','#4488DD','Precipitation']],
+    palette: [['bg','Sky','#E8F0FF','Dawn sky start'],['surface','Glass','#FFFFFF','Frosted card at 30% opacity'],['ink','Dark Blue','#1A2A4A','Text'],['muted','Cloud Grey','#7A8AA0','Secondary'],['accent','Sun Gold','#FFCC44','Temperature, highlights'],['accent2','Rain Blue','#4488DD','Precipitation']],
     type: { display: 'DM Sans', body: 'Inter', mono: 'JetBrains Mono', notes: 'DM Sans for clean, airy headings.' },
     layout: 'Floating glass cards over full-viewport gradient sky.', nav: 'Glass nav bar.', hero: 'Large temperature card over dawn sky.', cta: '"Check forecast"', footer: 'Glass footer bar.',
     routes: [], sections: [
@@ -194,7 +194,7 @@
     ],
     motion: { entrance: 'Sky brightens, cards float in.', hero: 'Continuous gradient shift.', scroll: 'Time-of-day progression.', camera: 'Mouse parallax.', hover: 'Card lifts.', click: 'None.', timing: 'Smooth gradient; snappy cards.', exit: 'Night sky.', reduced: 'Static sky. Cards appear instantly.' },
     scene: null, tech: { rendering: 'CSS backdrop-filter + gradient animation.', libraries: [], components: 'sky.js, cards.js, ui.js.', state: 'Scroll = time, mouse position.', budget: 'Under 30 KB.' },
-    render: ['css'], is3D: false, complexity: 'entry', interactivity: 'ambient', perf: 'light',
+    render: ['css'], is3D: false, complexity: 'considered', interactivity: 'ambient', perf: 'light',
     a11y: ['Cards have solid fallback bg for browsers without backdrop-filter.', 'All data in HTML.', 'Reduced motion: static sky.'], tags: ['css', 'glassmorphism', 'weather', 'light-theme', 'scroll-driven', 'parallax'],
     status: 'prompt', experimental: false, related: { experiences: ['zero-gravity', 'soft-matter'], components: [] }, version: 1, addedAt: '2026-12-09'
   });
@@ -293,7 +293,7 @@
     ],
     motion: { entrance: 'Hero cipher text appears.', hero: 'Decode animation.', scroll: 'Each section decodes on entry.', camera: 'None.', hover: 'Re-encrypt then re-decode.', click: 'CTA.', timing: '10 ms/char decode; 3 cycles before settling.', exit: 'None.', reduced: 'All text pre-decoded. No animation.' },
     scene: null, tech: { rendering: 'DOM text manipulation.', libraries: [], components: 'cipher.js, decode.js, ui.js.', state: 'Decoded state per section.', budget: 'Under 30 KB.' },
-    render: ['css'], is3D: false, complexity: 'entry', interactivity: 'ambient', perf: 'light',
+    render: ['css'], is3D: false, complexity: 'considered', interactivity: 'ambient', perf: 'light',
     a11y: ['Real text in DOM from the start (visually hidden, aria-live).', 'Cipher is visual effect only.', 'Reduced motion: instant reveal.'], tags: ['dom', 'text-effect', 'cybersecurity', 'dark-theme', 'scroll-driven'],
     status: 'prompt', experimental: false, related: { experiences: ['retro-terminal', 'signal'], components: [] }, version: 1, addedAt: '2026-12-09'
   });
@@ -319,7 +319,7 @@
     ],
     motion: { entrance: 'Cover fades in.', hero: 'Snap scroll.', scroll: 'Snap between sections with colour crossfade.', camera: 'None.', hover: 'None.', click: 'CTA.', timing: 'Scroll snap + 0.5 s colour transition.', exit: 'None.', reduced: 'No transition. Instant colour change.' },
     scene: null, tech: { rendering: 'CSS custom properties + scroll-snap.', libraries: [], components: 'magazine.js, themes.js, ui.js.', state: 'Current section index.', budget: 'Under 35 KB.' },
-    render: ['css'], is3D: false, complexity: 'entry', interactivity: 'ambient', perf: 'light',
+    render: ['css'], is3D: false, complexity: 'considered', interactivity: 'ambient', perf: 'light',
     a11y: ['Standard HTML content.', 'Colour contrast verified per theme.', 'Reduced motion: instant changes.'], tags: ['css', 'editorial', 'magazine', 'mixed-theme', 'scroll-snap'],
     status: 'prompt', experimental: false, related: { experiences: ['chronos', 'kinetic-type'], components: [] }, version: 1, addedAt: '2026-12-09'
   });

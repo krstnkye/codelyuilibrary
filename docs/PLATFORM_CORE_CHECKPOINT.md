@@ -12,6 +12,7 @@ Owner: Development Agent 01 (systems engineering)
 - Bounded project history (30 prior revisions), revision restoration, and non-destructive archiving.
 - Authenticated project endpoints using the existing member session and CSRF boundary.
 - Validation for duplicate IDs, size limits, JSON-only configuration fields, and prototype-pollution keys.
+- Milestone 2 universal engine slice: additive project migration, Smart Block registry/schema, compatibility findings, structured edits and recovery, funnel/form validation, and deterministic standalone/Blueprint compilation.
 
 The existing frontend still uses `core/store.js` and `codely-ws-v1`. This work deliberately does not switch or migrate the UI while Agent 02 is changing user-facing products. No local project is deleted or overwritten.
 
@@ -69,6 +70,7 @@ All routes require a current member session. Every write also requires the same 
 | `POST` | `/api/projects/:id/save` | `{baseRevision, project, label?}`; checkpoints the old state and saves the next revision. |
 | `GET` | `/api/projects/:id/history` | Revision metadata without duplicating full project bodies. |
 | `POST` | `/api/projects/:id/restore` | `{baseRevision, revision}`; restores an available historical snapshot as a new revision. |
+| `POST` | `/api/projects/:id/duplicate` | `{baseRevision, name?}`; creates an owned copy with a new ID at revision 1. |
 | `POST` | `/api/projects/:id/archive` | `{baseRevision}`; non-destructive removal from the active list. |
 | `POST` | `/api/projects/:id/unarchive` | `{baseRevision}`; restores an archived project to the active list. |
 
@@ -92,29 +94,39 @@ Important errors:
 ## Files modified
 
 - `core/project.js`
+- `core/smart-block.js`
+- `core/compatibility.js`
+- `core/project-state.js`
+- `core/project-compiler.js`
 - `schemas/project.schema.json`
+- `schemas/smart-block.schema.json`
+- `examples/platform-engine-example.js`
 - `server/project-store.js`
 - `server/projects.js`
 - `server/auth.js`
 - `serve.js`
 - `tests/projects.test.js`
+- `tests/platform-engines.test.js`
 - `tests/server.test.js`
+- `tests/e2e.js`
 - `CODELY_ARCHITECTURE.md`
 - `docs/PLATFORM_CORE_CHECKPOINT.md`
 
 ## Test results
 
-- `npm run lint`: passing (158 JavaScript files and 809 recipes).
-- `npm test`: passing (70 unit and server tests).
+- `npm run lint`: passing (170 JavaScript files and 809 recipes).
+- `npm test`: passing (76 unit, server and engine tests).
 - `npm run check`: passing (Factory, runtime, ecosystem, development-server security, and Knowledge Core checks).
 - `npm run e2e`: passing (all existing authenticated app, account/admin, project, AI, theme, responsive, accessibility-navigation, and sandbox browser checks).
+- Independent export browser check: passing (multipage render, gradient and no-submit form behavior outside the Codely editor).
 
 ## Known limitations
 
 - This is a single-node JSON persistence adapter, suitable for the current server. Horizontal deployment needs a transactional database implementation behind the same contract.
 - The frontend is not yet connected, so this adds no cloud-sync claim to the UI.
 - Revision history is bounded to 30 prior states; asset binaries should eventually move to object storage and remain referenced by ID.
-- Block composition constraints and export adapters will build on this schema in later platform-core slices.
+- The canonical project compiler currently supports standalone HTML/Blueprint output only. Complete-project React/Next.js adapters are not claimed.
+- Hosted form submission, lead retention, collaborative editing and frontend sync/autosave remain unimplemented.
 
 ## Tasks currently owned
 

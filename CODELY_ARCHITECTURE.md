@@ -68,3 +68,9 @@ Cross-device sync is not a user-facing capability until the local workspace is e
 Keep the current stack while the application remains a public read-only library with local tools. Add static thumbnails, indexed search, and virtualized or paginated browsing before substantially increasing the registry. Introduce a backend only for capabilities that genuinely need trust or shared state: AI credentials, accounts, cloud projects, moderation, analytics, or protected administration.
 
 Do not migrate to React, Next.js, or a database solely because the roadmap is large. Migrate only when measured UI complexity, collaboration requirements, or server rendering justify the operational cost.
+
+## Universal platform engines
+
+Milestone 2 adds pure shared engines on `codex/codely-platform-core`: canonical project migration/validation, Smart Block definitions and approved renderers, actionable compatibility auditing, scoped project state edits with recovery, and a deterministic project compiler. These modules are browser/Node UMD code and do not create a second application runtime.
+
+Preview and export use the same Smart Block renderers. Preview output still belongs in the existing opaque-origin sandbox; standalone compilation produces multipage HTML/CSS/JavaScript plus project/design/Blueprint artifacts. The detailed versioned contract and supported limits are in `docs/PLATFORM_ENGINE_CONTRACTS.md`.

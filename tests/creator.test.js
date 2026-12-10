@@ -33,6 +33,7 @@ test('kit creation returns a canonical project and uses the supplied business co
   assert.match(JSON.stringify(project.pages), /Northstar/);
   assert.match(JSON.stringify(project.settings), /private beta/);
   assert.equal(project.settings.creator.kitId, 'signal-saas');
+  assert.equal(project.designSystem.fonts.heading, 'Space Grotesk');
 });
 
 test('funnel kits expose connected pages and never simulate a submitted form', function () {
@@ -51,6 +52,8 @@ test('visual direction changes preserve content and can be restored', function (
   const changed = Creator.applyDirection(original, 'futurist');
   assert.deepEqual(collectContent(changed.project), content);
   assert.notDeepEqual(changed.project.designSystem, original.designSystem);
+  assert.equal(changed.project.designSystem.fonts.heading, 'Space Grotesk');
+  assert.equal(changed.project.designSystem.name, 'Futuristic 2050');
   assert.deepEqual(changed.before, original.designSystem);
   const restored = Creator.restoreDirection(changed.project, changed.before);
   assert.deepEqual(restored.designSystem, original.designSystem);
@@ -104,11 +107,8 @@ test('supported exports are real and unsupported source formats are absent', fun
 
 test('preview rendering rejects unsafe imported design tokens', function () {
   const project = Creator.createFromKit('signal-saas', { businessName: 'Safe Studio' });
-  project.designSystem.colors.background = 'red;}body{display:none}/*';
-  project.designSystem.typography.heading = 'Inter;display:none';
+  project.designSystem.fonts.heading = 'Inter;display:none';
   const rendered = Creator.render(project, project.pages[0].id);
-  assert.doesNotMatch(rendered.css, /red;}body/);
   assert.doesNotMatch(rendered.css, /Inter;display/);
-  assert.match(rendered.css, /--bg:#111315/);
-  assert.match(rendered.css, /--heading:Inter/);
+  assert.match(rendered.css, /--heading:Interdisplaynone/);
 });

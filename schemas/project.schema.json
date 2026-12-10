@@ -4,7 +4,7 @@
   "title": "Codely canonical project configuration",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "name", "description", "type", "visibility", "pages", "designSystem", "assets", "dependencies", "settings"],
+  "required": ["schemaVersion", "name", "description", "type", "visibility", "pages", "designSystem", "assets", "dependencies", "forms", "funnel", "settings"],
   "properties": {
     "schemaVersion": { "const": 1 },
     "name": { "type": "string", "minLength": 1, "maxLength": 80 },
@@ -24,37 +24,73 @@
       "type": "array", "maxItems": 100,
       "items": { "$ref": "#/$defs/dependency" }
     },
+    "forms": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/form" } },
+    "funnel": { "oneOf": [{ "$ref": "#/$defs/funnel" }, { "type": "null" }] },
     "settings": { "type": "object" }
   },
   "$defs": {
     "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$" },
     "page": {
       "type": "object", "additionalProperties": false,
-      "required": ["id", "name", "slug", "blocks", "settings"],
+      "required": ["id", "name", "slug", "blocks", "layout", "settings"],
       "properties": {
         "id": { "$ref": "#/$defs/id" }, "name": { "type": "string", "minLength": 1, "maxLength": 80 },
         "slug": { "type": "string", "minLength": 1, "maxLength": 160 },
         "blocks": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/block" } },
+        "layout": { "type": "object" },
         "settings": { "type": "object" }
       }
     },
     "block": {
       "type": "object", "additionalProperties": false,
-      "required": ["id", "resourceId", "kind", "content", "customization", "responsive", "motion", "dependencies"],
+      "required": ["id", "resourceId", "kind", "variant", "content", "design", "layout", "customization", "responsive", "motion", "editable", "dependencies"],
       "properties": {
         "id": { "$ref": "#/$defs/id" }, "resourceId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
         "kind": { "type": "string", "minLength": 1, "maxLength": 40 },
-        "content": { "type": "object" }, "customization": { "type": "object" }, "responsive": { "type": "object" }, "motion": { "type": "object" },
+        "variant": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "content": { "type": "object" }, "design": { "type": "object" }, "layout": { "type": "object" }, "customization": { "type": "object" }, "responsive": { "type": "object" }, "motion": { "type": "object" },
+        "editable": { "type": "array", "maxItems": 100, "items": { "type": "string", "minLength": 1, "maxLength": 120 } },
         "dependencies": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/id" } }
       }
     },
     "asset": {
       "type": "object", "additionalProperties": false, "required": ["id", "name", "type", "source", "meta"],
-      "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "type": "string", "minLength": 1, "maxLength": 80 }, "type": { "type": "string", "minLength": 1, "maxLength": 80 }, "source": { "type": "string", "minLength": 1, "maxLength": 20000 }, "meta": { "type": "object" } }
+      "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "type": "string", "minLength": 1, "maxLength": 80 }, "type": { "type": "string", "minLength": 1, "maxLength": 80 }, "source": { "type": "string", "minLength": 1, "maxLength": 400000 }, "meta": { "type": "object" } }
     },
     "dependency": {
       "type": "object", "additionalProperties": false, "required": ["id", "version", "source"],
       "properties": { "id": { "$ref": "#/$defs/id" }, "version": { "type": "string", "maxLength": 80 }, "source": { "type": "string", "minLength": 1, "maxLength": 80 } }
+    },
+    "form": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name", "fields", "submit", "privacy"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "fields": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/formField" } },
+        "submit": {
+          "type": "object", "additionalProperties": false, "required": ["mode", "endpointId", "successPageId"],
+          "properties": { "mode": { "enum": ["none", "endpoint"] }, "endpointId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] }, "successPageId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] } }
+        },
+        "privacy": {
+          "type": "object", "additionalProperties": false, "required": ["consentText", "retentionDays"],
+          "properties": { "consentText": { "type": "string", "maxLength": 1000 }, "retentionDays": { "type": "integer", "minimum": 0, "maximum": 3650 } }
+        }
+      }
+    },
+    "formField": {
+      "type": "object", "additionalProperties": false, "required": ["id", "label", "type", "required", "options", "validation"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "enum": ["text", "email", "tel", "number", "textarea", "select", "checkbox"] }, "required": { "type": "boolean" },
+        "options": { "type": "array", "maxItems": 100, "items": { "type": "string", "minLength": 1, "maxLength": 120 } }, "validation": { "type": "object" }
+      }
+    },
+    "funnel": {
+      "type": "object", "additionalProperties": false, "required": ["entryStepId", "steps"],
+      "properties": { "entryStepId": { "$ref": "#/$defs/id" }, "steps": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/funnelStep" } } }
+    },
+    "funnelStep": {
+      "type": "object", "additionalProperties": false, "required": ["id", "pageId", "nextStepId"],
+      "properties": { "id": { "$ref": "#/$defs/id" }, "pageId": { "$ref": "#/$defs/id" }, "nextStepId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] } }
     }
   }
 }
