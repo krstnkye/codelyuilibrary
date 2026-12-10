@@ -9,7 +9,7 @@ Updated: 2026-12-11
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
 | Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | No active batch after `faac935` | Available; next independent Factory task is the provenance/publication gate unless Agent 02 publishes a higher-priority dependency |
-| Agent 02 — Principal Creative Product Engineer | Not published in the visible remote | Creative frontend and user-facing products | Active per owner; exact branch and batch must be recorded by Agent 02 |
+| Agent 02 — Principal Creative Product Engineer | `codex/codely-frontend-stabilization` / attached isolated worktree | Milestone 3.5 frontend stabilization and integration readiness | Active; validating the combined application and refining truthful positioning, onboarding and About content for vibe coders |
 
 ## Shared-file ownership
 
@@ -28,6 +28,7 @@ Updated: 2026-12-11
 
 ## Current locks
 
+- Agent 02 owns this batch's narrow frontend positioning and onboarding changes in `index.html`, `platform/shell.js`, `platform/library.js`, `platform/studio.js`, `platform/account.js`, `lab.js`, matching browser tests and checkpoint documentation. No engine schema, persistence, AI provider, authentication or export implementation is included.
 - Agent 01 completed the generated catalog reconciliation at `faac935`; there is no active catalog file lock. The application entry point and frontend views were not changed.
 - Agent 01 completed the additive Quality Engine, platform-engine tests and matching contracts at `7fdd408`; there is no active Quality Engine file lock.
 - Agent 01 owns Batch 2 changes in the canonical project schema, project API/store, AI request context, Project Brain tests and matching contracts. No user-facing view or global style is included.
