@@ -477,7 +477,7 @@
 
   /* ---------------- meta / SEO per route ---------------- */
   var BASE_TITLE = 'Codely UI Library';
-  CX.POSITIONING = 'Codely is an AI-powered UI library and visual builder that helps creators discover, customize, test, and export production-ready web interfaces without starting from scratch.';
+  CX.POSITIONING = 'Codely — The Creative Development Platform for the AI Era. Built by a creator, for creators. Build the unbelievable. Without the complexity.';
   function setMeta(title, desc) {
     document.title = title ? title + ' · ' + BASE_TITLE : BASE_TITLE + ' — Build interfaces without starting from zero';
     function m(sel, attr, val) { var n = $(sel); if (n) n.setAttribute(attr, val); }

@@ -31,6 +31,6 @@ Updated: 2026-12-11
 | Multi-tenant database | Planned | Protected atomic JSON files are suitable for the current single Node instance | Required before horizontal scaling, team collaboration or production lead storage |
 | Project recovery | Validated local creator layer | Creator exposes undo/redo, saved revisions, refresh/restart recovery for unsaved work and explicit discard; canonical account sync remains separate | Agent 02 local UX; Agent 01 owns account sync/revision contract |
 | Website and funnel creator | Validated local workflow | Three website kits, two funnel kits, page/section editing, design directions, gradients, motion, responsive previews, local save/reopen and bounded exports | Agent 02; account sync and canonical compiler connection next |
-| About / founder story | Validated | Approved Kristine Danan / Socials by Tine background, story, mission, vision, values and Codely Promise | Agent 02; no private account data rendered |
+| About / founder story | Validated | Approved Kristine Danan / Socials by Tine identity, fellow-creator story, mission, vision, struggles/solutions, values, Codely Promise, original plus AI-assisted audiences, and a truthful ecosystem status | Agent 02; links, three themes and 360px layout pass browser checks; no private account data rendered |
 
 Status changes require a commit, test evidence, and an update to `CODELY_PROGRESS.md`.

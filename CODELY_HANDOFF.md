@@ -39,6 +39,7 @@ Agent 02's isolated branch is `feature/codely-creative-experience`. It now inclu
 - New visual sections intentionally use `resourceId: null`; they are canonical blocks but are not presented as approved Smart Blocks.
 - Website source and Blueprint remain disabled in the creator UI until the canonical compiler output is connected and disclosed there; cloud sync, hosted AI edits and form submission remain unavailable.
 - Milestone 4.5 adds bounded real-project/component context to approved prompts, concise/comprehensive previews, real Markdown download, focused website-change and continuation briefs, and a component-detail implementation-brief handoff. These are manual portable instructions, not a claimed native agent integration.
+- The About Codely page now uses the approved AI-era positioning and Kristine Danan / Socials by Tine identity, describes Codely as work by a fellow creator, names both original and AI-assisted audiences, and separates working ecosystem routes from future plans. All linked routes, themes and the 360px layout pass browser checks.
 
 Agent 01 review requests:
 

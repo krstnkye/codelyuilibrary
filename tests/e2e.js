@@ -87,6 +87,15 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   }
   await p.goto(base+'#about');await p.waitForTimeout(250);
   ok(await p.isVisible('text=Kristine Danan')&&await p.isVisible('text=Socials by Tine')&&await p.isVisible('text=Built by a creator, for creators.'),'about page presents the approved founder story');
+  const aboutCopy=await p.locator('.cx-about').textContent();
+  ok(aboutCopy.includes('Codely — The Creative Development Platform for the AI Era'),'about page uses the approved AI Era positioning');
+  ok(aboutCopy.includes('Freelancer, Social Media Manager, Creative Designer, Web & Funnel Designer and Builder'),'about page preserves the approved founder role');
+  ok(aboutCopy.includes('fellow creator')&&aboutCopy.includes('vibe coders')&&aboutCopy.includes('AI-assisted application developers'),'about page connects the founder story to original and AI-assisted audiences');
+  ok(await p.locator('[data-about-product]').count()>=6&&aboutCopy.includes('Available now')&&aboutCopy.includes('In development'),'about page distinguishes the working ecosystem from future plans');
+  const aboutLinks=await p.locator('[data-about-link]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
+  for(const href of aboutLinks){await p.goto(base+href);await p.waitForTimeout(120);ok(!(await p.isVisible('h1:has-text("Page not found")')),'about ecosystem link resolves: '+href);}
+  await p.goto(base+'#about');for(const theme of ['dark','midnight','light']){await p.evaluate(t=>document.documentElement.setAttribute('data-theme',t),theme);ok(await p.locator('.cx-about-ecosystem').isVisible(),'about ecosystem remains visible in '+theme+' theme');}
+  await p.setViewportSize({width:360,height:800});await p.waitForFunction(()=>parseFloat(getComputedStyle(document.querySelector('.main')).marginLeft)<1);const aboutOverflow=await p.evaluate(()=>[...document.querySelectorAll('.cx-about *')].filter(el=>{const r=el.getBoundingClientRect();return r.left<-1||r.right>window.innerWidth+1;}).slice(0,8).map(el=>({tag:el.tagName,cls:el.className,text:(el.textContent||'').trim().slice(0,50),left:Math.round(el.getBoundingClientRect().left),right:Math.round(el.getBoundingClientRect().right)})));ok(aboutOverflow.length===0,'about page fits at 360px without horizontal overflow'+(aboutOverflow.length?' '+JSON.stringify(aboutOverflow):''));await p.setViewportSize({width:1200,height:800});
   await p.goto(base+'#create');await p.waitForTimeout(500);
   ok(await p.isVisible('h1:has-text("What are you creating?")')&&await p.locator('[data-creative-kit]').count()===5,'creator opens with five complete kits');
   await p.click('[data-creative-kit="signal-saas"] [data-choose-kit]');
