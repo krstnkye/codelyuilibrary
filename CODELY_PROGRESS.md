@@ -17,6 +17,7 @@ Updated: 2026-12-10
 | Admin member management and responsive account controls | `main` through `e677e7b` | Paid member creation, duration, renewals, expiry, searchable paged accounts | Included in full browser suite |
 | Canonical project foundation | `codex/codely-platform-core` / `0d41025` | Schema v1, tenant-isolated persistence, CSRF, optimistic revisions, history, restore and archive | Lint; 70 unit/server tests; repository check; full browser suite |
 | Project integration documentation | `codex/codely-platform-core` / `e1c25ea` | API and Agent 02 integration sequence | Diff checked; references tested implementation |
+| Multi-agent coordination baseline | `codex/codely-platform-core` / `ab36038` | Feature matrix, ownership, contract index, progress and handoff records | Git state inspected; documentation links and whitespace checked |
 
 ## Current blockers and decisions
 

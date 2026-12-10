@@ -29,7 +29,7 @@ Updated: 2026-12-10
 ## Current locks
 
 - Agent 01 owns the unmerged changes in `serve.js`, `server/auth.js`, `server/project-store.js`, `server/projects.js`, `core/project.js`, and `schemas/project.schema.json` through branch commit `0d41025`.
-- Agent 01 owns this coordination-document batch until its commit is pushed.
+- The coordination baseline is committed at `ab36038`; no coordination-document edit is currently locked after this checkpoint update.
 - No Agent 02 file lock is visible yet. Absence of a visible lock is not permission to overwrite Agent 02's work; fetch and inspect before every batch.
 
 ## Dependency request format
