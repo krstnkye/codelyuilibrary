@@ -15,6 +15,7 @@ Updated: 2026-12-10
 | AI agent tools | `server/ai/tools.js`; `docs/CODELY_AI_ARCHITECTURE.md` | Tools remain read-only and schema-validated; changes happen through user-clicked application actions |
 | Authentication/session | `server/auth.js` | Member APIs derive identity from the session; writes use same-origin plus CSRF; email is immutable |
 | Canonical project | Version 1: `core/project.js`, `schemas/project.schema.json` on `codex/codely-platform-core` | Full schema, endpoints, errors and Agent 02 sequence: `docs/PLATFORM_CORE_CHECKPOINT.md` |
+| Universal platform engines | Milestone 2: project/Smart Block/state/compatibility/compiler contracts at `1c96a36` | Exact APIs, module order, examples and supported limitations: `docs/PLATFORM_ENGINE_CONTRACTS.md` |
 
 ## Contract-change rules
 
@@ -28,5 +29,6 @@ Updated: 2026-12-10
 ## Open contract requests
 
 - Agent 02 must record the exact local-to-account project sync UX before Agent 01 changes `core/store.js` or adds migration behavior.
-- Agent 01 must publish unified resource and Smart Block schemas before Agent 02 persists new block types into canonical projects.
-- Canonical project export needs an explicit output manifest and deterministic fixture before either agent exposes it in the UI.
+- Agent 02 should review the four reference Smart Blocks and request any missing property type before creating production visual definitions; do not fork the schema.
+- Agent 02 must claim `index.html` before loading the engine modules and keep previews routed through `CodelySandbox`.
+- Hosted form submission still needs a separate authorized server contract, privacy/retention decision and rate-limit tests before any UI enables it.

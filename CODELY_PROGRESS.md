@@ -7,7 +7,7 @@ Updated: 2026-12-10
 ## Git state
 
 - `origin/main`: `e677e7b` — admin account search and 20-row pagination.
-- `origin/codex/codely-platform-core`: `e1c25ea` — project contracts documented, built on `0d41025`.
+- `origin/codex/codely-platform-core`: `1c96a36` — universal platform engine slice, built on the project foundation.
 - No visible remote branch for Agent 02 at this checkpoint.
 
 ## Validated batches
@@ -18,6 +18,7 @@ Updated: 2026-12-10
 | Canonical project foundation | `codex/codely-platform-core` / `0d41025` | Schema v1, tenant-isolated persistence, CSRF, optimistic revisions, history, restore and archive | Lint; 70 unit/server tests; repository check; full browser suite |
 | Project integration documentation | `codex/codely-platform-core` / `e1c25ea` | API and Agent 02 integration sequence | Diff checked; references tested implementation |
 | Multi-agent coordination baseline | `codex/codely-platform-core` / `ab36038` | Feature matrix, ownership, contract index, progress and handoff records | Git state inspected; documentation links and whitespace checked |
+| Universal platform engine slice | `codex/codely-platform-core` / `1c96a36` | Project migration/state, Smart Blocks, compatibility, HTML/Blueprint compiler, funnels/forms and independent export proof | Lint 170/809; 76 tests; repository check; complete browser suite |
 
 ## Current blockers and decisions
 
@@ -31,4 +32,4 @@ Updated: 2026-12-10
 1. Record Agent 02's branch, batch and entry-point locks.
 2. Review and authorize integration of `codex/codely-platform-core` without overwriting Agent 02.
 3. Run combined lint, unit/server, repository and browser checks after integration.
-4. Agent 01 investigates the 809/329 runtime-registry mismatch or begins the unified resource/Smart Block contract, whichever does not conflict with Agent 02's declared batch.
+4. Agent 01's next independent task is the unified approved resource registry and Knowledge Core relationship adapter, unless Agent 02 reports a higher-priority backend dependency.
