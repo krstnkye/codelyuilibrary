@@ -20,7 +20,7 @@ Updated: 2026-12-10
 | Multi-agent coordination baseline | `codex/codely-platform-core` / `ab36038` | Feature matrix, ownership, contract index, progress and handoff records | Git state inspected; documentation links and whitespace checked |
 | Universal platform engine slice | `codex/codely-platform-core` / `1c96a36` | Project migration/state, Smart Blocks, compatibility, HTML/Blueprint compiler, funnels/forms and independent export proof | Lint 170/809; 76 tests; repository check; complete browser suite |
 | Universal engine integration contracts | `codex/codely-platform-core` / `72dfd82` | Stable project, Smart Block, compatibility, state, compiler, funnel/form and duplication contracts | Documentation references and whitespace checked against the validated implementation |
-| Admin access-period dropdown hotfix | `codex/codely-platform-core` / pending | Native duration controls inside scrolling admin tables prevent clipped option panels from overlapping adjacent rows and headers | Lint; 81 tests; repository check; full browser suite including three themes and 360px |
+| Admin access-period dropdown hotfix | `codex/codely-platform-core` / `63e93f2` | Native duration controls inside scrolling admin tables prevent clipped option panels from overlapping adjacent rows and headers | Lint; 81 tests; repository check; full browser suite including three themes and 360px |
 
 ## Current blockers and decisions
 
