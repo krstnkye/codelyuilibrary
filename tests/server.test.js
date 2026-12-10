@@ -59,6 +59,8 @@ test('project API validates CSRF and preserves optimistic revisions', async func
   assert.equal(r.status, 200); assert.equal((await r.json()).project.revision, 2);
   r = await fetch(base + '/api/projects/' + made.id + '/save', { method: 'POST', headers: headers, body: JSON.stringify({ baseRevision: 1, project: changed }) });
   assert.equal(r.status, 409); assert.equal((await r.json()).code, 'revision_conflict');
+  r = await fetch(base + '/api/projects/' + made.id + '/duplicate', { method: 'POST', headers: headers, body: JSON.stringify({ baseRevision: 2, name: 'Launch site copy' }) });
+  assert.equal(r.status, 201); const duplicate = (await r.json()).project; assert.notEqual(duplicate.id, made.id); assert.equal(duplicate.project.name, 'Launch site copy'); assert.equal(duplicate.revision, 1);
   r = await fetch(base + '/api/projects', { method: 'POST', headers: { 'content-type': 'application/json', origin: base }, body: '{}' });
   assert.equal(r.status, 403, 'writes require the session CSRF token');
 });

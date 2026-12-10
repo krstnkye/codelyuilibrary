@@ -8,11 +8,13 @@ try { chromium = require('playwright').chromium; } catch (e) { console.error('Pl
 const path = require('path');
 delete process.env.ANTHROPIC_API_KEY;
 /* The app is only served to signed-in members: use a throwaway account store with one member. */
-const fs = require('fs'), os = require('os');
+const fs = require('fs'), os = require('os'), http = require('http');
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-e2e-'));
 process.env.CODELY_DATA_DIR = dataDir;
 const { server } = require(path.join(__dirname, '..', 'serve.js'));
 const { createStore, createAccount } = require(path.join(__dirname, '..', 'server', 'auth.js'));
+const EngineExample = require(path.join(__dirname, '..', 'examples', 'platform-engine-example.js'));
+const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-compiler.js'));
 (async()=>{
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const base='http://127.0.0.1:'+server.address().port+'/';
@@ -182,6 +184,21 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   await p.goto(base+'#cat/buttons');await p.waitForTimeout(900);
   ok(/Content-Security-Policy/.test(await p.evaluate(()=>{var f=document.querySelector('.rprev iframe');return f?f.srcdoc:''})),'legacy previews use the sandbox document (CSP)');
   ok(/Buttons/.test(await p.title()),'legacy page title follows its heading');
+  // Milestone 2: compiled website runs independently from the Codely editor/server.
+  const exported=ProjectCompiler.compile(EngineExample.websiteProject(),EngineExample.registry());
+  const exportDir=fs.mkdtempSync(path.join(os.tmpdir(),'codely-export-e2e-'));
+  exported.files.forEach(item=>{const target=path.join(exportDir,item.path);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,item.content)});
+  let exportPosts=0;
+  const exportServer=http.createServer((req,res)=>{if(req.method==='POST')exportPosts++;const rel=req.url==='/'?'index.html':req.url.replace(/^\//,'');let target=path.resolve(exportDir,rel);if(!target.startsWith(exportDir+path.sep)){res.writeHead(403);return res.end()}fs.stat(target,(err,stat)=>{if(!err&&stat.isDirectory())target=path.join(target,'index.html');fs.readFile(target,(readErr,data)=>{if(readErr){res.writeHead(404);return res.end()}res.writeHead(200);res.end(data)})})});
+  await new Promise(resolve=>exportServer.listen(0,'127.0.0.1',resolve));
+  const exportBase='http://127.0.0.1:'+exportServer.address().port;
+  await p.goto(exportBase+'/');await p.waitForTimeout(500);
+  ok(await p.isVisible('h1:has-text("Build the unbelievable")'),'standalone compiled home page renders');
+  ok((await p.locator('.sb-home-home-hero').evaluate(el=>getComputedStyle(el).backgroundImage)).includes('linear-gradient'),'standalone gradient is applied');
+  await p.click('a[href="/contact/"]');await p.waitForTimeout(300);
+  await p.fill('input[name="name"]','Test User');await p.fill('input[name="email"]','test@example.com');await p.fill('textarea[name="message"]','Hello');await p.click('button[type="submit"]');
+  ok(/not configured/i.test(await p.textContent('.sb-form-status'))&&exportPosts===0,'standalone form does not simulate or send a submission');
+  await new Promise(resolve=>exportServer.close(resolve));fs.rmSync(exportDir,{recursive:true,force:true});
   ok(errs.length===0,'no console errors'+(errs.length?':\n  '+errs.join('\n  '):''));
   await b.close(); server.close();
   console.log(failed?failed+' failed':'All browser checks passed');

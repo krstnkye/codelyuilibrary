@@ -36,7 +36,7 @@ function createProjects(options) {
         const input = await body(req, res); if (input === undefined) return;
         return json(res, 201, { project: store.create(user.id, input.project || input) });
       }
-      const match = /^\/api\/projects\/([0-9a-f-]{36})(?:\/(save|history|restore|archive|unarchive))?$/.exec(url);
+      const match = /^\/api\/projects\/([0-9a-f-]{36})(?:\/(save|history|restore|duplicate|archive|unarchive))?$/.exec(url);
       if (!match) return missing(res);
       const id = match[1], action = match[2] || '';
       if (!action) {
@@ -52,8 +52,9 @@ function createProjects(options) {
       let result;
       if (action === 'save') result = store.update(user.id, id, input.baseRevision, input.project, input.label);
       else if (action === 'restore') result = store.restoreRevision(user.id, id, input.baseRevision, input.revision);
+      else if (action === 'duplicate') result = store.duplicate(user.id, id, input.baseRevision, input.name);
       else result = store.setArchived(user.id, id, input.baseRevision, action === 'archive');
-      return result ? json(res, 200, { project: result }) : missing(res);
+      return result ? json(res, action === 'duplicate' ? 201 : 200, { project: result }) : missing(res);
     } catch (error) { sendError(res, error); }
   }
 

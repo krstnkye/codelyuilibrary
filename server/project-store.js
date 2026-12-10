@@ -111,6 +111,14 @@ function createProjectStore(file, options) {
       record.archived = false;
       return changed(record, source.project, 'Restored revision ' + revision);
     },
+    duplicate: function (ownerId, projectId, baseRevision, name) {
+      const source = owned(ownerId, projectId); if (!source) return null;
+      expect(source, baseRevision);
+      const at = now(), project = Project.copy(source.project);
+      project.name = String(name || project.name + ' copy').replace(/\s+/g, ' ').trim().slice(0, Project.LIMITS.name);
+      const record = { id: uid(), ownerId: ownerId, revision: 1, archived: false, createdAt: at, updatedAt: at, project: Project.normalize(project), history: [] };
+      data.projects.push(record); save(); return current(record);
+    },
     setArchived: function (ownerId, projectId, baseRevision, archived) {
       const record = owned(ownerId, projectId); if (!record) return null;
       expect(record, baseRevision);
