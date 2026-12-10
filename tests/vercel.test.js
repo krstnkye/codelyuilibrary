@@ -21,5 +21,6 @@ test('Vercel bundles every file served by the authenticated Node handler', funct
     assert.ok(include.indexOf(pattern) !== -1, 'missing runtime files: ' + pattern);
   });
 
-  assert.deepEqual(config.rewrites, [{ source: '/(.*)', destination: '/api/index.js' }]);
+  assert.equal(config.rewrites, undefined, 'rewrites allow existing source files to bypass authentication');
+  assert.deepEqual(config.routes, [{ src: '/(.*)', dest: '/api/index.js' }]);
 });

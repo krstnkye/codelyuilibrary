@@ -5,10 +5,10 @@
       "includeFiles": "{*.html,*.css,*.js,*.webmanifest,*.svg,*.png,*.webp,*.txt,*.xml,auth/**,codely-brand/**,codely2050/**,content/**,core/**,data/**,platform/**,server/**}"
     }
   },
-  "rewrites": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "destination": "/api/index.js"
+      "src": "/(.*)",
+      "dest": "/api/index.js"
     }
   ]
 }
