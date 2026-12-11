@@ -4,11 +4,11 @@ Date: 2026-12-12
 
 ## Local address
 
-The isolated founder server uses:
+The integrated master server uses Codely's pinned address:
 
-`http://localhost:8081`
+`http://localhost:8080`
 
-It runs from `codex/codely-master-recovery` with a dedicated synthetic data directory. It does not read or overwrite the normal `.data` accounts and projects.
+It runs from the extracted `CODELY_MASTER.zip` source at the commit recorded in `Codely_Master_Manifest.json`, with a dedicated synthetic data directory. It does not read or overwrite the normal `.data` accounts and projects.
 
 ## Synthetic accounts
 
@@ -24,12 +24,12 @@ These credentials are local synthetic test data only and must not be reused in p
 From PowerShell:
 
 ```powershell
-cd "C:\Users\kianj\.codex\worktrees\codely-master-recovery\CULibrary"
+cd "C:\Users\kianj\Downloads\CODELY_MASTER_a6a10b6\CODELY_MASTER_SOURCE"
 $env:CODELY_DATA_DIR = "C:\Users\kianj\.codex\test-data\codely-founder-baseline-02-50fc008"
-node serve.js . 8081
+npm start
 ```
 
-Use `npm start` for the normal pinned `http://localhost:8080` development environment. Port 8081 is only for this isolated founder baseline.
+If dependencies are not already installed, run `npm install` once before `npm start`.
 
 ## Recommended evaluation
 
