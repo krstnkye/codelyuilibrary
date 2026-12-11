@@ -15,6 +15,8 @@ Updated: 2026-12-11
 2. Adopt approved Smart Blocks and connect `CodelyQuality` plus `CodelyProjectCompiler` to Creator export review.
 3. Add Agent Pack inspection/download only for compiler-ready standalone projects, with frontend-only and hosted-service limitations shown before download.
 
+Agent 03 must attach or push commit `70e497f527326f3189d296ca83a8a273461f33ee` before its 29 Node/HTTP and 17 browser acceptance checks can be reproduced exactly. Do not infer their contents from the reported totals.
+
 ## Blocked work
 
 - Agent 03 reconciliation is available; its additional two-account test and documentation remain to be integrated by Agent 03's consolidated workflow.

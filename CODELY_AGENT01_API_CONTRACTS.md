@@ -36,7 +36,7 @@ Invalid canonical documents return `400 invalid_project`. A stale write returns 
 
 `CodelyProjectSync.createClient({accountId, fetch?, now?})` exposes `create(project)`, `get(link)`, `save(link, project, label)`, `duplicateDraft(project, name)` and `list()`.
 
-A confirmed link is `{serverId, revision, syncedAt}`. The transport checks `/api/auth/session` before and after a request, sends canonical project data only, never retries a write automatically and does not own local storage. It may reject with `account_required`, `offline`, `network_unconfirmed`, `invalid_response`, `account_changed`, `csrf` or `revision_conflict`; conflict errors expose `currentRevision`.
+A confirmed link is `{serverId, revision, syncedAt}`. The transport checks `/api/auth/session` before and after a request, sends canonical project data only, never retries a write automatically and does not own local storage. It may reject with `account_required`, `offline`, `network_unconfirmed`, `invalid_response`, `account_changed`, `csrf` or `revision_conflict`; conflict errors expose `currentRevision`. If the server accepted and returned a valid write before the account changed or final confirmation failed, the rejection carries `remoteWriteConfirmed: true`; the local link still must not advance automatically.
 
 Frontend requirement: keep `codely-ws-v1` drafts authoritative until the user explicitly enables sync. On conflict offer **Reload account copy** and **Duplicate my local draft**. Never force-save or advance a confirmed revision after an unconfirmed response.
 

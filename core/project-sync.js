@@ -49,7 +49,9 @@
       if (!record || !UUID.test(record.id || '') || (expectedId && expectedId !== record.id) || !revision(record.revision) || !record.project) throw fault('Unexpected project response.', 502, 'invalid_response');
       return { project: Project.normalize(record.project), link: { serverId: record.id, revision: record.revision, syncedAt: now() }, archived: !!record.archived };
     }
-    function confirmCurrent(value) { return session().then(function () { return value; }); }
+    function confirmCurrent(value, remoteWriteConfirmed) {
+      return session().then(function () { return value; }).catch(function (error) { if (remoteWriteConfirmed) error.remoteWriteConfirmed = true; throw error; });
+    }
     function list() {
       return session().then(function () { return request('/api/projects', 'GET'); }).then(function (value) {
         if (!Array.isArray(value.projects)) throw fault('Unexpected account project list.', 502, 'invalid_response');
@@ -59,7 +61,7 @@
     }
     function create(project) {
       return Promise.resolve().then(function () { return Project.normalize(project); }).then(function (normalized) {
-        return session().then(function (csrf) { return request('/api/projects', 'POST', { project: normalized }, csrf); }).then(function (value) { return confirmCurrent(result(value)); });
+        return session().then(function (csrf) { return request('/api/projects', 'POST', { project: normalized }, csrf); }).then(function (value) { return confirmCurrent(result(value), true); });
       });
     }
     function get(link) {
@@ -69,7 +71,7 @@
     }
     function save(link, project, label) {
       return Promise.resolve().then(function () { return { link: metadata(link), project: Project.normalize(project) }; }).then(function (input) {
-        return session().then(function (csrf) { return request('/api/projects/' + input.link.serverId + '/save', 'POST', { baseRevision: input.link.revision, project: input.project, label: String(label || 'Creator account save').slice(0, 80) }, csrf); }).then(function (value) { return confirmCurrent(result(value, input.link.serverId)); });
+        return session().then(function (csrf) { return request('/api/projects/' + input.link.serverId + '/save', 'POST', { baseRevision: input.link.revision, project: input.project, label: String(label || 'Creator account save').slice(0, 80) }, csrf); }).then(function (value) { return confirmCurrent(result(value, input.link.serverId), true); });
       });
     }
     function duplicateDraft(project, name) {

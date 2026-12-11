@@ -9,7 +9,7 @@ Updated: 2026-12-11
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
 | Agent 01 — Principal Systems Engineer | `codex/codely-client-foundations` / attached isolated worktree | Milestone 5 professional client vertical slice | Integrated into `main` at `5cdbb02`; code and documentation locks released for Agent 02 consumption |
-| Agent 01 — Systems stabilization | `codex/agent01-ai-stabilization` after combined baseline `57a9887` | Backend consolidation, exact frontend contracts and recoverable transfer | Checkpoint complete and pushed; no production-code lock |
+| Agent 01 — Systems stabilization | `codex/agent01-ai-stabilization` after `d7561a8` | Agent 03 acceptance follow-up: cancellation, late-write reporting and source reconciliation | Corrections and full regression complete; transfer checkpoint in progress |
 | Agent 02 — Principal Creative Product Engineer | `codex/agent02-frontend-checkpoint` through `8259991` | Frontend truth, About completion and recoverable transfer checkpoint | Integrated locally into `main`; frontend locks released after combined validation |
 | Agent 03 — Reconciliation and QA | `codex/agent03-reconciliation` / `b3d2780` | Batch 2 semantic reconciliation, independent QA and transfer | 30 entries classified; no backend production conflict; additional two-account test remains on its branch |
 | Authorized integration | `main` / `57a9887` | Agent 01 + Agent 02 official combined baseline | Published and freshly validated; Agent 03 QA delta remains separate |

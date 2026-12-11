@@ -22,19 +22,22 @@ Date: 2026-12-11
 5. Standalone compiler/favicon and browser diagnostic correction found during final acceptance.
 6. Additive AI-3 readiness/progress/error contract, bounded Project Context Composer and a complete standalone Agent Pack generator built on the canonical compiler and Quality Engine.
 7. Agent Pack output interoperates with the existing revision-bound professional handoff, preserving the established client workspace/Brand Vault/brief/preview/approval contracts.
+8. AI chat cancellation is enforced before deterministic output and after provider/tool boundaries; late aborted responses cannot emit completion/source events.
+9. Account sync marks a valid server write followed by failed account confirmation with `remoteWriteConfirmed: true` while preserving the local draft and confirmed link.
 
 ## Verification
 
-- `npm run lint`: 225 JavaScript files and 809 recipes passed on the combined baseline.
-- `npm test`: 118/118 passed on the combined baseline. Agent 03 separately reports 119/119 with its additional two-account test.
+- `npm run lint`: 226 JavaScript files and 809 recipes passed after the Agent 03 acceptance follow-up.
+- `npm test`: 120/120 passed after adding late-cancellation and confirmed-remote-write regression coverage.
 - `npm run check`: 809 components, 57 runtime chunks, 949 approved resources and 42 prompts passed.
-- `CHROME_PATH=C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe npm run e2e`: all browser checks passed with no console errors at the implementation checkpoint. Later commits changed documentation only.
+- `CHROME_PATH=C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe npm run e2e`: the complete authenticated browser suite passed with no console errors after the backend corrections.
 
 ## Exact continuation point
 
 - Backend implementation is frozen after the combined verification. Do not start AI-4 or a new backend phase from this handoff.
 - Agent 02 next consumes the additive AI-3, explicit account-sync and approved-registry Agent Pack contracts documented in `CODELY_INTEGRATION_CONTRACTS.md`.
 - Agent 03 next integrates its QA-only documentation/test delta through its consolidated branch and reruns combined validation.
+- Agent 03's later reported `70e497f` package was unavailable locally and remotely; `docs/AGENT03_70E_BACKEND_RECONCILIATION.md` records the exact blocked comparison and the independently verified backend corrections.
 - Agent 01 resumes only for a verified compatibility defect, an approved durable AI-accounting policy, or an explicitly assigned backend integration dependency.
 
 ## Agent 02 integration
