@@ -48,6 +48,7 @@ Updated: 2026-12-11
 | Agent 01 recovery freeze | `codex/agent01-ai-stabilization` / `cc0f0f7` through `f8fe529` | Records main integration, complete verification evidence and exact continuation point; application code unchanged | Documentation diff inspected during authorized integration |
 | Agent 01 combined backend readiness | `codex/agent01-ai-stabilization` from combined `57a9887` | Inspected Agent 03's 30-entry reconciliation, verified no backend production replacement is required, and published exact frontend/API contracts without changing validated services | Fresh lint 225/809, 118/118 tests, repository check 809/57/949/42, and complete browser suite with no console errors on the combined baseline |
 | Agent 03 acceptance follow-up | Agent 01 branch after `d7561a8` | Corrected late AI cancellation and post-write account-change reporting; classified all ten reported requirements against the newer backend without claiming the unavailable `70e497f` package was inspected | Lint 226/809, 120/120 tests, repository check 809/57/949/42, and complete authenticated browser suite with no console errors |
+| Agent 01 final backend checkpoint | `codex/agent01-ai-stabilization` after `f7c0a3a` | Regression review found no further high-priority defect; added executable validation evidence and exact Agent 03 consolidation instructions | Final focused backend suite 56/56; existing 120/120, lint, repository and browser evidence retained |
 
 ## Current blockers and decisions
 

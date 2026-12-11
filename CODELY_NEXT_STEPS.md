@@ -7,7 +7,7 @@ Updated: 2026-12-11
 - GitHub pull request #1 integrated Agent 01 checkpoints A–E and the additive AI-3 contract at `e561208`.
 - The authorized local `main` integration adds Agent 02 frontend work through `8259991` and Agent 01's documentation-only recovery checkpoint through `f8fe529` without replacing either branch.
 - Agent 03 reconciliation checkpoint `b3d2780` has been inspected. Its production comparison found no missing or conflicting Agent 01 backend entry; its QA-only documentation/test delta remains separate for consolidated integration.
-- The combined Agent 01 and Agent 02 baseline is `57a9887`; current validation passes before this documentation-only integration-readiness update.
+- The combined Agent 01 and Agent 02 baseline is `57a9887`; Agent 01 backend acceptance continues through `f7c0a3a`, with 120/120 tests and the full browser suite passing.
 
 ## Next three product tasks
 
@@ -16,6 +16,8 @@ Updated: 2026-12-11
 3. Add Agent Pack inspection/download only for compiler-ready standalone projects, with frontend-only and hosted-service limitations shown before download.
 
 Agent 03 must attach or push commit `70e497f527326f3189d296ca83a8a273461f33ee` before its 29 Node/HTTP and 17 browser acceptance checks can be reproduced exactly. Do not infer their contents from the reported totals.
+
+After master consolidation, Agent 01's next backend assignment is durable AI usage accounting only after the owner approves storage, reset and subscription policy. Until then, validate consolidation defects only; do not start AI-4, AI-5 or another milestone.
 
 ## Blocked work
 

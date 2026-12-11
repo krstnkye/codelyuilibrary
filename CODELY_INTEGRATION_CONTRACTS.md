@@ -62,3 +62,5 @@ Updated: 2026-12-11
 | Combined source reconciliation | Agent 03 / Agents 01 and 02 | Agent 03 `b3d2780` manifest, reconciliation matrix and QA test | Agent 03 found no missing or conflicting backend production entry. Integrate its documentation/test delta without replacing the combined tree, then rerun lint, all tests, repository checks and browser acceptance. |
 
 Account-sync extension: a valid create/save response followed by failed final account confirmation rejects normally and adds `remoteWriteConfirmed: true`. The caller preserves its local draft and existing confirmed link, discloses the accepted remote write, and requires reauthentication; it never exposes the discarded project payload across accounts.
+
+Final consolidation authority: Agent 03 must follow `CODELY_HANDOFF_TO_AGENT03.md`, preserve the newer bounded/cancellation/persistence/export behavior, and pass `CODELY_AGENT01_VALIDATION_REPORT.md` gates before representing the master backend as validated.
