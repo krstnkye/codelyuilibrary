@@ -6,7 +6,7 @@ Updated: 2026-12-11
 
 ## Git state
 
-- `origin/main`: `a5a0471` — Milestones 3 through 4.5 and the Milestone 5 dependency handoff are integrated.
+- `origin/main`: `5cdbb02` — Milestones 3 through 4.5 plus the validated Milestone 5 client workspace foundation are integrated.
 - `origin/codex/codely-client-foundations`: `12b1692` — validated Milestone 5 client workspace foundation; documentation follows in the next checkpoint commit.
 - `origin/codex/codely-platform-core`: `ee21b71` — runtime/Factory reconciliation checkpoint.
 - Agent 02 worktree branch: `feature/codely-creative-experience` at the same integrated tree as `main` before this handoff-only checkpoint.

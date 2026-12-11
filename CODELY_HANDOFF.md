@@ -4,6 +4,8 @@ Updated: 2026-12-11
 
 ## Milestone 5 handoff and integration checkpoint
 
+The validated Agent 01 client workspace foundation and contracts are integrated into `origin/main` at `5cdbb02`.
+
 ### Repository state
 
 - Integrated baseline: `main` and `feature/codely-creative-experience` at `3c77ea8` before this documentation-only checkpoint.
