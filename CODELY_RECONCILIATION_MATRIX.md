@@ -36,8 +36,8 @@ The current file hashes were compared with all 30 manifest `after_sha256` values
 | `platform/creator.js` | Account upload, save, conflict and recovery UX | Superseded | Current explicitly creates and saves account copies, preserves local backups, reloads conflicts and duplicates drafts. |
 | `platform/studio.js` | Surface hosted-AI usage and contract state | Partial | Studio remains functional but does not yet consume every additive AI-3 usage/progress field. No older Batch 2 file was copied over it. |
 | `serve.js` | Connect account usage and project API behavior | Superseded | Current includes project API hardening, account-scoped AI calls, additive responses and security fixes. |
-| `server/ai-provider.js` | Shared account/server AI budgets | Superseded | Current uses concurrency-safe reservation, configurable enforcement, outcomes, cancellation, grounding and provenance validation. |
-| `server/ai/agent.js` | Bound tools and expose allowed operations | Superseded | Current retains four rounds/six calls, mode authorization, cancellation and progress events. |
+| `server/ai-provider.js` | Shared account/server AI budgets | Superseded | Current uses concurrency-safe reservation, configurable enforcement, outcomes, cancellation, grounding and approved-registry provenance validation. |
+| `server/ai/agent.js` | Bound tools and expose allowed operations | Superseded | Current retains four rounds/six calls and mode authorization; `c40ebf1` also prevents tool events or dispatch after late cancellation. |
 | `server/project-store.js` | Prevent invalid or failed writes | Superseded | Current is atomic, fail-closed, revision-aware and supports exact-revision handoff. |
 | `server/projects.js` | Validate project API mutations | Identical | Current SHA-256 equals Batch 2 `9d29979f8169fcc62a91f0ae22248807d9b0cb9594139e7b91e3c50ad27686ac`. |
 | `tests/ai-provider.test.js` | AI budget coverage | Superseded | Current covers concurrency, server allowance, enforcement, cancellation, provider failure, grounding and provenance. |
@@ -60,3 +60,5 @@ The current file hashes were compared with all 30 manifest `after_sha256` values
 ## Unavailable source
 
 Agent 03 checkpoints `70e497f`, `b2c553e` and `0526c45` and their Cloud archives remain unavailable. Their reported contents are not represented as inspected or integrated.
+
+Agent 03 QA checkpoint `82e720a2b4e804afbbbe454f478c2d48feb1f7f6` is also absent from the authoritative remote and shared worktrees. Its four `qa/agent03` files therefore remain blocked on source transfer; the two reported production failures were independently reproduced as deterministic unit cases and corrected without weakening the reported acceptance requirements.
