@@ -25,7 +25,7 @@ From PowerShell:
 
 ```powershell
 cd "C:\Users\kianj\.codex\worktrees\codely-master-recovery\CULibrary"
-$env:CODELY_DATA_DIR = "C:\Users\kianj\.codex\test-data\codely-founder-baseline-02"
+$env:CODELY_DATA_DIR = "C:\Users\kianj\.codex\test-data\codely-founder-baseline-02-50fc008"
 node serve.js . 8081
 ```
 
