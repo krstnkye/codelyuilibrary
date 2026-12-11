@@ -34,20 +34,21 @@ Updated: 2026-12-11
 | Milestone 5 dependency review | documentation-only handoff checkpoint | Confirmed existing project/revision/export foundations and recorded missing client, brief, Brand Vault, preview grant, feedback, approval and handoff contracts without simulating them | Git/worktree reconciliation; contract/code inspection; existing combined validation retained |
 | Milestone 5 client workspace foundation | `codex/codely-client-foundations` / `12b1692` | Owner workspace, reusable Brand Vault/briefs, canonical project application, exact-revision previews, feedback, approvals, audit records, revocation and truthful professional handoff ZIP | Lint 209/809; 96 tests; repository/Knowledge checks; complete browser suite; two-tenant workflow, token, rate-limit and revision tests |
 | Agent 02 recoverable frontend checkpoint | `codex/agent02-frontend-checkpoint` from `9657a14` | Added a sanitized transfer contract, explicit frontend truth states and permanent continuation record without changing application behavior | 96 unit/server tests; repository check; complete browser suite with no console errors |
+| Agent 02 frontend truth and founder checkpoint | `codex/agent02-frontend-checkpoint` / `f0f7a35` and `7fc718a` | Corrected stale 473-record metadata and unrelated Background Maker route; added the approved role, Founder’s Letter, factual development timeline and honest feedback status | TDD browser assertions failed before each change and the complete browser suite passed after each checkpoint |
 
 ## Current blockers and decisions
 
-- Agent 01 and Agent 02 work through `3c77ea8` is integrated into `main`; no remote agent commit is outside `main` at this checkpoint.
+- Agent 01’s stabilization/AI-3/Agent Pack work is pushed through `385a8e4` on `origin/codex/agent01-ai-stabilization` and is not integrated into this Agent 02 branch.
 - Milestone 5 client/agency product UI remains unimplemented, but the authorization, persistence and handoff contracts are now available in `docs/CLIENT_WORKSPACE_CONTRACTS.md`.
 - Generated runtime data is synchronized at 809 recipe records and 57 chunks, but `index.html` still loads recipes eagerly. Do not claim incremental startup until Agent 02 coordinates the entry-point migration.
 - Live-model AI evaluation still needs a configured provider key; demo/simulated results must remain labelled honestly.
-- Agent 02's worktree is clean at the integrated baseline and this handoff releases frontend files for the next authorized batch.
+- Agent 03's reported reconciliation source remains unavailable in fetched refs; combined validation is not claimed.
 - The canonical project compiler intentionally supports complete-project standalone HTML/Blueprint only. Component converters do not prove WordPress, GoHighLevel, Systeme.io or framework project compatibility.
 - Hosted form submission and leads remain unavailable pending an approved privacy/retention contract and production persistence.
 
 ## Next coordinated batch
 
-1. Build Agent 02's private owner-only client workspace UI against the published contract, then prove the revoked-link and two-account browser journeys.
-2. Implement explicit local-to-account project sync/conflict UX against the existing project API.
-3. Connect approved Smart Blocks, Quality findings and canonical compiler exports to the Creator so handoffs can include deployable source.
-4. Define the Agent Pack manifest/generator contract; keep the current Markdown workflow manual until it exists.
+1. Reconcile Agent 03 source when supplied and integrate Agent 01's validated branch through an authorized combined-validation step.
+2. Consume `core/project-sync.js` for explicit local-to-account sync/conflict UX without changing local-first recovery.
+3. Connect approved Smart Blocks, Quality findings and canonical compiler exports to Creator; then expose Agent Pack review only for eligible standalone projects.
+4. Build the private client workspace/Brand Vault UI against `docs/CLIENT_WORKSPACE_CONTRACTS.md`.
