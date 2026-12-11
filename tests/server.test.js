@@ -38,7 +38,8 @@ test('without a session only the sign-in page is served', async function () {
     r = await anon(base + p);
     assert.ok(p === '/index.html' ? !(await r.text()).includes('recipes-1.js') : r.status === 401, p + ' must not be served without a session');
   }
-  for (const p of ['/api/ai/status', '/api/projects']) assert.equal((await anon(base + p)).status, 401, p);
+  for (const p of ['/api/ai/status', '/api/projects', '/api/client-workspaces']) assert.equal((await anon(base + p)).status, 401, p);
+  assert.equal((await anon(base + '/client-preview/not-a-token')).status, 404);
   assert.equal((await anon(base + '/api/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).status, 401);
   assert.equal((await anon(base + '/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).status, 401);
   for (const p of ['/auth/auth.js', '/auth/auth.css', '/favicon.svg', '/mascot.webp']) assert.equal((await anon(base + p)).status, 200, p);
@@ -79,7 +80,7 @@ test('serves the app with security headers', async function () {
   assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
 });
 test('never serves secrets or server code', async function () {
-  for (const p of ['/.env', '/.env.example', '/server/ai-provider.js', '/tests/helpers.js', '/package.json', '/%2e%2e/%2e%2e/etc/passwd', '/node_modules/x']) {
+  for (const p of ['/.env', '/.env.example', '/.data/client-workspaces.json', '/server/ai-provider.js', '/tests/helpers.js', '/package.json', '/%2e%2e/%2e%2e/etc/passwd', '/node_modules/x']) {
     const r = await fetch(base + p);
     assert.notEqual(r.status, 200, p + ' should not be served');
   }

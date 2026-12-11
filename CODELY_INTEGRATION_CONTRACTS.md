@@ -19,6 +19,7 @@ Updated: 2026-12-11
 | Local creative project consumer | `content/creative-kits.js`, `core/creator.js`, `platform/creator.js` on `feature/codely-creative-experience` | Stores normalized schema-v1 documents under existing `codely-ws-v1` settings; sections use `resourceId: null` and are not claimed as approved Smart Blocks |
 | Universal platform engines | Milestone 2: project/Smart Block/state/compatibility/compiler contracts at `1c96a36` | Exact APIs, module order, examples and supported limitations: `docs/PLATFORM_ENGINE_CONTRACTS.md` |
 | Project Quality Engine | `core/quality.js`; deterministic report contract | Run before offering a professional export; block on `error`, show `warning` and `info`, and distinguish `certainty: measured` from `heuristic` |
+| Client workspace and Brand Vault | Version 1: `core/client-workspace.js`, `schemas/client-workspace.schema.json`, `server/client-workspaces.js` at `12b1692` | Owner-only workspace, reusable brands/briefs, exact project revisions, revocable previews, feedback, approvals and truthful handoff; consumer sequence: `docs/CLIENT_WORKSPACE_CONTRACTS.md` |
 | Generated runtime catalog | `tools/component-factory.js`, `data/runtime-index.js`, `data/chunks/`, `runtime-loader.js` | Generated IDs and category chunks must match the published recipe source; run `npm run components:export` after recipe changes and `npm run runtime:check` before integration |
 
 ## Contract-change rules
@@ -32,6 +33,7 @@ Updated: 2026-12-11
 
 ## Open contract requests
 
+- Agent 02 may now consume the private owner and capability-preview APIs documented in `docs/CLIENT_WORKSPACE_CONTRACTS.md`; do not create a parallel client/brand/brief store. The first UI must remain owner-only until its two-account and revoked-link browser checks pass.
 - Agent 02 must record the exact local-to-account project sync UX before Agent 01 changes `core/store.js` or adds migration behavior.
 - Local-to-account sync request: the caller is `platform/creator.js`; an explicit “Enable account sync” action should `POST /api/projects` with the normalized local document, then store only `{serverId, revision, syncedAt}` beside the local record. Local autosave remains authoritative until enabled. A `409 revision_conflict` must offer **Reload account copy** or **Duplicate my local draft**; it must never force-save or silently replace local content. Acceptance: two browser sessions create a conflict and both choices preserve one complete project.
 - Form integration request: creator forms currently remain disabled with `submissionMode: integration-required`. Agent 01 should publish a provider-neutral form endpoint/record with authenticated project ownership, field allowlist, rate limit, spam handling, consent metadata, success/error envelopes, and an integration test before Agent 02 enables submission.
