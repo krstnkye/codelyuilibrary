@@ -9,7 +9,7 @@ Updated: 2026-12-11
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
 | Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | No active batch after `faac935` | Available; next independent Factory task is the provenance/publication gate unless Agent 02 publishes a higher-priority dependency |
-| Agent 02 — Principal Creative Product Engineer | `codex/codely-frontend-stabilization` / attached isolated worktree | Milestone 3.5 frontend stabilization and integration readiness | Active; validating the combined application and refining truthful positioning, onboarding and About content for vibe coders |
+| Agent 02 — Principal Creative Product Engineer | `codex/codely-frontend-stabilization` / attached isolated worktree | No active batch after `59961d5` | Available; exact continuation is the opt-in project sync and quality-review UI after authorized integration |
 
 ## Shared-file ownership
 
@@ -28,7 +28,7 @@ Updated: 2026-12-11
 
 ## Current locks
 
-- Agent 02 owns this batch's narrow frontend positioning and onboarding changes in `index.html`, `auth/auth.js`, `platform/shell.js`, `platform/library.js`, `platform/studio.js`, `platform/account.js`, `lab.js`, matching browser tests and checkpoint documentation. No engine schema, persistence, AI provider, authentication logic or export implementation is included.
+- Agent 02 completed the frontend positioning and onboarding batch at `59961d5`; there is no active frontend file lock from that batch.
 - Agent 01 completed the generated catalog reconciliation at `faac935`; there is no active catalog file lock. The application entry point and frontend views were not changed.
 - Agent 01 completed the additive Quality Engine, platform-engine tests and matching contracts at `7fdd408`; there is no active Quality Engine file lock.
 - Agent 01 owns Batch 2 changes in the canonical project schema, project API/store, AI request context, Project Brain tests and matching contracts. No user-facing view or global style is included.
