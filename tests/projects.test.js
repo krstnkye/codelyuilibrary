@@ -93,3 +93,58 @@ test('Project Brain persists with revisions, restores, duplicates and stays tena
     assert.equal(restored.revision, 4); assert.equal(restored.brain.brand.name, 'Northstar');
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('rejected project and Brain mutations do not advance revision or checkpoint history', function () {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-invalid-save-'));
+  try {
+    const file = path.join(dir, 'projects.json'), store = createProjectStore(file);
+    const original = store.create('user-a', sample()), before = fs.readFileSync(file, 'utf8');
+    assert.throws(function () { store.update('user-a', original.id, 1, Object.assign(sample(), { type: 'unsupported' })); }, /type/i);
+    assert.throws(function () { store.updateBrain('user-a', original.id, 1, { selectedResources: [{ key: '../../private' }] }); }, /resource key/);
+    assert.deepEqual(store.get('user-a', original.id), original);
+    assert.equal(store.history('user-a', original.id).length, 1);
+    assert.equal(fs.readFileSync(file, 'utf8'), before);
+    assert.equal(store.update('user-a', original.id, 1, sample('Valid save')).revision, 2);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('failed file replacement leaves cached project, revisions and disk unchanged', function () {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-failed-write-'));
+  const file = path.join(dir, 'projects.json'), store = createProjectStore(file);
+  const original = store.create('user-a', sample()), before = fs.readFileSync(file, 'utf8');
+  const rename = fs.renameSync;
+  try {
+    fs.renameSync = function () { throw new Error('Simulated disk replacement failure'); };
+    assert.throws(function () { store.update('user-a', original.id, 1, sample('Not saved')); }, /replacement failure/);
+    assert.throws(function () { store.create('user-a', sample('Not created')); }, /replacement failure/);
+    assert.throws(function () { store.setArchived('user-a', original.id, 1, true); }, /replacement failure/);
+    assert.deepEqual(store.get('user-a', original.id), original);
+    assert.equal(store.list('user-a', true).length, 1);
+    assert.equal(store.history('user-a', original.id).length, 1);
+    assert.equal(fs.readFileSync(file, 'utf8'), before);
+    assert.deepEqual(fs.readdirSync(dir), ['projects.json']);
+  } finally { fs.renameSync = rename; fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('unreadable or unsupported persisted store fails closed on every attempt', function () {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-corrupt-store-'));
+  try {
+    const file = path.join(dir, 'projects.json'), store = createProjectStore(file);
+    for (const corrupt of ['{', '{"version":99,"projects":[]}']) {
+      fs.writeFileSync(file, corrupt);
+      for (let i = 0; i < 2; i++) assert.throws(function () { store.create('user-a', sample()); });
+      assert.equal(fs.readFileSync(file, 'utf8'), corrupt);
+    }
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('missing save and Brain documents are rejected without creating empty revisions', function () {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-missing-project-'));
+  try {
+    const store = createProjectStore(path.join(dir, 'projects.json'));
+    const project = store.create('user-a', sample());
+    assert.equal(capture(function () { store.update('user-a', project.id, 1); }).code, 'invalid_project');
+    assert.equal(capture(function () { store.updateBrain('user-a', project.id, 1); }).code, 'invalid_brain');
+    assert.deepEqual(store.get('user-a', project.id), project);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});

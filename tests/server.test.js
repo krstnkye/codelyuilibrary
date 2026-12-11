@@ -42,7 +42,7 @@ test('without a session only the sign-in page is served', async function () {
   assert.equal((await anon(base + '/client-preview/not-a-token')).status, 404);
   assert.equal((await anon(base + '/api/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).status, 401);
   assert.equal((await anon(base + '/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).status, 401);
-  for (const p of ['/auth/auth.js', '/auth/auth.css', '/favicon.svg', '/mascot.webp']) assert.equal((await anon(base + p)).status, 200, p);
+  for (const p of ['/auth/auth.js', '/auth/auth.css', '/favicon.svg', '/favicon.ico', '/mascot.webp']) assert.equal((await anon(base + p)).status, 200, p);
   // signed in: the app itself
   r = await fetch(base + '/');
   assert.ok((await r.text()).includes('recipes-1.js'));
@@ -88,6 +88,9 @@ test('never serves secrets or server code', async function () {
 test('AI status reports demo mode without a key', async function () {
   const j = await (await fetch(base + '/api/ai/status')).json();
   assert.equal(j.configured, false);
+  assert.equal(j.usage.scope, 'account');
+  assert.equal(j.usage.durable, false);
+  assert.equal(j.usage.dailyLimit, 20);
   assert.ok(!JSON.stringify(j).match(/sk-/));
 });
 test('AI endpoint validates requests', async function () {

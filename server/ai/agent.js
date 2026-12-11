@@ -11,10 +11,12 @@ const Identity = require('./identity.js');
 const Tools = require('./tools.js');
 const Search = require('../knowledge/search.js');
 const Modes = require('./modes.js');
+const AIContract = require('../../core/ai-contract.js');
 
 const MAX_TURNS = 16;
 const MAX_MSG = 8000;
 const MAX_ROUNDS = 4;
+const MAX_TOOL_CALLS = 6;
 const MAX_MEMORY = 20;
 const MAX_MEMORY_LEN = 240;
 const TOOL_LABELS = {
@@ -107,11 +109,13 @@ async function chat(adapter, k, body, emit, signal) {
   const input = checkInput(body);
   const last = input.messages[input.messages.length - 1].content;
   const quick = instant(k, last);
-  if (quick) { emit({ t: 'delta', text: quick.text }); emit({ t: 'sources', components: [], invalid: [] }); return { text: quick.text, instant: true, usage: null }; }
+  if (quick) { emit(AIContract.progress('accepted', 5, 'Using the local Codely registry.')); emit({ t: 'delta', text: quick.text }); emit({ t: 'sources', components: [], invalid: [] }); emit(AIContract.progress('complete', 100, 'Registry answer ready.')); return { text: quick.text, instant: true, usage: null }; }
   if (!adapter) { const e = new Error('No AI provider is configured.'); e.status = 503; throw e; }
 
   const picked = Modes.resolve(input.mode, last);
+  emit(AIContract.progress('accepted', 5, 'Request accepted.'));
   emit({ t: 'mode', id: picked.mode.id, name: picked.mode.name, auto: picked.auto });
+  emit(AIContract.progress('retrieving', 15, 'Retrieving approved Codely context.'));
   const ctx = contextBlock(k, input, last);
   const system = Identity.systemPrompt({ providerName: adapter.name, model: adapter.model }) + '\n\nActive mode: ' + picked.mode.name + '. ' + picked.mode.instructions + '\n\n' + ctx.text;
   const toolDecls = Tools.declarations().filter(function (d) { return picked.mode.tools.indexOf(d.name) !== -1; });
@@ -120,12 +124,19 @@ async function chat(adapter, k, body, emit, signal) {
   const toolsUsed = [];
   let full = '', out = null;
   for (let round = 0; round <= MAX_ROUNDS; round++) {
-    const allowTools = round < MAX_ROUNDS;
+    const allowTools = round < MAX_ROUNDS && toolsUsed.length < MAX_TOOL_CALLS;
     out = await adapter.turn({ system: system, messages: messages, tools: allowTools ? toolDecls : null, maxTokens: 4096, temperature: 0.6, signal: signal }, function (d) { full += d; emit({ t: 'delta', text: d }); });
     if (out.usage) { usage.inputTokens += out.usage.inputTokens; usage.outputTokens += out.usage.outputTokens; }
     if (!out.toolCalls.length || !allowTools || out.refused) break;
+    if (out.toolCalls.length > MAX_TOOL_CALLS - toolsUsed.length) {
+      const e = new Error('The AI requested too many tool calls. Try a narrower request.'); e.status = 502; throw e;
+    }
+    if (out.toolCalls.some(function (c) { return !toolDecls.some(function (d) { return d.name === c.name; }); })) {
+      const e = new Error('The AI requested a tool not available in this mode. Try again.'); e.status = 502; throw e;
+    }
     messages.push({ role: 'assistant', content: out.text, toolCalls: out.toolCalls, raw: out.raw });
     const results = out.toolCalls.map(function (c) {
+      emit(AIContract.progress('tools', Math.min(80, 30 + toolsUsed.length * 10), TOOL_LABELS[c.name] || 'Using a Codely tool'));
       emit({ t: 'tool', name: c.name, label: TOOL_LABELS[c.name] || 'Using a Codely tool' });
       toolsUsed.push(c.name);
       return { id: c.id, name: c.name, content: Tools.runTool(k, c.name, c.args) };
@@ -133,9 +144,11 @@ async function chat(adapter, k, body, emit, signal) {
     messages.push({ role: 'tool', results: results });
     if (out.text && !/\n\s*$/.test(full)) { full += '\n\n'; emit({ t: 'delta', text: '\n\n' }); }
   }
+  emit(AIContract.progress('validating', 90, 'Validating sources and links.'));
   const links = linkedComponents(k, full);
   emit({ t: 'sources', components: links.valid.map(function (id) { return Tools.card(k.byId[id]); }), invalid: links.invalid });
+  emit(AIContract.progress('complete', 100, 'Answer complete.'));
   return { text: full, refused: !!(out && out.refused), truncated: !!(out && out.truncated), usage: usage, toolsUsed: toolsUsed, mode: picked.mode.id };
 }
 
-module.exports = { chat: chat, checkInput: checkInput, instant: instant, linkedComponents: linkedComponents, MAX_ROUNDS: MAX_ROUNDS };
+module.exports = { chat: chat, checkInput: checkInput, instant: instant, linkedComponents: linkedComponents, MAX_ROUNDS: MAX_ROUNDS, MAX_TOOL_CALLS: MAX_TOOL_CALLS };

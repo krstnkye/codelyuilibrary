@@ -6,7 +6,8 @@ Updated: 2026-12-11
 
 ## Git state
 
-- `origin/main`: `5cdbb02` — Milestones 3 through 4.5 plus the validated Milestone 5 client workspace foundation are integrated.
+- `origin/main`: `9657a14` at the start of the Agent 01 stabilization branch.
+- `origin/codex/agent01-ai-stabilization`: recoverable backend checkpoint at `385a8e4`; AI safeguards, resource integrity, persistence, AI-3 contracts, context composition, Agent Pack and professional handoff tests are pushed.
 - `origin/codex/codely-client-foundations`: `12b1692` — validated Milestone 5 client workspace foundation; documentation follows in the next checkpoint commit.
 - `origin/codex/codely-platform-core`: `ee21b71` — runtime/Factory reconciliation checkpoint.
 - Agent 02 worktree branch: `feature/codely-creative-experience` at the same integrated tree as `main` before this handoff-only checkpoint.
@@ -33,13 +34,18 @@ Updated: 2026-12-11
 | About Codely verification | `feature/codely-creative-experience` after frontend checkpoint `4e37f85` | Approved founder identity and role, fellow-creator story, AI-era positioning, original plus vibe-coding audiences, working ecosystem links and explicit future limitations | 94 unit/server tests; repository check; all About links resolved; dark/midnight/light and 360px browser checks; no console errors |
 | Milestone 5 dependency review | documentation-only handoff checkpoint | Confirmed existing project/revision/export foundations and recorded missing client, brief, Brand Vault, preview grant, feedback, approval and handoff contracts without simulating them | Git/worktree reconciliation; contract/code inspection; existing combined validation retained |
 | Milestone 5 client workspace foundation | `codex/codely-client-foundations` / `12b1692` | Owner workspace, reusable Brand Vault/briefs, canonical project application, exact-revision previews, feedback, approvals, audit records, revocation and truthful professional handoff ZIP | Lint 209/809; 96 tests; repository/Knowledge checks; complete browser suite; two-tenant workflow, token, rate-limit and revision tests |
+| Agent 01 AI and resource stabilization | `codex/agent01-ai-stabilization` / `9b97fba` through `f988e5e` | Shared hosted-AI budgets, bounded mode-authorized tools, runtime/Knowledge drift gates, approved-source grounding, safe paths/property types and variant provenance | Lint 210/809; 103 tests at Checkpoint D; repository checks |
+| Agent 01 project persistence stabilization | `codex/agent01-ai-stabilization` / `7a94ad9` | Fail-closed persisted stores, atomic cache publication, no ghost projects/revisions, explicit account sync transport and stale-account-result rejection | Lint 212/809; 113/113 tests; repository checks |
+| Agent 01 export/browser regression | current stabilization branch | Standalone compiler emits a data favicon, authenticated server aliases `/favicon.ico`, and browser errors include their URL | Focused tests pass; full browser suite passes with installed Chrome |
+| Agent 01 intelligent handoff infrastructure | `codex/agent01-ai-stabilization` / `7278370` | AI-3 additive response/progress contract, bounded Project Context Composer and compiler-backed complete Agent Pack with explicit assets and truthful frontend-only limitations | Focused AI/context/pack/compiler tests pass; actual ZIP entries and SHA-256 file hashes inspected |
+| Professional contract reuse | `codex/agent01-ai-stabilization` / `385a8e4` | Agent Pack output passes into the existing revision-bound professional handoff; no parallel client, brand, brief, preview or approval schema added | 118/118 tests; lint 220/809; repository checks; complete browser suite; exact-revision handoff test inspects nested archive contents |
 
 ## Current blockers and decisions
 
-- Agent 01 and Agent 02 work through `3c77ea8` is integrated into `main`; no remote agent commit is outside `main` at this checkpoint.
+- Agent 03's reported branch/commit and transfer package are unavailable in local or fetched remote refs; semantic reconciliation remains blocked until supplied.
 - Milestone 5 client/agency product UI remains unimplemented, but the authorization, persistence and handoff contracts are now available in `docs/CLIENT_WORKSPACE_CONTRACTS.md`.
 - Generated runtime data is synchronized at 809 recipe records and 57 chunks, but `index.html` still loads recipes eagerly. Do not claim incremental startup until Agent 02 coordinates the entry-point migration.
-- Live-model AI evaluation still needs a configured provider key; demo/simulated results must remain labelled honestly.
+- Live-model AI evaluation still needs a configured provider key; demo/simulated results must remain labelled honestly. AI allowance counters reset on process restart and are not production billing infrastructure.
 - Agent 02's worktree is clean at the integrated baseline and this handoff releases frontend files for the next authorized batch.
 - The canonical project compiler intentionally supports complete-project standalone HTML/Blueprint only. Component converters do not prove WordPress, GoHighLevel, Systeme.io or framework project compatibility.
 - Hosted form submission and leads remain unavailable pending an approved privacy/retention contract and production persistence.
@@ -47,6 +53,6 @@ Updated: 2026-12-11
 ## Next coordinated batch
 
 1. Build Agent 02's private owner-only client workspace UI against the published contract, then prove the revoked-link and two-account browser journeys.
-2. Implement explicit local-to-account project sync/conflict UX against the existing project API.
+2. Integrate Agent 02's explicit local-to-account project sync/conflict UX against `core/project-sync.js`; never retry unconfirmed writes automatically.
 3. Connect approved Smart Blocks, Quality findings and canonical compiler exports to the Creator so handoffs can include deployable source.
-4. Define the Agent Pack manifest/generator contract; keep the current Markdown workflow manual until it exists.
+4. Integrate the validated Agent Pack engine only for compiler-ready projects; keep local Creator kits on the current truthful Markdown/config export while their blocks still lack approved resource IDs.

@@ -2,7 +2,7 @@
 
 Codely is an AI-powered UI library and visual builder that helps creators discover, customize, test, and export production-ready web interfaces without starting from scratch.
 
-- 809 original components in 23 groups (buttons, heroes, pricing, forms, auth, dashboards, empty states, bento grids and more)
+- 809 original components in 57 categories (buttons, heroes, pricing, forms, auth, dashboards, empty states, bento grids and more)
 - Live, sandboxed previews at 7 device sizes and 3 backgrounds
 - Playground with visual controls, undo/redo, saved versions and a console
 - AI Studio with 7 modes (generate, remix, repair, explain, convert, brand, page). Runs in demo mode until you add an API key on the server
@@ -39,12 +39,14 @@ The key is read only by `serve.js` on your machine. The browser never sees it. W
 
 | Variable | Default | What it does |
 |---|---|---|
-| `CODELY_AI_PROVIDER` | empty (auto) | `gemini`, `anthropic` or `none`. Empty picks the first provider that has a key, Gemini first. |
+| `CODELY_AI_PROVIDER` | empty (auto) | `gemini`, `anthropic`, `openai`, `deepseek`, `ollama` or `none`. Empty picks the first configured provider, Gemini first. |
 | `GEMINI_API_KEY` | empty | Enables the AI agent and AI Studio with Google Gemini. |
 | `ANTHROPIC_API_KEY` | empty | Enables them with Anthropic Claude. |
 | `CODELY_AI_MODEL` | `gemini-3.5-flash-lite` (Gemini) / `claude-opus-5-5` (Claude) | Model id for the chosen provider. |
 | `CODELY_AI_THINKING` | empty | Gemini only: `minimal`, `low`, `medium` or `high` thinking. Empty uses the model default. |
 | `CODELY_AI_RATE_LIMIT` | `20` | AI requests allowed per IP per minute. |
+| `CODELY_AI_ACCOUNT_DAILY_REQUESTS` | `20` | Development hosted-AI allowance per account per UTC day; in-memory, not billing. |
+| `CODELY_AI_DAILY_REQUESTS` | `500` | Development hosted-AI allowance for this server process per UTC day. |
 | `HOST` | `127.0.0.1` | Address the server listens on. Keep it local unless you put HTTPS in front. |
 | `PORT` | `8080` | Port, when not given on the command line. |
 
@@ -57,7 +59,7 @@ The app is members-only. Member requests, password hashes, paid-access end dates
 - `index.html` — application shell and script loading order.
 - `style.css`, `lab.css` — application and laboratory styles.
 - `app.js`, `lab.js` — routing, views, generator drawer, chat, and lab features.
-- `recipes-1.js` through `recipes-13.js` — editable component recipe sources (809 components; `index.html` loads them directly so the platform views have full source).
+- `recipes-1.js` through `recipes-22.js` — editable component recipe sources (809 components; `index.html` loads them directly so the platform views have full source).
 - `data/runtime-index.js` — generated lightweight discovery metadata (factory output; not loaded by `index.html` right now).
 - `data/chunks/` — generated per-category source for on-demand loading (factory output).
 - `runtime-loader.js` — browser-side on-demand source loader.
@@ -96,6 +98,8 @@ core/                 Pure modules. Work in the browser (window.Codely*) and in 
   brand.js            Contrast maths, design tokens, CSS/JSON/Tailwind export, apply-to-code
   customize.js        Finds the visual controls a component supports and applies them
   ai.js               Result schema + validation, demo engine for all 7 modes, server/demo providers
+  ai-contract.js      Versioned Studio/chat readiness, progress, usage, provenance and error metadata
+  project-context.js  Bounded canonical project + Project Brain context and Design Lock
   zip.js              Small ZIP writer for downloads
 
 platform/             Views. Each registers on window.CX.views and renders into #app
@@ -117,6 +121,7 @@ server/ai/providers/  gemini.js (REST), anthropic.js (SDK), openai-compatible.js
 server/ai/agent.js    Codely AI orchestrator: instant registry answers, retrieval, bounded tool loop, link checks
 server/ai/tools.js    Read-only agent tools over the Knowledge Core; server/ai/identity.js = Codely AI identity
 server/knowledge/     Codely Knowledge Core + search (see docs/CODELY_AI_ARCHITECTURE.md); npm run knowledge:sync
+server/agent-pack.js  Compiler-backed standalone Agent Pack generator with hashes and truthful limitations
 server/auth.js        Member/admin accounts, sessions, access requests, paid-access expiry and renewals
 tests/                node:test unit/server tests, lint script, Playwright e2e
 ```
@@ -161,7 +166,7 @@ Done: everything listed at the top, covered by unit, server, security and browse
 
 Dec 9 polish pass: the Playground editor has syntax colouring (a highlighted layer under the textarea, no editor dependency), 26 components now ship a Tailwind version, older-style previews (`#cat/...`, Explorer, Showcase) use the same locked-down sandbox document as the rest of the app, page titles follow the heading on every route, and the Skip to content link no longer triggers the router.
 
-Coming Soon (marked in the app): cloud sync, hosted AI credits, Pro and Team plans, and team sharing. Projects and brand kits are still stored per browser; use Settings > Export workspace to move them.
+Coming Soon (marked in the app): account-sync UI, durable hosted AI credits, Pro and Team plans, and team sharing. Local Creator projects and brand kits remain stored per browser until the explicit account-sync UX is integrated.
 
 The repository is intentionally dependency-light, so future edits can be made directly in this folder without a build step.
 
@@ -187,5 +192,5 @@ See [`factory/README.md`](factory/README.md), [`docs/COMPONENT_AUDIT.md`](docs/C
 - `#remix/<id>` customizes and saves a local component variation.
 - `#playground/<id>` continues the component in the isolated Playground.
 
-The current Codely AI panel is a local rule-based helper, not a connected generative AI provider. See [`CODELY_ARCHITECTURE.md`](CODELY_ARCHITECTURE.md) for the server boundary required before adding provider credentials.
+Without a configured provider, Codely AI keeps deterministic local registry workflows and labels them honestly. Hosted generation is available only through the authenticated Node server when an owner configures a provider key.
 See `AGENTS.md` for working on this code with an AI coding agent such as Codex.

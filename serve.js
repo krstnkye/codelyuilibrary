@@ -17,6 +17,7 @@ const host = process.env.HOST || '127.0.0.1';
 
 const { createProvider } = require('./server/ai-provider.js');
 const provider = createProvider({ env: process.env });
+const AIContract = require('./core/ai-contract.js');
 const { createAuth } = require('./server/auth.js');
 const dataDir = path.resolve(process.env.CODELY_DATA_DIR || path.join(__dirname, '.data'));
 const auth = createAuth({ dataDir: dataDir, env: process.env, json: json });
@@ -31,7 +32,7 @@ const hits = new Map();
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.md': 'text/markdown; charset=utf-8' };
 /* Without a signed-in session only these files are served: the sign-in page and the pictures it shows.
    Everything else (the app, components, data, AI) needs a member or admin session. */
-const PUBLIC = /^\/(auth\/(index\.html|auth\.js|auth\.css)|favicon\.svg|mascot\.webp|codely-brand\/mascot-covering-eyes\.svg|robots\.txt)$/;
+const PUBLIC = /^\/(auth\/(index\.html|auth\.js|auth\.css)|favicon\.(svg|ico)|mascot\.webp|codely-brand\/mascot-covering-eyes\.svg|robots\.txt)$/;
 const SIGN_IN_PAGE = path.join(__dirname, 'auth', 'index.html');
 const BLOCKED = /(^|\/)(\.[^/]*|server|tests|node_modules|package(-lock)?\.json|api)(\/|$)/;
 const CSP = [
@@ -100,20 +101,21 @@ function aiErrorText(status, e) {
   return status === 401 ? 'The AI provider rejected the server API key. Check the key in .env.' : e.message;
 }
 
-async function handleAI(req, res) {
+async function handleAI(req, res, member) {
   const body = await readAIBody(req, res);
   if (body === undefined) return;
   if (!body || typeof body.mode !== 'string' || !body.input || typeof body.input !== 'object') return json(res, 400, { error: 'Expected {mode, input}.' });
   const ac = new AbortController();
   res.on('close', function () { if (!res.writableEnded) ac.abort(); });
   try {
-    const result = await provider.run(body.mode, body.input, ac.signal);
-    json(res, 200, { result: result, provider: provider.status().provider || 'server' });
+    const result = await provider.run(body.mode, body.input, ac.signal, member.id);
+    const status = provider.status(member.id);
+    json(res, 200, { result: result, provider: status.provider || 'server', contract: AIContract.studio(result, status) });
   } catch (e) {
     if (ac.signal.aborted) return;
     const status = aiStatusCode(e);
     if ((status >= 500 && status !== 503) || status === 401) console.error('[ai]', e.message);
-    json(res, status === 401 ? 502 : status, { error: aiErrorText(status, e) });
+    json(res, status === 401 ? 502 : status, { error: aiErrorText(status, e), contract: AIContract.failure(e, status) });
   }
 }
 
@@ -138,16 +140,17 @@ async function handleChat(req, res, member) {
     res.write('data: ' + JSON.stringify(obj) + '\n\n');
   }
   try {
-    const out = await provider.chat(body, function (ev) { event(typeof ev === 'string' ? { t: 'delta', text: ev } : ev); }, ac.signal);
+    const out = await provider.chat(body, function (ev) { event(typeof ev === 'string' ? { t: 'delta', text: ev } : ev); }, ac.signal, member.id);
     if (ac.signal.aborted) return;
-    event({ t: 'done', refused: !!out.refused, truncated: !!out.truncated, instant: !!out.instant, usage: out.usage || null, tools: out.toolsUsed || [], mode: out.mode || null, provider: out.instant ? 'Codely registry' : provider.status().provider });
+    const status = provider.status(member.id);
+    event({ t: 'done', refused: !!out.refused, truncated: !!out.truncated, instant: !!out.instant, usage: out.usage || null, tools: out.toolsUsed || [], mode: out.mode || null, provider: out.instant ? 'Codely registry' : status.provider, contract: AIContract.chat(out, status) });
     res.end();
   } catch (e) {
     if (ac.signal.aborted) return;
     const status = aiStatusCode(e);
     if ((status >= 500 && status !== 503) || status === 401) console.error('[ai-chat]', e.message);
-    if (!started) return json(res, status === 401 ? 502 : status, { error: aiErrorText(status, e) });
-    event({ t: 'error', error: aiErrorText(status, e) }); res.end();
+    if (!started) return json(res, status === 401 ? 502 : status, { error: aiErrorText(status, e), contract: AIContract.failure(e, status) });
+    event({ t: 'error', error: aiErrorText(status, e), contract: AIContract.failure(e, status) }); res.end();
   }
 }
 
@@ -155,6 +158,7 @@ function serveStatic(req, res, base) {
   base = base || root;
   let p;
   try { p = decodeURIComponent(req.url.split('?')[0]).replace(/\\/g, '/'); } catch (e) { return send(res, 400, 'Bad request'); }
+  if (p === '/favicon.ico') p = '/favicon.svg';
   if (p.endsWith('/')) p += 'index.html';
   if (p.indexOf('\0') !== -1) return send(res, 404, 'Not found');
   const f = path.join(base, p);
@@ -183,9 +187,9 @@ function handle(req, res, base) {
   if (url.indexOf('/api/') === 0 && !member) return json(res, 401, { error: 'Sign in first.' });
   if (url === '/api/projects' || url.indexOf('/api/projects/') === 0) { projects.handle(req, res, url, member); return; }
   if (url === '/api/client-workspaces' || url.indexOf('/api/client-workspaces/') === 0) { clientWorkspaces.handle(req, res, url, member); return; }
-  if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, provider.status()); }
+  if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, provider.status(member.id)); }
   if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res, member).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(e); }); }
-  if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }
+  if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res, member).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   serveStatic(req, res, base);
 }
