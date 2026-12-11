@@ -108,16 +108,17 @@ function linkedComponents(k, text) {
 /* Runs one chat request. adapter may be null (then only instant answers work). */
 async function chat(adapter, k, body, emit, signal) {
   const input = checkInput(body);
+  function send(event) { cancelled(signal); emit(event); }
   cancelled(signal);
   const last = input.messages[input.messages.length - 1].content;
   const quick = instant(k, last);
-  if (quick) { emit(AIContract.progress('accepted', 5, 'Using the local Codely registry.')); emit({ t: 'delta', text: quick.text }); emit({ t: 'sources', components: [], invalid: [] }); emit(AIContract.progress('complete', 100, 'Registry answer ready.')); return { text: quick.text, instant: true, usage: null }; }
+  if (quick) { send(AIContract.progress('accepted', 5, 'Using the local Codely registry.')); send({ t: 'delta', text: quick.text }); send({ t: 'sources', components: [], invalid: [] }); send(AIContract.progress('complete', 100, 'Registry answer ready.')); cancelled(signal); return { text: quick.text, instant: true, usage: null }; }
   if (!adapter) { const e = new Error('No AI provider is configured.'); e.status = 503; throw e; }
 
   const picked = Modes.resolve(input.mode, last);
-  emit(AIContract.progress('accepted', 5, 'Request accepted.'));
-  emit({ t: 'mode', id: picked.mode.id, name: picked.mode.name, auto: picked.auto });
-  emit(AIContract.progress('retrieving', 15, 'Retrieving approved Codely context.'));
+  send(AIContract.progress('accepted', 5, 'Request accepted.'));
+  send({ t: 'mode', id: picked.mode.id, name: picked.mode.name, auto: picked.auto });
+  send(AIContract.progress('retrieving', 15, 'Retrieving approved Codely context.'));
   const ctx = contextBlock(k, input, last);
   const system = Identity.systemPrompt({ providerName: adapter.name, model: adapter.model }) + '\n\nActive mode: ' + picked.mode.name + '. ' + picked.mode.instructions + '\n\n' + ctx.text;
   const toolDecls = Tools.declarations().filter(function (d) { return picked.mode.tools.indexOf(d.name) !== -1; });
@@ -139,21 +140,27 @@ async function chat(adapter, k, body, emit, signal) {
       const e = new Error('The AI requested a tool not available in this mode. Try again.'); e.status = 502; throw e;
     }
     messages.push({ role: 'assistant', content: out.text, toolCalls: out.toolCalls, raw: out.raw });
-    const results = out.toolCalls.map(function (c) {
+    const results = [];
+    for (const c of out.toolCalls) {
       cancelled(signal);
-      emit(AIContract.progress('tools', Math.min(80, 30 + toolsUsed.length * 10), TOOL_LABELS[c.name] || 'Using a Codely tool'));
-      emit({ t: 'tool', name: c.name, label: TOOL_LABELS[c.name] || 'Using a Codely tool' });
+      send(AIContract.progress('tools', Math.min(80, 30 + toolsUsed.length * 10), TOOL_LABELS[c.name] || 'Using a Codely tool'));
+      send({ t: 'tool', name: c.name, label: TOOL_LABELS[c.name] || 'Using a Codely tool' });
+      cancelled(signal);
       toolsUsed.push(c.name);
-      return { id: c.id, name: c.name, content: Tools.runTool(k, c.name, c.args) };
-    });
+      const content = await Tools.runTool(k, c.name, c.args);
+      cancelled(signal);
+      results.push({ id: c.id, name: c.name, content: content });
+    }
     messages.push({ role: 'tool', results: results });
-    if (out.text && !/\n\s*$/.test(full)) { full += '\n\n'; emit({ t: 'delta', text: '\n\n' }); }
+    cancelled(signal);
+    if (out.text && !/\n\s*$/.test(full)) { full += '\n\n'; send({ t: 'delta', text: '\n\n' }); }
   }
   cancelled(signal);
-  emit(AIContract.progress('validating', 90, 'Validating sources and links.'));
+  send(AIContract.progress('validating', 90, 'Validating sources and links.'));
   const links = linkedComponents(k, full);
-  emit({ t: 'sources', components: links.valid.map(function (id) { return Tools.card(k.byId[id]); }), invalid: links.invalid });
-  emit(AIContract.progress('complete', 100, 'Answer complete.'));
+  send({ t: 'sources', components: links.valid.map(function (id) { return Tools.card(k.byId[id]); }), invalid: links.invalid });
+  send(AIContract.progress('complete', 100, 'Answer complete.'));
+  cancelled(signal);
   return { text: full, refused: !!(out && out.refused), truncated: !!(out && out.truncated), usage: usage, toolsUsed: toolsUsed, mode: picked.mode.id };
 }
 
