@@ -11,6 +11,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { buildKnowledge } = require('../server/knowledge/core.js');
 const Prompts = require('../core/prompts.js');
 
@@ -64,6 +65,11 @@ function diff(prevList, next, keyField) {
   return { added: added, updated: updated, renamed: renamed, removed: removed };
 }
 
+function digest(value) { return crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16); }
+function docsForIndex(docs) {
+  return docs.map(function (d) { return { id: d.id, kind: d.kind, title: d.title, href: d.href, hash: digest([d.summary, d.body, d.status, d.level, d.related]) }; });
+}
+
 const started = Date.now();
 const k = buildKnowledge(root);
 let prev = null; try { prev = JSON.parse(fs.readFileSync(indexFile, 'utf8')); } catch (e) { /* first sync */ }
@@ -71,6 +77,7 @@ const v = validate(k);
 const changes = diff(prev && prev.components, k.components);
 const promptChanges = diff(prev && prev.prompts, k.prompts);
 const resourceChanges = diff(prev && prev.resources, k.resources, 'key');
+const indexedDocs = docsForIndex(k.docs);
 const index = {
   schemaVersion: 2,
   syncedAt: new Date().toISOString(),
@@ -80,9 +87,10 @@ const index = {
     return { id: c.id, name: c.name, category: c.category, tags: c.tags, frameworks: c.frameworks, sourceFile: c.sourceFile, hash: c.hash, status: c.status };
   }),
   prompts: k.prompts.map(function (p) { return { id: p.id, title: p.title, category: p.category, hash: p.hash, status: p.status }; }),
-  docs: k.docs.map(function (d) { return { id: d.id, kind: d.kind, title: d.title, href: d.href }; }),
+  docs: indexedDocs,
   resources: k.resources.map(function (resource) { return { key: resource.key, id: resource.id, type: resource.type, name: resource.name, summary: resource.summary, status: resource.status, source: resource.source, href: resource.href, tags: resource.tags, platforms: resource.platforms, capabilities: resource.capabilities, limitations: resource.limitations, relations: resource.relations, hash: resource.hash }; })
 };
+const stale = !prev || changes.added.length || changes.updated.length || changes.renamed.length || changes.removed.length || promptChanges.added.length || promptChanges.updated.length || promptChanges.renamed.length || promptChanges.removed.length || resourceChanges.added.length || resourceChanges.updated.length || resourceChanges.renamed.length || resourceChanges.removed.length || JSON.stringify(prev.stats || {}) !== JSON.stringify(index.stats) || JSON.stringify(prev.categories || []) !== JSON.stringify(index.categories) || JSON.stringify(prev.docs || []) !== JSON.stringify(index.docs);
 const report = {
   syncedAt: index.syncedAt, previousSync: prev ? prev.syncedAt : null, durationMs: Date.now() - started,
   totals: { components: k.stats.components, categories: k.stats.categories, prompts: k.stats.prompts, docs: k.docs.length, resources: k.stats.resources, resourceTypes: k.stats.resourceTypes },
@@ -97,10 +105,11 @@ console.log('Prompts: +' + promptChanges.added.length + ' added, ~' + promptChan
 console.log('Resources: +' + resourceChanges.added.length + ' added, ~' + resourceChanges.updated.length + ' updated, -' + resourceChanges.removed.length + ' removed.');
 console.log('Validation: ' + v.errors.length + ' errors, ' + v.warnings.length + ' warnings.');
 v.errors.slice(0, 20).forEach(function (e) { console.log('  error: ' + e); });
+if (checkOnly && stale) console.log('Generated Knowledge index is stale. Run npm run knowledge:sync and commit the regenerated data files.');
 
 if (!checkOnly && !v.errors.length) {
   fs.writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n');
   fs.writeFileSync(reportFile, JSON.stringify(report, null, 2) + '\n');
   console.log('Wrote data/knowledge-index.json and data/knowledge-sync-report.json.');
 }
-process.exit(v.errors.length ? 1 : 0);
+process.exit(v.errors.length || (checkOnly && stale) ? 1 : 0);
