@@ -49,7 +49,7 @@
   }
   function document(project, compiled, assets) {
     var title = compiled.page.settings.title || compiled.page.name + ' · ' + project.name;
-    return '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width,initial-scale=1">\n  <title>' + esc(title) + '</title>\n  <link rel="stylesheet" href="' + assets + 'style.css">\n</head>\n<body>\n' + compiled.body + '\n  <script src="' + assets + 'script.js"></script>\n</body>\n</html>\n';
+    return '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width,initial-scale=1">\n  <title>' + esc(title) + '</title>\n  <link rel="icon" href="data:,">\n  <link rel="stylesheet" href="' + assets + 'style.css">\n</head>\n<body>\n' + compiled.body + '\n  <script src="' + assets + 'script.js"></script>\n</body>\n</html>\n';
   }
   function verify(files) {
     var map = {}, findings = [];

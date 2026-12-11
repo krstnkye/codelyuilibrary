@@ -2,7 +2,7 @@
 
 Codely AI is Codely's own assistant: its identity, knowledge, tools and memory live in this repository. A language model only does the reasoning, and it can be swapped in `.env` without changing the app.
 
-Status (2026-12-09): **foundations built and tested against simulated model responses. Not yet tested against a live model**, because no API key is configured on the development PC. Do not call Codely AI fully operational until a live run passes `docs/AI_AGENT_PLAN.md` → "Live check".
+Status (2026-12-11): **backend foundations and safeguards pass deterministic and simulated-provider tests; a live model has not been tested**, because no owner API key is configured. Do not call Codely AI fully operational until the live check passes.
 
 ## Answers to the build questions
 
@@ -87,6 +87,8 @@ In `.env` (copy `.env.example`; never commit it):
 | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `DEEPSEEK_API_KEY` | only if you use those providers |
 | `CODELY_AI_BASE_URL` | optional base URL for OpenAI-compatible servers |
 | `CODELY_AI_DAILY_REQUESTS` | daily model-request cap for the server (default 500) |
+| `CODELY_AI_ACCOUNT_DAILY_REQUESTS` | hosted model-request cap per account per UTC day (development default 20) |
+| `CODELY_AI_ENFORCE_LIMITS` | set `false` only for controlled development; defaults to enforced |
 | `CODELY_AI_RATE_LIMIT` | requests per IP per minute (default 20) |
 | `CODELY_AI_TIMEOUT_MS` | model request timeout (default 60000) |
 
@@ -97,7 +99,8 @@ Then restart the server. The chat header shows "AI agent · Google Gemini" when 
 - Instant registry answers and all search are free (local).
 - Gemini free tier: limited requests per minute and per day, set by Google and changed from time to time. Google's terms for unpaid use allow it to use prompts and answers to improve its products, so **do not send private client code through the free tier**. The paid tier does not use your data that way but charges per token. Check https://ai.google.dev/gemini-api/terms and the pricing page before going public.
 - A typical chat turn sends about 2,000–5,000 input tokens (identity, matches, history) plus tool results.
-- Built-in limits: per-IP rate limit, daily request cap, 16-message history, 8,000 characters per message, at most 4 tool rounds per answer, 4,096 output tokens, 12 KB of source per tool call, request timeouts, Stop button.
+- Built-in limits: per-IP rate limit, shared per-account/server daily hosted allowances, 16-message history, 8,000 characters per message, at most 4 tool rounds and 6 executed tool calls per answer, 4,096 output tokens, 12 KB of source per tool call, request timeouts and cancellation.
+- The allowance counters are in process memory. Reservation is atomic inside one Node process, but counters reset when it restarts and are not subscription billing infrastructure.
 - Usage today (requests, tokens, instant answers) is reported by `GET /api/ai/status`.
 - Nothing is free without limit: when the cap is reached the chat says so and the offline helper keeps working.
 

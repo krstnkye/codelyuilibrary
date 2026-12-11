@@ -10,7 +10,7 @@ Updated: 2026-12-11
 |---|---|---|---|
 | Agent 01 — Principal Systems Engineer | `codex/codely-client-foundations` / attached isolated worktree | Milestone 5 professional client vertical slice | Integrated into `main` at `5cdbb02`; code and documentation locks released for Agent 02 consumption |
 | Agent 02 — Principal Creative Product Engineer | `feature/codely-creative-experience` / `C:\\Users\\Kristine\\.codex\\worktrees\\agent02\\codelyuilibrary` | Milestone 5 technical handoff | Documentation-only checkpoint; no product-file lock remains after commit |
-| Agent 01 — Systems stabilization | `codex/agent01-ai-stabilization` / `C:\\Users\\kianj\\.codex\\worktrees\\agent01-ai-stabilization\\CULibrary` | AI usage/tool safeguards, resource integrity, AI-2 backend validation, and focused regression coverage | Active; based on clean `main` commit `9657a14`; Agent 02 frontend files excluded |
+| Agent 01 — Systems stabilization | `codex/agent01-ai-stabilization` / `C:\\Users\\kianj\\.codex\\worktrees\\agent01-ai-stabilization\\CULibrary` | AI safeguards, resource integrity, AI-2 backend validation, project sync/persistence and recoverable export | Checkpoints A–E implemented and pushed through `7a94ad9`; final documentation/export checkpoint active; Agent 02 frontend files excluded |
 
 ## Shared-file ownership
 

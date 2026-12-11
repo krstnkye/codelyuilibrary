@@ -31,7 +31,7 @@ const hits = new Map();
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.md': 'text/markdown; charset=utf-8' };
 /* Without a signed-in session only these files are served: the sign-in page and the pictures it shows.
    Everything else (the app, components, data, AI) needs a member or admin session. */
-const PUBLIC = /^\/(auth\/(index\.html|auth\.js|auth\.css)|favicon\.svg|mascot\.webp|codely-brand\/mascot-covering-eyes\.svg|robots\.txt)$/;
+const PUBLIC = /^\/(auth\/(index\.html|auth\.js|auth\.css)|favicon\.(svg|ico)|mascot\.webp|codely-brand\/mascot-covering-eyes\.svg|robots\.txt)$/;
 const SIGN_IN_PAGE = path.join(__dirname, 'auth', 'index.html');
 const BLOCKED = /(^|\/)(\.[^/]*|server|tests|node_modules|package(-lock)?\.json|api)(\/|$)/;
 const CSP = [
@@ -155,6 +155,7 @@ function serveStatic(req, res, base) {
   base = base || root;
   let p;
   try { p = decodeURIComponent(req.url.split('?')[0]).replace(/\\/g, '/'); } catch (e) { return send(res, 400, 'Bad request'); }
+  if (p === '/favicon.ico') p = '/favicon.svg';
   if (p.endsWith('/')) p += 'index.html';
   if (p.indexOf('\0') !== -1) return send(res, 404, 'Not found');
   const f = path.join(base, p);

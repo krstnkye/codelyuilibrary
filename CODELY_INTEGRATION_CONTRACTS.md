@@ -14,6 +14,8 @@ Updated: 2026-12-11
 | Component export | `core/convert.js` | Only advertise formats with real output; Tailwind requires a hand-written version |
 | AI provider | `server/ai/index.js` and `server/ai/providers/` | Adapter implements `turn`, `streamText`, `generateJSON`; credentials stay in `.env` |
 | AI agent tools | `server/ai/tools.js`; `docs/CODELY_AI_ARCHITECTURE.md` | Tools remain read-only and schema-validated; changes happen through user-clicked application actions |
+| Hosted AI admission and usage | `server/ai-provider.js`; `.env.example` | AI Studio and Ask Codely share one per-account allowance and one server allowance; deterministic registry answers do not consume hosted usage; counters are process-memory development controls |
+| AI Studio source grounding | `server/ai-provider.js`; `core/ai.js` | Selected IDs are reloaded from the approved registry; canonical source replaces browser-supplied source; every variant carries current provenance and unsafe output paths/property values are rejected |
 | Authentication/session | `server/auth.js` | Member APIs derive identity from the session; writes use same-origin plus CSRF; email is immutable |
 | Canonical project | Version 1: `core/project.js`, `schemas/project.schema.json` on `codex/codely-platform-core` | Full schema, endpoints, errors and Agent 02 sequence: `docs/PLATFORM_CORE_CHECKPOINT.md` |
 | Local creative project consumer | `content/creative-kits.js`, `core/creator.js`, `platform/creator.js` on `feature/codely-creative-experience` | Stores normalized schema-v1 documents under existing `codely-ws-v1` settings; sections use `resourceId: null` and are not claimed as approved Smart Blocks |
@@ -21,6 +23,7 @@ Updated: 2026-12-11
 | Project Quality Engine | `core/quality.js`; deterministic report contract | Run before offering a professional export; block on `error`, show `warning` and `info`, and distinguish `certainty: measured` from `heuristic` |
 | Client workspace and Brand Vault | Version 1: `core/client-workspace.js`, `schemas/client-workspace.schema.json`, `server/client-workspaces.js` at `12b1692` | Owner-only workspace, reusable brands/briefs, exact project revisions, revocable previews, feedback, approvals and truthful handoff; consumer sequence: `docs/CLIENT_WORKSPACE_CONTRACTS.md` |
 | Generated runtime catalog | `tools/component-factory.js`, `data/runtime-index.js`, `data/chunks/`, `runtime-loader.js` | Generated IDs and category chunks must match the published recipe source; run `npm run components:export` after recipe changes and `npm run runtime:check` before integration |
+| Explicit account project sync transport | `core/project-sync.js`, version 1 | Caller supplies the signed-in account ID and acts only after an explicit user choice. The module validates canonical documents, confirms the same account before and after requests, never retries writes, exposes revision conflicts, and does not own local storage or drafts |
 
 ## Contract-change rules
 
@@ -34,7 +37,7 @@ Updated: 2026-12-11
 ## Open contract requests
 
 - Agent 02 may now consume the private owner and capability-preview APIs documented in `docs/CLIENT_WORKSPACE_CONTRACTS.md`; do not create a parallel client/brand/brief store. The first UI must remain owner-only until its two-account and revoked-link browser checks pass.
-- Agent 02 must record the exact local-to-account project sync UX before Agent 01 changes `core/store.js` or adds migration behavior.
+- Agent 02 must record the exact local-to-account project sync UX before loading `core/project-sync.js`; do not change `core/store.js` or migrate existing `codely-ws-v1` drafts implicitly.
 - Local-to-account sync request: the caller is `platform/creator.js`; an explicit “Enable account sync” action should `POST /api/projects` with the normalized local document, then store only `{serverId, revision, syncedAt}` beside the local record. Local autosave remains authoritative until enabled. A `409 revision_conflict` must offer **Reload account copy** or **Duplicate my local draft**; it must never force-save or silently replace local content. Acceptance: two browser sessions create a conflict and both choices preserve one complete project.
 - Form integration request: creator forms currently remain disabled with `submissionMode: integration-required`. Agent 01 should publish a provider-neutral form endpoint/record with authenticated project ownership, field allowlist, rate limit, spam handling, consent metadata, success/error envelopes, and an integration test before Agent 02 enables submission.
 - Agent 02 should review the four reference Smart Blocks and request any missing property type before creating production visual definitions; do not fork the schema.

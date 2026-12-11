@@ -32,8 +32,8 @@ Codely competes through the connection between six products—not through an inf
 - Keep official components distinct from configurations, user remixes, and AI-generated drafts.
 - Use actual registry counts and honest product statuses.
 - Do not introduce monetization, external deployment, paid services, or consequential infrastructure without approval.
-- The current AI helper is local and rule-based; a real generative provider is an open infrastructure decision.
-- Authentication, authorization, database storage, cloud sync, and protected remote administration are not currently present.
+- Deterministic registry help remains available without hosted AI. Optional Gemini, Anthropic, OpenAI-compatible, DeepSeek and Ollama adapters run only on the authenticated Node server when configured.
+- Authentication, authorization and protected atomic JSON persistence are present for the current single-server deployment. A multi-tenant database and horizontal scaling remain future infrastructure decisions.
 
 ## Brand Commitments
 
@@ -43,11 +43,11 @@ Core language includes “One library. Endless possibilities.” and “From ima
 
 ## Evidence on Hand
 
-- 329 structurally validated component recipes across 36 categories.
+- 809 structurally validated component recipes across 57 categories.
 - Official logo and mascot assets under `codely-brand/`.
-- A working Explorer, finder, component drawer, copy flow, local favorites, collections, Playground, Brand Kit, and rule-based assistant.
-- A versioned component schema, generated registry, category source chunks, and Component Factory CLI.
-- No verified testimonials, customer claims, remote AI provider, authentication service, database, or production hosting configuration. Future work must not fabricate these.
+- A working Explorer, finder, component drawer, copy flow, local favorites, collections, Playground, Brand Kit, authenticated member/admin experience and deterministic registry assistant.
+- A versioned component schema, generated 809-record runtime registry, 57 category chunks, Component Factory CLI and 949-record approved Knowledge Core (including 42 prompts).
+- Optional remote AI provider adapters exist but have not been live-validated with an owner-supplied key in this checkpoint. No verified testimonials, customer claims, production database or production hosting configuration may be fabricated.
 
 ## Product Principles
 

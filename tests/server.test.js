@@ -42,7 +42,7 @@ test('without a session only the sign-in page is served', async function () {
   assert.equal((await anon(base + '/client-preview/not-a-token')).status, 404);
   assert.equal((await anon(base + '/api/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).status, 401);
   assert.equal((await anon(base + '/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).status, 401);
-  for (const p of ['/auth/auth.js', '/auth/auth.css', '/favicon.svg', '/mascot.webp']) assert.equal((await anon(base + p)).status, 200, p);
+  for (const p of ['/auth/auth.js', '/auth/auth.css', '/favicon.svg', '/favicon.ico', '/mascot.webp']) assert.equal((await anon(base + p)).status, 200, p);
   // signed in: the app itself
   r = await fetch(base + '/');
   assert.ok((await r.text()).includes('recipes-1.js'));
