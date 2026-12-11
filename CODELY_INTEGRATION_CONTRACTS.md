@@ -50,3 +50,12 @@ Updated: 2026-12-11
 - Agent 02 should expose `CodelyQuality.audit(project, registry, options)` beside export when integrating canonical projects; do not relabel heuristic overflow findings as measured browser failures.
 - Agent 02 must claim `index.html` before switching from eager recipe scripts to `data/runtime-index.js` plus `runtime-loader.js`; preserve stable IDs and verify every route and lazy source-loading action in the browser suite.
 - Agent Pack UI request: the versioned generator is now available in `server/agent-pack.js`. Agent 02 should expose it only for compiler-ready canonical projects, disclose standalone/frontend-only status before download, and inspect `agent-pack.json`; local Creator kits with `resourceId: null` remain ineligible until they use approved Smart Blocks.
+
+## Active integration dependencies
+
+| Dependency | Provider / consumer | Affected files | Required behavior and acceptance |
+|---|---|---|---|
+| AI-3 product UI | Agent 01 / Agent 02 | `core/ai-contract.js`, `server/ai/agent.js`, `serve.js` / `platform/studio.js`, `app.js` | Consume additive `contract` and progress events without breaking existing delta/tool/source events. Cancellation and recoverable failures remain visible. Browser acceptance covers success, cancellation, provider failure and allowance exhaustion. |
+| Explicit account project sync | Agent 01 / Agent 02 | `core/project-sync.js`, `/api/projects` / `platform/creator.js` | User explicitly opts in; failed or stale writes never advance the confirmed revision or replace a local draft. Two-session browser acceptance proves both conflict recovery choices. |
+| Agent Pack review/download | Agent 01 / Agent 02, then Agent 03 | `server/agent-pack.js`, `core/project-compiler.js` / Creator export UI | Block until selected blocks resolve through an approved production Smart Block registry. Disclose standalone/frontend-only limits, inspect `agent-pack.json`, and independently extract and serve the archive. Do not add an endpoint that accepts an untrusted client registry. |
+| Combined source reconciliation | Agent 03 / Agents 01 and 02 | Agent 03 transfer manifest and cumulative patch | Compare semantically against `385a8e4`; preserve newer equivalents; rerun lint, all tests, repository checks and browser acceptance before any authorized merge to `main`. |
