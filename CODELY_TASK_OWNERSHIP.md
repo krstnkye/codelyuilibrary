@@ -13,7 +13,7 @@ Updated: 2026-12-11
 | Agent 02 — Principal Creative Product Engineer | `codex/agent02-frontend-checkpoint` through `8259991` | Frontend truth, About completion and recoverable transfer checkpoint | Integrated locally into `main`; frontend locks released after combined validation |
 | Agent 03 — Reconciliation and QA | `codex/agent03-reconciliation` / `b3d2780` | Batch 2 semantic reconciliation, independent QA and transfer | 30 entries classified; no backend production conflict; additional two-account test remains on its branch |
 | Agent 02 — Consolidated frontend preparation | `codex/agent02-consolidated-frontend` / `7df56f5` plus final docs | Explicit account-sync UX, frontend audit, Agent 03 handoff and sanitized transfer | Account workflow validated; owns focused Creator/tests/entry-point and Agent 02 documents until transfer refresh; no backend/schema ownership |
-| Authorized master recovery | `codex/codely-master-recovery` from `57a9887` | Reconcile accessible Agent 01, Agent 02 and selective Agent 03 work | Agent 01 and Agent 02 integrated locally; validation and Agent 03 QA adaptation remain; `main` is unchanged |
+| Authorized master recovery | `codex/codely-master-recovery` from `57a9887` | Reconcile accessible Agent 01, Agent 02 and selective Agent 03 work | Integration and combined validation complete locally; founder testing/package delivery remain; `main` is unchanged |
 
 ## Shared-file ownership
 
@@ -32,7 +32,7 @@ Updated: 2026-12-11
 
 ## Current locks
 
-- The authorized `main` integration owns only coordination records until publication finishes.
+- The authorized `codex/codely-master-recovery` integration owns coordination records and packaging until founder review finishes. `main` remains unchanged.
 - Agent 01's stabilization files and Agent 02's focused frontend files are merged; their former branch locks are released. Future edits require a new recorded batch.
 - Agent 01 continues to maintain the versioned contracts in `core/ai-contract.js`, `core/project-context.js`, `core/project-sync.js` and `server/agent-pack.js`; compatibility fixes must remain additive unless a migration is approved.
 - Agent 01 will not add an Agent Pack download route until a production approved Smart Block registry can resolve every selected Creator resource. Agent 02 owns the resource-backed Creator integration and review/download workflow; Agent 03 owns combined acceptance and archive inspection.

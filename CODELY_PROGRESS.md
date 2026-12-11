@@ -52,6 +52,9 @@ Updated: 2026-12-11
 | Agent 01 final backend checkpoint | `codex/agent01-ai-stabilization` after `f7c0a3a` | Regression review found no further high-priority defect; added executable validation evidence and exact Agent 03 consolidation instructions | Final focused backend suite 56/56; existing 120/120, lint, repository and browser evidence retained |
 | Agent 02 explicit account-copy integration | `codex/agent02-consolidated-frontend` / `7df56f5` | Creator opt-in create/save, optimistic revision conflict, additive local-backup reload and duplicate-to-new-private-project against the verified transport | 118/118 tests; complete authenticated browser suite; two signed-in contexts; three themes; 360px; no unexpected console errors |
 | Agent 03 Batch 2 reconciliation | `origin/codex/agent03-reconciliation` / `b3d2780` | Thirty-entry semantic review, coordination correction and focused two-account server acceptance; no production runtime changed | Agent 03 reports lint, check, 119/119 tests and complete browser suite |
+| Master recovery Agent 01 + Agent 02 | `codex/codely-master-recovery` / `b588571` | Integrated verified backend and explicit Creator account-copy UX; reconciled shared records manually | 120/120 tests after merge |
+| Selective Agent 03 QA integration | `codex/codely-master-recovery` / `629a4d9` | Added current-contract two-account acceptance and preserved verified Batch 2 evidence without merging the older branch | Server suite 8/8; combined suite 121/121 |
+| Master candidate validation | `codex/codely-master-recovery` | Validated resource integrity, backend safeguards, Creator sync, compiler, Quality Engine, Agent Pack and browser workflows | Lint 236/809; check 809/57/949/42; focused 65/65; complete browser suite; no console errors |
 
 ## Current blockers and decisions
 
