@@ -100,14 +100,14 @@ function aiErrorText(status, e) {
   return status === 401 ? 'The AI provider rejected the server API key. Check the key in .env.' : e.message;
 }
 
-async function handleAI(req, res) {
+async function handleAI(req, res, member) {
   const body = await readAIBody(req, res);
   if (body === undefined) return;
   if (!body || typeof body.mode !== 'string' || !body.input || typeof body.input !== 'object') return json(res, 400, { error: 'Expected {mode, input}.' });
   const ac = new AbortController();
   res.on('close', function () { if (!res.writableEnded) ac.abort(); });
   try {
-    const result = await provider.run(body.mode, body.input, ac.signal);
+    const result = await provider.run(body.mode, body.input, ac.signal, member.id);
     json(res, 200, { result: result, provider: provider.status().provider || 'server' });
   } catch (e) {
     if (ac.signal.aborted) return;
@@ -138,7 +138,7 @@ async function handleChat(req, res, member) {
     res.write('data: ' + JSON.stringify(obj) + '\n\n');
   }
   try {
-    const out = await provider.chat(body, function (ev) { event(typeof ev === 'string' ? { t: 'delta', text: ev } : ev); }, ac.signal);
+    const out = await provider.chat(body, function (ev) { event(typeof ev === 'string' ? { t: 'delta', text: ev } : ev); }, ac.signal, member.id);
     if (ac.signal.aborted) return;
     event({ t: 'done', refused: !!out.refused, truncated: !!out.truncated, instant: !!out.instant, usage: out.usage || null, tools: out.toolsUsed || [], mode: out.mode || null, provider: out.instant ? 'Codely registry' : provider.status().provider });
     res.end();
@@ -183,9 +183,9 @@ function handle(req, res, base) {
   if (url.indexOf('/api/') === 0 && !member) return json(res, 401, { error: 'Sign in first.' });
   if (url === '/api/projects' || url.indexOf('/api/projects/') === 0) { projects.handle(req, res, url, member); return; }
   if (url === '/api/client-workspaces' || url.indexOf('/api/client-workspaces/') === 0) { clientWorkspaces.handle(req, res, url, member); return; }
-  if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, provider.status()); }
+  if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, provider.status(member.id)); }
   if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res, member).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(e); }); }
-  if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }
+  if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res, member).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   serveStatic(req, res, base);
 }

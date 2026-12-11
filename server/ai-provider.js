@@ -4,7 +4,8 @@
    OpenAI-compatible: OpenAI, DeepSeek, Ollama), chosen in .env, so it can be swapped without
    changing this file. API keys are read from the environment and never leave the server.
    Studio output is constrained to RESULT_SCHEMA (JSON) and validated again before it is
-   returned to the browser. Usage is counted per day and capped (CODELY_AI_DAILY_REQUESTS). */
+   returned to the browser. Hosted usage is counted per UTC day and capped for both the
+   signed-in account and this server process. The counters are intentionally in-memory. */
 'use strict';
 const path = require('path');
 const CodelyAI = require(path.join(__dirname, '..', 'core', 'ai.js'));
@@ -92,55 +93,108 @@ function createProvider(opts) {
   const picked = selectAdapter(env, { fetch: opts.fetch, anthropicClient: opts.client });
   const adapter = picked.adapter;
   const knowledge = opts.knowledge || createKnowledge(opts.root || path.join(__dirname, '..'));
-  const dailyCap = +(env.CODELY_AI_DAILY_REQUESTS || 500);
-  const usage = { day: '', requests: 0, inputTokens: 0, outputTokens: 0, instant: 0 };
-  function today() { const d = new Date().toISOString().slice(0, 10); if (usage.day !== d) { usage.day = d; usage.requests = 0; usage.inputTokens = 0; usage.outputTokens = 0; usage.instant = 0; } return usage; }
-  function spend() {
-    const u = today();
-    if (u.requests >= dailyCap) { const e = new Error('Codely AI reached the daily request limit on this server (' + dailyCap + '). It resets at midnight UTC.'); e.status = 429; throw e; }
-    u.requests++;
+  function positiveInt(value, fallback) { const n = Number(value); return Number.isSafeInteger(n) && n > 0 ? n : fallback; }
+  function enabled(value) { return value == null || !/^(0|false|off|no)$/i.test(String(value).trim()); }
+  function emptyUsage() { return { requests: 0, succeeded: 0, failed: 0, cancelled: 0, inputTokens: 0, outputTokens: 0, instant: 0 }; }
+  const dailyCap = positiveInt(env.CODELY_AI_DAILY_REQUESTS, 500);
+  const accountCap = positiveInt(env.CODELY_AI_ACCOUNT_DAILY_REQUESTS, 20);
+  const enforceLimits = enabled(env.CODELY_AI_ENFORCE_LIMITS);
+  const accounts = new Map();
+  const usage = Object.assign({ day: '' }, emptyUsage());
+  function today() {
+    const d = new Date().toISOString().slice(0, 10);
+    if (usage.day !== d) { Object.assign(usage, emptyUsage(), { day: d }); accounts.clear(); }
+    return usage;
   }
-  function record(x) { if (x) { const u = today(); u.inputTokens += x.inputTokens || 0; u.outputTokens += x.outputTokens || 0; } }
+  function accountUsage(accountId) {
+    today();
+    if (!accountId) return null;
+    if (!accounts.has(accountId)) accounts.set(accountId, emptyUsage());
+    return accounts.get(accountId);
+  }
+  /* Synchronous reservation happens before provider I/O, so concurrent requests cannot pass
+     the same remaining slot in this Node process. */
+  function reserve(accountId) {
+    const u = today(), a = accountUsage(accountId);
+    if (enforceLimits && u.requests >= dailyCap) { const e = new Error('Codely AI reached the daily request limit on this server (' + dailyCap + '). It resets at midnight UTC.'); e.status = 429; throw e; }
+    if (enforceLimits && a && a.requests >= accountCap) { const e = new Error('Your Codely AI daily request limit is reached. It resets at midnight UTC.'); e.status = 429; throw e; }
+    u.requests++;
+    if (a) a.requests++;
+    return { day: u.day, account: a, done: false };
+  }
+  function finish(reservation, outcome, tokens) {
+    if (!reservation || reservation.done || today().day !== reservation.day) return;
+    reservation.done = true;
+    const targets = reservation.account ? [usage, reservation.account] : [usage];
+    targets.forEach(function (u) {
+      if (outcome === 'cancelled') u.cancelled++;
+      else if (outcome === 'failed') u.failed++;
+      else u.succeeded++;
+      if (tokens) {
+        u.inputTokens += Number.isFinite(tokens.inputTokens) && tokens.inputTokens > 0 ? tokens.inputTokens : 0;
+        u.outputTokens += Number.isFinite(tokens.outputTokens) && tokens.outputTokens > 0 ? tokens.outputTokens : 0;
+      }
+    });
+  }
+  function cancelled(signal) { if (signal && signal.aborted) { const e = new Error('The AI request was cancelled.'); e.name = 'AbortError'; e.status = 499; throw e; } }
   function notConfigured() { const e = new Error('No AI provider is configured. ' + (picked.reason || '')); e.status = 503; return e; }
   return {
     adapter: adapter,
     knowledge: knowledge,
-    status: function () {
+    status: function (accountId) {
       const u = today();
-      const base = { modes: Modes.list(), usage: { day: u.day, requests: u.requests, dailyLimit: dailyCap, inputTokens: u.inputTokens, outputTokens: u.outputTokens, instantAnswers: u.instant } };
+      const a = accountUsage(accountId), view = a || u;
+      const base = { modes: Modes.list(), usage: { day: u.day, requests: view.requests, succeeded: view.succeeded, failed: view.failed, cancelled: view.cancelled, dailyLimit: a ? accountCap : dailyCap, inputTokens: view.inputTokens, outputTokens: view.outputTokens, instantAnswers: view.instant, scope: a ? 'account' : 'server', enforced: enforceLimits, durable: false, resets: 'process restart or midnight UTC', server: { requests: u.requests, dailyLimit: dailyCap } } };
       if (adapter) return Object.assign({ configured: true, provider: adapter.name, providerId: adapter.id, model: adapter.model, features: { studio: true, chat: true, stream: true, tools: true, knowledge: true } }, base);
       return Object.assign({ configured: false, reason: picked.reason, features: { chat: false, instant: true, knowledge: true } }, base);
     },
-    run: async function (mode, input, signal) {
+    run: async function (mode, input, signal, accountId) {
       if (!adapter) throw notConfigured();
       const prompt = buildPrompt(mode, input);
-      spend();
-      const out = await adapter.generateJSON({ system: SYSTEM, messages: [{ role: 'user', content: prompt }], schema: CodelyAI.RESULT_SCHEMA, maxTokens: 32000, signal: signal });
-      record(out.usage);
-      if (out.refused) {
-        const r = CodelyAI.emptyResult('Request declined');
-        r.summary = 'The AI model declined this request. Try rephrasing it as a UI component or page.';
-        r.warnings = ['needs-input'];
-        return r;
+      cancelled(signal);
+      const reservation = reserve(accountId);
+      let out;
+      try {
+        out = await adapter.generateJSON({ system: SYSTEM, messages: [{ role: 'user', content: prompt }], schema: CodelyAI.RESULT_SCHEMA, maxTokens: 32000, signal: signal });
+        cancelled(signal);
+        if (out.refused) {
+          const r = CodelyAI.emptyResult('Request declined');
+          r.summary = 'The AI model declined this request. Try rephrasing it as a UI component or page.';
+          r.warnings = ['needs-input'];
+          finish(reservation, 'succeeded', out.usage);
+          return r;
+        }
+        if (out.truncated) { const e = new Error('The result was too long and got cut off. Ask for a smaller component.'); e.status = 502; throw e; }
+        let result;
+        try { result = JSON.parse(stripFence(out.text)); } catch (e) { const er = new Error('The AI returned a result Codely could not read. Please try again.'); er.status = 502; throw er; }
+        const v = CodelyAI.validate(result);
+        if (!v.ok) { const er = new Error('The AI result failed validation: ' + v.errors.slice(0, 3).join('; ')); er.status = 502; throw er; }
+        finish(reservation, 'succeeded', out.usage);
+        return result;
+      } catch (e) {
+        finish(reservation, (signal && signal.aborted) || e.name === 'AbortError' ? 'cancelled' : 'failed', out && out.usage);
+        throw e;
       }
-      if (out.truncated) { const e = new Error('The result was too long and got cut off. Ask for a smaller component.'); e.status = 502; throw e; }
-      let result;
-      try { result = JSON.parse(stripFence(out.text)); } catch (e) { const er = new Error('The AI returned a result Codely could not read. Please try again.'); er.status = 502; throw er; }
-      const v = CodelyAI.validate(result);
-      if (!v.ok) { const er = new Error('The AI result failed validation: ' + v.errors.slice(0, 3).join('; ')); er.status = 502; throw er; }
-      return result;
     },
     /* emit(event) gets {t:'delta',text} / {t:'tool',...} / {t:'sources',...}. Instant answers work without a provider. */
-    chat: async function (body, emit, signal) {
+    chat: async function (body, emit, signal, accountId) {
       const k = knowledge.get();
       const input = Agent.checkInput(body);
       const last = input.messages[input.messages.length - 1].content;
-      if (Agent.instant(k, last)) { today().instant++; return Agent.chat(null, k, body, emit, signal); }
+      if (Agent.instant(k, last)) { today().instant++; const a = accountUsage(accountId); if (a) a.instant++; return Agent.chat(null, k, body, emit, signal); }
       if (!adapter) throw notConfigured();
-      spend();
-      const out = await Agent.chat(adapter, k, body, emit, signal);
-      record(out.usage);
-      return out;
+      cancelled(signal);
+      const reservation = reserve(accountId);
+      let out;
+      try {
+        out = await Agent.chat(adapter, k, body, emit, signal);
+        cancelled(signal);
+        finish(reservation, 'succeeded', out.usage);
+        return out;
+      } catch (e) {
+        finish(reservation, (signal && signal.aborted) || e.name === 'AbortError' ? 'cancelled' : 'failed', out && out.usage);
+        throw e;
+      }
     }
   };
 }

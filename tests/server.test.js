@@ -88,6 +88,9 @@ test('never serves secrets or server code', async function () {
 test('AI status reports demo mode without a key', async function () {
   const j = await (await fetch(base + '/api/ai/status')).json();
   assert.equal(j.configured, false);
+  assert.equal(j.usage.scope, 'account');
+  assert.equal(j.usage.durable, false);
+  assert.equal(j.usage.dailyLimit, 20);
   assert.ok(!JSON.stringify(j).match(/sk-/));
 });
 test('AI endpoint validates requests', async function () {

@@ -19,6 +19,10 @@ test('ten modes, each with instructions and only real tools', function () {
   const ids = Modes.MODES.map(function (m) { return m.id; });
   ['guide', 'designer', 'developer', 'animator', 'remix', 'architect', 'debugger', 'tutor', 'prompter', 'reviewer'].forEach(function (id) { assert.ok(ids.includes(id), id); });
   Modes.MODES.forEach(function (m) { assert.ok(m.instructions.length > 40); assert.ok(m.tools.length > 0); });
+  assert.ok(Modes.BY_ID.developer.tools.includes('getComponentSource'));
+  assert.ok(!Modes.BY_ID.guide.tools.includes('getComponentSource'));
+  assert.ok(Modes.BY_ID.prompter.tools.includes('customizePrompt'));
+  assert.ok(!Modes.BY_ID.prompter.tools.includes('getComponentSource'));
 });
 
 test('auto mode picks a sensible specialist', function () {

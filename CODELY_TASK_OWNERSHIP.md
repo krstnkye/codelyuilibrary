@@ -10,6 +10,7 @@ Updated: 2026-12-11
 |---|---|---|---|
 | Agent 01 — Principal Systems Engineer | `codex/codely-client-foundations` / attached isolated worktree | Milestone 5 professional client vertical slice | Integrated into `main` at `5cdbb02`; code and documentation locks released for Agent 02 consumption |
 | Agent 02 — Principal Creative Product Engineer | `feature/codely-creative-experience` / `C:\\Users\\Kristine\\.codex\\worktrees\\agent02\\codelyuilibrary` | Milestone 5 technical handoff | Documentation-only checkpoint; no product-file lock remains after commit |
+| Agent 01 — Systems stabilization | `codex/agent01-ai-stabilization` / `C:\\Users\\kianj\\.codex\\worktrees\\agent01-ai-stabilization\\CULibrary` | AI usage/tool safeguards, resource integrity, AI-2 backend validation, and focused regression coverage | Active; based on clean `main` commit `9657a14`; Agent 02 frontend files excluded |
 
 ## Shared-file ownership
 
@@ -28,6 +29,8 @@ Updated: 2026-12-11
 
 ## Current locks
 
+- Agent 01 currently owns the focused stabilization changes in `server/ai-provider.js`, `server/ai/agent.js`, any additive AI usage/validation module under `server/ai/`, `.env.example`, the matching server wiring in `serve.js`, focused backend tests, resource/Knowledge validation tooling, and authoritative checkpoint/contract documentation. This lock excludes `platform/`, `platform.css`, `index.html`, `app.js`, and other Agent 02 frontend surfaces.
+- Agent 03's reported `feature/codely-consolidated-integration` branch, commit `b6a8679`, verification record, and transfer package are not present in the local or fetched remote refs as of 2026-12-11. Agent 01 will not modify or claim that branch; semantic reconciliation remains blocked until those artifacts are supplied.
 - Agent 01 completed this batch's additive client contracts and server boundary at `12b1692`, documented them at `3521dd0`, and integrated both at `5cdbb02`. No Agent 02 frontend file changed; all batch locks are released.
 - The frontend stabilization claim from `4e37f85` is integrated into this branch. Its unused broad entry-point locks are closed; the current About batch is limited to `platform/studio.js`, positioning copy in `platform/shell.js`, focused browser tests and checkpoint documentation.
 - Agent 01 completed the generated catalog reconciliation at `faac935`; there is no active catalog file lock. The application entry point and frontend views were not changed.

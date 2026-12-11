@@ -15,6 +15,7 @@ const Modes = require('./modes.js');
 const MAX_TURNS = 16;
 const MAX_MSG = 8000;
 const MAX_ROUNDS = 4;
+const MAX_TOOL_CALLS = 6;
 const MAX_MEMORY = 20;
 const MAX_MEMORY_LEN = 240;
 const TOOL_LABELS = {
@@ -120,10 +121,16 @@ async function chat(adapter, k, body, emit, signal) {
   const toolsUsed = [];
   let full = '', out = null;
   for (let round = 0; round <= MAX_ROUNDS; round++) {
-    const allowTools = round < MAX_ROUNDS;
+    const allowTools = round < MAX_ROUNDS && toolsUsed.length < MAX_TOOL_CALLS;
     out = await adapter.turn({ system: system, messages: messages, tools: allowTools ? toolDecls : null, maxTokens: 4096, temperature: 0.6, signal: signal }, function (d) { full += d; emit({ t: 'delta', text: d }); });
     if (out.usage) { usage.inputTokens += out.usage.inputTokens; usage.outputTokens += out.usage.outputTokens; }
     if (!out.toolCalls.length || !allowTools || out.refused) break;
+    if (out.toolCalls.length > MAX_TOOL_CALLS - toolsUsed.length) {
+      const e = new Error('The AI requested too many tool calls. Try a narrower request.'); e.status = 502; throw e;
+    }
+    if (out.toolCalls.some(function (c) { return !toolDecls.some(function (d) { return d.name === c.name; }); })) {
+      const e = new Error('The AI requested a tool not available in this mode. Try again.'); e.status = 502; throw e;
+    }
     messages.push({ role: 'assistant', content: out.text, toolCalls: out.toolCalls, raw: out.raw });
     const results = out.toolCalls.map(function (c) {
       emit({ t: 'tool', name: c.name, label: TOOL_LABELS[c.name] || 'Using a Codely tool' });
@@ -138,4 +145,4 @@ async function chat(adapter, k, body, emit, signal) {
   return { text: full, refused: !!(out && out.refused), truncated: !!(out && out.truncated), usage: usage, toolsUsed: toolsUsed, mode: picked.mode.id };
 }
 
-module.exports = { chat: chat, checkInput: checkInput, instant: instant, linkedComponents: linkedComponents, MAX_ROUNDS: MAX_ROUNDS };
+module.exports = { chat: chat, checkInput: checkInput, instant: instant, linkedComponents: linkedComponents, MAX_ROUNDS: MAX_ROUNDS, MAX_TOOL_CALLS: MAX_TOOL_CALLS };

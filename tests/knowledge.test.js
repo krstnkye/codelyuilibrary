@@ -137,3 +137,22 @@ test('daily request cap is enforced', async function () {
   await assert.rejects(p.chat({ messages: [{ role: 'user', content: 'hello again' }] }, function () {}), function (e) { return e.status === 429; });
   assert.equal(p.status().usage.requests, 1);
 });
+
+test('orchestrator rejects oversized and mode-forbidden tool calls and caps cumulative execution', async function () {
+  const input = { messages: [{ role: 'user', content: 'Recommend a useful component' }], mode: 'guide' };
+  function call(i) { return { id: 'c' + i, name: 'listCategories', args: {} }; }
+  const events = [];
+  const over = { name: 'Fake', model: 'fake', turn: async function () { return { text: '', toolCalls: Array.from({ length: Agent.MAX_TOOL_CALLS + 1 }, function (_, i) { return call(i); }), raw: {} }; } };
+  await assert.rejects(Agent.chat(over, k, input, function (e) { events.push(e); }), /too many tool calls/);
+  assert.equal(events.filter(function (e) { return e.t === 'tool'; }).length, 0);
+  const forbidden = { name: 'Fake', model: 'fake', turn: async function () { return { text: '', toolCalls: [{ id: 'bad', name: 'getComponentSource', args: { id: k.components[0].id } }], raw: {} }; } };
+  await assert.rejects(Agent.chat(forbidden, k, input, function () {}), /not available in this mode/);
+  let rounds = 0;
+  const bounded = { name: 'Fake', model: 'fake', turn: async function (req) {
+    rounds++;
+    return { text: '', toolCalls: req.tools ? Array.from({ length: 3 }, function (_, i) { return call(rounds * 3 + i); }) : [], raw: {} };
+  } };
+  const out = await Agent.chat(bounded, k, input, function () {});
+  assert.equal(out.toolsUsed.length, Agent.MAX_TOOL_CALLS);
+  assert.equal(rounds, 3);
+});
