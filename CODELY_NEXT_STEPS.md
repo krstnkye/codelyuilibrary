@@ -4,9 +4,10 @@ Updated: 2026-12-11
 
 ## Current integration baseline
 
-- `main` now combines the GitHub baseline `9657a14`, Agent 01 systems work through `0b499ee`, and Agent 02 frontend work through `8259991` in an authorized local integration.
+- GitHub pull request #1 integrated Agent 01 checkpoints A–E and the additive AI-3 contract at `e561208`.
+- The authorized local `main` integration adds Agent 02 frontend work through `8259991` and Agent 01's documentation-only recovery checkpoint through `f8fe529` without replacing either branch.
 - Agent 03 reconciliation branch/package remains unavailable in fetched refs and is not claimed as integrated.
-- Combined validation passed locally; publication to `origin/main` is the remaining release action for this checkpoint.
+- Combined validation passed before the final documentation-only recovery merge; final publication to `origin/main` remains.
 
 ## Next three product tasks
 

@@ -6,8 +6,9 @@ Updated: 2026-12-11
 
 ## Git state
 
-- Authorized integration commit `e92820f` combines the GitHub baseline `9657a14`, Agent 01 systems work through `0b499ee`, and Agent 02 frontend work through `8259991` on local `main`.
-- The combined tree passed lint, 118 automated tests, repository integrity checks and the complete authenticated browser suite before publication.
+- `origin/main`: `e561208` — GitHub pull request #1 merged the complete Agent 01 stabilization implementation without content changes.
+- Authorized integration commit `e92820f` adds Agent 02 frontend work through `8259991`; local `main` also includes Agent 01's documentation-only recovery checkpoint through `f8fe529`.
+- The combined implementation tree passed lint, 118 automated tests, repository integrity checks and the complete authenticated browser suite before the final documentation-only recovery merge.
 - `origin/codex/codely-client-foundations`: `12b1692` — validated Milestone 5 client workspace foundation; documentation follows in the next checkpoint commit.
 - `origin/codex/codely-platform-core`: `ee21b71` — runtime/Factory reconciliation checkpoint.
 - Agent 02's recoverable worktree remains available at `codex/agent02-frontend-checkpoint`; its validated commits are integrated without deleting the source branch.
@@ -43,6 +44,8 @@ Updated: 2026-12-11
 | Agent 02 recoverable frontend checkpoint | `codex/agent02-frontend-checkpoint` from `9657a14` | Sanitized transfer contract, explicit frontend truth states and permanent continuation record | 96 unit/server tests; repository check; complete browser suite with no console errors |
 | Agent 02 frontend truth and founder checkpoint | `codex/agent02-frontend-checkpoint` / `f0f7a35` through `8259991` | Corrected Creator tool guidance and recipe claims; added the approved role, Founder’s Letter, factual timeline and honest feedback status | TDD browser assertions plus complete browser suite |
 | Authorized Agent 01 + Agent 02 integration | `main` / `e92820f` | Combined systems and frontend checkpoints; reconciled coordination records without application-code conflict | Lint 225/809; 118/118 tests; repository check; complete authenticated browser suite |
+| Agent 01 GitHub integration | `main` / `e561208` | PR #1 integrates the complete stabilization and intelligent handoff batch; branch and main trees are content-identical | Git graph and zero-diff comparison verified after fetch |
+| Agent 01 recovery freeze | `codex/agent01-ai-stabilization` / `cc0f0f7` through `f8fe529` | Records main integration, complete verification evidence and exact continuation point; application code unchanged | Documentation diff inspected during authorized integration |
 
 ## Current blockers and decisions
 
