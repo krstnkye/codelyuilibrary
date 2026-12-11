@@ -153,3 +153,12 @@ Important errors:
 - Strengthened `npm run runtime:check` so a self-consistent but stale generated package fails when its IDs, counts or categories drift from the editable recipe source.
 - Added a synthetic 2,000-record registry build and 50-query performance budget.
 - Lazy runtime startup is not yet claimed: `index.html` still loads recipe files directly and remains an Agent 02/shared-entry-point integration task.
+
+## 2026-12-11 Milestone 5 client foundation
+
+- Added schema-v1 client workspaces, reusable Brand Vault profiles, structured creative briefs and exact canonical project-revision links.
+- Added owner-derived atomic persistence with optimistic revisions, audit records and two-tenant isolation.
+- Added hashed, expiring and revocable preview grants with a read-only CSP renderer, bounded feedback, immutable approval events and public-write rate limiting.
+- Added professional handoff ZIPs with brand/brief/approval/quality/setup/limitation documents and a hashed manifest that distinguishes source from specifications.
+- Validation: lint 209/809; 96 tests; repository/Knowledge checks; full browser suite. The synthetic first workflow covers workspace, brand, brief, project application, revision, preview, feedback, approval, handoff and revocation.
+- Exact continuation: Agent 02 consumes `docs/CLIENT_WORKSPACE_CONTRACTS.md` for a private owner-only workspace. Deployable handoff source remains blocked until Creator kit blocks use approved Smart Blocks and the canonical compiler.

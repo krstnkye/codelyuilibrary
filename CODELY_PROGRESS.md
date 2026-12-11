@@ -6,7 +6,8 @@ Updated: 2026-12-11
 
 ## Git state
 
-- `origin/main`: `3c77ea8` — Agent 01, Agent 02, Claude frontend checkpoint and latest About/Vibe work integrated and pushed.
+- `origin/main`: `a5a0471` — Milestones 3 through 4.5 and the Milestone 5 dependency handoff are integrated.
+- `origin/codex/codely-client-foundations`: `12b1692` — validated Milestone 5 client workspace foundation; documentation follows in the next checkpoint commit.
 - `origin/codex/codely-platform-core`: `ee21b71` — runtime/Factory reconciliation checkpoint.
 - Agent 02 worktree branch: `feature/codely-creative-experience` at the same integrated tree as `main` before this handoff-only checkpoint.
 
@@ -31,11 +32,12 @@ Updated: 2026-12-11
 | Vibe prompt workflow optimization | `feature/codely-creative-experience` after Agent 01 tip `ee21b71` | Real saved-project and component context, concise/comprehensive portable briefs, focused-change and continuation prompts, Markdown export and component handoff link | 94 unit/server tests; repository check; complete browser suite including downloaded-file inspection; Impeccable detector clean |
 | About Codely verification | `feature/codely-creative-experience` after frontend checkpoint `4e37f85` | Approved founder identity and role, fellow-creator story, AI-era positioning, original plus vibe-coding audiences, working ecosystem links and explicit future limitations | 94 unit/server tests; repository check; all About links resolved; dark/midnight/light and 360px browser checks; no console errors |
 | Milestone 5 dependency review | documentation-only handoff checkpoint | Confirmed existing project/revision/export foundations and recorded missing client, brief, Brand Vault, preview grant, feedback, approval and handoff contracts without simulating them | Git/worktree reconciliation; contract/code inspection; existing combined validation retained |
+| Milestone 5 client workspace foundation | `codex/codely-client-foundations` / `12b1692` | Owner workspace, reusable Brand Vault/briefs, canonical project application, exact-revision previews, feedback, approvals, audit records, revocation and truthful professional handoff ZIP | Lint 209/809; 96 tests; repository/Knowledge checks; complete browser suite; two-tenant workflow, token, rate-limit and revision tests |
 
 ## Current blockers and decisions
 
 - Agent 01 and Agent 02 work through `3c77ea8` is integrated into `main`; no remote agent commit is outside `main` at this checkpoint.
-- Milestone 5 client/agency product UI remains unimplemented pending the authorization and persistence contracts recorded in `CODELY_HANDOFF.md`.
+- Milestone 5 client/agency product UI remains unimplemented, but the authorization, persistence and handoff contracts are now available in `docs/CLIENT_WORKSPACE_CONTRACTS.md`.
 - Generated runtime data is synchronized at 809 recipe records and 57 chunks, but `index.html` still loads recipes eagerly. Do not claim incremental startup until Agent 02 coordinates the entry-point migration.
 - Live-model AI evaluation still needs a configured provider key; demo/simulated results must remain labelled honestly.
 - Agent 02's worktree is clean at the integrated baseline and this handoff releases frontend files for the next authorized batch.
@@ -44,7 +46,7 @@ Updated: 2026-12-11
 
 ## Next coordinated batch
 
-1. Publish the Milestone 5 Client/Brief/BrandProfile/PreviewGrant/Feedback/Approval/DeliverableManifest contracts and authorization tests.
+1. Build Agent 02's private owner-only client workspace UI against the published contract, then prove the revoked-link and two-account browser journeys.
 2. Implement explicit local-to-account project sync/conflict UX against the existing project API.
-3. Connect approved Smart Blocks, Quality findings and canonical compiler exports to the Creator.
+3. Connect approved Smart Blocks, Quality findings and canonical compiler exports to the Creator so handoffs can include deployable source.
 4. Define the Agent Pack manifest/generator contract; keep the current Markdown workflow manual until it exists.
