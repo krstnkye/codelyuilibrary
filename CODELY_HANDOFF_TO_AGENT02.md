@@ -7,3 +7,4 @@ Date: 2026-12-11
 - Before integration, provide the exact Agent 02 branch/commit, changed-file manifest and source package.
 - Preserve existing routes, local drafts and sandbox boundaries. Do not enable Agent Pack download for Creator blocks with `resourceId: null`.
 - Agent 03 acceptance will cover AI Studio progress/error behavior, explicit account sync conflicts, preview/export consistency, responsive browser flows and archive inspection after the frontend source is available.
+- Batch 2 reconciliation identifies four frontend-owned entries requiring semantic integration: `index.html`, `platform.css`, `platform/creator.js` and `platform/studio.js`; the matching account-sync browser cases in `tests/e2e.js` remain pending.

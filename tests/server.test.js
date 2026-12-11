@@ -120,3 +120,37 @@ test('AI chat endpoint validates requests and reports no provider', async functi
   r = await fetch(base + '/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ projectId: savedProjectId, messages: [{ role: 'user', content: 'hi' }] }) });
   assert.equal(r.status, 503, 'owned project context reaches the normal provider boundary');
 });
+
+test('two account sessions preserve conflicting drafts and reject cross-account project access', async function () {
+  const Sync = require('../core/project-sync.js'), Project = require('../core/project.js');
+  async function login(email, password) {
+    const session = await rawFetch(base + '/api/auth/session'), initial = await session.json();
+    const firstCookie = session.headers.getSetCookie()[0].split(';')[0];
+    const response = await rawFetch(base + '/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', origin: base, cookie: firstCookie, 'x-csrf-token': initial.csrfToken }, body: JSON.stringify({ email: email, password: password }) });
+    assert.equal(response.status, 200);
+    const value = await response.clone().json(), cookies = response.headers.getSetCookie().map(function (item) { return item.split(';')[0]; }).join('; ');
+    return { id: value.user.id, fetch: function (route, options) { options = Object.assign({}, options || {}); options.headers = Object.assign({}, options.headers || {}, { cookie: cookies, origin: base }); return rawFetch(base + route, options); } };
+  }
+  const first = await login('member@example.com', 'correct horse battery staple');
+  const second = await login('member@example.com', 'correct horse battery staple');
+  await createAccount(createStore(path.join(tmp, 'accounts.json')), 'other@example.com', 'different strong test password', 'user');
+  const other = await login('other@example.com', 'different strong test password');
+  const a = Sync.createClient({ accountId: first.id, fetch: first.fetch }), b = Sync.createClient({ accountId: second.id, fetch: second.fetch }), outsider = Sync.createClient({ accountId: other.id, fetch: other.fetch });
+  const draft = Project.blank('Original website'), created = await a.create(draft);
+  assert.equal(created.link.revision, 1);
+  assert.ok((await b.list()).some(function (item) { return item.serverId === created.link.serverId; }));
+  assert.equal((await outsider.list()).length, 0);
+  const stale = await b.get(created.link), firstEdit = Object.assign({}, draft, { name: 'First session edit' }), secondEdit = Object.assign({}, draft, { name: 'Second session edit' });
+  const saved = await a.save(created.link, firstEdit);
+  assert.equal(saved.link.revision, 2);
+  await assert.rejects(b.save(stale.link, secondEdit), function (error) { return error.status === 409 && error.code === 'revision_conflict' && error.currentRevision === 2; });
+  assert.equal(secondEdit.name, 'Second session edit', 'the conflicting local draft remains unchanged');
+  assert.equal((await b.get(stale.link)).project.name, firstEdit.name);
+  const duplicate = await b.duplicateDraft(secondEdit);
+  assert.notEqual(duplicate.link.serverId, created.link.serverId);
+  assert.equal(duplicate.project.name, 'Second session edit copy');
+  await assert.rejects(outsider.get(created.link), function (error) { return error.status === 404; });
+  await assert.rejects(outsider.save(created.link, secondEdit), function (error) { return error.status === 404; });
+  const wrongSession = Sync.createClient({ accountId: first.id, fetch: other.fetch });
+  await assert.rejects(wrongSession.create(secondEdit), function (error) { return error.code === 'account_changed'; });
+});

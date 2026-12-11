@@ -13,14 +13,15 @@ The previously reported Agent 03 reconciliation source was not recoverable from 
 - Current automated evidence is 118/118 tests, not the historical Batch 2 claim of 106/106.
 - Runtime inventory is 809 components across 57 chunks; Knowledge Core contains 949 approved resources and 42 prompts.
 - Agent 01's stabilization source is merged into official `main` at `e561208`.
+- All 30 manifest entries are classified in `docs/BATCH2_RECONCILIATION.md`: 1 identical, 1 semantically equivalent, 21 superseded, 3 partially integrated and 4 blocked by Agent 02 ownership.
+- Current validation after reconciliation fixes: lint passes, 119/119 tests pass, repository checks pass and the complete Chrome browser suite passes with no console errors.
 
 ## Not yet verified
 
-- Semantic status of each of the 30 Batch 2 entries.
 - Agent 02's latest implementation and frontend integration.
 - Combined two-agent browser acceptance after frontend integration.
 - Live hosted-provider behavior without an owner-supplied key.
 
 ## Required next action
 
-Create a 30-row reconciliation matrix with purpose, current implementation, difference, consequence, corrective action, owner and regression coverage. Perform this comparison before applying the Batch 2 patch or changing shared production files.
+Obtain Agent 02's actual source package and reconcile the four frontend-owned Batch 2 entries semantically. Do not copy the Batch 2 frontend files wholesale.

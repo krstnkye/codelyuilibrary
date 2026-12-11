@@ -6,6 +6,8 @@ Read `README.md` first for the architecture. These are the rules that keep Codel
 
 Before starting a batch, fetch Git and read `CODELY_FEATURE_MATRIX.md`, `CODELY_PROGRESS.md`, `CODELY_TASK_OWNERSHIP.md`, `CODELY_INTEGRATION_CONTRACTS.md`, and `CODELY_HANDOFF.md`. Claim the batch and any shared files in `CODELY_TASK_OWNERSHIP.md` before editing them. Work on a separate branch or worktree, record validated commits in `CODELY_PROGRESS.md`, and never merge another agent's branch or resolve its conflicts without an authorized integration step.
 
+Read `CODELY_MASTER_PLAN.md` for the approved product scope and `CODELY_NEXT_STEPS.md` for the current continuation point. Treat unmerged review patches as proposals until they are validated against the live branch.
+
 ## Ground rules
 
 - Run the app with `npm start`: it always serves http://localhost:8080. Do not move Codely to another port (sign-in cookies and bookmarks belong to localhost:8080). If 8080 is busy, stop the other program. `.claude/launch.json` pins 8080 for the Claude desktop preview.

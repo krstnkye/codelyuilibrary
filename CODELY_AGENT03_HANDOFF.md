@@ -19,13 +19,13 @@ Date: 2026-12-11
 
 ## Executed verification
 
-- `npm run lint`: passed, 220 files and 809 recipes.
-- `npm test`: passed, 118/118.
+- `npm run lint`: passed, 225 files and 809 recipes after reconciliation records and fixes.
+- `npm test`: passed, 119/119, including current-contract two-account conflict and isolation acceptance.
 - `npm run check`: passed; 809 runtime components, 57 chunks, 949 approved Knowledge resources and 42 prompts.
-- Browser suite: not rerun during immediate recovery; the merged Agent 01 checkpoint records a previous complete pass with no console errors.
+- Browser suite: complete Chrome run passed with no console errors using the existing workspace Playwright installation.
 
 ## Exact stop and continuation point
 
-Immediate recovery and export are the only completed Agent 03 work. All 30 Batch 2 entries still require semantic classification against current source. Continue with a read-only reconciliation matrix before modifying production files. Coordinate backend findings with Agent 01 and frontend findings with Agent 02.
+Immediate recovery/export and the 30-entry semantic matrix are complete. Agent 03 restored one missing coordination instruction and added a focused two-account server acceptance test; no production runtime file changed. Continue by inspecting Agent 02's actual source package, then validate the four frontend-owned integration entries and their browser workflows.
 
 Do not produce a master consolidated release until Agent 02's actual source is available and both agent packages have been inspected.

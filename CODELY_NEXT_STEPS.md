@@ -8,7 +8,7 @@ Agent 01 checkpoints A–E and the additive AI-3 backend contract are implemente
 
 ## Next three priorities
 
-1. Agent 03: reconcile its unavailable source package semantically against this branch, then rerun the combined test and browser suites. Do not replace either tree wholesale.
+1. Agent 03: obtain and inspect Agent 02's actual source package, then reconcile the four frontend-owned Batch 2 entries and rerun their account-sync/AI Studio browser workflows. The 30-entry source matrix is complete in `docs/BATCH2_RECONCILIATION.md`.
 2. Agent 02: integrate the additive AI-3 contract and explicit account-sync UI. Progress events are optional; existing AI delta/tool/source handling remains compatible. Acceptance criteria are recorded in `CODELY_INTEGRATION_CONTRACTS.md`.
 3. Agent 02: add Agent Pack review/download only after Creator uses an approved production Smart Block registry. Show frontend-only and hosted-function limitations before download; current local Creator blocks with `resourceId: null` are intentionally ineligible and there is no download API yet.
 4. Agent 01: move hosted-AI allowances to durable production storage only after the subscription/retention policy and deployment topology are approved; current counters are intentionally in-memory development safeguards.
