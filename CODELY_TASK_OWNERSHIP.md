@@ -9,8 +9,9 @@ Updated: 2026-12-11
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
 | Agent 01 — Principal Systems Engineer | `codex/codely-client-foundations` / attached isolated worktree | Milestone 5 professional client vertical slice | Integrated into `main` at `5cdbb02`; code and documentation locks released for Agent 02 consumption |
-| Agent 02 — Principal Creative Product Engineer | `feature/codely-creative-experience` / `C:\\Users\\Kristine\\.codex\\worktrees\\agent02\\codelyuilibrary` | Milestone 5 technical handoff | Documentation-only checkpoint; no product-file lock remains after commit |
-| Agent 01 — Systems stabilization | `codex/agent01-ai-stabilization` / `C:\\Users\\kianj\\.codex\\worktrees\\agent01-ai-stabilization\\CULibrary` | AI safeguards/AI-3 contracts, resource integrity, project sync/persistence, context composition, Agent Pack and recoverable export | Backend batch pushed through `385a8e4`; combined reconciliation pending; Agent 02 frontend files excluded |
+| Agent 01 — Systems stabilization | `codex/agent01-ai-stabilization` through `0b499ee` | AI safeguards, resource integrity, project sync/persistence, context composition and Agent Pack | Integrated locally into `main`; application locks released pending combined validation |
+| Agent 02 — Principal Creative Product Engineer | `codex/agent02-frontend-checkpoint` through `8259991` | Frontend truth, About completion and recoverable transfer checkpoint | Integrated locally into `main`; frontend locks released pending combined validation |
+| Authorized integration | `main` | Reconcile Agent 01 and Agent 02 checkpoints, validate, verify accounts and publish | Active; only coordination records may change before combined tests finish |
 
 ## Shared-file ownership
 
@@ -29,8 +30,8 @@ Updated: 2026-12-11
 
 ## Current locks
 
-- Agent 01 currently owns the focused stabilization changes in `server/ai-provider.js`, `server/ai/agent.js`, any additive AI usage/validation module under `server/ai/`, `.env.example`, the matching server wiring in `serve.js`, focused backend tests, resource/Knowledge validation tooling, and authoritative checkpoint/contract documentation. This lock excludes `platform/`, `platform.css`, `index.html`, `app.js`, and other Agent 02 frontend surfaces.
-- Agent 01 additionally owns the additive `core/ai-contract.js`, `core/project-context.js`, `server/agent-pack.js` and focused intelligent-infrastructure tests in this batch. No frontend entry point or product view is claimed.
+- The authorized `main` integration owns only the three coordination records with resolved conflicts until combined validation and publication finish.
+- Agent 01's stabilization files and Agent 02's focused frontend files are merged locally; their former branch locks are released. Future edits require a new recorded batch.
 - Agent 01 will not add an Agent Pack download route until a production approved Smart Block registry can resolve every selected Creator resource. Agent 02 owns the resource-backed Creator integration and review/download workflow; Agent 03 owns combined acceptance and archive inspection.
 - Agent 03's reported `feature/codely-consolidated-integration` branch, commit `b6a8679`, verification record, and transfer package are not present in the local or fetched remote refs as of 2026-12-11. Agent 01 will not modify or claim that branch; semantic reconciliation remains blocked until those artifacts are supplied.
 - Agent 01 completed this batch's additive client contracts and server boundary at `12b1692`, documented them at `3521dd0`, and integrated both at `5cdbb02`. No Agent 02 frontend file changed; all batch locks are released.
@@ -42,9 +43,9 @@ Updated: 2026-12-11
 - Agent 01 owns the unmerged changes in `serve.js`, `server/auth.js`, `server/project-store.js`, `server/projects.js`, `core/project.js`, and `schemas/project.schema.json` through branch commit `0d41025`.
 - Agent 01 completed the Milestone 2 engine files at `1c96a36` and the matching integration contracts at `72dfd82`; there is no active Milestone 2 code or documentation lock. `index.html`, platform views, global styles and routing remain untouched.
 - The coordination baseline is committed at `ab36038`; no coordination-document edit is currently locked after this checkpoint update.
-- No Agent 02 file lock is visible yet. Absence of a visible lock is not permission to overwrite Agent 02's work; fetch and inspect before every batch.
+- No other file lock is active. Absence of a lock is not permission to overwrite another agent's uncommitted work; fetch and inspect before every batch.
 
-## Agent 02 active batch locks
+## Agent 02 completed-batch rulings
 
 - Owned frontend files for this batch: `platform/creator.js`, `platform/studio.js`, `platform.css`, and focused creator/About additions in `tests/e2e.js`.
 - Shared entry-point claim: `index.html` script order only, to load Agent 01's `core/project.js` plus the new creator modules. Agent 02 will not change `app.js`, `lab.js`, routing internals, `core/store.js`, `core/convert.js`, or `core/sandbox.js` in this batch.

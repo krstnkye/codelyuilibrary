@@ -39,20 +39,22 @@ Updated: 2026-12-11
 | Agent 01 export/browser regression | current stabilization branch | Standalone compiler emits a data favicon, authenticated server aliases `/favicon.ico`, and browser errors include their URL | Focused tests pass; full browser suite passes with installed Chrome |
 | Agent 01 intelligent handoff infrastructure | `codex/agent01-ai-stabilization` / `7278370` | AI-3 additive response/progress contract, bounded Project Context Composer and compiler-backed complete Agent Pack with explicit assets and truthful frontend-only limitations | Focused AI/context/pack/compiler tests pass; actual ZIP entries and SHA-256 file hashes inspected |
 | Professional contract reuse | `codex/agent01-ai-stabilization` / `385a8e4` | Agent Pack output passes into the existing revision-bound professional handoff; no parallel client, brand, brief, preview or approval schema added | 118/118 tests; lint 220/809; repository checks; complete browser suite; exact-revision handoff test inspects nested archive contents |
+| Agent 01 coordination closeout | `codex/agent01-ai-stabilization` / `0b499ee` | Cross-agent dependencies and continuation state recorded without changing application behavior | Documentation diff inspected during authorized integration |
+| Agent 02 recoverable frontend checkpoint | `codex/agent02-frontend-checkpoint` from `9657a14` | Sanitized transfer contract, explicit frontend truth states and permanent continuation record | 96 unit/server tests; repository check; complete browser suite with no console errors |
+| Agent 02 frontend truth and founder checkpoint | `codex/agent02-frontend-checkpoint` / `f0f7a35` through `8259991` | Corrected Creator tool guidance and recipe claims; added the approved role, Founder’s Letter, factual timeline and honest feedback status | TDD browser assertions plus complete browser suite |
 
 ## Current blockers and decisions
 
 - Agent 03's reported branch/commit and transfer package are unavailable in local or fetched remote refs; semantic reconciliation remains blocked until supplied.
-- Milestone 5 client/agency product UI remains unimplemented, but the authorization, persistence and handoff contracts are now available in `docs/CLIENT_WORKSPACE_CONTRACTS.md`.
-- Generated runtime data is synchronized at 809 recipe records and 57 chunks, but `index.html` still loads recipes eagerly. Do not claim incremental startup until Agent 02 coordinates the entry-point migration.
-- Live-model AI evaluation still needs a configured provider key; demo/simulated results must remain labelled honestly. AI allowance counters reset on process restart and are not production billing infrastructure.
-- Agent 02's worktree is clean at the integrated baseline and this handoff releases frontend files for the next authorized batch.
+- Milestone 5 client/agency product UI remains unimplemented, but authorization, persistence and handoff contracts are available in `docs/CLIENT_WORKSPACE_CONTRACTS.md`.
+- Generated runtime data is synchronized at 809 recipe records and 57 chunks, but `index.html` still loads recipes eagerly. Do not claim incremental startup.
+- Live-model AI evaluation still needs a configured provider key; demo results remain labelled. AI allowance counters reset on process restart and are not production billing infrastructure.
 - The canonical project compiler intentionally supports complete-project standalone HTML/Blueprint only. Component converters do not prove WordPress, GoHighLevel, Systeme.io or framework project compatibility.
 - Hosted form submission and leads remain unavailable pending an approved privacy/retention contract and production persistence.
 
 ## Next coordinated batch
 
-1. Build Agent 02's private owner-only client workspace UI against the published contract, then prove the revoked-link and two-account browser journeys.
-2. Integrate Agent 02's explicit local-to-account project sync/conflict UX against `core/project-sync.js`; never retry unconfirmed writes automatically.
-3. Connect approved Smart Blocks, Quality findings and canonical compiler exports to the Creator so handoffs can include deployable source.
-4. Integrate the validated Agent Pack engine only for compiler-ready projects; keep local Creator kits on the current truthful Markdown/config export while their blocks still lack approved resource IDs.
+1. Reconcile Agent 03 source semantically when supplied; never replace this combined tree wholesale.
+2. Implement explicit local-to-account sync/conflict UX against `core/project-sync.js` without changing local-first recovery.
+3. Connect approved Smart Blocks, Quality findings and canonical compiler exports to Creator; then expose Agent Pack review only for eligible standalone projects.
+4. Build the private client workspace and Brand Vault UI against `docs/CLIENT_WORKSPACE_CONTRACTS.md`, including revoked-link and two-account browser journeys.
