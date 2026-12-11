@@ -85,6 +85,8 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);
   }
+  const searchMetadata=await p.locator('meta[name="claude:search"]').getAttribute('content');
+  ok(/809 original components/.test(searchMetadata||''),'public metadata uses the validated component count');
   await p.goto(base+'#about');await p.waitForTimeout(250);
   ok(await p.isVisible('text=Kristine Danan')&&await p.isVisible('text=Socials by Tine')&&await p.isVisible('text=Built by a creator, for creators.'),'about page presents the approved founder story');
   const aboutCopy=await p.locator('.cx-about').textContent();
@@ -102,6 +104,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.fill('#cr-project-name','Northstar launch');await p.fill('#cr-business','Northstar');await p.fill('#cr-objective','Invite product teams to join the private beta');
   await p.click('[data-create-project]');await p.waitForSelector('[data-creative-editor]');
   ok(await p.locator('[data-page]').count()===3&&await p.locator('[data-section]').count()>=5,'website kit opens as an editable multi-page project');
+  ok(await p.isVisible('text=Gradient controls are available below')&&await p.locator('.cr-inline-tools a[href="#studio"]').count()===0,'creator guidance points to real inline gradient controls');
   await p.fill('[data-content="title"]','Northstar makes product decisions visible');await p.locator('[data-content="title"]').blur();await p.waitForTimeout(200);
   await p.reload();await p.waitForSelector('[data-recovery-banner]');await p.click('[data-section]:has-text("hero")');
   ok((await p.inputValue('[data-content="title"]'))==='Northstar makes product decisions visible','unsaved creator work recovers after refresh');
