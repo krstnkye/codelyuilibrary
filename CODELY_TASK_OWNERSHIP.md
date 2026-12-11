@@ -11,7 +11,7 @@ Updated: 2026-12-11
 | Agent 01 — Principal Systems Engineer | `codex/codely-client-foundations` / attached isolated worktree | Milestone 5 professional client vertical slice | Integrated into `main` at `5cdbb02`; code and documentation locks released for Agent 02 consumption |
 | Agent 01 — Systems stabilization | `codex/agent01-ai-stabilization` through `0b499ee` | AI safeguards, resource integrity, project sync/persistence, context composition and Agent Pack | Integrated locally into `main`; application locks released pending combined validation |
 | Agent 02 — Principal Creative Product Engineer | `codex/agent02-frontend-checkpoint` through `8259991` | Frontend truth, About completion and recoverable transfer checkpoint | Integrated locally into `main`; frontend locks released pending combined validation |
-| Authorized integration | `main` | Reconcile Agent 01 and Agent 02 checkpoints, validate, verify accounts and publish | Active; only coordination records may change before combined tests finish |
+| Authorized integration | `main` / `e92820f` | Reconcile Agent 01 and Agent 02 checkpoints, validate, verify accounts and publish | Combined validation passed; local account verification and publication remain |
 
 ## Shared-file ownership
 
@@ -30,7 +30,7 @@ Updated: 2026-12-11
 
 ## Current locks
 
-- The authorized `main` integration owns only the three coordination records with resolved conflicts until combined validation and publication finish.
+- The authorized `main` integration owns only the coordination records until local account verification and publication finish.
 - Agent 01's stabilization files and Agent 02's focused frontend files are merged locally; their former branch locks are released. Future edits require a new recorded batch.
 - Agent 01 will not add an Agent Pack download route until a production approved Smart Block registry can resolve every selected Creator resource. Agent 02 owns the resource-backed Creator integration and review/download workflow; Agent 03 owns combined acceptance and archive inspection.
 - Agent 03's reported `feature/codely-consolidated-integration` branch, commit `b6a8679`, verification record, and transfer package are not present in the local or fetched remote refs as of 2026-12-11. Agent 01 will not modify or claim that branch; semantic reconciliation remains blocked until those artifacts are supplied.

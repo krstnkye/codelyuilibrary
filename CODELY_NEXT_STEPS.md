@@ -6,7 +6,7 @@ Updated: 2026-12-11
 
 - `main` now combines the GitHub baseline `9657a14`, Agent 01 systems work through `0b499ee`, and Agent 02 frontend work through `8259991` in an authorized local integration.
 - Agent 03 reconciliation branch/package remains unavailable in fetched refs and is not claimed as integrated.
-- Combined validation and the final push remain required before this integration is considered released.
+- Combined validation passed locally; publication to `origin/main` is the remaining release action for this checkpoint.
 
 ## Next three product tasks
 
