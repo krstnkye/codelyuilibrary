@@ -86,7 +86,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
     ok(await p.locator('h1').count()>0, 'renders '+r);
   }
   const searchMetadata=await p.locator('meta[name="claude:search"]').getAttribute('content');
-  ok(/809 original components/.test(searchMetadata||''),'public metadata uses the validated component count');
+  ok(/809 component recipes/.test(searchMetadata||'')&&!/809 original components/.test(searchMetadata||''),'public metadata distinguishes recipe inventory from independent verification');
   await p.goto(base+'#about');await p.waitForTimeout(250);
   ok(await p.isVisible('text=Kristine Danan')&&await p.isVisible('text=Socials by Tine')&&await p.isVisible('text=Built by a creator, for creators.'),'about page presents the approved founder story');
   const aboutCopy=await p.locator('.cx-about').textContent();

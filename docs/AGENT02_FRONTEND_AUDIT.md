@@ -42,3 +42,7 @@ The former 809-source versus 329-runtime wording is no longer a current runtime 
 - Agent 03: reconciliation branch/package remains unavailable; combined acceptance testing is blocked.
 - Frontend continuation: consume those modules only after authorized integration, then verify account conflicts, AI provenance/usage/progress, and Agent Pack contents in the browser.
 
+## Existing intermittent test behavior
+
+One final browser rerun briefly failed the pre-existing `admin account search and paging fit at 360px` width assertion. No admin or CSS file changed, and an immediate identical rerun passed the complete suite. Treat this as an existing timing/scrollbar-sensitive assertion to isolate in a future admin-test hardening batch, not as evidence that this frontend checkpoint regressed the admin layout.
+
