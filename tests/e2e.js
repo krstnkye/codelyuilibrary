@@ -24,7 +24,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   const p=await b.newPage({viewport:{width:1366,height:900}});
   const errs=[];
   p.on('pageerror',e=>{ if(!/nope is not defined/.test(e.message)) errs.push('PAGEERR '+e.message); });
-  p.on('console',m=>{ if(m.type()==='error'&&!/status of 503|a\.png/.test(m.text())) errs.push('CONSOLE '+m.text()+(m.location().url?' ['+m.location().url+']':'')); });
+  p.on('console',m=>{const location=m.location().url||'',expectedRevisionConflict=/\/api\/projects\/[0-9a-f-]+\/save$/i.test(location)&&/status of 409/.test(m.text());if(m.type()==='error'&&!expectedRevisionConflict&&!/status of 503|a\.png/.test(m.text())) errs.push('CONSOLE '+m.text()+(location?' ['+location+']':'')); });
   await p.addInitScript(()=>{try{localStorage.setItem('codely-intro-seen','true')}catch(e){}});
   let failed=0;
   const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)failed++;};
@@ -122,11 +122,34 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   const creativeUrl=p.url();await p.goto(base+'#home');await p.goto(creativeUrl);await p.waitForSelector('[data-creative-editor]');
   await p.click('[data-section]:has-text("hero")');
   ok((await p.inputValue('[data-content="title"]'))==='Northstar makes product decisions visible','saved website reopens with edited content');
+  ok(await p.locator('script[src="core/project-sync.js"]').count()===1,'creator loads the verified account-sync transport');
+  ok(await p.getByRole('button',{name:'Create account copy',exact:true}).isVisible(),'local Creator project offers explicit account sync');
+  await p.click('[data-account-sync]');await p.waitForTimeout(120);
+  const createAccountDialog=await p.locator('.cx-dialog:has-text("Create account copy")').count()>0;
+  ok(createAccountDialog&&await p.isVisible('text=Your local project stays on this device'),'account sync requires explicit opt-in and explains local preservation');
+  if(createAccountDialog){await p.click('.cx-dialog-f .btn.pri');await p.waitForFunction(()=>{const r=JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects[0];return r.sync&&r.sync.serverId&&r.sync.revision===1});creative=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects);ok(await p.getByRole('button',{name:'Save account copy',exact:true}).isVisible()&&creative[0].sync.revision===1,'confirmed account creation stores only the versioned sync link');}
+  await p.fill('[data-content="title"]','Account save confirmed');await p.locator('[data-content="title"]').blur();await p.click('[data-account-sync]');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects[0].sync.revision===2);creative=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects);ok(true,'linked account copy saves an explicit confirmed revision');
+  const syncContext=await b.newContext({viewport:{width:1000,height:760}}),syncPage=await syncContext.newPage();
+  await syncPage.goto(base+'#login');await syncPage.fill('#au-email','e2e@example.com');await syncPage.fill('#au-pass','correct horse battery staple');await syncPage.click('button[type=submit]');await syncPage.waitForSelector('#cx-acct',{timeout:15000});
+  const remoteSave=async(link,title)=>syncPage.evaluate(async input=>{const session=await fetch('/api/auth/session').then(r=>r.json());const current=await fetch('/api/projects/'+input.serverId).then(r=>r.json());current.project.project.pages[0].blocks[0].content.title=input.title;const response=await fetch('/api/projects/'+input.serverId+'/save',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrfToken},body:JSON.stringify({baseRevision:input.revision,project:current.project.project,label:'Second browser save'})});return response.status;},{serverId:link.serverId,revision:link.revision,title:title});
+  ok(await remoteSave(creative[0].sync,'Remote account heading')===200,'a second signed-in browser can create a real account revision');
+  await p.fill('[data-content="title"]','Local conflict heading');await p.locator('[data-content="title"]').blur();await p.click('[data-account-sync]');await p.locator('.cx-dialog:has-text("Newer account copy found")').waitFor({timeout:5000}).catch(()=>{});
+  const reloadConflict=await p.locator('.cx-dialog:has-text("Newer account copy found")').count()>0;
+  creative=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects);
+  const projectHasTitle=(record,title)=>record.project.pages.some(page=>page.blocks.some(block=>block.content&&block.content.title===title));
+  ok(reloadConflict&&creative[0].sync.revision===2&&projectHasTitle(creative[0],'Account save confirmed'),'revision conflict never advances the confirmed link or overwrites the saved local project');
+  if(reloadConflict){await p.getByRole('button',{name:'Reload account copy',exact:true}).click();const reloaded=await p.waitForFunction(()=>{const records=JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects,has=(record,title)=>record.project.pages.some(page=>page.blocks.some(block=>block.content&&block.content.title===title));return records[0].sync.revision===3&&has(records[0],'Remote account heading')&&records.some(r=>!r.sync&&has(r,'Local conflict heading'))},{timeout:5000}).then(()=>true).catch(()=>false);ok(reloaded,'reload keeps the complete local draft as a separate local backup');}
+  creative=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects);
+  ok(await remoteSave(creative[0].sync,'Second remote heading')===200,'the account copy can advance again independently');
+  await p.fill('[data-content="title"]','Duplicate this local draft');await p.locator('[data-content="title"]').blur();await p.click('[data-account-sync]');await p.locator('.cx-dialog:has-text("Newer account copy found")').waitFor({timeout:5000});await p.getByRole('button',{name:'Duplicate my local draft',exact:true}).click();
+  await p.waitForFunction(()=>{const records=JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects,has=(record,title)=>record.project.pages.some(page=>page.blocks.some(block=>block.content&&block.content.title===title));return records.some(r=>r.sync&&r.sync.revision===1&&has(r,'Duplicate this local draft'))});
+  ok(true,'a conflicting local draft can become a separate private account project');
+  await p.goto(creativeUrl);await p.waitForSelector('[data-creative-editor]');await syncContext.close();
   await p.click('[data-export]');ok(await p.isVisible('text=requires compiler-ready Smart Blocks'),'export dialog explains the current source-export dependency');const downloadPromise=p.waitForEvent('download');await p.click('[data-export-all]');const download=await downloadPromise;
   ok((await download.suggestedFilename()).endsWith('.zip'),'supported project package downloads as a real ZIP');
   await p.click('[data-history]');ok(await p.locator('[data-revision]').count()>=1,'creative project history lists saved revisions');
   await p.click('[data-revision] [data-restore-revision]');await p.waitForTimeout(200);await p.click('[data-section]:has-text("hero")');
-  ok((await p.inputValue('[data-content="title"]')).includes('turns scattered product work'),'a saved creative revision can be restored');
+  ok((await p.inputValue('[data-content="title"]')).includes('Account save confirmed'),'a saved creative revision can be restored');
   await p.goto(base+'#create');await p.click('[data-creative-kit="field-notes-lead"] [data-choose-kit]');await p.fill('#cr-business','Field Notes Studio');await p.click('[data-create-project]');await p.waitForSelector('[data-funnel-map]');
   ok(await p.locator('[data-funnel-step]').count()===3&&await p.isVisible('text=Form integration not connected'),'funnel kit opens with a transparent connected flow');
   ok((await p.locator('.cr-canvas iframe').getAttribute('sandbox'))==='allow-scripts','creative previews keep the opaque-origin sandbox boundary');
@@ -152,7 +175,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.fill('#cx-pr-q','Shopify');await p.waitForTimeout(150);
   ok(await p.locator('[data-list] .cx-card').count()===1&&await p.isVisible('text=Plan a Shopify theme section'),'prompt search finds the new platform option');
   await p.goto(base+'#prompts/focused-website-change');await p.waitForTimeout(250);
-  ok(await p.locator('[data-project-context] option').count()===3,'prompt composer lists the two real saved creative projects plus no-context');
+  ok(await p.locator('[data-project-context] option').count()===5,'prompt composer lists the four real saved creative projects plus no-context');
   await p.selectOption('[data-project-context]',{index:1});
   ok((await p.textContent('[data-out]')).includes('Project context'),'portable instruction includes selected project context');
   await p.click('[data-mode="comprehensive"]');
