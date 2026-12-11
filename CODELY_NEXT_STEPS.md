@@ -4,7 +4,7 @@ Updated: 2026-12-11
 
 ## Stabilization gate
 
-Agent 01 checkpoints A–E and the additive AI-3 backend contract are implemented and validated on `codex/agent01-ai-stabilization` through `385a8e4`. Do not begin another major backend expansion until the branch is reconciled and combined validation authorizes integration.
+Agent 01 checkpoints A–E and the additive AI-3 backend contract were merged through GitHub pull request #1 at `e561208`. The merge is content-identical to the validated branch checkpoint. Do not begin another major backend expansion until Agent 03 reconciliation and the relevant Agent 02 consumer work are available for combined validation.
 
 ## Next three priorities
 

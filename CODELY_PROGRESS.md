@@ -6,8 +6,8 @@ Updated: 2026-12-11
 
 ## Git state
 
-- `origin/main`: `9657a14` at the start of the Agent 01 stabilization branch.
-- `origin/codex/agent01-ai-stabilization`: recoverable backend checkpoint at `385a8e4`; AI safeguards, resource integrity, persistence, AI-3 contracts, context composition, Agent Pack and professional handoff tests are pushed.
+- `origin/main`: `e561208` — GitHub pull request #1 merged the complete Agent 01 stabilization branch without content changes.
+- `origin/codex/agent01-ai-stabilization`: fast-forwarded to the same `e561208` integration commit; clean recoverable checkpoint.
 - `origin/codex/codely-client-foundations`: `12b1692` — validated Milestone 5 client workspace foundation; documentation follows in the next checkpoint commit.
 - `origin/codex/codely-platform-core`: `ee21b71` — runtime/Factory reconciliation checkpoint.
 - Agent 02 worktree branch: `feature/codely-creative-experience` at the same integrated tree as `main` before this handoff-only checkpoint.
@@ -39,6 +39,7 @@ Updated: 2026-12-11
 | Agent 01 export/browser regression | current stabilization branch | Standalone compiler emits a data favicon, authenticated server aliases `/favicon.ico`, and browser errors include their URL | Focused tests pass; full browser suite passes with installed Chrome |
 | Agent 01 intelligent handoff infrastructure | `codex/agent01-ai-stabilization` / `7278370` | AI-3 additive response/progress contract, bounded Project Context Composer and compiler-backed complete Agent Pack with explicit assets and truthful frontend-only limitations | Focused AI/context/pack/compiler tests pass; actual ZIP entries and SHA-256 file hashes inspected |
 | Professional contract reuse | `codex/agent01-ai-stabilization` / `385a8e4` | Agent Pack output passes into the existing revision-bound professional handoff; no parallel client, brand, brief, preview or approval schema added | 118/118 tests; lint 220/809; repository checks; complete browser suite; exact-revision handoff test inspects nested archive contents |
+| Agent 01 GitHub integration | `main` / `e561208` | PR #1 integrates the complete stabilization and intelligent handoff batch; branch and main trees are content-identical | Git graph and zero-diff comparison verified after fetch; prior 118-test, lint, repository and browser evidence applies to the identical tree |
 
 ## Current blockers and decisions
 
