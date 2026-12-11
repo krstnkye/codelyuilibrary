@@ -22,6 +22,8 @@ const dataDir = path.resolve(process.env.CODELY_DATA_DIR || path.join(__dirname,
 const auth = createAuth({ dataDir: dataDir, env: process.env, json: json });
 const { createProjects } = require('./server/projects.js');
 const projects = createProjects({ dataDir: dataDir, auth: auth, json: json });
+const { createClientWorkspaces } = require('./server/client-workspaces.js');
+const clientWorkspaces = createClientWorkspaces({ dataDir: dataDir, auth: auth, json: json, send: send, projectStore: projects.store });
 const BODY_LIMIT = 200 * 1024;
 const RATE = { windowMs: 60000, max: +(process.env.CODELY_AI_RATE_LIMIT || 20) };
 const hits = new Map();
@@ -176,9 +178,11 @@ function serveStatic(req, res, base) {
 function handle(req, res, base) {
   const url = req.url.split('?')[0];
   if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { auth.handle(req, res, url); return; }
+  if (url.indexOf('/client-preview/') === 0 || url.indexOf('/api/client-preview/') === 0) { clientWorkspaces.handlePublic(req, res, url).then(function (handled) { if (handled === false && !res.headersSent) json(res, 404, { error: 'Preview not found.' }); }).catch(function (error) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(error); }); return; }
   const member = url.indexOf('/api/') === 0 ? auth.member(req) : null;
   if (url.indexOf('/api/') === 0 && !member) return json(res, 401, { error: 'Sign in first.' });
   if (url === '/api/projects' || url.indexOf('/api/projects/') === 0) { projects.handle(req, res, url, member); return; }
+  if (url === '/api/client-workspaces' || url.indexOf('/api/client-workspaces/') === 0) { clientWorkspaces.handle(req, res, url, member); return; }
   if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, provider.status()); }
   if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res, member).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(e); }); }
   if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }
@@ -212,4 +216,4 @@ if (require.main === module) {
     console.log(s.configured ? 'AI Studio: connected to ' + s.provider + ' (' + s.model + ')' : 'AI Studio: demo mode (' + s.reason + ')');
   });
 }
-module.exports = { server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, projects: projects, handle: handle };
+module.exports = { server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, projects: projects, clientWorkspaces: clientWorkspaces, handle: handle };

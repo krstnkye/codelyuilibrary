@@ -98,6 +98,13 @@ function createProjectStore(file, options) {
       return data.projects.filter(function (record) { return record.ownerId === ownerId && (includeArchived || !record.archived); }).sort(function (a, b) { return b.updatedAt.localeCompare(a.updatedAt); }).map(summary);
     },
     get: function (ownerId, projectId) { const record = owned(ownerId, projectId); return record ? current(record) : null; },
+    getRevision: function (ownerId, projectId, revision) {
+      const record = owned(ownerId, projectId); if (!record) return null;
+      if (record.revision === revision) return current(record);
+      const source = record.history.find(function (entry) { return entry.revision === revision; });
+      if (!source) return null;
+      return { id: record.id, revision: source.revision, archived: !!record.archived, createdAt: record.createdAt, updatedAt: source.at, project: Project.copy(source.project), brain: Project.copy(ProjectBrain.normalize(source.brain || {})), brainSummary: ProjectBrain.summary(source.brain || {}) };
+    },
     history: function (ownerId, projectId) {
       const record = owned(ownerId, projectId);
       if (!record) return null;

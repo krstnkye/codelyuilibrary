@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codely.local/schemas/client-workspace.schema.json",
+  "title": "Codely Client Workspace",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "name", "organizationName", "brandProfiles", "briefs", "projectRefs", "approvedAssets"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "name": { "$ref": "#/$defs/name" },
+    "organizationName": { "$ref": "#/$defs/name" },
+    "notes": { "type": "string", "maxLength": 4000 },
+    "brandProfiles": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/brandProfile" } },
+    "briefs": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/brief" } },
+    "projectRefs": { "type": "array", "maxItems": 200, "items": { "$ref": "#/$defs/projectRef" } },
+    "approvedAssets": { "type": "array", "maxItems": 200, "items": { "$ref": "#/$defs/asset" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$", "maxLength": 120 },
+    "uuid": { "type": "string", "format": "uuid" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "shortList": { "type": "array", "maxItems": 100, "items": { "type": "string", "minLength": 1, "maxLength": 500 } },
+    "brandProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "logoAssetIds", "colors", "typography", "personality", "tone", "layoutPreferences", "motionGuidelines", "approvedAssetIds", "instructions"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "logoAssetIds": { "type": "array", "maxItems": 20, "items": { "$ref": "#/$defs/id" } },
+        "colors": { "type": "object", "maxProperties": 32, "additionalProperties": { "type": "string", "maxLength": 80 } },
+        "typography": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["heading", "body", "code"],
+          "properties": { "heading": { "type": "string", "maxLength": 120 }, "body": { "type": "string", "maxLength": 120 }, "code": { "type": "string", "maxLength": 120 } }
+        },
+        "personality": { "type": "array", "maxItems": 20, "items": { "type": "string", "minLength": 1, "maxLength": 120 } },
+        "tone": { "type": "string", "maxLength": 1000 },
+        "layoutPreferences": { "type": "array", "maxItems": 30, "items": { "type": "string", "minLength": 1, "maxLength": 200 } },
+        "motionGuidelines": { "type": "string", "maxLength": 1000 },
+        "approvedAssetIds": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/id" } },
+        "instructions": { "type": "string", "maxLength": 4000 }
+      }
+    },
+    "brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "template", "businessObjectives", "targetAudiences", "projectRequirements", "requiredPages", "functionalRequirements", "creativeDirection", "technicalPreferences", "deliverables", "acceptanceCriteria"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "name": { "$ref": "#/$defs/name" }, "template": { "type": "boolean" },
+        "businessObjectives": { "$ref": "#/$defs/shortList" }, "targetAudiences": { "$ref": "#/$defs/shortList" },
+        "projectRequirements": { "$ref": "#/$defs/shortList" }, "requiredPages": { "$ref": "#/$defs/shortList" },
+        "functionalRequirements": { "$ref": "#/$defs/shortList" }, "creativeDirection": { "type": "string", "maxLength": 4000 },
+        "technicalPreferences": { "$ref": "#/$defs/shortList" }, "deliverables": { "$ref": "#/$defs/shortList" },
+        "acceptanceCriteria": { "$ref": "#/$defs/shortList" }
+      }
+    },
+    "projectRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["projectId", "projectRevision", "brandProfileId", "briefId"],
+      "properties": { "projectId": { "$ref": "#/$defs/uuid" }, "projectRevision": { "type": "integer", "minimum": 1 }, "brandProfileId": { "anyOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] }, "briefId": { "anyOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] } }
+    },
+    "asset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "mimeType", "size", "sha256", "approved"],
+      "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "type": "string", "minLength": 1, "maxLength": 200 }, "mimeType": { "enum": ["image/png", "image/jpeg", "image/webp", "image/svg+xml", "font/woff2", "application/pdf"] }, "size": { "type": "integer", "minimum": 1, "maximum": 10485760 }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "approved": { "type": "boolean" } }
+    }
+  }
+}
