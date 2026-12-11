@@ -8,7 +8,7 @@ Updated: 2026-12-11
 
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
-| Agent 01 — Principal Systems Engineer | `codex/codely-platform-core` / attached isolated worktree | No active batch after `faac935` | Available; next independent Factory task is the provenance/publication gate unless Agent 02 publishes a higher-priority dependency |
+| Agent 01 — Principal Systems Engineer | `codex/codely-client-foundations` / attached isolated worktree | Milestone 5 professional client vertical slice | Active; defining tenant-safe client, Brand Vault, brief, preview, feedback, approval and handoff contracts against the existing project engine |
 | Agent 02 — Principal Creative Product Engineer | `feature/codely-creative-experience` / `C:\\Users\\Kristine\\.codex\\worktrees\\agent02\\codelyuilibrary` | Milestone 5 technical handoff | Documentation-only checkpoint; no product-file lock remains after commit |
 
 ## Shared-file ownership
@@ -28,6 +28,7 @@ Updated: 2026-12-11
 
 ## Current locks
 
+- Agent 01 owns this batch's additive `core/client-workspace.js`, client schemas, `server/client-store.js`, `server/client-workspaces.js`, `server/professional-handoff.js`, matching tests, the narrow project-store revision reader, `serve.js` route registration and checkpoint documentation. No Agent 02 frontend file is included.
 - The frontend stabilization claim from `4e37f85` is integrated into this branch. Its unused broad entry-point locks are closed; the current About batch is limited to `platform/studio.js`, positioning copy in `platform/shell.js`, focused browser tests and checkpoint documentation.
 - Agent 01 completed the generated catalog reconciliation at `faac935`; there is no active catalog file lock. The application entry point and frontend views were not changed.
 - Agent 01 completed the additive Quality Engine, platform-engine tests and matching contracts at `7fdd408`; there is no active Quality Engine file lock.
