@@ -39,6 +39,7 @@ Updated: 2026-12-11
 | Agent 01 export/browser regression | current stabilization branch | Standalone compiler emits a data favicon, authenticated server aliases `/favicon.ico`, and browser errors include their URL | Focused tests pass; full browser suite passes with installed Chrome |
 | Agent 01 intelligent handoff infrastructure | `codex/agent01-ai-stabilization` / `7278370` | AI-3 additive response/progress contract, bounded Project Context Composer and compiler-backed complete Agent Pack with explicit assets and truthful frontend-only limitations | Focused AI/context/pack/compiler tests pass; actual ZIP entries and SHA-256 file hashes inspected |
 | Professional contract reuse | `codex/agent01-ai-stabilization` / `385a8e4` | Agent Pack output passes into the existing revision-bound professional handoff; no parallel client, brand, brief, preview or approval schema added | 118/118 tests; lint 220/809; repository checks; complete browser suite; exact-revision handoff test inspects nested archive contents |
+| Agent 03 immediate recovery | `codex/agent03-reconciliation` from `main` / `e561208` | Dedicated worktree established; Batch 2 and Agent 01 inputs verified; missing prior Agent 03 and Agent 02 sources recorded truthfully | Fresh lint 220/809, 118/118 tests and repository checks pass; browser suite deferred until after source export |
 
 ## Current blockers and decisions
 
