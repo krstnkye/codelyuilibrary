@@ -5,13 +5,13 @@ Updated: 2026-12-11
 ## Current integration baseline
 
 - GitHub pull request #1 integrated Agent 01 checkpoints A–E and the additive AI-3 contract at `e561208`.
-- The authorized local `main` integration adds Agent 02 frontend work through `8259991` and Agent 01's documentation-only recovery checkpoint through `f8fe529` without replacing either branch.
-- Agent 03 reconciliation checkpoint `b3d2780` has been inspected. Its production comparison found no missing or conflicting Agent 01 backend entry; its QA-only documentation/test delta remains separate for consolidated integration.
-- The combined Agent 01 and Agent 02 baseline is `57a9887`; Agent 01 backend acceptance continues through `f7c0a3a`, with 120/120 tests and the full browser suite passing.
+- The local `codex/codely-master-recovery` candidate starts from `origin/main` / `57a9887` and integrates Agent 01 through `08a264d` plus Agent 02 through `01ffb33` without replacing either source branch.
+- Agent 02's explicit Creator account-copy and conflict workflow is now present in the local candidate.
+- Agent 03's QA reconciliation is available at `b3d2780`; it changes no production runtime and must be integrated selectively from its older base. Newer reported Agent 03 checkpoints remain unavailable.
 
 ## Next three product tasks
 
-1. Integrate explicit local-to-account project sync and conflict recovery against `core/project-sync.js`, preserving every `codely-ws-v1` draft.
+1. Agent 03 integrates Agent 02 commit `7df56f5` and its focused browser cases, plus Agent 03's current-contract two-account server test, then reruns combined validation.
 2. Adopt approved Smart Blocks and connect `CodelyQuality` plus `CodelyProjectCompiler` to Creator export review.
 3. Add Agent Pack inspection/download only for compiler-ready standalone projects, with frontend-only and hosted-service limitations shown before download.
 
@@ -21,7 +21,8 @@ After master consolidation, Agent 01's next backend assignment is durable AI usa
 
 ## Blocked work
 
-- Agent 03 reconciliation is available; its additional two-account test and documentation remain to be integrated by Agent 03's consolidated workflow.
+- Agent 03 reconciliation is available; its additional two-account test and verified reconciliation records remain to be adapted into the candidate.
+- Agent Pack UI remains blocked because current Creator kit blocks use `resourceId: null` and cannot be resolved by the approved production Smart Block registry.
 - Hosted forms/leads await approved privacy, retention, spam, consent and persistence contracts.
 - Live-provider evaluation requires an owner-configured server key; deterministic demo output must remain labelled.
 - Complete-project WordPress, GoHighLevel, Systeme.io and other external-platform adapters are not implemented or verified.

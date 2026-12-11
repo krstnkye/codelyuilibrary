@@ -32,6 +32,7 @@ Success copy is shown only after the corresponding local file, server response o
 - `409 revision_conflict` presents **Reload account copy** and **Duplicate my local draft**. Neither path destroys the unselected complete project.
 - Imports and conflict duplication are additive.
 - Recovery snapshots stay bounded and are cleared only by explicit save or discard.
+- The implemented two-browser acceptance lives in `tests/e2e.js` at Agent 02 checkpoint `7df56f5`; expected HTTP `409` resource-console messages are scoped out only for the tested save endpoint while unexpected console errors still fail the suite.
 
 ## AI Studio and Vibe
 
