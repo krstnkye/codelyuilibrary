@@ -33,6 +33,7 @@ Updated: 2026-12-11
 | About Codely verification | `feature/codely-creative-experience` after frontend checkpoint `4e37f85` | Approved founder identity and role, fellow-creator story, AI-era positioning, original plus vibe-coding audiences, working ecosystem links and explicit future limitations | 94 unit/server tests; repository check; all About links resolved; dark/midnight/light and 360px browser checks; no console errors |
 | Milestone 5 dependency review | documentation-only handoff checkpoint | Confirmed existing project/revision/export foundations and recorded missing client, brief, Brand Vault, preview grant, feedback, approval and handoff contracts without simulating them | Git/worktree reconciliation; contract/code inspection; existing combined validation retained |
 | Milestone 5 client workspace foundation | `codex/codely-client-foundations` / `12b1692` | Owner workspace, reusable Brand Vault/briefs, canonical project application, exact-revision previews, feedback, approvals, audit records, revocation and truthful professional handoff ZIP | Lint 209/809; 96 tests; repository/Knowledge checks; complete browser suite; two-tenant workflow, token, rate-limit and revision tests |
+| Agent 02 recoverable frontend checkpoint | `codex/agent02-frontend-checkpoint` from `9657a14` | Added a sanitized transfer contract, explicit frontend truth states and permanent continuation record without changing application behavior | 96 unit/server tests; repository check; complete browser suite with no console errors |
 
 ## Current blockers and decisions
 

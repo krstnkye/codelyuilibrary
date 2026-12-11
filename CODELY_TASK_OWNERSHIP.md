@@ -9,7 +9,7 @@ Updated: 2026-12-11
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
 | Agent 01 — Principal Systems Engineer | `codex/codely-client-foundations` / attached isolated worktree | Milestone 5 professional client vertical slice | Integrated into `main` at `5cdbb02`; code and documentation locks released for Agent 02 consumption |
-| Agent 02 — Principal Creative Product Engineer | `feature/codely-creative-experience` / `C:\\Users\\Kristine\\.codex\\worktrees\\agent02\\codelyuilibrary` | Milestone 5 technical handoff | Documentation-only checkpoint; no product-file lock remains after commit |
+| Agent 02 — Principal Creative Product Engineer | `codex/agent02-frontend-checkpoint` / `C:\\Users\\Kristine\\.codex\\worktrees\\agent02-checkpoint\\codelyuilibrary` | Frontend recovery checkpoint and transfer package | Documentation and transfer artifacts only; no product-file lock until the next approved implementation plan |
 
 ## Shared-file ownership
 
