@@ -6,7 +6,9 @@ Build one coherent creative-development ecosystem around six mandatory products 
 
 ## Primary audiences
 
-Codely serves freelancers, designers and funnel builders, with vibe coders and AI-assisted application developers now included as primary audiences. Shared projects, safe code execution, deterministic validation and honest exports should support both visual workflows and prompt-driven development without creating separate product architectures.
+**Official positioning:** Codely — The Creative Development Platform for the AI Era.
+
+Codely serves freelancers, designers and funnel builders, with vibe coders and AI-assisted application developers now included as primary audiences. Shared projects, safe code execution, deterministic validation and honest exports should support both visual workflows and prompt-driven development without creating separate product architectures. Full Codely Vibe product work remains outside Milestone 3.5; this milestone prepares truthful language, compatible workflows and integration requirements only.
 
 ## Current phase
 

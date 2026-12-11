@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Codely serves developers, designers, students, freelancers, creators, and AI-assisted builders who need dependable starting points for interfaces, interactions, prompts, and complete digital experiences. Users should be able to move from an idea to usable implementation code without leaving the ecosystem unnecessarily.
+Codely serves developers, designers, students, freelancers, funnel builders, vibe coders, creators, and AI-assisted application developers who need dependable starting points for interfaces, interactions, prompts, and complete digital experiences. Users should be able to move from an idea to usable implementation code without leaving the ecosystem unnecessarily.
 
 ## Product Purpose
 
@@ -16,7 +16,7 @@ Codely is an interconnected creative-development ecosystem. It helps people disc
 
 ## Positioning
 
-Codely competes through the connection between six products—not through an inflated component count: Codely UI, Codely AI, Codely Prompts, Codely Remix, Codely Playground, and Codely Component Factory. Shared identifiers and registries should let one resource move through discovery, customization, experimentation, validation, and export.
+Codely — The Creative Development Platform for the AI Era. It competes through the connection between six products—not through an inflated component count: Codely UI, Codely AI, Codely Prompts, Codely Remix, Codely Playground, and Codely Component Factory. Shared identifiers and registries should let one resource move through discovery, customization, experimentation, validation, and export.
 
 ## Operating Context
 

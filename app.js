@@ -475,7 +475,7 @@ function renderHome(app){
   var hero=el('div','hero');
   hero.innerHTML='<div class="eyebrow">READY-TO-PASTE CODE LIBRARY</div>'
     +'<h1 style="font-size:clamp(32px,5vw,56px);line-height:1.1;font-weight:700">Design better.<br><span style="background:linear-gradient(135deg,var(--acc),var(--vio));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Build faster.</span></h1>'
-    +'<p style="max-width:540px;color:var(--mute);font-size:17px;margin-top:14px">Your creative library for beautiful interfaces and better code. '+R.length+'+ UI recipes for every major website builder.</p>'
+    +'<p style="max-width:540px;color:var(--mute);font-size:17px;margin-top:14px">Original interface code for websites, funnels and AI-assisted builds. Explore '+R.length+'+ UI recipes, then customize and export for your stack.</p>'
     +'<div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><a href="#library" class="btn pri">Explore Library</a><button class="btn vio" id="hero-ai"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 14a6 6 0 1 0-5.2-3L2 14l3-.8A6 6 0 0 0 8 14z"/></svg>Ask Codely AI</button></div>'
     +'<div class="hero-stats"><div><strong>'+R.length+'+</strong><span>Recipes</span></div><div><strong>'+PFS.length+'</strong><span>Platforms</span></div><div><strong>'+CATS.length+'</strong><span>Categories</span></div><div><strong>'+COLS.length+'</strong><span>Collections</span></div></div>';
   sec.appendChild(hero);

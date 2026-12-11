@@ -274,12 +274,12 @@ function showBoot(onDone){
     +'<p class="bl b3"><span class="ok">✓</span> Lab environment online <span class="cur"></span></p>'
     +'<div class="boot-prog"><i></i></div>'
     +'</div></div>'
-    +'<div class="boot-hello">'+mascotSVG(84,98)+'<div><strong style="font-size:20px">Welcome to Codely</strong><p style="color:var(--mute);margin:4px 0 0">Your component laboratory is ready.</p></div></div>'
+    +'<div class="boot-hello">'+mascotSVG(84,98)+'<div><strong style="font-size:20px">Welcome to Codely</strong><p style="color:var(--mute);margin:4px 0 0">Build visually, then continue with your AI coding agent.</p></div></div>'
     +'<button class="btn pri boot-enter" id="boot-go">Enter the Lab</button>'
     +'</div>'
     +'<div class="boot-opts">'
     +'<button class="btn sm ghost" id="boot-skip">Skip intro</button>'
-    +'<button class="btn sm ghost" id="boot-simple">Simple mode</button>'
+    +'<button class="btn sm ghost'+(reduced?' active':'')+'" id="boot-simple" aria-pressed="'+reduced+'">Reduce motion</button>'
     +'</div>';
   document.body.appendChild(div);
   trapOpen(div);

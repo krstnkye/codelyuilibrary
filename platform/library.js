@@ -44,8 +44,8 @@
     root.innerHTML = '<div class="cx-page">' +
       '<section class="cx-hero" aria-labelledby="cx-hero-h"><div>' +
       '<span class="cx-eyebrow">' + reg.list.length + ' original components · HTML, React, TypeScript, Next.js, Systeme.io</span>' +
-      '<h1 id="cx-hero-h">Build interfaces <em>without starting from zero.</em></h1>' +
-      '<p class="lead">Explore, customize, test, and export production-ready UI components, with an AI coding assistant when you need one.</p>' +
+      '<h1 id="cx-hero-h">Build for the AI era <em>without starting from zero.</em></h1>' +
+      '<p class="lead">Discover, customize, test, and export original interface code for websites, funnels, dashboards, and AI-assisted applications.</p>' +
       '<form class="cx-prompt" role="search" data-search><label class="cx-sr" for="cx-home-q">Search components or describe one</label>' + icon('search') + '<input id="cx-home-q" placeholder="Search components or describe what you need…" autocomplete="off"><button class="btn pri sm" type="submit">Search</button></form>' +
       '<div class="cx-row cx-mt-s"><a class="btn pri" href="#components">' + icon('grid') + 'Explore Components</a><a class="btn" href="#ai">' + icon('spark') + 'Open AI Studio</a></div>' +
       '</div><div class="cx-demo" aria-label="Interactive preview"><div class="cx-demo-bar"><i></i><i></i><i></i><span class="cx-mono cx-subtle" style="margin-left:8px" data-demo-name></span></div><iframe title="Live component preview"></iframe><div class="cx-demo-tabs" role="group" aria-label="Pick a component to preview">' +

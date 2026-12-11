@@ -102,7 +102,7 @@
     page({
       admin: admin, docTitle: admin ? 'Admin sign in' : 'Sign in',
       title: admin ? 'Admin sign in' : 'Welcome',
-      sub: admin ? 'Restricted area. Every sign-in is logged.' : 'Sign in to explore, customize and export every component.',
+      sub: admin ? 'Restricted area. Every sign-in is logged.' : 'Sign in to discover, customize and export components for websites, funnels and AI-assisted builds.',
       body: '<form class="cx-auth-form" novalidate><p class="cx-auth-banner err" data-banner role="alert" hidden></p>' +
         field('au-email', 'Email', 'email', { autocomplete: admin ? 'username' : 'email', required: 'required', maxlength: '254', inputmode: 'email', spellcheck: 'false', autocapitalize: 'off' }) +
         field('au-pass', admin ? 'Password' : 'Password or temporary password', 'password', { autocomplete: 'current-password', required: 'required', maxlength: '512' }) +

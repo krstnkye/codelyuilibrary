@@ -32,6 +32,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   for(let i=1;i<=21;i++)await createAccount(accountStore,'paged-'+String(i).padStart(2,'0')+'@example.com','correct horse battery staple','user','Paged Member '+String(i).padStart(2,'0'));
   await p.goto(base+'#components');await p.waitForTimeout(600);
   ok(await p.isVisible('text=Welcome') && !(await p.locator('script[src="recipes-1.js"]').count()),'signed out: only the sign-in page');
+  ok(await p.isVisible('text=AI-assisted builds'),'sign-in positioning includes AI-assisted builders');
   await p.fill('#au-email','e2e@example.com');await p.fill('#au-pass','correct horse battery staple');await p.click('button[type=submit]');
   await p.waitForSelector('#cx-acct',{timeout:15000});await p.waitForTimeout(600);
   ok(await p.locator('script[src="recipes-1.js"]').count()===1,'signed in: the app loads');
@@ -84,6 +85,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
     ok(await p.locator('h1').count()>0, 'renders '+r);
   }
   await p.goto(base+'#home');await p.waitForTimeout(300);
+  ok(await p.isVisible('h1:has-text("Build for the AI era")'),'home uses the official AI-era positioning');
   ok(await p.locator('.cx-fw-card').count()===10,'framework support renders 10 visual cards');
   ok(await p.locator('.cx-fw-visual,.cx-fw-logo').count()===10,'every framework support card has a visual mark');
   for(const theme of ['dark','midnight','light']){
@@ -173,6 +175,13 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.goto(base+'#learn/accessible-forms');await p.waitForTimeout(600);ok(await p.isVisible('text=Try it in the Playground'),'lesson renders with try-it');
   await p.goto(base+'#pricing');await p.waitForTimeout(300);ok(await p.isVisible('text=Free while Codely grows'),'pricing');
   await p.goto(base+'#about');await p.waitForTimeout(300);ok(await p.isVisible('h1:has-text("About Codely")'),'about');
+  ok(await p.isVisible('text=vibe coders')&&await p.isVisible('text=Opt-in project sync'),'about names the new audience and current integration boundary');
+  ok(!(await p.isVisible('text=Accounts and cloud sync')),'about no longer lists working accounts as a future feature');
+  await p.evaluate(()=>CL_LAB.replayBoot());await p.waitForSelector('#boot-simple');
+  const motionBefore=await p.getAttribute('#boot-simple','aria-pressed');
+  ok((motionBefore==='true'||motionBefore==='false')&&await p.locator('#boot-simple').isVisible()&&await p.locator('#boot-simple').textContent()==='Reduce motion','intro names and exposes its motion preference');
+  await p.click('#boot-simple');ok(await p.getAttribute('#boot-simple','aria-pressed')!==motionBefore,'intro motion toggle exposes its changed state');
+  await p.click('#boot-skip');await p.waitForTimeout(700);
   // Dec 9 additions: Tailwind tab, editor colouring, skip link, legacy previews sandboxed
   await p.goto(base+'#component/plus-icon-faq');await p.waitForTimeout(800);
   ok(await p.locator('[data-f="tailwind"]').count()===1,'Tailwind tab on a component with a Tailwind version');

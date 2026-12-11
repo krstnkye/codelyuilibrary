@@ -29,7 +29,14 @@ Agent 02 should record before editing shared entry points:
 
 ## Agent 02 to Agent 01
 
-No branch-specific handoff is visible in Git yet. Agent 01 will not infer or duplicate Agent 02's active frontend work. Once Agent 02 publishes a handoff, Agent 01 should review its dependencies before starting the next shared contract.
+Agent 02's Milestone 3.5 positioning/onboarding batch is on `codex/codely-frontend-stabilization`. It changes frontend copy, metadata and the intro motion toggle only; it does not fork project, persistence, AI, Smart Block, quality or export contracts.
+
+Backend integration requirements remain:
+
+1. **Opt-in project sync** — affected frontend: `platform/workspace.js`; providers: `core/project.js` and `/api/projects`. Preserve `codely-ws-v1`, create a remote copy only after a user action, store server ID/revision as sync metadata, and offer reload or duplicate on `409 revision_conflict`. Acceptance: a local project survives failed sync and no newer remote revision is overwritten.
+2. **Project quality/export review** — affected frontend: project detail/export UI in `platform/workspace.js`; provider: `CodelyQuality.audit`. Preserve finding code, severity and certainty; block only measured errors and keep warnings/information visible. Acceptance: the reference website can export and a deliberately broken project cannot.
+3. **Canonical Smart Block editing** — affected frontend: future Builder/Studio views; providers: `CodelyProject`, `CodelySmartBlock` and `CodelyProjectState`. The UI must submit scoped proposals and display before/after review rather than mutating unrelated blocks. Acceptance: rejecting a proposal changes nothing and accepting it remains undoable.
+4. **Hosted forms** — no frontend submission UI should be enabled until Agent 01 publishes the authorized endpoint, retention, privacy, rate-limit and lead-access contract.
 
 ## Authorized integration checklist
 

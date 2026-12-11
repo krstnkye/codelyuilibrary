@@ -1,6 +1,6 @@
 # Codely UI Library
 
-Codely is an AI-powered UI library and visual builder that helps creators discover, customize, test, and export production-ready web interfaces without starting from scratch.
+Codely is the Creative Development Platform for the AI Era. It helps freelancers, designers, funnel builders, vibe coders, and AI-assisted application developers discover, customize, test, and export production-ready web interfaces without starting from scratch.
 
 - 809 original components in 23 groups (buttons, heroes, pricing, forms, auth, dashboards, empty states, bento grids and more)
 - Live, sandboxed previews at 7 device sizes and 3 backgrounds
