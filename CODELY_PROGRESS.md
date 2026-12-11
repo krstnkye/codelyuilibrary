@@ -38,6 +38,7 @@ Updated: 2026-12-11
 | Agent 01 project persistence stabilization | `codex/agent01-ai-stabilization` / `7a94ad9` | Fail-closed persisted stores, atomic cache publication, no ghost projects/revisions, explicit account sync transport and stale-account-result rejection | Lint 212/809; 113/113 tests; repository checks |
 | Agent 01 export/browser regression | current stabilization branch | Standalone compiler emits a data favicon, authenticated server aliases `/favicon.ico`, and browser errors include their URL | Focused tests pass; full browser suite passes with installed Chrome |
 | Agent 01 intelligent handoff infrastructure | `codex/agent01-ai-stabilization` after `b410fb8` | AI-3 additive response/progress contract, bounded Project Context Composer and compiler-backed complete Agent Pack with explicit assets and truthful frontend-only limitations | Focused AI/context/pack/compiler tests pass; actual ZIP entries and SHA-256 file hashes inspected |
+| Professional contract reuse | current stabilization branch | Agent Pack output passes into the existing revision-bound professional handoff; no parallel client, brand, brief, preview or approval schema added | Synthetic exact-revision handoff test verifies source inclusion and nested archive contents |
 
 ## Current blockers and decisions
 

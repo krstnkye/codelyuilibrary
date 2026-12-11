@@ -3,6 +3,7 @@ const test = require('node:test'), assert = require('node:assert/strict'), crypt
 const Context = require('../core/project-context.js');
 const AI = require('../core/ai.js'), AIContract = require('../core/ai-contract.js');
 const AgentPack = require('../server/agent-pack.js');
+const ProfessionalHandoff = require('../server/professional-handoff.js');
 const Example = require('../examples/platform-engine-example.js');
 
 function zipEntries(value) {
@@ -68,4 +69,18 @@ test('Agent Pack rejects unsupported frameworks, unsafe assets and secret-bearin
   assert.throws(function () { AgentPack.build(project, Example.registry(), { authorizedAssets: [{ id: 'logo', path: '../logo.svg', content: 'x' }] }); }, /safe/);
   assert.throws(function () { AgentPack.build(project, Example.registry(), { authorizedAssets: [{ id: 'logo', path: 'assets/.env', content: 'x' }] }); }, /safe/);
   assert.equal(AgentPack.verify([{ path: 'README.md', content: 'api_key=sk-abcdefghijklmnop' }]).ok, false);
+});
+
+test('Agent Pack reuses the existing professional client handoff contract', function () {
+  const projectId = '00000000-0000-4000-8000-000000000007', projectRevision = 3;
+  const pack = AgentPack.build(Example.websiteProject(), Example.registry(), { revision: projectRevision });
+  const workspace = {
+    id: '00000000-0000-4000-8000-000000000008', approvals: [],
+    workspace: { name: 'Synthetic client workspace', organizationName: 'Synthetic Studio', brandProfiles: [], briefs: [], projectRefs: [{ projectId: projectId, projectRevision: projectRevision, brandProfileId: null, briefId: null }] }
+  };
+  const handoff = ProfessionalHandoff.build({ workspace: workspace, project: { id: projectId, revision: projectRevision, project: pack.project }, projectFiles: pack.files, quality: pack.quality });
+  assert.equal(handoff.manifest.sourceIncluded, true); assert.equal(handoff.manifest.projectRevision, projectRevision);
+  assert.ok(handoff.files.some(function (file) { return file.path === 'agent-pack.json'; }));
+  assert.ok(handoff.files.some(function (file) { return file.path === 'CLIENT.md'; }));
+  assert.equal(zipEntries(handoff.zip)['agent-pack.json'].length > 0, true);
 });
