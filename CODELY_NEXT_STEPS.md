@@ -6,8 +6,8 @@ Updated: 2026-12-11
 
 - GitHub pull request #1 integrated Agent 01 checkpoints A–E and the additive AI-3 contract at `e561208`.
 - The authorized local `main` integration adds Agent 02 frontend work through `8259991` and Agent 01's documentation-only recovery checkpoint through `f8fe529` without replacing either branch.
-- Agent 03 reconciliation branch/package remains unavailable in fetched refs and is not claimed as integrated.
-- Combined validation passed before the final documentation-only recovery merge; final publication to `origin/main` remains.
+- Agent 03 reconciliation checkpoint `b3d2780` has been inspected. Its production comparison found no missing or conflicting Agent 01 backend entry; its QA-only documentation/test delta remains separate for consolidated integration.
+- The combined Agent 01 and Agent 02 baseline is `57a9887`; current validation passes before this documentation-only integration-readiness update.
 
 ## Next three product tasks
 
@@ -17,7 +17,7 @@ Updated: 2026-12-11
 
 ## Blocked work
 
-- Agent 03 semantic reconciliation is blocked until its source or branch is supplied.
+- Agent 03 reconciliation is available; its additional two-account test and documentation remain to be integrated by Agent 03's consolidated workflow.
 - Hosted forms/leads await approved privacy, retention, spam, consent and persistence contracts.
 - Live-provider evaluation requires an owner-configured server key; deterministic demo output must remain labelled.
 - Complete-project WordPress, GoHighLevel, Systeme.io and other external-platform adapters are not implemented or verified.

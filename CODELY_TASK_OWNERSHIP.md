@@ -9,9 +9,10 @@ Updated: 2026-12-11
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
 | Agent 01 — Principal Systems Engineer | `codex/codely-client-foundations` / attached isolated worktree | Milestone 5 professional client vertical slice | Integrated into `main` at `5cdbb02`; code and documentation locks released for Agent 02 consumption |
-| Agent 01 — Systems stabilization | `codex/agent01-ai-stabilization` through `f8fe529` | AI safeguards, resource integrity, project sync/persistence, context composition, Agent Pack and recovery handoff | Implementation merged by PR #1 at `e561208`; documentation-only recovery tip integrated locally; production locks released |
+| Agent 01 — Systems stabilization | `codex/agent01-ai-stabilization` at combined baseline `57a9887` | Backend consolidation, exact frontend contracts and recoverable transfer | Production implementation validated; documentation/transfer checkpoint in progress; no production-code lock |
 | Agent 02 — Principal Creative Product Engineer | `codex/agent02-frontend-checkpoint` through `8259991` | Frontend truth, About completion and recoverable transfer checkpoint | Integrated locally into `main`; frontend locks released after combined validation |
-| Authorized integration | `main` / `e92820f` and later merge records | Reconcile Agent 01 and Agent 02 checkpoints, validate accounts and publish | Combined validation and local account verification passed; publication remains |
+| Agent 03 — Reconciliation and QA | `codex/agent03-reconciliation` / `b3d2780` | Batch 2 semantic reconciliation, independent QA and transfer | 30 entries classified; no backend production conflict; additional two-account test remains on its branch |
+| Authorized integration | `main` / `57a9887` | Agent 01 + Agent 02 official combined baseline | Published and freshly validated; Agent 03 QA delta remains separate |
 
 ## Shared-file ownership
 
@@ -34,7 +35,7 @@ Updated: 2026-12-11
 - Agent 01's stabilization files and Agent 02's focused frontend files are merged; their former branch locks are released. Future edits require a new recorded batch.
 - Agent 01 continues to maintain the versioned contracts in `core/ai-contract.js`, `core/project-context.js`, `core/project-sync.js` and `server/agent-pack.js`; compatibility fixes must remain additive unless a migration is approved.
 - Agent 01 will not add an Agent Pack download route until a production approved Smart Block registry can resolve every selected Creator resource. Agent 02 owns the resource-backed Creator integration and review/download workflow; Agent 03 owns combined acceptance and archive inspection.
-- Agent 03's reported `feature/codely-consolidated-integration` branch, commit `b6a8679`, verification record, and transfer package are not present in the local or fetched remote refs as of 2026-12-11. Agent 01 will not modify or claim that branch; semantic reconciliation remains blocked until those artifacts are supplied.
+- Agent 03's recovered QA branch is available at `b3d2780`. Agent 01 inspected its manifest and reconciliation matrix but will not modify or merge that branch; Agent 03 owns integration of its QA-only delta.
 - Agent 01 completed this batch's additive client contracts and server boundary at `12b1692`, documented them at `3521dd0`, and integrated both at `5cdbb02`. No Agent 02 frontend file changed; all batch locks are released.
 - The frontend stabilization claim from `4e37f85` is integrated into this branch. Its unused broad entry-point locks are closed; the current About batch is limited to `platform/studio.js`, positioning copy in `platform/shell.js`, focused browser tests and checkpoint documentation.
 - Agent 01 completed the generated catalog reconciliation at `faac935`; there is no active catalog file lock. The application entry point and frontend views were not changed.

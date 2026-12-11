@@ -46,10 +46,11 @@ Updated: 2026-12-11
 | Authorized Agent 01 + Agent 02 integration | `main` / `e92820f` | Combined systems and frontend checkpoints; reconciled coordination records without application-code conflict | Lint 225/809; 118/118 tests; repository check; complete authenticated browser suite |
 | Agent 01 GitHub integration | `main` / `e561208` | PR #1 integrates the complete stabilization and intelligent handoff batch; branch and main trees are content-identical | Git graph and zero-diff comparison verified after fetch |
 | Agent 01 recovery freeze | `codex/agent01-ai-stabilization` / `cc0f0f7` through `f8fe529` | Records main integration, complete verification evidence and exact continuation point; application code unchanged | Documentation diff inspected during authorized integration |
+| Agent 01 combined backend readiness | `codex/agent01-ai-stabilization` from combined `57a9887` | Inspected Agent 03's 30-entry reconciliation, verified no backend production replacement is required, and published exact frontend/API contracts without changing validated services | Fresh lint 225/809, 118/118 tests, repository check 809/57/949/42, and complete browser suite with no console errors on the combined baseline |
 
 ## Current blockers and decisions
 
-- Agent 03's reported branch/commit and transfer package are unavailable in local or fetched remote refs; semantic reconciliation remains blocked until supplied.
+- Agent 03's recovered checkpoint `b3d2780` is available. Its 30-entry matrix reports no missing/conflicting backend production item; its additional two-account test remains separate pending Agent 03 integration.
 - Milestone 5 client/agency product UI remains unimplemented, but authorization, persistence and handoff contracts are available in `docs/CLIENT_WORKSPACE_CONTRACTS.md`.
 - Generated runtime data is synchronized at 809 recipe records and 57 chunks, but `index.html` still loads recipes eagerly. Do not claim incremental startup.
 - Live-model AI evaluation still needs a configured provider key; demo results remain labelled. AI allowance counters reset on process restart and are not production billing infrastructure.
