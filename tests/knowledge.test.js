@@ -1,7 +1,7 @@
 'use strict';
 /* Codely Knowledge Core, agent tools and orchestrator (evaluation scenarios that need no model). */
 const test = require('node:test'), assert = require('node:assert/strict');
-const path = require('path');
+const path = require('path'), fs = require('fs');
 const { buildKnowledge } = require(path.join(__dirname, '..', 'server', 'knowledge', 'core.js'));
 const { loadRegistry } = require(path.join(__dirname, '..', 'tools', 'lib', 'registry.js'));
 const Tools = require(path.join(__dirname, '..', 'server', 'ai', 'tools.js'));
@@ -18,6 +18,20 @@ test('knowledge matches the real registry and holds no secrets', function () {
   const meta = JSON.stringify(k.components) + JSON.stringify(k.docs) + JSON.stringify(k.resources);
   assert.ok(!/API_KEY|sk-[a-z0-9]{10}/i.test(meta));
   assert.ok(k.docs.some(function (d) { return d.kind === 'lesson'; }));
+});
+
+test('generated Knowledge inventory matches every currently approved eligible record', function () {
+  const generated = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'knowledge-index.json'), 'utf8'));
+  assert.equal(generated.stats.components, k.stats.components);
+  assert.equal(generated.stats.categories, k.stats.categories);
+  assert.equal(generated.stats.prompts, k.stats.prompts);
+  assert.equal(generated.stats.resources, k.stats.resources);
+  assert.deepEqual(generated.components.map(function (x) { return x.id; }).sort(), k.components.map(function (x) { return x.id; }).sort());
+  assert.deepEqual(generated.prompts.map(function (x) { return x.id; }).sort(), k.prompts.map(function (x) { return x.id; }).sort());
+  assert.deepEqual(generated.resources.map(function (x) { return x.key; }).sort(), k.resources.map(function (x) { return x.key; }).sort());
+  assert.ok(generated.docs.every(function (x) { return /^[a-f0-9]{16}$/.test(x.hash); }), 'every indexed document has a content hash for invalidation');
+  assert.equal(Object.values(k.stats.resourceTypes).reduce(function (sum, count) { return sum + count; }, 0), k.stats.resources);
+  assert.equal(k.stats.resourceTypes.component, k.stats.components, 'recipes and component resources are counted separately but reconcile exactly');
 });
 
 test('approved resource registry is typed, connected and excludes invalid Codely 2050 records', function () {
@@ -136,4 +150,23 @@ test('daily request cap is enforced', async function () {
   await p.chat({ messages: [{ role: 'user', content: 'hello there' }] }, function () {});
   await assert.rejects(p.chat({ messages: [{ role: 'user', content: 'hello again' }] }, function () {}), function (e) { return e.status === 429; });
   assert.equal(p.status().usage.requests, 1);
+});
+
+test('orchestrator rejects oversized and mode-forbidden tool calls and caps cumulative execution', async function () {
+  const input = { messages: [{ role: 'user', content: 'Recommend a useful component' }], mode: 'guide' };
+  function call(i) { return { id: 'c' + i, name: 'listCategories', args: {} }; }
+  const events = [];
+  const over = { name: 'Fake', model: 'fake', turn: async function () { return { text: '', toolCalls: Array.from({ length: Agent.MAX_TOOL_CALLS + 1 }, function (_, i) { return call(i); }), raw: {} }; } };
+  await assert.rejects(Agent.chat(over, k, input, function (e) { events.push(e); }), /too many tool calls/);
+  assert.equal(events.filter(function (e) { return e.t === 'tool'; }).length, 0);
+  const forbidden = { name: 'Fake', model: 'fake', turn: async function () { return { text: '', toolCalls: [{ id: 'bad', name: 'getComponentSource', args: { id: k.components[0].id } }], raw: {} }; } };
+  await assert.rejects(Agent.chat(forbidden, k, input, function () {}), /not available in this mode/);
+  let rounds = 0;
+  const bounded = { name: 'Fake', model: 'fake', turn: async function (req) {
+    rounds++;
+    return { text: '', toolCalls: req.tools ? Array.from({ length: 3 }, function (_, i) { return call(rounds * 3 + i); }) : [], raw: {} };
+  } };
+  const out = await Agent.chat(bounded, k, input, function () {});
+  assert.equal(out.toolsUsed.length, Agent.MAX_TOOL_CALLS);
+  assert.equal(rounds, 3);
 });

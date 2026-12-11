@@ -51,7 +51,8 @@ test('compiler produces preview-consistent standalone HTML, tokens, DESIGN.md, J
   assert.match(sandbox.doc, /Build the unbelievable/); assert.match(sandbox.doc, /Content-Security-Policy/);
   const result = Compiler.compile(project, registry, { when: new Date(2026, 11, 10) });
   assert.deepEqual(result.manifest.pages.map(function (page) { return page.file; }), ['index.html', 'features/index.html', 'contact/index.html']);
-  assert.match(file(result, 'index.html'), /Build the unbelievable/); assert.match(file(result, 'assets/style.css'), /linear-gradient\(135deg,#151719,#4C2A85\)/);
+  assert.match(file(result, 'index.html'), /Build the unbelievable/); assert.match(file(result, 'index.html'), /rel="icon" href="data:,"/);
+  assert.match(file(result, 'assets/style.css'), /linear-gradient\(135deg,#151719,#4C2A85\)/);
   assert.match(file(result, 'DESIGN.md'), /Smart Block gradients/); assert.match(file(result, 'DEPENDENCIES.md'), /never simulate a successful submission/i);
   assert.equal(JSON.parse(file(result, 'project.json')).schemaVersion, 1); assert.equal(JSON.parse(file(result, 'blueprint.json')).format, 'codely-blueprint');
   assert.equal(Buffer.from(result.zip).readUInt32LE(0), 0x04034b50); assert.equal(Compiler.verify(result.files).ok, true);

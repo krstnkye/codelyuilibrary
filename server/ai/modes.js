@@ -2,7 +2,9 @@
    chooses which read-only tools it may use. "auto" picks a mode from the message. */
 'use strict';
 
-const ALL = ['searchComponents', 'getComponentDetails', 'getComponentSource', 'getRelatedComponents', 'listCategories', 'getLibraryStats', 'searchDocumentation', 'searchResources', 'getResourceDetails', 'getRelatedResources', 'searchPrompts', 'getPromptDetails', 'customizePrompt'];
+const DISCOVER = ['searchComponents', 'getComponentDetails', 'getRelatedComponents', 'listCategories', 'getLibraryStats', 'searchDocumentation', 'searchResources', 'getResourceDetails', 'getRelatedResources'];
+const SOURCE = DISCOVER.concat(['getComponentSource']);
+const PROMPTS = ['searchPrompts', 'getPromptDetails', 'customizePrompt', 'searchDocumentation'];
 
 const MODES = [
   { id: 'guide', name: 'Codely Guide', short: 'Find your way around Codely',
@@ -36,7 +38,11 @@ const MODES = [
     instructions: 'Act as a code reviewer. Review the user\'s code for accessibility (labels, focus, contrast, semantics, reduced motion), responsive behaviour, performance and code quality. Give a short prioritised list (most important first) with concrete fixes. Mention the Accessibility checker (#a11y).',
     keywords: ['review', 'check my', 'accessibility', 'a11y', 'responsive', 'performance', 'best practice', 'improve my', 'audit', 'quality', 'wcag'] }
 ];
-MODES.forEach(function (m) { m.tools = ALL; });
+MODES.forEach(function (m) {
+  if (m.id === 'prompter') m.tools = PROMPTS.slice();
+  else if (['developer', 'animator', 'remix', 'debugger', 'reviewer'].indexOf(m.id) !== -1) m.tools = SOURCE.slice();
+  else m.tools = DISCOVER.slice();
+});
 const BY_ID = {}; MODES.forEach(function (m) { BY_ID[m.id] = m; });
 
 /* Picks a mode for a message. Code in the message leans towards debugger/reviewer/developer. */

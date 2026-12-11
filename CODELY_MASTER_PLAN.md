@@ -1,5 +1,7 @@
 # Codely Master Plan
 
+> Implementation checkpoint (2026-12-11): Agent 01 now provides backend-only AI-3 presentation metadata, bounded project context composition and a compiler-backed standalone Agent Pack engine. This does not mark the Agent Pack UI, full-stack application generation, hosted integrations or non-HTML project adapters complete.
+
 ## Goal
 
 Build one coherent creative-development ecosystem around six mandatory products while preserving the working Codely UI and its dependency-light architecture.

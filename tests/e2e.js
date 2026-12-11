@@ -24,7 +24,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   const p=await b.newPage({viewport:{width:1366,height:900}});
   const errs=[];
   p.on('pageerror',e=>{ if(!/nope is not defined/.test(e.message)) errs.push('PAGEERR '+e.message); });
-  p.on('console',m=>{ if(m.type()==='error'&&!/status of 503|a\.png/.test(m.text())) errs.push('CONSOLE '+m.text()); });
+  p.on('console',m=>{ if(m.type()==='error'&&!/status of 503|a\.png/.test(m.text())) errs.push('CONSOLE '+m.text()+(m.location().url?' ['+m.location().url+']':'')); });
   await p.addInitScript(()=>{try{localStorage.setItem('codely-intro-seen','true')}catch(e){}});
   let failed=0;
   const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)failed++;};

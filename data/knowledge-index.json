@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-10T16:31:23.747Z",
+ "syncedAt": "2026-12-11T06:02:31.571Z",
  "stats": {
   "components": 809,
   "categories": 57,
@@ -9,11 +9,11 @@
   "withTailwind": 26,
   "withJavaScript": 437,
   "lessons": 11,
-  "prompts": 40,
-  "resources": 947,
+  "prompts": 42,
+  "resources": 949,
   "resourceTypes": {
    "component": 809,
-   "prompt": 40,
+   "prompt": 42,
    "documentation": 35,
    "product": 6,
    "smart-block": 4,
@@ -18270,6 +18270,20 @@
    "status": "published"
   },
   {
+   "id": "focused-website-change",
+   "title": "Make one focused website change",
+   "category": "Code review",
+   "hash": "a6cf605f5031a3ca",
+   "status": "published"
+  },
+  {
+   "id": "continue-unfinished-project",
+   "title": "Continue an unfinished development project",
+   "category": "Code review",
+   "hash": "e4a784cedea283d0",
+   "status": "published"
+  },
+  {
    "id": "fix-broken-code",
    "title": "Find and fix what is broken",
    "category": "Code review",
@@ -18534,487 +18548,582 @@
    "id": "lesson:paste-into-a-page-builder",
    "kind": "lesson",
    "title": "Paste a component into any page builder",
-   "href": "#learn/paste-into-a-page-builder"
+   "href": "#learn/paste-into-a-page-builder",
+   "hash": "6b7066ee42fb7326"
   },
   {
    "id": "lesson:semantic-html",
    "kind": "lesson",
    "title": "Semantic HTML: pick the right element",
-   "href": "#learn/semantic-html"
+   "href": "#learn/semantic-html",
+   "hash": "c6a75ea89ea0fe53"
   },
   {
    "id": "lesson:responsive-layouts",
    "kind": "lesson",
    "title": "Responsive layouts with Grid and Flexbox",
-   "href": "#learn/responsive-layouts"
+   "href": "#learn/responsive-layouts",
+   "hash": "384b388177da558d"
   },
   {
    "id": "lesson:color-contrast",
    "kind": "lesson",
    "title": "Colour contrast that passes WCAG",
-   "href": "#learn/color-contrast"
+   "href": "#learn/color-contrast",
+   "hash": "51e26c23ad17ead5"
   },
   {
    "id": "lesson:accessible-forms",
    "kind": "lesson",
    "title": "Accessible forms",
-   "href": "#learn/accessible-forms"
+   "href": "#learn/accessible-forms",
+   "hash": "f208eedb8f323e6c"
   },
   {
    "id": "lesson:keyboard-and-focus",
    "kind": "lesson",
    "title": "Keyboard navigation and focus styles",
-   "href": "#learn/keyboard-and-focus"
+   "href": "#learn/keyboard-and-focus",
+   "hash": "ff7e7fec756632b1"
   },
   {
    "id": "lesson:reduced-motion",
    "kind": "lesson",
    "title": "Animation and reduced motion",
-   "href": "#learn/reduced-motion"
+   "href": "#learn/reduced-motion",
+   "hash": "27fc23245bc47d0e"
   },
   {
    "id": "lesson:design-tokens",
    "kind": "lesson",
    "title": "Design tokens and brand kits",
-   "href": "#learn/design-tokens"
+   "href": "#learn/design-tokens",
+   "hash": "437ca683d75f3730"
   },
   {
    "id": "lesson:html-to-react",
    "kind": "lesson",
    "title": "From HTML to React",
-   "href": "#learn/html-to-react"
+   "href": "#learn/html-to-react",
+   "hash": "2ae5d58840042c6d"
   },
   {
    "id": "lesson:nextjs-client-components",
    "kind": "lesson",
    "title": "Next.js App Router and \"use client\"",
-   "href": "#learn/nextjs-client-components"
+   "href": "#learn/nextjs-client-components",
+   "hash": "954eea22e0b9a3f5"
   },
   {
    "id": "lesson:safe-ai-code",
    "kind": "lesson",
    "title": "Using AI-generated code safely",
-   "href": "#learn/safe-ai-code"
+   "href": "#learn/safe-ai-code",
+   "hash": "7c716d187ed15c5b"
   },
   {
    "id": "product:ui",
    "kind": "product",
    "title": "Codely UI",
-   "href": "#explore"
+   "href": "#explore",
+   "hash": "0abc761e76553a52"
   },
   {
    "id": "product:ai",
    "kind": "product",
    "title": "Codely AI",
-   "href": ""
+   "href": "",
+   "hash": "d49047a7f266c7a7"
   },
   {
    "id": "product:prompts",
    "kind": "product",
    "title": "Codely Prompts",
-   "href": "#prompts"
+   "href": "#prompts",
+   "hash": "6db9660ac2d77438"
   },
   {
    "id": "product:remix",
    "kind": "product",
    "title": "Codely Remix",
-   "href": "#remix"
+   "href": "#remix",
+   "hash": "c1a0ca534ac8acad"
   },
   {
    "id": "product:playground",
    "kind": "product",
    "title": "Codely Playground",
-   "href": "#playground"
+   "href": "#playground",
+   "hash": "219e70f9bddc2663"
   },
   {
    "id": "product:factory",
    "kind": "product",
    "title": "Codely Component Factory",
-   "href": ""
+   "href": "",
+   "hash": "8878f01cbc04b8dc"
   },
   {
    "id": "prompt:ui-component-from-brief",
    "kind": "prompt",
    "title": "Build one UI component from a short brief",
-   "href": "#prompts/ui-component-from-brief"
+   "href": "#prompts/ui-component-from-brief",
+   "hash": "400105db29355979"
   },
   {
    "id": "prompt:landing-page-outline",
    "kind": "prompt",
    "title": "Plan a landing page section by section",
-   "href": "#prompts/landing-page-outline"
+   "href": "#prompts/landing-page-outline",
+   "hash": "28ae2e2e55d35a09"
   },
   {
    "id": "prompt:restyle-existing-component",
    "kind": "prompt",
    "title": "Restyle a component without breaking it",
-   "href": "#prompts/restyle-existing-component"
+   "href": "#prompts/restyle-existing-component",
+   "hash": "23ade02da74d6f2c"
+  },
+  {
+   "id": "prompt:focused-website-change",
+   "kind": "prompt",
+   "title": "Make one focused website change",
+   "href": "#prompts/focused-website-change",
+   "hash": "9f736697cc8e8fbd"
+  },
+  {
+   "id": "prompt:continue-unfinished-project",
+   "kind": "prompt",
+   "title": "Continue an unfinished development project",
+   "href": "#prompts/continue-unfinished-project",
+   "hash": "a914d0a9c68d6ae2"
   },
   {
    "id": "prompt:fix-broken-code",
    "kind": "prompt",
    "title": "Find and fix what is broken",
-   "href": "#prompts/fix-broken-code"
+   "href": "#prompts/fix-broken-code",
+   "hash": "39767c34009ec838"
   },
   {
    "id": "prompt:accessibility-review",
    "kind": "prompt",
    "title": "Accessibility review with priorities",
-   "href": "#prompts/accessibility-review"
+   "href": "#prompts/accessibility-review",
+   "hash": "0c86e7b7d00095e5"
   },
   {
    "id": "prompt:convert-to-react",
    "kind": "prompt",
    "title": "Convert HTML/CSS/JS to a React component",
-   "href": "#prompts/convert-to-react"
+   "href": "#prompts/convert-to-react",
+   "hash": "ac23f3876c4fef7a"
   },
   {
    "id": "prompt:tailwind-version",
    "kind": "prompt",
    "title": "Rewrite a component with Tailwind CSS",
-   "href": "#prompts/tailwind-version"
+   "href": "#prompts/tailwind-version",
+   "hash": "bca03285116b2f26"
   },
   {
    "id": "prompt:color-palette",
    "kind": "prompt",
    "title": "Create an accessible colour palette",
-   "href": "#prompts/color-palette"
+   "href": "#prompts/color-palette",
+   "hash": "4413ea86d0367322"
   },
   {
    "id": "prompt:font-pairing",
    "kind": "prompt",
    "title": "Pick a font pairing and type scale",
-   "href": "#prompts/font-pairing"
+   "href": "#prompts/font-pairing",
+   "hash": "d5dc866a9a65c209"
   },
   {
    "id": "prompt:microcopy-buttons",
    "kind": "prompt",
    "title": "Write clear button and form microcopy",
-   "href": "#prompts/microcopy-buttons"
+   "href": "#prompts/microcopy-buttons",
+   "hash": "77971a68ea04e283"
   },
   {
    "id": "prompt:hero-headlines",
    "kind": "prompt",
    "title": "Hero headline options",
-   "href": "#prompts/hero-headlines"
+   "href": "#prompts/hero-headlines",
+   "hash": "742996720f128e0b"
   },
   {
    "id": "prompt:animation-concept",
    "kind": "prompt",
    "title": "Design a tasteful UI animation",
-   "href": "#prompts/animation-concept"
+   "href": "#prompts/animation-concept",
+   "hash": "98928015865302ab"
   },
   {
    "id": "prompt:systeme-section",
    "kind": "prompt",
    "title": "Make a section that works in Systeme.io",
-   "href": "#prompts/systeme-section"
+   "href": "#prompts/systeme-section",
+   "hash": "8acccefb46676f8d"
   },
   {
    "id": "prompt:wordpress-block",
    "kind": "prompt",
    "title": "Make a WordPress-safe custom HTML block",
-   "href": "#prompts/wordpress-block"
+   "href": "#prompts/wordpress-block",
+   "hash": "6bf7f8eebff58a51"
   },
   {
    "id": "prompt:product-mockup-image",
    "kind": "prompt",
    "title": "Describe a clean product mockup image",
-   "href": "#prompts/product-mockup-image"
+   "href": "#prompts/product-mockup-image",
+   "hash": "a18b978c8c7da247"
   },
   {
    "id": "prompt:review-my-page",
    "kind": "prompt",
    "title": "Get an honest review of a page design",
-   "href": "#prompts/review-my-page"
+   "href": "#prompts/review-my-page",
+   "hash": "61fab88e4b12856d"
   },
   {
    "id": "prompt:responsive-navigation",
    "kind": "prompt",
    "title": "Build accessible responsive navigation",
-   "href": "#prompts/responsive-navigation"
+   "href": "#prompts/responsive-navigation",
+   "hash": "898617d3bedb7846"
   },
   {
    "id": "prompt:accessible-form-from-fields",
    "kind": "prompt",
    "title": "Build an accessible form from a field list",
-   "href": "#prompts/accessible-form-from-fields"
+   "href": "#prompts/accessible-form-from-fields",
+   "hash": "d8aa674ec68f0f46"
   },
   {
    "id": "prompt:dashboard-widget-from-data",
    "kind": "prompt",
    "title": "Design a dashboard widget around a decision",
-   "href": "#prompts/dashboard-widget-from-data"
+   "href": "#prompts/dashboard-widget-from-data",
+   "hash": "0e0ef5ac4b52aa8e"
   },
   {
    "id": "prompt:page-wireframe-from-content",
    "kind": "prompt",
    "title": "Turn real content into a page wireframe",
-   "href": "#prompts/page-wireframe-from-content"
+   "href": "#prompts/page-wireframe-from-content",
+   "hash": "b0a4c5f739be1f61"
   },
   {
    "id": "prompt:onboarding-flow-plan",
    "kind": "prompt",
    "title": "Plan a short onboarding flow",
-   "href": "#prompts/onboarding-flow-plan"
+   "href": "#prompts/onboarding-flow-plan",
+   "hash": "ed25c646156a111a"
   },
   {
    "id": "prompt:feature-state-inventory",
    "kind": "prompt",
    "title": "Design loading, empty, error and success states",
-   "href": "#prompts/feature-state-inventory"
+   "href": "#prompts/feature-state-inventory",
+   "hash": "6aa2174673c09243"
   },
   {
    "id": "prompt:frontend-performance-review",
    "kind": "prompt",
    "title": "Review frontend performance by impact",
-   "href": "#prompts/frontend-performance-review"
+   "href": "#prompts/frontend-performance-review",
+   "hash": "9c4d0b199f55027b"
   },
   {
    "id": "prompt:client-security-review",
    "kind": "prompt",
    "title": "Check client code for practical security risks",
-   "href": "#prompts/client-security-review"
+   "href": "#prompts/client-security-review",
+   "hash": "639ac14ba7fc6034"
   },
   {
    "id": "prompt:responsive-edge-case-review",
    "kind": "prompt",
    "title": "Find responsive layout edge cases",
-   "href": "#prompts/responsive-edge-case-review"
+   "href": "#prompts/responsive-edge-case-review",
+   "hash": "d64bcda64131b5ca"
   },
   {
    "id": "prompt:convert-to-vanilla",
    "kind": "prompt",
    "title": "Convert a component to dependency-free HTML",
-   "href": "#prompts/convert-to-vanilla"
+   "href": "#prompts/convert-to-vanilla",
+   "hash": "17978f5c2c5788b4"
   },
   {
    "id": "prompt:convert-to-web-component",
    "kind": "prompt",
    "title": "Package a component as a Web Component",
-   "href": "#prompts/convert-to-web-component"
+   "href": "#prompts/convert-to-web-component",
+   "hash": "b20109014ab31843"
   },
   {
    "id": "prompt:design-system-tokens",
    "kind": "prompt",
    "title": "Create a small design-token foundation",
-   "href": "#prompts/design-system-tokens"
+   "href": "#prompts/design-system-tokens",
+   "hash": "a163002612012f5c"
   },
   {
    "id": "prompt:responsive-layout-plan",
    "kind": "prompt",
    "title": "Plan a responsive layout before styling",
-   "href": "#prompts/responsive-layout-plan"
+   "href": "#prompts/responsive-layout-plan",
+   "hash": "8f8d154b7b3f879f"
   },
   {
    "id": "prompt:usability-heuristic-review",
    "kind": "prompt",
    "title": "Run a task-focused usability review",
-   "href": "#prompts/usability-heuristic-review"
+   "href": "#prompts/usability-heuristic-review",
+   "hash": "f4cde550cd861cce"
   },
   {
    "id": "prompt:state-microcopy-set",
    "kind": "prompt",
    "title": "Write error, empty and success messages",
-   "href": "#prompts/state-microcopy-set"
+   "href": "#prompts/state-microcopy-set",
+   "hash": "f44c92771a31a65e"
   },
   {
    "id": "prompt:faq-from-verified-facts",
    "kind": "prompt",
    "title": "Turn verified facts into a useful FAQ",
-   "href": "#prompts/faq-from-verified-facts"
+   "href": "#prompts/faq-from-verified-facts",
+   "hash": "3d3c8b4000ea1fb6"
   },
   {
    "id": "prompt:simplify-technical-copy",
    "kind": "prompt",
    "title": "Rewrite technical copy in plain language",
-   "href": "#prompts/simplify-technical-copy"
+   "href": "#prompts/simplify-technical-copy",
+   "hash": "efb4a983fe664fb9"
   },
   {
    "id": "prompt:interaction-feedback-motion",
    "kind": "prompt",
    "title": "Add motion that explains an interaction",
-   "href": "#prompts/interaction-feedback-motion"
+   "href": "#prompts/interaction-feedback-motion",
+   "hash": "26d8892097ecf9c4"
   },
   {
    "id": "prompt:scroll-section-storyboard",
    "kind": "prompt",
    "title": "Storyboard one scroll-led section",
-   "href": "#prompts/scroll-section-storyboard"
+   "href": "#prompts/scroll-section-storyboard",
+   "hash": "fb5297e7a28decc2"
   },
   {
    "id": "prompt:webflow-embed",
    "kind": "prompt",
    "title": "Prepare a component for Webflow Embed",
-   "href": "#prompts/webflow-embed"
+   "href": "#prompts/webflow-embed",
+   "hash": "6cad8b63e95c61c2"
   },
   {
    "id": "prompt:shopify-theme-section",
    "kind": "prompt",
    "title": "Plan a Shopify theme section",
-   "href": "#prompts/shopify-theme-section"
+   "href": "#prompts/shopify-theme-section",
+   "hash": "352d1d67efde5301"
   },
   {
    "id": "prompt:wix-custom-element",
    "kind": "prompt",
    "title": "Adapt a component for Wix",
-   "href": "#prompts/wix-custom-element"
+   "href": "#prompts/wix-custom-element",
+   "hash": "81e71a821cee22e4"
   },
   {
    "id": "prompt:accessible-image-brief",
    "kind": "prompt",
    "title": "Write an image brief with accessible fallback",
-   "href": "#prompts/accessible-image-brief"
+   "href": "#prompts/accessible-image-brief",
+   "hash": "b1b654690696f37f"
   },
   {
    "id": "prompt:image-variation-set",
    "kind": "prompt",
    "title": "Create a consistent image variation set",
-   "href": "#prompts/image-variation-set"
+   "href": "#prompts/image-variation-set",
+   "hash": "450ab3fb31d9e89d"
   },
   {
    "id": "page:#home",
    "kind": "page",
    "title": "Home",
-   "href": "#home"
+   "href": "#home",
+   "hash": "54ce92735eb2bf8f"
   },
   {
    "id": "page:#components",
    "kind": "page",
    "title": "Components",
-   "href": "#components"
+   "href": "#components",
+   "hash": "380cd75d26750392"
   },
   {
    "id": "page:#sections",
    "kind": "page",
    "title": "Sections",
-   "href": "#sections"
+   "href": "#sections",
+   "hash": "c456765dc95dedd4"
   },
   {
    "id": "page:#templates",
    "kind": "page",
    "title": "Templates",
-   "href": "#templates"
+   "href": "#templates",
+   "hash": "6aae1f1ff7920676"
   },
   {
    "id": "page:#animations",
    "kind": "page",
    "title": "Animations",
-   "href": "#animations"
+   "href": "#animations",
+   "hash": "7e012baedf35fa8f"
   },
   {
    "id": "page:#playground",
    "kind": "page",
    "title": "Playground",
-   "href": "#playground"
+   "href": "#playground",
+   "hash": "0f69432c9fae3c05"
   },
   {
    "id": "page:#ai",
    "kind": "page",
    "title": "AI Studio",
-   "href": "#ai"
+   "href": "#ai",
+   "hash": "b02a4c14f0689273"
   },
   {
    "id": "page:#ai?mode=repair",
    "kind": "page",
    "title": "AI Studio: Repair",
-   "href": "#ai?mode=repair"
+   "href": "#ai?mode=repair",
+   "hash": "40b59a602a5c58fa"
   },
   {
    "id": "page:#ai?mode=convert",
    "kind": "page",
    "title": "AI Studio: Convert",
-   "href": "#ai?mode=convert"
+   "href": "#ai?mode=convert",
+   "hash": "884e1f9470d942b6"
   },
   {
    "id": "page:#ai?mode=remix",
    "kind": "page",
    "title": "AI Studio: Remix",
-   "href": "#ai?mode=remix"
+   "href": "#ai?mode=remix",
+   "hash": "68234e182f786646"
   },
   {
    "id": "page:#ai?mode=page",
    "kind": "page",
    "title": "AI Studio: Page",
-   "href": "#ai?mode=page"
+   "href": "#ai?mode=page",
+   "hash": "8df502ce9f5e9968"
   },
   {
    "id": "page:#a11y",
    "kind": "page",
    "title": "Accessibility checker",
-   "href": "#a11y"
+   "href": "#a11y",
+   "hash": "f3c96fecd351ed0c"
   },
   {
    "id": "page:#doctor",
    "kind": "page",
    "title": "Code Doctor",
-   "href": "#doctor"
+   "href": "#doctor",
+   "hash": "e3edadba17d8bd34"
   },
   {
    "id": "page:#checker",
    "kind": "page",
    "title": "Code Checker",
-   "href": "#checker"
+   "href": "#checker",
+   "hash": "691bdd5e1a4ee16c"
   },
   {
    "id": "page:#brand-kits",
    "kind": "page",
    "title": "Brand kits",
-   "href": "#brand-kits"
+   "href": "#brand-kits",
+   "hash": "5e6310184ddcdf14"
   },
   {
    "id": "page:#projects",
    "kind": "page",
    "title": "Projects",
-   "href": "#projects"
+   "href": "#projects",
+   "hash": "26a1a820bcc72280"
   },
   {
    "id": "page:#collections",
    "kind": "page",
    "title": "Collections",
-   "href": "#collections"
+   "href": "#collections",
+   "hash": "8d822ebc9aa8bd15"
   },
   {
    "id": "page:#favorites",
    "kind": "page",
    "title": "Favorites",
-   "href": "#favorites"
+   "href": "#favorites",
+   "hash": "102108882a58646d"
   },
   {
    "id": "page:#learn",
    "kind": "page",
    "title": "Learn",
-   "href": "#learn"
+   "href": "#learn",
+   "hash": "b2eda41be946e6ec"
   },
   {
    "id": "page:#finder",
    "kind": "page",
    "title": "Find My Component",
-   "href": "#finder"
+   "href": "#finder",
+   "hash": "284544ac43199414"
   },
   {
    "id": "page:#studio",
    "kind": "page",
    "title": "Mascot Studio",
-   "href": "#studio"
+   "href": "#studio",
+   "hash": "11a63ca002bcf69d"
   },
   {
    "id": "page:#settings",
    "kind": "page",
    "title": "Settings",
-   "href": "#settings"
+   "href": "#settings",
+   "hash": "d6969e23f3a84324"
   },
   {
    "id": "page:#pricing",
    "kind": "page",
    "title": "Pricing",
-   "href": "#pricing"
+   "href": "#pricing",
+   "hash": "2e301cf233bec0be"
   },
   {
    "id": "page:#about",
    "kind": "page",
    "title": "About Codely",
-   "href": "#about"
+   "href": "#about",
+   "hash": "a5fc1580fb1128b6"
   }
  ],
  "resources": [
@@ -46481,6 +46590,54 @@
    "limitations": [],
    "relations": [],
    "hash": "fedf25b2d9b5f573"
+  },
+  {
+   "key": "prompt:focused-website-change",
+   "id": "focused-website-change",
+   "type": "prompt",
+   "name": "Make one focused website change",
+   "summary": "Creates a bounded modification brief that preserves the rest of an existing website.",
+   "status": "published",
+   "source": "content/prompts.js",
+   "href": "#prompts/focused-website-change",
+   "tags": [
+    "existing website",
+    "targeted edit",
+    "preserve",
+    "implementation"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "reviewed reusable prompt",
+    "variable substitution"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "10369d2980f171b9"
+  },
+  {
+   "key": "prompt:continue-unfinished-project",
+   "id": "continue-unfinished-project",
+   "type": "prompt",
+   "name": "Continue an unfinished development project",
+   "summary": "Produces a safe continuation brief grounded in the current repository state and documented constraints.",
+   "status": "published",
+   "source": "content/prompts.js",
+   "href": "#prompts/continue-unfinished-project",
+   "tags": [
+    "continuation",
+    "handoff",
+    "existing project",
+    "checkpoint"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "reviewed reusable prompt",
+    "variable substitution"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "6dbccc6a486a1ed6"
   },
   {
    "key": "prompt:fix-broken-code",

@@ -21,17 +21,32 @@ function createProjectStore(file, options) {
     try { stat = fs.statSync(file); } catch (e) { if (e.code !== 'ENOENT') throw e; stat = null; }
     const stamp = stat ? stat.mtimeMs : 0;
     if (stamp === mtime) return;
-    mtime = stamp;
-    if (!stat) { data = { version: 1, projects: [] }; return; }
+    if (!stat) { data = { version: 1, projects: [] }; mtime = stamp; return; }
     const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    data = parsed && parsed.version === 1 && Array.isArray(parsed.projects) ? parsed : { version: 1, projects: [] };
+    if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.projects)) throw new Error('Project store format is invalid. Restore a validated backup before writing.');
+    data = parsed;
+    mtime = stamp;
   }
-  function save() {
+  function save(next) {
     fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
-    const temp = file + '.' + process.pid + '.' + Date.now() + '.tmp';
-    fs.writeFileSync(temp, JSON.stringify(data, null, 2), { mode: 0o600 });
-    fs.renameSync(temp, file);
-    mtime = fs.statSync(file).mtimeMs;
+    const temp = file + '.' + process.pid + '.' + crypto.randomUUID() + '.tmp';
+    try {
+      fs.writeFileSync(temp, JSON.stringify(next, null, 2), { mode: 0o600, flag: 'wx' });
+      fs.renameSync(temp, file);
+    } catch (error) {
+      try { fs.unlinkSync(temp); } catch (ignore) {}
+      throw error;
+    }
+    data = next;
+    try { mtime = fs.statSync(file).mtimeMs; } catch (ignore) { mtime = -1; }
+  }
+  function insert(record) {
+    save({ version: 1, projects: data.projects.concat([record]) });
+    return current(record);
+  }
+  function replace(record, next) {
+    save({ version: 1, projects: data.projects.map(function (entry) { return entry === record ? next : entry; }) });
+    return current(next);
   }
   function owned(ownerId, projectId) {
     load();
@@ -76,14 +91,17 @@ function createProjectStore(file, options) {
     record.history.unshift({ revision: record.revision, at: record.updatedAt, label: String(label || 'Saved revision').slice(0, 80), project: Project.copy(record.project), brain: Project.copy(ProjectBrain.normalize(record.brain || {})) });
     if (record.history.length > HISTORY_LIMIT) record.history.length = HISTORY_LIMIT;
   }
-  function changed(record, project, brain, label) {
-    checkpoint(record, label);
-    record.revision++;
-    if (project !== undefined) record.project = Project.normalize(project);
-    if (brain !== undefined) record.brain = ProjectBrain.normalize(brain);
-    record.updatedAt = now();
-    save();
-    return current(record);
+  function changed(record, project, brain, label, archived) {
+    const next = Project.copy(record);
+    const normalizedProject = project === undefined ? undefined : Project.normalize(project);
+    const normalizedBrain = brain === undefined ? undefined : ProjectBrain.normalize(brain);
+    checkpoint(next, label);
+    if (normalizedProject !== undefined) next.project = normalizedProject;
+    if (normalizedBrain !== undefined) next.brain = normalizedBrain;
+    next.revision++;
+    if (archived !== undefined) next.archived = !!archived;
+    next.updatedAt = now();
+    return replace(record, next);
   }
 
   return {
@@ -91,7 +109,7 @@ function createProjectStore(file, options) {
       load();
       const at = now();
       const record = { id: uid(), ownerId: ownerId, revision: 1, archived: false, createdAt: at, updatedAt: at, project: Project.normalize(project), brain: ProjectBrain.empty(), history: [] };
-      data.projects.push(record); save(); return current(record);
+      return insert(record);
     },
     list: function (ownerId, includeArchived) {
       load();
@@ -113,7 +131,9 @@ function createProjectStore(file, options) {
     update: function (ownerId, projectId, baseRevision, project, label) {
       const record = owned(ownerId, projectId); if (!record) return null;
       if (record.archived) throw fault('Restore this archived project before saving it.', 409, 'project_archived');
-      expect(record, baseRevision); return changed(record, project, undefined, label);
+      expect(record, baseRevision);
+      if (project == null) throw fault('A project document is required.', 400, 'invalid_project');
+      return changed(record, project, undefined, label);
     },
     restoreRevision: function (ownerId, projectId, baseRevision, revision) {
       const record = owned(ownerId, projectId); if (!record) return null;
@@ -121,8 +141,7 @@ function createProjectStore(file, options) {
       if (!Number.isInteger(revision) || revision < 1) throw fault('revision must be a positive integer.', 400, 'invalid_revision');
       const source = record.history.find(function (entry) { return entry.revision === revision; });
       if (!source) throw fault('That revision is no longer available.', 404, 'revision_not_found');
-      record.archived = false;
-      return changed(record, source.project, source.brain || {}, 'Restored revision ' + revision);
+      return changed(record, source.project, source.brain || {}, 'Restored revision ' + revision, false);
     },
     duplicate: function (ownerId, projectId, baseRevision, name) {
       const source = owned(ownerId, projectId); if (!source) return null;
@@ -130,12 +149,14 @@ function createProjectStore(file, options) {
       const at = now(), project = Project.copy(source.project);
       project.name = String(name || project.name + ' copy').replace(/\s+/g, ' ').trim().slice(0, Project.LIMITS.name);
       const record = { id: uid(), ownerId: ownerId, revision: 1, archived: false, createdAt: at, updatedAt: at, project: Project.normalize(project), brain: Project.copy(ProjectBrain.normalize(source.brain || {})), history: [] };
-      data.projects.push(record); save(); return current(record);
+      return insert(record);
     },
     updateBrain: function (ownerId, projectId, baseRevision, brain) {
       const record = owned(ownerId, projectId); if (!record) return null;
       if (record.archived) throw fault('Restore this archived project before editing Project Brain.', 409, 'project_archived');
-      expect(record, baseRevision); return changed(record, undefined, brain, 'Updated Project Brain');
+      expect(record, baseRevision);
+      if (brain == null) throw fault('A Project Brain document is required.', 400, 'invalid_brain');
+      return changed(record, undefined, brain, 'Updated Project Brain');
     },
     clearBrain: function (ownerId, projectId, baseRevision) {
       const record = owned(ownerId, projectId); if (!record) return null;
@@ -149,11 +170,7 @@ function createProjectStore(file, options) {
     setArchived: function (ownerId, projectId, baseRevision, archived) {
       const record = owned(ownerId, projectId); if (!record) return null;
       expect(record, baseRevision);
-      checkpoint(record, archived ? 'Archived' : 'Restored from archive');
-      record.revision++;
-      record.archived = !!archived;
-      record.updatedAt = now();
-      save(); return current(record);
+      return changed(record, undefined, undefined, archived ? 'Archived' : 'Restored from archive', archived);
     },
     _file: file
   };
