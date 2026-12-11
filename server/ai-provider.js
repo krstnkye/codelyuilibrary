@@ -8,6 +8,7 @@
    signed-in account and this server process. The counters are intentionally in-memory. */
 'use strict';
 const path = require('path');
+const crypto = require('crypto');
 const CodelyAI = require(path.join(__dirname, '..', 'core', 'ai.js'));
 const Agent = require(path.join(__dirname, 'ai', 'agent.js'));
 const Modes = require(path.join(__dirname, 'ai', 'modes.js'));
@@ -80,6 +81,50 @@ function buildPrompt(mode, input) {
   throw new Error('Unknown mode.');
 }
 
+function requestError(message) { const e = new Error(message); e.status = 400; return e; }
+function resultError(message) { const e = new Error(message); e.status = 502; return e; }
+function outputHash(value) { return crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16); }
+function groundInput(mode, input, k) {
+  input = input || {};
+  if (!input.componentId) {
+    if (input.resourceKey) throw requestError('resourceKey requires a selected componentId.');
+    return { input: input, component: null };
+  }
+  if (mode === 'generate' || mode === 'page') throw requestError('This AI Studio mode does not accept an anchored component.');
+  const id = String(input.componentId);
+  if (!/^[a-z0-9-]{2,120}$/.test(id)) throw requestError('componentId is invalid.');
+  const component = k.byId[id], key = 'component:' + id, resource = k.resourceByKey[key];
+  if (!component || !resource || resource.status !== 'published') throw requestError('The selected component is not an approved published Codely resource.');
+  if (input.resourceKey && input.resourceKey !== key) throw requestError('The selected component and resourceKey do not match.');
+  const framework = mode === 'convert' ? input.target : input.framework;
+  if (framework && component.frameworks.indexOf(framework) === -1) throw requestError('The selected component does not support the requested ' + framework + ' output.');
+  const source = k.sources[id];
+  const clean = Object.assign({}, input, { componentId: id, resourceKey: key, name: component.name, html: source.html, css: source.css, js: source.js });
+  delete clean.source;
+  return { input: clean, component: component, resource: resource };
+}
+function attachProvenance(result, grounding) {
+  delete result.source;
+  (result.variants || []).forEach(function (variant) { delete variant.source; });
+  if (!grounding.component) return result;
+  const component = grounding.component;
+  function sourceFor(code, variant) {
+    return { resourceKey: 'component:' + component.id, componentId: component.id, variant: variant, grounding: 'approved-registry-source', implementationHash: component.hash, outputHash: outputHash(code) };
+  }
+  result.source = sourceFor({ code: result.code, files: result.files }, 'default');
+  (result.variants || []).forEach(function (variant, index) { variant.source = sourceFor(variant.code, 'generated-' + (index + 1)); });
+  return result;
+}
+function validateCompatibility(mode, input, grounding, result) {
+  const requested = mode === 'convert' ? input.target : mode === 'generate' ? input.framework : '';
+  if (requested && result.framework !== requested) throw resultError('The AI result claimed ' + result.framework + ' but the request requires ' + requested + '.');
+  if (grounding.component && (mode === 'remix' || mode === 'brand')) {
+    const approved = grounding.component.dependencies;
+    const unsupported = result.dependencies.filter(function (dependency) { return approved.indexOf(dependency) === -1; });
+    if (unsupported.length) throw resultError('The AI result introduced unsupported dependencies for the selected component: ' + unsupported.join(', ') + '.');
+  }
+}
+
 /* createProvider(opts)
    - opts.env: settings object (normally process.env); the registry picks the provider.
    - opts.fetch: fetch to use for HTTP providers (tests).
@@ -150,6 +195,8 @@ function createProvider(opts) {
     },
     run: async function (mode, input, signal, accountId) {
       if (!adapter) throw notConfigured();
+      const grounding = groundInput(mode, input, knowledge.get());
+      input = grounding.input;
       const prompt = buildPrompt(mode, input);
       cancelled(signal);
       const reservation = reserve(accountId);
@@ -167,6 +214,8 @@ function createProvider(opts) {
         if (out.truncated) { const e = new Error('The result was too long and got cut off. Ask for a smaller component.'); e.status = 502; throw e; }
         let result;
         try { result = JSON.parse(stripFence(out.text)); } catch (e) { const er = new Error('The AI returned a result Codely could not read. Please try again.'); er.status = 502; throw er; }
+        attachProvenance(result, grounding);
+        validateCompatibility(mode, input, grounding, result);
         const v = CodelyAI.validate(result);
         if (!v.ok) { const er = new Error('The AI result failed validation: ' + v.errors.slice(0, 3).join('; ')); er.status = 502; throw er; }
         finish(reservation, 'succeeded', out.usage);
@@ -201,4 +250,4 @@ function createProvider(opts) {
 /* Some models wrap JSON in a markdown fence even in JSON mode. */
 function stripFence(t) { const m = /^\s*```(?:json)?\s*([\s\S]*?)\s*```\s*$/.exec(t || ''); return m ? m[1] : t; }
 
-module.exports = { createProvider: createProvider, buildPrompt: buildPrompt, SYSTEM: SYSTEM, DEFAULT_MODEL: DEFAULT_MODEL };
+module.exports = { createProvider: createProvider, buildPrompt: buildPrompt, groundInput: groundInput, attachProvenance: attachProvenance, SYSTEM: SYSTEM, DEFAULT_MODEL: DEFAULT_MODEL };

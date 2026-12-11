@@ -110,6 +110,21 @@ test('ai engine: all seven modes return schema-valid results', function () {
   assert.ok(eng.run('generate', { prompt: 'qqzzv wombat' }).warnings.indexOf('needs-input') !== -1, 'vague prompt asks for more');
   assert.equal(AI.validate({ title: 1 }).ok, false);
 });
+test('AI structured results reject unsafe paths and invalid customization types and values', function () {
+  function result() { const r = AI.emptyResult('Safe result'); r.code.html = '<p>Safe</p>'; return r; }
+  ['../secret.txt', '/etc/passwd', 'C:\\temp\\x.js', 'https://example.com/x.js', 'src//x.js', './x.js'].forEach(function (path) {
+    const r = result(); r.files = [{ path: path, content: 'x' }];
+    assert.equal(AI.validate(r).ok, false, path);
+  });
+  const duplicate = result(); duplicate.files = [{ path: 'src/App.js', content: 'a' }, { path: 'src/app.js', content: 'b' }];
+  assert.match(AI.validate(duplicate).errors.join(' '), /duplicated/);
+  [['color', 'not-a-color'], ['number', '1e999'], ['length', 'calc(100% - 1px)'], ['unknown', 'x']].forEach(function (pair) {
+    const r = result(); r.properties = [{ label: 'Value', selector: '.x', property: 'accent', type: pair[0], value: pair[1] }];
+    assert.equal(AI.validate(r).ok, false, pair.join(':'));
+  });
+  const valid = result(); valid.files = [{ path: 'src/components/Card.jsx', content: 'export default function Card(){}' }]; valid.properties = [{ label: 'Accent', selector: '.x', property: 'accent', type: 'color', value: '#B9F36B' }];
+  assert.equal(AI.validate(valid).ok, true, AI.validate(valid).errors.join('; '));
+});
 test('sandbox: preview documents are isolated', function () {
   assert.equal(Sandbox.SANDBOX, 'allow-scripts', 'no allow-same-origin');
   const d = Sandbox.buildDoc({ html: '<p>x</p>', css: '</style><script>alert(1)</script>', js: 'var a="</script><b>";' });

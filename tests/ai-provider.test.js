@@ -83,3 +83,34 @@ test('server allowance, enforcement switch, cancellation, and provider failures 
   assert.equal(failed.status('member-a').usage.failed, 1);
   assert.equal(failed.status('member-a').usage.succeeded, 0);
 });
+
+test('selected components are grounded from the approved registry with variant-safe provenance', async function () {
+  const seen = [], response = good();
+  response.variants = [{ title: 'Alternate', code: { html: '<button type="button">Alternate</button>', css: '', js: '' } }];
+  const p = createProvider({ client: fakeClient({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(response) }] }, seen) });
+  const k = p.knowledge.get(), component = k.components[0], source = k.sources[component.id];
+  const r = await p.run('remix', { componentId: component.id, resourceKey: 'component:' + component.id, html: '<script>untrusted override</script>' }, undefined, 'member-a');
+  assert.ok(seen[0].messages[0].content.includes(source.html.slice(0, 40)), 'actual approved implementation source reaches the provider');
+  assert.ok(!seen[0].messages[0].content.includes('untrusted override'), 'browser source cannot override an anchored resource');
+  assert.equal(r.source.resourceKey, 'component:' + component.id);
+  assert.equal(r.source.implementationHash, component.hash);
+  assert.match(r.source.outputHash, /^[a-f0-9]{16}$/);
+  assert.equal(r.variants[0].source.componentId, component.id);
+  assert.equal(r.variants[0].source.variant, 'generated-1');
+
+  await assert.rejects(p.run('remix', { componentId: 'missing-component' }, undefined, 'member-b'), function (e) { return e.status === 400 && /not an approved/.test(e.message); });
+  await assert.rejects(p.run('remix', { componentId: component.id, resourceKey: 'component:another-id' }, undefined, 'member-b'), /do not match/);
+  const noTailwind = k.components.find(function (item) { return item.frameworks.indexOf('tailwind') === -1; });
+  await assert.rejects(p.run('convert', { componentId: noTailwind.id, target: 'tailwind' }, undefined, 'member-b'), /does not support/);
+  assert.equal(p.status('member-b').usage.requests, 0, 'rejected anchors do not consume hosted allowance');
+});
+
+test('hosted results cannot fabricate provenance or framework compatibility', async function () {
+  const fabricated = good(); fabricated.source = { componentId: 'made-up', resourceKey: 'component:made-up' };
+  const p = createProvider({ client: fakeClient({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(fabricated) }] }) });
+  const r = await p.run('generate', { prompt: 'a blue button', framework: 'html' }, undefined, 'member-a');
+  assert.equal(r.source, undefined);
+  const mismatch = good(); mismatch.framework = 'html';
+  const bad = createProvider({ client: fakeClient({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(mismatch) }] }) });
+  await assert.rejects(bad.run('generate', { prompt: 'a blue button', framework: 'react' }, undefined, 'member-a'), function (e) { return e.status === 502 && /requires react/.test(e.message); });
+});

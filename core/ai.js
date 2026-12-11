@@ -12,8 +12,10 @@
 
   var MODES = ['generate', 'remix', 'repair', 'explain', 'convert', 'brand', 'page'];
   var FRAMEWORKS = ['html', 'react', 'tsx', 'next', 'tailwind', 'systeme'];
+  var PROPERTY_TYPES = ['color', 'length', 'number', 'text', 'select'];
   var str = { type: 'string' }, strArr = { type: 'array', items: { type: 'string' } };
   var codeSchema = { type: 'object', additionalProperties: false, required: ['html', 'css', 'js'], properties: { html: str, css: str, js: str } };
+  var sourceSchema = { type: 'object', additionalProperties: false, properties: { resourceKey: str, componentId: str, variant: str, grounding: str, implementationHash: str, outputHash: str } };
   var RESULT_SCHEMA = {
     type: 'object', additionalProperties: false,
     required: ['title', 'summary', 'framework', 'dependencies', 'files', 'code', 'properties', 'install', 'accessibility', 'warnings', 'variants', 'explanation'],
@@ -24,7 +26,8 @@
       code: codeSchema,
       properties: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'selector', 'property', 'type', 'value'], properties: { label: str, selector: str, property: str, type: { type: 'string', enum: ['color', 'length', 'number', 'text', 'select'] }, value: str } } },
       install: strArr, accessibility: strArr, warnings: strArr,
-      variants: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'code'], properties: { title: str, code: codeSchema } } },
+      variants: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'code'], properties: { title: str, code: codeSchema, source: sourceSchema } } },
+      source: sourceSchema,
       explanation: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['heading', 'body'], properties: { heading: str, body: str } } }
     }
   };
@@ -40,10 +43,33 @@
     isStr(r.title, 'title'); isStr(r.summary, 'summary');
     if (FRAMEWORKS.indexOf(r.framework) === -1) errors.push('framework must be one of ' + FRAMEWORKS.join(', '));
     ['dependencies', 'install', 'accessibility', 'warnings'].forEach(function (k) { if (isArr(r[k], k)) r[k].forEach(function (x, i) { isStr(x, k + '[' + i + ']'); }); });
-    if (isArr(r.files, 'files')) r.files.forEach(function (f, i) { if (!f || typeof f !== 'object') errors.push('files[' + i + '] invalid'); else { isStr(f.path, 'files[' + i + '].path'); isStr(f.content, 'files[' + i + '].content'); if (/\.\.|^\//.test(f.path || '')) errors.push('files[' + i + '].path must be relative'); } });
+    var paths = {};
+    if (isArr(r.files, 'files')) r.files.forEach(function (f, i) {
+      if (!f || typeof f !== 'object') { errors.push('files[' + i + '] invalid'); return; }
+      isStr(f.path, 'files[' + i + '].path'); isStr(f.content, 'files[' + i + '].content');
+      var p = f.path || '', parts = p.split('/');
+      if (!p || p.length > 240 || /[\\:\u0000-\u001f]/.test(p) || /^\//.test(p) || /\/\//.test(p) || !/^[A-Za-z0-9._/-]+$/.test(p) || parts.some(function (part) { return !part || part === '.' || part === '..'; })) errors.push('files[' + i + '].path must be a safe repository-relative path');
+      var lower = p.toLowerCase(); if (paths[lower]) errors.push('files[' + i + '].path is duplicated'); paths[lower] = true;
+    });
     code(r.code, 'code');
-    if (isArr(r.properties, 'properties')) r.properties.forEach(function (p, i) { ['label', 'selector', 'property', 'type', 'value'].forEach(function (k) { isStr(p && p[k], 'properties[' + i + '].' + k); }); });
-    if (isArr(r.variants, 'variants')) r.variants.forEach(function (v, i) { isStr(v && v.title, 'variants[' + i + '].title'); code(v && v.code, 'variants[' + i + '].code'); });
+    if (isArr(r.properties, 'properties')) r.properties.forEach(function (p, i) {
+      ['label', 'selector', 'property', 'type', 'value'].forEach(function (k) { isStr(p && p[k], 'properties[' + i + '].' + k); });
+      if (!p || PROPERTY_TYPES.indexOf(p.type) === -1) errors.push('properties[' + i + '].type must be one of ' + PROPERTY_TYPES.join(', '));
+      if (p && !/^[A-Za-z][A-Za-z0-9_-]{0,79}$/.test(p.property || '')) errors.push('properties[' + i + '].property is invalid');
+      if (p && p.type === 'color' && !/^(#[0-9a-f]{3,8}|(?:rgb|hsl)a?\([^\r\n]{1,80}\)|var\(--[a-z0-9-]+\))$/i.test(p.value || '')) errors.push('properties[' + i + '].value is not a supported color');
+      if (p && p.type === 'number' && (!/^[-+]?(?:\d+|\d*\.\d+)$/.test(p.value || '') || !isFinite(Number(p.value)))) errors.push('properties[' + i + '].value is not a finite number');
+      if (p && p.type === 'length' && !/^(?:[-+]?(?:\d+|\d*\.\d+)(?:px|rem|em|%|vh|vw|ch|ex|vmin|vmax)?|var\(--[a-z0-9-]+\))$/i.test(p.value || '')) errors.push('properties[' + i + '].value is not a supported length');
+    });
+    function provenance(s, p) {
+      if (s == null) return;
+      if (!s || typeof s !== 'object' || Array.isArray(s)) { errors.push(p + ' must be an object'); return; }
+      ['resourceKey', 'componentId', 'variant', 'grounding', 'implementationHash', 'outputHash'].forEach(function (k) { if (s[k] != null) isStr(s[k], p + '.' + k); });
+      if (s.resourceKey && !/^component:[a-z0-9-]{2,120}$/.test(s.resourceKey)) errors.push(p + '.resourceKey is invalid');
+      if (s.componentId && !/^[a-z0-9-]{2,120}$/.test(s.componentId)) errors.push(p + '.componentId is invalid');
+      if (s.resourceKey && s.componentId && s.resourceKey !== 'component:' + s.componentId) errors.push(p + ' identifies different resources');
+    }
+    provenance(r.source, 'source');
+    if (isArr(r.variants, 'variants')) r.variants.forEach(function (v, i) { isStr(v && v.title, 'variants[' + i + '].title'); code(v && v.code, 'variants[' + i + '].code'); provenance(v && v.source, 'variants[' + i + '].source'); });
     if (isArr(r.explanation, 'explanation')) r.explanation.forEach(function (e, i) { isStr(e && e.heading, 'explanation[' + i + '].heading'); isStr(e && e.body, 'explanation[' + i + '].body'); });
     var size = JSON.stringify(r).length;
     if (size > 600000) errors.push('result is too large');
@@ -281,8 +307,11 @@
       res.accessibility = rec ? rec.accessibility.slice() : [];
       res.install = ['No install needed for HTML/CSS/JS. Use the Export tab for React, TypeScript, Next.js or Systeme.io files.'];
       if (rec && rec.selector) res.properties = [{ label: 'Accent colour', selector: rec.selector, property: 'accent', type: 'color', value: '#B9F36B' }];
+      if (rec) res.source = provenance(rec, 'default');
       return res;
     }
+
+    function provenance(rec, variant) { return { resourceKey: 'component:' + rec.id, componentId: rec.id, variant: variant || 'default', grounding: 'approved-registry-source' }; }
 
     function generate(input) {
       var it = interpret(input.prompt);
@@ -302,10 +331,9 @@
       var made = picks.map(function (rec) { var c = recolor(fromRec(rec), it.color); if (shape) c = radiusShift(c, shape); return { rec: rec, code: c }; });
       var res = asResult(made[0].rec.name + (it.color ? ' (custom colour)' : ''), made[0].rec, made[0].code, { summary: 'Demo mode picked "' + made[0].rec.name + '" from the library as the closest match' + (it.color ? ', recoloured to ' + it.color : '') + (shape ? ', with ' + (shape === 'sharp' ? 'sharper' : 'rounder') + ' corners' : '') + '.' });
       res.framework = it.framework;
-      res.variants = made.slice(1).map(function (m) { return { title: m.rec.name, code: m.code }; });
+      res.variants = made.slice(1).map(function (m) { return { title: m.rec.name, code: m.code, source: provenance(m.rec, 'default') }; });
       res.warnings.push('Demo mode: assembled from Codely library components, not written by an AI model.');
       if (it.framework !== 'html' && C) { var conv = C.build(it.framework === 'tailwind' ? 'react' : it.framework, { name: made[0].rec.name, html: made[0].code.html, css: made[0].code.css, js: made[0].code.js }); res.files = conv.files; res.install = [conv.install]; res.dependencies = conv.dependencies; if (it.framework === 'tailwind') res.warnings.push('Tailwind output is only available for components that ship a Tailwind version; this one is shown as React.'); }
-      res.source = { componentId: made[0].rec.id };
       return res;
     }
 
@@ -320,7 +348,7 @@
         { title: 'Calm (no motion)', code: scopeOverride(recolor(base, '#22D3EE'), '', '@media all{' + (sel || '*') + ',' + (sel || '*') + ' *{animation:none!important;transition-duration:.01ms!important}}') }
       ];
       var res = asResult(name + ' remixes', rec, variants[0].code, { summary: 'Three controlled variations of ' + name + ': colour, corner shape and motion change; structure and behaviour stay the same.' });
-      res.variants = variants;
+      res.variants = variants.map(function (variant, index) { variant.source = rec ? provenance(rec, 'generated-' + (index + 1)) : undefined; return variant; });
       res.warnings.push('Demo mode: variations are produced by deterministic style transforms.');
       return res;
     }
@@ -349,6 +377,7 @@
       var res = emptyResult((rec ? rec.name : 'Component') + ' in ' + (kit ? kit.name : 'your brand'));
       if (!kit) { res.summary = 'Create a brand kit first (Brand Kits page), then pick it here.'; res.warnings = ['needs-input']; return res; }
       res.code = B.applyToCode(base, kit);
+      if (rec) res.source = provenance(rec, 'default');
       res.summary = 'Applied ' + kit.name + ': colours, fonts and corner radius. The original is untouched; save this as a new version.';
       res.accessibility = B.checks(kit).filter(function (c) { return !c.pass; }).map(function (c) { return 'Contrast warning: ' + c.pair + ' is ' + c.ratio + ':1 (needs ' + c.need + ':1).'; });
       return res;
