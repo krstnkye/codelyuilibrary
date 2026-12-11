@@ -17,6 +17,7 @@ const host = process.env.HOST || '127.0.0.1';
 
 const { createProvider } = require('./server/ai-provider.js');
 const provider = createProvider({ env: process.env });
+const AIContract = require('./core/ai-contract.js');
 const { createAuth } = require('./server/auth.js');
 const dataDir = path.resolve(process.env.CODELY_DATA_DIR || path.join(__dirname, '.data'));
 const auth = createAuth({ dataDir: dataDir, env: process.env, json: json });
@@ -108,12 +109,13 @@ async function handleAI(req, res, member) {
   res.on('close', function () { if (!res.writableEnded) ac.abort(); });
   try {
     const result = await provider.run(body.mode, body.input, ac.signal, member.id);
-    json(res, 200, { result: result, provider: provider.status().provider || 'server' });
+    const status = provider.status(member.id);
+    json(res, 200, { result: result, provider: status.provider || 'server', contract: AIContract.studio(result, status) });
   } catch (e) {
     if (ac.signal.aborted) return;
     const status = aiStatusCode(e);
     if ((status >= 500 && status !== 503) || status === 401) console.error('[ai]', e.message);
-    json(res, status === 401 ? 502 : status, { error: aiErrorText(status, e) });
+    json(res, status === 401 ? 502 : status, { error: aiErrorText(status, e), contract: AIContract.failure(e, status) });
   }
 }
 
@@ -140,14 +142,15 @@ async function handleChat(req, res, member) {
   try {
     const out = await provider.chat(body, function (ev) { event(typeof ev === 'string' ? { t: 'delta', text: ev } : ev); }, ac.signal, member.id);
     if (ac.signal.aborted) return;
-    event({ t: 'done', refused: !!out.refused, truncated: !!out.truncated, instant: !!out.instant, usage: out.usage || null, tools: out.toolsUsed || [], mode: out.mode || null, provider: out.instant ? 'Codely registry' : provider.status().provider });
+    const status = provider.status(member.id);
+    event({ t: 'done', refused: !!out.refused, truncated: !!out.truncated, instant: !!out.instant, usage: out.usage || null, tools: out.toolsUsed || [], mode: out.mode || null, provider: out.instant ? 'Codely registry' : status.provider, contract: AIContract.chat(out, status) });
     res.end();
   } catch (e) {
     if (ac.signal.aborted) return;
     const status = aiStatusCode(e);
     if ((status >= 500 && status !== 503) || status === 401) console.error('[ai-chat]', e.message);
-    if (!started) return json(res, status === 401 ? 502 : status, { error: aiErrorText(status, e) });
-    event({ t: 'error', error: aiErrorText(status, e) }); res.end();
+    if (!started) return json(res, status === 401 ? 502 : status, { error: aiErrorText(status, e), contract: AIContract.failure(e, status) });
+    event({ t: 'error', error: aiErrorText(status, e), contract: AIContract.failure(e, status) }); res.end();
   }
 }
 

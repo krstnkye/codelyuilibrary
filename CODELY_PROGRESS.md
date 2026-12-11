@@ -37,6 +37,7 @@ Updated: 2026-12-11
 | Agent 01 AI and resource stabilization | `codex/agent01-ai-stabilization` / `9b97fba` through `f988e5e` | Shared hosted-AI budgets, bounded mode-authorized tools, runtime/Knowledge drift gates, approved-source grounding, safe paths/property types and variant provenance | Lint 210/809; 103 tests at Checkpoint D; repository checks |
 | Agent 01 project persistence stabilization | `codex/agent01-ai-stabilization` / `7a94ad9` | Fail-closed persisted stores, atomic cache publication, no ghost projects/revisions, explicit account sync transport and stale-account-result rejection | Lint 212/809; 113/113 tests; repository checks |
 | Agent 01 export/browser regression | current stabilization branch | Standalone compiler emits a data favicon, authenticated server aliases `/favicon.ico`, and browser errors include their URL | Focused tests pass; full browser suite passes with installed Chrome |
+| Agent 01 intelligent handoff infrastructure | `codex/agent01-ai-stabilization` after `b410fb8` | AI-3 additive response/progress contract, bounded Project Context Composer and compiler-backed complete Agent Pack with explicit assets and truthful frontend-only limitations | Focused AI/context/pack/compiler tests pass; actual ZIP entries and SHA-256 file hashes inspected |
 
 ## Current blockers and decisions
 
@@ -53,4 +54,4 @@ Updated: 2026-12-11
 1. Build Agent 02's private owner-only client workspace UI against the published contract, then prove the revoked-link and two-account browser journeys.
 2. Integrate Agent 02's explicit local-to-account project sync/conflict UX against `core/project-sync.js`; never retry unconfirmed writes automatically.
 3. Connect approved Smart Blocks, Quality findings and canonical compiler exports to the Creator so handoffs can include deployable source.
-4. Define the Agent Pack manifest/generator contract; keep the current Markdown workflow manual until it exists.
+4. Integrate the validated Agent Pack engine only for compiler-ready projects; keep local Creator kits on the current truthful Markdown/config export while their blocks still lack approved resource IDs.

@@ -22,6 +22,12 @@ Checkpoint: 2026-12-11
 - Every grounded result and variant carries `resourceKey`, `componentId`, `variant`, `grounding`, `implementationHash` and `outputHash` provenance.
 - Output files reject absolute paths, traversal, backslashes, URLs, duplicate paths and unsafe segments. Customization properties are type/value checked.
 
+## AI-3 presentation contract
+
+- Successful `POST /api/ai` responses include additive `contract` metadata: version, ready state, completed progress, account usage, validation findings, provenance, preview readiness/isolation, supported actions and explicit modification approval requirements.
+- Ask Codely may stream `progress` events with stages `accepted`, `retrieving`, `tools`, `validating`, `complete`; existing `delta`, `tool`, `mode`, `sources`, `done` and `error` events remain unchanged.
+- Completion and error events carry a versioned contract. Cancellation uses the existing abort signal and is represented as `state: cancelled` when a response can still be sent.
+
 ## Account project sync
 
 `CodelyProjectSync.createClient({ accountId, fetch?, now? })` exposes:
@@ -41,3 +47,11 @@ Server writes validate a copy first, write a private temporary file, atomically 
 ## Resource integrity
 
 `npm run check` verifies 809 recipe IDs in 57 runtime chunks and a 949-record approved Knowledge Core containing 42 prompts. Source/generated ID, count, category, metadata and content-hash drift fails validation.
+
+## Project context
+
+`CodelyProjectContext.compose(project, brain, options)` returns bounded structured context plus Markdown. It supports project/page/block scope and build/edit/fix/continue tasks, includes Design Lock and approved resource identifiers, rejects credential-like text and never mutates either input.
+
+## Complete Agent Pack
+
+`AgentPack.build(project, approvedRegistry, options)` reuses the canonical compiler and Quality Engine. It supports standalone HTML only and returns `{project, context, quality, files, manifest, zip}`. Project Brain is excluded unless explicitly authorized; assets require explicit `{id,path,content}` authorization. `agent-pack.json` records hashes, sizes, capabilities and limitations. Unsafe paths, secrets, incompatible projects, failed quality gates and unsupported frameworks are rejected.

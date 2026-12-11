@@ -17,6 +17,7 @@ Date: 2026-12-11
 3. Approved-source AI Studio grounding, variant-safe provenance, compatibility checks and structured result validation.
 4. Fail-closed atomic project persistence and explicit account sync transport with stale-account result rejection.
 5. Standalone compiler/favicon and browser diagnostic correction found during final acceptance.
+6. Additive AI-3 readiness/progress/error contract, bounded Project Context Composer and a complete standalone Agent Pack generator built on the canonical compiler and Quality Engine.
 
 ## Verification
 
@@ -30,6 +31,8 @@ Date: 2026-12-11
 - Load and consume `core/project-sync.js` only in an explicit opt-in account-sync workflow.
 - Preserve `codely-ws-v1` drafts through network failures and conflicts; do not update a confirmed revision until a successful response remains associated with the same account.
 - When AI Studio changes active variants, use that variant's provenance rather than the original result provenance.
+- Consume optional AI progress/contract metadata without replacing existing delta/tool/source handling.
+- Offer Agent Pack download only for compiler-ready canonical projects; disclose frontend-only and hosted integration limitations before download.
 - Keep preview and export on the same validated source files; never execute AI/user code in the parent page.
 
 ## Agent 03 integration
@@ -43,4 +46,4 @@ Date: 2026-12-11
 - Hosted-AI counters are process-memory development safeguards, not durable billing.
 - Live provider behavior is unverified without an owner key.
 - Account-sync browser UX is not integrated.
-- Agent Packs, hosted Forms/Leads and complete-project external-platform adapters remain incomplete.
+- Agent Pack backend generation is implemented for standalone compiler projects, but its product UI and non-HTML adapters remain incomplete. Hosted Forms/Leads and complete-project external-platform adapters remain incomplete.

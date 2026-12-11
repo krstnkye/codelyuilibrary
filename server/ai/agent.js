@@ -11,6 +11,7 @@ const Identity = require('./identity.js');
 const Tools = require('./tools.js');
 const Search = require('../knowledge/search.js');
 const Modes = require('./modes.js');
+const AIContract = require('../../core/ai-contract.js');
 
 const MAX_TURNS = 16;
 const MAX_MSG = 8000;
@@ -108,11 +109,13 @@ async function chat(adapter, k, body, emit, signal) {
   const input = checkInput(body);
   const last = input.messages[input.messages.length - 1].content;
   const quick = instant(k, last);
-  if (quick) { emit({ t: 'delta', text: quick.text }); emit({ t: 'sources', components: [], invalid: [] }); return { text: quick.text, instant: true, usage: null }; }
+  if (quick) { emit(AIContract.progress('accepted', 5, 'Using the local Codely registry.')); emit({ t: 'delta', text: quick.text }); emit({ t: 'sources', components: [], invalid: [] }); emit(AIContract.progress('complete', 100, 'Registry answer ready.')); return { text: quick.text, instant: true, usage: null }; }
   if (!adapter) { const e = new Error('No AI provider is configured.'); e.status = 503; throw e; }
 
   const picked = Modes.resolve(input.mode, last);
+  emit(AIContract.progress('accepted', 5, 'Request accepted.'));
   emit({ t: 'mode', id: picked.mode.id, name: picked.mode.name, auto: picked.auto });
+  emit(AIContract.progress('retrieving', 15, 'Retrieving approved Codely context.'));
   const ctx = contextBlock(k, input, last);
   const system = Identity.systemPrompt({ providerName: adapter.name, model: adapter.model }) + '\n\nActive mode: ' + picked.mode.name + '. ' + picked.mode.instructions + '\n\n' + ctx.text;
   const toolDecls = Tools.declarations().filter(function (d) { return picked.mode.tools.indexOf(d.name) !== -1; });
@@ -133,6 +136,7 @@ async function chat(adapter, k, body, emit, signal) {
     }
     messages.push({ role: 'assistant', content: out.text, toolCalls: out.toolCalls, raw: out.raw });
     const results = out.toolCalls.map(function (c) {
+      emit(AIContract.progress('tools', Math.min(80, 30 + toolsUsed.length * 10), TOOL_LABELS[c.name] || 'Using a Codely tool'));
       emit({ t: 'tool', name: c.name, label: TOOL_LABELS[c.name] || 'Using a Codely tool' });
       toolsUsed.push(c.name);
       return { id: c.id, name: c.name, content: Tools.runTool(k, c.name, c.args) };
@@ -140,8 +144,10 @@ async function chat(adapter, k, body, emit, signal) {
     messages.push({ role: 'tool', results: results });
     if (out.text && !/\n\s*$/.test(full)) { full += '\n\n'; emit({ t: 'delta', text: '\n\n' }); }
   }
+  emit(AIContract.progress('validating', 90, 'Validating sources and links.'));
   const links = linkedComponents(k, full);
   emit({ t: 'sources', components: links.valid.map(function (id) { return Tools.card(k.byId[id]); }), invalid: links.invalid });
+  emit(AIContract.progress('complete', 100, 'Answer complete.'));
   return { text: full, refused: !!(out && out.refused), truncated: !!(out && out.truncated), usage: usage, toolsUsed: toolsUsed, mode: picked.mode.id };
 }
 

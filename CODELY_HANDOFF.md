@@ -6,6 +6,8 @@ Updated: 2026-12-11
 
 The latest recoverable backend work is on `origin/codex/agent01-ai-stabilization`, based on `9657a14` and pushed through `7a94ad9` before this documentation/export checkpoint. It adds shared hosted-AI admission controls, bounded tools, generated inventory integrity, approved-source AI Studio provenance, fail-closed project persistence and an explicit account-sync transport. See `CODELY_AGENT01_HANDOFF.md` and `CODELY_AGENT01_API_CONTRACTS.md`.
 
+The next additive batch on the same branch supplies the AI-3 presentation contract, scoped Project Context Composer and compiler-backed complete Agent Pack. These are backend contracts only; Agent 02 still owns the product UI and must keep current non-compiler-ready Creator exports disabled.
+
 Agent 03's reported branch/commit and transfer package are not available in local or fetched remote refs. The older sections below remain historical integration context; they do not override this verified checkpoint.
 
 ## Milestone 5 handoff and integration checkpoint

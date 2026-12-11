@@ -63,6 +63,7 @@ test('agent chat streams Gemini SSE text, grounds on the real registry and check
   const out = await p.chat({ messages: [{ role: 'assistant', content: 'hi' }, { role: 'user', content: 'glass pricing card?' }], context: { page: '#home' } }, function (e) { events.push(e); });
   assert.equal(out.text, 'Try the [Glass card](#component/glass-pricing-card) or [Fake](#component/not-a-real-one).');
   assert.deepEqual(events.filter(function (e) { return e.t === 'delta'; }).map(function (e) { return e.text; }), ['Try the ', '[Glass card](#component/glass-pricing-card) or [Fake](#component/not-a-real-one).']);
+  assert.deepEqual(events.filter(function (e) { return e.t === 'progress'; }).map(function (e) { return e.stage; }), ['accepted', 'retrieving', 'validating', 'complete']);
   const src = events.filter(function (e) { return e.t === 'sources'; })[0];
   assert.deepEqual(src.components.map(function (c) { return c.id; }), ['glass-pricing-card']);
   assert.deepEqual(src.invalid, ['not-a-real-one']);

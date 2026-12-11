@@ -119,6 +119,12 @@ browser renders safe markdown, verified component cards, Stop / Try again
 
 No key → the server still answers registry questions; everything else falls back to the original rule-based helper, labelled "Local helper · no AI connected".
 
+### AI-3 interface contract
+
+`core/ai-contract.js` supplies additive version-1 UI metadata without replacing the existing endpoints. AI Studio responses report validated readiness, account usage, findings, provenance, sandbox preview requirements, available export/customization actions and explicit approval requirements. Ask Codely streams optional progress stages alongside its existing delta/tool/source events. Consumers may ignore these additive fields until their UI is ready.
+
+`core/project-context.js` composes bounded project/page/block context from the canonical project and authorized Project Brain. It keeps a Design Lock, relevant approved resource IDs, revision checkpoint and scoped instructions without sending unrelated project data.
+
 ## Security
 
 - Keys only in `.env` on the server; never in the browser, the knowledge or the logs.

@@ -17,6 +17,8 @@ How it works and why: `docs/CODELY_AI_ARCHITECTURE.md`.
 | 9. Sync with Component Factory | Done | `npm run components:export` now runs the knowledge sync automatically (skip with `--no-knowledge-sync`). Sync validates components and prompts and diffs both. Drafts in `factory/drafts` are never ingested. |
 | 10. Better retrieval, more providers | Done (no paid services) | Typo tolerance (edit distance 1–2 against the index vocabulary), Filipino/Taglish synonyms. About 0.2 ms per search. Embeddings not needed so far; revisit if the live eval shows misses. |
 | 11. Evaluation, security, performance | Done offline, live pending | `tests/ai-eval.test.js`, `tests/ai-modes-memory.test.js`, `tests/knowledge.test.js`: prompt tools, typos, read-only proof, hostile tool arguments, drafts/secrets excluded, speed. `npm run ai:eval` runs 7 live scenarios (recommend, not-found honesty, count, debug mode, prompts, prompt injection, Taglish) against the real provider. The script was run against a simulated model and correctly flagged its canned answers; **a real run needs a key**. |
+| 12. AI-3 backend interface | Done; frontend pending | Additive versioned Studio readiness/error contract plus chat progress/completion metadata. Existing endpoints and events remain compatible; project modifications stay disabled until explicitly approved. |
+| 13. Intelligent project handoff | Done for standalone compiler projects | Bounded Project Context Composer and complete Agent Pack reuse canonical project, Project Brain, compiler, Quality Engine and ZIP infrastructure. Unsupported frameworks/full-stack claims are rejected. |
 
 Also fixed: temporary passwords from the admin approval flow could contain the word "undefined" (alphabet off by one in `server/auth.js`).
 
