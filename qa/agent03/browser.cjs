@@ -65,6 +65,66 @@ function unzip(buffer) {
     }
     const alice = await login(aliceContext, 'alice'), bob = await login(bobContext, 'bob');
 
+    await check('Registry previews preserve normal motion and reduce non-essential motion', async function () {
+      const registry = require('../../tools/lib/registry.js').loadRegistry(root);
+      const names = ['Animated Gradient', 'Floating Product', 'Load More Button', 'Glass Hero'];
+      const recipes = names.map(function (name) {
+        const recipe = registry.recipes.find(function (item) { return item.n === name; });
+        assert.ok(recipe, 'missing representative recipe: ' + name);
+        return recipe;
+      });
+      async function mount(page, recipe) {
+        await page.setContent('<iframe title="Reduced-motion component preview" sandbox="allow-scripts"></iframe>');
+        const locator = page.locator('iframe');
+        await locator.evaluate(function (frame, source) {
+          frame.srcdoc = '<!doctype html><meta name="viewport" content="width=device-width"><style>' + source.css + '</style>' + source.h + (source.js ? '<script>' + source.js.split('</script').join('<\\/script') + '</script>' : '');
+        }, recipe);
+        const handle = await locator.elementHandle();
+        const frame = handle && await handle.contentFrame();
+        assert.ok(frame, 'representative component frame is missing');
+        await frame.waitForLoadState('domcontentloaded');
+        return frame;
+      }
+
+      const normal = await aliceContext.newPage(); normal.setDefaultTimeout(4000);
+      const normalFrame = await mount(normal, recipes[0]);
+      await normalFrame.waitForFunction(function () { return document.getAnimations().some(function (animation) { return animation.playState === 'running'; }); }, null, { polling: 'raf' });
+      const start = await normalFrame.evaluate(function () { return document.getAnimations()[0].currentTime; });
+      await normalFrame.waitForFunction(function (before) { return document.getAnimations().some(function (animation) { return typeof animation.currentTime === 'number' && animation.currentTime > before; }); }, start, { polling: 'raf' });
+      await normal.close();
+
+      const reducedContext = await browser.newContext({ reducedMotion: 'reduce' });
+      try {
+        const reduced = await reducedContext.newPage(); reduced.setDefaultTimeout(4000);
+        for (const recipe of recipes) {
+          const frame = await mount(reduced, recipe);
+          if (recipe.n === 'Load More Button') {
+            await frame.locator('button').click();
+            await frame.waitForFunction(function () { return document.querySelectorAll('.cl-lmore li').length > 3; }, null, { timeout: 2000 });
+          }
+          const state = await frame.evaluate(function () {
+            return {
+              reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+              visibleContent: Array.from(document.body.querySelectorAll('*')).some(function (element) {
+                var box = element.getBoundingClientRect(), style = getComputedStyle(element);
+                return box.width > 0 && box.height > 0 && style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity || 1) > 0;
+              }),
+              moving: document.getAnimations().filter(function (animation) {
+                var timing = animation.effect && animation.effect.getComputedTiming();
+                return animation.playState === 'running' && timing && timing.duration > 1;
+              }).length
+            };
+          });
+          assert.ok(state.reduced, recipe.n + ' preview did not inherit reduced motion');
+          assert.ok(state.visibleContent, recipe.n + ' hides content with reduced motion');
+          assert.equal(state.moving, 0, recipe.n + ' keeps a non-essential animation running');
+        }
+        await reduced.close();
+      } finally {
+        await reducedContext.close();
+      }
+    });
+
     async function api(page, url, method, body) {
       return page.evaluate(async function (input) {
         const session = await (await fetch('/api/auth/session')).json();
@@ -78,6 +138,15 @@ function unzip(buffer) {
         const response = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': session.csrfToken }, body: JSON.stringify({ email: input + '@example.test', password: 'synthetic development password' }) });
         if (!response.ok) throw new Error('Synthetic account switch failed');
       }, name);
+    }
+    async function stageFrame(page) {
+      const locator = page.locator('[data-res] [data-stage] iframe').first();
+      await locator.waitFor({ state: 'attached' });
+      const handle = await locator.elementHandle();
+      const frame = handle && await handle.contentFrame();
+      assert.ok(frame, 'isolated preview frame is missing');
+      await frame.waitForLoadState('domcontentloaded');
+      return frame;
     }
     const records = function () { return alice.evaluate(function () { return CX.store.setting('creativeProjects') || []; }); };
     let created, localId, linkedId;
@@ -166,6 +235,8 @@ function unzip(buffer) {
       await alice.click('[data-export-all]'); const files = unzip(fs.readFileSync(await (await downloadPromise).path()));
       assert.ok(files['project.json'] || files['project-config.json']); assert.ok(files['DESIGN.md']);
       const config = JSON.parse(files['project.json'] || files['project-config.json']); assert.equal(config.name, 'Network recovery draft');
+      const exportedCss = Object.entries(files).filter(function (entry) { return /\.css$/i.test(entry[0]); }).map(function (entry) { return entry[1]; }).join('\n');
+      assert.match(exportedCss, /prefers-reduced-motion\s*:\s*reduce/i, 'Creator export omits reduced-motion behavior');
     });
 
     await check('Creator canonical compiler and Quality review integrated in export UI', [creatorSetup], async function () {
@@ -222,13 +293,78 @@ function unzip(buffer) {
     await check('AI-2 animated request produces actual motion source', [generated], async function () {
       const result = await alice.evaluate(function () { return CX.store.aiHistory()[0].result; });
       assert.match(result.code.css + result.code.js, /@keyframes|animation\s*:|requestAnimationFrame/);
-      const frame = alice.frames().find(function (candidate) { return candidate !== alice.mainFrame() && candidate.url() === 'about:srcdoc'; });
-      assert.ok(frame, 'isolated preview frame is missing');
-      await frame.waitForFunction(function () { return document.getAnimations().some(function (animation) { return animation.playState === 'running'; }); });
+      const frame = await stageFrame(alice);
+      await frame.waitForFunction(function () { return document.getAnimations().some(function (animation) { return animation.playState === 'running'; }); }, null, { timeout: 3000, polling: 'raf' });
       const before = await frame.evaluate(function () { var animation = document.getAnimations().find(function (item) { return item.playState === 'running'; }); return animation && animation.currentTime; });
-      await alice.waitForTimeout(120);
-      const after = await frame.evaluate(function () { var animation = document.getAnimations().find(function (item) { return item.playState === 'running'; }); return animation && animation.currentTime; });
-      assert.ok(typeof before === 'number' && typeof after === 'number' && after > before, 'preview animation timeline did not advance');
+      assert.equal(typeof before, 'number', 'preview animation has no numeric timeline');
+      await frame.waitForFunction(function (start) {
+        var animation = document.getAnimations().find(function (item) { return item.playState === 'running'; });
+        return Boolean(animation && typeof animation.currentTime === 'number' && animation.currentTime > start);
+      }, before, { timeout: 2000, polling: 'raf' });
+    });
+
+    await check('AI-2 preview and export respect reduced motion', [generated], async function () {
+      const reducedContext = await browser.newContext({ acceptDownloads: true, reducedMotion: 'reduce' });
+      try {
+        const reduced = await login(reducedContext, 'alice');
+        const sourceResult = await alice.evaluate(function () { return CX.store.aiHistory()[0].result; });
+        await reduced.goto(base + '/#ai'); await reduced.waitForSelector('#ai-resource');
+        await reduced.selectOption('#ai-fw', 'html');
+        await reduced.selectOption('#ai-resource', sourceResult.source.componentId);
+        await reduced.fill('#ai-prompt', 'A professional animated hero section in #3B82F6');
+        await reduced.click('[data-go]'); await reduced.waitForSelector('[data-res] [data-zip]');
+        const frame = await stageFrame(reduced);
+        await frame.waitForFunction(function () { return matchMedia('(prefers-reduced-motion: reduce)').matches; });
+        const state = await frame.evaluate(function () {
+          return {
+            visibleText: Boolean((document.body.textContent || '').trim()),
+            reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+            computedAnimation: getComputedStyle(document.querySelector('.cl-ghero-blob') || document.body).animationName,
+            reducedRules: Array.from(document.styleSheets).flatMap(function (sheet) { return Array.from(sheet.cssRules || []); }).filter(function (rule) { return /prefers-reduced-motion/.test(rule.conditionText || ''); }).map(function (rule) { return rule.cssText; }),
+            moving: document.getAnimations().filter(function (animation) {
+              var timing = animation.effect && animation.effect.getComputedTiming();
+              return animation.playState === 'running' && timing && timing.duration > 1;
+            }).map(function (animation) {
+              var target = animation.effect && animation.effect.target;
+              var timing = animation.effect && animation.effect.getComputedTiming();
+              return { name: animation.animationName || '', target: target && (target.id || target.className || target.tagName), duration: timing && timing.duration };
+            })
+          };
+        });
+        assert.ok(state.visibleText, 'reduced-motion preview hides its content');
+        assert.deepEqual(state.moving, [], 'non-essential preview animation continues with reduced motion: ' + JSON.stringify(state));
+        const result = await reduced.evaluate(function () { return CX.store.aiHistory()[0].result; });
+        assert.match(result.code.css, /prefers-reduced-motion\s*:\s*reduce/i, 'export source omits its reduced-motion fallback');
+        const downloadPromise = reduced.waitForEvent('download'); await reduced.click('[data-res] [data-zip]');
+        const files = unzip(fs.readFileSync(await (await downloadPromise).path()));
+        const exportedCss = Object.entries(files).filter(function (entry) { return /\.css$/i.test(entry[0]); }).map(function (entry) { return entry[1]; }).join('\n');
+        assert.match(exportedCss, /prefers-reduced-motion\s*:\s*reduce/i, 'downloaded implementation omits its reduced-motion fallback');
+
+        await reduced.goto(base + '/#create');
+        await reduced.locator('[data-creative-kit="signal-saas"] [data-choose-kit]').click();
+        await reduced.fill('#cr-project-name', 'Reduced motion creator preview');
+        await reduced.fill('#cr-business', 'Synthetic studio');
+        await reduced.click('[data-create-project]'); await reduced.waitForSelector('[data-creative-editor]');
+        const creatorLocator = reduced.locator('[data-creative-editor] [data-stage] iframe').first();
+        await creatorLocator.waitFor({ state: 'attached' });
+        const creatorHandle = await creatorLocator.elementHandle();
+        const creatorFrame = creatorHandle && await creatorHandle.contentFrame();
+        assert.ok(creatorFrame, 'Creator reduced-motion preview frame is missing');
+        await creatorFrame.waitForFunction(function () { return matchMedia('(prefers-reduced-motion: reduce)').matches; });
+        const creatorState = await creatorFrame.evaluate(function () {
+          return {
+            visibleText: Boolean((document.body.textContent || '').trim()),
+            moving: document.getAnimations().filter(function (animation) {
+              var timing = animation.effect && animation.effect.getComputedTiming();
+              return animation.playState === 'running' && timing && timing.duration > 1;
+            }).length
+          };
+        });
+        assert.ok(creatorState.visibleText, 'Creator reduced-motion preview hides its content');
+        assert.equal(creatorState.moving, 0, 'Creator preview keeps non-essential animation running');
+      } finally {
+        await reducedContext.close();
+      }
     });
 
     let preview = '';
