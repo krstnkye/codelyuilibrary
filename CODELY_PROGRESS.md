@@ -2,7 +2,7 @@
 
 This is the live multi-agent checkpoint. Historical expansion results remain in `docs/SESSION_PROGRESS.md`; AI detail remains in `docs/AI_AGENT_PLAN.md`; platform-core detail remains in `docs/PLATFORM_CORE_CHECKPOINT.md`.
 
-Updated: 2026-12-11
+Updated: 2026-12-12
 
 ## Git state
 
@@ -55,10 +55,11 @@ Updated: 2026-12-11
 | Master recovery Agent 01 + Agent 02 | `codex/codely-master-recovery` / `b588571` | Integrated verified backend and explicit Creator account-copy UX; reconciled shared records manually | 120/120 tests after merge |
 | Selective Agent 03 QA integration | `codex/codely-master-recovery` / `629a4d9` | Added current-contract two-account acceptance and preserved verified Batch 2 evidence without merging the older branch | Server suite 8/8; combined suite 121/121 |
 | Master candidate validation | `codex/codely-master-recovery` | Validated resource integrity, backend safeguards, Creator sync, compiler, Quality Engine, Agent Pack and browser workflows | Lint 236/809; check 809/57/949/42; focused 65/65; complete browser suite; no console errors |
+| Recovered Agent 03 independent QA | `codex/codely-master-recovery` after `f0bbba0` | Integrated the four recovered executable QA files plus eight immutable historical reports without changing production or Agent 02 frontend code | Recovered contracts/HTTP suite 29/29; all 12 archive file hashes match `RECOVERY_MANIFEST.json`; historical browser harness ran 1/11 because its selectors and expected UI contracts predate the integrated Agent 02 frontend |
 
 ## Current blockers and decisions
 
-- Agent 03's source is available at `b3d2780`; it is based on older `e561208`, changes no production runtime and must be integrated selectively. Newer checkpoints `70e497f`, `b2c553e` and `0526c45` are unavailable.
+- Agent 03's original Git commit `6770902c` is not available from the remote, but its recovered four-file QA suite and eight historical reports are integrated from the founder-supplied archive. The independent contracts/HTTP gate passes 29/29. The recovered browser script remains historical intent and needs Agent 02 selector/contract adaptation before it can replace the maintained browser suite.
 - Milestone 5 client/agency product UI remains unimplemented, but authorization, persistence and handoff contracts are available in `docs/CLIENT_WORKSPACE_CONTRACTS.md`.
 - Generated runtime data is synchronized at 809 recipe records and 57 chunks, but `index.html` still loads recipes eagerly. Do not claim incremental startup.
 - Live-model AI evaluation still needs a configured provider key; demo results remain labelled. AI allowance counters reset on process restart and are not production billing infrastructure.

@@ -2,7 +2,7 @@
 
 This is the shared implementation-status view. Product direction remains in `CODELY_MASTER_PLAN.md`; evidence and ownership live in the linked coordination files. Status means actual repository behavior, not planned capability.
 
-Updated: 2026-12-11
+Updated: 2026-12-12
 
 | Capability | Status | Current evidence | Owner / next dependency |
 |---|---|---|---|
@@ -36,5 +36,6 @@ Updated: 2026-12-11
 | About / founder story | Validated | Approved Kristine Danan / Socials by Tine identity, founder story and letter, mission, vision, struggles/solutions, values, Codely Promise, audiences, truthful ecosystem, factual development timeline and honest feedback status | Agent 02; links, three themes and 360px layout pass browser checks; no invented biography, private data or fake feedback action |
 | Professional client and agency workspace | Validated backend foundation; UI pending | Schema-v1 owner workspaces, reusable Brand Vault profiles/briefs, exact project links, hashed expiring/revocable preview grants, revision-bound feedback/approvals and truthful handoff ZIP pass isolation and workflow tests | Agent 01 contract at `docs/CLIENT_WORKSPACE_CONTRACTS.md`; Agent 02 builds the private owner and client-review UI without parallel persistence |
 | Agent 02 transfer and recovery package | Validated checkpoint | Sanitized source, cumulative patch, manifest, frontend contracts and handoff are generated from current main base `57a9887` plus Agent 02 target; credentials, private data, `.git`, `node_modules` and caches are excluded | Agent 02 refreshes artifacts after each validated batch; Agent 03 consumes semantically |
+| Independent Agent 03 acceptance | Backend/HTTP validated; migrated browser harness pending adaptation | Recovered `qa/agent03/contracts.cjs` and `http.cjs` pass 29/29, including zero late-cancellation dispatch and rejection of empty claimed registry provenance; recovered historical reports are preserved verbatim | Agent 02 must adapt `qa/agent03/browser.cjs` to current selectors and truthful available workflows without weakening its product requirements; maintained `npm run e2e` remains the active browser baseline |
 
 Status changes require a commit, test evidence, and an update to `CODELY_PROGRESS.md`.
