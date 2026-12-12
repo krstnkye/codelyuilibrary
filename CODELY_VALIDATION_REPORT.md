@@ -18,7 +18,7 @@ Branch: `codex/codely-master-recovery`
 
 | Command | Result |
 |---|---|
-| `npm run lint` | Passed: 250 files and 809 recipes |
+| `npm run lint` | Passed: 809 recipes (249 exported source files; 250 in the worktree while ignored browser evidence existed) |
 | `npm run check` | Passed: 809 components, 57 chunks, 949 approved resources, 42 prompts; 0 registry errors |
 | `npm test` | Passed: 123/123 |
 | `node --test qa/agent03/contracts.cjs qa/agent03/http.cjs` | Passed: 29/29, including the original late-cancellation and claimed-provenance assertions |
