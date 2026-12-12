@@ -8,6 +8,7 @@ Sources inspected:
 
 - Agent 01: `08a264d65a8f67f984ad761098f1ebf15a1b17a1`
 - Agent 02: `01ffb331b6c372bf5f47fa1d1e4fef48e4421ead`
+- Agent 02 final acceptance: `f7e7cf0f8eb2d25e5a2d5d13125d37bb838d2e0e`, `e00be8065e309015e1a57e2498f2899274bf4667`, `dc84b8663db3428d29a05ffa5db5f8e41abcd8f7`
 - Accessible Agent 03: `b3d2780bf1bd8cbe63202c0959582b7629905731`
 - Recovered Agent 03 QA package: SHA-256 `4bbcb909a11182f09df8501abc295e0be36b034884c5762ee3c6d4aa9381d793`; all 12 supplied file hashes verified against `RECOVERY_MANIFEST.json`
 - ChatGPT Batch 2 archive SHA-256: `98a06b5c013991b491abf3ec1e889462271027a1a38d6751a36e951ca0e3bc6d`
@@ -64,4 +65,4 @@ Agent 03 checkpoints `70e497f`, `b2c553e` and `0526c45` and their Cloud archives
 
 Agent 03's reported QA Git commit `6770902c03d48eaa027b04da2457ab20df3f5585` remains absent from the authoritative remote and accessible Git object databases. Its four essential QA files and eight historical reports were recovered from the founder-supplied archive and integrated semantically at `ae74a9a`; the independent contracts/HTTP suite passes 29/29. The archive explicitly records that its patch was reconstructed from pasted source, so it is evidence-equivalent at the file level, not a recovered original Git commit.
 
-The recovered `qa/agent03/browser.cjs` is preserved unchanged. It ran 1/11 against the current master because its Creator and AI Studio selectors/contracts predate Agent 02's integrated frontend. The maintained browser suite passes. No current Agent 02 remote branch contains an adapted Agent 03 harness.
+Agent 02 adapted `qa/agent03/browser.cjs` without weakening its requirements. The current master passes all 19 Creator and AI-2 gates with 0 failed, blocked or untested, while the maintained browser suite also passes.

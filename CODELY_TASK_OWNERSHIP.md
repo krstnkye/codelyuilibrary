@@ -15,7 +15,7 @@ Updated: 2026-12-12
 | Agent 02 — Consolidated frontend preparation | `codex/agent02-consolidated-frontend` / `7df56f5` plus final docs | Explicit account-sync UX, frontend audit, Agent 03 handoff and sanitized transfer | Account workflow validated; owns focused Creator/tests/entry-point and Agent 02 documents until transfer refresh; no backend/schema ownership |
 | Authorized master recovery | `codex/codely-master-recovery` from `57a9887` | Reconcile accessible Agent 01, Agent 02 and selective Agent 03 work | Integration and combined validation complete locally; founder testing/package delivery remain; `main` is unchanged |
 | Agent 01 — Final master QA incorporation | `codex/codely-master-recovery` after `f0bbba0` | Incorporate recovered Agent 03 QA sources and historical reports, run combined validation, refresh founder package | Completed and validated; documentation/packaging lock released after final checkpoint; no production/UI files changed |
-| Agent 01 — Final browser acceptance integration | `codex/codely-master-recovery` / `2be82b6` | Integrate Agent 02 commits `f7e7cf0..dc84b86`, validate both browser suites, refresh and publish the unified founder build | Active authorized integration; owns the 12 incoming files plus master coordination/package records until combined validation completes |
+| Agent 01 — Final browser acceptance integration | `codex/codely-master-recovery` after `fbc6032` | Integrated Agent 02 commits `f7e7cf0..dc84b86`; validated both browser suites and unified contracts | Implementation and validation complete; master coordination/package records remain claimed only until publication is verified |
 
 ## Shared-file ownership
 
@@ -34,7 +34,7 @@ Updated: 2026-12-12
 
 ## Current locks
 
-- Final browser acceptance integration temporarily owns `auth/auth.css`, `content/creative-kits.js`, `core/ai.js`, `core/creator.js`, `index.html`, `platform.css`, `platform/creator.js`, `platform/studio.js`, `qa/agent03/{README.md,browser.cjs}`, `tests/creator.test.js`, `tests/e2e.js` and master coordination/package records. The exact source is `origin/codex/agent02-final-browser-acceptance`; no parallel edits are permitted until validation is committed.
+- Final browser acceptance integration consumed the exact `origin/codex/agent02-final-browser-acceptance` range and released the 12 application/test file locks after 123/123, 29/29, 19/19 and maintained-browser validation. Master coordination/package records remain temporarily held through publication verification.
 - The authorized `codex/codely-master-recovery` integration owns coordination records and packaging until founder review finishes. `main` remains unchanged.
 - Agent 01's stabilization files and Agent 02's focused frontend files are merged; their former branch locks are released. Future edits require a new recorded batch.
 - Agent 01 continues to maintain the versioned contracts in `core/ai-contract.js`, `core/project-context.js`, `core/project-sync.js` and `server/agent-pack.js`; compatibility fixes must remain additive unless a migration is approved.

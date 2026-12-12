@@ -17,14 +17,13 @@ Date: 2026-12-12
 - Agent 03's unique two-account isolation/conflict test and verified Batch 2 records from accessible checkpoint `b3d2780`.
 - Acceptance corrections at `c40ebf1`: no tool event/dispatch after late cancellation and strict approved-registry provenance validation.
 - Recovered Agent 03 acceptance sources and historical reports at `ae74a9a`; the independent contracts/HTTP suite now passes 29/29.
+- Agent 02's final browser acceptance, dark-theme contrast and animation-timeline commits (`f7e7cf0`, `e00be80`, `dc84b86`) are integrated and preserve the original independent requirements.
 - All five requested Claude Code commits remain ancestors of the candidate.
 - All 30 ChatGPT Batch 2 entries are classified in `CODELY_RECONCILIATION_MATRIX.md`; no cumulative patch was applied wholesale.
 
 ## Validation
 
-See `CODELY_VALIDATION_REPORT.md`. Fresh validation passed lint, repository checks, 122 automated tests, the recovered 29/29 contracts/HTTP suite and the complete maintained browser suite.
-
-The recovered historical Agent 03 browser harness ran 1/11 unchanged. Treat its ten failures as explicit migration/product requirements, not current maintained-suite regressions. Agent 02's current remote branch has no adapted replacement.
+See `CODELY_VALIDATION_REPORT.md`. Fresh validation passed lint, repository checks, 123 automated tests, the recovered 29/29 contracts/HTTP suite, the adapted 19/19 Agent 03 browser suite and the complete maintained browser suite.
 
 ## Integration rule
 

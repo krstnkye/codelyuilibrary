@@ -10,13 +10,14 @@ Updated: 2026-12-12
 - Agent 03's QA reconciliation is available at `b3d2780`; it changes no production runtime and must be integrated selectively from its older base. Newer reported Agent 03 checkpoints remain unavailable.
 - Agent 03's current-contract two-account acceptance and verified reconciliation records are integrated at `629a4d9`.
 - Critical acceptance fixes are preserved at `c40ebf1`: late cancellation produces no subsequent tool events or dispatches, and published-registry results cannot use empty, unknown or mismatched provenance.
-- The combined candidate passes 122/122 automated tests and the complete maintained browser suite.
-- The recovered Agent 03 contracts/HTTP suite is integrated at `ae74a9a` and passes 29/29. Its unchanged historical browser harness runs 1/11 and remains an explicit Agent 02 adaptation/product-requirement backlog.
+- Agent 02's final acceptance commits `f7e7cf0`, `e00be80` and `dc84b86` are integrated as `dda55a8`, `86433bc` and `fbc6032`.
+- The combined candidate passes 123/123 automated tests and the complete maintained browser suite.
+- The recovered Agent 03 contracts/HTTP suite passes 29/29, and Agent 02's adapted browser harness passes 19/19 with no blocked or untested requirements.
 
 ## Next three product tasks
 
-1. Agent 02 adapts `qa/agent03/browser.cjs` to current selectors while preserving its product assertions; do not substitute the maintained suite for requirements it does not cover.
-2. Adopt approved resource-backed Smart Blocks and connect `CodelyQuality` plus `CodelyProjectCompiler` to Creator export review.
+1. Agent 03 independently reproduces the published 123/123, 29/29, 19/19 and maintained browser gates on the exact master recovery commit.
+2. Expand approved resource-backed Smart Block coverage without changing canonical Creator/compiler contracts.
 3. Add Agent Pack inspection/download only for compiler-ready standalone projects, with frontend-only and hosted-service limitations shown before download.
 
 After master consolidation, Agent 01's next backend assignment is durable AI usage accounting only after the owner approves storage, reset and subscription policy. Until then, validate consolidation defects only; do not start AI-4, AI-5 or another milestone.
@@ -24,7 +25,7 @@ After master consolidation, Agent 01's next backend assignment is durable AI usa
 ## Blocked work
 
 - Agent 03 checkpoints `70e497f`, `b2c553e` and `0526c45` remain unavailable; do not infer their contents.
-- Agent 03's original QA Git commit remains unavailable, but its recovered file-level QA contribution is integrated. Browser harness adaptation remains open.
+- Agent 03's original QA Git commit remains unavailable, but its recovered file-level QA contribution and Agent 02's adapted browser harness are integrated and passing.
 - Agent Pack UI remains blocked because current Creator kit blocks use `resourceId: null` and cannot be resolved by the approved production Smart Block registry.
 - Hosted forms/leads await approved privacy, retention, spam, consent and persistence contracts.
 - Live-provider evaluation requires an owner-configured server key; deterministic demo output must remain labelled.
