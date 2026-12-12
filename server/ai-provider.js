@@ -195,7 +195,7 @@ function createProvider(opts) {
     },
     run: async function (mode, input, signal, accountId) {
       if (!adapter) throw notConfigured();
-      const grounding = groundInput(mode, input, knowledge.get());
+      const approved = knowledge.get(), grounding = groundInput(mode, input, approved);
       input = grounding.input;
       const prompt = buildPrompt(mode, input);
       cancelled(signal);
@@ -216,7 +216,7 @@ function createProvider(opts) {
         try { result = JSON.parse(stripFence(out.text)); } catch (e) { const er = new Error('The AI returned a result Codely could not read. Please try again.'); er.status = 502; throw er; }
         attachProvenance(result, grounding);
         validateCompatibility(mode, input, grounding, result);
-        const v = CodelyAI.validate(result);
+        const v = CodelyAI.validate(result, approved);
         if (!v.ok) { const er = new Error('The AI result failed validation: ' + v.errors.slice(0, 3).join('; ')); er.status = 502; throw er; }
         finish(reservation, 'succeeded', out.usage);
         return result;

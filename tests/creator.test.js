@@ -4,6 +4,8 @@ const assert = require('node:assert/strict');
 const Project = require('../core/project.js');
 const Kits = require('../content/creative-kits.js');
 const Creator = require('../core/creator.js');
+const Compiler = require('../core/project-compiler.js');
+const Quality = require('../core/quality.js');
 
 function collectContent(project) {
   return project.pages.map(page => page.blocks.map(block => block.content));
@@ -94,15 +96,31 @@ test('content, gradient and motion edits update the rendered project', function 
   assert.match(code.js, /IntersectionObserver/);
 });
 
-test('supported exports are real and unsupported source formats are absent', function () {
+test('Creator projects compile through the canonical engine and pass measured Quality checks', function () {
   const website = Creator.createFromKit('atelier-architecture', {});
-  const files = Creator.exportFiles(website);
-  assert.deepEqual(files.map(file => file.path), ['project.json', 'design-tokens.json', 'DESIGN.md']);
-  assert.equal(JSON.parse(files[0].content).schemaVersion, 1);
-  assert.match(files[2].content, /Typography/);
-  assert.equal(files.some(file => /index\.html|blueprint/i.test(file.path)), false);
+  const canonical = Creator.compilerProject(website), registry = Creator.registry();
+  const compiled = Compiler.compile(canonical, registry);
+  const report = Quality.audit(canonical, registry, { compiled });
+  assert.equal(report.ok, true, JSON.stringify(report.findings));
+  assert.ok(compiled.files.some(file => file.path === 'index.html'));
+  assert.ok(compiled.files.some(file => file.path === 'blueprint.json'));
+  const preview = Creator.render(website, website.pages[0].id);
+  const compact = value => value.replace(/>\s+</g, '><');
+  assert.ok(compact(compiled.files.find(file => file.path === 'index.html').content).includes(compact(preview.html)));
+  assert.ok(compiled.files.find(file => file.path === 'assets/style.css').content.includes(preview.css));
+  assert.ok(compiled.files.find(file => file.path === 'assets/script.js').content.includes(preview.js));
   const funnel = Creator.createFromKit('field-notes-lead', {});
   assert.equal(Creator.exportFiles(funnel).at(-1).path, 'funnel-specification.json');
+});
+
+test('every published creative kit is compiler-ready and clears blocking Quality findings', function () {
+  const registry = Creator.registry();
+  Kits.all.forEach(function (kit) {
+    const project = Creator.compilerProject(Creator.createFromKit(kit.id, {}));
+    const compiled = Compiler.compile(project, registry);
+    const report = Quality.audit(project, registry, { compiled });
+    assert.equal(report.ok, true, kit.id + ': ' + JSON.stringify(report.findings));
+  });
 });
 
 test('preview rendering rejects unsafe imported design tokens', function () {

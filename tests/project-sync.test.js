@@ -73,6 +73,17 @@ test('sync discards stale asynchronous read and write results after an account s
   }
 });
 
+test('sync reports when a remote write succeeded before the account changed', async function () {
+  let sessions = 0;
+  const client = Sync.createClient({ accountId: 'owner', fetch: function (url) {
+    if (url === '/api/auth/session') return Promise.resolve(session(++sessions === 1 ? 'owner' : 'different'));
+    return Promise.resolve(response(201, { project: { id: link.serverId, revision: 1, project: Project.blank('Remote copy') } }));
+  } });
+  await assert.rejects(client.create(Project.blank('Local draft')), function (error) {
+    return error.code === 'account_changed' && error.remoteWriteConfirmed === true;
+  });
+});
+
 test('revision conflicts expose current revision without mutating caller state', async function () {
   const original = Object.assign({}, link), draft = Project.blank('Local draft');
   let writes = 0;

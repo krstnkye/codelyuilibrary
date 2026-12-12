@@ -1,47 +1,30 @@
-# Agent 02 frontend product audit
+# Agent 02 consolidated frontend audit
 
 Updated: 2026-12-11
-Branch: `codex/agent02-frontend-checkpoint`
-Evidence: source inspection, `npm test`, `npm run check`, and the authenticated Playwright suite.
+Branch: `codex/agent02-consolidated-frontend`
+Evidence: source/contract inspection, 118 automated tests and the authenticated Playwright suite.
 
-| Product area | Status | Actual behavior and highest-priority gap |
+| Product area | Status | Actual behavior and next gap |
 |---|---|---|
-| Homepage | Working | Primary routes and framework support render in all themes; product metadata now uses the verified 809-record count. |
-| Navigation | Working | Hash routing, sidebar, skip link and command/search entry points work; no new navigation category was added. |
-| Dashboard | Working locally | Local projects and saved resources render; account/client workspace data is not connected. |
-| UI Library | Working | 809 recipe records are discoverable and validation-clean. |
-| Component discovery | Working | Category/search/style/motion/framework discovery is present across Library and Explorer; recently viewed is not implemented. |
-| Component previews | Working | Modern and legacy previews use the sandbox contract; no `allow-same-origin`. |
-| Component customization | Working, bounded | Accent, background and supported component controls update real previews; availability varies by recipe. |
-| Ask Codely | Partial | Deterministic registry answers work; hosted provider behavior needs an owner key and Agent 01’s unintegrated stabilization branch. |
-| AI Studio | Partial | Seven deterministic modes, cancel/retry, history and sandbox preview work; AI-3 progress/usage/provenance contract is not integrated here. |
-| Prompts | Working portable workflow | Forty-two prompts, bounded context and Markdown downloads work; these are manual instructions, not native agent connections. |
-| Remix | Working | Saved local component variations open in Playground. |
-| Playground | Working | Isolated preview, code editing, errors, versions and visual controls pass browser checks. |
-| Component Factory | Working CLI foundation | Validation/runtime/Knowledge checks pass; provenance, screenshot and full publication gates remain incomplete. |
-| Website Creator | Working locally | Three multi-page website kits, edits, responsive preview, recovery, revisions and configuration exports work. |
-| Funnel Creator | Working locally | Two connected three-page funnels work; forms are explicitly display-only. |
-| Background Maker | Not a dedicated product yet | The misleading link to Mascot Studio was removed. Background resources exist, but no independent saved background-maker workflow is claimed. |
-| Gradient Maker | Working inside Creator | Color stops and angle update the real project preview and supported configuration export. |
-| Design Systems | Partial | Creator directions and local Brand Kits work; professional Brand Vault UI is not connected. |
-| Codely 2050 | Partial/conceptual | Valid concepts and prompts exist; do not represent them as complete exported applications. |
-| Codely OS | Partial | Existing workspace pages share navigation and local stores, but do not form a cloud-synchronized operating system. |
-| Codely Vibe | Partial | Project-aware portable briefs and continuation prompts work; full application planning and Agent Pack inspection are pending. |
-| Blueprint | Engine only | Canonical standalone/Blueprint compiler is tested, but Creator blocks are not approved Smart Blocks and UI download remains disabled. |
-| Agent Packs | Backend branch only | Agent 01 implements the validated standalone engine on `origin/codex/agent01-ai-stabilization`; this branch does not claim integration. |
-| Professional workspace | Backend foundation only | Client/brand/brief/preview/feedback/approval contracts exist on main; Agent 02 UI is pending. |
-| About page | Working | Approved identity, story, letter, mission, vision, struggles, values, promise, audiences, ecosystem, factual timeline and honest feedback status pass browser checks. |
+| Homepage and navigation | Validated | Primary routes, sidebar, skip link and framework support work in three themes and at 360px. |
+| Component Library/discovery | Validated, bounded | 809 recipe records; search, category/style/motion/framework discovery, details, favorites and collections work. Runtime inventory matches source; 329 is historical, not a current runtime count. |
+| Customization, Remix, Playground | Validated | Supported controls update real sandbox previews; code/errors/versions work. Availability remains recipe-specific. |
+| Ask Codely | Partial | Deterministic registry answers work; hosted output needs an owner key and UI still lacks persistent conversation management. |
+| AI Studio | Partial | Seven deterministic modes, cancel, retry, history and safe preview work; complete AI-3 progress/usage/validation/provenance presentation remains. |
+| Prompts / Vibe | Validated portable workflow | Forty-two prompts, project/component context and Markdown download work; these are portable instructions, not native integrations or Agent Packs. |
+| Website/Funnel Creator | Validated checkpoint | Five kits, editing, responsive preview, local recovery/revisions and explicit private account copies pass real browser journeys. Forms remain display-only. |
+| Account synchronization | Validated checkpoint | Create/save, optimistic revision conflict, reload with local backup and duplicate-to-new-account-project pass two-browser tests. Account project list/open UI is still absent. |
+| Design Systems | Partial | Creator directions and local Brand Kits work; professional Brand Vault UI is pending. |
+| Background/Gradient | Partial | Inline Creator gradient controls affect preview/export configuration. No dedicated saved Background Maker workflow. |
+| Codely OS / Codely Vibe | Partial | Existing workspaces share navigation and local data; no cloud-synchronized OS, complete app planner or Agent Pack inspector. |
+| Codely 2050 | Partial/conceptual | Approved concepts/resources exist; they are not complete exported applications. |
+| Blueprint / Agent Packs | Backend engine only | Compiler, Quality and Agent Pack modules are tested; UI remains correctly disabled because Creator blocks use `resourceId: null`. |
+| Application starter kits | Not implemented | Do not claim working SaaS/CRM/AI application kits. |
+| Professional workspace | Backend foundation only | Owner workspace/Brand Vault/brief/preview/feedback/approval contracts exist; Agent 02 UI has not started. |
+| About page | Validated | Approved founder identity, story, letter, mission, vision, values, promise, audiences, timeline and honest status pass link/theme/mobile checks. |
 
-## Resource-count reconciliation
+## Cross-agent findings
 
-The former 809-source versus 329-runtime wording is no longer a current runtime discrepancy. `npm run check` verifies 809 source records, 809 runtime-index records and 57 chunks. The number 329 remains only a historical independently reviewed baseline in planning documentation; it must not be presented as the current runtime count. The stale 473-record public metadata was corrected in this checkpoint.
-
-## Cross-agent dependencies
-
-- Agent 01: AI-3/AI-4 contract, project-sync transport, Project Context Composer and standalone Agent Pack engine are pushed through `385a8e4` but are not integrated here.
-- Agent 03: reconciliation branch/package remains unavailable; combined acceptance testing is blocked.
-- Frontend continuation: consume those modules only after authorized integration, then verify account conflicts, AI provenance/usage/progress, and Agent Pack contents in the browser.
-
-## Existing intermittent test behavior
-
-One final browser rerun briefly failed the pre-existing `admin account search and paging fit at 360px` width assertion. No admin or CSS file changed, and an immediate identical rerun passed the complete suite. Treat this as an existing timing/scrollbar-sensitive assertion to isolate in a future admin-test hardening batch, not as evidence that this frontend checkpoint regressed the admin layout.
+- Agent 01 `d7561a8` confirms the frontend-facing contracts already present on main; no new production source requires Agent 02 adaptation beyond the implemented account workflow.
+- Agent 03 `b3d2780` adds QA documentation and one server test only. It explicitly requests this branch and package; no Agent 03 production UI should replace current files.
+- The next highest-value available integration is resource-backed Smart Block mapping. It is prerequisite to canonical compiler, Quality review and Agent Pack UI.

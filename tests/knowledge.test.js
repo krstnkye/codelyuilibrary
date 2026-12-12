@@ -143,6 +143,30 @@ test('orchestrator runs tools in a bounded loop and reports sources', async func
   assert.equal(loops, Agent.MAX_ROUNDS + 1, 'tool loop is bounded');
 });
 
+test('orchestrator stops deterministic and late provider results after cancellation', async function () {
+  const early = new AbortController(), earlyEvents = []; early.abort();
+  await assert.rejects(Agent.chat(null, k, { messages: [{ role: 'user', content: 'How many components?' }] }, function (event) { earlyEvents.push(event); }, early.signal), function (error) { return error.name === 'AbortError' && error.status === 499; });
+  assert.equal(earlyEvents.length, 0);
+
+  const late = new AbortController(), lateEvents = [];
+  const adapter = { name: 'Fake', model: 'fake', turn: async function (request, onDelta) { late.abort(); onDelta('too late'); return { text: 'too late', toolCalls: [], raw: {}, usage: { inputTokens: 1, outputTokens: 1 } }; } };
+  await assert.rejects(Agent.chat(adapter, k, { messages: [{ role: 'user', content: 'Help with this layout' }] }, function (event) { lateEvents.push(event); }, late.signal), function (error) { return error.name === 'AbortError' && error.status === 499; });
+  assert.equal(lateEvents.some(function (event) { return event.t === 'delta' || event.t === 'sources' || event.stage === 'complete'; }), false);
+
+  const beforeDispatch = new AbortController(), dispatchEvents = [], originalRunTool = Tools.runTool;
+  let dispatches = 0;
+  const toolAdapter = { name: 'Fake', model: 'fake', turn: async function () { await Promise.resolve(); return { text: '', toolCalls: [{ id: 'late-1', name: 'listCategories', args: {} }, { id: 'late-2', name: 'getLibraryStats', args: {} }], raw: {} }; } };
+  Tools.runTool = function () { dispatches++; return originalRunTool.apply(Tools, arguments); };
+  try {
+    await assert.rejects(Agent.chat(toolAdapter, k, { mode: 'auto', messages: [{ role: 'user', content: 'Help me choose components for a layout' }] }, function (event) {
+      dispatchEvents.push(event);
+      if (event.stage === 'tools') beforeDispatch.abort();
+    }, beforeDispatch.signal), function (error) { return error.name === 'AbortError' && error.status === 499; });
+  } finally { Tools.runTool = originalRunTool; }
+  assert.equal(dispatchEvents.filter(function (event) { return event.t === 'tool'; }).length, 0, 'no tool event is emitted after cancellation');
+  assert.equal(dispatches, 0, 'no tool is dispatched after cancellation');
+});
+
 test('daily request cap is enforced', async function () {
   const enc = new TextEncoder();
   const fakeFetch = function () { return Promise.resolve({ ok: true, status: 200, body: { [Symbol.asyncIterator]: async function* () { yield enc.encode('data: ' + JSON.stringify({ candidates: [{ content: { parts: [{ text: 'ok' }] }, finishReason: 'STOP' }] }) + '\n\n'); } } }); };

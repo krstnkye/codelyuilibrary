@@ -27,6 +27,7 @@ const TOOL_LABELS = {
 };
 
 function bad(msg) { const e = new Error(msg); e.status = 400; return e; }
+function cancelled(signal) { if (signal && signal.aborted) { const e = new Error('The AI request was cancelled.'); e.name = 'AbortError'; e.status = 499; throw e; } }
 function oneLine(s, n) { s = String(s == null ? '' : s).replace(/[\r\n]+/g, ' '); return s.length > n ? s.slice(0, n) + '…' : s; }
 function boundedText(s, n) { s = String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, ''); return s.length > n ? s.slice(0, n) + '…' : s; }
 
@@ -107,15 +108,17 @@ function linkedComponents(k, text) {
 /* Runs one chat request. adapter may be null (then only instant answers work). */
 async function chat(adapter, k, body, emit, signal) {
   const input = checkInput(body);
+  function send(event) { cancelled(signal); emit(event); }
+  cancelled(signal);
   const last = input.messages[input.messages.length - 1].content;
   const quick = instant(k, last);
-  if (quick) { emit(AIContract.progress('accepted', 5, 'Using the local Codely registry.')); emit({ t: 'delta', text: quick.text }); emit({ t: 'sources', components: [], invalid: [] }); emit(AIContract.progress('complete', 100, 'Registry answer ready.')); return { text: quick.text, instant: true, usage: null }; }
+  if (quick) { send(AIContract.progress('accepted', 5, 'Using the local Codely registry.')); send({ t: 'delta', text: quick.text }); send({ t: 'sources', components: [], invalid: [] }); send(AIContract.progress('complete', 100, 'Registry answer ready.')); cancelled(signal); return { text: quick.text, instant: true, usage: null }; }
   if (!adapter) { const e = new Error('No AI provider is configured.'); e.status = 503; throw e; }
 
   const picked = Modes.resolve(input.mode, last);
-  emit(AIContract.progress('accepted', 5, 'Request accepted.'));
-  emit({ t: 'mode', id: picked.mode.id, name: picked.mode.name, auto: picked.auto });
-  emit(AIContract.progress('retrieving', 15, 'Retrieving approved Codely context.'));
+  send(AIContract.progress('accepted', 5, 'Request accepted.'));
+  send({ t: 'mode', id: picked.mode.id, name: picked.mode.name, auto: picked.auto });
+  send(AIContract.progress('retrieving', 15, 'Retrieving approved Codely context.'));
   const ctx = contextBlock(k, input, last);
   const system = Identity.systemPrompt({ providerName: adapter.name, model: adapter.model }) + '\n\nActive mode: ' + picked.mode.name + '. ' + picked.mode.instructions + '\n\n' + ctx.text;
   const toolDecls = Tools.declarations().filter(function (d) { return picked.mode.tools.indexOf(d.name) !== -1; });
@@ -124,8 +127,10 @@ async function chat(adapter, k, body, emit, signal) {
   const toolsUsed = [];
   let full = '', out = null;
   for (let round = 0; round <= MAX_ROUNDS; round++) {
+    cancelled(signal);
     const allowTools = round < MAX_ROUNDS && toolsUsed.length < MAX_TOOL_CALLS;
-    out = await adapter.turn({ system: system, messages: messages, tools: allowTools ? toolDecls : null, maxTokens: 4096, temperature: 0.6, signal: signal }, function (d) { full += d; emit({ t: 'delta', text: d }); });
+    out = await adapter.turn({ system: system, messages: messages, tools: allowTools ? toolDecls : null, maxTokens: 4096, temperature: 0.6, signal: signal }, function (d) { if (signal && signal.aborted) return; full += d; emit({ t: 'delta', text: d }); });
+    cancelled(signal);
     if (out.usage) { usage.inputTokens += out.usage.inputTokens; usage.outputTokens += out.usage.outputTokens; }
     if (!out.toolCalls.length || !allowTools || out.refused) break;
     if (out.toolCalls.length > MAX_TOOL_CALLS - toolsUsed.length) {
@@ -135,19 +140,27 @@ async function chat(adapter, k, body, emit, signal) {
       const e = new Error('The AI requested a tool not available in this mode. Try again.'); e.status = 502; throw e;
     }
     messages.push({ role: 'assistant', content: out.text, toolCalls: out.toolCalls, raw: out.raw });
-    const results = out.toolCalls.map(function (c) {
-      emit(AIContract.progress('tools', Math.min(80, 30 + toolsUsed.length * 10), TOOL_LABELS[c.name] || 'Using a Codely tool'));
-      emit({ t: 'tool', name: c.name, label: TOOL_LABELS[c.name] || 'Using a Codely tool' });
+    const results = [];
+    for (const c of out.toolCalls) {
+      cancelled(signal);
+      send(AIContract.progress('tools', Math.min(80, 30 + toolsUsed.length * 10), TOOL_LABELS[c.name] || 'Using a Codely tool'));
+      send({ t: 'tool', name: c.name, label: TOOL_LABELS[c.name] || 'Using a Codely tool' });
+      cancelled(signal);
       toolsUsed.push(c.name);
-      return { id: c.id, name: c.name, content: Tools.runTool(k, c.name, c.args) };
-    });
+      const content = await Tools.runTool(k, c.name, c.args);
+      cancelled(signal);
+      results.push({ id: c.id, name: c.name, content: content });
+    }
     messages.push({ role: 'tool', results: results });
-    if (out.text && !/\n\s*$/.test(full)) { full += '\n\n'; emit({ t: 'delta', text: '\n\n' }); }
+    cancelled(signal);
+    if (out.text && !/\n\s*$/.test(full)) { full += '\n\n'; send({ t: 'delta', text: '\n\n' }); }
   }
-  emit(AIContract.progress('validating', 90, 'Validating sources and links.'));
+  cancelled(signal);
+  send(AIContract.progress('validating', 90, 'Validating sources and links.'));
   const links = linkedComponents(k, full);
-  emit({ t: 'sources', components: links.valid.map(function (id) { return Tools.card(k.byId[id]); }), invalid: links.invalid });
-  emit(AIContract.progress('complete', 100, 'Answer complete.'));
+  send({ t: 'sources', components: links.valid.map(function (id) { return Tools.card(k.byId[id]); }), invalid: links.invalid });
+  send(AIContract.progress('complete', 100, 'Answer complete.'));
+  cancelled(signal);
   return { text: full, refused: !!(out && out.refused), truncated: !!(out && out.truncated), usage: usage, toolsUsed: toolsUsed, mode: picked.mode.id };
 }
 

@@ -15,7 +15,7 @@
   var PROPERTY_TYPES = ['color', 'length', 'number', 'text', 'select'];
   var str = { type: 'string' }, strArr = { type: 'array', items: { type: 'string' } };
   var codeSchema = { type: 'object', additionalProperties: false, required: ['html', 'css', 'js'], properties: { html: str, css: str, js: str } };
-  var sourceSchema = { type: 'object', additionalProperties: false, properties: { resourceKey: str, componentId: str, variant: str, grounding: str, implementationHash: str, outputHash: str } };
+  var sourceSchema = { type: 'object', additionalProperties: false, properties: { resourceKey: str, componentId: str, variant: str, grounding: str, implementationHash: str, outputHash: str, basis: { type: 'string', enum: ['published-registry', 'deterministic-local', 'generated'] }, components: strArr, resources: strArr } };
   var RESULT_SCHEMA = {
     type: 'object', additionalProperties: false,
     required: ['title', 'summary', 'framework', 'dependencies', 'files', 'code', 'properties', 'install', 'accessibility', 'warnings', 'variants', 'explanation'],
@@ -32,7 +32,7 @@
     }
   };
 
-  function validate(r) {
+  function validate(r, approved) {
     var errors = [];
     function isStr(v, p) { if (typeof v !== 'string') errors.push(p + ' must be a string'); }
     function isArr(v, p) { if (!Array.isArray(v)) { errors.push(p + ' must be an array'); return false; } return true; }
@@ -63,10 +63,28 @@
     function provenance(s, p) {
       if (s == null) return;
       if (!s || typeof s !== 'object' || Array.isArray(s)) { errors.push(p + ' must be an object'); return; }
-      ['resourceKey', 'componentId', 'variant', 'grounding', 'implementationHash', 'outputHash'].forEach(function (k) { if (s[k] != null) isStr(s[k], p + '.' + k); });
+      var allowed = { resourceKey: 1, componentId: 1, variant: 1, grounding: 1, implementationHash: 1, outputHash: 1, basis: 1, components: 1, resources: 1 };
+      Object.keys(s).forEach(function (k) { if (!allowed[k]) errors.push(p + '.' + k + ' is not supported'); });
+      ['resourceKey', 'componentId', 'variant', 'grounding', 'implementationHash', 'outputHash', 'basis'].forEach(function (k) { if (s[k] != null) isStr(s[k], p + '.' + k); });
       if (s.resourceKey && !/^component:[a-z0-9-]{2,120}$/.test(s.resourceKey)) errors.push(p + '.resourceKey is invalid');
       if (s.componentId && !/^[a-z0-9-]{2,120}$/.test(s.componentId)) errors.push(p + '.componentId is invalid');
       if (s.resourceKey && s.componentId && s.resourceKey !== 'component:' + s.componentId) errors.push(p + ' identifies different resources');
+      if (s.basis && ['published-registry', 'deterministic-local', 'generated'].indexOf(s.basis) === -1) errors.push(p + '.basis is invalid');
+      var components = s.components == null ? [] : s.components, resources = s.resources == null ? [] : s.resources;
+      if (s.components != null && isArr(components, p + '.components')) components.forEach(function (id, i) { isStr(id, p + '.components[' + i + ']'); if (typeof id === 'string' && !/^[a-z0-9-]{2,120}$/.test(id)) errors.push(p + '.components[' + i + '] is invalid'); });
+      if (s.resources != null && isArr(resources, p + '.resources')) resources.forEach(function (key, i) { isStr(key, p + '.resources[' + i + ']'); if (typeof key === 'string' && !/^[a-z][a-z0-9-]*:[a-z0-9-]{2,120}$/.test(key)) errors.push(p + '.resources[' + i + '] is invalid'); });
+      var registryClaim = s.basis === 'published-registry' || s.grounding === 'approved-registry-source';
+      if (registryClaim && !s.componentId && !s.resourceKey && !components.length && !resources.length) errors.push(p + ' claims published-registry grounding without any resource identifiers');
+      if (s.grounding === 'approved-registry-source' && (!s.componentId || !s.resourceKey)) errors.push(p + ' approved-registry source requires matching componentId and resourceKey');
+      if (components.length && resources.length) components.forEach(function (id) { if (resources.indexOf('component:' + id) === -1) errors.push(p + ' does not match component ' + id + ' to its resource metadata'); });
+      if (approved && approved.byId) {
+        if (s.componentId && !approved.byId[s.componentId]) errors.push(p + '.componentId is not an approved component');
+        components.forEach(function (id, i) { if (!approved.byId[id]) errors.push(p + '.components[' + i + '] is not an approved component'); });
+      }
+      if (approved && approved.resourceByKey) {
+        if (s.resourceKey && (!approved.resourceByKey[s.resourceKey] || approved.resourceByKey[s.resourceKey].status !== 'published')) errors.push(p + '.resourceKey is not an approved published resource');
+        resources.forEach(function (key, i) { if (!approved.resourceByKey[key] || approved.resourceByKey[key].status !== 'published') errors.push(p + '.resources[' + i + '] is not an approved published resource'); });
+      }
     }
     provenance(r.source, 'source');
     if (isArr(r.variants, 'variants')) r.variants.forEach(function (v, i) { isStr(v && v.title, 'variants[' + i + '].title'); code(v && v.code, 'variants[' + i + '].code'); provenance(v && v.source, 'variants[' + i + '].source'); });
@@ -316,6 +334,9 @@
     function generate(input) {
       var it = interpret(input.prompt);
       var terms = String(input.prompt || '');
+      var anchored = input.componentId && reg && reg.byId[input.componentId];
+      if (input.componentId && !anchored) throw new Error('The selected approved resource is no longer available.');
+      if (anchored && input.framework && anchored.frameworks.indexOf(input.framework) === -1) throw new Error('The selected resource is not available for ' + input.framework + '.');
       if (!it.group && reg && R.query(reg, { q: terms }).length === 0) {
         var r0 = emptyResult('Need a bit more detail');
         r0.summary = 'Tell me what kind of component you want, for example "a pricing table with three plans" or "a glowing blue button".';
@@ -325,12 +346,14 @@
       var pool = R.query(reg, { group: it.group || '', q: '' });
       var scored = R.query(reg, { group: it.group || '', q: terms.replace(/\b(a|an|the|with|and|for|make|me|create|build|generate|component|please|that|in|of|style|styled)\b/gi, ' ') });
       var picks = (scored.length ? scored : pool).slice(0, 3);
+      if (anchored) picks = [anchored].concat(picks.filter(function (rec) { return rec.id !== anchored.id; })).slice(0, 3);
       if (!picks.length) picks = pool.slice(0, 3);
       if (!picks.length) { var r1 = emptyResult('Nothing matched'); r1.summary = 'No library component matches that yet. Try another wording.'; r1.warnings = ['needs-input']; return r1; }
       var shape = it.sharp ? 'sharp' : it.rounded ? 'round' : null;
       var made = picks.map(function (rec) { var c = recolor(fromRec(rec), it.color); if (shape) c = radiusShift(c, shape); return { rec: rec, code: c }; });
       var res = asResult(made[0].rec.name + (it.color ? ' (custom colour)' : ''), made[0].rec, made[0].code, { summary: 'Demo mode picked "' + made[0].rec.name + '" from the library as the closest match' + (it.color ? ', recoloured to ' + it.color : '') + (shape ? ', with ' + (shape === 'sharp' ? 'sharper' : 'rounder') + ' corners' : '') + '.' });
       res.framework = it.framework;
+      if (res.properties.length && it.color) res.properties[0].value = it.color;
       res.variants = made.slice(1).map(function (m) { return { title: m.rec.name, code: m.code, source: provenance(m.rec, 'default') }; });
       res.warnings.push('Demo mode: assembled from Codely library components, not written by an AI model.');
       if (it.framework !== 'html' && C) { var conv = C.build(it.framework === 'tailwind' ? 'react' : it.framework, { name: made[0].rec.name, html: made[0].code.html, css: made[0].code.css, js: made[0].code.js }); res.files = conv.files; res.install = [conv.install]; res.dependencies = conv.dependencies; if (it.framework === 'tailwind') res.warnings.push('Tailwind output is only available for components that ship a Tailwind version; this one is shown as React.'); }

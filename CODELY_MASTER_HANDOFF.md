@@ -1,0 +1,34 @@
+# Codely master integration candidate handoff
+
+Date: 2026-12-12
+
+## Candidate
+
+- Repository: `krstnkye/codelyuilibrary`
+- Branch: `codex/codely-master-recovery`
+- Base: `57a988776a9027488a6d2b6a6ab907df1c02c542`
+- Candidate commit: recorded in `Codely_Master_Manifest.json` after packaging
+- `main` is unchanged.
+
+## Included
+
+- Agent 01's verified backend/security/AI/persistence/compiler/resource/export implementation through `08a264d`.
+- Agent 02's explicit Creator account-copy frontend and focused browser coverage through `01ffb33`.
+- Agent 03's unique two-account isolation/conflict test and verified Batch 2 records from accessible checkpoint `b3d2780`.
+- Acceptance corrections at `c40ebf1`: no tool event/dispatch after late cancellation and strict approved-registry provenance validation.
+- Recovered Agent 03 acceptance sources and historical reports at `ae74a9a`; the independent contracts/HTTP suite now passes 29/29.
+- Agent 02's final browser acceptance, dark-theme contrast and animation-timeline commits (`f7e7cf0`, `e00be80`, `dc84b86`) are integrated and preserve the original independent requirements.
+- All five requested Claude Code commits remain ancestors of the candidate.
+- All 30 ChatGPT Batch 2 entries are classified in `CODELY_RECONCILIATION_MATRIX.md`; no cumulative patch was applied wholesale.
+
+## Validation
+
+See `CODELY_VALIDATION_REPORT.md`. Fresh validation passed lint, repository checks, 123 automated tests, the recovered 29/29 contracts/HTTP suite, the adapted 19/19 Agent 03 browser suite and the complete maintained browser suite.
+
+## Integration rule
+
+Do not merge the legacy `krstnkye/culibrary` history. The founder authorized publication only of the separate `codex/codely-master-recovery` branch to `krstnkye/codelyuilibrary`; `main` remains unchanged.
+
+## Continuation
+
+The next backend work is durable AI usage accounting only after storage, reset and subscription policy are approved. The next frontend work is resource-backed Creator blocks and truthful Agent Pack review/download. Do not start another milestone before founder testing and candidate review.

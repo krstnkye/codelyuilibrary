@@ -125,6 +125,22 @@ test('AI structured results reject unsafe paths and invalid customization types 
   const valid = result(); valid.files = [{ path: 'src/components/Card.jsx', content: 'export default function Card(){}' }]; valid.properties = [{ label: 'Accent', selector: '.x', property: 'accent', type: 'color', value: '#B9F36B' }];
   assert.equal(AI.validate(valid).ok, true, AI.validate(valid).errors.join('; '));
 });
+
+test('AI registry provenance must identify approved matching resources', function () {
+  const id = reg.list[0].id, key = 'component:' + id;
+  const approved = { byId: {}, resourceByKey: {} };
+  approved.byId[id] = reg.list[0]; approved.resourceByKey[key] = { key: key, status: 'published' };
+  const empty = AI.emptyResult('Empty claim'); empty.source = { basis: 'published-registry', components: [], resources: [] };
+  assert.equal(AI.validate(empty, approved).ok, false, 'empty published-registry provenance is rejected');
+  const unknown = AI.emptyResult('Unknown claim'); unknown.source = { basis: 'published-registry', components: ['missing-component'], resources: ['component:missing-component'] };
+  assert.equal(AI.validate(unknown, approved).ok, false, 'unknown published-registry provenance is rejected');
+  const mismatch = AI.emptyResult('Mismatched claim'); mismatch.source = { basis: 'published-registry', components: [id], resources: ['component:missing-component'] };
+  assert.equal(AI.validate(mismatch, approved).ok, false, 'mismatched registry metadata is rejected');
+  const valid = AI.emptyResult('Approved claim'); valid.source = { basis: 'published-registry', components: [id], resources: [key] };
+  assert.equal(AI.validate(valid, approved).ok, true, AI.validate(valid, approved).errors.join('; '));
+  const local = AI.emptyResult('Local result'); local.source = { basis: 'deterministic-local', components: [], resources: [] };
+  assert.equal(AI.validate(local, approved).ok, true, 'non-registry deterministic provenance remains valid');
+});
 test('sandbox: preview documents are isolated', function () {
   assert.equal(Sandbox.SANDBOX, 'allow-scripts', 'no allow-same-origin');
   const d = Sandbox.buildDoc({ html: '<p>x</p>', css: '</style><script>alert(1)</script>', js: 'var a="</script><b>";' });

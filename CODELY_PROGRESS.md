@@ -2,12 +2,13 @@
 
 This is the live multi-agent checkpoint. Historical expansion results remain in `docs/SESSION_PROGRESS.md`; AI detail remains in `docs/AI_AGENT_PLAN.md`; platform-core detail remains in `docs/PLATFORM_CORE_CHECKPOINT.md`.
 
-Updated: 2026-12-11
+Updated: 2026-12-12
 
 ## Git state
 
-- `origin/main`: `e561208` — GitHub pull request #1 merged the complete Agent 01 stabilization implementation without content changes.
-- Authorized integration commit `e92820f` adds Agent 02 frontend work through `8259991`; local `main` also includes Agent 01's documentation-only recovery checkpoint through `f8fe529`.
+- `origin/main`: `57a9887` — current combined Agent 01 and Agent 02 integration baseline.
+- Agent 02 consolidated frontend worktree: `codex/agent02-consolidated-frontend` / `7df56f5`, based exactly on `57a9887` and not merged to main.
+- Agent 01 contract checkpoint: `origin/codex/agent01-ai-stabilization` / `d7561a8`; Agent 03 QA reconciliation: `origin/codex/agent03-reconciliation` / `b3d2780`.
 - The combined implementation tree passed lint, 118 automated tests, repository integrity checks and the complete authenticated browser suite before the final documentation-only recovery merge.
 - `origin/codex/codely-client-foundations`: `12b1692` — validated Milestone 5 client workspace foundation; documentation follows in the next checkpoint commit.
 - `origin/codex/codely-platform-core`: `ee21b71` — runtime/Factory reconciliation checkpoint.
@@ -46,10 +47,20 @@ Updated: 2026-12-11
 | Authorized Agent 01 + Agent 02 integration | `main` / `e92820f` | Combined systems and frontend checkpoints; reconciled coordination records without application-code conflict | Lint 225/809; 118/118 tests; repository check; complete authenticated browser suite |
 | Agent 01 GitHub integration | `main` / `e561208` | PR #1 integrates the complete stabilization and intelligent handoff batch; branch and main trees are content-identical | Git graph and zero-diff comparison verified after fetch |
 | Agent 01 recovery freeze | `codex/agent01-ai-stabilization` / `cc0f0f7` through `f8fe529` | Records main integration, complete verification evidence and exact continuation point; application code unchanged | Documentation diff inspected during authorized integration |
+| Agent 01 combined backend readiness | `codex/agent01-ai-stabilization` from combined `57a9887` | Inspected Agent 03's 30-entry reconciliation, verified no backend production replacement is required, and published exact frontend/API contracts without changing validated services | Fresh lint 225/809, 118/118 tests, repository check 809/57/949/42, and complete browser suite with no console errors on the combined baseline |
+| Agent 03 acceptance follow-up | Agent 01 branch after `d7561a8` | Corrected late AI cancellation and post-write account-change reporting; classified all ten reported requirements against the newer backend without claiming the unavailable `70e497f` package was inspected | Lint 226/809, 120/120 tests, repository check 809/57/949/42, and complete authenticated browser suite with no console errors |
+| Agent 01 final backend checkpoint | `codex/agent01-ai-stabilization` after `f7c0a3a` | Regression review found no further high-priority defect; added executable validation evidence and exact Agent 03 consolidation instructions | Final focused backend suite 56/56; existing 120/120, lint, repository and browser evidence retained |
+| Agent 02 explicit account-copy integration | `codex/agent02-consolidated-frontend` / `7df56f5` | Creator opt-in create/save, optimistic revision conflict, additive local-backup reload and duplicate-to-new-private-project against the verified transport | 118/118 tests; complete authenticated browser suite; two signed-in contexts; three themes; 360px; no unexpected console errors |
+| Agent 03 Batch 2 reconciliation | `origin/codex/agent03-reconciliation` / `b3d2780` | Thirty-entry semantic review, coordination correction and focused two-account server acceptance; no production runtime changed | Agent 03 reports lint, check, 119/119 tests and complete browser suite |
+| Master recovery Agent 01 + Agent 02 | `codex/codely-master-recovery` / `b588571` | Integrated verified backend and explicit Creator account-copy UX; reconciled shared records manually | 120/120 tests after merge |
+| Selective Agent 03 QA integration | `codex/codely-master-recovery` / `629a4d9` | Added current-contract two-account acceptance and preserved verified Batch 2 evidence without merging the older branch | Server suite 8/8; combined suite 121/121 |
+| Master candidate validation | `codex/codely-master-recovery` | Validated resource integrity, backend safeguards, Creator sync, compiler, Quality Engine, Agent Pack and browser workflows | Lint 236/809; check 809/57/949/42; focused 65/65; complete browser suite; no console errors |
+| Recovered Agent 03 independent QA | `codex/codely-master-recovery` after `f0bbba0` | Integrated the four recovered executable QA files plus eight immutable historical reports without changing production or Agent 02 frontend code | Recovered contracts/HTTP suite 29/29; all 12 archive file hashes match `RECOVERY_MANIFEST.json`; historical browser harness ran 1/11 because its selectors and expected UI contracts predate the integrated Agent 02 frontend |
+| Final Agent 02 browser acceptance integration | `codex/codely-master-recovery` after `fbc6032` | Explicit approved-resource selection, animated preview, customization/export parity, variant attribution, Creator compiler/Quality export review, account-state UX and dark-theme contrast | 123/123 automated; 29/29 contracts/HTTP; 19/19 adapted Agent 03 browser; maintained browser suite; lint/check with zero errors |
 
 ## Current blockers and decisions
 
-- Agent 03's reported branch/commit and transfer package are unavailable in local or fetched remote refs; semantic reconciliation remains blocked until supplied.
+- Agent 03's original Git commit `6770902c` is not available from the remote, but its recovered four-file QA suite and eight historical reports are integrated from the founder-supplied archive. The independent contracts/HTTP gate passes 29/29, and Agent 02's compatible adaptation of its browser requirements passes 19/19.
 - Milestone 5 client/agency product UI remains unimplemented, but authorization, persistence and handoff contracts are available in `docs/CLIENT_WORKSPACE_CONTRACTS.md`.
 - Generated runtime data is synchronized at 809 recipe records and 57 chunks, but `index.html` still loads recipes eagerly. Do not claim incremental startup.
 - Live-model AI evaluation still needs a configured provider key; demo results remain labelled. AI allowance counters reset on process restart and are not production billing infrastructure.
@@ -58,7 +69,7 @@ Updated: 2026-12-11
 
 ## Next coordinated batch
 
-1. Reconcile Agent 03 source semantically when supplied; never replace this combined tree wholesale.
-2. Implement explicit local-to-account sync/conflict UX against `core/project-sync.js` without changing local-first recovery.
-3. Connect approved Smart Blocks, Quality findings and canonical compiler exports to Creator; then expose Agent Pack review only for eligible standalone projects.
+1. Agent 03 integrates Agent 02's current branch/package and retains its additional server acceptance test; never replace this combined tree wholesale.
+2. Connect approved Smart Blocks, Quality findings and canonical compiler exports to Creator; then expose Agent Pack review only for eligible standalone projects.
+3. Integrate the complete AI-3 presentation contract in Studio with real progress, usage, provenance, validation and recoverable failure states.
 4. Build the private client workspace and Brand Vault UI against `docs/CLIENT_WORKSPACE_CONTRACTS.md`, including revoked-link and two-account browser journeys.
