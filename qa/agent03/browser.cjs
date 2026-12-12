@@ -222,6 +222,13 @@ function unzip(buffer) {
     await check('AI-2 animated request produces actual motion source', [generated], async function () {
       const result = await alice.evaluate(function () { return CX.store.aiHistory()[0].result; });
       assert.match(result.code.css + result.code.js, /@keyframes|animation\s*:|requestAnimationFrame/);
+      const frame = alice.frames().find(function (candidate) { return candidate !== alice.mainFrame() && candidate.url() === 'about:srcdoc'; });
+      assert.ok(frame, 'isolated preview frame is missing');
+      await frame.waitForFunction(function () { return document.getAnimations().some(function (animation) { return animation.playState === 'running'; }); });
+      const before = await frame.evaluate(function () { var animation = document.getAnimations().find(function (item) { return item.playState === 'running'; }); return animation && animation.currentTime; });
+      await alice.waitForTimeout(120);
+      const after = await frame.evaluate(function () { var animation = document.getAnimations().find(function (item) { return item.playState === 'running'; }); return animation && animation.currentTime; });
+      assert.ok(typeof before === 'number' && typeof after === 'number' && after > before, 'preview animation timeline did not advance');
     });
 
     let preview = '';
