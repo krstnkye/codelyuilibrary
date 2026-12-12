@@ -1,6 +1,12 @@
 # Codely multi-agent handoff
 
-Updated: 2026-12-11
+Updated: 2026-12-12
+
+## Final master recovery checkpoint
+
+The authorized `codex/codely-master-recovery` branch combines Agent 01 through `08a264d`, Agent 02 through `01ffb33`, selective Agent 03 reconciliation from `b3d2780`, the critical cancellation/provenance fixes at `c40ebf1`, and the founder-recovered Agent 03 QA files at `ae74a9a`. Current validation is 122/122 automated tests, 29/29 recovered contracts/HTTP checks, repository checks with zero errors, and the complete maintained browser suite. The historical Agent 03 browser harness is preserved unchanged and currently runs 1/11; it needs Agent 02 selector/contract adaptation and does not supersede current production behavior.
+
+`main` is unchanged. Publish and review only the separate master recovery branch until the founder authorizes a merge.
 
 ## Current Agent 01 stabilization checkpoint
 

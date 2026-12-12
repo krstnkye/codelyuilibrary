@@ -9,6 +9,7 @@ Sources inspected:
 - Agent 01: `08a264d65a8f67f984ad761098f1ebf15a1b17a1`
 - Agent 02: `01ffb331b6c372bf5f47fa1d1e4fef48e4421ead`
 - Accessible Agent 03: `b3d2780bf1bd8cbe63202c0959582b7629905731`
+- Recovered Agent 03 QA package: SHA-256 `4bbcb909a11182f09df8501abc295e0be36b034884c5762ee3c6d4aa9381d793`; all 12 supplied file hashes verified against `RECOVERY_MANIFEST.json`
 - ChatGPT Batch 2 archive SHA-256: `98a06b5c013991b491abf3ec1e889462271027a1a38d6751a36e951ca0e3bc6d`
 - ChatGPT Batch 2 patch SHA-256: `0a4b95e00dba240324b09b9cc381ba11e09ea1a50a0c2535313399b9b5c38a4e`
 
@@ -57,8 +58,10 @@ The current file hashes were compared with all 30 manifest `after_sha256` values
 - Conflicting: 0
 - Blocked: 0
 
-## Unavailable source
+## Agent 03 recovery status
 
 Agent 03 checkpoints `70e497f`, `b2c553e` and `0526c45` and their Cloud archives remain unavailable. Their reported contents are not represented as inspected or integrated.
 
-Agent 03 QA checkpoint `82e720a2b4e804afbbbe454f478c2d48feb1f7f6` is also absent from the authoritative remote and shared worktrees. Its four `qa/agent03` files therefore remain blocked on source transfer; the two reported production failures were independently reproduced as deterministic unit cases and corrected without weakening the reported acceptance requirements.
+Agent 03's reported QA Git commit `6770902c03d48eaa027b04da2457ab20df3f5585` remains absent from the authoritative remote and accessible Git object databases. Its four essential QA files and eight historical reports were recovered from the founder-supplied archive and integrated semantically at `ae74a9a`; the independent contracts/HTTP suite passes 29/29. The archive explicitly records that its patch was reconstructed from pasted source, so it is evidence-equivalent at the file level, not a recovered original Git commit.
+
+The recovered `qa/agent03/browser.cjs` is preserved unchanged. It ran 1/11 against the current master because its Creator and AI Studio selectors/contracts predate Agent 02's integrated frontend. The maintained browser suite passes. No current Agent 02 remote branch contains an adapted Agent 03 harness.

@@ -11,17 +11,18 @@ Branch: `codex/codely-master-recovery`
 - Agent 02 frontend: `01ffb331b6c372bf5f47fa1d1e4fef48e4421ead`
 - Selective Agent 03 QA: current-contract two-account server acceptance, coordination instruction and verified reconciliation records from `b3d2780bf1bd8cbe63202c0959582b7629905731`
 - Critical acceptance corrections: late-cancellation dispatch and registry-provenance validation at `c40ebf199bbfd3b54d11e61c680386dce0879976`
+- Recovered Agent 03 QA: four executable files and eight historical reports from `Codely_Agent03_Full_QA_Recovery.zip`, integrated at `ae74a9a435498c5807bd29dc29361f49222a0647`
 
 ## Fresh commands and results
 
 | Command | Result |
 |---|---|
-| `npm run lint` | Passed: 239 files and 809 recipes |
+| `npm run lint` | Passed: 250 files and 809 recipes |
 | `npm run check` | Passed: 809 components, 57 chunks, 949 approved resources, 42 prompts; 0 registry errors |
 | `npm test` | Passed: 122/122 |
-| Focused cancellation/provenance/provider suites | Passed: 38/38 |
-| `node --test tests/server.test.js` | Passed: 8/8 including two-account isolation and revision conflict |
+| `node --test qa/agent03/contracts.cjs qa/agent03/http.cjs` | Passed: 29/29, including the original late-cancellation and claimed-provenance assertions |
 | `npm run e2e` with existing Playwright and Chrome | Passed: complete authenticated suite; no console errors |
+| `node qa/agent03/browser.cjs` | Historical harness executed: 1/11 passed; ten failures are recorded as selector/contract migration or unimplemented-product findings, not hidden or skipped |
 
 ## Validated boundaries
 
@@ -47,7 +48,8 @@ Branch: `codex/codely-master-recovery`
 - Creator kit blocks still use `resourceId: null`, so production Agent Pack download UI remains blocked.
 - Complete-project WordPress, GoHighLevel, Systeme.io and other external platform adapters are not verified.
 - Hosted forms/leads require an approved privacy, retention, spam and persistence policy.
-- Agent 03 QA checkpoint `82e720a` and `qa/agent03/{contracts,http,browser,README}` are not present in the remote, the shared Agent 03 worktree or accessible handoffs, so its reported 29-check HTTP suite could not be migrated or rerun. The accessible Agent 03 checkpoint remains `b3d2780`.
+- Agent 03's original Git object `6770902c` is not available from the official remote, but the founder-supplied recovery archive passed all 12 manifest hash checks and its four executable QA files are integrated.
+- The recovered browser harness predates Agent 02's current selectors and also expects an explicit compatible-resource selector, motion-producing demo result, customization/export parity, network-denial instrumentation and variant-attribution behavior that are not all implemented. It remains a preserved acceptance target; `npm run e2e` is the maintained passing browser baseline.
 - Agent 03 checkpoints `70e497f`, `b2c553e` and `0526c45` remain unavailable and were not inferred.
 
 No test was weakened, deleted or skipped to obtain these results.

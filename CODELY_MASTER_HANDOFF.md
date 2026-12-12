@@ -16,18 +16,19 @@ Date: 2026-12-12
 - Agent 02's explicit Creator account-copy frontend and focused browser coverage through `01ffb33`.
 - Agent 03's unique two-account isolation/conflict test and verified Batch 2 records from accessible checkpoint `b3d2780`.
 - Acceptance corrections at `c40ebf1`: no tool event/dispatch after late cancellation and strict approved-registry provenance validation.
+- Recovered Agent 03 acceptance sources and historical reports at `ae74a9a`; the independent contracts/HTTP suite now passes 29/29.
 - All five requested Claude Code commits remain ancestors of the candidate.
 - All 30 ChatGPT Batch 2 entries are classified in `CODELY_RECONCILIATION_MATRIX.md`; no cumulative patch was applied wholesale.
 
 ## Validation
 
-See `CODELY_VALIDATION_REPORT.md`. Fresh validation passed lint, repository checks, 122 automated tests, 38 focused cancellation/provenance/provider tests, 8 server tests and the complete browser suite.
+See `CODELY_VALIDATION_REPORT.md`. Fresh validation passed lint, repository checks, 122 automated tests, the recovered 29/29 contracts/HTTP suite and the complete maintained browser suite.
 
-Agent 03's `agent03/active-qa` commit `82e720a` is not available from the remote or shared worktrees. Do not claim its 29-check HTTP suite is integrated until the exact four `qa/agent03` files are transferred and verified.
+The recovered historical Agent 03 browser harness ran 1/11 unchanged. Treat its ten failures as explicit migration/product requirements, not current maintained-suite regressions. Agent 02's current remote branch has no adapted replacement.
 
 ## Integration rule
 
-Do not merge the legacy `krstnkye/culibrary` history. Publish this candidate only as a separate branch to `krstnkye/codelyuilibrary`, review its diff against `origin/main`, then obtain founder approval before updating `main`.
+Do not merge the legacy `krstnkye/culibrary` history. The founder authorized publication only of the separate `codex/codely-master-recovery` branch to `krstnkye/codelyuilibrary`; `main` remains unchanged.
 
 ## Continuation
 

@@ -24,7 +24,7 @@ These credentials are local synthetic test data only and must not be reused in p
 From PowerShell:
 
 ```powershell
-cd "C:\Users\kianj\Downloads\CODELY_MASTER_a6a10b6\CODELY_MASTER_SOURCE"
+cd "C:\Users\kianj\OneDrive\Documents\ChatGPT\CODELY_MASTER"
 $env:CODELY_DATA_DIR = "C:\Users\kianj\.codex\test-data\codely-founder-baseline-02-50fc008"
 npm start
 ```
