@@ -334,6 +334,9 @@
     function generate(input) {
       var it = interpret(input.prompt);
       var terms = String(input.prompt || '');
+      var anchored = input.componentId && reg && reg.byId[input.componentId];
+      if (input.componentId && !anchored) throw new Error('The selected approved resource is no longer available.');
+      if (anchored && input.framework && anchored.frameworks.indexOf(input.framework) === -1) throw new Error('The selected resource is not available for ' + input.framework + '.');
       if (!it.group && reg && R.query(reg, { q: terms }).length === 0) {
         var r0 = emptyResult('Need a bit more detail');
         r0.summary = 'Tell me what kind of component you want, for example "a pricing table with three plans" or "a glowing blue button".';
@@ -343,12 +346,14 @@
       var pool = R.query(reg, { group: it.group || '', q: '' });
       var scored = R.query(reg, { group: it.group || '', q: terms.replace(/\b(a|an|the|with|and|for|make|me|create|build|generate|component|please|that|in|of|style|styled)\b/gi, ' ') });
       var picks = (scored.length ? scored : pool).slice(0, 3);
+      if (anchored) picks = [anchored].concat(picks.filter(function (rec) { return rec.id !== anchored.id; })).slice(0, 3);
       if (!picks.length) picks = pool.slice(0, 3);
       if (!picks.length) { var r1 = emptyResult('Nothing matched'); r1.summary = 'No library component matches that yet. Try another wording.'; r1.warnings = ['needs-input']; return r1; }
       var shape = it.sharp ? 'sharp' : it.rounded ? 'round' : null;
       var made = picks.map(function (rec) { var c = recolor(fromRec(rec), it.color); if (shape) c = radiusShift(c, shape); return { rec: rec, code: c }; });
       var res = asResult(made[0].rec.name + (it.color ? ' (custom colour)' : ''), made[0].rec, made[0].code, { summary: 'Demo mode picked "' + made[0].rec.name + '" from the library as the closest match' + (it.color ? ', recoloured to ' + it.color : '') + (shape ? ', with ' + (shape === 'sharp' ? 'sharper' : 'rounder') + ' corners' : '') + '.' });
       res.framework = it.framework;
+      if (res.properties.length && it.color) res.properties[0].value = it.color;
       res.variants = made.slice(1).map(function (m) { return { title: m.rec.name, code: m.code, source: provenance(m.rec, 'default') }; });
       res.warnings.push('Demo mode: assembled from Codely library components, not written by an AI model.');
       if (it.framework !== 'html' && C) { var conv = C.build(it.framework === 'tailwind' ? 'react' : it.framework, { name: made[0].rec.name, html: made[0].code.html, css: made[0].code.css, js: made[0].code.js }); res.files = conv.files; res.install = [conv.install]; res.dependencies = conv.dependencies; if (it.framework === 'tailwind') res.warnings.push('Tailwind output is only available for components that ship a Tailwind version; this one is shown as React.'); }

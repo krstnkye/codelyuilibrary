@@ -2,7 +2,7 @@
    Consumes the canonical project contract and existing local workspace adapter. */
 (function () {
   'use strict';
-  var CX = window.CX, V = CX.views, U = CX.util, Project = window.CodelyProject, Sync = window.CodelyProjectSync, Creator = window.CodelyCreator, Kits = window.CodelyCreativeKits;
+  var CX = window.CX, V = CX.views, U = CX.util, Project = window.CodelyProject, Sync = window.CodelyProjectSync, Creator = window.CodelyCreator, Kits = window.CodelyCreativeKits, Compiler = window.CodelyProjectCompiler, Quality = window.CodelyQuality;
   var STORE_KEY = 'creativeProjects', RECOVERY_KEY = 'creativeRecoveries', states = {};
 
   function read() { var value = CX.store.setting(STORE_KEY); return Array.isArray(value) ? value : []; }
@@ -39,10 +39,16 @@
     if (stored.revisions.length > 30) stored.revisions.length = 30;
     stored.project = Project.normalize(state.draft); stored.updatedAt = new Date().toISOString(); write(records); clearRecovery(record.id); state.dirty = false; state.recovered = false; return stored;
   }
-  function saveSyncLink(id, link) {
+  function saveSyncLink(id, link, accountId) {
     var records = read(), stored = records.filter(function (item) { return item.id === id; })[0];
     if (!stored) throw new Error('This local project is no longer available.');
-    stored.sync = Sync.metadata(link); write(records); return stored;
+    stored.sync = Sync.metadata(link); if (accountId) stored.syncOwnerId = accountId; delete stored.syncPending; write(records); return stored;
+  }
+  function setSyncPending(id, pending) {
+    var records = read(), stored = records.filter(function (item) { return item.id === id; })[0];
+    if (!stored) return null;
+    if (pending) stored.syncPending = { at: new Date().toISOString(), operation: pending }; else delete stored.syncPending;
+    write(records); return stored;
   }
   function adoptAccountProject(record, state, result) {
     var records = read(), stored = records.filter(function (item) { return item.id === record.id; })[0], now = new Date().toISOString();
@@ -53,7 +59,7 @@
     stored.revisions = Array.isArray(stored.revisions) ? stored.revisions : [];
     stored.revisions.unshift({ at: stored.updatedAt, label: 'Before account reload', project: copy(stored.project) });
     if (stored.revisions.length > 30) stored.revisions.length = 30;
-    stored.project = Project.normalize(result.project); stored.sync = Sync.metadata(result.link); stored.updatedAt = now;
+    stored.project = Project.normalize(result.project); stored.sync = Sync.metadata(result.link); if (result.accountId) stored.syncOwnerId = result.accountId; delete stored.syncPending; stored.updatedAt = now;
     write(records); clearRecovery(record.id); delete states[record.id]; return stored;
   }
   function conflictDialog(client, record, state, root) {
@@ -62,11 +68,11 @@
     CX.dialog({ title: 'Newer account copy found', body: body, dismissable: false, actions: [
       { label: 'Keep editing locally' },
       { label: 'Reload account copy', fn: function () {
-        client.get(record.sync).then(function (result) { record = adoptAccountProject(record, state, result); CX.notify('Account copy reloaded; local draft kept as a backup'); renderEditor(root, record); }).catch(function (error) { CX.notify(error.message || 'The account copy could not be reloaded.', 'error'); });
+        client.get(record.sync).then(function (result) { result.accountId = client.accountId; record = adoptAccountProject(record, state, result); CX.notify('Account copy reloaded; local draft kept as a backup'); renderEditor(root, record); }).catch(function (error) { CX.notify(error.message || 'The account copy could not be reloaded.', 'error'); });
       } },
       { label: 'Duplicate my local draft', kind: 'pri', fn: function () {
         var name = (state.draft.name.slice(0, Math.max(1, Project.LIMITS.name - 5)) + ' copy').slice(0, Project.LIMITS.name);
-        client.duplicateDraft(state.draft, name).then(function (result) { var duplicate = saveNew(result.project); duplicate = saveSyncLink(duplicate.id, result.link); CX.notify('Local draft duplicated as a new account project'); location.hash = '#creator/' + duplicate.id; }).catch(function (error) { CX.notify(error.message || 'The draft could not be duplicated.', 'error'); });
+        client.duplicateDraft(state.draft, name).then(function (result) { var duplicate = saveNew(result.project); duplicate = saveSyncLink(duplicate.id, result.link, client.accountId); CX.notify('Local draft duplicated as a new account project'); location.hash = '#creator/' + duplicate.id; }).catch(function (error) { CX.notify(error.message || 'The draft could not be duplicated.', 'error'); });
       } }
     ] });
   }
@@ -74,7 +80,7 @@
     return fetch('/api/auth/session', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } }).then(function (response) {
       return response.json().catch(function () { return null; }).then(function (value) {
         if (!response.ok || !value || !value.user || !value.user.id) throw new Error(value && value.error || 'Sign in before creating an account copy.');
-        return Sync.createClient({ accountId: value.user.id });
+        var client = Sync.createClient({ accountId: value.user.id }); client.accountId = value.user.id; return client;
       });
     });
   }
@@ -86,11 +92,24 @@
     var selected = null, filter = 'all';
     function draw() {
       var visible = Kits.all.filter(function (kit) { return filter === 'all' || kit.projectType === filter; });
-      root.innerHTML = '<main class="cx-page cr-create"><div class="cr-create-head"><div><h1>What are you creating?</h1><p>Choose a complete kit, add the essentials, and edit a working preview immediately. No AI key required.</p></div><div class="cr-type-filter" role="group" aria-label="Project type"><button class="btn sm' + (filter === 'all' ? ' pri' : '') + '" data-filter="all">All kits</button><button class="btn sm' + (filter === 'website' ? ' pri' : '') + '" data-filter="website">Websites</button><button class="btn sm' + (filter === 'funnel' ? ' pri' : '') + '" data-filter="funnel">Funnels</button></div></div>' +
+      root.innerHTML = '<main class="cx-page cr-create"><div class="cr-create-head"><div><h1>What are you creating?</h1><p>Choose a complete kit, add the essentials, and edit a working preview immediately. No AI key required.</p><button class="btn sm" type="button" data-account-projects>' + CX.icon('cloud') + 'Open account project</button></div><div class="cr-type-filter" role="group" aria-label="Project type"><button class="btn sm' + (filter === 'all' ? ' pri' : '') + '" data-filter="all">All kits</button><button class="btn sm' + (filter === 'website' ? ' pri' : '') + '" data-filter="website">Websites</button><button class="btn sm' + (filter === 'funnel' ? ' pri' : '') + '" data-filter="funnel">Funnels</button></div></div>' +
         '<div class="cr-kits">' + visible.map(function (kit) { return '<article class="cr-kit' + (selected && selected.id === kit.id ? ' selected' : '') + '" data-creative-kit="' + U.esc(kit.id) + '"><div class="cr-kit-visual" style="--kit-accent:' + U.esc(kit.accent) + ';--kit-surface:' + U.esc(kit.surface) + '"><span>' + U.esc(kit.preview) + '</span><i></i><b>' + U.esc(kit.pages.length) + ' connected pages</b></div><div class="cr-kit-copy"><div><small>' + U.esc(kit.category) + ' · ' + U.esc(kit.projectType) + '</small><h2>' + U.esc(kit.name) + '</h2><p>' + U.esc(kit.summary) + '</p></div><div class="cr-kit-foot"><span>' + U.esc(kit.artDirection) + '</span><button class="btn pri sm" type="button" data-choose-kit>Use this kit</button></div></div></article>'; }).join('') + '</div>' +
         (selected ? '<section class="cr-setup" aria-labelledby="cr-setup-title"><div><h2 id="cr-setup-title">Make ' + U.esc(selected.name) + ' yours</h2><p>Three useful details are enough. Everything stays editable in the workspace.</p><ul><li>Canonical project configuration</li><li>Local save and revision history</li><li>Real configuration and design exports</li></ul></div><form data-setup-form><label>Project name<input class="cx-input" id="cr-project-name" maxlength="80" value="' + U.esc(selected.name + ' project') + '" required></label><label>Business or creator name<input class="cx-input" id="cr-business" maxlength="80" value="Your studio" required></label><label>Primary objective<textarea class="cx-input" id="cr-objective" rows="3" maxlength="400">Help the right people understand the work and take a clear next step.</textarea></label><p class="cx-hint" data-create-error role="alert"></p><button class="btn pri" type="submit" data-create-project>Open editable preview</button></form></section>' : '') + '</main>';
       U.$$('[data-filter]', root).forEach(function (button) { button.onclick = function () { filter = button.getAttribute('data-filter'); selected = null; draw(); }; });
       U.$$('[data-choose-kit]', root).forEach(function (button) { button.onclick = function () { selected = Kits.byId(button.closest('[data-creative-kit]').getAttribute('data-creative-kit')); draw(); setTimeout(function () { var setup = U.$('.cr-setup', root); if (setup) setup.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }, 10); }; });
+      U.$('[data-account-projects]', root).onclick = function () {
+        accountClient().then(function (client) { return client.list().then(function (items) {
+          var body = U.el('div', { class: 'cr-history-list' });
+          body.innerHTML = items.length ? items.map(function (item) { return '<div><div><strong>' + U.esc(item.name) + '</strong><small>' + U.esc(item.type || 'project') + ' · revision ' + item.revision + '</small></div><button class="btn sm" type="button" data-open-account="' + U.esc(item.serverId) + '">Open</button></div>'; }).join('') : '<div class="cx-empty"><h3>No account projects yet</h3><p>Create an account copy from a local Creator project first.</p></div>';
+          var dialog = CX.dialog({ title: 'Account projects', body: body, footer: false });
+          U.$$('[data-open-account]', body).forEach(function (button) { button.onclick = function () {
+            var item = items.filter(function (candidate) { return candidate.serverId === button.getAttribute('data-open-account'); })[0];
+            var existing = read().filter(function (record) { return record.sync && record.sync.serverId === item.serverId; })[0];
+            if (existing) { dialog.close(); location.hash = '#creator/' + existing.id; return; }
+            client.get(item).then(function (result) { var record = saveNew(result.project); record = saveSyncLink(record.id, result.link, client.accountId); dialog.close(); location.hash = '#creator/' + record.id; }).catch(function (error) { CX.notify(error.message || 'The account project could not be opened.', 'error'); });
+          }; });
+        }); }).catch(function (error) { CX.notify(error.message || 'Account projects are unavailable.', 'error'); });
+      };
       var form = U.$('[data-setup-form]', root);
       if (form) form.onsubmit = function (event) { event.preventDefault(); try { var project = Creator.createFromKit(selected.id, { name: U.$('#cr-project-name', root).value, businessName: U.$('#cr-business', root).value, objective: U.$('#cr-objective', root).value }); var record = saveNew(project); CX.notify('Project created'); location.hash = '#creator/' + record.id; } catch (error) { U.$('[data-create-error]', root).textContent = error.message; } };
     }
@@ -100,7 +119,7 @@
   function editorShell(state, record, selected) {
     var project = state.draft, p = selected.page, b = selected.block, isFunnel = project.type === 'funnel', dirty = state.dirty ? 'Unsaved changes' : 'Saved locally';
     var flow = isFunnel ? '<div class="cr-flow-wrap"><div class="cr-flow" data-funnel-map aria-label="Funnel flow">' + project.pages.map(function (page, index) { return '<button type="button" data-funnel-step data-open-page="' + U.esc(page.id) + '" class="' + (page.id === p.id ? 'on' : '') + '"><span>' + (index + 1) + '</span>' + U.esc(page.name) + '</button>' + (index < project.pages.length - 1 ? '<i aria-hidden="true">→</i>' : ''); }).join('') + '</div><p class="cr-form-status">' + CX.icon('warn') + '<span><b>Form integration not connected</b> Preview inputs never submit or claim success.</span></p></div>' : '';
-    return '<main class="cr-editor" data-creative-editor><header class="cr-editor-top"><a href="#create" class="btn sm">All kits</a><div class="cr-project-title"><input data-project-name maxlength="80" aria-label="Project name" value="' + U.esc(project.name) + '"><span class="' + (state.dirty ? 'dirty' : '') + '">' + dirty + '</span></div><div class="cr-top-actions"><div class="cx-seg" role="group" aria-label="Editing mode"><button type="button" data-mode="beginner" aria-pressed="' + (state.mode === 'beginner') + '">Beginner</button><button type="button" data-mode="professional" aria-pressed="' + (state.mode === 'professional') + '">Professional</button></div><button class="btn sm" data-undo' + (!state.undo.length ? ' disabled' : '') + '>' + CX.icon('undo') + 'Undo</button><button class="btn sm" data-history>' + CX.icon('history') + 'History</button><button class="btn sm" data-account-sync data-sync-state="' + (record.sync ? 'linked' : 'local') + '"' + (state.syncing ? ' disabled' : '') + '>' + CX.icon('upload') + (state.syncing ? 'Saving account copy…' : record.sync ? 'Save account copy' : 'Create account copy') + '</button><button class="btn sm" data-export>' + CX.icon('download') + 'Export</button><button class="btn pri sm" data-creator-save>' + CX.icon('save') + 'Save</button></div></header>' + (state.recovered ? '<div class="cr-recovery" data-recovery-banner role="status"><span>' + CX.icon('history') + '<b>Unsaved work recovered</b> from this browser.</span><button type="button" class="btn xs" data-discard-recovery>Discard recovered changes</button></div>' : '') + flow +
+    return '<main class="cr-editor" data-creative-editor><header class="cr-editor-top"><a href="#create" class="btn sm">All kits</a><div class="cr-project-title"><input data-project-name maxlength="80" aria-label="Project name" value="' + U.esc(project.name) + '"><span class="' + (state.dirty ? 'dirty' : '') + '">' + dirty + '</span></div><div class="cr-top-actions"><div class="cx-seg" role="group" aria-label="Editing mode"><button type="button" data-mode="beginner" aria-pressed="' + (state.mode === 'beginner') + '">Beginner</button><button type="button" data-mode="professional" aria-pressed="' + (state.mode === 'professional') + '">Professional</button></div><button class="btn sm" data-undo' + (!state.undo.length ? ' disabled' : '') + '>' + CX.icon('undo') + 'Undo</button><button class="btn sm" data-history>' + CX.icon('history') + 'History</button><button class="btn sm" data-account-sync data-sync-state="' + (record.sync ? 'linked' : 'local') + '"' + (record.syncPending ? ' data-sync-pending disabled' : state.syncing ? ' disabled' : '') + '>' + CX.icon('upload') + (record.syncPending ? 'Account save needs review' : state.syncing ? 'Saving account copy…' : record.sync ? 'Save account copy' : 'Create account copy') + '</button><button class="btn sm" data-export>' + CX.icon('download') + 'Export</button><button class="btn pri sm" data-creator-save>' + CX.icon('save') + 'Save</button></div></header>' + (state.recovered ? '<div class="cr-recovery" data-recovery-banner role="status"><span>' + CX.icon('history') + '<b>Unsaved work recovered</b> from this browser.</span><button type="button" class="btn xs" data-discard-recovery>Discard recovered changes</button></div>' : '') + (record.syncPending ? '<div class="cr-recovery" data-sync-review role="status"><span>' + CX.icon('warn') + '<b>Account save was not confirmed.</b> Your local draft is safe. Review the account copy before retrying.</span><button type="button" class="btn xs" data-sync-clear>Allow retry</button></div>' : '') + flow +
       '<div class="cr-editor-grid"><aside class="cr-tree" aria-label="Project structure"><div class="cr-panel-head"><strong>Pages</strong><button class="cx-iconbtn" data-add-page aria-label="Add page">' + CX.icon('plus') + '</button></div><div class="cr-page-list">' + project.pages.map(function (page) { return '<button type="button" data-page="' + U.esc(page.id) + '" class="' + (page.id === p.id ? 'on' : '') + '"><span>' + U.esc(page.name) + '</span><small>' + U.esc(page.slug) + '</small></button>'; }).join('') + '</div><div class="cr-page-actions"><button class="btn xs" data-rename-page>Rename</button><button class="btn xs" data-delete-page' + (project.pages.length === 1 ? ' disabled' : '') + '>Delete</button></div><div class="cr-panel-head cr-sections-head"><strong>Sections</strong><span>' + p.blocks.length + '</span></div><div class="cr-section-list">' + p.blocks.map(function (block, index) { return '<button type="button" data-section="' + U.esc(block.id) + '" class="' + (block.id === b.id ? 'on' : '') + '"><span>' + (index + 1) + '</span><b>' + U.esc(block.kind.replace(/-/g, ' ')) + '</b></button>'; }).join('') + '</div><div class="cr-insert"><select class="cx-select" id="cr-insert-kind" aria-label="Section type">' + Object.keys(Creator.blockTypes).map(function (kind) { return '<option value="' + kind + '">' + U.esc(kind.replace(/-/g, ' ')) + '</option>'; }).join('') + '</select><button class="btn sm" data-insert>' + CX.icon('plus') + 'Insert</button></div></aside><section class="cr-canvas"><div class="cr-canvas-head"><div><strong>' + U.esc(p.name) + '</strong><span>Editing <b>' + U.esc(b.kind.replace(/-/g, ' ')) + '</b></span></div><span class="cr-runtime-note">Isolated live preview</span></div><div data-stage></div></section><aside class="cr-inspector" aria-label="Inspector">' + inspector(state, selected) + '</aside></div></main>';
   }
 
@@ -133,14 +152,20 @@
     U.$$('[data-mode]', root).forEach(function (button) { button.onclick = function () { state.mode = button.getAttribute('data-mode'); change(function () { state.draft.settings.creator.mode = state.mode; }); }; });
     U.$('[data-undo]', root).onclick = function () { if (!state.undo.length) return; state.draft = state.undo.pop(); state.dirty = true; state.proposal = null; saveRecovery(state); currentBlock(state); redraw(); };
     var discard = U.$('[data-discard-recovery]', root); if (discard) discard.onclick = function () { clearRecovery(record.id); delete states[record.id]; CX.notify('Recovered changes discarded'); renderEditor(root, record); };
+    var retry = U.$('[data-sync-clear]', root); if (retry) retry.onclick = function () { record = setSyncPending(record.id, null); CX.notify('Review complete. You can retry the account save when ready.', 'info'); redraw(); };
+    if (record.sync && record.syncOwnerId) fetch('/api/auth/session', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } }).then(function (response) { return response.ok ? response.json() : null; }).then(function (session) {
+      if (!root.isConnected || !session || !session.user || session.user.id === record.syncOwnerId) return;
+      var button = U.$('[data-account-sync]', root); if (!button) return;
+      button.disabled = true; button.setAttribute('data-sync-owner-mismatch', ''); button.textContent = 'Account copy belongs to another account';
+    }).catch(function () {});
     U.$('[data-creator-save]', root).onclick = function () { try { record = saveRecord(record, state, 'Creative workspace save'); CX.notify('Project saved locally'); CX.mascotEvent('celebrate'); redraw(); } catch (error) { CX.notify(error.message, 'error'); } };
     U.$('[data-account-sync]', root).onclick = function () {
       if (state.syncing) return;
       if (!record.sync) {
         CX.confirm('Create account copy', 'Your local project stays on this device. Codely will create a separate private account copy only after you confirm.', 'Create account copy').then(function (ok) {
           if (!ok) return; state.syncing = true; redraw();
-          accountClient().then(function (client) { return client.create(state.draft); }).then(function (result) {
-            record = saveRecord(record, state, 'Account copy created'); record = saveSyncLink(record.id, result.link); state.syncing = false; CX.notify('Private account copy created'); redraw();
+          accountClient().then(function (client) { return client.create(state.draft).then(function (result) { return { client: client, result: result }; }); }).then(function (value) {
+            record = saveRecord(record, state, 'Account copy created'); record = saveSyncLink(record.id, value.result.link, value.client.accountId); state.syncing = false; CX.notify('Private account copy created'); redraw();
           }).catch(function (error) { state.syncing = false; CX.notify(error.message || 'Account copy was not confirmed. Your local project is unchanged.', 'error'); redraw(); });
         });
         return;
@@ -148,11 +173,13 @@
       state.syncing = true; redraw();
       accountClient().then(function (client) {
         return client.save(record.sync, state.draft, 'Creator account save').then(function (result) {
-          record = saveRecord(record, state, 'Account copy saved'); record = saveSyncLink(record.id, result.link); state.syncing = false; CX.notify('Account copy saved'); redraw();
+          record = saveRecord(record, state, 'Account copy saved'); record = saveSyncLink(record.id, result.link, client.accountId); state.syncing = false; CX.notify('Account copy saved'); redraw();
         }).catch(function (error) {
           state.syncing = false; redraw();
           if (error && error.code === 'revision_conflict') { conflictDialog(client, record, state, root); return; }
+          if (error && error.code === 'network_unconfirmed') record = setSyncPending(record.id, 'save');
           CX.notify(error.message || 'The account save was not confirmed. Your local project is unchanged.', 'error');
+          redraw();
         });
       }).catch(function (error) { state.syncing = false; CX.notify(error.message || 'Account sync is unavailable. Your local project is unchanged.', 'error'); redraw(); });
     };
@@ -179,9 +206,19 @@
   }
 
   function exportDialog(project) {
-    var files = Creator.exportFiles(project), body = U.el('div', { class: 'cr-export-list' });
-    body.innerHTML = '<p class="cx-muted">This package contains the project configuration, design tokens and documentation that are supported today.</p>' + files.map(function (file) { return '<div><span>' + CX.icon('check') + '<b>' + U.esc(file.path) + '</b></span><small>Ready</small></div>'; }).join('') + '<div class="unavailable"><span>' + CX.icon('warn') + '<b>Website source and Complete Blueprint</b></span><small>Requires compiler-ready Smart Blocks; current kit sections still use the local creator renderer.</small></div>';
-    var dialog = CX.dialog({ title: 'Export ' + project.name, body: body, actions: [{ label: 'Cancel' }, { label: 'Download supported package', kind: 'pri', fn: function () { CX.downloadZip(slug(project.name) + '-codely-project.zip', files); }, value: true }] });
+    var body = U.el('div', { class: 'cr-export-list' }), files = [], report, failure = null;
+    try {
+      var canonical = Creator.compilerProject(project), registry = Creator.registry(), compiled = Compiler.compile(canonical, registry);
+      report = Quality.audit(canonical, registry, { compiled: compiled }); files = compiled.files.slice();
+      Creator.exportFiles(project).forEach(function (file) { if (!files.some(function (candidate) { return candidate.path === file.path; })) files.push(file); });
+    } catch (error) { failure = error; report = { ok: false, counts: { error: 1, warning: 0, info: 0, measured: 1, heuristic: 0 }, findings: [{ severity: 'error', certainty: 'measured', message: error.message }] }; files = Creator.exportFiles(project); }
+    var findings = (report.findings || []).filter(function (item) { return item.severity !== 'info'; }), ready = !failure && report.ok;
+    body.innerHTML = '<p class="cx-muted">The canonical compiler creates the same responsive implementation shown in Creator, plus project configuration and design documentation.</p>' +
+      '<div><span>' + CX.icon(ready ? 'check' : 'warn') + '<b>Quality review</b></span><small>' + report.counts.error + ' errors · ' + report.counts.warning + ' warnings · ' + report.counts.measured + ' measured · ' + report.counts.heuristic + ' heuristic</small></div>' +
+      findings.slice(0, 5).map(function (item) { return '<div class="' + (item.severity === 'error' ? 'unavailable' : '') + '"><span>' + CX.icon(item.severity === 'error' ? 'warn' : 'check') + '<b>' + U.esc(item.message) + '</b></span><small>' + U.esc(item.certainty || 'measured') + '</small></div>'; }).join('') +
+      files.map(function (file) { return '<div><span>' + CX.icon('check') + '<b>' + U.esc(file.path) + '</b></span><small>' + (ready ? 'Ready' : 'Configuration only') + '</small></div>'; }).join('');
+    var actions = [{ label: 'Cancel' }]; if (ready) actions.push({ label: 'Download compiled package', kind: 'pri', fn: function () { CX.downloadZip(slug(project.name) + '-codely-project.zip', files); }, value: true });
+    var dialog = CX.dialog({ title: 'Export ' + project.name, body: body, actions: actions });
     var action = dialog.foot.querySelector('.btn.pri'); if (action) action.setAttribute('data-export-all', '');
   }
 
