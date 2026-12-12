@@ -16,6 +16,7 @@ Updated: 2026-12-12
 | Authorized master recovery | `codex/codely-master-recovery` from `57a9887` | Reconcile accessible Agent 01, Agent 02 and selective Agent 03 work | Integration and combined validation complete locally; founder testing/package delivery remain; `main` is unchanged |
 | Agent 01 — Final master QA incorporation | `codex/codely-master-recovery` after `f0bbba0` | Incorporate recovered Agent 03 QA sources and historical reports, run combined validation, refresh founder package | Completed and validated; documentation/packaging lock released after final checkpoint; no production/UI files changed |
 | Agent 01 — Final browser acceptance integration | `codex/codely-master-recovery` after `fbc6032` | Integrated Agent 02 commits `f7e7cf0..dc84b86`; validated both browser suites and unified contracts | Completed and published to the authorized recovery branch; application, test and master-record locks released |
+| Agent 01 — Knowledge Core master integration | `codex/codely-master-recovery` from `2b4a3d6` | Integrate validated `codex/agent01-knowledge-core-corrections`, refresh the unified installation/package, run combined acceptance and publish the recovery branch | Active; owns the four Codely 2050 definitions, derived Knowledge data, focused Knowledge tests and master coordination/package records; Agent 02 recipes and accessibility/browser work remain untouched |
 
 ## Shared-file ownership
 
@@ -34,6 +35,7 @@ Updated: 2026-12-12
 
 ## Current locks
 
+- The Knowledge Core master integration owns the four Codely 2050 definitions, derived Knowledge artifacts, focused Knowledge tests and master delivery records until combined validation and publication finish. Agent 02 retains exclusive ownership of its interrupted recipe accessibility and browser-locator work.
 - Final browser acceptance integration consumed the exact `origin/codex/agent02-final-browser-acceptance` range and released all application, test and master-record locks after 123/123, 29/29, 19/19, maintained-browser and remote-publication verification.
 - The authorized `codex/codely-master-recovery` integration owns coordination records and packaging until founder review finishes. `main` remains unchanged.
 - Agent 01's stabilization files and Agent 02's focused frontend files are merged; their former branch locks are released. Future edits require a new recorded batch.
