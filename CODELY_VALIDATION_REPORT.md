@@ -55,3 +55,17 @@ Branch: `codex/codely-master-recovery`
 - Agent 03 checkpoints `70e497f`, `b2c553e` and `0526c45` remain unavailable and were not inferred.
 
 No test was weakened, deleted or skipped to obtain these results.
+
+## Knowledge Core correction contribution
+
+The separate `codex/agent01-knowledge-core-corrections` branch starts at validated master commit `2b4a3d6` and completes four previously excluded Codely 2050 records without changing Agent 02-owned recipes, UI or browser harnesses.
+
+| Command / check | Fresh result |
+|---|---|
+| `npm run lint` | Passed: 809 recipes and 248 source files |
+| `npm run check` | Passed: 809 runtime components, 57 chunks, 953 approved resources and 42 prompts; 0 Knowledge errors and 0 Knowledge warnings |
+| `npm test` | Passed: 124/124 |
+| Focused Knowledge tests | Passed: registry inclusion plus complete Codely 2050 schema/render/export contract |
+| Concept-preview browser check | Passed for all four at 360px and 1280px: accessible labels present and no horizontal overflow |
+
+Kinetic Type now has six editorial sections; Depth Map has five photographic narrative sections; Sound Garden has five opt-in audio/composition sections; Topology has five operational-map sections. All define responsive, accessible and reduced-motion behavior. Their exports remain honest prompt/Blueprint specifications: no executable live implementation is claimed. The 69 component-level reduced-motion warnings remain an independent Agent 02 accessibility batch and were not changed here.

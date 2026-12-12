@@ -13,12 +13,13 @@ Updated: 2026-12-12
 - Agent 02's final acceptance commits `f7e7cf0`, `e00be80` and `dc84b86` are integrated as `dda55a8`, `86433bc` and `fbc6032`.
 - The combined candidate passes 123/123 automated tests and the complete maintained browser suite.
 - The recovered Agent 03 contracts/HTTP suite passes 29/29, and Agent 02's adapted browser harness passes 19/19 with no blocked or untested requirements.
+- Agent 01's separate `codex/agent01-knowledge-core-corrections` contribution completes the four incomplete Codely 2050 blueprints at `ceef1cc`: Knowledge synchronization now indexes 953 approved resources with zero warnings and the full suite passes 124/124. Integrate this contribution into the master recovery branch before the next release checkpoint.
 
 ## Next three product tasks
 
-1. Agent 03 independently reproduces the published 123/123, 29/29, 19/19 and maintained browser gates on the exact master recovery commit.
-2. Expand approved resource-backed Smart Block coverage without changing canonical Creator/compiler contracts.
-3. Add Agent Pack inspection/download only for compiler-ready standalone projects, with frontend-only and hosted-service limitations shown before download.
+1. Integrate `codex/agent01-knowledge-core-corrections` into `codex/codely-master-recovery`, then rerun lint, the 124-test suite, repository checks and the combined browser gates.
+2. Agent 02 resumes its isolated component accessibility stabilization for the remaining 69 reduced-motion warnings; do not mix those recipe changes into the Knowledge contribution.
+3. Agent 03 independently reproduces the combined automated, HTTP/contract, adapted-browser and maintained-browser gates on the newly published master commit.
 
 After master consolidation, Agent 01's next backend assignment is durable AI usage accounting only after the owner approves storage, reset and subscription policy. Until then, validate consolidation defects only; do not start AI-4, AI-5 or another milestone.
 

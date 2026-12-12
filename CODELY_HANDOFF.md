@@ -8,6 +8,10 @@ The authorized `codex/codely-master-recovery` branch combines Agent 01 through `
 
 `main` is unchanged. Publish and review only the separate master recovery branch until the founder authorizes a merge.
 
+## Knowledge Core correction contribution
+
+Agent 01 completed the four formerly invalid Codely 2050 experiences on `codex/agent01-knowledge-core-corrections` from master commit `2b4a3d6`. Commit `ceef1cc` provides meaningful v2 definitions for Kinetic Type, Depth Map, Sound Garden and Topology, while retaining their truthful `prompt` status. The synchronized Knowledge Core now contains 953 approved resources with zero errors and zero warnings; automated validation passes 124/124. No recipe, platform UI or browser-acceptance file changed. Integrators should cherry-pick the contribution range from `2b4a3d6` through the final branch checkpoint and rerun the master gates.
+
 ## Current Agent 01 stabilization checkpoint
 
 The latest recoverable backend work is on `origin/codex/agent01-ai-stabilization`, based on `9657a14` and pushed through `7a94ad9` before this documentation/export checkpoint. It adds shared hosted-AI admission controls, bounded tools, generated inventory integrity, approved-source AI Studio provenance, fail-closed project persistence and an explicit account-sync transport. See `CODELY_AGENT01_HANDOFF.md` and `CODELY_AGENT01_API_CONTRACTS.md`.

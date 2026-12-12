@@ -16,7 +16,7 @@ Updated: 2026-12-12
 | Authorized master recovery | `codex/codely-master-recovery` from `57a9887` | Reconcile accessible Agent 01, Agent 02 and selective Agent 03 work | Integration and combined validation complete locally; founder testing/package delivery remain; `main` is unchanged |
 | Agent 01 — Final master QA incorporation | `codex/codely-master-recovery` after `f0bbba0` | Incorporate recovered Agent 03 QA sources and historical reports, run combined validation, refresh founder package | Completed and validated; documentation/packaging lock released after final checkpoint; no production/UI files changed |
 | Agent 01 — Final browser acceptance integration | `codex/codely-master-recovery` after `fbc6032` | Integrated Agent 02 commits `f7e7cf0..dc84b86`; validated both browser suites and unified contracts | Completed and published to the authorized recovery branch; application, test and master-record locks released |
-| Agent 01 — Knowledge Core corrections | `codex/agent01-knowledge-core-corrections` from `2b4a3d6` | Complete or formally classify the four incomplete Codely 2050 experiences and regenerate Knowledge artifacts | Active; owns the four experience definitions, Knowledge generator/tests, generated Knowledge records and coordination documents; no recipe, platform or browser-test ownership |
+| Agent 01 — Knowledge Core corrections | `codex/agent01-knowledge-core-corrections` from `2b4a3d6` | Complete the four incomplete Codely 2050 experiences and regenerate Knowledge artifacts | Completed at `ceef1cc`; validation and documentation finished, locks released for authorized master integration; no recipe, platform or browser-test files changed |
 
 ## Shared-file ownership
 
@@ -35,7 +35,7 @@ Updated: 2026-12-12
 
 ## Current locks
 
-- Knowledge Core correction batch owns only the authoritative definitions for `kinetic-type`, `depth-map`, `sound-garden` and `topology`, their derived Knowledge artifacts, focused tests and coordination records. Agent 02's recipes, application UI and browser acceptance files remain untouched.
+- The Knowledge Core correction batch completed `kinetic-type`, `depth-map`, `sound-garden` and `topology` as coherent v2 prompt-only blueprints. Its definition, derived-data, focused-test and coordination locks are released; Agent 02's recipes, application UI and browser acceptance files were untouched.
 - Final browser acceptance integration consumed the exact `origin/codex/agent02-final-browser-acceptance` range and released all application, test and master-record locks after 123/123, 29/29, 19/19, maintained-browser and remote-publication verification.
 - The authorized `codex/codely-master-recovery` integration owns coordination records and packaging until founder review finishes. `main` remains unchanged.
 - Agent 01's stabilization files and Agent 02's focused frontend files are merged; their former branch locks are released. Future edits require a new recorded batch.
