@@ -18,6 +18,7 @@ Updated: 2026-12-12
 | Agent 01 — Final browser acceptance integration | `codex/codely-master-recovery` after `fbc6032` | Integrated Agent 02 commits `f7e7cf0..dc84b86`; validated both browser suites and unified contracts | Completed and published to the authorized recovery branch; application, test and master-record locks released |
 | Agent 01 — Knowledge Core master integration | `codex/codely-master-recovery` from `2b4a3d6` | Integrate validated `codex/agent01-knowledge-core-corrections`, refresh the unified installation/package, run combined acceptance and publish the recovery branch | Completed, validated and published to the authorized recovery branch; all integration locks released; Agent 02 recipes and accessibility/browser work remain untouched |
 | Agent 01 — Knowledge Core corrections | `codex/agent01-knowledge-core-corrections` from `2b4a3d6` | Complete the four incomplete Codely 2050 experiences and regenerate Knowledge artifacts | Completed at `ceef1cc`; validation and documentation finished, locks released for authorized master integration; no recipe, platform or browser-test files changed |
+| Agent 01 — Final Milestone 3.5 integration | `codex/codely-master-recovery` from `36eead4` | Integrate Agent 02 accessibility stabilization, regenerate unified delivery, run complete acceptance and publish recovery branch | Active; owns generated registry/Knowledge artifacts, master validation records and delivery packaging during this authorized batch |
 
 ## Shared-file ownership
 
