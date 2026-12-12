@@ -1,5 +1,17 @@
 # Agent 01 handoff to Agent 03
 
+## Current independent-validation checkpoint
+
+- Repository: `https://github.com/krstnkye/codelyuilibrary.git`
+- Branch: `codex/codely-master-recovery`
+- Integrated application checkpoint: `2fbcd016cf6fc2c1e1ae8f055dbd96c211859f63`
+- Knowledge contribution: `c6893217a9a955ef9fa8789a69841a7d595c0ae6`
+- Expected gates: 124/124 automated, 29/29 contracts/HTTP, 19/19 adapted browser, maintained browser suite passing, 953 approved resources, zero Knowledge errors and zero Knowledge warnings.
+
+Independently validate the published recovery branch without modifying it. The remaining 69 component reduced-motion warnings belong to Agent 02 and are not resolved by the Knowledge correction. The website remains local-only; do not deploy or provision cloud infrastructure.
+
+The older handoff below is retained as historical backend-reconciliation context and does not override this checkpoint.
+
 Date: 2026-12-11  
 Source branch: `codex/agent01-ai-stabilization`  
 Source checkpoint: `f7c0a3a99b6201f4bc180b25b1c429a81bb8eae1`
