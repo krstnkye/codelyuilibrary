@@ -18,6 +18,7 @@ Updated: 2026-12-12
 | Agent 01 — Final browser acceptance integration | `codex/codely-master-recovery` after `fbc6032` | Integrated Agent 02 commits `f7e7cf0..dc84b86`; validated both browser suites and unified contracts | Completed and published to the authorized recovery branch; application, test and master-record locks released |
 | Agent 01 — Knowledge Core master integration | `codex/codely-master-recovery` from `2b4a3d6` | Integrate validated `codex/agent01-knowledge-core-corrections`, refresh the unified installation/package, run combined acceptance and publish the recovery branch | Completed, validated and published to the authorized recovery branch; all integration locks released; Agent 02 recipes and accessibility/browser work remain untouched |
 | Agent 01 — Knowledge Core corrections | `codex/agent01-knowledge-core-corrections` from `2b4a3d6` | Complete the four incomplete Codely 2050 experiences and regenerate Knowledge artifacts | Completed at `ceef1cc`; validation and documentation finished, locks released for authorized master integration; no recipe, platform or browser-test files changed |
+| Agent 01 — Milestone 3.6A persistence inventory | `codex/milestone-3-6a-persistence-inventory` from `36eead4` | Read-only persistence inventory, masked founder-data discovery, real-data audit and centralized database/migration architecture planning | Active; documentation and authorized read-only inspection only; no production code, stored records, databases, cloud services, deployment or Agent 02 files may change |
 
 ## Shared-file ownership
 
@@ -36,6 +37,7 @@ Updated: 2026-12-12
 
 ## Current locks
 
+- Milestone 3.6A owns only the seven new persistence/audit/planning documents plus coordinated status records. All repository and local data inspection is read-only; application code, schemas, stored records, `.data`, synthetic fixtures and Agent 02 accessibility files remain unlocked from this batch because they must not be modified.
 - Knowledge Core implementation, test and master-delivery locks are released after combined validation and publication. Agent 02 retains exclusive ownership of its interrupted recipe accessibility and browser-locator work.
 - The Knowledge Core correction batch completed `kinetic-type`, `depth-map`, `sound-garden` and `topology` as coherent v2 prompt-only blueprints. Its definition, derived-data, focused-test and coordination locks are released; Agent 02's recipes, application UI and browser acceptance files were untouched.
 - Final browser acceptance integration consumed the exact `origin/codex/agent02-final-browser-acceptance` range and released all application, test and master-record locks after 123/123, 29/29, 19/19, maintained-browser and remote-publication verification.
