@@ -1,13 +1,13 @@
 {
-  "syncedAt": "2026-12-11T06:02:31.571Z",
-  "previousSync": "2026-12-10T16:31:23.747Z",
-  "durationMs": 638,
+  "syncedAt": "2026-12-12T05:43:18.125Z",
+  "previousSync": "2026-12-11T06:02:31.571Z",
+  "durationMs": 744,
   "totals": {
     "components": 809,
     "categories": 57,
     "prompts": 42,
     "docs": 83,
-    "resources": 949,
+    "resources": 953,
     "resourceTypes": {
       "component": 809,
       "prompt": 42,
@@ -20,7 +20,7 @@
       "gradient": 1,
       "background": 1,
       "animation": 1,
-      "template": 32,
+      "template": 36,
       "3d-scene": 6,
       "shader": 9
     }
@@ -32,31 +32,27 @@
     "removed": []
   },
   "promptChanges": {
-    "added": [
-      "focused-website-change",
-      "continue-unfinished-project"
-    ],
+    "added": [],
     "updated": [],
     "renamed": [],
     "removed": []
   },
   "resourceChanges": {
     "added": [
-      "prompt:focused-website-change",
-      "prompt:continue-unfinished-project"
+      "template:kinetic-type",
+      "template:depth-map",
+      "template:sound-garden",
+      "template:topology"
     ],
-    "updated": [],
+    "updated": [
+      "template:spectrum"
+    ],
     "renamed": [],
     "removed": []
   },
   "validation": {
     "errors": [],
-    "warnings": 4,
-    "warningSamples": [
-      "template:kinetic-type: experience kinetic-type: needs at least 4 sections",
-      "template:depth-map: experience depth-map: needs at least 4 sections",
-      "template:sound-garden: experience sound-garden: needs at least 4 sections",
-      "template:topology: experience topology: needs at least 4 sections"
-    ]
+    "warnings": 0,
+    "warningSamples": []
   }
 }

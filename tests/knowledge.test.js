@@ -7,6 +7,8 @@ const { loadRegistry } = require(path.join(__dirname, '..', 'tools', 'lib', 'reg
 const Tools = require(path.join(__dirname, '..', 'server', 'ai', 'tools.js'));
 const Agent = require(path.join(__dirname, '..', 'server', 'ai', 'agent.js'));
 const { createProvider } = require(path.join(__dirname, '..', 'server', 'ai-provider.js'));
+const Resources = require(path.join(__dirname, '..', 'server', 'knowledge', 'resources.js'));
+const C2050 = require(path.join(__dirname, '..', 'core', 'c2050.js'));
 
 const root = path.join(__dirname, '..');
 const k = buildKnowledge(root);
@@ -34,7 +36,7 @@ test('generated Knowledge inventory matches every currently approved eligible re
   assert.equal(k.stats.resourceTypes.component, k.stats.components, 'recipes and component resources are counted separately but reconcile exactly');
 });
 
-test('approved resource registry is typed, connected and excludes invalid Codely 2050 records', function () {
+test('approved resource registry is typed, connected and includes complete Codely 2050 records', function () {
   assert.equal(k.stats.resourceTypes.component, k.stats.components);
   assert.equal(k.stats.resourceTypes['smart-block'], 4);
   assert.ok(k.stats.resourceTypes['website-kit'] >= 1);
@@ -46,8 +48,48 @@ test('approved resource registry is typed, connected and excludes invalid Codely
     assert.ok(!/^\.data|^\.env|factory\/drafts/.test(resource.source));
     resource.relations.forEach(function (relation) { assert.ok(k.resourceByKey[relation.target], resource.key + ' -> ' + relation.target); });
   });
-  assert.ok(k.resourceDiagnostics.some(function (diagnostic) { return /needs at least 4 sections/.test(diagnostic.message); }));
-  assert.equal(k.resourceByKey['template:kinetic-type'], undefined, 'invalid blueprints do not enter approved knowledge');
+  ['kinetic-type', 'depth-map', 'sound-garden', 'topology'].forEach(function (id) {
+    const resource = k.resourceByKey['template:' + id];
+    assert.ok(resource, id + ' is available as an approved blueprint resource');
+    assert.equal(resource.status, 'blueprint');
+    assert.match(resource.limitations.join(' '), /specification only; no live demo source/i);
+  });
+  assert.equal(k.resourceDiagnostics.length, 0, JSON.stringify(k.resourceDiagnostics));
+});
+
+test('completed Codely 2050 experiences preview and export as accessible responsive blueprints', function () {
+  const loaded = Resources.loadC2050(root), ids = ['kinetic-type', 'depth-map', 'sound-garden', 'topology'];
+  const requiredRenderers = { 'kinetic-type': ['css'], 'depth-map': ['css'], 'sound-garden': ['svg', 'webaudio'], topology: ['svg'] };
+  const validation = C2050.validate(loaded.universes, loaded.experiences, {});
+  ids.forEach(function (id) {
+    const experience = loaded.experiences.find(function (item) { return item.id === id; });
+    assert.ok(experience, id + ' source definition exists');
+    const universe = loaded.universes.find(function (item) { return item.id === experience.universe; });
+    assert.ok(universe, id + ' uses a known creative universe');
+    assert.equal(validation.some(function (message) { return message.indexOf('experience ' + id + ':') === 0; }), false, validation.join('\n'));
+    assert.ok(experience.sections.length >= 4, id + ' has a complete section sequence');
+    assert.equal(new Set(experience.sections.map(function (section) { return section.name; })).size, experience.sections.length, id + ' section names are unique');
+    experience.sections.forEach(function (section) {
+      ['name', 'content', 'layout', 'visuals', 'motion', 'interaction', 'responsive'].forEach(function (field) {
+        assert.ok(typeof section[field] === 'string' && section[field].trim(), id + ' ' + section.name + ' has ' + field);
+      });
+    });
+    assert.match(experience.motion.reduced, /static|no |remove|instant|disabled/i);
+    assert.ok(experience.a11y.some(function (item) { return /reduced motion/i.test(item); }));
+    requiredRenderers[id].forEach(function (renderer) { assert.ok(experience.render.indexOf(renderer) !== -1, id + ' declares ' + renderer); });
+    const summary = C2050.summary(experience);
+    const preview = C2050.conceptSVG(summary, universe.motif);
+    assert.match(preview, /^<svg/);
+    assert.match(preview, /aria-label="Concept preview of/);
+    const prompt = C2050.compile(experience, universe, { framework: 'html' });
+    experience.sections.forEach(function (section) { assert.match(prompt, new RegExp(section.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); });
+    assert.match(prompt, /Reduced motion/);
+    const blueprint = C2050.blueprintJSON(experience, universe, { framework: 'html' });
+    assert.equal(blueprint.source.id, id);
+    assert.equal(blueprint.source.blueprintVersion, 2);
+    assert.equal(blueprint.blueprint.sections.length, experience.sections.length);
+    assert.equal(blueprint.blueprint.status, 'prompt');
+  });
 });
 
 test('eval: resource search and relationship tools return honest approved records', function () {
