@@ -17,11 +17,13 @@ Updated: 2026-12-12
 
 ## Next three product tasks
 
-1. Agent 03 independently reproduces the 124/124 automated, 29/29 HTTP/contract, 19/19 adapted-browser and maintained-browser gates on the newly published master commit.
-2. Agent 02 resumes its isolated component accessibility stabilization for the remaining 69 reduced-motion warnings; do not treat the current animation locator or component-level reduced-motion findings as permanently resolved.
-3. Begin Milestone 3.6 with a read-only persistence inventory and founder-data location audit. Do not provision a database, migrate real records, deploy the website or start AI-4 without the required founder approval and isolated tests.
+1. Founder privately confirms whether the three-record non-test account store identified in `CODELY_FOUNDER_DATA_DISCOVERY.md` contains the canonical founder identity; export browser workspace data from every used PC/laptop profile without committing it.
+2. After approval, implement repository interfaces, schema guards and PostgreSQL adapters against an isolated synthetic test database. Do not connect or migrate founder data in that batch.
+3. Agent 02 resumes its isolated component accessibility stabilization for the remaining 69 reduced-motion warnings; Agent 03 independently validates the eventual persistence implementation and two-instance acceptance plan.
 
 The website remains local-only at `http://localhost:8080`. GitHub publication is source synchronization, not deployment. Milestone 3.6 and 3.7 are approved planning targets, but paid services, real-data migration and public deployment require separate founder approval.
+
+Milestone 3.6A planning is recorded in `CODELY_PERSISTENCE_INVENTORY.md`, `CODELY_FOUNDER_DATA_DISCOVERY.md`, `CODELY_REAL_DATA_AUDIT.md`, `CODELY_DATABASE_ARCHITECTURE_PROPOSAL.md`, `CODELY_DATA_MIGRATION_PLAN.md`, `CODELY_ENVIRONMENT_SEPARATION.md` and `CODELY_CROSS_DEVICE_ACCEPTANCE_PLAN.md`. The exact continuation point is an isolated PostgreSQL adapter proof only after founder confirmation and approval.
 
 ## Blocked work
 

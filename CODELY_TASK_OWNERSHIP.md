@@ -37,7 +37,7 @@ Updated: 2026-12-12
 
 ## Current locks
 
-- Milestone 3.6A owns only the seven new persistence/audit/planning documents plus coordinated status records. All repository and local data inspection is read-only; application code, schemas, stored records, `.data`, synthetic fixtures and Agent 02 accessibility files remain unlocked from this batch because they must not be modified.
+- Milestone 3.6A completed the seven persistence/audit/planning documents and coordinated status records. Its documentation locks are released after validation; application code, schemas, stored records, `.data`, synthetic fixtures and Agent 02 accessibility files were not modified.
 - Knowledge Core implementation, test and master-delivery locks are released after combined validation and publication. Agent 02 retains exclusive ownership of its interrupted recipe accessibility and browser-locator work.
 - The Knowledge Core correction batch completed `kinetic-type`, `depth-map`, `sound-garden` and `topology` as coherent v2 prompt-only blueprints. Its definition, derived-data, focused-test and coordination locks are released; Agent 02's recipes, application UI and browser acceptance files were untouched.
 - Final browser acceptance integration consumed the exact `origin/codex/agent02-final-browser-acceptance` range and released all application, test and master-record locks after 123/123, 29/29, 19/19, maintained-browser and remote-publication verification.
