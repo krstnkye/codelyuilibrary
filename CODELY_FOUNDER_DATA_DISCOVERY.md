@@ -6,11 +6,11 @@ Handling rule: no record was modified; no email, password hash, session token, p
 
 ## Authorized locations inspected
 
-- Original repository installation: `C:\Users\kianj\OneDrive\Documents\ChatGPT\CULibrary`
-- Unified founder installation: `C:\Users\kianj\OneDrive\Documents\ChatGPT\CODELY_MASTER`
+- Original repository installation: `%USERPROFILE%\OneDrive\Documents\ChatGPT\CULibrary`
+- Unified founder installation: `%USERPROFILE%\OneDrive\Documents\ChatGPT\CODELY_MASTER`
 - Preserved master installations and packaging staging directories under the same `ChatGPT` directory
-- Codely worktrees under `C:\Users\kianj\.codex\worktrees`
-- Codely test data under `C:\Users\kianj\.codex\test-data`
+- Codely worktrees under `%USERPROFILE%\.codex\worktrees`
+- Codely test data under `%USERPROFILE%\.codex\test-data`
 
 The inspection looked only for the known account/project/client-workspace JSON filenames, SQLite/database files, Codely workspace exports and non-secret configuration presence.
 
@@ -33,7 +33,7 @@ This is a strong candidate for the founder's earlier local account store, but it
 
 ### Synthetic founder-testing data
 
-`C:\Users\kianj\.codex\test-data\codely-founder-baseline-02-50fc008\accounts.json` contains exactly two synthetic `.test` accounts: one administrator and one member. It is test-only and must never be imported into a founder or production database.
+`%USERPROFILE%\.codex\test-data\codely-founder-baseline-02-50fc008\accounts.json` contains exactly two synthetic `.test` accounts: one administrator and one member. It is test-only and must never be imported into a founder or production database.
 
 ### Unified and preserved installations
 

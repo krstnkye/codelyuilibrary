@@ -55,7 +55,7 @@ Future shared assets require a private bucket, server-issued scoped access, owne
 ## Test-only and generated data
 
 - Automated tests use temporary OS directories and synthetic users. They must remain isolated from every founder/customer database.
-- `C:\Users\kianj\.codex\test-data\codely-founder-baseline-02-50fc008` is a synthetic founder-testing account directory.
+- `%USERPROFILE%\.codex\test-data\codely-founder-baseline-02-50fc008` is a synthetic founder-testing account directory.
 - `data/knowledge-index.json`, runtime chunks and registries are generated product artifacts, not user persistence.
 - `node_modules`, browser caches, Knowledge caches and temporary atomic-write files are rebuildable/temporary and must not migrate.
 
