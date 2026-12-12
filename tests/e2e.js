@@ -145,8 +145,8 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.waitForFunction(()=>{const records=JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects,has=(record,title)=>record.project.pages.some(page=>page.blocks.some(block=>block.content&&block.content.title===title));return records.some(r=>r.sync&&r.sync.revision===1&&has(r,'Duplicate this local draft'))});
   ok(true,'a conflicting local draft can become a separate private account project');
   await p.goto(creativeUrl);await p.waitForSelector('[data-creative-editor]');await syncContext.close();
-  await p.click('[data-export]');ok(await p.isVisible('text=requires compiler-ready Smart Blocks'),'export dialog explains the current source-export dependency');const downloadPromise=p.waitForEvent('download');await p.click('[data-export-all]');const download=await downloadPromise;
-  ok((await download.suggestedFilename()).endsWith('.zip'),'supported project package downloads as a real ZIP');
+  await p.click('[data-export]');ok(await p.isVisible('text=Quality review')&&await p.isVisible('text=0 errors'),'export dialog shows the canonical measured Quality review');const downloadPromise=p.waitForEvent('download');await p.click('[data-export-all]');const download=await downloadPromise;
+  const creatorZip=fs.readFileSync(await download.path());ok((await download.suggestedFilename()).endsWith('.zip')&&creatorZip.includes(Buffer.from('index.html'))&&creatorZip.includes(Buffer.from('blueprint.json')),'compiled project package downloads as a real ZIP with source and Blueprint');
   await p.click('[data-history]');ok(await p.locator('[data-revision]').count()>=1,'creative project history lists saved revisions');
   await p.click('[data-revision] [data-restore-revision]');await p.waitForTimeout(200);await p.click('[data-section]:has-text("hero")');
   ok((await p.inputValue('[data-content="title"]')).includes('Account save confirmed'),'a saved creative revision can be restored');

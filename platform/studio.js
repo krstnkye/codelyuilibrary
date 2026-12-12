@@ -58,7 +58,7 @@
 
     function renderForm() {
       var h = '';
-      if (mode === 'generate') h = promptArea('Describe the component', 'e.g. a newsletter sign-up card with a violet button') + fwSelect('ai-fw', 'Output format', ['html', 'react', 'tsx', 'next'], 'html');
+      if (mode === 'generate') h = promptArea('Describe the component', 'e.g. a newsletter sign-up card with a violet button') + fwSelect('ai-fw', 'Output format', ['html', 'react', 'tsx', 'next'], 'html') + compSelect('ai-resource', q.component, 'Approved resource (optional)') + '<p class="cx-hint" style="margin:0">Choose a reviewed implementation when you need exact source provenance. Leave it blank for deterministic Smart Match.</p>';
       else if (mode === 'remix') h = compSelect('ai-comp', q.component, 'Component to remix') + '<p class="cx-hint" style="margin:0">You get three variations. Pick one to open in the Playground or save.</p>';
       else if (mode === 'repair') h = sourceArea('Code to repair', 'Fixes unbalanced tags and braces, missing alt text and labels, smart quotes, missing semicolons and common React mistakes. Every change is listed.');
       else if (mode === 'explain') h = sourceArea('Code to explain', 'Get a plain-language walkthrough of structure, styling and behaviour.');
@@ -74,7 +74,13 @@
       if (mode === 'generate' || mode === 'page') {
         v = $('#ai-prompt', form).value.trim();
         if (v.length < 4) { $('#ai-perr', form).textContent = 'Describe what you want in a few words.'; $('#ai-prompt', form).setAttribute('aria-invalid', 'true'); $('#ai-prompt', form).focus(); return null; }
-        inp.prompt = v; if (mode === 'generate') inp.framework = $('#ai-fw', form).value;
+        inp.prompt = v;
+        if (mode === 'generate') {
+          inp.framework = $('#ai-fw', form).value;
+          var resource = $('#ai-resource', form), selected = resource && resource.value && CX.reg.byId[resource.value];
+          if (selected && selected.frameworks.indexOf(inp.framework) === -1) { CX.notify('That resource is not available for the selected output format.', 'error'); resource.focus(); return null; }
+          if (selected) inp.componentId = selected.id;
+        }
       }
       if (mode === 'remix' || mode === 'brand') {
         v = $('#ai-comp', form).value;
@@ -138,11 +144,18 @@
         $('[data-m]', resBox).appendChild(CX.mascot(needs ? 'waiting' : 'confused', 110));
         return;
       }
-      var name = res.title, layout = res.code.html && /<(section|header|nav|footer)\b/i.test(res.code.html) && res.code.html.length > 1500 ? 'full' : 'center';
+      var name = res.title, layout = res.code.html && /<(section|header|nav|footer)\b/i.test(res.code.html) && res.code.html.length > 1500 ? 'full' : 'center', activeSource = res.source || null;
+      function sourceMarkup(source) {
+        var rec = source && source.componentId && CX.reg.byId[source.componentId];
+        if (!rec) return '<div class="cx-info" data-source><b>Source provenance unavailable</b><span class="cx-hint">This result is not attributed to an approved registry implementation.</span></div>';
+        return '<div class="cx-info" data-source><div><b>Approved source</b><br><a href="#component/' + esc(rec.slug) + '">' + esc(rec.name) + '</a></div><div><b>Variant</b><br><span data-source-variant>' + esc(source.variant || 'default') + '</span></div><div><b>Compatibility</b><br><span data-source-frameworks>' + esc(rec.frameworks.join(', ')) + '</span></div></div>';
+      }
       resBox.innerHTML = '<div class="cx-stack"><div class="cx-row" style="justify-content:space-between;align-items:flex-start"><div><h2 id="cx-res-h" style="font-size:20px">' + esc(res.title) + '</h2><p class="cx-muted" style="margin:4px 0 0">' + esc(res.summary) + '</p></div><span class="cx-badge ' + (res.provider === 'demo' ? '' : 'vio') + '">' + (res.provider === 'demo' ? 'Demo mode' : 'AI: ' + esc(res.provider || 'server')) + '</span></div>' +
         (warns.length ? '<ul class="cx-hint" style="margin:0;padding-left:18px">' + warns.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') +
+        sourceMarkup(activeSource) +
         (hasCode ? '<div class="cx-row"><button type="button" class="btn sm pri" data-pg>' + icon('code') + 'Open in Playground</button><button type="button" class="btn sm" data-proj aria-haspopup="menu" aria-expanded="false">' + icon('folder') + 'Save to project</button><button type="button" class="btn sm" data-cp>' + icon('copy') + 'Copy</button><button type="button" class="btn sm" data-zip>' + icon('download') + 'ZIP</button></div>' : '') +
         (res.variants.length ? '<div class="cx-tabs" role="tablist" aria-label="Variants">' + res.variants.map(function (v, i) { return '<button type="button" role="tab" class="cx-tab" data-vi="' + i + '" aria-selected="' + (i === 0) + '">' + esc(v.title) + '</button>'; }).join('') + '</div>' : '') +
+        (res.properties.length ? '<div class="cx-card cx-stack" data-custom><h3 style="font-size:16px">Customize selected implementation</h3>' + res.properties.map(function (property, index) { return '<label>' + esc(property.label) + '<input class="cx-input" data-property="' + index + '" data-property-value="' + esc(property.value) + '" type="' + (property.type === 'color' ? 'color' : 'text') + '" value="' + esc(property.value) + '"></label>'; }).join('') + '<p class="cx-hint">Changes update this preview, inspected code and downloaded implementation together.</p></div>' : '') +
         (hasCode ? '<div data-stage></div>' : '') + '<div data-code></div>' +
         (res.explanation.length ? '<div class="cx-stack"><h3 style="font-size:16px">Explanation</h3>' + res.explanation.map(function (x) { return '<div class="cx-panel"><b>' + esc(x.heading) + '</b><p class="cx-muted" style="margin:6px 0 0;font-size:14px;white-space:pre-wrap">' + esc(x.body) + '</p></div>'; }).join('') + '</div>' : '') +
         '<div class="cx-info">' + (res.accessibility.length ? '<div class="cx-card"><h3>Accessibility</h3><ul>' + res.accessibility.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>' : '') +
@@ -155,7 +168,10 @@
       if (hasCode) {
         var st = CX.stage({ getCode: function () { return CX.codeFor(null, code); }, layout: layout, title: 'Preview of ' + name, height: 380, compact: true });
         $('[data-stage]', resBox).appendChild(st); st.refresh();
-        $$('[data-vi]', resBox).forEach(function (b) { b.onclick = function () { code = res.variants[+b.getAttribute('data-vi')].code; $$('[data-vi]', resBox).forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); }); st.refresh(); if (!res.files.length) viewer.setFiles(files()); }; });
+        function updateSource(source) { activeSource = source || null; var old = $('[data-source]', resBox); if (old) old.outerHTML = sourceMarkup(activeSource); }
+        function replaceValue(value, from, to) { return String(value || '').split(from).join(to); }
+        $$('[data-property]', resBox).forEach(function (input) { input.onchange = function () { var from = input.getAttribute('data-property-value'), to = input.value; if (!from || from === to) return; code = { html: replaceValue(code.html, from, to), css: replaceValue(code.css, from, to), js: replaceValue(code.js, from, to) }; input.setAttribute('data-property-value', to); res.files = []; st.refresh(); viewer.setFiles(files()); }; });
+        $$('[data-vi]', resBox).forEach(function (b) { b.onclick = function () { var variant = res.variants[+b.getAttribute('data-vi')]; code = variant.code; updateSource(variant.source); $$('[data-vi]', resBox).forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); }); st.refresh(); viewer.setFiles(files()); }; });
         $('[data-pg]', resBox).onclick = function () { CX.openInPlayground({ name: name, code: code, layout: layout, componentId: res.source && res.source.componentId }); };
         $('[data-proj]', resBox).onclick = function () { CX.projectMenu(this, { name: name, layout: layout, code: code, source: 'ai', componentId: res.source && res.source.componentId, label: 'From AI Studio (' + mode + ')' }); };
         $('[data-cp]', resBox).onclick = function () { CX.copy(res.files.length ? res.files.map(function (f) { return '// ' + f.path + '\n' + f.content; }).join('\n\n') : CodelyConvert.allInOne(code), 'Code'); };
