@@ -734,7 +734,8 @@
         "buttons",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -745,7 +746,7 @@
       "selector": ".cl-shine",
       "source": {
         "html": "<a href=\"#\" class=\"cl-shine\">Buy Now &ndash; $47</a>",
-        "css": ".cl-shine{position:relative;overflow:hidden;display:inline-block;padding:15px 32px;background:#B9F36B;color:#151719;font-weight:700;border-radius:10px;text-decoration:none}\n.cl-shine::after{content:\"\";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:cl-shine 3s ease-in-out infinite}\n@keyframes cl-shine{0%{left:-75%}40%,100%{left:130%}}",
+        "css": ".cl-shine{position:relative;overflow:hidden;display:inline-block;padding:15px 32px;background:#B9F36B;color:#151719;font-weight:700;border-radius:10px;text-decoration:none}\n.cl-shine::after{content:\"\";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:cl-shine 3s ease-in-out infinite}\n@keyframes cl-shine{0%{left:-75%}40%,100%{left:130%}}\n@media (prefers-reduced-motion: reduce){.cl-shine,.cl-shine *,.cl-shine::before,.cl-shine::after,.cl-shine *::before,.cl-shine *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -758,10 +759,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -966,7 +967,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -978,7 +980,7 @@
       "selector": ".cl-ripple",
       "source": {
         "html": "<button class=\"cl-ripple\">Click Me</button>",
-        "css": ".cl-ripple{position:relative;overflow:hidden;padding:14px 30px;background:#B9F36B;color:#151719;font-weight:700;border:0;border-radius:10px;cursor:pointer;font-size:16px}\n.cl-ripple .cl-ripple-dot{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:cl-ripple .6s linear;pointer-events:none}\n@keyframes cl-ripple{to{transform:scale(4);opacity:0}}",
+        "css": ".cl-ripple{position:relative;overflow:hidden;padding:14px 30px;background:#B9F36B;color:#151719;font-weight:700;border:0;border-radius:10px;cursor:pointer;font-size:16px}\n.cl-ripple .cl-ripple-dot{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:cl-ripple .6s linear;pointer-events:none}\n@keyframes cl-ripple{to{transform:scale(4);opacity:0}}\n@media (prefers-reduced-motion: reduce){.cl-ripple,.cl-ripple *,.cl-ripple::before,.cl-ripple::after,.cl-ripple *::before,.cl-ripple *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "document.querySelectorAll('.cl-ripple').forEach(function(b){b.addEventListener('click',function(e){var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='cl-ripple-dot';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},600)})});"
       },
       "preview": {
@@ -991,10 +993,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -1273,7 +1275,8 @@
         "buttons",
         "medium",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -1284,7 +1287,7 @@
       "selector": ".cl-radar",
       "source": {
         "html": "<a href=\"#\" class=\"cl-radar\">Register Free</a>",
-        "css": ".cl-radar{position:relative;display:inline-block;padding:14px 30px;background:#B9F36B;color:#151719;font-weight:700;border-radius:999px;text-decoration:none}\n.cl-radar::before{content:\"\";position:absolute;inset:0;border-radius:inherit;border:2px solid #B9F36B;animation:cl-radar 1.8s ease-out infinite}\n@keyframes cl-radar{from{transform:scale(1);opacity:.9}to{transform:scale(1.35,1.6);opacity:0}}",
+        "css": ".cl-radar{position:relative;display:inline-block;padding:14px 30px;background:#B9F36B;color:#151719;font-weight:700;border-radius:999px;text-decoration:none}\n.cl-radar::before{content:\"\";position:absolute;inset:0;border-radius:inherit;border:2px solid #B9F36B;animation:cl-radar 1.8s ease-out infinite}\n@keyframes cl-radar{from{transform:scale(1);opacity:.9}to{transform:scale(1.35,1.6);opacity:0}}\n@media (prefers-reduced-motion: reduce){.cl-radar,.cl-radar *,.cl-radar::before,.cl-radar::after,.cl-radar *::before,.cl-radar *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -1297,10 +1300,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -1430,7 +1433,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -1442,7 +1446,7 @@
       "selector": ".cl-loadbtn",
       "source": {
         "html": "<button class=\"cl-loadbtn\"><span class=\"cl-loadbtn-label\">Complete Order</span></button>",
-        "css": ".cl-loadbtn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;background:#B9F36B;color:#151719;font-weight:700;font-size:16px;border:0;border-radius:10px;cursor:pointer}\n.cl-loadbtn.is-loading{opacity:.85;cursor:wait}\n.cl-loadbtn.is-loading::before{content:\"\";width:16px;height:16px;border:2px solid #151719;border-right-color:transparent;border-radius:50%;animation:cl-spin .7s linear infinite}\n@keyframes cl-spin{to{transform:rotate(360deg)}}",
+        "css": ".cl-loadbtn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;background:#B9F36B;color:#151719;font-weight:700;font-size:16px;border:0;border-radius:10px;cursor:pointer}\n.cl-loadbtn.is-loading{opacity:.85;cursor:wait}\n.cl-loadbtn.is-loading::before{content:\"\";width:16px;height:16px;border:2px solid #151719;border-right-color:transparent;border-radius:50%;animation:cl-spin .7s linear infinite}\n@keyframes cl-spin{to{transform:rotate(360deg)}}\n@media (prefers-reduced-motion: reduce){.cl-loadbtn,.cl-loadbtn *,.cl-loadbtn::before,.cl-loadbtn::after,.cl-loadbtn *::before,.cl-loadbtn *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "document.querySelectorAll('.cl-loadbtn').forEach(function(b){b.addEventListener('click',function(){if(b.classList.contains('is-loading'))return;var l=b.querySelector('.cl-loadbtn-label'),t=l?l.textContent:'';b.classList.add('is-loading');if(l)l.textContent='Processing...';setTimeout(function(){b.classList.remove('is-loading');if(l)l.textContent=t},2500)})});"
       },
       "preview": {
@@ -1455,10 +1459,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -1817,7 +1821,8 @@
         "images",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -1828,7 +1833,7 @@
       "selector": ".cl-float",
       "source": {
         "html": "<div class=\"cl-float\"><img src=\"{{IMG}}\" alt=\"Product\"></div>",
-        "css": ".cl-float{width:240px;max-width:100%;position:relative;padding-bottom:30px}\n.cl-float img{width:100%;display:block;border-radius:14px;animation:cl-float 4s ease-in-out infinite}\n.cl-float::after{content:\"\";position:absolute;left:15%;right:15%;bottom:0;height:14px;background:rgba(0,0,0,.45);border-radius:50%;filter:blur(8px);animation:cl-shadow 4s ease-in-out infinite}\n@keyframes cl-float{50%{transform:translateY(-14px)}}\n@keyframes cl-shadow{50%{transform:scale(.8);opacity:.6}}",
+        "css": ".cl-float{width:240px;max-width:100%;position:relative;padding-bottom:30px}\n.cl-float img{width:100%;display:block;border-radius:14px;animation:cl-float 4s ease-in-out infinite}\n.cl-float::after{content:\"\";position:absolute;left:15%;right:15%;bottom:0;height:14px;background:rgba(0,0,0,.45);border-radius:50%;filter:blur(8px);animation:cl-shadow 4s ease-in-out infinite}\n@keyframes cl-float{50%{transform:translateY(-14px)}}\n@keyframes cl-shadow{50%{transform:scale(.8);opacity:.6}}\n@media (prefers-reduced-motion: reduce){.cl-float,.cl-float *,.cl-float::before,.cl-float::after,.cl-float *::before,.cl-float *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -1841,10 +1846,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -2277,7 +2282,8 @@
         "images",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -2288,7 +2294,7 @@
       "selector": ".cl-kenburns",
       "source": {
         "html": "<div class=\"cl-kenburns\"><img src=\"{{IMG}}\" alt=\"Hero\"></div>",
-        "css": ".cl-kenburns{width:320px;max-width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px}\n.cl-kenburns img{width:100%;height:100%;object-fit:cover;animation:cl-kb 14s ease-in-out infinite alternate}\n@keyframes cl-kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.18) translate(-4%,-3%)}}",
+        "css": ".cl-kenburns{width:320px;max-width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px}\n.cl-kenburns img{width:100%;height:100%;object-fit:cover;animation:cl-kb 14s ease-in-out infinite alternate}\n@keyframes cl-kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.18) translate(-4%,-3%)}}\n@media (prefers-reduced-motion: reduce){.cl-kenburns,.cl-kenburns *,.cl-kenburns::before,.cl-kenburns::after,.cl-kenburns *::before,.cl-kenburns *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -2301,10 +2307,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -2428,7 +2434,8 @@
         "text",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -2439,7 +2446,7 @@
       "selector": ".cl-marker",
       "source": {
         "html": "<h2 class=\"cl-headline\">Get results in <span class=\"cl-marker\">7 days</span>, not 7 months</h2>",
-        "css": ".cl-headline{font:800 32px/1.25 system-ui,sans-serif;color:#fff;margin:0;text-align:center}\n.cl-marker{background:linear-gradient(transparent 55%,rgba(185,243,107,.55) 55%) no-repeat;background-size:0 100%;animation:cl-marker 1.2s .3s ease forwards}\n@keyframes cl-marker{to{background-size:100% 100%}}",
+        "css": ".cl-headline{font:800 32px/1.25 system-ui,sans-serif;color:#fff;margin:0;text-align:center}\n.cl-marker{background:linear-gradient(transparent 55%,rgba(185,243,107,.55) 55%) no-repeat;background-size:0 100%;animation:cl-marker 1.2s .3s ease forwards}\n@keyframes cl-marker{to{background-size:100% 100%}}\n@media (prefers-reduced-motion: reduce){.cl-marker,.cl-marker *,.cl-marker::before,.cl-marker::after,.cl-marker *::before,.cl-marker *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -2452,10 +2459,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -2506,7 +2513,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -2518,7 +2526,7 @@
       "selector": ".cl-typewriter",
       "source": {
         "html": "<h2 class=\"cl-typewriter\" data-text=\"Your funnel, finally finished.\"></h2>",
-        "css": ".cl-typewriter{font:800 32px/1.2 system-ui,sans-serif;color:#fff;margin:0;min-height:1.2em}\n.cl-typewriter::after{content:\"|\";color:#B9F36B;animation:cl-caret 1s steps(1) infinite;margin-left:2px}\n@keyframes cl-caret{50%{opacity:0}}",
+        "css": ".cl-typewriter{font:800 32px/1.2 system-ui,sans-serif;color:#fff;margin:0;min-height:1.2em}\n.cl-typewriter::after{content:\"|\";color:#B9F36B;animation:cl-caret 1s steps(1) infinite;margin-left:2px}\n@keyframes cl-caret{50%{opacity:0}}\n@media (prefers-reduced-motion: reduce){.cl-typewriter,.cl-typewriter *,.cl-typewriter::before,.cl-typewriter::after,.cl-typewriter *::before,.cl-typewriter *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "document.querySelectorAll('.cl-typewriter').forEach(function(el){var t=el.getAttribute('data-text')||el.textContent,i=0;el.textContent='';(function step(){if(i<=t.length){el.textContent=t.slice(0,i++);setTimeout(step,70)}})()});"
       },
       "preview": {
@@ -2531,10 +2539,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -2662,7 +2670,8 @@
         "text",
         "medium",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -2673,7 +2682,7 @@
       "selector": ".cl-glitch",
       "source": {
         "html": "<h2 class=\"cl-glitch\" data-text=\"SYSTEM UPGRADE\">SYSTEM UPGRADE</h2>",
-        "css": ".cl-glitch{position:relative;font:900 40px/1 system-ui,sans-serif;color:#fff;margin:0;letter-spacing:.04em}\n.cl-glitch::before,.cl-glitch::after{content:attr(data-text);position:absolute;inset:0;overflow:hidden}\n.cl-glitch::before{color:#B9F36B;animation:cl-gl1 2.5s infinite linear alternate-reverse;clip-path:inset(0 0 60% 0)}\n.cl-glitch::after{color:#22d3ee;animation:cl-gl2 3s infinite linear alternate-reverse;clip-path:inset(55% 0 0 0)}\n@keyframes cl-gl1{0%,90%{transform:none}92%{transform:translate(-3px,-1px)}96%{transform:translate(3px,1px)}}\n@keyframes cl-gl2{0%,88%{transform:none}91%{transform:translate(3px,1px)}95%{transform:translate(-3px,0)}}",
+        "css": ".cl-glitch{position:relative;font:900 40px/1 system-ui,sans-serif;color:#fff;margin:0;letter-spacing:.04em}\n.cl-glitch::before,.cl-glitch::after{content:attr(data-text);position:absolute;inset:0;overflow:hidden}\n.cl-glitch::before{color:#B9F36B;animation:cl-gl1 2.5s infinite linear alternate-reverse;clip-path:inset(0 0 60% 0)}\n.cl-glitch::after{color:#22d3ee;animation:cl-gl2 3s infinite linear alternate-reverse;clip-path:inset(55% 0 0 0)}\n@keyframes cl-gl1{0%,90%{transform:none}92%{transform:translate(-3px,-1px)}96%{transform:translate(3px,1px)}}\n@keyframes cl-gl2{0%,88%{transform:none}91%{transform:translate(3px,1px)}95%{transform:translate(-3px,0)}}\n@media (prefers-reduced-motion: reduce){.cl-glitch,.cl-glitch *,.cl-glitch::before,.cl-glitch::after,.cl-glitch *::before,.cl-glitch *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -2686,10 +2695,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -2740,7 +2749,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -2752,7 +2762,7 @@
       "selector": ".cl-letters",
       "source": {
         "html": "<h2 class=\"cl-letters\">Welcome Aboard</h2>",
-        "css": ".cl-letters{font:800 38px/1.2 system-ui,sans-serif;color:#fff;margin:0}\n.cl-letters span{display:inline-block;opacity:0;transform:translateY(14px);animation:cl-lt .5s ease forwards}\n@keyframes cl-lt{to{opacity:1;transform:none}}",
+        "css": ".cl-letters{font:800 38px/1.2 system-ui,sans-serif;color:#fff;margin:0}\n.cl-letters span{display:inline-block;opacity:0;transform:translateY(14px);animation:cl-lt .5s ease forwards}\n@keyframes cl-lt{to{opacity:1;transform:none}}\n@media (prefers-reduced-motion: reduce){.cl-letters,.cl-letters *,.cl-letters::before,.cl-letters::after,.cl-letters *::before,.cl-letters *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "document.querySelectorAll('.cl-letters').forEach(function(el){var t=el.textContent;el.textContent='';t.split('').forEach(function(ch,i){var s=document.createElement('span');s.textContent=ch===' '?'\\u00a0':ch;s.style.animationDelay=(i*0.04)+'s';el.appendChild(s)})});"
       },
       "preview": {
@@ -2765,10 +2775,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -2895,7 +2905,8 @@
         "text",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -2906,7 +2917,7 @@
       "selector": ".cl-neon",
       "source": {
         "html": "<h2 class=\"cl-neon\">OPEN NOW</h2>",
-        "css": ".cl-neon{font:800 44px/1 system-ui,sans-serif;color:#eaffc7;margin:0;text-shadow:0 0 6px #B9F36B,0 0 18px #B9F36B,0 0 40px #B9F36B;animation:cl-flick 4s infinite}\n@keyframes cl-flick{0%,19%,23%,60%,64%,100%{opacity:1}20%,22%,61%,63%{opacity:.35}}",
+        "css": ".cl-neon{font:800 44px/1 system-ui,sans-serif;color:#eaffc7;margin:0;text-shadow:0 0 6px #B9F36B,0 0 18px #B9F36B,0 0 40px #B9F36B;animation:cl-flick 4s infinite}\n@keyframes cl-flick{0%,19%,23%,60%,64%,100%{opacity:1}20%,22%,61%,63%{opacity:.35}}\n@media (prefers-reduced-motion: reduce){.cl-neon,.cl-neon *,.cl-neon::before,.cl-neon::after,.cl-neon *::before,.cl-neon *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -2919,10 +2930,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -3199,7 +3210,8 @@
         "text",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -3210,7 +3222,7 @@
       "selector": ".cl-shimmer",
       "source": {
         "html": "<h2 class=\"cl-shimmer\">Limited Time Bonus</h2>",
-        "css": ".cl-shimmer{font:800 40px/1.1 system-ui,sans-serif;margin:0;background:linear-gradient(90deg,#B9F36B 0%,#fff 50%,#B9F36B 100%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cl-shim 3s linear infinite}\n@keyframes cl-shim{to{background-position:-200% 0}}",
+        "css": ".cl-shimmer{font:800 40px/1.1 system-ui,sans-serif;margin:0;background:linear-gradient(90deg,#B9F36B 0%,#fff 50%,#B9F36B 100%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cl-shim 3s linear infinite}\n@keyframes cl-shim{to{background-position:-200% 0}}\n@media (prefers-reduced-motion: reduce){.cl-shimmer,.cl-shimmer *,.cl-shimmer::before,.cl-shimmer::after,.cl-shimmer *::before,.cl-shimmer *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -3223,10 +3235,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -4436,7 +4448,8 @@
         "rows",
         "medium",
         "full-width",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -4447,7 +4460,7 @@
       "selector": ".cl-marquee",
       "source": {
         "html": "<div class=\"cl-marquee\"><div class=\"cl-marquee-track\"><span>ACME</span><span>NOVA</span><span>PIXEL</span><span>ORBIT</span><span>VERTEX</span><span>ACME</span><span>NOVA</span><span>PIXEL</span><span>ORBIT</span><span>VERTEX</span></div></div>",
-        "css": ".cl-marquee{overflow:hidden;padding:30px 0;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}\n.cl-marquee-track{display:flex;gap:60px;width:max-content;animation:cl-mq 18s linear infinite}\n.cl-marquee span{font:800 24px system-ui;color:#64748b;letter-spacing:.1em}\n@keyframes cl-mq{to{transform:translateX(-50%)}}",
+        "css": ".cl-marquee{overflow:hidden;padding:30px 0;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}\n.cl-marquee-track{display:flex;gap:60px;width:max-content;animation:cl-mq 18s linear infinite}\n.cl-marquee span{font:800 24px system-ui;color:#64748b;letter-spacing:.1em}\n@keyframes cl-mq{to{transform:translateX(-50%)}}\n@media (prefers-reduced-motion: reduce){.cl-marquee,.cl-marquee *,.cl-marquee::before,.cl-marquee::after,.cl-marquee *::before,.cl-marquee *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -4460,10 +4473,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -5199,7 +5212,8 @@
         "cards",
         "medium",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -5210,7 +5224,7 @@
       "selector": ".cl-bordercard",
       "source": {
         "html": "<div class=\"cl-bordercard\"><div><h3>VIP Access</h3><p>Limited seats this round.</p></div></div>",
-        "css": ".cl-bordercard{position:relative;width:280px;padding:2px;border-radius:18px;overflow:hidden;font-family:system-ui}\n.cl-bordercard::before{content:\"\";position:absolute;inset:-50%;background:conic-gradient(#B9F36B,transparent 30%,#22d3ee,transparent 70%,#B9F36B);animation:cl-rot 4s linear infinite}\n.cl-bordercard>div{position:relative;background:#141b28;border-radius:16px;padding:26px;color:#fff}\n.cl-bordercard h3{margin:0 0 6px}.cl-bordercard p{margin:0;color:#94a3b8}\n@keyframes cl-rot{to{transform:rotate(360deg)}}",
+        "css": ".cl-bordercard{position:relative;width:280px;padding:2px;border-radius:18px;overflow:hidden;font-family:system-ui}\n.cl-bordercard::before{content:\"\";position:absolute;inset:-50%;background:conic-gradient(#B9F36B,transparent 30%,#22d3ee,transparent 70%,#B9F36B);animation:cl-rot 4s linear infinite}\n.cl-bordercard>div{position:relative;background:#141b28;border-radius:16px;padding:26px;color:#fff}\n.cl-bordercard h3{margin:0 0 6px}.cl-bordercard p{margin:0;color:#94a3b8}\n@keyframes cl-rot{to{transform:rotate(360deg)}}\n@media (prefers-reduced-motion: reduce){.cl-bordercard,.cl-bordercard *,.cl-bordercard::before,.cl-bordercard::after,.cl-bordercard *::before,.cl-bordercard *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -5223,10 +5237,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -6111,7 +6125,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -6123,7 +6138,7 @@
       "selector": ".cl-validate",
       "source": {
         "html": "<form class=\"cl-validate\" novalidate><input type=\"email\" placeholder=\"Enter a valid email\"><button>Join</button><small></small></form>",
-        "css": ".cl-validate{display:flex;flex-wrap:wrap;gap:8px;width:380px;max-width:100%;font-family:system-ui}\n.cl-validate input{flex:1;min-width:0;padding:13px;border:1px solid #2a3446;border-radius:10px;background:#0f1622;color:#fff;font-size:16px}\n.cl-validate button{padding:13px 20px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font-weight:800;cursor:pointer}\n.cl-validate small{flex-basis:100%;color:#f87171;min-height:1em}\n.cl-validate input.is-bad{border-color:#f87171;animation:cl-vshake .4s}\n@keyframes cl-vshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}",
+        "css": ".cl-validate{display:flex;flex-wrap:wrap;gap:8px;width:380px;max-width:100%;font-family:system-ui}\n.cl-validate input{flex:1;min-width:0;padding:13px;border:1px solid #2a3446;border-radius:10px;background:#0f1622;color:#fff;font-size:16px}\n.cl-validate button{padding:13px 20px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font-weight:800;cursor:pointer}\n.cl-validate small{flex-basis:100%;color:#f87171;min-height:1em}\n.cl-validate input.is-bad{border-color:#f87171;animation:cl-vshake .4s}\n@keyframes cl-vshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}\n@media (prefers-reduced-motion: reduce){.cl-validate,.cl-validate *,.cl-validate::before,.cl-validate::after,.cl-validate *::before,.cl-validate *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "document.querySelectorAll('.cl-validate').forEach(function(f){var i=f.querySelector('input'),m=f.querySelector('small');f.addEventListener('submit',function(e){e.preventDefault();var ok=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(i.value);i.classList.remove('is-bad');void i.offsetWidth;if(!ok){i.classList.add('is-bad');m.textContent='Please enter a valid email.'}else{m.style.color='#B9F36B';m.textContent='Looks good!'}})});"
       },
       "preview": {
@@ -6136,10 +6151,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -6344,7 +6359,8 @@
         "backgrounds",
         "easy",
         "full-width",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -6355,7 +6371,7 @@
       "selector": ".cl-animgrad",
       "source": {
         "html": "<section class=\"cl-animgrad\"><h2>Fresh energy</h2></section>",
-        "css": ".cl-animgrad{min-height:260px;display:grid;place-items:center;color:#fff;font-family:system-ui;background:linear-gradient(120deg,#151719,#1d3a0a,#0e3b45,#151719);background-size:300% 300%;animation:cl-grad 12s ease infinite}\n.cl-animgrad h2{margin:0;font-size:32px}\n@keyframes cl-grad{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}",
+        "css": ".cl-animgrad{min-height:260px;display:grid;place-items:center;color:#fff;font-family:system-ui;background:linear-gradient(120deg,#151719,#1d3a0a,#0e3b45,#151719);background-size:300% 300%;animation:cl-grad 12s ease infinite}\n.cl-animgrad h2{margin:0;font-size:32px}\n@keyframes cl-grad{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}\n@media (prefers-reduced-motion: reduce){.cl-animgrad,.cl-animgrad *,.cl-animgrad::before,.cl-animgrad::after,.cl-animgrad *::before,.cl-animgrad *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -6368,10 +6384,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -6570,7 +6586,8 @@
         "backgrounds",
         "medium",
         "full-width",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -6581,7 +6598,7 @@
       "selector": ".cl-blobs",
       "source": {
         "html": "<section class=\"cl-blobs\"><i></i><i></i><i></i><h2>Ambient depth</h2></section>",
-        "css": ".cl-blobs{position:relative;min-height:280px;display:grid;place-items:center;overflow:hidden;background:#151719;color:#fff;font-family:system-ui}\n.cl-blobs h2{position:relative;margin:0;font-size:32px}\n.cl-blobs i{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(60px);opacity:.55;animation:cl-blob 14s ease-in-out infinite alternate}\n.cl-blobs i:nth-child(1){background:#B9F36B;left:5%;top:-10%}\n.cl-blobs i:nth-child(2){background:#22d3ee;right:5%;bottom:-20%;animation-delay:-4s}\n.cl-blobs i:nth-child(3){background:#8b5cf6;left:40%;top:30%;animation-delay:-8s}\n@keyframes cl-blob{to{transform:translate(60px,-40px) scale(1.2)}}",
+        "css": ".cl-blobs{position:relative;min-height:280px;display:grid;place-items:center;overflow:hidden;background:#151719;color:#fff;font-family:system-ui}\n.cl-blobs h2{position:relative;margin:0;font-size:32px}\n.cl-blobs i{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(60px);opacity:.55;animation:cl-blob 14s ease-in-out infinite alternate}\n.cl-blobs i:nth-child(1){background:#B9F36B;left:5%;top:-10%}\n.cl-blobs i:nth-child(2){background:#22d3ee;right:5%;bottom:-20%;animation-delay:-4s}\n.cl-blobs i:nth-child(3){background:#8b5cf6;left:40%;top:30%;animation-delay:-8s}\n@keyframes cl-blob{to{transform:translate(60px,-40px) scale(1.2)}}\n@media (prefers-reduced-motion: reduce){.cl-blobs,.cl-blobs *,.cl-blobs::before,.cl-blobs::after,.cl-blobs *::before,.cl-blobs *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -6594,10 +6611,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -6722,7 +6739,8 @@
         "backgrounds",
         "medium",
         "full-width",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -6733,7 +6751,7 @@
       "selector": ".cl-aurora",
       "source": {
         "html": "<section class=\"cl-aurora\"><h2>Something magical</h2></section>",
-        "css": ".cl-aurora{position:relative;min-height:280px;display:grid;place-items:center;overflow:hidden;background:#05080e;color:#fff;font-family:system-ui}\n.cl-aurora::before{content:\"\";position:absolute;inset:-40%;background:radial-gradient(ellipse at 30% 40%,rgba(185,243,107,.35),transparent 40%),radial-gradient(ellipse at 70% 50%,rgba(34,211,238,.3),transparent 40%),radial-gradient(ellipse at 50% 80%,rgba(139,92,246,.3),transparent 40%);animation:cl-aur 16s linear infinite}\n.cl-aurora h2{position:relative;margin:0;font-size:32px}\n@keyframes cl-aur{to{transform:rotate(360deg)}}",
+        "css": ".cl-aurora{position:relative;min-height:280px;display:grid;place-items:center;overflow:hidden;background:#05080e;color:#fff;font-family:system-ui}\n.cl-aurora::before{content:\"\";position:absolute;inset:-40%;background:radial-gradient(ellipse at 30% 40%,rgba(185,243,107,.35),transparent 40%),radial-gradient(ellipse at 70% 50%,rgba(34,211,238,.3),transparent 40%),radial-gradient(ellipse at 50% 80%,rgba(139,92,246,.3),transparent 40%);animation:cl-aur 16s linear infinite}\n.cl-aurora h2{position:relative;margin:0;font-size:32px}\n@keyframes cl-aur{to{transform:rotate(360deg)}}\n@media (prefers-reduced-motion: reduce){.cl-aurora,.cl-aurora *,.cl-aurora::before,.cl-aurora::after,.cl-aurora *::before,.cl-aurora *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -6746,10 +6764,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -6954,7 +6972,8 @@
         "backgrounds",
         "easy",
         "full-width",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -6965,7 +6984,7 @@
       "selector": ".cl-stripes",
       "source": {
         "html": "<section class=\"cl-stripes\"><h2>FLASH SALE</h2></section>",
-        "css": ".cl-stripes{min-height:200px;display:grid;place-items:center;color:#151719;font-family:system-ui;background:repeating-linear-gradient(45deg,#B9F36B 0 22px,#8ee000 22px 44px);animation:cl-strp 2s linear infinite;background-size:62px 62px}\n.cl-stripes h2{margin:0;font-size:36px;font-weight:900;background:#151719;color:#B9F36B;padding:8px 20px;border-radius:10px}\n@keyframes cl-strp{to{background-position:62px 0}}",
+        "css": ".cl-stripes{min-height:200px;display:grid;place-items:center;color:#151719;font-family:system-ui;background:repeating-linear-gradient(45deg,#B9F36B 0 22px,#8ee000 22px 44px);animation:cl-strp 2s linear infinite;background-size:62px 62px}\n.cl-stripes h2{margin:0;font-size:36px;font-weight:900;background:#151719;color:#B9F36B;padding:8px 20px;border-radius:10px}\n@keyframes cl-strp{to{background-position:62px 0}}\n@media (prefers-reduced-motion: reduce){.cl-stripes,.cl-stripes *,.cl-stripes::before,.cl-stripes::after,.cl-stripes *::before,.cl-stripes *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -6978,10 +6997,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -8489,7 +8508,8 @@
         "full-width",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -8501,7 +8521,7 @@
       "selector": ".cl-modal",
       "source": {
         "html": "<div style=\"padding:40px;text-align:center\"><button class=\"cl-modal-open\" style=\"padding:14px 26px;background:#B9F36B;border:0;border-radius:10px;font-weight:800;cursor:pointer\">Open Offer</button></div><div class=\"cl-modal\" role=\"dialog\" aria-modal=\"true\" hidden><div class=\"cl-modal-box\"><button class=\"cl-modal-x\" aria-label=\"Close\">&times;</button><h3>Wait! Special bonus</h3><p>Get the template pack free when you join today.</p><a href=\"#\">Claim Bonus</a></div></div>",
-        "css": ".cl-modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}\n.cl-modal[hidden]{display:none}\n.cl-modal-box{position:relative;width:420px;max-width:100%;padding:32px;border-radius:20px;background:#141b28;border:1px solid #232c3d;color:#fff;font-family:system-ui;text-align:center;animation:cl-pop .3s ease}\n.cl-modal-box h3{margin:0 0 8px;font-size:24px}.cl-modal-box p{color:#cbd5e1}\n.cl-modal-box a{display:inline-block;margin-top:10px;background:#B9F36B;color:#151719;padding:13px 24px;border-radius:10px;font-weight:800;text-decoration:none}\n.cl-modal-x{position:absolute;right:12px;top:8px;background:none;border:0;color:#94a3b8;font-size:28px;cursor:pointer}\n@keyframes cl-pop{from{opacity:0;transform:scale(.92)}}",
+        "css": ".cl-modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}\n.cl-modal[hidden]{display:none}\n.cl-modal-box{position:relative;width:420px;max-width:100%;padding:32px;border-radius:20px;background:#141b28;border:1px solid #232c3d;color:#fff;font-family:system-ui;text-align:center;animation:cl-pop .3s ease}\n.cl-modal-box h3{margin:0 0 8px;font-size:24px}.cl-modal-box p{color:#cbd5e1}\n.cl-modal-box a{display:inline-block;margin-top:10px;background:#B9F36B;color:#151719;padding:13px 24px;border-radius:10px;font-weight:800;text-decoration:none}\n.cl-modal-x{position:absolute;right:12px;top:8px;background:none;border:0;color:#94a3b8;font-size:28px;cursor:pointer}\n@keyframes cl-pop{from{opacity:0;transform:scale(.92)}}\n@media (prefers-reduced-motion: reduce){.cl-modal,.cl-modal *,.cl-modal::before,.cl-modal::after,.cl-modal *::before,.cl-modal *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "var m=document.querySelector('.cl-modal');function close(){m.hidden=true}document.querySelectorAll('.cl-modal-open').forEach(function(b){b.addEventListener('click',function(){m.hidden=false})});m.querySelector('.cl-modal-x').addEventListener('click',close);m.addEventListener('click',function(e){if(e.target===m)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});"
       },
       "preview": {
@@ -8514,10 +8534,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -8646,7 +8666,8 @@
         "full-width",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -8658,7 +8679,7 @@
       "selector": ".cl-timed",
       "source": {
         "html": "<div style=\"padding:40px;color:#94a3b8;font:15px system-ui;text-align:center\">A popup opens after 3 seconds...</div><div class=\"cl-timed\" data-delay=\"3\" hidden><div><button aria-label=\"Close\">&times;</button><h3>Free Webinar Seat</h3><p>Seats are limited. Save yours now.</p><a href=\"#\">Reserve My Seat</a></div></div>",
-        "css": ".cl-timed{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(0,0,0,.6);padding:20px}\n.cl-timed[hidden]{display:none}\n.cl-timed>div{position:relative;width:380px;max-width:100%;padding:30px;border-radius:18px;background:#141b28;text-align:center;color:#fff;font-family:system-ui;animation:cl-pop .35s}\n.cl-timed h3{margin:0 0 6px}.cl-timed p{color:#cbd5e1}\n.cl-timed a{display:inline-block;background:#B9F36B;color:#151719;padding:12px 22px;border-radius:10px;font-weight:800;text-decoration:none}\n.cl-timed button{position:absolute;right:12px;top:6px;background:none;border:0;color:#94a3b8;font-size:26px;cursor:pointer}\n@keyframes cl-pop{from{opacity:0;transform:translateY(20px)}}",
+        "css": ".cl-timed{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(0,0,0,.6);padding:20px}\n.cl-timed[hidden]{display:none}\n.cl-timed>div{position:relative;width:380px;max-width:100%;padding:30px;border-radius:18px;background:#141b28;text-align:center;color:#fff;font-family:system-ui;animation:cl-pop .35s}\n.cl-timed h3{margin:0 0 6px}.cl-timed p{color:#cbd5e1}\n.cl-timed a{display:inline-block;background:#B9F36B;color:#151719;padding:12px 22px;border-radius:10px;font-weight:800;text-decoration:none}\n.cl-timed button{position:absolute;right:12px;top:6px;background:none;border:0;color:#94a3b8;font-size:26px;cursor:pointer}\n@keyframes cl-pop{from{opacity:0;transform:translateY(20px)}}\n@media (prefers-reduced-motion: reduce){.cl-timed,.cl-timed *,.cl-timed::before,.cl-timed::after,.cl-timed *::before,.cl-timed *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "var p=document.querySelector('.cl-timed'),d=(+p.getAttribute('data-delay')||5)*1000;setTimeout(function(){p.hidden=false},d);p.querySelector('button').addEventListener('click',function(){p.hidden=true});"
       },
       "preview": {
@@ -8671,10 +8692,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -8725,7 +8746,8 @@
         "full-width",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -8737,7 +8759,7 @@
       "selector": ".cl-slidebox",
       "source": {
         "html": "<div style=\"height:260px\"></div><aside class=\"cl-slidebox\"><button aria-label=\"Close\">&times;</button><b>Need help choosing?</b><p>Book a free 15-minute call.</p><a href=\"#\">Book now</a></aside>",
-        "css": ".cl-slidebox{position:fixed;right:20px;bottom:20px;width:280px;padding:20px;border-radius:16px;background:#141b28;border:1px solid #B9F36B;color:#fff;font-family:system-ui;box-shadow:0 20px 40px rgba(0,0,0,.5);transform:translateX(130%);animation:cl-slin .6s 1s forwards;z-index:999}\n.cl-slidebox p{color:#cbd5e1;margin:6px 0 12px;font-size:14px}\n.cl-slidebox a{color:#B9F36B;font-weight:800}\n.cl-slidebox button{position:absolute;right:10px;top:4px;background:none;border:0;color:#94a3b8;font-size:22px;cursor:pointer}\n@keyframes cl-slin{to{transform:none}}",
+        "css": ".cl-slidebox{position:fixed;right:20px;bottom:20px;width:280px;padding:20px;border-radius:16px;background:#141b28;border:1px solid #B9F36B;color:#fff;font-family:system-ui;box-shadow:0 20px 40px rgba(0,0,0,.5);transform:translateX(130%);animation:cl-slin .6s 1s forwards;z-index:999}\n.cl-slidebox p{color:#cbd5e1;margin:6px 0 12px;font-size:14px}\n.cl-slidebox a{color:#B9F36B;font-weight:800}\n.cl-slidebox button{position:absolute;right:10px;top:4px;background:none;border:0;color:#94a3b8;font-size:22px;cursor:pointer}\n@keyframes cl-slin{to{transform:none}}\n@media (prefers-reduced-motion: reduce){.cl-slidebox,.cl-slidebox *,.cl-slidebox::before,.cl-slidebox::after,.cl-slidebox *::before,.cl-slidebox *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "document.querySelectorAll('.cl-slidebox button').forEach(function(b){b.addEventListener('click',function(){b.parentNode.style.display='none'})});"
       },
       "preview": {
@@ -8750,10 +8772,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -8962,6 +8984,7 @@
         "interactive",
         "javascript",
         "motion",
+        "responsive",
         "hover"
       ],
       "complexity": "Medium",
@@ -8974,7 +8997,7 @@
       "selector": ".cl-lightbox",
       "source": {
         "html": "<div class=\"cl-lightbox\"><img src=\"{{IMG}}\" alt=\"Shot 1\"><img src=\"{{IMG}}\" alt=\"Shot 2\"><img src=\"{{IMG}}\" alt=\"Shot 3\"></div>",
-        "css": ".cl-lightbox{display:flex;gap:10px}\n.cl-lightbox img{width:100px;height:75px;object-fit:cover;border-radius:10px;cursor:zoom-in;transition:transform .2s}\n.cl-lightbox img:hover{transform:scale(1.05)}\n.cl-lb-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(0,0,0,.85);cursor:zoom-out;padding:20px}\n.cl-lb-overlay img{max-width:90vw;max-height:85vh;border-radius:14px;animation:cl-pop .25s}\n@keyframes cl-pop{from{opacity:0;transform:scale(.9)}}",
+        "css": ".cl-lightbox{display:flex;gap:10px}\n.cl-lightbox img{width:100px;height:75px;object-fit:cover;border-radius:10px;cursor:zoom-in;transition:transform .2s}\n.cl-lightbox img:hover{transform:scale(1.05)}\n.cl-lb-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(0,0,0,.85);cursor:zoom-out;padding:20px}\n.cl-lb-overlay img{max-width:90vw;max-height:85vh;border-radius:14px;animation:cl-pop .25s}\n@keyframes cl-pop{from{opacity:0;transform:scale(.9)}}\n@media (prefers-reduced-motion: reduce){.cl-lightbox,.cl-lightbox *,.cl-lightbox::before,.cl-lightbox::after,.cl-lightbox *::before,.cl-lightbox *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "document.querySelectorAll('.cl-lightbox img').forEach(function(img){img.addEventListener('click',function(){var o=document.createElement('div');o.className='cl-lb-overlay';var big=document.createElement('img');big.src=img.src;big.alt=img.alt;o.appendChild(big);o.addEventListener('click',function(){o.remove()});document.body.appendChild(o)})});"
       },
       "preview": {
@@ -8987,10 +9010,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -9432,7 +9455,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -9444,7 +9468,7 @@
       "selector": ".cl-flipcd",
       "source": {
         "html": "<div class=\"cl-flipcd\" data-end=\"2027-01-01T00:00:00\"><span data-u=\"h\">00</span><i>:</i><span data-u=\"m\">00</span><i>:</i><span data-u=\"s\">00</span></div>",
-        "css": ".cl-flipcd{display:flex;align-items:center;gap:6px;font:800 40px system-ui;color:#fff}\n.cl-flipcd span{position:relative;padding:10px 12px;border-radius:10px;background:linear-gradient(#1e293b 50%,#141b28 50%);font-variant-numeric:tabular-nums;box-shadow:0 8px 18px rgba(0,0,0,.4)}\n.cl-flipcd span::after{content:\"\";position:absolute;left:0;right:0;top:50%;height:1px;background:#151719}\n.cl-flipcd span.is-flip{animation:cl-flp .4s}\n.cl-flipcd i{color:#B9F36B;font-style:normal}\n@keyframes cl-flp{50%{transform:rotateX(70deg)}}",
+        "css": ".cl-flipcd{display:flex;align-items:center;gap:6px;font:800 40px system-ui;color:#fff}\n.cl-flipcd span{position:relative;padding:10px 12px;border-radius:10px;background:linear-gradient(#1e293b 50%,#141b28 50%);font-variant-numeric:tabular-nums;box-shadow:0 8px 18px rgba(0,0,0,.4)}\n.cl-flipcd span::after{content:\"\";position:absolute;left:0;right:0;top:50%;height:1px;background:#151719}\n.cl-flipcd span.is-flip{animation:cl-flp .4s}\n.cl-flipcd i{color:#B9F36B;font-style:normal}\n@keyframes cl-flp{50%{transform:rotateX(70deg)}}\n@media (prefers-reduced-motion: reduce){.cl-flipcd,.cl-flipcd *,.cl-flipcd::before,.cl-flipcd::after,.cl-flipcd *::before,.cl-flipcd *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "function pad(n){return String(n).padStart(2,'0')}function parts(ms){ms=Math.max(0,ms);return{d:Math.floor(ms/864e5),h:Math.floor(ms/36e5)%24,m:Math.floor(ms/6e4)%60,s:Math.floor(ms/1e3)%60}}document.querySelectorAll('.cl-flipcd').forEach(function(w){var end=new Date(w.getAttribute('data-end')).getTime();function t(){var p=parts(end-Date.now());p.h+=p.d*24;w.querySelectorAll('[data-u]').forEach(function(s){var v=pad(p[s.getAttribute('data-u')]);if(s.textContent!==v){s.textContent=v;s.classList.remove('is-flip');void s.offsetWidth;s.classList.add('is-flip')}})}t();setInterval(t,1000)});"
       },
       "preview": {
@@ -9457,10 +9481,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -9744,7 +9768,8 @@
         "progress",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -9755,7 +9780,7 @@
       "selector": ".cl-pbar",
       "source": {
         "html": "<div class=\"cl-pbar\" style=\"--p:72%\"><div><span>Course progress</span><b>72%</b></div><i></i></div>",
-        "css": ".cl-pbar{width:360px;max-width:100%;font:600 14px system-ui;color:#e2e8f0}\n.cl-pbar>div{display:flex;justify-content:space-between;margin-bottom:8px}.cl-pbar b{color:#B9F36B}\n.cl-pbar i{display:block;height:10px;border-radius:999px;background:#232c3d;position:relative;overflow:hidden}\n.cl-pbar i::after{content:\"\";position:absolute;inset:0;width:var(--p);background:linear-gradient(90deg,#6fbf00,#B9F36B);border-radius:inherit;animation:cl-pgrow 1.4s ease}\n@keyframes cl-pgrow{from{width:0}}",
+        "css": ".cl-pbar{width:360px;max-width:100%;font:600 14px system-ui;color:#e2e8f0}\n.cl-pbar>div{display:flex;justify-content:space-between;margin-bottom:8px}.cl-pbar b{color:#B9F36B}\n.cl-pbar i{display:block;height:10px;border-radius:999px;background:#232c3d;position:relative;overflow:hidden}\n.cl-pbar i::after{content:\"\";position:absolute;inset:0;width:var(--p);background:linear-gradient(90deg,#6fbf00,#B9F36B);border-radius:inherit;animation:cl-pgrow 1.4s ease}\n@keyframes cl-pgrow{from{width:0}}\n@media (prefers-reduced-motion: reduce){.cl-pbar,.cl-pbar *,.cl-pbar::before,.cl-pbar::after,.cl-pbar *::before,.cl-pbar *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -9768,10 +9793,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -10209,7 +10234,8 @@
         "progress",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -10220,7 +10246,7 @@
       "selector": ".cl-stripebar",
       "source": {
         "html": "<div class=\"cl-stripebar\"><span style=\"width:65%\">65% claimed</span></div>",
-        "css": ".cl-stripebar{width:360px;max-width:100%;height:26px;border-radius:999px;background:#232c3d;overflow:hidden;font:700 12px system-ui}\n.cl-stripebar span{display:flex;align-items:center;justify-content:center;height:100%;color:#151719;background:repeating-linear-gradient(45deg,#B9F36B 0 12px,#8ee000 12px 24px);background-size:34px 34px;animation:cl-stb 1s linear infinite;border-radius:inherit}\n@keyframes cl-stb{to{background-position:34px 0}}",
+        "css": ".cl-stripebar{width:360px;max-width:100%;height:26px;border-radius:999px;background:#232c3d;overflow:hidden;font:700 12px system-ui}\n.cl-stripebar span{display:flex;align-items:center;justify-content:center;height:100%;color:#151719;background:repeating-linear-gradient(45deg,#B9F36B 0 12px,#8ee000 12px 24px);background-size:34px 34px;animation:cl-stb 1s linear infinite;border-radius:inherit}\n@keyframes cl-stb{to{background-position:34px 0}}\n@media (prefers-reduced-motion: reduce){.cl-stripebar,.cl-stripebar *,.cl-stripebar::before,.cl-stripebar::after,.cl-stripebar *::before,.cl-stripebar *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -10233,10 +10259,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -10366,7 +10392,8 @@
         "full-width",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -10378,7 +10405,7 @@
       "selector": ".cl-recent",
       "source": {
         "html": "<div style=\"height:240px\"></div><div class=\"cl-recent\" hidden><span class=\"cl-recent-ic\">&#10003;</span><div><b></b><small></small></div></div>",
-        "css": ".cl-recent{position:fixed;left:16px;bottom:16px;display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;background:#141b28;border:1px solid #232c3d;color:#fff;font:14px system-ui;box-shadow:0 14px 30px rgba(0,0,0,.45);animation:cl-rin .5s;z-index:999;max-width:320px}\n.cl-recent[hidden]{display:none}\n.cl-recent-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#B9F36B;color:#151719;font-weight:900;flex:none}\n.cl-recent small{display:block;color:#94a3b8}\n@keyframes cl-rin{from{opacity:0;transform:translateY(20px)}}",
+        "css": ".cl-recent{position:fixed;left:16px;bottom:16px;display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;background:#141b28;border:1px solid #232c3d;color:#fff;font:14px system-ui;box-shadow:0 14px 30px rgba(0,0,0,.45);animation:cl-rin .5s;z-index:999;max-width:320px}\n.cl-recent[hidden]{display:none}\n.cl-recent-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#B9F36B;color:#151719;font-weight:900;flex:none}\n.cl-recent small{display:block;color:#94a3b8}\n@keyframes cl-rin{from{opacity:0;transform:translateY(20px)}}\n@media (prefers-reduced-motion: reduce){.cl-recent,.cl-recent *,.cl-recent::before,.cl-recent::after,.cl-recent *::before,.cl-recent *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "var items=[['Someone in Manila','joined the Starter plan'],['Someone in Austin','grabbed the bundle'],['Someone in London','registered for the webinar']];var el=document.querySelector('.cl-recent'),i=0;function show(){el.querySelector('b').textContent=items[i][0];el.querySelector('small').textContent=items[i][1];el.hidden=false;setTimeout(function(){el.hidden=true},4000);i=(i+1)%items.length}setTimeout(show,1500);setInterval(show,8000);"
       },
       "preview": {
@@ -10391,10 +10418,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -10898,7 +10925,8 @@
         "social",
         "medium",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -10909,7 +10937,7 @@
       "selector": ".cl-seal",
       "source": {
         "html": "<div class=\"cl-seal\"><svg viewBox=\"0 0 200 200\"><defs><path id=\"cl-sealp\" d=\"M100,100 m-75,0 a75,75 0 1,1 150,0 a75,75 0 1,1 -150,0\"/></defs><text><textPath href=\"#cl-sealp\">MONEY-BACK GUARANTEE &#8226; RISK FREE &#8226; </textPath></text></svg><b>30<small>DAY</small></b></div>",
-        "css": ".cl-seal{position:relative;width:170px;height:170px;font-family:system-ui}\n.cl-seal svg{width:100%;height:100%;animation:cl-sealr 18s linear infinite}\n.cl-seal text{fill:#B9F36B;font-size:15px;font-weight:800;letter-spacing:3px}\n.cl-seal b{position:absolute;inset:32px;border-radius:50%;background:#B9F36B;color:#151719;display:grid;place-content:center;text-align:center;font-size:40px;line-height:1}\n.cl-seal small{display:block;font-size:13px;letter-spacing:.2em}\n@keyframes cl-sealr{to{transform:rotate(360deg)}}",
+        "css": ".cl-seal{position:relative;width:170px;height:170px;font-family:system-ui}\n.cl-seal svg{width:100%;height:100%;animation:cl-sealr 18s linear infinite}\n.cl-seal text{fill:#B9F36B;font-size:15px;font-weight:800;letter-spacing:3px}\n.cl-seal b{position:absolute;inset:32px;border-radius:50%;background:#B9F36B;color:#151719;display:grid;place-content:center;text-align:center;font-size:40px;line-height:1}\n.cl-seal small{display:block;font-size:13px;letter-spacing:.2em}\n@keyframes cl-sealr{to{transform:rotate(360deg)}}\n@media (prefers-reduced-motion: reduce){.cl-seal,.cl-seal *,.cl-seal::before,.cl-seal::after,.cl-seal *::before,.cl-seal *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -10922,10 +10950,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -11051,7 +11079,8 @@
         "video",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -11062,7 +11091,7 @@
       "selector": ".cl-play",
       "source": {
         "html": "<button class=\"cl-play\" aria-label=\"Play video\"><span></span></button>",
-        "css": ".cl-play{position:relative;width:84px;height:84px;border-radius:50%;border:0;background:#B9F36B;cursor:pointer;display:grid;place-items:center}\n.cl-play span{width:0;height:0;border-left:24px solid #151719;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}\n.cl-play::before,.cl-play::after{content:\"\";position:absolute;inset:0;border-radius:50%;border:2px solid #B9F36B;animation:cl-pring 2s ease-out infinite}\n.cl-play::after{animation-delay:1s}\n@keyframes cl-pring{to{transform:scale(1.8);opacity:0}}",
+        "css": ".cl-play{position:relative;width:84px;height:84px;border-radius:50%;border:0;background:#B9F36B;cursor:pointer;display:grid;place-items:center}\n.cl-play span{width:0;height:0;border-left:24px solid #151719;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}\n.cl-play::before,.cl-play::after{content:\"\";position:absolute;inset:0;border-radius:50%;border:2px solid #B9F36B;animation:cl-pring 2s ease-out infinite}\n.cl-play::after{animation-delay:1s}\n@keyframes cl-pring{to{transform:scale(1.8);opacity:0}}\n@media (prefers-reduced-motion: reduce){.cl-play,.cl-play *,.cl-play::before,.cl-play::after,.cl-play *::before,.cl-play *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -11075,10 +11104,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -11432,7 +11461,8 @@
         "video",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -11443,7 +11473,7 @@
       "selector": ".cl-soundon",
       "source": {
         "html": "<div class=\"cl-soundon\">&#128266; Make sure your sound is ON &mdash; the video starts in a moment</div>",
-        "css": ".cl-soundon{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;background:#facc15;color:#151719;font:800 15px system-ui;animation:cl-sbl 1.6s ease-in-out infinite}\n@keyframes cl-sbl{50%{opacity:.75}}",
+        "css": ".cl-soundon{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;background:#facc15;color:#151719;font:800 15px system-ui;animation:cl-sbl 1.6s ease-in-out infinite}\n@keyframes cl-sbl{50%{opacity:.75}}\n@media (prefers-reduced-motion: reduce){.cl-soundon,.cl-soundon *,.cl-soundon::before,.cl-soundon::after,.cl-soundon *::before,.cl-soundon *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -11456,10 +11486,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -11590,7 +11620,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -11602,7 +11633,7 @@
       "selector": ".cl-delaycta",
       "source": {
         "html": "<div class=\"cl-delaycta\" data-delay=\"5\"><a href=\"#\">Yes! I'm Ready to Join &rarr;</a></div><p style=\"color:#64748b;font:13px system-ui;text-align:center\">Button appears after 5 seconds (demo)</p>",
-        "css": ".cl-delaycta{display:none;text-align:center}\n.cl-delaycta.is-shown{display:block;animation:cl-dcin .6s ease}\n.cl-delaycta a{display:inline-block;padding:16px 30px;border-radius:12px;background:#B9F36B;color:#151719;font:800 18px system-ui;text-decoration:none}\n@keyframes cl-dcin{from{opacity:0;transform:translateY(16px)}}",
+        "css": ".cl-delaycta{display:none;text-align:center}\n.cl-delaycta.is-shown{display:block;animation:cl-dcin .6s ease}\n.cl-delaycta a{display:inline-block;padding:16px 30px;border-radius:12px;background:#B9F36B;color:#151719;font:800 18px system-ui;text-decoration:none}\n@keyframes cl-dcin{from{opacity:0;transform:translateY(16px)}}\n@media (prefers-reduced-motion: reduce){.cl-delaycta,.cl-delaycta *,.cl-delaycta::before,.cl-delaycta::after,.cl-delaycta *::before,.cl-delaycta *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "document.querySelectorAll('.cl-delaycta').forEach(function(el){var d=(+el.getAttribute('data-delay')||30)*1000;setTimeout(function(){el.classList.add('is-shown')},d)});"
       },
       "preview": {
@@ -11615,10 +11646,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -12654,7 +12685,8 @@
         "dividers",
         "medium",
         "full-width",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -12665,7 +12697,7 @@
       "selector": ".cl-hrscan",
       "source": {
         "html": "<div style=\"padding:40px\"><div class=\"cl-hrscan\"></div></div>",
-        "css": ".cl-hrscan{position:relative;height:2px;background:#1e293b;overflow:hidden;border-radius:2px}\n.cl-hrscan::after{content:\"\";position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,#B9F36B,transparent);box-shadow:0 0 12px #B9F36B;animation:cl-scan 2.5s ease-in-out infinite}\n@keyframes cl-scan{to{left:100%}}",
+        "css": ".cl-hrscan{position:relative;height:2px;background:#1e293b;overflow:hidden;border-radius:2px}\n.cl-hrscan::after{content:\"\";position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,#B9F36B,transparent);box-shadow:0 0 12px #B9F36B;animation:cl-scan 2.5s ease-in-out infinite}\n@keyframes cl-scan{to{left:100%}}\n@media (prefers-reduced-motion: reduce){.cl-hrscan,.cl-hrscan *,.cl-hrscan::before,.cl-hrscan::after,.cl-hrscan *::before,.cl-hrscan *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -12678,10 +12710,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -12880,7 +12912,8 @@
         "loading",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -12891,7 +12924,7 @@
       "selector": ".cl-spinner",
       "source": {
         "html": "<div class=\"cl-spinner\" role=\"status\" aria-label=\"Loading\"></div>",
-        "css": ".cl-spinner{width:48px;height:48px;border:4px solid #232c3d;border-top-color:#B9F36B;border-radius:50%;animation:cl-spin .8s linear infinite}\n@keyframes cl-spin{to{transform:rotate(360deg)}}",
+        "css": ".cl-spinner{width:48px;height:48px;border:4px solid #232c3d;border-top-color:#B9F36B;border-radius:50%;animation:cl-spin .8s linear infinite}\n@keyframes cl-spin{to{transform:rotate(360deg)}}\n@media (prefers-reduced-motion: reduce){.cl-spinner,.cl-spinner *,.cl-spinner::before,.cl-spinner::after,.cl-spinner *::before,.cl-spinner *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -12904,10 +12937,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -12956,7 +12989,8 @@
         "loading",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -12967,7 +13001,7 @@
       "selector": ".cl-dots",
       "source": {
         "html": "<div class=\"cl-dots\" role=\"status\" aria-label=\"Loading\"><span></span><span></span><span></span></div>",
-        "css": ".cl-dots{display:flex;gap:8px}\n.cl-dots span{width:12px;height:12px;border-radius:50%;background:#B9F36B;animation:cl-dot 1s ease-in-out infinite}\n.cl-dots span:nth-child(2){animation-delay:.15s}.cl-dots span:nth-child(3){animation-delay:.3s}\n@keyframes cl-dot{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-12px);opacity:1}}",
+        "css": ".cl-dots{display:flex;gap:8px}\n.cl-dots span{width:12px;height:12px;border-radius:50%;background:#B9F36B;animation:cl-dot 1s ease-in-out infinite}\n.cl-dots span:nth-child(2){animation-delay:.15s}.cl-dots span:nth-child(3){animation-delay:.3s}\n@keyframes cl-dot{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-12px);opacity:1}}\n@media (prefers-reduced-motion: reduce){.cl-dots,.cl-dots *,.cl-dots::before,.cl-dots::after,.cl-dots *::before,.cl-dots *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -12980,10 +13014,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -13032,7 +13066,8 @@
         "loading",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -13043,7 +13078,7 @@
       "selector": ".cl-skeleton",
       "source": {
         "html": "<div class=\"cl-skeleton\"><i class=\"cl-sk-img\"></i><i></i><i style=\"width:60%\"></i></div>",
-        "css": ".cl-skeleton{width:280px;padding:16px;border-radius:16px;background:#141b28}\n.cl-skeleton i{display:block;height:14px;margin-top:12px;border-radius:6px;background:linear-gradient(90deg,#1e293b 25%,#2b3a52 50%,#1e293b 75%) 0 0/200% 100%;animation:cl-sk 1.3s linear infinite}\n.cl-skeleton .cl-sk-img{height:140px;margin:0}\n@keyframes cl-sk{to{background-position:-200% 0}}",
+        "css": ".cl-skeleton{width:280px;padding:16px;border-radius:16px;background:#141b28}\n.cl-skeleton i{display:block;height:14px;margin-top:12px;border-radius:6px;background:linear-gradient(90deg,#1e293b 25%,#2b3a52 50%,#1e293b 75%) 0 0/200% 100%;animation:cl-sk 1.3s linear infinite}\n.cl-skeleton .cl-sk-img{height:140px;margin:0}\n@keyframes cl-sk{to{background-position:-200% 0}}\n@media (prefers-reduced-motion: reduce){.cl-skeleton,.cl-skeleton *,.cl-skeleton::before,.cl-skeleton::after,.cl-skeleton *::before,.cl-skeleton *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -13056,10 +13091,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -13108,7 +13143,8 @@
         "loading",
         "easy",
         "full-width",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -13119,7 +13155,7 @@
       "selector": "body",
       "source": {
         "html": "<div style=\"padding:60px;text-align:center;color:#fff;font:700 24px system-ui\">This page faded in.</div>",
-        "css": "body{animation:cl-pagein .8s ease both}\n@keyframes cl-pagein{from{opacity:0}}",
+        "css": "body{animation:cl-pagein .8s ease both}\n@keyframes cl-pagein{from{opacity:0}}\n@media (prefers-reduced-motion: reduce){body,body *,body::before,body::after,body *::before,body *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -13132,10 +13168,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -13263,7 +13299,8 @@
         "loading",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -13274,7 +13311,7 @@
       "selector": ".cl-logoload",
       "source": {
         "html": "<div class=\"cl-logoload\">C</div>",
-        "css": ".cl-logoload{width:70px;height:70px;border-radius:18px;display:grid;place-items:center;background:#B9F36B;color:#151719;font:900 34px system-ui;animation:cl-lp 1.4s ease-in-out infinite}\n@keyframes cl-lp{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(185,243,107,.6)}50%{transform:scale(.92);box-shadow:0 0 0 18px rgba(185,243,107,0)}}",
+        "css": ".cl-logoload{width:70px;height:70px;border-radius:18px;display:grid;place-items:center;background:#B9F36B;color:#151719;font:900 34px system-ui;animation:cl-lp 1.4s ease-in-out infinite}\n@keyframes cl-lp{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(185,243,107,.6)}50%{transform:scale(.92);box-shadow:0 0 0 18px rgba(185,243,107,0)}}\n@media (prefers-reduced-motion: reduce){.cl-logoload,.cl-logoload *,.cl-logoload::before,.cl-logoload::after,.cl-logoload *::before,.cl-logoload *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -13287,10 +13324,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -13341,7 +13378,8 @@
         "full-width",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -13353,7 +13391,7 @@
       "selector": ".cl-preloader",
       "source": {
         "html": "<div class=\"cl-preloader\"><div></div></div><div style=\"padding:60px;text-align:center;color:#fff;font:700 22px system-ui\">Page content</div>",
-        "css": ".cl-preloader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#151719;transition:opacity .5s,visibility .5s}\n.cl-preloader div{width:46px;height:46px;border:4px solid #232c3d;border-top-color:#B9F36B;border-radius:50%;animation:cl-spin .8s linear infinite}\n.cl-preloader.is-done{opacity:0;visibility:hidden}\n@keyframes cl-spin{to{transform:rotate(360deg)}}",
+        "css": ".cl-preloader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#151719;transition:opacity .5s,visibility .5s}\n.cl-preloader div{width:46px;height:46px;border:4px solid #232c3d;border-top-color:#B9F36B;border-radius:50%;animation:cl-spin .8s linear infinite}\n.cl-preloader.is-done{opacity:0;visibility:hidden}\n@keyframes cl-spin{to{transform:rotate(360deg)}}\n@media (prefers-reduced-motion: reduce){.cl-preloader,.cl-preloader *,.cl-preloader::before,.cl-preloader::after,.cl-preloader *::before,.cl-preloader *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "var p=document.querySelector('.cl-preloader');function hide(){setTimeout(function(){p.classList.add('is-done')},800)}if(document.readyState==='complete')hide();else window.addEventListener('load',hide);"
       },
       "preview": {
@@ -13366,10 +13404,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -13418,7 +13456,8 @@
         "loading",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -13429,7 +13468,7 @@
       "selector": ".cl-barload",
       "source": {
         "html": "<div class=\"cl-barload\" role=\"status\" aria-label=\"Loading\"></div>",
-        "css": ".cl-barload{position:relative;width:240px;height:6px;border-radius:6px;background:#232c3d;overflow:hidden}\n.cl-barload::after{content:\"\";position:absolute;top:0;left:0;width:40%;height:100%;border-radius:inherit;background:#B9F36B;animation:cl-bl 1.2s ease-in-out infinite}\n@keyframes cl-bl{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}",
+        "css": ".cl-barload{position:relative;width:240px;height:6px;border-radius:6px;background:#232c3d;overflow:hidden}\n.cl-barload::after{content:\"\";position:absolute;top:0;left:0;width:40%;height:100%;border-radius:inherit;background:#B9F36B;animation:cl-bl 1.2s ease-in-out infinite}\n@keyframes cl-bl{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}\n@media (prefers-reduced-motion: reduce){.cl-barload,.cl-barload *,.cl-barload::before,.cl-barload::after,.cl-barload *::before,.cl-barload *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -13442,10 +13481,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -13494,7 +13533,8 @@
         "loading",
         "easy",
         "full-width",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -13505,7 +13545,7 @@
       "selector": ".cl-entrance",
       "source": {
         "html": "<section class=\"cl-entrance\"><small>Welcome</small><h2>Everything starts here</h2><p>A clean, confident entrance for your hero.</p><a href=\"#\">Get Started</a></section>",
-        "css": ".cl-entrance{padding:60px 24px;text-align:center;font-family:system-ui;color:#fff}\n.cl-entrance>*{opacity:0;transform:translateY(18px);animation:cl-ent .7s ease forwards}\n.cl-entrance>*:nth-child(1){animation-delay:.1s;color:#B9F36B}.cl-entrance>*:nth-child(2){animation-delay:.25s}.cl-entrance>*:nth-child(3){animation-delay:.4s;color:#94a3b8}.cl-entrance>*:nth-child(4){animation-delay:.55s}\n.cl-entrance h2{font-size:34px;margin:8px 0}\n.cl-entrance a{display:inline-block;margin-top:8px;padding:13px 24px;border-radius:10px;background:#B9F36B;color:#151719;font-weight:800;text-decoration:none}\n@keyframes cl-ent{to{opacity:1;transform:none}}",
+        "css": ".cl-entrance{padding:60px 24px;text-align:center;font-family:system-ui;color:#fff}\n.cl-entrance>*{opacity:0;transform:translateY(18px);animation:cl-ent .7s ease forwards}\n.cl-entrance>*:nth-child(1){animation-delay:.1s;color:#B9F36B}.cl-entrance>*:nth-child(2){animation-delay:.25s}.cl-entrance>*:nth-child(3){animation-delay:.4s;color:#94a3b8}.cl-entrance>*:nth-child(4){animation-delay:.55s}\n.cl-entrance h2{font-size:34px;margin:8px 0}\n.cl-entrance a{display:inline-block;margin-top:8px;padding:13px 24px;border-radius:10px;background:#B9F36B;color:#151719;font-weight:800;text-decoration:none}\n@keyframes cl-ent{to{opacity:1;transform:none}}\n@media (prefers-reduced-motion: reduce){.cl-entrance,.cl-entrance *,.cl-entrance::before,.cl-entrance::after,.cl-entrance *::before,.cl-entrance *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -13518,10 +13558,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -13570,7 +13610,8 @@
         "text",
         "medium",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -13581,7 +13622,7 @@
       "selector": ".cl-cursor-hl",
       "source": {
         "html": "<p class=\"cl-cursor-hl\">Highlight text with a <span class=\"cl-cursor-word\">cursor animation</span> that draws attention.</p>",
-        "css": ".cl-cursor-hl{font-size:1.4rem;line-height:1.6;color:#F5F5F0}.cl-cursor-word{position:relative;display:inline-block}.cl-cursor-word::after{content:\"\";position:absolute;right:-2px;top:0;width:2px;height:100%;background:#B9F36B;animation:cl-cur-blink .8s step-end infinite}.cl-cursor-word::before{content:\"\";position:absolute;left:0;bottom:2px;width:0;height:3px;background:rgba(185,243,107,.35);animation:cl-cur-draw 1.5s ease forwards}@keyframes cl-cur-blink{50%{opacity:0}}@keyframes cl-cur-draw{to{width:100%}}",
+        "css": ".cl-cursor-hl{font-size:1.4rem;line-height:1.6;color:#F5F5F0}.cl-cursor-word{position:relative;display:inline-block}.cl-cursor-word::after{content:\"\";position:absolute;right:-2px;top:0;width:2px;height:100%;background:#B9F36B;animation:cl-cur-blink .8s step-end infinite}.cl-cursor-word::before{content:\"\";position:absolute;left:0;bottom:2px;width:0;height:3px;background:rgba(185,243,107,.35);animation:cl-cur-draw 1.5s ease forwards}@keyframes cl-cur-blink{50%{opacity:0}}@keyframes cl-cur-draw{to{width:100%}}\n@media (prefers-reduced-motion: reduce){.cl-cursor-hl,.cl-cursor-hl *,.cl-cursor-hl::before,.cl-cursor-hl::after,.cl-cursor-hl *::before,.cl-cursor-hl *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -13594,10 +13635,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -13804,7 +13845,8 @@
         "text",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -13815,7 +13857,7 @@
       "selector": ".cl-accent-pill",
       "source": {
         "html": "<p class=\"cl-accent-pill-wrap\">Get your <span class=\"cl-accent-pill\">FREE</span> copy today</p>",
-        "css": ".cl-accent-pill-wrap{font-size:1.3rem;color:#F5F5F0}.cl-accent-pill{display:inline-block;background:#B9F36B;color:#151719;font-weight:700;padding:2px 12px;border-radius:999px;font-size:.85em;vertical-align:baseline;animation:cl-pill-pop .4s ease}@keyframes cl-pill-pop{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}",
+        "css": ".cl-accent-pill-wrap{font-size:1.3rem;color:#F5F5F0}.cl-accent-pill{display:inline-block;background:#B9F36B;color:#151719;font-weight:700;padding:2px 12px;border-radius:999px;font-size:.85em;vertical-align:baseline;animation:cl-pill-pop .4s ease}@keyframes cl-pill-pop{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}\n@media (prefers-reduced-motion: reduce){.cl-accent-pill,.cl-accent-pill *,.cl-accent-pill::before,.cl-accent-pill::after,.cl-accent-pill *::before,.cl-accent-pill *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -13828,10 +13870,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -14208,7 +14250,7 @@
       "selector": ".cl-ghero",
       "source": {
         "html": "<section class=\"cl-ghero\">\n  <div class=\"cl-ghero-blob b1\"></div><div class=\"cl-ghero-blob b2\"></div>\n  <div class=\"cl-ghero-card\">\n    <span class=\"cl-ghero-tag\">New &middot; Version 2.0</span>\n    <h1>Build pages people actually remember</h1>\n    <p>Ready-to-paste sections that look custom-made, on any website builder.</p>\n    <a href=\"#\" class=\"cl-ghero-btn\">Start Free &rarr;</a>\n  </div>\n</section>",
-        "css": ".cl-ghero{position:relative;min-height:440px;display:grid;place-items:center;overflow:hidden;background:#151719;padding:40px 20px;font-family:inherit}\n.cl-ghero-blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.7}\n.cl-ghero-blob.b1{width:320px;height:320px;background:#B9F36B;top:-60px;left:10%;animation:cl-ghero-f 9s ease-in-out infinite}\n.cl-ghero-blob.b2{width:300px;height:300px;background:#A78BFA;bottom:-80px;right:10%;animation:cl-ghero-f 11s ease-in-out infinite reverse}\n@keyframes cl-ghero-f{50%{transform:translate(40px,30px) scale(1.1)}}\n.cl-ghero-card{position:relative;max-width:560px;text-align:center;padding:44px 36px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.35)}\n.cl-ghero-tag{display:inline-block;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(185,243,107,.15);color:#B9F36B;margin-bottom:18px}\n.cl-ghero-card h1{font-size:clamp(28px,5vw,44px);line-height:1.1;color:#F5F5F0;margin:0 0 14px}\n.cl-ghero-card p{color:rgba(245,245,240,.75);margin:0 0 26px;font-size:17px}\n.cl-ghero-btn{display:inline-block;padding:14px 28px;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;text-decoration:none}\n@media (prefers-reduced-motion:reduce){.cl-ghero-blob{animation:none}}",
+        "css": ".cl-ghero{position:relative;min-height:440px;display:grid;place-items:center;overflow:hidden;background:#151719;padding:40px 20px;font-family:inherit}\n.cl-ghero-blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.7}\n.cl-ghero-blob.b1{width:320px;height:320px;background:#B9F36B;top:-60px;left:10%;animation:cl-ghero-f 9s ease-in-out infinite}\n.cl-ghero-blob.b2{width:300px;height:300px;background:#A78BFA;bottom:-80px;right:10%;animation:cl-ghero-f 11s ease-in-out infinite reverse}\n@keyframes cl-ghero-f{50%{transform:translate(40px,30px) scale(1.1)}}\n.cl-ghero-card{position:relative;max-width:560px;text-align:center;padding:44px 36px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.35)}\n.cl-ghero-tag{display:inline-block;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(185,243,107,.15);color:#B9F36B;margin-bottom:18px}\n.cl-ghero-card h1{font-size:clamp(28px,5vw,44px);line-height:1.1;color:#F5F5F0;margin:0 0 14px}\n.cl-ghero-card p{color:rgba(245,245,240,.75);margin:0 0 26px;font-size:17px}\n.cl-ghero-btn{display:inline-block;padding:14px 28px;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;text-decoration:none}\n@media (prefers-reduced-motion:reduce){.cl-ghero-blob{animation:none!important}}",
         "javascript": ""
       },
       "preview": {
@@ -14585,7 +14627,8 @@
         "full-width",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -14597,7 +14640,7 @@
       "selector": ".cl-twh",
       "source": {
         "html": "<section class=\"cl-twh\"><h1>Codely helps you build <span class=\"cl-twh-w\" data-words=\"landing pages,sales funnels,opt-in forms,online stores\"></span><span class=\"cl-twh-c\">|</span></h1><p>Copy, paste, publish. It is that simple.</p></section>",
-        "css": ".cl-twh{min-height:360px;display:grid;place-content:center;text-align:center;padding:40px 20px;background:#151719}\n.cl-twh h1{font-size:clamp(28px,5vw,52px);color:#F5F5F0;margin:0 0 12px;line-height:1.15}\n.cl-twh-w{color:#B9F36B}\n.cl-twh-c{color:#B9F36B;animation:cl-twh-b .8s step-end infinite;font-weight:300}\n@keyframes cl-twh-b{50%{opacity:0}}\n.cl-twh p{color:#92999F;margin:0}",
+        "css": ".cl-twh{min-height:360px;display:grid;place-content:center;text-align:center;padding:40px 20px;background:#151719}\n.cl-twh h1{font-size:clamp(28px,5vw,52px);color:#F5F5F0;margin:0 0 12px;line-height:1.15}\n.cl-twh-w{color:#B9F36B}\n.cl-twh-c{color:#B9F36B;animation:cl-twh-b .8s step-end infinite;font-weight:300}\n@keyframes cl-twh-b{50%{opacity:0}}\n.cl-twh p{color:#92999F;margin:0}\n@media (prefers-reduced-motion: reduce){.cl-twh,.cl-twh *,.cl-twh::before,.cl-twh::after,.cl-twh *::before,.cl-twh *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){document.querySelectorAll('.cl-twh-w').forEach(function(el){var w=el.dataset.words.split(','),i=0,j=0,del=false;\nfunction tick(){var cur=w[i];el.textContent=cur.slice(0,j);\nif(!del&&j<cur.length){j++;setTimeout(tick,90)}else if(!del){del=true;setTimeout(tick,1400)}else if(j>0){j--;setTimeout(tick,45)}else{del=false;i=(i+1)%w.length;setTimeout(tick,300)}}tick();});})();"
       },
       "preview": {
@@ -14610,10 +14653,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -18751,7 +18794,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -18763,7 +18807,7 @@
       "selector": ".cl-toast",
       "source": {
         "html": "<div class=\"cl-toast-demo\"><button data-t=\"ok\">Success toast</button><button data-t=\"er\">Error toast</button></div><div class=\"cl-toast\" aria-live=\"polite\"></div>",
-        "css": ".cl-toast-demo{display:flex;gap:10px}\n.cl-toast-demo button{padding:11px 18px;border-radius:10px;border:1px solid #343A3F;background:#22272B;color:#F5F5F0;font:inherit;cursor:pointer}\n.cl-toast{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:9999}\n.cl-toast div{position:relative;overflow:hidden;min-width:240px;padding:14px 16px;border-radius:12px;background:#2B3136;border:1px solid #343A3F;color:#F5F5F0;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:cl-toast-in .35s cubic-bezier(.2,1.2,.4,1)}\n.cl-toast div::after{content:\"\";position:absolute;left:0;bottom:0;height:3px;background:var(--c,#B9F36B);animation:cl-toast-bar 4s linear forwards}\n.cl-toast .er{--c:#FF7777}\n@keyframes cl-toast-in{from{opacity:0;transform:translateX(40px)}}\n@keyframes cl-toast-bar{from{width:100%}to{width:0}}",
+        "css": ".cl-toast-demo{display:flex;gap:10px}\n.cl-toast-demo button{padding:11px 18px;border-radius:10px;border:1px solid #343A3F;background:#22272B;color:#F5F5F0;font:inherit;cursor:pointer}\n.cl-toast{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:9999}\n.cl-toast div{position:relative;overflow:hidden;min-width:240px;padding:14px 16px;border-radius:12px;background:#2B3136;border:1px solid #343A3F;color:#F5F5F0;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:cl-toast-in .35s cubic-bezier(.2,1.2,.4,1)}\n.cl-toast div::after{content:\"\";position:absolute;left:0;bottom:0;height:3px;background:var(--c,#B9F36B);animation:cl-toast-bar 4s linear forwards}\n.cl-toast .er{--c:#FF7777}\n@keyframes cl-toast-in{from{opacity:0;transform:translateX(40px)}}\n@keyframes cl-toast-bar{from{width:100%}to{width:0}}\n@media (prefers-reduced-motion: reduce){.cl-toast,.cl-toast *,.cl-toast::before,.cl-toast::after,.cl-toast *::before,.cl-toast *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){var box=document.querySelector('.cl-toast');window.clToast=function(msg,type){var t=document.createElement('div');t.className=type||'ok';t.textContent=msg;box.appendChild(t);setTimeout(function(){t.style.transition='.3s';t.style.opacity=0;setTimeout(function(){t.remove()},300)},4000)};\ndocument.querySelectorAll('.cl-toast-demo button').forEach(function(b){b.onclick=function(){clToast(b.dataset.t==='er'?'✕ Something went wrong':'✓ Saved successfully',b.dataset.t)}});})();"
       },
       "preview": {
@@ -18776,10 +18820,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -19065,7 +19109,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -19077,7 +19122,7 @@
       "selector": ".cl-ferr",
       "source": {
         "html": "<form class=\"cl-ferr\" novalidate onsubmit=\"event.preventDefault()\"><label for=\"cl-ferr-e\">Email</label><input id=\"cl-ferr-e\" type=\"email\" aria-describedby=\"cl-ferr-m\" placeholder=\"you@email.com\"><p id=\"cl-ferr-m\" class=\"m\" role=\"alert\"></p><button>Subscribe</button></form>",
-        "css": ".cl-ferr{display:grid;gap:6px;width:320px;max-width:100%;color:#F5F5F0}\n.cl-ferr label{font-size:14px;color:#92999F}\n.cl-ferr input{padding:12px 14px;border-radius:10px;border:1px solid #343A3F;background:#151719;color:#F5F5F0;font:inherit}\n.cl-ferr input.bad{border-color:#FF7777;animation:cl-ferr .35s}\n.cl-ferr .m{margin:0;min-height:18px;font-size:13px;color:#FF7777}\n.cl-ferr button{padding:12px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font:inherit;font-weight:700;cursor:pointer}\n@keyframes cl-ferr{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}",
+        "css": ".cl-ferr{display:grid;gap:6px;width:320px;max-width:100%;color:#F5F5F0}\n.cl-ferr label{font-size:14px;color:#92999F}\n.cl-ferr input{padding:12px 14px;border-radius:10px;border:1px solid #343A3F;background:#151719;color:#F5F5F0;font:inherit}\n.cl-ferr input.bad{border-color:#FF7777;animation:cl-ferr .35s}\n.cl-ferr .m{margin:0;min-height:18px;font-size:13px;color:#FF7777}\n.cl-ferr button{padding:12px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font:inherit;font-weight:700;cursor:pointer}\n@keyframes cl-ferr{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}\n@media (prefers-reduced-motion: reduce){.cl-ferr,.cl-ferr *,.cl-ferr::before,.cl-ferr::after,.cl-ferr *::before,.cl-ferr *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){document.querySelectorAll('.cl-ferr').forEach(function(f){var i=f.querySelector('input'),m=f.querySelector('.m');f.addEventListener('submit',function(){var ok=/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(i.value);i.classList.remove('bad');void i.offsetWidth;\nif(!ok){i.classList.add('bad');i.setAttribute('aria-invalid','true');m.textContent='Please enter a valid email address.'}else{i.removeAttribute('aria-invalid');m.style.color='#B9F36B';m.textContent='✓ You are subscribed!'}})});})();"
       },
       "preview": {
@@ -19090,10 +19135,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -19680,7 +19725,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -19692,7 +19738,7 @@
       "selector": ".cl-ncb",
       "source": {
         "html": "<button class=\"cl-ncb\" aria-label=\"Cart, 2 items\">🛒<span>2</span></button><button class=\"cl-ncb-add\">Add to cart</button>",
-        "css": ".cl-ncb{position:relative;width:52px;height:52px;border-radius:14px;border:1px solid #343A3F;background:#22272B;font-size:22px;cursor:pointer;margin-right:14px}\n.cl-ncb span{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#FF7777;color:#fff;font:700 12px/22px Inter,sans-serif;border:2px solid #151719}\n.cl-ncb span.pop{animation:cl-ncb .4s}\n@keyframes cl-ncb{40%{transform:scale(1.5)}}\n.cl-ncb-add{padding:12px 18px;border-radius:10px;border:0;background:#B9F36B;color:#151719;font:inherit;font-weight:700;cursor:pointer}",
+        "css": ".cl-ncb{position:relative;width:52px;height:52px;border-radius:14px;border:1px solid #343A3F;background:#22272B;font-size:22px;cursor:pointer;margin-right:14px}\n.cl-ncb span{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#FF7777;color:#fff;font:700 12px/22px Inter,sans-serif;border:2px solid #151719}\n.cl-ncb span.pop{animation:cl-ncb .4s}\n@keyframes cl-ncb{40%{transform:scale(1.5)}}\n.cl-ncb-add{padding:12px 18px;border-radius:10px;border:0;background:#B9F36B;color:#151719;font:inherit;font-weight:700;cursor:pointer}\n@media (prefers-reduced-motion: reduce){.cl-ncb,.cl-ncb *,.cl-ncb::before,.cl-ncb::after,.cl-ncb *::before,.cl-ncb *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){var b=document.querySelector('.cl-ncb'),s=b&&b.querySelector('span'),a=document.querySelector('.cl-ncb-add');if(!a)return;a.onclick=function(){var n=+s.textContent+1;s.textContent=n;b.setAttribute('aria-label','Cart, '+n+' items');s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}})();"
       },
       "preview": {
@@ -19705,10 +19751,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -20306,7 +20352,8 @@
         "full-width",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -20318,7 +20365,7 @@
       "selector": ".cl-spk",
       "source": {
         "html": "<div class=\"cl-spk\"><h2>Sprinkle some magic ✨</h2></div>",
-        "css": ".cl-spk{min-height:360px;display:grid;place-items:center;background:#151719;color:#F5F5F0;overflow:hidden;position:relative}\n.cl-spk-p{position:fixed;pointer-events:none;width:8px;height:8px;border-radius:50%;animation:cl-spk .8s ease-out forwards;z-index:9999}\n@keyframes cl-spk{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}",
+        "css": ".cl-spk{min-height:360px;display:grid;place-items:center;background:#151719;color:#F5F5F0;overflow:hidden;position:relative}\n.cl-spk-p{position:fixed;pointer-events:none;width:8px;height:8px;border-radius:50%;animation:cl-spk .8s ease-out forwards;z-index:9999}\n@keyframes cl-spk{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}\n@media (prefers-reduced-motion: reduce){.cl-spk,.cl-spk *,.cl-spk::before,.cl-spk::after,.cl-spk *::before,.cl-spk *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=['#B9F36B','#A78BFA','#fff'],last=0;\naddEventListener('mousemove',function(e){var n=Date.now();if(n-last<25)return;last=n;var s=document.createElement('span');s.className='cl-spk-p';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';\ns.style.background=c[Math.random()*3|0];s.style.setProperty('--dx',(Math.random()*40-20)+'px');s.style.setProperty('--dy',(Math.random()*40+5)+'px');document.body.appendChild(s);setTimeout(function(){s.remove()},800)})})();"
       },
       "preview": {
@@ -20331,10 +20378,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -20624,7 +20671,8 @@
         "full-width",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -20636,7 +20684,7 @@
       "selector": ".cl-crb",
       "source": {
         "html": "<div class=\"cl-crb\"><p>Click anywhere</p></div>",
-        "css": ".cl-crb{min-height:340px;display:grid;place-items:center;background:#151719;color:#92999F}\n.cl-crb-r{position:fixed;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid #B9F36B;pointer-events:none;animation:cl-crb .6s ease-out forwards;z-index:9999}\n@keyframes cl-crb{to{transform:scale(8);opacity:0}}",
+        "css": ".cl-crb{min-height:340px;display:grid;place-items:center;background:#151719;color:#92999F}\n.cl-crb-r{position:fixed;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid #B9F36B;pointer-events:none;animation:cl-crb .6s ease-out forwards;z-index:9999}\n@keyframes cl-crb{to{transform:scale(8);opacity:0}}\n@media (prefers-reduced-motion: reduce){.cl-crb,.cl-crb *,.cl-crb::before,.cl-crb::after,.cl-crb *::before,.cl-crb *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){addEventListener('click',function(e){var r=document.createElement('span');r.className='cl-crb-r';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(function(){r.remove()},600)})})();"
       },
       "preview": {
@@ -20649,10 +20697,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -21242,7 +21290,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -21254,7 +21303,7 @@
       "selector": ".cl-like",
       "source": {
         "html": "<button class=\"cl-like\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.2 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.8 0 6.1 4.2 4.6 7.7C19.5 16.4 12 21 12 21z\"/></svg><span>128</span></button>",
-        "css": ".cl-like{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid #343A3F;background:#22272B;color:#F5F5F0;font:inherit;font-weight:600;cursor:pointer}\n.cl-like svg{width:22px;height:22px;fill:none;stroke:#92999F;stroke-width:2;transition:.2s}\n.cl-like[aria-pressed=true] svg{fill:#FF7777;stroke:#FF7777;animation:cl-like .45s}\n@keyframes cl-like{30%{transform:scale(1.35)}60%{transform:scale(.9)}}",
+        "css": ".cl-like{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid #343A3F;background:#22272B;color:#F5F5F0;font:inherit;font-weight:600;cursor:pointer}\n.cl-like svg{width:22px;height:22px;fill:none;stroke:#92999F;stroke-width:2;transition:.2s}\n.cl-like[aria-pressed=true] svg{fill:#FF7777;stroke:#FF7777;animation:cl-like .45s}\n@keyframes cl-like{30%{transform:scale(1.35)}60%{transform:scale(.9)}}\n@media (prefers-reduced-motion: reduce){.cl-like,.cl-like *,.cl-like::before,.cl-like::after,.cl-like *::before,.cl-like *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){document.querySelectorAll('.cl-like').forEach(function(b){var s=b.querySelector('span');b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);s.textContent=+s.textContent+(on?1:-1)}})})();"
       },
       "preview": {
@@ -21267,10 +21316,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -21706,7 +21755,8 @@
         "stats",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -21717,7 +21767,7 @@
       "selector": ".cl-goal",
       "source": {
         "html": "<div class=\"cl-goal\"><div class=\"t\"><b>$7,420</b> raised of $10,000</div><div class=\"bar\" role=\"progressbar\" aria-valuenow=\"74\" aria-valuemin=\"0\" aria-valuemax=\"100\"><i style=\"width:74%\"></i></div><div class=\"m\"><span><b>312</b> backers</span><span><b>9</b> days left</span></div></div>",
-        "css": ".cl-goal{width:380px;max-width:100%;padding:22px;border-radius:16px;background:#22272B;border:1px solid #343A3F;color:#92999F}\n.cl-goal .t b{font-size:26px;color:#F5F5F0}\n.cl-goal .bar{height:12px;border-radius:999px;background:#151719;margin:12px 0;overflow:hidden}\n.cl-goal .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#B9F36B,#A78BFA);animation:cl-goal 1.4s ease-out}\n@keyframes cl-goal{from{width:0!important}}\n.cl-goal .m{display:flex;justify-content:space-between;font-size:14px}.cl-goal .m b{color:#F5F5F0}",
+        "css": ".cl-goal{width:380px;max-width:100%;padding:22px;border-radius:16px;background:#22272B;border:1px solid #343A3F;color:#92999F}\n.cl-goal .t b{font-size:26px;color:#F5F5F0}\n.cl-goal .bar{height:12px;border-radius:999px;background:#151719;margin:12px 0;overflow:hidden}\n.cl-goal .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#B9F36B,#A78BFA);animation:cl-goal 1.4s ease-out}\n@keyframes cl-goal{from{width:0!important}}\n.cl-goal .m{display:flex;justify-content:space-between;font-size:14px}.cl-goal .m b{color:#F5F5F0}\n@media (prefers-reduced-motion: reduce){.cl-goal,.cl-goal *,.cl-goal::before,.cl-goal::after,.cl-goal *::before,.cl-goal *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -21730,10 +21780,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -22010,7 +22060,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Advanced",
       "frameworks": [
@@ -22022,7 +22073,7 @@
       "selector": ".cl-wiz",
       "source": {
         "html": "<form class=\"cl-wiz\" onsubmit=\"event.preventDefault()\"><div class=\"pb\"><i></i></div><p class=\"st\">Step 1 of 3</p>\n<fieldset class=\"on\"><legend>What's your name?</legend><input placeholder=\"Your name\"></fieldset><fieldset><legend>What do you sell?</legend><input placeholder=\"e.g. Online course\"></fieldset><fieldset><legend>Your email?</legend><input type=\"email\" placeholder=\"you@email.com\"></fieldset>\n<div class=\"nav\"><button type=\"button\" class=\"bk\">Back</button><button type=\"button\" class=\"nx\">Next</button></div></form>",
-        "css": ".cl-wiz{width:380px;max-width:100%;padding:26px;border-radius:18px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0}\n.cl-wiz .pb{height:6px;border-radius:999px;background:#151719;overflow:hidden}.cl-wiz .pb i{display:block;height:100%;width:33%;background:#B9F36B;transition:width .35s}\n.cl-wiz .st{color:#92999F;font-size:13px;margin:10px 0 16px}\n.cl-wiz fieldset{border:0;padding:0;margin:0;display:none}.cl-wiz fieldset.on{display:block;animation:cl-wiz .35s}\n.cl-wiz legend{font-size:20px;font-weight:700;margin-bottom:12px}\n.cl-wiz input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #343A3F;background:#151719;color:#F5F5F0;font:inherit}\n.cl-wiz .nav{display:flex;justify-content:space-between;margin-top:20px}\n.cl-wiz button{padding:11px 20px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;border:1px solid #343A3F;background:none;color:#F5F5F0}\n.cl-wiz .nx{background:#B9F36B;border-color:#B9F36B;color:#151719}.cl-wiz .bk[disabled]{opacity:.35;cursor:default}\n@keyframes cl-wiz{from{opacity:0;transform:translateX(16px)}}",
+        "css": ".cl-wiz{width:380px;max-width:100%;padding:26px;border-radius:18px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0}\n.cl-wiz .pb{height:6px;border-radius:999px;background:#151719;overflow:hidden}.cl-wiz .pb i{display:block;height:100%;width:33%;background:#B9F36B;transition:width .35s}\n.cl-wiz .st{color:#92999F;font-size:13px;margin:10px 0 16px}\n.cl-wiz fieldset{border:0;padding:0;margin:0;display:none}.cl-wiz fieldset.on{display:block;animation:cl-wiz .35s}\n.cl-wiz legend{font-size:20px;font-weight:700;margin-bottom:12px}\n.cl-wiz input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #343A3F;background:#151719;color:#F5F5F0;font:inherit}\n.cl-wiz .nav{display:flex;justify-content:space-between;margin-top:20px}\n.cl-wiz button{padding:11px 20px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;border:1px solid #343A3F;background:none;color:#F5F5F0}\n.cl-wiz .nx{background:#B9F36B;border-color:#B9F36B;color:#151719}.cl-wiz .bk[disabled]{opacity:.35;cursor:default}\n@keyframes cl-wiz{from{opacity:0;transform:translateX(16px)}}\n@media (prefers-reduced-motion: reduce){.cl-wiz,.cl-wiz *,.cl-wiz::before,.cl-wiz::after,.cl-wiz *::before,.cl-wiz *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){document.querySelectorAll('.cl-wiz').forEach(function(f){var fs=f.querySelectorAll('fieldset'),i=0,bk=f.querySelector('.bk'),nx=f.querySelector('.nx');\nfunction show(){fs.forEach(function(x,j){x.classList.toggle('on',j===i)});f.querySelector('.pb i').style.width=((i+1)/fs.length*100)+'%';f.querySelector('.st').textContent='Step '+(i+1)+' of '+fs.length;bk.disabled=i===0;nx.textContent=i===fs.length-1?'Finish':'Next'}\nnx.onclick=function(){if(i<fs.length-1){i++;show()}else{f.innerHTML='<h3 style=\"margin:0;color:#B9F36B\">✓ All done!</h3><p style=\"color:#92999F\">Thanks, we will be in touch.</p>'}};bk.onclick=function(){if(i>0){i--;show()}};show()})})();"
       },
       "preview": {
@@ -22035,10 +22086,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -22549,7 +22600,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -22561,7 +22613,7 @@
       "selector": ".cl-lmore",
       "source": {
         "html": "<div class=\"cl-lmore\"><ul><li>Item 1</li><li>Item 2</li><li>Item 3</li></ul><button>Load more</button></div>",
-        "css": ".cl-lmore{width:320px;max-width:100%;display:grid;gap:12px}\n.cl-lmore ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}\n.cl-lmore li{padding:14px;border-radius:12px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;animation:cl-lm .4s}\n@keyframes cl-lm{from{opacity:0;transform:translateY(8px)}}\n.cl-lmore button{padding:12px;border-radius:10px;border:1px solid #343A3F;background:none;color:#F5F5F0;font:inherit;font-weight:600;cursor:pointer}\n.cl-lmore button.busy::after{content:\"\";display:inline-block;width:14px;height:14px;margin-left:8px;border:2px solid #B9F36B;border-top-color:transparent;border-radius:50%;vertical-align:-2px;animation:cl-lms .7s linear infinite}\n@keyframes cl-lms{to{transform:rotate(360deg)}}",
+        "css": ".cl-lmore{width:320px;max-width:100%;display:grid;gap:12px}\n.cl-lmore ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}\n.cl-lmore li{padding:14px;border-radius:12px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;animation:cl-lm .4s}\n@keyframes cl-lm{from{opacity:0;transform:translateY(8px)}}\n.cl-lmore button{padding:12px;border-radius:10px;border:1px solid #343A3F;background:none;color:#F5F5F0;font:inherit;font-weight:600;cursor:pointer}\n.cl-lmore button.busy::after{content:\"\";display:inline-block;width:14px;height:14px;margin-left:8px;border:2px solid #B9F36B;border-top-color:transparent;border-radius:50%;vertical-align:-2px;animation:cl-lms .7s linear infinite}\n@keyframes cl-lms{to{transform:rotate(360deg)}}\n@media (prefers-reduced-motion: reduce){.cl-lmore,.cl-lmore *,.cl-lmore::before,.cl-lmore::after,.cl-lmore *::before,.cl-lmore *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){document.querySelectorAll('.cl-lmore').forEach(function(w){var u=w.querySelector('ul'),b=w.querySelector('button');b.onclick=function(){b.classList.add('busy');b.disabled=true;setTimeout(function(){var n=u.children.length;for(var i=1;i<=3;i++){var l=document.createElement('li');l.textContent='Item '+(n+i);u.appendChild(l)}b.classList.remove('busy');b.disabled=false;if(u.children.length>=12){b.textContent='No more items';b.disabled=true}},700)}})})();"
       },
       "preview": {
@@ -22574,10 +22626,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -22704,7 +22756,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Advanced",
       "frameworks": [
@@ -22716,7 +22769,7 @@
       "selector": ".cl-cmdk",
       "source": {
         "html": "<button class=\"cl-cmdk-open\">Open palette <kbd>Ctrl K</kbd></button>\n<div class=\"cl-cmdk\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Command palette\" hidden><div class=\"bx\"><input placeholder=\"Type a command…\" aria-label=\"Command\"><ul role=\"listbox\"><li role=\"option\">🏠 Go to Home</li><li role=\"option\">📚 Open Library</li><li role=\"option\">⭐ Saved recipes</li><li role=\"option\">🎨 Change theme</li><li role=\"option\">🤖 Ask Codely AI</li><li role=\"option\">⚙️ Settings</li></ul></div></div>",
-        "css": ".cl-cmdk-open{padding:12px 18px;border-radius:10px;border:1px solid #343A3F;background:#22272B;color:#F5F5F0;font:inherit;cursor:pointer}\n.cl-cmdk-open kbd{margin-left:8px;padding:2px 6px;border-radius:6px;background:#151719;font-size:12px;color:#92999F}\n.cl-cmdk{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;justify-items:center;align-items:start;padding-top:12vh;z-index:9999}\n.cl-cmdk[hidden]{display:none}\n.cl-cmdk .bx{width:460px;max-width:92vw;border-radius:16px;background:#22272B;border:1px solid #343A3F;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:cl-cmdk .2s}\n@keyframes cl-cmdk{from{opacity:0;transform:scale(.97)}}\n.cl-cmdk input{width:100%;padding:18px;border:0;border-bottom:1px solid #343A3F;background:none;color:#F5F5F0;font:inherit;font-size:16px;outline:none}\n.cl-cmdk ul{list-style:none;margin:0;padding:6px;max-height:280px;overflow:auto}\n.cl-cmdk li{padding:11px 12px;border-radius:10px;color:#F5F5F0;cursor:pointer}\n.cl-cmdk li.on{background:rgba(185,243,107,.12);color:#B9F36B}",
+        "css": ".cl-cmdk-open{padding:12px 18px;border-radius:10px;border:1px solid #343A3F;background:#22272B;color:#F5F5F0;font:inherit;cursor:pointer}\n.cl-cmdk-open kbd{margin-left:8px;padding:2px 6px;border-radius:6px;background:#151719;font-size:12px;color:#92999F}\n.cl-cmdk{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;justify-items:center;align-items:start;padding-top:12vh;z-index:9999}\n.cl-cmdk[hidden]{display:none}\n.cl-cmdk .bx{width:460px;max-width:92vw;border-radius:16px;background:#22272B;border:1px solid #343A3F;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:cl-cmdk .2s}\n@keyframes cl-cmdk{from{opacity:0;transform:scale(.97)}}\n.cl-cmdk input{width:100%;padding:18px;border:0;border-bottom:1px solid #343A3F;background:none;color:#F5F5F0;font:inherit;font-size:16px;outline:none}\n.cl-cmdk ul{list-style:none;margin:0;padding:6px;max-height:280px;overflow:auto}\n.cl-cmdk li{padding:11px 12px;border-radius:10px;color:#F5F5F0;cursor:pointer}\n.cl-cmdk li.on{background:rgba(185,243,107,.12);color:#B9F36B}\n@media (prefers-reduced-motion: reduce){.cl-cmdk,.cl-cmdk *,.cl-cmdk::before,.cl-cmdk::after,.cl-cmdk *::before,.cl-cmdk *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){var p=document.querySelector('.cl-cmdk');if(!p)return;var i=p.querySelector('input'),ls=[].slice.call(p.querySelectorAll('li')),k=0;\nfunction vis(){return ls.filter(function(l){return!l.hidden})}function hl(){var v=vis();ls.forEach(function(l){l.classList.remove('on')});if(v[k])v[k].classList.add('on')}\nfunction open(){p.hidden=false;i.value='';ls.forEach(function(l){l.hidden=false});k=0;hl();i.focus()}function close(){p.hidden=true}\ndocument.querySelector('.cl-cmdk-open').onclick=open;\ndocument.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();p.hidden?open():close()}if(p.hidden)return;var v=vis();\nif(e.key==='Escape')close();if(e.key==='ArrowDown'){k=Math.min(k+1,v.length-1);hl();e.preventDefault()}if(e.key==='ArrowUp'){k=Math.max(k-1,0);hl();e.preventDefault()}if(e.key==='Enter'&&v[k]){alertish(v[k].textContent)}});\nfunction alertish(t){i.value='→ '+t.trim();setTimeout(close,500)}\ni.addEventListener('input',function(){var q=i.value.toLowerCase();ls.forEach(function(l){l.hidden=l.textContent.toLowerCase().indexOf(q)<0});k=0;hl()});\nls.forEach(function(l){l.onclick=function(){alertish(l.textContent)}});p.addEventListener('click',function(e){if(e.target===p)close()})})();"
       },
       "preview": {
@@ -22729,10 +22782,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -23173,7 +23226,8 @@
         "decor",
         "medium",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -23184,7 +23238,7 @@
       "selector": ".cl-orbit",
       "source": {
         "html": "<div class=\"cl-orbit\" aria-hidden=\"true\"><b></b><i><s></s></i><i><s></s></i><i><s></s></i></div>",
-        "css": ".cl-orbit{position:relative;width:240px;height:240px}\n.cl-orbit b{position:absolute;inset:100px;border-radius:50%;background:#B9F36B;box-shadow:0 0 30px #B9F36B}\n.cl-orbit i{position:absolute;border:1px dashed #343A3F;border-radius:50%;animation:cl-orb 6s linear infinite}\n.cl-orbit i:nth-of-type(1){inset:70px}.cl-orbit i:nth-of-type(2){inset:35px;animation-duration:10s}.cl-orbit i:nth-of-type(3){inset:0;animation-duration:16s}\n.cl-orbit s{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#A78BFA}\n.cl-orbit i:nth-of-type(2) s{background:#F5C76B;width:16px;height:16px;top:-8px}.cl-orbit i:nth-of-type(3) s{background:#7dd3fc}\n@keyframes cl-orb{to{transform:rotate(360deg)}}",
+        "css": ".cl-orbit{position:relative;width:240px;height:240px}\n.cl-orbit b{position:absolute;inset:100px;border-radius:50%;background:#B9F36B;box-shadow:0 0 30px #B9F36B}\n.cl-orbit i{position:absolute;border:1px dashed #343A3F;border-radius:50%;animation:cl-orb 6s linear infinite}\n.cl-orbit i:nth-of-type(1){inset:70px}.cl-orbit i:nth-of-type(2){inset:35px;animation-duration:10s}.cl-orbit i:nth-of-type(3){inset:0;animation-duration:16s}\n.cl-orbit s{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#A78BFA}\n.cl-orbit i:nth-of-type(2) s{background:#F5C76B;width:16px;height:16px;top:-8px}.cl-orbit i:nth-of-type(3) s{background:#7dd3fc}\n@keyframes cl-orb{to{transform:rotate(360deg)}}\n@media (prefers-reduced-motion: reduce){.cl-orbit,.cl-orbit *,.cl-orbit::before,.cl-orbit::after,.cl-orbit *::before,.cl-orbit *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -23197,10 +23251,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -23249,7 +23303,8 @@
         "decor",
         "medium",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -23260,7 +23315,7 @@
       "selector": ".cl-robo",
       "source": {
         "html": "<div class=\"cl-robo\" aria-hidden=\"true\"><div class=\"ant\"></div><div class=\"head\"><i></i><i></i><span></span></div><div class=\"body\"></div></div>",
-        "css": ".cl-robo{display:grid;justify-items:center;animation:cl-robo-f 3s ease-in-out infinite}\n.cl-robo .ant{width:4px;height:20px;background:#92999F;position:relative}.cl-robo .ant::before{content:\"\";position:absolute;top:-8px;left:-5px;width:14px;height:14px;border-radius:50%;background:#B9F36B;box-shadow:0 0 12px #B9F36B}\n.cl-robo .head{position:relative;width:110px;height:80px;border-radius:24px;background:#2B3136;border:3px solid #343A3F;display:flex;justify-content:center;gap:22px;padding-top:24px}\n.cl-robo .head i{width:18px;height:18px;border-radius:50%;background:#B9F36B;animation:cl-robo-b 4s infinite}\n.cl-robo .head span{position:absolute;bottom:14px;left:50%;width:30px;height:6px;margin-left:-15px;border-radius:999px;background:#A78BFA}\n.cl-robo .body{width:80px;height:50px;margin-top:6px;border-radius:16px 16px 24px 24px;background:#22272B;border:3px solid #343A3F}\n@keyframes cl-robo-b{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}\n@keyframes cl-robo-f{50%{transform:translateY(-8px)}}",
+        "css": ".cl-robo{display:grid;justify-items:center;animation:cl-robo-f 3s ease-in-out infinite}\n.cl-robo .ant{width:4px;height:20px;background:#92999F;position:relative}.cl-robo .ant::before{content:\"\";position:absolute;top:-8px;left:-5px;width:14px;height:14px;border-radius:50%;background:#B9F36B;box-shadow:0 0 12px #B9F36B}\n.cl-robo .head{position:relative;width:110px;height:80px;border-radius:24px;background:#2B3136;border:3px solid #343A3F;display:flex;justify-content:center;gap:22px;padding-top:24px}\n.cl-robo .head i{width:18px;height:18px;border-radius:50%;background:#B9F36B;animation:cl-robo-b 4s infinite}\n.cl-robo .head span{position:absolute;bottom:14px;left:50%;width:30px;height:6px;margin-left:-15px;border-radius:999px;background:#A78BFA}\n.cl-robo .body{width:80px;height:50px;margin-top:6px;border-radius:16px 16px 24px 24px;background:#22272B;border:3px solid #343A3F}\n@keyframes cl-robo-b{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}\n@keyframes cl-robo-f{50%{transform:translateY(-8px)}}\n@media (prefers-reduced-motion: reduce){.cl-robo,.cl-robo *,.cl-robo::before,.cl-robo::after,.cl-robo *::before,.cl-robo *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -23273,10 +23328,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -23404,7 +23459,8 @@
         "full-width",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -23416,7 +23472,7 @@
       "selector": ".cl-stars",
       "source": {
         "html": "<div class=\"cl-stars\" aria-hidden=\"true\"></div>",
-        "css": ".cl-stars{position:relative;height:300px;background:radial-gradient(ellipse at bottom,#1f2530,#0b0d10);overflow:hidden}\n.cl-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:cl-tw 3s ease-in-out infinite}\n@keyframes cl-tw{50%{opacity:.15}}",
+        "css": ".cl-stars{position:relative;height:300px;background:radial-gradient(ellipse at bottom,#1f2530,#0b0d10);overflow:hidden}\n.cl-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:cl-tw 3s ease-in-out infinite}\n@keyframes cl-tw{50%{opacity:.15}}\n@media (prefers-reduced-motion: reduce){.cl-stars,.cl-stars *,.cl-stars::before,.cl-stars::after,.cl-stars *::before,.cl-stars *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){document.querySelectorAll('.cl-stars').forEach(function(s){for(var i=0;i<90;i++){var t=document.createElement('i'),z=Math.random()*2+1;t.style.left=Math.random()*100+'%';t.style.top=Math.random()*100+'%';t.style.width=t.style.height=z+'px';t.style.animationDelay=(-Math.random()*3)+'s';if(Math.random()<.1)t.style.background='#B9F36B';s.appendChild(t)}})})();"
       },
       "preview": {
@@ -23429,10 +23485,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -23481,7 +23537,8 @@
         "decor",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -23492,7 +23549,7 @@
       "selector": ".cl-gring",
       "source": {
         "html": "<div class=\"cl-gring\" aria-hidden=\"true\"></div>",
-        "css": ".cl-gring{width:160px;height:160px;border-radius:50%;background:conic-gradient(from 0deg,#B9F36B,#A78BFA,#151719 70%,#B9F36B);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));mask:radial-gradient(farthest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));animation:cl-gring 2.4s linear infinite;filter:drop-shadow(0 0 16px rgba(185,243,107,.5))}\n@keyframes cl-gring{to{transform:rotate(360deg)}}",
+        "css": ".cl-gring{width:160px;height:160px;border-radius:50%;background:conic-gradient(from 0deg,#B9F36B,#A78BFA,#151719 70%,#B9F36B);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));mask:radial-gradient(farthest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));animation:cl-gring 2.4s linear infinite;filter:drop-shadow(0 0 16px rgba(185,243,107,.5))}\n@keyframes cl-gring{to{transform:rotate(360deg)}}\n@media (prefers-reduced-motion: reduce){.cl-gring,.cl-gring *,.cl-gring::before,.cl-gring::after,.cl-gring *::before,.cl-gring *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -23505,10 +23562,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -23558,7 +23615,8 @@
         "decor",
         "medium",
         "full-width",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -23569,7 +23627,7 @@
       "selector": ".cl-retro",
       "source": {
         "html": "<div class=\"cl-retro\" aria-hidden=\"true\"><div class=\"sun\"></div><div class=\"floor\"></div></div>",
-        "css": ".cl-retro{position:relative;height:320px;overflow:hidden;background:linear-gradient(#0e0b1a 55%,#1a1030);perspective:300px}\n.cl-retro .sun{position:absolute;left:50%;top:40px;width:160px;height:160px;margin-left:-80px;border-radius:50%;background:linear-gradient(#B9F36B,#A78BFA);-webkit-mask:repeating-linear-gradient(#000 0 14px,transparent 14px 18px);mask:repeating-linear-gradient(#000 0 14px,transparent 14px 18px)}\n.cl-retro .floor{position:absolute;left:-50%;right:-50%;bottom:-40%;height:100%;background-image:linear-gradient(#A78BFA 2px,transparent 2px),linear-gradient(90deg,#A78BFA 2px,transparent 2px);background-size:50px 50px;transform:rotateX(70deg);animation:cl-retro 1.2s linear infinite;-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}\n@keyframes cl-retro{to{background-position:0 50px}}",
+        "css": ".cl-retro{position:relative;height:320px;overflow:hidden;background:linear-gradient(#0e0b1a 55%,#1a1030);perspective:300px}\n.cl-retro .sun{position:absolute;left:50%;top:40px;width:160px;height:160px;margin-left:-80px;border-radius:50%;background:linear-gradient(#B9F36B,#A78BFA);-webkit-mask:repeating-linear-gradient(#000 0 14px,transparent 14px 18px);mask:repeating-linear-gradient(#000 0 14px,transparent 14px 18px)}\n.cl-retro .floor{position:absolute;left:-50%;right:-50%;bottom:-40%;height:100%;background-image:linear-gradient(#A78BFA 2px,transparent 2px),linear-gradient(90deg,#A78BFA 2px,transparent 2px);background-size:50px 50px;transform:rotateX(70deg);animation:cl-retro 1.2s linear infinite;-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}\n@keyframes cl-retro{to{background-position:0 50px}}\n@media (prefers-reduced-motion: reduce){.cl-retro,.cl-retro *,.cl-retro::before,.cl-retro::after,.cl-retro *::before,.cl-retro *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -23582,10 +23640,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -23634,7 +23692,8 @@
         "loading",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -23645,7 +23704,7 @@
       "selector": ".cl-skel",
       "source": {
         "html": "<div class=\"cl-skel\" aria-busy=\"true\" aria-label=\"Loading\"><div class=\"img\"></div><div class=\"ln w80\"></div><div class=\"ln w60\"></div><div class=\"row\"><div class=\"av\"></div><div class=\"ln w40\"></div></div></div>",
-        "css": ".cl-skel{width:300px;padding:16px;border-radius:16px;background:#22272B;border:1px solid #343A3F;display:grid;gap:12px}\n.cl-skel .img,.cl-skel .ln,.cl-skel .av{background:linear-gradient(90deg,#2B3136 25%,#3a4147 37%,#2B3136 63%);background-size:400% 100%;animation:cl-skel 1.4s ease infinite;border-radius:8px}\n.cl-skel .img{height:150px;border-radius:12px}.cl-skel .ln{height:12px}.cl-skel .w80{width:80%}.cl-skel .w60{width:60%}.cl-skel .w40{width:40%}\n.cl-skel .row{display:flex;align-items:center;gap:10px}.cl-skel .av{width:32px;height:32px;border-radius:50%}\n@keyframes cl-skel{0%{background-position:100% 50%}100%{background-position:0 50%}}",
+        "css": ".cl-skel{width:300px;padding:16px;border-radius:16px;background:#22272B;border:1px solid #343A3F;display:grid;gap:12px}\n.cl-skel .img,.cl-skel .ln,.cl-skel .av{background:linear-gradient(90deg,#2B3136 25%,#3a4147 37%,#2B3136 63%);background-size:400% 100%;animation:cl-skel 1.4s ease infinite;border-radius:8px}\n.cl-skel .img{height:150px;border-radius:12px}.cl-skel .ln{height:12px}.cl-skel .w80{width:80%}.cl-skel .w60{width:60%}.cl-skel .w40{width:40%}\n.cl-skel .row{display:flex;align-items:center;gap:10px}.cl-skel .av{width:32px;height:32px;border-radius:50%}\n@keyframes cl-skel{0%{background-position:100% 50%}100%{background-position:0 50%}}\n@media (prefers-reduced-motion: reduce){.cl-skel,.cl-skel *,.cl-skel::before,.cl-skel::after,.cl-skel *::before,.cl-skel *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -23658,10 +23717,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -23712,7 +23771,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -23724,7 +23784,7 @@
       "selector": ".cl-skl",
       "source": {
         "html": "<ul class=\"cl-skl\" aria-busy=\"true\"><li><i></i><span></span></li><li><i></i><span></span></li><li><i></i><span></span></li></ul>",
-        "css": ".cl-skl{width:340px;list-style:none;margin:0;padding:0;display:grid;gap:10px}\n.cl-skl li{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#22272B;color:#F5F5F0}\n.cl-skl[aria-busy=true] i,.cl-skl[aria-busy=true] span{background:linear-gradient(90deg,#2B3136 25%,#3a4147 37%,#2B3136 63%);background-size:400% 100%;animation:cl-skl 1.4s ease infinite}\n.cl-skl i{flex:none;width:38px;height:38px;border-radius:10px;font-style:normal;display:grid;place-items:center}\n.cl-skl span{flex:1;height:12px;border-radius:6px}\n.cl-skl[aria-busy=false] span{height:auto}\n@keyframes cl-skl{0%{background-position:100% 50%}100%{background-position:0 50%}}",
+        "css": ".cl-skl{width:340px;list-style:none;margin:0;padding:0;display:grid;gap:10px}\n.cl-skl li{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#22272B;color:#F5F5F0}\n.cl-skl[aria-busy=true] i,.cl-skl[aria-busy=true] span{background:linear-gradient(90deg,#2B3136 25%,#3a4147 37%,#2B3136 63%);background-size:400% 100%;animation:cl-skl 1.4s ease infinite}\n.cl-skl i{flex:none;width:38px;height:38px;border-radius:10px;font-style:normal;display:grid;place-items:center}\n.cl-skl span{flex:1;height:12px;border-radius:6px}\n.cl-skl[aria-busy=false] span{height:auto}\n@keyframes cl-skl{0%{background-position:100% 50%}100%{background-position:0 50%}}\n@media (prefers-reduced-motion: reduce){.cl-skl,.cl-skl *,.cl-skl::before,.cl-skl::after,.cl-skl *::before,.cl-skl *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){document.querySelectorAll('.cl-skl').forEach(function(u){setTimeout(function(){var d=[['🎨','Design system ready'],['⚡','12 pages published'],['💬','3 new comments']];u.querySelectorAll('li').forEach(function(l,i){l.querySelector('i').textContent=d[i][0];l.querySelector('span').textContent=d[i][1]});u.setAttribute('aria-busy','false')},2200)})})();"
       },
       "preview": {
@@ -23737,10 +23797,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -23789,7 +23849,8 @@
         "loading",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -23800,7 +23861,7 @@
       "selector": ".cl-shtx",
       "source": {
         "html": "<p class=\"cl-shtx\">Generating your page…</p>",
-        "css": ".cl-shtx{font-size:22px;font-weight:700;background:linear-gradient(90deg,#92999F 0%,#92999F 40%,#B9F36B 50%,#92999F 60%,#92999F 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cl-shtx 1.8s linear infinite}\n@keyframes cl-shtx{from{background-position:100% 0}to{background-position:-100% 0}}",
+        "css": ".cl-shtx{font-size:22px;font-weight:700;background:linear-gradient(90deg,#92999F 0%,#92999F 40%,#B9F36B 50%,#92999F 60%,#92999F 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cl-shtx 1.8s linear infinite}\n@keyframes cl-shtx{from{background-position:100% 0}to{background-position:-100% 0}}\n@media (prefers-reduced-motion: reduce){.cl-shtx,.cl-shtx *,.cl-shtx::before,.cl-shtx::after,.cl-shtx *::before,.cl-shtx *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -23813,10 +23874,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -23865,7 +23926,8 @@
         "loading",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -23876,7 +23938,7 @@
       "selector": ".cl-bdots",
       "source": {
         "html": "<div class=\"cl-bdots\" role=\"status\" aria-label=\"Loading\"><i></i><i></i><i></i></div>",
-        "css": ".cl-bdots{display:flex;gap:8px}\n.cl-bdots i{width:14px;height:14px;border-radius:50%;background:#B9F36B;animation:cl-bd .9s ease-in-out infinite}\n.cl-bdots i:nth-child(2){animation-delay:.15s;background:#d0f59d}.cl-bdots i:nth-child(3){animation-delay:.3s;background:#A78BFA}\n@keyframes cl-bd{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}",
+        "css": ".cl-bdots{display:flex;gap:8px}\n.cl-bdots i{width:14px;height:14px;border-radius:50%;background:#B9F36B;animation:cl-bd .9s ease-in-out infinite}\n.cl-bdots i:nth-child(2){animation-delay:.15s;background:#d0f59d}.cl-bdots i:nth-child(3){animation-delay:.3s;background:#A78BFA}\n@keyframes cl-bd{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}\n@media (prefers-reduced-motion: reduce){.cl-bdots,.cl-bdots *,.cl-bdots::before,.cl-bdots::after,.cl-bdots *::before,.cl-bdots *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -23889,10 +23951,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -25030,7 +25092,8 @@
         "buttons",
         "medium",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -25041,7 +25104,7 @@
       "selector": ".cl-rgb",
       "source": {
         "html": "<a href=\"#\" class=\"cl-rgb\"><span>Start building</span></a>",
-        "css": "@property --cl-rgb-a{syntax:\"<angle>\";initial-value:0deg;inherits:false}\n.cl-rgb{display:inline-block;padding:2px;border-radius:12px;background:conic-gradient(from var(--cl-rgb-a),#B9F36B,#A78BFA,#151719,#B9F36B);animation:cl-rgb 3s linear infinite;text-decoration:none}\n.cl-rgb span{display:block;padding:13px 26px;border-radius:10px;background:#151719;color:#F5F5F0;font-weight:700}\n@keyframes cl-rgb{to{--cl-rgb-a:360deg}}",
+        "css": "@property --cl-rgb-a{syntax:\"<angle>\";initial-value:0deg;inherits:false}\n.cl-rgb{display:inline-block;padding:2px;border-radius:12px;background:conic-gradient(from var(--cl-rgb-a),#B9F36B,#A78BFA,#151719,#B9F36B);animation:cl-rgb 3s linear infinite;text-decoration:none}\n.cl-rgb span{display:block;padding:13px 26px;border-radius:10px;background:#151719;color:#F5F5F0;font-weight:700}\n@keyframes cl-rgb{to{--cl-rgb-a:360deg}}\n@media (prefers-reduced-motion: reduce){.cl-rgb,.cl-rgb *,.cl-rgb::before,.cl-rgb::after,.cl-rgb *::before,.cl-rgb *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -25054,10 +25117,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -25108,7 +25171,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -25120,7 +25184,7 @@
       "selector": ".cl-lbtn",
       "source": {
         "html": "<button class=\"cl-lbtn\"><span class=\"t\">Save changes</span></button>",
-        "css": ".cl-lbtn{position:relative;min-width:170px;padding:14px 24px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font:inherit;font-weight:700;cursor:pointer;transition:background .3s}\n.cl-lbtn.busy .t{visibility:hidden}\n.cl-lbtn.busy::after{content:\"\";position:absolute;top:50%;left:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:2.5px solid #151719;border-top-color:transparent;border-radius:50%;animation:cl-lbtn .7s linear infinite}\n.cl-lbtn.done{background:#A78BFA}\n@keyframes cl-lbtn{to{transform:rotate(360deg)}}",
+        "css": ".cl-lbtn{position:relative;min-width:170px;padding:14px 24px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font:inherit;font-weight:700;cursor:pointer;transition:background .3s}\n.cl-lbtn.busy .t{visibility:hidden}\n.cl-lbtn.busy::after{content:\"\";position:absolute;top:50%;left:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border:2.5px solid #151719;border-top-color:transparent;border-radius:50%;animation:cl-lbtn .7s linear infinite}\n.cl-lbtn.done{background:#A78BFA}\n@keyframes cl-lbtn{to{transform:rotate(360deg)}}\n@media (prefers-reduced-motion: reduce){.cl-lbtn,.cl-lbtn *,.cl-lbtn::before,.cl-lbtn::after,.cl-lbtn *::before,.cl-lbtn *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){document.querySelectorAll('.cl-lbtn').forEach(function(b){var t=b.querySelector('.t'),o=t.textContent;b.onclick=function(){if(b.classList.contains('busy'))return;b.classList.add('busy');b.setAttribute('aria-busy','true');\nsetTimeout(function(){b.classList.remove('busy');b.removeAttribute('aria-busy');b.classList.add('done');t.textContent='✓ Saved';setTimeout(function(){b.classList.remove('done');t.textContent=o},1800)},1400)}})})();"
       },
       "preview": {
@@ -25133,10 +25197,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -25185,7 +25249,8 @@
         "text",
         "easy",
         "contained",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -25196,7 +25261,7 @@
       "selector": ".cl-gah",
       "source": {
         "html": "<h2 class=\"cl-gah\">Make your pages unforgettable</h2>",
-        "css": ".cl-gah{font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.1;background:linear-gradient(90deg,#B9F36B,#A78BFA,#7dd3fc,#B9F36B);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cl-gah 6s linear infinite;margin:0}\n@keyframes cl-gah{to{background-position:300% 0}}",
+        "css": ".cl-gah{font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.1;background:linear-gradient(90deg,#B9F36B,#A78BFA,#7dd3fc,#B9F36B);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cl-gah 6s linear infinite;margin:0}\n@keyframes cl-gah{to{background-position:300% 0}}\n@media (prefers-reduced-motion: reduce){.cl-gah,.cl-gah *,.cl-gah::before,.cl-gah::after,.cl-gah *::before,.cl-gah *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -25209,10 +25274,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -25646,6 +25711,7 @@
         "medium",
         "contained",
         "motion",
+        "responsive",
         "hover"
       ],
       "complexity": "Medium",
@@ -25657,7 +25723,7 @@
       "selector": ".cl-gbc",
       "source": {
         "html": "<article class=\"cl-gbc\"><img src=\"{{IMG}}\" alt=\"\"><div><h4>Pro UI Kit</h4><p>250+ components</p><b>$49</b></div></article>",
-        "css": ".cl-gbc{position:relative;width:260px;border-radius:18px;background:#22272B;color:#F5F5F0;isolation:isolate}\n.cl-gbc::before{content:\"\";position:absolute;inset:-2px;border-radius:20px;background:linear-gradient(135deg,#B9F36B,#A78BFA,#B9F36B);background-size:200% 200%;z-index:-1;opacity:0;transition:opacity .3s;animation:cl-gbc 3s linear infinite}\n.cl-gbc::after{content:\"\";position:absolute;inset:0;border-radius:18px;background:#22272B;z-index:-1}\n.cl-gbc:hover::before{opacity:1;filter:blur(1px)}\n.cl-gbc img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px 18px 0 0;display:block}\n.cl-gbc div{padding:16px}.cl-gbc h4{margin:0}.cl-gbc p{margin:4px 0 8px;color:#92999F}.cl-gbc b{color:#B9F36B;font-size:20px}\n@keyframes cl-gbc{to{background-position:200% 200%}}",
+        "css": ".cl-gbc{position:relative;width:260px;border-radius:18px;background:#22272B;color:#F5F5F0;isolation:isolate}\n.cl-gbc::before{content:\"\";position:absolute;inset:-2px;border-radius:20px;background:linear-gradient(135deg,#B9F36B,#A78BFA,#B9F36B);background-size:200% 200%;z-index:-1;opacity:0;transition:opacity .3s;animation:cl-gbc 3s linear infinite}\n.cl-gbc::after{content:\"\";position:absolute;inset:0;border-radius:18px;background:#22272B;z-index:-1}\n.cl-gbc:hover::before{opacity:1;filter:blur(1px)}\n.cl-gbc img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px 18px 0 0;display:block}\n.cl-gbc div{padding:16px}.cl-gbc h4{margin:0}.cl-gbc p{margin:4px 0 8px;color:#92999F}.cl-gbc b{color:#B9F36B;font-size:20px}\n@keyframes cl-gbc{to{background-position:200% 200%}}\n@media (prefers-reduced-motion: reduce){.cl-gbc,.cl-gbc *,.cl-gbc::before,.cl-gbc::after,.cl-gbc *::before,.cl-gbc *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": ""
       },
       "preview": {
@@ -25670,10 +25736,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -25803,7 +25869,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -25815,7 +25882,7 @@
       "selector": ".cl-exit",
       "source": {
         "html": "<div class=\"cl-exit\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"cl-exit-h\" hidden><div class=\"bx\"><button class=\"x\" aria-label=\"Close\">×</button><h3 id=\"cl-exit-h\">Wait! Don't leave empty-handed</h3><p>Take 15% off your first order.</p><b>CODELY15</b><a href=\"#\">Claim discount</a></div></div><p class=\"cl-exit-hint\">Move your mouse out the top of the preview ↑</p>",
-        "css": ".cl-exit{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:9999;padding:16px}\n.cl-exit[hidden]{display:none}\n.cl-exit .bx{position:relative;width:360px;max-width:100%;padding:30px;border-radius:20px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;text-align:center;animation:cl-exit .35s cubic-bezier(.2,1.3,.4,1)}\n@keyframes cl-exit{from{opacity:0;transform:scale(.9)}}\n.cl-exit .x{position:absolute;top:10px;right:14px;border:0;background:none;color:#92999F;font-size:24px;cursor:pointer}\n.cl-exit h3{margin:0 0 8px}.cl-exit p{color:#92999F;margin:0 0 14px}\n.cl-exit b{display:inline-block;padding:8px 16px;border:2px dashed #B9F36B;border-radius:10px;color:#B9F36B;letter-spacing:.1em;margin-bottom:16px}\n.cl-exit a{display:block;padding:13px;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;text-decoration:none}\n.cl-exit-hint{color:#92999F}",
+        "css": ".cl-exit{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:9999;padding:16px}\n.cl-exit[hidden]{display:none}\n.cl-exit .bx{position:relative;width:360px;max-width:100%;padding:30px;border-radius:20px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;text-align:center;animation:cl-exit .35s cubic-bezier(.2,1.3,.4,1)}\n@keyframes cl-exit{from{opacity:0;transform:scale(.9)}}\n.cl-exit .x{position:absolute;top:10px;right:14px;border:0;background:none;color:#92999F;font-size:24px;cursor:pointer}\n.cl-exit h3{margin:0 0 8px}.cl-exit p{color:#92999F;margin:0 0 14px}\n.cl-exit b{display:inline-block;padding:8px 16px;border:2px dashed #B9F36B;border-radius:10px;color:#B9F36B;letter-spacing:.1em;margin-bottom:16px}\n.cl-exit a{display:block;padding:13px;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;text-decoration:none}\n.cl-exit-hint{color:#92999F}\n@media (prefers-reduced-motion: reduce){.cl-exit,.cl-exit *,.cl-exit::before,.cl-exit::after,.cl-exit *::before,.cl-exit *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){var p=document.querySelector('.cl-exit');if(!p)return;var shown=false;function close(){p.hidden=true}\ndocument.addEventListener('mouseout',function(e){if(!shown&&!e.relatedTarget&&e.clientY<10){shown=true;p.hidden=false;p.querySelector('.x').focus()}});\np.querySelector('.x').onclick=close;p.addEventListener('click',function(e){if(e.target===p)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();"
       },
       "preview": {
@@ -25828,10 +25895,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -28472,7 +28539,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -28484,7 +28552,7 @@
       "selector": ".cla-ring",
       "source": {
         "html": "<a href=\"#\" class=\"cla-ring\" aria-label=\"Back to top\" data-ring>\n  <svg viewBox=\"0 0 44 44\" aria-hidden=\"true\"><circle cx=\"22\" cy=\"22\" r=\"19\" class=\"bg\"/><circle cx=\"22\" cy=\"22\" r=\"19\" class=\"fg\" pathLength=\"100\"/></svg>\n  <span aria-hidden=\"true\">&#8593;</span>\n</a>",
-        "css": ".cla-ring{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#22272B;color:#F5F5F0;text-decoration:none;font-size:20px}\n.cla-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}\n.cla-ring circle{fill:none;stroke-width:3}\n.cla-ring .bg{stroke:#343A3F}\n.cla-ring .fg{stroke:#B9F36B;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0)*100)}\n.cla-ring:focus-visible{outline:2px solid #B9F36B;outline-offset:3px}\n@supports (animation-timeline:scroll()){.cla-ring .fg{animation:cla-ring linear both;animation-timeline:scroll(root)}}\n@keyframes cla-ring{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}",
+        "css": ".cla-ring{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#22272B;color:#F5F5F0;text-decoration:none;font-size:20px}\n.cla-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}\n.cla-ring circle{fill:none;stroke-width:3}\n.cla-ring .bg{stroke:#343A3F}\n.cla-ring .fg{stroke:#B9F36B;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0)*100)}\n.cla-ring:focus-visible{outline:2px solid #B9F36B;outline-offset:3px}\n@supports (animation-timeline:scroll()){.cla-ring .fg{animation:cla-ring linear both;animation-timeline:scroll(root)}}\n@keyframes cla-ring{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}\n@media (prefers-reduced-motion: reduce){.cla-ring,.cla-ring *,.cla-ring::before,.cla-ring::after,.cla-ring *::before,.cla-ring *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){\nvar r=document.querySelector('[data-ring]');if(!r)return;\nr.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});\nif(CSS.supports('animation-timeline','scroll()'))return;\nfunction u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;r.style.setProperty('--p',m>0?h.scrollTop/m:0)}\naddEventListener('scroll',u,{passive:true});u();\n})();"
       },
       "preview": {
@@ -28497,10 +28565,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -43401,6 +43469,7 @@
         "interactive",
         "javascript",
         "motion",
+        "responsive",
         "hover"
       ],
       "complexity": "Medium",
@@ -43413,7 +43482,7 @@
       "selector": ".clf-user",
       "source": {
         "html": "<div class=\"clf-user\" data-user>\n  <label for=\"clf-un\">Choose a username</label>\n  <div class=\"box\"><span>codely.page/</span><input id=\"clf-un\" autocomplete=\"username\" spellcheck=\"false\" aria-describedby=\"clf-un-s\"><i class=\"ic\" aria-hidden=\"true\"></i></div>\n  <p id=\"clf-un-s\" class=\"st\" role=\"status\">3–20 letters, numbers or underscores.</p>\n  <div class=\"sug\" hidden><small>Try:</small></div>\n</div>",
-        "css": ".clf-user{box-sizing:border-box;width:min(380px,100%);font:14px Inter,system-ui,sans-serif;color:#F5F5F0}\n.clf-user label{display:block;margin-bottom:6px;font-weight:600}\n.clf-user .box{display:flex;align-items:center;padding:0 12px;border-radius:12px;border:1px solid #343A3F;background:#22272B;transition:border-color .2s}\n.clf-user .box span{color:#92999F}\n.clf-user input{flex:1;min-width:0;padding:12px 0;border:0;background:none;color:inherit;font:inherit;outline:none}\n.clf-user .box:focus-within{border-color:#A78BFA}.clf-user .box.ok{border-color:#B9F36B}.clf-user .box.no{border-color:#FF7777}\n.clf-user .ic{width:16px;height:16px;font-style:normal}\n.clf-user .box.wait .ic{border-radius:50%;border:2px solid #343A3F;border-top-color:#A78BFA;animation:clf-u .7s linear infinite}\n.clf-user .box.ok .ic::before{content:\"✓\";color:#B9F36B;font-weight:800}.clf-user .box.no .ic::before{content:\"✕\";color:#FF7777;font-weight:800}\n.clf-user .st{margin:6px 0;color:#92999F;font-size:13px}.clf-user .st.ok{color:#B9F36B}.clf-user .st.no{color:#FF7777}\n.clf-user .sug{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.clf-user .sug small{color:#92999F}\n.clf-user .sug button{padding:4px 10px;border-radius:999px;border:1px solid #343A3F;background:none;color:#F5F5F0;font:500 12px Inter,sans-serif;cursor:pointer}\n.clf-user .sug button:hover{border-color:#B9F36B}.clf-user button:focus-visible{outline:2px solid #A78BFA}\n@keyframes clf-u{to{transform:rotate(360deg)}}",
+        "css": ".clf-user{box-sizing:border-box;width:min(380px,100%);font:14px Inter,system-ui,sans-serif;color:#F5F5F0}\n.clf-user label{display:block;margin-bottom:6px;font-weight:600}\n.clf-user .box{display:flex;align-items:center;padding:0 12px;border-radius:12px;border:1px solid #343A3F;background:#22272B;transition:border-color .2s}\n.clf-user .box span{color:#92999F}\n.clf-user input{flex:1;min-width:0;padding:12px 0;border:0;background:none;color:inherit;font:inherit;outline:none}\n.clf-user .box:focus-within{border-color:#A78BFA}.clf-user .box.ok{border-color:#B9F36B}.clf-user .box.no{border-color:#FF7777}\n.clf-user .ic{width:16px;height:16px;font-style:normal}\n.clf-user .box.wait .ic{border-radius:50%;border:2px solid #343A3F;border-top-color:#A78BFA;animation:clf-u .7s linear infinite}\n.clf-user .box.ok .ic::before{content:\"✓\";color:#B9F36B;font-weight:800}.clf-user .box.no .ic::before{content:\"✕\";color:#FF7777;font-weight:800}\n.clf-user .st{margin:6px 0;color:#92999F;font-size:13px}.clf-user .st.ok{color:#B9F36B}.clf-user .st.no{color:#FF7777}\n.clf-user .sug{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.clf-user .sug small{color:#92999F}\n.clf-user .sug button{padding:4px 10px;border-radius:999px;border:1px solid #343A3F;background:none;color:#F5F5F0;font:500 12px Inter,sans-serif;cursor:pointer}\n.clf-user .sug button:hover{border-color:#B9F36B}.clf-user button:focus-visible{outline:2px solid #A78BFA}\n@keyframes clf-u{to{transform:rotate(360deg)}}\n@media (prefers-reduced-motion: reduce){.clf-user,.clf-user *,.clf-user::before,.clf-user::after,.clf-user *::before,.clf-user *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){\nvar w=document.querySelector('[data-user]');if(!w)return;var inp=w.querySelector('input'),box=w.querySelector('.box'),st=w.querySelector('.st'),sug=w.querySelector('.sug'),t;\nvar TAKEN=['admin','jamie','codely','studio','design','hello'];\nfunction state(c,msg){box.className='box '+c;st.className='st '+(c==='wait'?'':c);st.textContent=msg;}\nfunction check(){var v=inp.value.trim().toLowerCase();sug.hidden=true;sug.querySelectorAll('button').forEach(function(b){b.remove()});\nif(!v){state('','3–20 letters, numbers or underscores.');return;}if(!/^[a-z0-9_]{3,20}$/.test(v)){state('no','Use 3–20 letters, numbers or underscores.');return;}\nstate('wait','Checking…');clearTimeout(t);t=setTimeout(function(){/* Replace with a fetch to your API */\nif(TAKEN.indexOf(v)>-1){state('no','@'+v+' is taken.');[v+'_hq',v+'studio',v+new Date().getFullYear()%100].forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent=s;b.addEventListener('click',function(){inp.value=s;check();inp.focus();});sug.appendChild(b);});sug.hidden=false;}\nelse state('ok','@'+v+' is available!');},500);}\ninp.addEventListener('input',function(){clearTimeout(t);t=setTimeout(check,300);});\n})();"
       },
       "preview": {
@@ -43426,10 +43495,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-12T05:54:31.055Z",
+ "syncedAt": "2026-12-12T15:46:35.306Z",
  "stats": {
   "components": 809,
   "categories": 57,
@@ -467,6 +467,7 @@
    "category": "buttons",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -478,7 +479,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "254e6744d2a43042",
+   "hash": "d2c23a4ca3143225",
    "status": "published"
   },
   {
@@ -528,6 +529,7 @@
    "category": "buttons",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -538,7 +540,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "45dfddcfd9ecb3fc",
+   "hash": "3a34abd488ca2182",
    "status": "published"
   },
   {
@@ -606,6 +608,7 @@
    "category": "buttons",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -616,7 +619,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "e4b482d1d5a644fc",
+   "hash": "43dec72306f7c72d",
    "status": "published"
   },
   {
@@ -644,6 +647,7 @@
    "category": "buttons",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -654,7 +658,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "02a74f5d1daf773d",
+   "hash": "50e83367b8ee15b6",
    "status": "published"
   },
   {
@@ -744,6 +748,7 @@
    "category": "images",
    "tags": [
     "animated",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -755,7 +760,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "e5eacee21cc2c8ed",
+   "hash": "bbec3eeb5e5e5e91",
    "status": "published"
   },
   {
@@ -867,6 +872,7 @@
    "category": "images",
    "tags": [
     "animated",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -878,7 +884,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "11dd8dae49c1d320",
+   "hash": "cad404c6853fc470",
    "status": "published"
   },
   {
@@ -906,6 +912,7 @@
    "category": "text",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -917,7 +924,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "b106154ea2e3f175",
+   "hash": "838e12d183972991",
    "status": "published"
   },
   {
@@ -926,6 +933,7 @@
    "category": "text",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -936,7 +944,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "d4f2149909c53482",
+   "hash": "14dd47cfe7eab680",
    "status": "published"
   },
   {
@@ -964,6 +972,7 @@
    "category": "text",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -974,7 +983,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "d2c1932b2b28f1e8",
+   "hash": "2ba2e35cdc95a2bb",
    "status": "published"
   },
   {
@@ -983,6 +992,7 @@
    "category": "text",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -993,7 +1003,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "f8e2ed077098009f",
+   "hash": "7ad887aafc5113f5",
    "status": "published"
   },
   {
@@ -1023,6 +1033,7 @@
    "category": "text",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -1033,7 +1044,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "a43c0cf6a27613b6",
+   "hash": "9b259f9fd2552ad8",
    "status": "published"
   },
   {
@@ -1096,6 +1107,7 @@
    "category": "text",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -1107,7 +1119,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "6d8fd3d62c216188",
+   "hash": "3a92ce72f8570693",
    "status": "published"
   },
   {
@@ -1423,6 +1435,7 @@
    "category": "rows",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "full-width"
@@ -1435,7 +1448,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "9518b86be6feb09a",
+   "hash": "9870e11d07316ae2",
    "status": "published"
   },
   {
@@ -1625,6 +1638,7 @@
    "category": "cards",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -1636,7 +1650,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "9d90e54c6fa084da",
+   "hash": "c850dd9746a72464",
    "status": "published"
   },
   {
@@ -1859,6 +1873,7 @@
    "category": "forms",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -1870,7 +1885,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "196de2c96ac85602",
+   "hash": "9759cfd8343ff3d5",
    "status": "published"
   },
   {
@@ -1917,6 +1932,7 @@
    "category": "backgrounds",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "full-width"
@@ -1929,7 +1945,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "b5b3d167ebd3b831",
+   "hash": "bad7946a7a11eee8",
    "status": "published"
   },
   {
@@ -1978,6 +1994,7 @@
    "category": "backgrounds",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -1989,7 +2006,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "e932d233b65264b8",
+   "hash": "da71c7b06f6eb11d",
    "status": "published"
   },
   {
@@ -2018,6 +2035,7 @@
    "category": "backgrounds",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "full-width"
@@ -2030,7 +2048,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "f8bb6bedaf0f283e",
+   "hash": "7152b6f893471dfc",
    "status": "published"
   },
   {
@@ -2078,6 +2096,7 @@
    "category": "backgrounds",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "full-width"
@@ -2090,7 +2109,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "db41a0b78ca6faa9",
+   "hash": "b1287d59e7444375",
    "status": "published"
   },
   {
@@ -2479,6 +2498,7 @@
    "category": "modals",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "glass",
     "full-width"
@@ -2491,7 +2511,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "9b485430a88abf4b",
+   "hash": "d2db134ffd4c0dd8",
    "status": "published"
   },
   {
@@ -2519,6 +2539,7 @@
    "category": "modals",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -2530,7 +2551,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "d404a538983a47c8",
+   "hash": "a6e23a1022cb7c8e",
    "status": "published"
   },
   {
@@ -2539,6 +2560,7 @@
    "category": "modals",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -2550,7 +2572,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "d483fa156edbe5be",
+   "hash": "e8dcb6e394ffc6db",
    "status": "published"
   },
   {
@@ -2600,6 +2622,7 @@
     "animated",
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -2611,7 +2634,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "4a9e6a96d5692106",
+   "hash": "06453f4a4887541a",
    "status": "published"
   },
   {
@@ -2714,6 +2737,7 @@
    "category": "countdown",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -2725,7 +2749,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "1198760e3e8f3b31",
+   "hash": "2f4f75018bd7dafa",
    "status": "published"
   },
   {
@@ -2789,6 +2813,7 @@
    "category": "progress",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -2800,7 +2825,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "91f144707dc5b662",
+   "hash": "fdd0e75912717e80",
    "status": "published"
   },
   {
@@ -2905,6 +2930,7 @@
    "category": "progress",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -2916,7 +2942,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "649cd489823dad7b",
+   "hash": "a231f663456d240c",
    "status": "published"
   },
   {
@@ -2945,6 +2971,7 @@
    "category": "social",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -2956,7 +2983,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "7053fa5aec067888",
+   "hash": "34ecf20a4ee9ab69",
    "status": "published"
   },
   {
@@ -3077,6 +3104,7 @@
    "category": "social",
    "tags": [
     "animated",
+    "responsive-tuned",
     "svg",
     "css-only"
    ],
@@ -3088,7 +3116,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "6b517755216b02ed",
+   "hash": "70fa8d1c7b98243f",
    "status": "published"
   },
   {
@@ -3117,6 +3145,7 @@
    "category": "video",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -3127,7 +3156,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "02a9143013d0f5dd",
+   "hash": "398e0b0d460e7fe6",
    "status": "published"
   },
   {
@@ -3214,6 +3243,7 @@
    "category": "video",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -3224,7 +3254,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "2594926e7d6c15ba",
+   "hash": "62170bb5f88d0715",
    "status": "published"
   },
   {
@@ -3253,6 +3283,7 @@
    "category": "video",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -3263,7 +3294,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "e7798423e6fe49ba",
+   "hash": "681d3fa11245937c",
    "status": "published"
   },
   {
@@ -3534,6 +3565,7 @@
    "category": "dividers",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "full-width"
@@ -3546,7 +3578,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "e6456195fb91fa1a",
+   "hash": "5bbf8e4de5095f93",
    "status": "published"
   },
   {
@@ -3594,6 +3626,7 @@
    "category": "loading",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -3605,7 +3638,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "c252e4669dac4d6c",
+   "hash": "3a5e9d3330f533bb",
    "status": "published"
   },
   {
@@ -3614,6 +3647,7 @@
    "category": "loading",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -3625,7 +3659,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "356a46a535b441e6",
+   "hash": "78decb1e26d7286e",
    "status": "published"
   },
   {
@@ -3634,6 +3668,7 @@
    "category": "loading",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -3646,7 +3681,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "b2587b5992f7262e",
+   "hash": "53136cf88b5c71c2",
    "status": "published"
   },
   {
@@ -3655,6 +3690,7 @@
    "category": "loading",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -3666,7 +3702,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "c56baec56b52b4ac",
+   "hash": "557f504b3b81736a",
    "status": "published"
   },
   {
@@ -3695,6 +3731,7 @@
    "category": "loading",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -3705,7 +3742,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "c2b4eb26a5ba4f37",
+   "hash": "a1ffbc05c883d4e4",
    "status": "published"
   },
   {
@@ -3715,6 +3752,7 @@
    "tags": [
     "animated",
     "transition",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -3726,7 +3764,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "3c9d5ce328807d47",
+   "hash": "487af1e666f9a6a2",
    "status": "published"
   },
   {
@@ -3735,6 +3773,7 @@
    "category": "loading",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -3745,7 +3784,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "7f97832aea0b276c",
+   "hash": "062abc8a22dbf9c7",
    "status": "published"
   },
   {
@@ -3754,6 +3793,7 @@
    "category": "loading",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -3765,7 +3805,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "78357d202a1316d8",
+   "hash": "2bda1e42602cb849",
    "status": "published"
   },
   {
@@ -3774,6 +3814,7 @@
    "category": "text",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -3784,7 +3825,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-4.js",
-   "hash": "675109051fc8365e",
+   "hash": "8d878060b564979f",
    "status": "published"
   },
   {
@@ -3833,6 +3874,7 @@
    "category": "text",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -3843,7 +3885,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-4.js",
-   "hash": "f747e9c7c0093bb3",
+   "hash": "d238543101f4222f",
    "status": "published"
   },
   {
@@ -3947,7 +3989,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "65a5cb099496d530",
+   "hash": "ab3dcb4be75a6dd0",
    "status": "published"
   },
   {
@@ -4041,6 +4083,7 @@
    "category": "heroes",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -4052,7 +4095,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "7f23556e59781cf3",
+   "hash": "1fcb1de305adc7fc",
    "status": "published"
   },
   {
@@ -5121,6 +5164,7 @@
    "category": "alerts",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -5131,7 +5175,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "63191b99f0e799ce",
+   "hash": "b99fab2a2dd6dd01",
    "status": "published"
   },
   {
@@ -5197,6 +5241,7 @@
    "category": "alerts",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -5208,7 +5253,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "f0114a565574b6e2",
+   "hash": "9c7436d547c5cea3",
    "status": "published"
   },
   {
@@ -5351,6 +5396,7 @@
    "category": "badges",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -5361,7 +5407,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "d929846242998f61",
+   "hash": "8ed7255d4bd74fc4",
    "status": "published"
   },
   {
@@ -5514,6 +5560,7 @@
    "category": "cursor",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -5525,7 +5572,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "0cf979ccc3127b98",
+   "hash": "42617b9c0806e329",
    "status": "published"
   },
   {
@@ -5594,6 +5641,7 @@
    "category": "cursor",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -5605,7 +5653,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "fde806b3f117ba1b",
+   "hash": "f431d67877cbd326",
    "status": "published"
   },
   {
@@ -5755,6 +5803,7 @@
    "tags": [
     "animated",
     "transition",
+    "responsive-tuned",
     "interactive",
     "svg"
    ],
@@ -5766,7 +5815,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "93a00fee19f645f6",
+   "hash": "3e6486c9de5e18fb",
    "status": "published"
   },
   {
@@ -5875,6 +5924,7 @@
    "category": "stats",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -5886,7 +5936,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "910696e377e8bedb",
+   "hash": "82ea9681797f57bf",
    "status": "published"
   },
   {
@@ -5953,6 +6003,7 @@
    "tags": [
     "animated",
     "transition",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -5964,7 +6015,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "5d7aac437b96018b",
+   "hash": "6676227b07183f01",
    "status": "published"
   },
   {
@@ -6086,6 +6137,7 @@
    "category": "pagination",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -6096,7 +6148,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "bdd62ab29e18c87f",
+   "hash": "066cba7e71851582",
    "status": "published"
   },
   {
@@ -6125,6 +6177,7 @@
    "category": "search",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -6136,7 +6189,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "6c23d04834367642",
+   "hash": "fa5d583a12427630",
    "status": "published"
   },
   {
@@ -6242,6 +6295,7 @@
    "category": "decor",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -6252,7 +6306,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "92688c09750bf7f4",
+   "hash": "3d94d5b6bad93ecd",
    "status": "published"
   },
   {
@@ -6261,6 +6315,7 @@
    "category": "decor",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -6271,7 +6326,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "1a7cfae02a89fee4",
+   "hash": "5721cc13563e75e9",
    "status": "published"
   },
   {
@@ -6302,6 +6357,7 @@
    "category": "decor",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "full-width"
@@ -6314,7 +6370,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "6b2b5bdcd706f8c5",
+   "hash": "464a273798e83e7a",
    "status": "published"
   },
   {
@@ -6323,6 +6379,7 @@
    "category": "decor",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -6334,7 +6391,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "e64add08834958af",
+   "hash": "c01240becff0516f",
    "status": "published"
   },
   {
@@ -6343,6 +6400,7 @@
    "category": "decor",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "full-width"
@@ -6355,7 +6413,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "7800eea9297f4ea2",
+   "hash": "047761d4ea3ada56",
    "status": "published"
   },
   {
@@ -6364,6 +6422,7 @@
    "category": "loading",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -6375,7 +6434,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "877e4b4592fc87a1",
+   "hash": "c9c7f832f19f668b",
    "status": "published"
   },
   {
@@ -6384,6 +6443,7 @@
    "category": "loading",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -6395,7 +6455,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "12738476b3047dfe",
+   "hash": "64a2a1b008e560e3",
    "status": "published"
   },
   {
@@ -6404,6 +6464,7 @@
    "category": "loading",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -6415,7 +6476,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "de9e06c049db0e3c",
+   "hash": "597254ecb56ad3a8",
    "status": "published"
   },
   {
@@ -6424,6 +6485,7 @@
    "category": "loading",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -6434,7 +6496,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "8a771ecaaa811c63",
+   "hash": "5c9b7963a506caa5",
    "status": "published"
   },
   {
@@ -6737,6 +6799,7 @@
    "category": "buttons",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -6748,7 +6811,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "5332b0e1fb30d882",
+   "hash": "a3dffe7c82867f28",
    "status": "published"
   },
   {
@@ -6758,6 +6821,7 @@
    "tags": [
     "animated",
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -6768,7 +6832,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "e74cf463e7d4f164",
+   "hash": "d06d4814979705c2",
    "status": "published"
   },
   {
@@ -6777,6 +6841,7 @@
    "category": "text",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -6788,7 +6853,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "bc850fef4f66dc1f",
+   "hash": "bb2539de596810d9",
    "status": "published"
   },
   {
@@ -6900,6 +6965,7 @@
     "animated",
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "image",
     "css-only"
@@ -6912,7 +6978,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "98b68ece3ffef951",
+   "hash": "2f1ad76d14c35c4e",
    "status": "published"
   },
   {
@@ -6940,6 +7006,7 @@
    "category": "modals",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -6950,7 +7017,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "b804343e597580e3",
+   "hash": "4ebef7d07f3eec3c",
    "status": "published"
   },
   {
@@ -7684,6 +7751,7 @@
    "category": "scroll",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "svg",
@@ -7699,7 +7767,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-10.js",
-   "hash": "cceab78744472243",
+   "hash": "c73f177f6baff8e8",
    "status": "published"
   },
   {
@@ -12175,6 +12243,7 @@
     "animated",
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form",
     "username",
@@ -12189,7 +12258,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-15.js",
-   "hash": "a486d733ae8c537d",
+   "hash": "0ad5bea2086b289b",
    "status": "published"
   },
   {
@@ -19232,6 +19301,7 @@
    "href": "#component/shine-sweep-button",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -19251,7 +19321,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "8aaa9367da62d624"
+   "hash": "7dc40d4d6cd5840f"
   },
   {
    "key": "component:arrow-slide-button",
@@ -19327,6 +19397,7 @@
    "href": "#component/ripple-click-button",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -19345,7 +19416,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "6568166e2213abfb"
+   "hash": "f66ff705d3b9c443"
   },
   {
    "key": "component:attention-shake-button",
@@ -19451,6 +19522,7 @@
    "href": "#component/radar-ring-button",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -19469,7 +19541,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "422e98344f0b8e22"
+   "hash": "26195a5262994402"
   },
   {
    "key": "component:magnetic-button",
@@ -19512,6 +19584,7 @@
    "href": "#component/loading-state-button",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -19530,7 +19603,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "81ef48c93bc3866b"
+   "hash": "fccec068a357dae3"
   },
   {
    "key": "component:hover-zoom-frame",
@@ -19668,6 +19741,7 @@
    "href": "#component/floating-product",
    "tags": [
     "animated",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -19687,7 +19761,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "fc187d2f62751114"
+   "hash": "a80bcd12c13e8563"
   },
   {
    "key": "component:corner-ribbon-badge",
@@ -19858,6 +19932,7 @@
    "href": "#component/ken-burns-pan",
    "tags": [
     "animated",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -19877,7 +19952,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a5b7780c102a8e41"
+   "hash": "2e307d79731355eb"
   },
   {
    "key": "component:gradient-headline",
@@ -19921,6 +19996,7 @@
    "href": "#component/marker-highlight",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -19940,7 +20016,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "419e254b227b8cd8"
+   "hash": "21f2910bee2ff9a1"
   },
   {
    "key": "component:typewriter-headline",
@@ -19953,6 +20029,7 @@
    "href": "#component/typewriter-headline",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -19971,7 +20048,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "29c4cbc568536e30"
+   "hash": "cf44e98a4fef084b"
   },
   {
    "key": "component:rotating-words",
@@ -20015,6 +20092,7 @@
    "href": "#component/glitch-text",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -20033,7 +20111,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9f0798b1f96d1e66"
+   "hash": "44b0c9c394b4e8ad"
   },
   {
    "key": "component:letter-fade-up",
@@ -20046,6 +20124,7 @@
    "href": "#component/letter-fade-up",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -20064,7 +20143,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b9ecd6bb9247a9f6"
+   "hash": "207f299ca6f99232"
   },
   {
    "key": "component:animated-link-underline",
@@ -20110,6 +20189,7 @@
    "href": "#component/neon-flicker-text",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -20128,7 +20208,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "67f7a25cbc2ffd94"
+   "hash": "f3e8e95288b86c50"
   },
   {
    "key": "component:price-strikethrough",
@@ -20231,6 +20311,7 @@
    "href": "#component/shimmer-text",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -20250,7 +20331,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "91b31e31a0156517"
+   "hash": "866a4f5bfb10f8b4"
   },
   {
    "key": "component:eyebrow-pill-headline",
@@ -20759,6 +20840,7 @@
    "href": "#component/logo-marquee-strip",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "full-width"
@@ -20780,7 +20862,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "061c4ab814af0298"
+   "hash": "f90ab28c0970aba7"
   },
   {
    "key": "component:stats-band",
@@ -21068,6 +21150,7 @@
    "href": "#component/animated-border-card",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -21087,7 +21170,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d2a0fcb766532ca7"
+   "hash": "1b72578325e04957"
   },
   {
    "key": "component:team-profile-card",
@@ -21433,6 +21516,7 @@
    "href": "#component/error-shake-validation",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -21452,7 +21536,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "0c9e12622051bbad"
+   "hash": "993de69a932c7e5f"
   },
   {
    "key": "component:password-show-hide",
@@ -21525,6 +21609,7 @@
    "href": "#component/animated-gradient",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "full-width"
@@ -21546,7 +21631,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "15447a08aa356bf0"
+   "hash": "45d688172163c511"
   },
   {
    "key": "component:tech-grid-pattern",
@@ -21625,6 +21710,7 @@
    "href": "#component/floating-blobs",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -21645,7 +21731,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "6aef2f7e5d3725a3"
+   "hash": "f0e43e13fbd7cacc"
   },
   {
    "key": "component:film-grain-overlay",
@@ -21691,6 +21777,7 @@
    "href": "#component/aurora-glow",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "full-width"
@@ -21712,7 +21799,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "466d136a33999564"
+   "hash": "fbd15e1708825965"
   },
   {
    "key": "component:cursor-spotlight-background",
@@ -21790,6 +21877,7 @@
    "href": "#component/diagonal-stripes",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "full-width"
@@ -21811,7 +21899,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "de47c7a93ef66721"
+   "hash": "cd7565663805c49b"
   },
   {
    "key": "component:radial-vignette-glow",
@@ -22427,6 +22515,7 @@
    "href": "#component/click-to-open-modal",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "glass",
     "full-width"
@@ -22448,7 +22537,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b0d58ab48e951350"
+   "hash": "7c182fb61d75d183"
   },
   {
    "key": "component:exit-intent-popup",
@@ -22492,6 +22581,7 @@
    "href": "#component/timed-popup",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -22512,7 +22602,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "01c714e777fe0410"
+   "hash": "374c8235655a48cd"
   },
   {
    "key": "component:slide-in-corner-box",
@@ -22525,6 +22615,7 @@
    "href": "#component/slide-in-corner-box",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -22545,7 +22636,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d80d7785058d3cdc"
+   "hash": "6f1e4f45dfc0e02e"
   },
   {
    "key": "component:cookie-consent-banner",
@@ -22623,6 +22714,7 @@
     "animated",
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -22642,7 +22734,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ed90ec329ccd48a7"
+   "hash": "a35fbf12f30e95c3"
   },
   {
    "key": "component:two-step-opt-in-popup",
@@ -22805,6 +22897,7 @@
    "href": "#component/flip-style-digits",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -22824,7 +22917,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "838ab57528032e4a"
+   "hash": "642daac94fba236a"
   },
   {
    "key": "component:sticky-countdown-bar",
@@ -22926,6 +23019,7 @@
    "href": "#component/animated-progress-bar",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -22945,7 +23039,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "5330f8d0e0776887"
+   "hash": "21267f2ec808001a"
   },
   {
    "key": "component:step-indicator",
@@ -23109,6 +23203,7 @@
    "href": "#component/striped-animated-bar",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -23128,7 +23223,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4ba9ffdb1fbeaa78"
+   "hash": "207ebcabeb6f47da"
   },
   {
    "key": "component:multi-step-form",
@@ -23172,6 +23267,7 @@
    "href": "#component/recent-activity-popup",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -23192,7 +23288,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "8546b20b34c2566f"
+   "hash": "96f88dd9d4e33301"
   },
   {
    "key": "component:star-rating-display",
@@ -23384,6 +23480,7 @@
    "href": "#component/guarantee-seal",
    "tags": [
     "animated",
+    "responsive-tuned",
     "svg",
     "css-only"
    ],
@@ -23403,7 +23500,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "097396e3c61100a5"
+   "hash": "8907b3d3451376b9"
   },
   {
    "key": "component:-as-featured-in-strip",
@@ -23447,6 +23544,7 @@
    "href": "#component/pulsing-play-button",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -23465,7 +23563,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "6f0dca8aebef861c"
+   "hash": "55163b6294d4660c"
   },
   {
    "key": "component:video-thumbnail-overlay",
@@ -23600,6 +23698,7 @@
    "href": "#component/-sound-on-vsl-banner",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -23618,7 +23717,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "27096c15ca7a57ea"
+   "hash": "1a7e271ebd63e413"
   },
   {
    "key": "component:video-chapter-list",
@@ -23662,6 +23761,7 @@
    "href": "#component/delayed-cta-reveal",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -23680,7 +23780,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "2c0db4ab04ade680"
+   "hash": "446e245defe8876b"
   },
   {
    "key": "component:centered-simple-footer",
@@ -24109,6 +24209,7 @@
    "href": "#component/glowing-scan-line",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "full-width"
@@ -24130,7 +24231,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "50465bf7d6ae6c43"
+   "hash": "472693c09398bf0b"
   },
   {
    "key": "component:curved-section-divider",
@@ -24206,6 +24307,7 @@
    "href": "#component/ring-spinner",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -24223,7 +24325,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "cfc04e5dc24d20d5"
+   "hash": "8826b0e598af649a"
   },
   {
    "key": "component:bouncing-dots",
@@ -24236,6 +24338,7 @@
    "href": "#component/bouncing-dots",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -24253,7 +24356,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "3bf694a95836c532"
+   "hash": "fa7030a0e0f50f60"
   },
   {
    "key": "component:skeleton-shimmer",
@@ -24266,6 +24369,7 @@
    "href": "#component/skeleton-shimmer",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -24284,7 +24388,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "1fbc0f7d76e5eba0"
+   "hash": "236fba0e73174af5"
   },
   {
    "key": "component:page-fade-in",
@@ -24297,6 +24401,7 @@
    "href": "#component/page-fade-in",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -24317,7 +24422,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e3998adb1c63e1d6"
+   "hash": "4d0c866a98137dad"
   },
   {
    "key": "component:top-loading-bar",
@@ -24363,6 +24468,7 @@
    "href": "#component/pulse-logo-loader",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -24381,7 +24487,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b6f04198309f83ec"
+   "hash": "4afe8489d927576c"
   },
   {
    "key": "component:preloader-overlay",
@@ -24395,6 +24501,7 @@
    "tags": [
     "animated",
     "transition",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -24415,7 +24522,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "58c87724493ae67a"
+   "hash": "dc6fcd9b9b4c49fd"
   },
   {
    "key": "component:indeterminate-bar-loader",
@@ -24428,6 +24535,7 @@
    "href": "#component/indeterminate-bar-loader",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -24446,7 +24554,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "6216d93abad40f0d"
+   "hash": "15b53ab306ca8687"
   },
   {
    "key": "component:staggered-section-entrance",
@@ -24459,6 +24567,7 @@
    "href": "#component/staggered-section-entrance",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -24479,7 +24588,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a209c847560e34f7"
+   "hash": "0d77eb31683738be"
   },
   {
    "key": "component:cursor-highlight-animation",
@@ -24492,6 +24601,7 @@
    "href": "#component/cursor-highlight-animation",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -24510,7 +24620,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e2396621154b17ee"
+   "hash": "606d03013de76411"
   },
   {
    "key": "component:blur-reveal-text",
@@ -24587,6 +24697,7 @@
    "href": "#component/word-accent-pill",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -24605,7 +24716,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "95820b33ceb35cd5"
+   "hash": "c08216bc2329d00f"
   },
   {
    "key": "component:diagonal-image-reveal",
@@ -24917,6 +25028,7 @@
    "href": "#component/typewriter-hero",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -24937,7 +25049,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d7070491538dcdd4"
+   "hash": "e37a139dc11b71d5"
   },
   {
    "key": "component:grid-spotlight-hero",
@@ -26621,6 +26733,7 @@
    "href": "#component/toast-notification-stack",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -26639,7 +26752,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "6d23dc1fde6d7edd"
+   "hash": "1fd20e1570b67129"
   },
   {
    "key": "component:announcement-top-bar",
@@ -26743,6 +26856,7 @@
    "href": "#component/inline-form-error",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -26762,7 +26876,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "fc187ec79c0d6727"
+   "hash": "6e4fad7ca61ae5fa"
   },
   {
    "key": "component:notification-bell-dropdown",
@@ -26985,6 +27099,7 @@
    "href": "#component/notification-count-badge",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -27003,7 +27118,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b30fafaf48ca5085"
+   "hash": "95f90d12d625d797"
   },
   {
    "key": "component:avatar-stack-with-counter",
@@ -27238,6 +27353,7 @@
    "href": "#component/sparkle-trail-cursor",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -27258,7 +27374,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ec2b9d8ad417e7fd"
+   "hash": "82d7ccfdb6a1ae29"
   },
   {
    "key": "component:magnetic-buttons",
@@ -27368,6 +27484,7 @@
    "href": "#component/click-ripple-burst",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -27388,7 +27505,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "bb559b6514f5f2ce"
+   "hash": "c1d679a9968e76bc"
   },
   {
    "key": "component:tilt-on-mouse-card",
@@ -27620,6 +27737,7 @@
    "tags": [
     "animated",
     "transition",
+    "responsive-tuned",
     "interactive",
     "svg"
    ],
@@ -27639,7 +27757,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "c239ab7d9d5aea23"
+   "hash": "e7ca15b1ba6c509e"
   },
   {
    "key": "component:animated-number-counter",
@@ -27807,6 +27925,7 @@
    "href": "#component/progress-goal-tracker",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -27826,7 +27945,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "5c43833a2182c9ac"
+   "hash": "edef15cbe5aa0296"
   },
   {
    "key": "component:vertical-timeline",
@@ -27931,6 +28050,7 @@
    "tags": [
     "animated",
     "transition",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -27950,7 +28070,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "2543c979109613de"
+   "hash": "1301e5a94f66faed"
   },
   {
    "key": "component:roadmap-columns",
@@ -28143,6 +28263,7 @@
    "href": "#component/load-more-button",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -28161,7 +28282,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9427a738f30ef4f9"
+   "hash": "f08438d5588dd23e"
   },
   {
    "key": "component:expanding-search-bar",
@@ -28205,6 +28326,7 @@
    "href": "#component/command-palette",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -28224,7 +28346,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "30c1f73450b5aa39"
+   "hash": "9e5a8371e1e66958"
   },
   {
    "key": "component:live-filter-grid",
@@ -28390,6 +28512,7 @@
    "href": "#component/orbiting-planets",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -28408,7 +28531,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d722af1436dc79eb"
+   "hash": "e8b9c96f650ef768"
   },
   {
    "key": "component:css-robot-mascot",
@@ -28421,6 +28544,7 @@
    "href": "#component/css-robot-mascot",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -28439,7 +28563,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "536e21c57d357503"
+   "hash": "d1a8d8ee02c682cc"
   },
   {
    "key": "component:wavy-section-divider-animated",
@@ -28487,6 +28611,7 @@
    "href": "#component/starfield-twinkle",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "full-width"
@@ -28508,7 +28633,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9213d3643027842e"
+   "hash": "6c1383093bd88acc"
   },
   {
    "key": "component:animated-gradient-ring",
@@ -28521,6 +28646,7 @@
    "href": "#component/animated-gradient-ring",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -28540,7 +28666,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9275187a94093870"
+   "hash": "73d69e6032923fa0"
   },
   {
    "key": "component:retro-grid-floor",
@@ -28553,6 +28679,7 @@
    "href": "#component/retro-grid-floor",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "full-width"
@@ -28574,7 +28701,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "7f4f78e26bc035ae"
+   "hash": "12bd65549b2952e2"
   },
   {
    "key": "component:skeleton-card-loader",
@@ -28587,6 +28714,7 @@
    "href": "#component/skeleton-card-loader",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -28606,7 +28734,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3282ba8766cacf06"
+   "hash": "2a387463d3610f56"
   },
   {
    "key": "component:skeleton-list-rows",
@@ -28619,6 +28747,7 @@
    "href": "#component/skeleton-list-rows",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -28638,7 +28767,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "6cb4f443809efd12"
+   "hash": "e3ab34a6f0ae24c4"
   },
   {
    "key": "component:shimmer-text-loader",
@@ -28651,6 +28780,7 @@
    "href": "#component/shimmer-text-loader",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -28670,7 +28800,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3ccef6c5f2b06445"
+   "hash": "b67521e46bf1f286"
   },
   {
    "key": "component:bouncing-dots-loader",
@@ -28683,6 +28813,7 @@
    "href": "#component/bouncing-dots-loader",
    "tags": [
     "animated",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -28701,7 +28832,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "94f60dafa3c859ba"
+   "hash": "a2bc601efdc4f7ab"
   },
   {
    "key": "component:page-load-progress-bar",
@@ -29184,6 +29315,7 @@
    "href": "#component/animated-gradient-border-button",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -29203,7 +29335,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "2e2b9117f9ba3958"
+   "hash": "5b8baccd7fdc3866"
   },
   {
    "key": "component:spinner-to-success-button",
@@ -29217,6 +29349,7 @@
    "tags": [
     "animated",
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -29235,7 +29368,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "aa5c47660a6e6b31"
+   "hash": "b4c4dc786e53b098"
   },
   {
    "key": "component:gradient-animated-headline",
@@ -29248,6 +29381,7 @@
    "href": "#component/gradient-animated-headline",
    "tags": [
     "animated",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -29267,7 +29401,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3da258f6270f892a"
+   "hash": "04c47cbcccc47a0d"
   },
   {
    "key": "component:scramble-text-reveal",
@@ -29442,6 +29576,7 @@
     "animated",
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "image",
     "css-only"
@@ -29462,7 +29597,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "04f125257ef89850"
+   "hash": "53cacaf43d66e0b7"
   },
   {
    "key": "component:slide-in-side-drawer",
@@ -29505,6 +29640,7 @@
    "href": "#component/exit-intent-discount-popup",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -29523,7 +29659,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4533763ed59d5f54"
+   "hash": "c25d319d199a0fc5"
   },
   {
    "key": "component:bento-feature-grid",
@@ -30649,6 +30785,7 @@
    "href": "#component/scroll-driven-progress-ring",
    "tags": [
     "animated",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "svg",
@@ -30672,7 +30809,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "062a181b1e45a142"
+   "hash": "c305082e2cb79870"
   },
   {
    "key": "component:horizontal-snap-gallery",
@@ -37370,6 +37507,7 @@
     "animated",
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form",
     "username",
@@ -37393,7 +37531,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "721fdd3ad89eca6a"
+   "hash": "6d72dd90cbf90e30"
   },
   {
    "key": "component:welcome-screen-with-name-prompt",
