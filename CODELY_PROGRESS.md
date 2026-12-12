@@ -59,6 +59,7 @@ Updated: 2026-12-12
 | Final Agent 02 browser acceptance integration | `codex/codely-master-recovery` after `fbc6032` | Explicit approved-resource selection, animated preview, customization/export parity, variant attribution, Creator compiler/Quality export review, account-state UX and dark-theme contrast | 123/123 automated; 29/29 contracts/HTTP; 19/19 adapted Agent 03 browser; maintained browser suite; lint/check with zero errors |
 | Agent 01 Knowledge Core completion | `codex/agent01-knowledge-core-corrections` / `ceef1cc` | Completed meaningful v2 blueprints for Kinetic Type, Depth Map, Sound Garden and Topology without changing Agent 02 recipes/UI; regenerated approved Knowledge records and preserved honest prompt-only export status | 124/124 automated; lint; repository check 809/57/953/42; Knowledge warnings reduced 4 to 0; four concept previews pass 360/1280 overflow and accessible-label checks |
 | Knowledge Core master integration | `codex/codely-master-recovery` after `84eb7f9` | Integrated the complete four-commit Agent 01 contribution, regenerated Knowledge artifacts and preserved every prior Agent 02/03, Claude Code and ChatGPT contribution; no recipe/UI/browser harness changed | 124/124 automated; 29/29 contracts/HTTP; 19/19 adapted browser; maintained browser suite; check 809/57/953/42 with 0 Knowledge warnings; independent contribution review found no defect |
+| Agent 02 accessibility stabilization | `codex/agent02-final-accessibility-stabilization` from `36eead4` | Stable iframe/frame access and condition-based animation proof; scoped reduced-motion handling for 69 warned recipes; corrected Glass Hero cascade; normal/reduced component, AI Studio and Creator preview/export coverage | 125/125 automated; 29/29 contracts/HTTP; 21/21 adapted browser across five repeated runs; maintained browser suite; audit 809 components, 0 errors, 0 warnings |
 
 ## Current blockers and decisions
 
@@ -71,7 +72,7 @@ Updated: 2026-12-12
 
 ## Next coordinated batch
 
-1. Agent 03 integrates Agent 02's current branch/package and retains its additional server acceptance test; never replace this combined tree wholesale.
+1. Agent 01/03 reviews and integrates the narrow Agent 02 accessibility contribution; retain the generated registry, Knowledge artifacts and strengthened 21-check browser harness together.
 2. Connect approved Smart Blocks, Quality findings and canonical compiler exports to Creator; then expose Agent Pack review only for eligible standalone projects.
 3. Integrate the complete AI-3 presentation contract in Studio with real progress, usage, provenance, validation and recoverable failure states.
 4. Build the private client workspace and Brand Vault UI against `docs/CLIENT_WORKSPACE_CONTRACTS.md`, including revoked-link and two-account browser journeys.
