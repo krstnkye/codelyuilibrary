@@ -65,6 +65,7 @@ The separate `codex/agent01-knowledge-core-corrections` branch starts at validat
 | `npm run lint` | Passed: 809 recipes and 248 source files |
 | `npm run check` | Passed: 809 runtime components, 57 chunks, 953 approved resources and 42 prompts; 0 Knowledge errors and 0 Knowledge warnings |
 | `npm test` | Passed: 124/124 |
+| `npm run e2e` with `CHROME_PATH` set to installed Chrome | Passed: complete maintained authenticated browser suite; no console errors |
 | Focused Knowledge tests | Passed: registry inclusion plus complete Codely 2050 schema/render/export contract |
 | Concept-preview browser check | Passed for all four at 360px and 1280px: accessible labels present and no horizontal overflow |
 
