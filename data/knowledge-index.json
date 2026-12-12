@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-11T06:02:31.571Z",
+ "syncedAt": "2026-12-12T05:43:18.125Z",
  "stats": {
   "components": 809,
   "categories": 57,
@@ -10,7 +10,7 @@
   "withJavaScript": 437,
   "lessons": 11,
   "prompts": 42,
-  "resources": 949,
+  "resources": 953,
   "resourceTypes": {
    "component": 809,
    "prompt": 42,
@@ -23,11 +23,11 @@
    "gradient": 1,
    "background": 1,
    "animation": 1,
-   "template": 32,
+   "template": 36,
    "3d-scene": 6,
    "shader": 9
   },
-  "resourceDiagnostics": 4,
+  "resourceDiagnostics": 0,
   "frameworks": [
    {
     "id": "html",
@@ -50483,6 +50483,94 @@
    "hash": "cf30638ad5a1a5cb"
   },
   {
+   "key": "template:kinetic-type",
+   "id": "kinetic-type",
+   "type": "template",
+   "name": "KINETIC TYPE",
+   "summary": "Letters that dance, split and reassemble as you scroll through a manifesto.",
+   "status": "blueprint",
+   "source": "codely2050/src/experiences-concepts-2.js",
+   "href": "",
+   "tags": [
+    "typography",
+    "kinetic",
+    "editorial",
+    "dark-theme",
+    "scroll-driven",
+    "codely-2050"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "next",
+    "vue",
+    "svelte"
+   ],
+   "capabilities": [
+    "structured creative brief",
+    "implementation prompt",
+    "concept preview"
+   ],
+   "limitations": [
+    "Blueprint/specification only; no live demo source is present in this repository branch."
+   ],
+   "relations": [
+    {
+     "type": "related-to",
+     "target": "template:chronos"
+    },
+    {
+     "type": "related-to",
+     "target": "template:echo"
+    }
+   ],
+   "hash": "9fc5b477944a826b"
+  },
+  {
+   "key": "template:depth-map",
+   "id": "depth-map",
+   "type": "template",
+   "name": "DEPTH MAP",
+   "summary": "Photos come alive with parallax depth — hover to look around inside the image.",
+   "status": "blueprint",
+   "source": "codely2050/src/experiences-concepts-2.js",
+   "href": "",
+   "tags": [
+    "css",
+    "parallax",
+    "photography",
+    "gallery",
+    "light-theme",
+    "codely-2050"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "next",
+    "vue",
+    "svelte"
+   ],
+   "capabilities": [
+    "structured creative brief",
+    "implementation prompt",
+    "concept preview"
+   ],
+   "limitations": [
+    "Blueprint/specification only; no live demo source is present in this repository branch."
+   ],
+   "relations": [
+    {
+     "type": "related-to",
+     "target": "template:prismatic"
+    },
+    {
+     "type": "related-to",
+     "target": "template:crystal"
+    }
+   ],
+   "hash": "8d503ba6f8e3b8aa"
+  },
+  {
    "key": "template:orbital",
    "id": "orbital",
    "type": "template",
@@ -50664,6 +50752,51 @@
    "hash": "caf4dab260552f6c"
   },
   {
+   "key": "template:sound-garden",
+   "id": "sound-garden",
+   "type": "template",
+   "name": "SOUND GARDEN",
+   "summary": "Click to plant sounds — each grows into a visual organism that plays its note.",
+   "status": "blueprint",
+   "source": "codely2050/src/experiences-concepts-2.js",
+   "href": "",
+   "tags": [
+    "svg",
+    "web-audio",
+    "generative",
+    "music",
+    "dark-theme",
+    "interactive",
+    "codely-2050"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "next",
+    "vue",
+    "svelte"
+   ],
+   "capabilities": [
+    "structured creative brief",
+    "implementation prompt",
+    "concept preview"
+   ],
+   "limitations": [
+    "Blueprint/specification only; no live demo source is present in this repository branch."
+   ],
+   "relations": [
+    {
+     "type": "related-to",
+     "target": "template:echo"
+    },
+    {
+     "type": "related-to",
+     "target": "template:herbarium"
+    }
+   ],
+   "hash": "211cafa11b1a0639"
+  },
+  {
    "key": "template:glass-morphism",
    "id": "glass-morphism",
    "type": "template",
@@ -50752,6 +50885,51 @@
     }
    ],
    "hash": "06a379720a479fa8"
+  },
+  {
+   "key": "template:topology",
+   "id": "topology",
+   "type": "template",
+   "name": "TOPOLOGY",
+   "summary": "A network topology map that visualises your infrastructure in real time.",
+   "status": "blueprint",
+   "source": "codely2050/src/experiences-concepts-2.js",
+   "href": "",
+   "tags": [
+    "svg",
+    "devops",
+    "topology",
+    "dark-theme",
+    "interactive",
+    "draggable",
+    "codely-2050"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "next",
+    "vue",
+    "svelte"
+   ],
+   "capabilities": [
+    "structured creative brief",
+    "implementation prompt",
+    "concept preview"
+   ],
+   "limitations": [
+    "Blueprint/specification only; no live demo source is present in this repository branch."
+   ],
+   "relations": [
+    {
+     "type": "related-to",
+     "target": "template:signal"
+    },
+    {
+     "type": "related-to",
+     "target": "template:grid-city"
+    }
+   ],
+   "hash": "83b61452c387487a"
   },
   {
    "key": "template:bloom",
@@ -50878,9 +51056,13 @@
     {
      "type": "related-to",
      "target": "template:chronos"
+    },
+    {
+     "type": "related-to",
+     "target": "template:kinetic-type"
     }
    ],
-   "hash": "04d2e2b7d7bf2b61"
+   "hash": "07374b0ff75834be"
   }
  ]
 }
