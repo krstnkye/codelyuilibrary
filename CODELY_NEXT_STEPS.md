@@ -11,17 +11,17 @@ Updated: 2026-12-12
 - Agent 03's current-contract two-account acceptance and verified reconciliation records are integrated at `629a4d9`.
 - Critical acceptance fixes are preserved at `c40ebf1`: late cancellation produces no subsequent tool events or dispatches, and published-registry results cannot use empty, unknown or mismatched provenance.
 - Agent 02's final acceptance commits `f7e7cf0`, `e00be80` and `dc84b86` are integrated as `dda55a8`, `86433bc` and `fbc6032`.
-- The combined candidate passes 123/123 automated tests and the complete maintained browser suite.
+- The combined candidate passes 124/124 automated tests and the complete maintained browser suite.
 - The recovered Agent 03 contracts/HTTP suite passes 29/29, and Agent 02's adapted browser harness passes 19/19 with no blocked or untested requirements.
-- Agent 01's separate `codex/agent01-knowledge-core-corrections` contribution completes the four incomplete Codely 2050 blueprints at `ceef1cc`: Knowledge synchronization now indexes 953 approved resources with zero warnings and the full suite passes 124/124. Integrate this contribution into the master recovery branch before the next release checkpoint.
+- Agent 01's `codex/agent01-knowledge-core-corrections` contribution is integrated after `84eb7f9`: Knowledge synchronization indexes 953 approved resources with zero errors and zero warnings. Independent Agent 03 review found no contribution defect.
 
 ## Next three product tasks
 
-1. Integrate `codex/agent01-knowledge-core-corrections` into `codex/codely-master-recovery`, then rerun lint, the 124-test suite, repository checks and the combined browser gates.
-2. Agent 02 resumes its isolated component accessibility stabilization for the remaining 69 reduced-motion warnings; do not mix those recipe changes into the Knowledge contribution.
-3. Agent 03 independently reproduces the combined automated, HTTP/contract, adapted-browser and maintained-browser gates on the newly published master commit.
+1. Agent 03 independently reproduces the 124/124 automated, 29/29 HTTP/contract, 19/19 adapted-browser and maintained-browser gates on the newly published master commit.
+2. Agent 02 resumes its isolated component accessibility stabilization for the remaining 69 reduced-motion warnings; do not treat the current animation locator or component-level reduced-motion findings as permanently resolved.
+3. Begin Milestone 3.6 with a read-only persistence inventory and founder-data location audit. Do not provision a database, migrate real records, deploy the website or start AI-4 without the required founder approval and isolated tests.
 
-After master consolidation, Agent 01's next backend assignment is durable AI usage accounting only after the owner approves storage, reset and subscription policy. Until then, validate consolidation defects only; do not start AI-4, AI-5 or another milestone.
+The website remains local-only at `http://localhost:8080`. GitHub publication is source synchronization, not deployment. Milestone 3.6 and 3.7 are approved planning targets, but paid services, real-data migration and public deployment require separate founder approval.
 
 ## Blocked work
 

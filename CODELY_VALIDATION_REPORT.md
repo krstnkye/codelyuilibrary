@@ -60,6 +60,8 @@ No test was weakened, deleted or skipped to obtain these results.
 
 The separate `codex/agent01-knowledge-core-corrections` branch starts at validated master commit `2b4a3d6` and completes four previously excluded Codely 2050 records without changing Agent 02-owned recipes, UI or browser harnesses.
 
+The complete range is now integrated into `codex/codely-master-recovery` after `84eb7f9`. Combined master validation reproduces 124/124 automated tests, 29/29 Agent 03 contract/HTTP checks, 19/19 adapted browser checks and the complete maintained browser suite. Independent Agent 03 review of exact contribution commit `c689321` found no confirmed defect.
+
 | Command / check | Fresh result |
 |---|---|
 | `npm run lint` | Passed: 809 recipes and 248 source files |

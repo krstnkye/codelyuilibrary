@@ -18,16 +18,17 @@ Date: 2026-12-12
 - Acceptance corrections at `c40ebf1`: no tool event/dispatch after late cancellation and strict approved-registry provenance validation.
 - Recovered Agent 03 acceptance sources and historical reports at `ae74a9a`; the independent contracts/HTTP suite now passes 29/29.
 - Agent 02's final browser acceptance, dark-theme contrast and animation-timeline commits (`f7e7cf0`, `e00be80`, `dc84b86`) are integrated and preserve the original independent requirements.
+- Agent 01's Knowledge Core correction contribution through `c689321` is integrated: Kinetic Type, Depth Map, Sound Garden and Topology are complete v2 prompt/Blueprint records, raising the approved registry to 953 resources with zero Knowledge warnings.
 - All five requested Claude Code commits remain ancestors of the candidate.
 - All 30 ChatGPT Batch 2 entries are classified in `CODELY_RECONCILIATION_MATRIX.md`; no cumulative patch was applied wholesale.
 
 ## Validation
 
-See `CODELY_VALIDATION_REPORT.md`. Fresh validation passed lint, repository checks, 123 automated tests, the recovered 29/29 contracts/HTTP suite, the adapted 19/19 Agent 03 browser suite and the complete maintained browser suite.
+See `CODELY_VALIDATION_REPORT.md`. Fresh validation passed lint, repository checks, 124 automated tests, the recovered 29/29 contracts/HTTP suite, the adapted 19/19 Agent 03 browser suite and the complete maintained browser suite. The component audit still reports 69 reduced-motion warnings owned by Agent 02.
 
 ## Integration rule
 
-Do not merge the legacy `krstnkye/culibrary` history. The founder authorized publication only of the separate `codex/codely-master-recovery` branch to `krstnkye/codelyuilibrary`; `main` remains unchanged.
+Do not merge the legacy `krstnkye/culibrary` history. The founder authorized publication only of the separate `codex/codely-master-recovery` branch to `krstnkye/codelyuilibrary`; `main` remains unchanged. Source publication is not website deployment: Codely remains local-only until separate founder approval.
 
 ## Continuation
 

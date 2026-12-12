@@ -66,3 +66,9 @@ Agent 03 checkpoints `70e497f`, `b2c553e` and `0526c45` and their Cloud archives
 Agent 03's reported QA Git commit `6770902c03d48eaa027b04da2457ab20df3f5585` remains absent from the authoritative remote and accessible Git object databases. Its four essential QA files and eight historical reports were recovered from the founder-supplied archive and integrated semantically at `ae74a9a`; the independent contracts/HTTP suite passes 29/29. The archive explicitly records that its patch was reconstructed from pasted source, so it is evidence-equivalent at the file level, not a recovered original Git commit.
 
 Agent 02 adapted `qa/agent03/browser.cjs` without weakening its requirements. The current master passes all 19 Creator and AI-2 gates with 0 failed, blocked or untested, while the maintained browser suite also passes.
+
+## Knowledge Core correction integration
+
+| Contribution | Classification | Integrated result | Verification |
+|---|---|---|---|
+| `codex/agent01-knowledge-core-corrections` / `c689321` | Integrated without product-code overlap | Four complete v2 prompt/Blueprint experiences, 953 approved resources and zero Knowledge warnings; Agent 02 recipes, platform UI and browser harnesses unchanged | 124/124 automated, 29/29 contracts/HTTP, 19/19 adapted browser, maintained browser suite, plus independent Agent 03 read-only review with no confirmed defect |

@@ -42,3 +42,9 @@ If dependencies are not already installed, run `npm install` once before `npm st
 7. Sign in as admin and inspect account search, pagination, access periods and responsive actions.
 
 Hosted AI requires a server-side provider key. Without one, Codely must show deterministic/demo limitations rather than fabricate a provider response.
+
+## Local-development policy
+
+This testing installation is local-only. GitHub stores the authoritative source, but no Vercel, Netlify, Render, Railway or other public deployment is authorized. Do not expose the local server publicly or activate paid infrastructure without separate founder approval.
+
+The current Knowledge Core contains 953 approved resources and zero Knowledge warnings. The component audit still reports 69 reduced-motion warnings assigned to Agent 02; do not interpret the passing Knowledge checks as resolution of those component-level findings.

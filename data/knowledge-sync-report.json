@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-12T05:43:18.125Z",
-  "previousSync": "2026-12-11T06:02:31.571Z",
-  "durationMs": 744,
+  "syncedAt": "2026-12-12T05:54:31.055Z",
+  "previousSync": "2026-12-12T05:43:18.125Z",
+  "durationMs": 715,
   "totals": {
     "components": 809,
     "categories": 57,
@@ -38,15 +38,8 @@
     "removed": []
   },
   "resourceChanges": {
-    "added": [
-      "template:kinetic-type",
-      "template:depth-map",
-      "template:sound-garden",
-      "template:topology"
-    ],
-    "updated": [
-      "template:spectrum"
-    ],
+    "added": [],
+    "updated": [],
     "renamed": [],
     "removed": []
   },

@@ -33,3 +33,9 @@ Foundation. The repository contains 809 recipe records across 57 categories, whi
 - Component production workflow: `factory/README.md`
 
 These are the canonical records. Add detail to the relevant file instead of creating overlapping plans.
+
+## Approved continuation after Milestone 3.5
+
+- **Milestone 3.6 — unified persistence:** audit every current data source first, then design a provider-independent PostgreSQL service, versioned migrations, isolated test database and repeatable founder-data migration. Supabase is a candidate, not an activated dependency. No real founder record may be migrated without a private backup, dry run and explicit approval.
+- **Milestone 3.7 — portable infrastructure and offline creation:** prepare local Windows and future Linux/container compatibility, health/readiness behavior, controlled release documentation and account-scoped recoverable offline drafts. This is preparation only; no public deployment, paid service, production database or automatic release is authorized.
+- **Local development first:** Codely remains on `localhost:8080`. GitHub synchronization continues normally and is separate from website deployment. AI-4 begins only after the shared-database foundations and required acceptance gates are validated.
