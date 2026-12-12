@@ -17,11 +17,13 @@ Updated: 2026-12-12
 
 ## Next three product tasks
 
-1. Agent 03 independently reproduces the 124/124 automated, 29/29 HTTP/contract, 19/19 adapted-browser and maintained-browser gates on the newly published master commit.
-2. Agent 01/03 independently validates and integrates `codex/agent02-final-accessibility-stabilization`: the 69 component-level reduced-motion warnings are resolved, Glass Hero's fallback cascade is corrected, and the stable-frame/reduced-motion browser harness passes 21/21 across five repeated runs.
-3. Begin Milestone 3.6 with a read-only persistence inventory and founder-data location audit. Do not provision a database, migrate real records, deploy the website or start AI-4 without the required founder approval and isolated tests.
+1. Agent 03 independently reproduces the final 125/125 automated, 29/29 HTTP/contract, repeated 21/21 adapted-browser and maintained-browser gates on the published master commit.
+2. Founder privately confirms whether the three-record non-test account store identified in `CODELY_FOUNDER_DATA_DISCOVERY.md` contains the canonical founder identity; export browser workspace data from every used PC/laptop profile without committing it.
+3. After approval, implement repository interfaces, schema guards and PostgreSQL adapters against an isolated synthetic test database. Do not connect or migrate founder data in that batch.
 
 The website remains local-only at `http://localhost:8080`. GitHub publication is source synchronization, not deployment. Milestone 3.6 and 3.7 are approved planning targets, but paid services, real-data migration and public deployment require separate founder approval.
+
+Milestone 3.6A planning is recorded in `CODELY_PERSISTENCE_INVENTORY.md`, `CODELY_FOUNDER_DATA_DISCOVERY.md`, `CODELY_REAL_DATA_AUDIT.md`, `CODELY_DATABASE_ARCHITECTURE_PROPOSAL.md`, `CODELY_DATA_MIGRATION_PLAN.md`, `CODELY_ENVIRONMENT_SEPARATION.md` and `CODELY_CROSS_DEVICE_ACCEPTANCE_PLAN.md`. The exact continuation point is an isolated PostgreSQL adapter proof only after founder confirmation and approval.
 
 ## Blocked work
 
