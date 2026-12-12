@@ -18,7 +18,7 @@ Updated: 2026-12-12
 ## Next three product tasks
 
 1. Agent 03 independently reproduces the 124/124 automated, 29/29 HTTP/contract, 19/19 adapted-browser and maintained-browser gates on the newly published master commit.
-2. Agent 02 resumes its isolated component accessibility stabilization for the remaining 69 reduced-motion warnings; do not treat the current animation locator or component-level reduced-motion findings as permanently resolved.
+2. Agent 01/03 independently validates and integrates `codex/agent02-final-accessibility-stabilization`: the 69 component-level reduced-motion warnings are resolved, Glass Hero's fallback cascade is corrected, and the stable-frame/reduced-motion browser harness passes 21/21 across five repeated runs.
 3. Begin Milestone 3.6 with a read-only persistence inventory and founder-data location audit. Do not provision a database, migrate real records, deploy the website or start AI-4 without the required founder approval and isolated tests.
 
 The website remains local-only at `http://localhost:8080`. GitHub publication is source synchronization, not deployment. Milestone 3.6 and 3.7 are approved planning targets, but paid services, real-data migration and public deployment require separate founder approval.

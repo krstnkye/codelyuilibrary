@@ -71,4 +71,12 @@ The complete range is now integrated into `codex/codely-master-recovery` after `
 | Focused Knowledge tests | Passed: registry inclusion plus complete Codely 2050 schema/render/export contract |
 | Concept-preview browser check | Passed for all four at 360px and 1280px: accessible labels present and no horizontal overflow |
 
-Kinetic Type now has six editorial sections; Depth Map has five photographic narrative sections; Sound Garden has five opt-in audio/composition sections; Topology has five operational-map sections. All define responsive, accessible and reduced-motion behavior. Their exports remain honest prompt/Blueprint specifications: no executable live implementation is claimed. The 69 component-level reduced-motion warnings remain an independent Agent 02 accessibility batch and were not changed here.
+Kinetic Type now has six editorial sections; Depth Map has five photographic narrative sections; Sound Garden has five opt-in audio/composition sections; Topology has five operational-map sections. All define responsive, accessible and reduced-motion behavior. Their exports remain honest prompt/Blueprint specifications: no executable live implementation is claimed. Their Agent 01 contribution did not change the 69 component-level warnings; the separate Agent 02 batch below now resolves them.
+
+## Agent 02 accessibility stabilization
+
+The dedicated `codex/agent02-final-accessibility-stabilization` contribution starts from synchronized master `36eead4`. It replaces URL-based `about:srcdoc` discovery with an attached iframe element and supported `ElementHandle.contentFrame()` access, then proves timeline advancement with bounded `requestAnimationFrame` polling. A reduced-motion context validates representative registry components, AI Studio and Creator previews, and downloaded CSS. The Glass Hero fallback now wins its cascade.
+
+The component audit moved from 69 warnings to 0 without applying a global `animation:none`: affected recipes use scoped, near-instant, single-iteration fallbacks so content and necessary interaction feedback remain available. Canonical runtime and Knowledge artifacts were regenerated through `npm run components:export`.
+
+Fresh results: 125/125 automated tests; 29/29 Agent 03 contracts/HTTP; 21/21 adapted browser checks in five consecutive runs; complete maintained E2E suite; lint 252 files/809 recipes; repository check 809 components/57 chunks/953 resources with zero errors and zero warnings.
