@@ -38,6 +38,14 @@
 - Podman: unavailable
 - PostgreSQL execution: blocked
 
+## Persistence composition checkpoint
+
+- Focused composition/foundation/server suite: 22/22 passed.
+- Full `npm test`: 156 passed, 5 live-PostgreSQL checks skipped, 11 unfinished capabilities reported as TODO, zero failures (172 total).
+- `npm run lint`: passed, 334 files and 809 recipes.
+- `npm run check`: passed at 809 components, 57 chunks, 300 reduced-motion recipes and 953 Knowledge resources with zero production warnings.
+- PostgreSQL configuration now fails closed with `postgres_application_wiring_incomplete` in the existing synchronous HTTP entry point. This is a safety gate, not a claim that HTTP PostgreSQL persistence is complete.
+
 ## Executed validation
 
 Focused Node tests validate explicit driver selection, no silent fallback, test-target authorization, repository shape, UUID rejection, explicit legacy migration sources, transactional project save SQL, stale revision conflict, schema compatibility and required migration/RLS controls.

@@ -18,6 +18,11 @@ const host = process.env.HOST || '127.0.0.1';
 const { createProvider } = require('./server/ai-provider.js');
 const provider = createProvider({ env: process.env });
 const AIContract = require('./core/ai-contract.js');
+const { loadPersistenceConfig } = require('./server/persistence/config.js');
+const { assertLegacyApplicationDriver } = require('./server/persistence/composition.js');
+/* The current HTTP application remains deliberately JSON-backed. Selecting PostgreSQL must fail
+   closed until every route has been moved to the centralized async repository composition. */
+const persistenceConfig = assertLegacyApplicationDriver(loadPersistenceConfig(process.env));
 const { createAuth } = require('./server/auth.js');
 const dataDir = path.resolve(process.env.CODELY_DATA_DIR || path.join(__dirname, '.data'));
 const { resolveDataEnvironment, publicEnvironment } = require('./server/data-environment.js');
@@ -223,4 +228,4 @@ if (require.main === module) {
     console.log(s.configured ? 'AI Studio: connected to ' + s.provider + ' (' + s.model + ')' : 'AI Studio: demo mode (' + s.reason + ')');
   });
 }
-module.exports = { server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, projects: projects, clientWorkspaces: clientWorkspaces, dataEnvironment: publicEnvironment(dataEnvironment), handle: handle };
+module.exports = { server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, projects: projects, clientWorkspaces: clientWorkspaces, dataEnvironment: publicEnvironment(dataEnvironment), persistenceConfig: persistenceConfig, handle: handle };

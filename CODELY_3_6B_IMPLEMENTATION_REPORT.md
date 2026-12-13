@@ -7,6 +7,8 @@
 - Durable hashed-session repository and transactional opaque-scope authentication throttling; raw tokens, emails and passwords are not persisted by these adapters.
 - Canonical ordered migration manifest and full readiness comparison of version, name and normalized SHA-256; same-version schema drift no longer passes readiness.
 - Agent 03's reusable disposable-PostgreSQL harness, updated for schema v2 and live account/session/throttle repository acceptance.
+- Central persistence composition initializes the configured driver, verifies PostgreSQL schema readiness before exposing repositories, closes failed pools, and validates the complete repository set by default.
+- The existing synchronous HTTP application now rejects PostgreSQL mode with `postgres_application_wiring_incomplete` instead of silently opening founder JSON stores. JSON founder mode is unchanged; partial PostgreSQL composition requires an explicit development-only option.
 - Provider-independent repository method contracts for accounts, sessions, projects, personalization, brands, asset metadata, usage and idempotency.
 - Explicit `json` or `postgres` configuration. PostgreSQL mode requires `DATABASE_URL` and cannot silently fall back.
 - Test-database opt-in guard and environment/schema-version validation.
