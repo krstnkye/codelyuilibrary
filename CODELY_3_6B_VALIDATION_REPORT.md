@@ -93,7 +93,14 @@
 - Full `npm test`: 169 passed, 8 live-PostgreSQL checks skipped because no disposable database is configured locally, 11 explicit unfinished application/storage checks remain TODO, and 0 failed (188 total).
 - `npm run lint`: passed for 342 files and 809 recipes. `npm run check`: 809 components, 57 chunks, 300 reduced-motion recipes and 953 Knowledge resources with zero registry or Knowledge warnings.
 - The unchanged JSON route remains the only active application driver on localhost:8080.
-- This is not live PostgreSQL HTTP acceptance: `serve.js` still fails closed for PostgreSQL, and Agent 03 must verify real sign-in, restart persistence, expiry/revocation, throttling and two-instance session sharing after the asynchronous application bootstrap is published.
+- This is not live PostgreSQL HTTP acceptance: normal founder startup still fails closed for PostgreSQL. Agent 03 must use the separately gated synthetic factory to verify real sign-in, restart persistence, expiry/revocation, throttling and two-instance session sharing.
+
+## Controlled PostgreSQL HTTP composition checkpoint
+
+- A synthetic-only application factory initializes persistence before constructing auth/projects and returns a close operation that shuts down the HTTP server and database pool.
+- Focused composition proves unauthorized activation fails before persistence initialization, the authenticated project route uses the injected repository, and unwired client-workspace/AI routes return explicit 503 responses rather than opening JSON or process-local stores.
+- This local test uses deterministic repository doubles. It does not replace the required live PostgreSQL HTTP, restart, outage or two-process acceptance.
+- Full `npm test`: 171 passed, 8 live-PostgreSQL checks skipped, 11 explicit unfinished checks remain TODO, 0 failed (190 total). `npm run lint` passed for 343 files/809 recipes; `npm run check` remained clean at 809 components, 57 chunks, 300 reduced-motion recipes and 953 Knowledge resources.
 
 ## Executed validation
 

@@ -19,7 +19,7 @@ const { createProvider } = require('./server/ai-provider.js');
 const provider = createProvider({ env: process.env });
 const AIContract = require('./core/ai-contract.js');
 const { loadPersistenceConfig } = require('./server/persistence/config.js');
-const { assertLegacyApplicationDriver } = require('./server/persistence/composition.js');
+const { initializePersistence, assertLegacyApplicationDriver } = require('./server/persistence/composition.js');
 /* The current HTTP application remains deliberately JSON-backed. Selecting PostgreSQL must fail
    closed until every route has been moved to the centralized async repository composition. */
 const persistenceConfig = assertLegacyApplicationDriver(loadPersistenceConfig(process.env));
@@ -32,6 +32,7 @@ const { createProjects } = require('./server/projects.js');
 const projects = createProjects({ dataDir: dataDir, auth: auth, json: json });
 const { createClientWorkspaces } = require('./server/client-workspaces.js');
 const clientWorkspaces = createClientWorkspaces({ dataDir: dataDir, auth: auth, json: json, send: send, projectStore: projects.store });
+const application = Object.freeze({ auth: auth, projects: projects, clientWorkspaces: clientWorkspaces, provider: provider, persistence: null, aiEnabled: true });
 const BODY_LIMIT = 200 * 1024;
 const RATE = { windowMs: 60000, max: +(process.env.CODELY_AI_RATE_LIMIT || 20) };
 const hits = new Map();
@@ -108,15 +109,15 @@ function aiErrorText(status, e) {
   return status === 401 ? 'The AI provider rejected the server API key. Check the key in .env.' : e.message;
 }
 
-async function handleAI(req, res, member) {
+async function handleAI(req, res, member, app) {
   const body = await readAIBody(req, res);
   if (body === undefined) return;
   if (!body || typeof body.mode !== 'string' || !body.input || typeof body.input !== 'object') return json(res, 400, { error: 'Expected {mode, input}.' });
   const ac = new AbortController();
   res.on('close', function () { if (!res.writableEnded) ac.abort(); });
   try {
-    const result = await provider.run(body.mode, body.input, ac.signal, member.id);
-    const status = provider.status(member.id);
+    const result = await app.provider.run(body.mode, body.input, ac.signal, member.id);
+    const status = app.provider.status(member.id);
     json(res, 200, { result: result, provider: status.provider || 'server', contract: AIContract.studio(result, status) });
   } catch (e) {
     if (ac.signal.aborted) return;
@@ -128,14 +129,14 @@ async function handleAI(req, res, member) {
 
 /* Ask Codely AI chat. Streams Server-Sent Events: {"t":"delta","text"} ... then {"t":"done"} or {"t":"error","error"}.
    Errors found before streaming starts are sent as normal JSON with an HTTP error status. */
-async function handleChat(req, res, member) {
+async function handleChat(req, res, member, app) {
   const body = await readAIBody(req, res);
   if (body === undefined) return;
   if (!body || typeof body !== 'object') return json(res, 400, { error: 'Expected {messages, context}.' });
   delete body.projectBrain;
   if (body.projectId != null) {
     if (typeof body.projectId !== 'string' || !/^[0-9a-f-]{36}$/.test(body.projectId)) return json(res, 400, { error: 'projectId must be a project UUID.' });
-    const projectContext = await projects.store.projectContext(member.id, body.projectId);
+    const projectContext = await app.projects.store.projectContext(member.id, body.projectId);
     if (!projectContext) return json(res, 404, { error: 'Project not found.' });
     body.projectBrain = projectContext;
   }
@@ -147,9 +148,9 @@ async function handleChat(req, res, member) {
     res.write('data: ' + JSON.stringify(obj) + '\n\n');
   }
   try {
-    const out = await provider.chat(body, function (ev) { event(typeof ev === 'string' ? { t: 'delta', text: ev } : ev); }, ac.signal, member.id);
+    const out = await app.provider.chat(body, function (ev) { event(typeof ev === 'string' ? { t: 'delta', text: ev } : ev); }, ac.signal, member.id);
     if (ac.signal.aborted) return;
-    const status = provider.status(member.id);
+    const status = app.provider.status(member.id);
     event({ t: 'done', refused: !!out.refused, truncated: !!out.truncated, instant: !!out.instant, usage: out.usage || null, tools: out.toolsUsed || [], mode: out.mode || null, provider: out.instant ? 'Codely registry' : status.provider, contract: AIContract.chat(out, status) });
     res.end();
   } catch (e) {
@@ -161,7 +162,7 @@ async function handleChat(req, res, member) {
   }
 }
 
-async function serveStatic(req, res, base) {
+async function serveStatic(req, res, base, app) {
   base = base || root;
   let p;
   try { p = decodeURIComponent(req.url.split('?')[0]).replace(/\\/g, '/'); } catch (e) { return send(res, 400, 'Bad request'); }
@@ -171,7 +172,7 @@ async function serveStatic(req, res, base) {
   const f = path.join(base, p);
   if (f !== base && !f.startsWith(base + path.sep)) return send(res, 403, 'Forbidden');
   if (BLOCKED.test(p)) return send(res, 404, 'Not found');
-  const signedIn = !!await auth.member(req);
+  const signedIn = !!await app.auth.member(req);
   if (!signedIn && !PUBLIC.test(p)) {
     if (p === '/index.html') return fs.readFile(SIGN_IN_PAGE, function (err, data) {
       if (err) return send(res, 500, 'Sign-in page missing', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -186,26 +187,60 @@ async function serveStatic(req, res, base) {
   });
 }
 
-async function handle(req, res, base) {
+async function handle(req, res, base, app) {
+  app = app || application;
   const url = req.url.split('?')[0];
-  if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { auth.handle(req, res, url); return; }
-  if (url.indexOf('/client-preview/') === 0 || url.indexOf('/api/client-preview/') === 0) { clientWorkspaces.handlePublic(req, res, url).then(function (handled) { if (handled === false && !res.headersSent) json(res, 404, { error: 'Preview not found.' }); }).catch(function (error) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(error); }); return; }
-  const member = url.indexOf('/api/') === 0 ? await auth.member(req) : null;
+  if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { app.auth.handle(req, res, url); return; }
+  if (url.indexOf('/client-preview/') === 0 || url.indexOf('/api/client-preview/') === 0) {
+    if (!app.clientWorkspaces) return json(res, 503, { error: 'Client workspaces are not available in this persistence test build.', code: 'persistence_route_unavailable' });
+    app.clientWorkspaces.handlePublic(req, res, url).then(function (handled) { if (handled === false && !res.headersSent) json(res, 404, { error: 'Preview not found.' }); }).catch(function (error) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(error); }); return;
+  }
+  const member = url.indexOf('/api/') === 0 ? await app.auth.member(req) : null;
   if (url.indexOf('/api/') === 0 && !member) return json(res, 401, { error: 'Sign in first.' });
-  if (url === '/api/projects' || url.indexOf('/api/projects/') === 0) { projects.handle(req, res, url, member); return; }
-  if (url === '/api/client-workspaces' || url.indexOf('/api/client-workspaces/') === 0) { clientWorkspaces.handle(req, res, url, member); return; }
-  if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, provider.status(member.id)); }
-  if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res, member).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(e); }); }
-  if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res, member).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }
+  if (url === '/api/projects' || url.indexOf('/api/projects/') === 0) { app.projects.handle(req, res, url, member); return; }
+  if (url === '/api/client-workspaces' || url.indexOf('/api/client-workspaces/') === 0) { if (!app.clientWorkspaces) return json(res, 503, { error: 'Client workspaces are not available in this persistence test build.', code: 'persistence_route_unavailable' }); app.clientWorkspaces.handle(req, res, url, member); return; }
+  if (url === '/api/ai/status' || url === '/api/ai/chat' || url === '/api/ai') {
+    if (app.aiEnabled === false) return json(res, 503, { error: 'AI usage persistence is not yet wired in this test build.', code: 'persistence_route_unavailable' });
+  }
+  if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, app.provider.status(member.id)); }
+  if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res, member, app).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(e); }); }
+  if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res, member, app).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
-  await serveStatic(req, res, base);
+  await serveStatic(req, res, base, app);
 }
 /* createServer(folder) serves any folder with the same rules; tools/server-check.js uses it. */
-function createServer(rootDirectory) {
+function createServer(rootDirectory, app) {
   const base = path.resolve(rootDirectory || root);
-  return http.createServer(function (req, res) { handle(req, res, base).catch(function (error) { console.error('[server]', error); if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); }); });
+  const active = app || application;
+  return http.createServer(function (req, res) { handle(req, res, base, active).catch(function (error) { console.error('[server]', error); if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); }); });
 }
 const server = createServer(root);
+
+/* Explicit synthetic-only PostgreSQL application factory. It creates no JSON stores and returns only
+   after schema readiness succeeds. Routes whose repositories are not wired fail closed with 503. */
+async function createPostgresTestApplication(options) {
+  options = options || {};
+  const env = options.env || {};
+  if (String(env.CODELY_ENVIRONMENT || '').toLowerCase() !== 'test' || String(env.CODELY_ALLOW_TEST_DATABASE || '').toLowerCase() !== 'true' || env.CODELY_ENABLE_POSTGRES_HTTP_ACCEPTANCE !== '1') {
+    const error = new Error('PostgreSQL HTTP activation is restricted to an explicitly authorized synthetic test environment.');
+    error.code = 'postgres_http_test_not_authorized'; error.status = 503; throw error;
+  }
+  const initialize = options.initializePersistence || initializePersistence;
+  const persistence = await initialize({ env: env, dataDir: options.dataDir || dataDir, config: options.config });
+  if (persistence.driver !== 'postgres' || !persistence.repositories) { await persistence.close(); throw new Error('PostgreSQL repositories were not initialized.'); }
+  const testEnvironment = options.dataEnvironment || { id: 'postgres-test', label: 'Synthetic PostgreSQL acceptance', founderData: false, synthetic: true, shared: true };
+  const testAuth = createAuth({ dataDir: options.dataDir || dataDir, env: env, json: json, dataEnvironment: testEnvironment, repositories: persistence.repositories });
+  const testProjects = createProjects({ dataDir: options.dataDir || dataDir, auth: testAuth, json: json, store: persistence.repositories.projects });
+  const testApplication = Object.freeze({ auth: testAuth, projects: testProjects, clientWorkspaces: null, provider: options.provider || createProvider({ env: env }), persistence: persistence, aiEnabled: false });
+  const testServer = createServer(options.root || root, testApplication);
+  let closed = false;
+  async function close() {
+    if (closed) return; closed = true;
+    if (testServer.listening) await new Promise(function (resolve, reject) { testServer.close(function (error) { if (error) reject(error); else resolve(); }); });
+    await persistence.close();
+  }
+  return Object.freeze({ server: testServer, application: testApplication, persistence: persistence, close: close });
+}
 
 if (require.main === module) {
   /* Codely always runs locally at http://localhost:8080 (npm start passes 8080). If the port is busy,
@@ -228,4 +263,4 @@ if (require.main === module) {
     console.log(s.configured ? 'AI Studio: connected to ' + s.provider + ' (' + s.model + ')' : 'AI Studio: demo mode (' + s.reason + ')');
   });
 }
-module.exports = { server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, projects: projects, clientWorkspaces: clientWorkspaces, dataEnvironment: publicEnvironment(dataEnvironment), persistenceConfig: persistenceConfig, handle: handle };
+module.exports = { server: server, createServer: createServer, createPostgresTestApplication: createPostgresTestApplication, loadEnv: loadEnv, auth: auth, projects: projects, clientWorkspaces: clientWorkspaces, dataEnvironment: publicEnvironment(dataEnvironment), persistenceConfig: persistenceConfig, handle: handle };
