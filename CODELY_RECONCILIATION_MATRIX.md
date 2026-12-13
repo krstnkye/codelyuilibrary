@@ -6,6 +6,10 @@ Candidate branch: `codex/codely-master-recovery`
 
 Sources inspected:
 
+- Founder environment stabilization: `bd029c9` and `4f8daba`, integrated as `e6e7b68` and `be48ab9`; private account data and backups remain outside Git.
+- Agent 03 permanent QA foundation: published source through `8beb9c3940b849101257cb38baf375e8f3461eb9`, integrated selectively as `5eb9312`, `bbb7411` and `999c092`.
+- Agent 02 Milestone 3.6 frontend sync: runtime `9f54585` and documentation `1c8cf18`, integrated as `63ba88c` and `48775de` without merging the branch's unfinished PostgreSQL ancestors.
+
 - Agent 01: `08a264d65a8f67f984ad761098f1ebf15a1b17a1`
 - Agent 02: `01ffb331b6c372bf5f47fa1d1e4fef48e4421ead`
 - Agent 02 final acceptance: `f7e7cf0f8eb2d25e5a2d5d13125d37bb838d2e0e`, `e00be8065e309015e1a57e2498f2899274bf4667`, `dc84b8663db3428d29a05ffa5db5f8e41abcd8f7`

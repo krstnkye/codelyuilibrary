@@ -4,6 +4,25 @@ Date: 2026-12-13
 
 Branch: `codex/codely-master-recovery`
 
+## Current founder-environment and QA integration checkpoint
+
+The current checkpoint integrates the verified founder-environment safeguards, Agent 03's published quality foundation through `8beb9c3`, and Agent 02's frontend-only persistence state consumer. The unfinished PostgreSQL contribution remains separate and no founder record was migrated or committed.
+
+| Command / check | Fresh result |
+|---|---|
+| `npm test` | Passed: 136/136 |
+| `npm run lint` | Passed: 306 files and 809 recipes |
+| `npm run check` | Passed: 809 components, 57 chunks, 300 recipes with reduced-motion rules and 953 approved Knowledge resources; zero production registry/Knowledge errors or warnings |
+| `npm run qa:tier-b` | Passed: 29/29 contracts and HTTP acceptance |
+| `npm run e2e` with installed Chrome and standard site isolation | Passed: complete maintained authenticated suite |
+| `node qa/agent03/browser.cjs` with installed Chrome | Passed: 21/21; zero failed, blocked or untested |
+| `npm run qa:routes` with installed Chrome | Passed: 28 routes, zero page, console or request failures |
+| `npm run qa:search-score` | Diagnostic baseline retained: held-out precision@5 0.4, highly relevant top result 0.333, compatibility 0.667 |
+| `npm run qa:motion` | Diagnostic backlog retained: 202 records (197 unreviewed and five stale metadata records) |
+| `npm run qa:motion-regression` | Open remediation: all six sampled components fail the stricter reduced-motion probe; assertions were not weakened |
+
+The canonical Knowledge resource identifier is `resource.key` (`type:id`). The distinct keys `product:ai`, `documentation:ai`, `product:playground` and `documentation:playground` resolve without collisions; bare IDs remain non-canonical display/backward-compatibility metadata.
+
 ## Integrated source
 
 - Base: `origin/main` / `57a988776a9027488a6d2b6a6ab907df1c02c542`
