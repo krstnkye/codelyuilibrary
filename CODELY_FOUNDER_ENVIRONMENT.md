@@ -29,6 +29,8 @@ The script verifies Node, Git commit, marker, account file, safe path and port 8
 
 Settings displays the safe active environment label returned by the authenticated server. The server also logs the label at startup without printing the data path or account identity.
 
+The validated local checkpoint restarted twice—once directly and once through `tools/start-founder.ps1`. Both starts reported `Founder development`, retained the confirmed account fingerprint and active administrator role, and left the original discovery store and verified backup unchanged. Because sessions are intentionally process-local in the current JSON architecture, a restart requires normal sign-in again; it does not remove the account.
+
 ## Backup and update rules
 
 - Keep the original discovery source and verified backup unchanged.
