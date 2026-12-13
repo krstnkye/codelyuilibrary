@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "components": 1127,
+    "components": 1166,
     "categories": 57
   },
   "sourceFiles": [
@@ -41,7 +41,8 @@
     "recipes-34.js",
     "recipes-35.js",
     "recipes-36.js",
-    "recipes-37.js"
+    "recipes-37.js",
+    "recipes-38.js"
   ],
   "categories": [
     {
@@ -58,7 +59,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Requires alt text. Decorative images use alt=\"\".",
-      "componentCount": 15
+      "componentCount": 17
     },
     {
       "id": "text",
@@ -138,7 +139,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Use aria-live for updates. Provide static fallback.",
-      "componentCount": 12
+      "componentCount": 13
     },
     {
       "id": "progress",
@@ -154,7 +155,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Decorative ratings need aria-label for the value.",
-      "componentCount": 13
+      "componentCount": 15
     },
     {
       "id": "video",
@@ -162,7 +163,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Provide captions and transcript. Keyboard-accessible controls.",
-      "componentCount": 10
+      "componentCount": 12
     },
     {
       "id": "footers",
@@ -170,7 +171,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Use contentinfo landmark. Links should be descriptive.",
-      "componentCount": 13
+      "componentCount": 15
     },
     {
       "id": "dividers",
@@ -178,7 +179,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Decorative, use role=separator or aria-hidden.",
-      "componentCount": 14
+      "componentCount": 16
     },
     {
       "id": "loading",
@@ -202,7 +203,7 @@
       "label": "GLASS UI",
       "kind": "content",
       "accessibilityGuidance": "Frosted panels lower contrast: test text contrast over the busiest part of the background. backdrop-filter needs a solid fallback.",
-      "componentCount": 12
+      "componentCount": 14
     },
     {
       "id": "pricing",
@@ -242,7 +243,7 @@
       "label": "TABS",
       "kind": "content",
       "accessibilityGuidance": "Tabs use role=tablist/tab/tabpanel with arrow-key support. Carousels need prev/next buttons and a pause control.",
-      "componentCount": 12
+      "componentCount": 14
     },
     {
       "id": "tooltips",
@@ -274,7 +275,7 @@
       "label": "AVATAR",
       "kind": "trust",
       "accessibilityGuidance": "Avatar images need alt text with the person’s name; initials fallbacks should be aria-hidden with a visible name nearby.",
-      "componentCount": 13
+      "componentCount": 15
     },
     {
       "id": "cursor",
@@ -298,7 +299,7 @@
       "label": "STATS",
       "kind": "trust",
       "accessibilityGuidance": "Animated numbers must end on the real value in the HTML so screen readers and no-JS visitors see it.",
-      "componentCount": 18
+      "componentCount": 20
     },
     {
       "id": "timeline",
@@ -322,7 +323,7 @@
       "label": "SEARCH",
       "kind": "capture",
       "accessibilityGuidance": "Search inputs need a label (visible or aria-label) and role=search on the wrapper. Announce result counts.",
-      "componentCount": 13
+      "componentCount": 14
     },
     {
       "id": "decor",
@@ -338,7 +339,7 @@
       "label": "BENTO GRID",
       "kind": "layout",
       "accessibilityGuidance": "Keep a logical reading order in the HTML: the grid only changes the visual placement.",
-      "componentCount": 11
+      "componentCount": 13
     },
     {
       "id": "auth",
@@ -410,7 +411,7 @@
       "label": "COMMUNITY",
       "kind": "trust",
       "accessibilityGuidance": "Give icon-only actions (like, reply, share) an aria-label and aria-pressed for toggles. Use <article> for each post or comment.",
-      "componentCount": 12
+      "componentCount": 14
     },
     {
       "id": "media",
@@ -426,7 +427,7 @@
       "label": "CHAT",
       "kind": "content",
       "accessibilityGuidance": "Put new messages in a role=\"log\" region so screen readers hear them. Label the composer, and make Enter-to-send discoverable.",
-      "componentCount": 13
+      "componentCount": 15
     },
     {
       "id": "calendar",
@@ -434,7 +435,7 @@
       "label": "CALENDAR",
       "kind": "capture",
       "accessibilityGuidance": "Date grids should be a role=\"grid\" or a table with arrow-key movement; every day button needs a full date label, and the selected day aria-pressed or aria-selected.",
-      "componentCount": 13
+      "componentCount": 15
     },
     {
       "id": "maps",
@@ -442,7 +443,7 @@
       "label": "MAP",
       "kind": "content",
       "accessibilityGuidance": "A map is never the only way to get an address: always show the address as text with a link to open it in a maps app.",
-      "componentCount": 10
+      "componentCount": 12
     },
     {
       "id": "onboarding",
@@ -450,7 +451,7 @@
       "label": "ONBOARDING",
       "kind": "layout",
       "accessibilityGuidance": "Tours must be skippable, keep focus inside the current step, and return focus to the page when closed.",
-      "componentCount": 14
+      "componentCount": 16
     },
     {
       "id": "errors",
@@ -466,7 +467,7 @@
       "label": "CONSENT",
       "kind": "capture",
       "accessibilityGuidance": "Reject must be as easy to reach as Accept. Use real switches with labels, and let people reopen their choices later.",
-      "componentCount": 9
+      "componentCount": 11
     },
     {
       "id": "print",
@@ -474,7 +475,7 @@
       "label": "PRINT",
       "kind": "content",
       "accessibilityGuidance": "Print styles should hide navigation, keep contrast black on white, print link URLs, and avoid breaking tables and figures across pages.",
-      "componentCount": 8
+      "componentCount": 11
     },
     {
       "id": "blog",
@@ -490,7 +491,7 @@
       "label": "ABOUT",
       "kind": "trust",
       "accessibilityGuidance": "Photos of people need alt text with their name. Social icon links need an aria-label like \"Maya on LinkedIn\".",
-      "componentCount": 13
+      "componentCount": 14
     },
     {
       "id": "compare",
@@ -498,7 +499,7 @@
       "label": "COMPARE",
       "kind": "trust",
       "accessibilityGuidance": "Check and cross icons need text (\"Included\", \"Not included\"). Use a real table with <th scope> so each cell is announced with its plan and feature.",
-      "componentCount": 12
+      "componentCount": 13
     }
   ],
   "components": [
@@ -88155,6 +88156,2971 @@
       "provenance": {
         "sourceFile": "recipes-37.js",
         "sourceIndex": 38,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "print-ready-invoice",
+      "slug": "print-ready-invoice",
+      "name": "Print-Ready Invoice",
+      "description": "A clean invoice layout optimized for print with page-break controls.",
+      "category": "print",
+      "categoryName": "Print Layouts",
+      "subcategory": null,
+      "family": "print",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "print",
+        "medium",
+        "contained",
+        "responsive"
+      ],
+      "complexity": "Medium",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-inv",
+      "source": {
+        "html": "<div class=\"cl-inv\"><div class=\"cl-inv-head\"><h2>Invoice #1042</h2><span>Dec 13, 2026</span></div><table class=\"cl-inv-tbl\"><thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead><tbody><tr><td>UI Kit License</td><td>1</td><td>$49</td></tr><tr><td>Support Plan</td><td>1</td><td>$19</td></tr></tbody><tfoot><tr><td colspan=\"2\">Total</td><td>$68</td></tr></tfoot></table></div>",
+        "css": ".cl-inv{max-width:640px;padding:40px;font:14px/1.6 var(--font-ui,Inter,sans-serif);color:#151719;background:#F5F5F0;border-radius:12px}\n.cl-inv-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px;border-bottom:2px solid #151719;padding-bottom:12px}\n.cl-inv-head h2{margin:0;font-size:20px}\n.cl-inv-tbl{width:100%;border-collapse:collapse}\n.cl-inv-tbl th,.cl-inv-tbl td{padding:8px 12px;text-align:left;border-bottom:1px solid rgba(21,23,25,.12)}\n.cl-inv-tbl th{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:rgba(21,23,25,.5)}\n.cl-inv-tbl tfoot td{font-weight:700;border-top:2px solid #151719;border-bottom:none}\n@media print{.cl-inv{box-shadow:none;border-radius:0;padding:20px;page-break-inside:avoid}}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": false,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Print styles should hide navigation, keep contrast black on white, print link URLs, and avoid breaking tables and figures across pages."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 1,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "collapsible-print-preview",
+      "slug": "collapsible-print-preview",
+      "name": "Collapsible Print Preview",
+      "description": "A section that collapses in screen view but expands for print.",
+      "category": "print",
+      "categoryName": "Print Layouts",
+      "subcategory": null,
+      "family": "print",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "print",
+        "easy",
+        "contained",
+        "responsive"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-pprev",
+      "source": {
+        "html": "<details class=\"cl-pprev\"><summary>Print preview section</summary><div class=\"cl-pprev-body\"><p>This content expands for print output.</p></div></details>",
+        "css": ".cl-pprev{border:1px solid rgba(21,23,25,.1);border-radius:10px;overflow:hidden}\n.cl-pprev summary{padding:12px 16px;font:600 14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:#151719;cursor:pointer;list-style:none}\n.cl-pprev summary::marker{display:none}\n.cl-pprev-body{padding:16px;color:#151719;background:#F5F5F0}\n@media print{.cl-pprev{border:none}.cl-pprev summary{display:none}.cl-pprev-body{display:block!important;padding:0}}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": false,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Print styles should hide navigation, keep contrast black on white, print link URLs, and avoid breaking tables and figures across pages."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 2,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "print-page-header",
+      "slug": "print-page-header",
+      "name": "Print Page Header",
+      "description": "A header bar with logo placeholder and date that appears only in print.",
+      "category": "print",
+      "categoryName": "Print Layouts",
+      "subcategory": null,
+      "family": "print",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "print",
+        "easy",
+        "contained",
+        "responsive"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-phdr",
+      "source": {
+        "html": "<div class=\"cl-phdr\"><span class=\"cl-phdr-logo\">Codely</span><span class=\"cl-phdr-date\">Dec 2026</span></div>",
+        "css": ".cl-phdr{display:none;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #151719;margin-bottom:24px;font:600 14px/1 var(--font-ui,Inter,sans-serif);color:#151719}\n@media print{.cl-phdr{display:flex}}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": false,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Print styles should hide navigation, keep contrast black on white, print link URLs, and avoid breaking tables and figures across pages."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 3,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "bottom-sheet-consent",
+      "slug": "bottom-sheet-consent",
+      "name": "Bottom Sheet Consent",
+      "description": "A privacy consent banner that slides up from the bottom of the viewport.",
+      "category": "consent",
+      "categoryName": "Cookie Consent",
+      "subcategory": null,
+      "family": "consent",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "consent",
+        "medium",
+        "contained",
+        "motion",
+        "responsive"
+      ],
+      "complexity": "Medium",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-cbot",
+      "source": {
+        "html": "<div class=\"cl-cbot\"><p>We use cookies to improve your experience.</p><div class=\"cl-cbot-actions\"><button class=\"cl-cbot-rej\">Reject</button><button class=\"cl-cbot-acc\">Accept all</button></div></div>",
+        "css": ".cl-cbot{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;background:#151719;border-top:1px solid rgba(185,243,107,.2);z-index:900;animation:cl-cbot-up .3s ease-out}\n.cl-cbot p{margin:0;font:14px/1.5 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n.cl-cbot-actions{display:flex;gap:8px;flex-shrink:0}\n.cl-cbot-rej{padding:8px 16px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:transparent;border:1px solid rgba(245,245,240,.2);border-radius:8px;cursor:pointer}\n.cl-cbot-acc{padding:8px 16px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#151719;background:#B9F36B;border:none;border-radius:8px;cursor:pointer}\n@keyframes cl-cbot-up{from{transform:translateY(100%)}to{transform:translateY(0)}}\n@media(prefers-reduced-motion:reduce){.cl-cbot{animation:none}}\nhtml[data-motion=reduce] .cl-cbot{animation:none}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": true,
+        "reducedMotionReviewed": true
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Reject must be as easy to reach as Accept. Use real switches with labels, and let people reopen their choices later."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 4,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "preference-toggle-consent",
+      "slug": "preference-toggle-consent",
+      "name": "Preference Toggle Consent",
+      "description": "A consent panel with individual toggle switches for each cookie category.",
+      "category": "consent",
+      "categoryName": "Cookie Consent",
+      "subcategory": null,
+      "family": "consent",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "consent",
+        "medium",
+        "contained",
+        "motion",
+        "responsive"
+      ],
+      "complexity": "Medium",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-cpref",
+      "source": {
+        "html": "<div class=\"cl-cpref\"><h3>Cookie preferences</h3><label class=\"cl-cpref-row\"><span>Essential</span><input type=\"checkbox\" checked disabled><span class=\"cl-cpref-sw\"></span></label><label class=\"cl-cpref-row\"><span>Analytics</span><input type=\"checkbox\"><span class=\"cl-cpref-sw\"></span></label><label class=\"cl-cpref-row\"><span>Marketing</span><input type=\"checkbox\"><span class=\"cl-cpref-sw\"></span></label><button class=\"cl-cpref-save\">Save preferences</button></div>",
+        "css": ".cl-cpref{max-width:360px;padding:24px;background:#151719;border:1px solid rgba(245,245,240,.08);border-radius:14px}\n.cl-cpref h3{margin:0 0 16px;font:600 16px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n.cl-cpref-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(245,245,240,.06);font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;cursor:pointer}\n.cl-cpref-row input{position:absolute;opacity:0;width:0;height:0}\n.cl-cpref-sw{width:36px;height:20px;background:rgba(245,245,240,.15);border-radius:10px;position:relative;transition:background .2s}\n.cl-cpref-sw::after{content:\"\";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#F5F5F0;transition:transform .2s}\n.cl-cpref-row input:checked~.cl-cpref-sw{background:#B9F36B}\n.cl-cpref-row input:checked~.cl-cpref-sw::after{transform:translateX(16px)}\n.cl-cpref-save{margin-top:16px;width:100%;padding:10px;font:600 14px/1 var(--font-ui,Inter,sans-serif);color:#151719;background:#B9F36B;border:none;border-radius:8px;cursor:pointer}\n@media(prefers-reduced-motion:reduce){.cl-cpref-sw,.cl-cpref-sw::after{transition:none}}\nhtml[data-motion=reduce] .cl-cpref-sw,html[data-motion=reduce] .cl-cpref-sw::after{transition:none}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": true,
+        "reducedMotionReviewed": true
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Reject must be as easy to reach as Accept. Use real switches with labels, and let people reopen their choices later."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 5,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "video-thumbnail-with-play-overlay",
+      "slug": "video-thumbnail-with-play-overlay",
+      "name": "Video Thumbnail with Play Overlay",
+      "description": "A video thumbnail image with a centered play button overlay.",
+      "category": "video",
+      "categoryName": "Video",
+      "subcategory": null,
+      "family": "video",
+      "designStyles": [
+        "gradient"
+      ],
+      "tags": [
+        "video",
+        "easy",
+        "contained",
+        "motion",
+        "responsive",
+        "hover"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-vthumb",
+      "source": {
+        "html": "<div class=\"cl-vthumb\"><div class=\"cl-vthumb-ph\"></div><button class=\"cl-vthumb-play\" aria-label=\"Play video\">&#9654;</button></div>",
+        "css": ".cl-vthumb{position:relative;width:100%;max-width:480px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;cursor:pointer}\n.cl-vthumb-ph{width:100%;height:100%;background:linear-gradient(135deg,#151719 0%,#2a2d32 100%)}\n.cl-vthumb-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(185,243,107,.9);border:none;font-size:20px;color:#151719;cursor:pointer;transition:transform .2s,background .2s}\n.cl-vthumb:hover .cl-vthumb-play{transform:translate(-50%,-50%) scale(1.1);background:#B9F36B}\n@media(prefers-reduced-motion:reduce){.cl-vthumb-play,.cl-vthumb:hover .cl-vthumb-play{transition:none;transform:translate(-50%,-50%)}}\nhtml[data-motion=reduce] .cl-vthumb-play{transition:none}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": true,
+        "reducedMotionReviewed": true
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Provide captions and transcript. Keyboard-accessible controls."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 6,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "minimal-video-progress-bar",
+      "slug": "minimal-video-progress-bar",
+      "name": "Minimal Video Progress Bar",
+      "description": "A slim progress bar for video playback with buffered and played segments.",
+      "category": "video",
+      "categoryName": "Video",
+      "subcategory": null,
+      "family": "video",
+      "designStyles": [
+        "minimal"
+      ],
+      "tags": [
+        "video",
+        "easy",
+        "contained",
+        "motion",
+        "responsive",
+        "hover"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-vprog",
+      "source": {
+        "html": "<div class=\"cl-vprog\"><div class=\"cl-vprog-buf\" style=\"width:65%\"></div><div class=\"cl-vprog-cur\" style=\"width:35%\"></div><div class=\"cl-vprog-dot\" style=\"left:35%\"></div></div>",
+        "css": ".cl-vprog{position:relative;width:100%;max-width:480px;height:4px;background:rgba(245,245,240,.1);border-radius:2px;cursor:pointer}\n.cl-vprog-buf{position:absolute;top:0;left:0;height:100%;background:rgba(245,245,240,.15);border-radius:2px}\n.cl-vprog-cur{position:absolute;top:0;left:0;height:100%;background:#B9F36B;border-radius:2px}\n.cl-vprog-dot{position:absolute;top:50%;width:12px;height:12px;background:#B9F36B;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .15s}\n.cl-vprog:hover .cl-vprog-dot{opacity:1}\n.cl-vprog:hover{height:6px}\n@media(prefers-reduced-motion:reduce){.cl-vprog-dot{transition:none}}\nhtml[data-motion=reduce] .cl-vprog-dot{transition:none}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": true,
+        "reducedMotionReviewed": true
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Provide captions and transcript. Keyboard-accessible controls."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 7,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "location-pin-card",
+      "slug": "location-pin-card",
+      "name": "Location Pin Card",
+      "description": "A card with a map pin icon, address text, and directions link.",
+      "category": "maps",
+      "categoryName": "Maps & Location",
+      "subcategory": null,
+      "family": "card",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "maps",
+        "easy",
+        "contained",
+        "hover"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-locpin",
+      "source": {
+        "html": "<div class=\"cl-locpin\"><div class=\"cl-locpin-icon\">&#128205;</div><div class=\"cl-locpin-info\"><strong>Codely HQ</strong><p>123 Creative Ave, Design City</p><a href=\"#\" class=\"cl-locpin-dir\">Get directions &rarr;</a></div></div>",
+        "css": ".cl-locpin{display:flex;gap:14px;padding:16px;background:#151719;border:1px solid rgba(245,245,240,.08);border-radius:12px;max-width:360px}\n.cl-locpin-icon{font-size:28px;line-height:1;flex-shrink:0}\n.cl-locpin-info strong{font:600 15px/1.3 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n.cl-locpin-info p{margin:4px 0 8px;font:13px/1.4 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.6)}\n.cl-locpin-dir{font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#B9F36B;text-decoration:none}\n.cl-locpin-dir:hover{text-decoration:underline}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "A map is never the only way to get an address: always show the address as text with a link to open it in a maps app."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 8,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "map-legend-panel",
+      "slug": "map-legend-panel",
+      "name": "Map Legend Panel",
+      "description": "A legend panel for map overlays with colored swatches and labels.",
+      "category": "maps",
+      "categoryName": "Maps & Location",
+      "subcategory": null,
+      "family": "maps",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "maps",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-mleg",
+      "source": {
+        "html": "<div class=\"cl-mleg\"><h4>Legend</h4><div class=\"cl-mleg-row\"><span class=\"cl-mleg-sw\" style=\"background:#B9F36B\"></span>Available</div><div class=\"cl-mleg-row\"><span class=\"cl-mleg-sw\" style=\"background:#A78BFA\"></span>Booked</div><div class=\"cl-mleg-row\"><span class=\"cl-mleg-sw\" style=\"background:rgba(245,245,240,.3)\"></span>Closed</div></div>",
+        "css": ".cl-mleg{padding:14px;background:#151719;border:1px solid rgba(245,245,240,.08);border-radius:10px;max-width:200px}\n.cl-mleg h4{margin:0 0 10px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;text-transform:uppercase;letter-spacing:.04em}\n.cl-mleg-row{display:flex;align-items:center;gap:8px;padding:4px 0;font:13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.8)}\n.cl-mleg-sw{width:12px;height:12px;border-radius:3px;flex-shrink:0}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "A map is never the only way to get an address: always show the address as text with a link to open it in a maps app."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 9,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "four-tile-bento",
+      "slug": "four-tile-bento",
+      "name": "Four-Tile Bento",
+      "description": "A 2x2 bento grid with accent-bordered tiles of varying emphasis.",
+      "category": "bento",
+      "categoryName": "Bento Grids",
+      "subcategory": null,
+      "family": "bento",
+      "designStyles": [
+        "gradient"
+      ],
+      "tags": [
+        "bento",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-b4",
+      "source": {
+        "html": "<div class=\"cl-b4\"><div class=\"cl-b4-tile cl-b4-accent\"><h3>Speed</h3><p>Sub-50ms renders</p></div><div class=\"cl-b4-tile\"><h3>Scale</h3><p>2,000+ components</p></div><div class=\"cl-b4-tile\"><h3>Quality</h3><p>Zero lint errors</p></div><div class=\"cl-b4-tile cl-b4-accent\"><h3>Access</h3><p>WCAG 2.1 AA</p></div></div>",
+        "css": ".cl-b4{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}\n.cl-b4-tile{padding:24px;background:#151719;border:1px solid rgba(245,245,240,.06);border-radius:14px}\n.cl-b4-tile h3{margin:0 0 6px;font:600 16px/1.2 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n.cl-b4-tile p{margin:0;font:14px/1.4 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.55)}\n.cl-b4-accent{border-color:rgba(185,243,107,.25);background:linear-gradient(135deg,rgba(185,243,107,.04),transparent)}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Keep a logical reading order in the HTML: the grid only changes the visual placement."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 10,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "wide-feature-bento-tile",
+      "slug": "wide-feature-bento-tile",
+      "name": "Wide Feature Bento Tile",
+      "description": "A wide bento tile spanning two columns with an icon and description.",
+      "category": "bento",
+      "categoryName": "Bento Grids",
+      "subcategory": null,
+      "family": "bento",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "bento",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-bwide",
+      "source": {
+        "html": "<div class=\"cl-bwide\"><span class=\"cl-bwide-icon\">&#9889;</span><div><h3>Lightning-fast previews</h3><p>Every component renders in real time with live code editing.</p></div></div>",
+        "css": ".cl-bwide{display:flex;align-items:center;gap:20px;padding:28px 32px;background:#151719;border:1px solid rgba(245,245,240,.06);border-radius:16px;max-width:560px}\n.cl-bwide-icon{font-size:32px;flex-shrink:0}\n.cl-bwide h3{margin:0 0 4px;font:600 17px/1.2 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n.cl-bwide p{margin:0;font:14px/1.5 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.55)}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": false,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Keep a logical reading order in the HTML: the grid only changes the visual placement."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 11,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "frosted-stat-chip",
+      "slug": "frosted-stat-chip",
+      "name": "Frosted Stat Chip",
+      "description": "A small glassmorphism chip showing a metric value with a subtle backdrop blur.",
+      "category": "glass",
+      "categoryName": "Glass & Neumorphism",
+      "subcategory": null,
+      "family": "glass",
+      "designStyles": [
+        "glass"
+      ],
+      "tags": [
+        "glass",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-gchip",
+      "source": {
+        "html": "<span class=\"cl-gchip\">1,127 components</span>",
+        "css": ".cl-gchip{display:inline-flex;padding:8px 16px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(245,245,240,.1);border-radius:20px}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": false,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Frosted panels lower contrast: test text contrast over the busiest part of the background. backdrop-filter needs a solid fallback."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 12,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "glass-notification-popover",
+      "slug": "glass-notification-popover",
+      "name": "Glass Notification Popover",
+      "description": "A glassmorphism notification popover with blur background.",
+      "category": "glass",
+      "categoryName": "Glass & Neumorphism",
+      "subcategory": null,
+      "family": "glass",
+      "designStyles": [
+        "glass"
+      ],
+      "tags": [
+        "glass",
+        "medium",
+        "contained",
+        "hover"
+      ],
+      "complexity": "Medium",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-gnot",
+      "source": {
+        "html": "<div class=\"cl-gnot\"><div class=\"cl-gnot-row\"><span class=\"cl-gnot-dot\"></span><p><strong>New component</strong> added to library</p><time>2m ago</time></div><div class=\"cl-gnot-row\"><span class=\"cl-gnot-dot cl-gnot-read\"></span><p><strong>Export</strong> completed</p><time>1h ago</time></div></div>",
+        "css": ".cl-gnot{max-width:320px;padding:8px;background:rgba(21,23,25,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(245,245,240,.08);border-radius:14px}\n.cl-gnot-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px}\n.cl-gnot-row:hover{background:rgba(245,245,240,.04)}\n.cl-gnot-dot{width:8px;height:8px;border-radius:50%;background:#B9F36B;flex-shrink:0}\n.cl-gnot-read{opacity:.3}\n.cl-gnot-row p{flex:1;margin:0;font:13px/1.3 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n.cl-gnot-row strong{font-weight:600}\n.cl-gnot-row time{font:11px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.4);flex-shrink:0}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Frosted panels lower contrast: test text contrast over the busiest part of the background. backdrop-filter needs a solid fallback."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 13,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "pill-segment-tabs",
+      "slug": "pill-segment-tabs",
+      "name": "Pill Segment Tabs",
+      "description": "Rounded pill-shaped tab buttons inside a track, with active highlight.",
+      "category": "tabs",
+      "categoryName": "Tabs & Carousels",
+      "subcategory": null,
+      "family": "tabs",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "tabs",
+        "easy",
+        "contained",
+        "motion",
+        "responsive",
+        "hover"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-piltab",
+      "source": {
+        "html": "<div class=\"cl-piltab\"><button class=\"cl-piltab-btn cl-piltab-on\">All</button><button class=\"cl-piltab-btn\">Components</button><button class=\"cl-piltab-btn\">Templates</button></div>",
+        "css": ".cl-piltab{display:inline-flex;padding:3px;background:rgba(245,245,240,.06);border-radius:10px;gap:2px}\n.cl-piltab-btn{padding:8px 18px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.55);background:transparent;border:none;border-radius:8px;cursor:pointer;transition:color .15s,background .15s}\n.cl-piltab-btn:hover{color:#F5F5F0}\n.cl-piltab-on{color:#151719;background:#B9F36B}\n@media(prefers-reduced-motion:reduce){.cl-piltab-btn{transition:none}}\nhtml[data-motion=reduce] .cl-piltab-btn{transition:none}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": true,
+        "reducedMotionReviewed": true
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Tabs use role=tablist/tab/tabpanel with arrow-key support. Carousels need prev/next buttons and a pause control."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 14,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "vertical-side-tabs",
+      "slug": "vertical-side-tabs",
+      "name": "Vertical Side Tabs",
+      "description": "Vertical tab navigation stacked on the left side with an active indicator line.",
+      "category": "tabs",
+      "categoryName": "Tabs & Carousels",
+      "subcategory": null,
+      "family": "tabs",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "tabs",
+        "easy",
+        "contained",
+        "motion",
+        "responsive",
+        "hover"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-vtabs",
+      "source": {
+        "html": "<div class=\"cl-vtabs\"><button class=\"cl-vtabs-btn cl-vtabs-on\">General</button><button class=\"cl-vtabs-btn\">Appearance</button><button class=\"cl-vtabs-btn\">Notifications</button><button class=\"cl-vtabs-btn\">Security</button></div>",
+        "css": ".cl-vtabs{display:flex;flex-direction:column;gap:2px;max-width:200px;border-right:1px solid rgba(245,245,240,.08);padding-right:12px}\n.cl-vtabs-btn{padding:10px 14px;font:14px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.55);background:transparent;border:none;border-left:2px solid transparent;border-radius:0 6px 6px 0;text-align:left;cursor:pointer;transition:color .15s,background .15s}\n.cl-vtabs-btn:hover{color:#F5F5F0;background:rgba(245,245,240,.04)}\n.cl-vtabs-on{color:#B9F36B;border-left-color:#B9F36B;background:rgba(185,243,107,.06);font-weight:600}\n@media(prefers-reduced-motion:reduce){.cl-vtabs-btn{transition:none}}\nhtml[data-motion=reduce] .cl-vtabs-btn{transition:none}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": true,
+        "reducedMotionReviewed": true
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Tabs use role=tablist/tab/tabpanel with arrow-key support. Carousels need prev/next buttons and a pause control."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 15,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "discussion-thread-preview",
+      "slug": "discussion-thread-preview",
+      "name": "Discussion Thread Preview",
+      "description": "A compact preview of a community discussion thread with replies count.",
+      "category": "community",
+      "categoryName": "Social & Community",
+      "subcategory": null,
+      "family": "community",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "community",
+        "easy",
+        "contained",
+        "motion",
+        "responsive",
+        "hover"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-dthread",
+      "source": {
+        "html": "<div class=\"cl-dthread\"><div class=\"cl-dthread-head\"><strong>Best practices for responsive layouts?</strong><span class=\"cl-dthread-tag\">Question</span></div><p>What patterns do you recommend for handling complex grid layouts on mobile?</p><div class=\"cl-dthread-meta\"><span>12 replies</span><span>&#183;</span><span>3h ago</span></div></div>",
+        "css": ".cl-dthread{padding:16px;background:#151719;border:1px solid rgba(245,245,240,.06);border-radius:12px;max-width:480px;cursor:pointer;transition:border-color .15s}\n.cl-dthread:hover{border-color:rgba(185,243,107,.2)}\n.cl-dthread-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}\n.cl-dthread-head strong{font:600 15px/1.3 var(--font-ui,Inter,sans-serif);color:#F5F5F0;flex:1}\n.cl-dthread-tag{padding:3px 8px;font:600 11px/1 var(--font-ui,Inter,sans-serif);color:#B9F36B;background:rgba(185,243,107,.1);border-radius:4px;text-transform:uppercase}\n.cl-dthread p{margin:0 0 10px;font:13px/1.5 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.6)}\n.cl-dthread-meta{display:flex;gap:6px;font:12px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.35)}\n@media(prefers-reduced-motion:reduce){.cl-dthread{transition:none}}\nhtml[data-motion=reduce] .cl-dthread{transition:none}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": true,
+        "reducedMotionReviewed": true
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Give icon-only actions (like, reply, share) an aria-label and aria-pressed for toggles. Use <article> for each post or comment."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 16,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "upvote-reaction-row",
+      "slug": "upvote-reaction-row",
+      "name": "Upvote Reaction Row",
+      "description": "A row of reaction buttons with upvote counts for community posts.",
+      "category": "community",
+      "categoryName": "Social & Community",
+      "subcategory": null,
+      "family": "community",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "community",
+        "easy",
+        "contained",
+        "motion",
+        "responsive",
+        "hover"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-upvrow",
+      "source": {
+        "html": "<div class=\"cl-upvrow\"><button class=\"cl-upv cl-upv-on\">&#9650; 24</button><button class=\"cl-upv\">&#128293; 8</button><button class=\"cl-upv\">&#128079; 15</button></div>",
+        "css": ".cl-upvrow{display:flex;gap:6px}\n.cl-upv{padding:6px 12px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.55);background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.08);border-radius:8px;cursor:pointer;transition:background .15s}\n.cl-upv:hover{background:rgba(245,245,240,.08)}\n.cl-upv-on{color:#B9F36B;border-color:rgba(185,243,107,.25);background:rgba(185,243,107,.08)}\n@media(prefers-reduced-motion:reduce){.cl-upv{transition:none}}\nhtml[data-motion=reduce] .cl-upv{transition:none}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": true,
+        "reducedMotionReviewed": true
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Give icon-only actions (like, reply, share) an aria-label and aria-pressed for toggles. Use <article> for each post or comment."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 17,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "side-by-side-feature-compare",
+      "slug": "side-by-side-feature-compare",
+      "name": "Side-by-Side Feature Compare",
+      "description": "A two-column comparison layout highlighting differences between plans or products.",
+      "category": "compare",
+      "categoryName": "Comparison Tables",
+      "subcategory": null,
+      "family": "compare",
+      "designStyles": [
+        "gradient"
+      ],
+      "tags": [
+        "compare",
+        "medium",
+        "contained"
+      ],
+      "complexity": "Medium",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-sbs",
+      "source": {
+        "html": "<div class=\"cl-sbs\"><div class=\"cl-sbs-col\"><h3>Free</h3><ul><li>100 components</li><li>Basic export</li><li class=\"cl-sbs-no\">No AI features</li></ul></div><div class=\"cl-sbs-col cl-sbs-hl\"><h3>Pro</h3><ul><li>2,000+ components</li><li>Advanced export</li><li>Full AI Studio</li></ul></div></div>",
+        "css": ".cl-sbs{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}\n.cl-sbs-col{padding:24px;background:#151719;border:1px solid rgba(245,245,240,.06);border-radius:14px}\n.cl-sbs-col h3{margin:0 0 14px;font:600 18px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n.cl-sbs-col ul{list-style:none;padding:0;margin:0}\n.cl-sbs-col li{padding:8px 0;font:14px/1.4 var(--font-ui,Inter,sans-serif);color:#F5F5F0;border-bottom:1px solid rgba(245,245,240,.04)}\n.cl-sbs-col li::before{content:\"\\2713 \";color:#B9F36B;font-weight:700;margin-right:6px}\n.cl-sbs-no{opacity:.4}\n.cl-sbs-no::before{content:\"\\2717 \"!important;color:rgba(245,245,240,.3)!important}\n.cl-sbs-hl{border-color:rgba(185,243,107,.3);background:linear-gradient(180deg,rgba(185,243,107,.04),#151719)}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Check and cross icons need text (\"Included\", \"Not included\"). Use a real table with <th scope> so each cell is announced with its plan and feature."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 18,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "social-link-icons-row",
+      "slug": "social-link-icons-row",
+      "name": "Social Link Icons Row",
+      "description": "A horizontal row of social media icon links with hover color transitions.",
+      "category": "social",
+      "categoryName": "Social Proof",
+      "subcategory": null,
+      "family": "social",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "social",
+        "easy",
+        "contained",
+        "motion",
+        "responsive",
+        "hover"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-socrow",
+      "source": {
+        "html": "<div class=\"cl-socrow\"><a href=\"#\" class=\"cl-socrow-link\" aria-label=\"Twitter\">&#120143;</a><a href=\"#\" class=\"cl-socrow-link\" aria-label=\"GitHub\">&#128187;</a><a href=\"#\" class=\"cl-socrow-link\" aria-label=\"LinkedIn\">&#127380;</a><a href=\"#\" class=\"cl-socrow-link\" aria-label=\"Instagram\">&#128247;</a></div>",
+        "css": ".cl-socrow{display:flex;gap:12px}\n.cl-socrow-link{display:flex;align-items:center;justify-content:center;width:40px;height:40px;font-size:18px;color:rgba(245,245,240,.5);background:rgba(245,245,240,.04);border-radius:10px;text-decoration:none;transition:color .15s,background .15s}\n.cl-socrow-link:hover{color:#B9F36B;background:rgba(185,243,107,.08)}\n@media(prefers-reduced-motion:reduce){.cl-socrow-link{transition:none}}\nhtml[data-motion=reduce] .cl-socrow-link{transition:none}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": true,
+        "reducedMotionReviewed": true
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Decorative ratings need aria-label for the value."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 19,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "share-popover-menu",
+      "slug": "share-popover-menu",
+      "name": "Share Popover Menu",
+      "description": "A compact share menu popover with copy link, email, and social options.",
+      "category": "social",
+      "categoryName": "Social Proof",
+      "subcategory": null,
+      "family": "menu",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "social",
+        "easy",
+        "contained",
+        "motion",
+        "responsive",
+        "hover"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-shpop",
+      "source": {
+        "html": "<div class=\"cl-shpop\"><button class=\"cl-shpop-btn\">&#128279; Copy link</button><button class=\"cl-shpop-btn\">&#9993; Email</button><button class=\"cl-shpop-btn\">&#120143; Twitter</button></div>",
+        "css": ".cl-shpop{display:flex;flex-direction:column;gap:2px;padding:6px;background:#151719;border:1px solid rgba(245,245,240,.1);border-radius:12px;max-width:200px;box-shadow:0 8px 32px rgba(0,0,0,.3)}\n.cl-shpop-btn{padding:10px 14px;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:transparent;border:none;border-radius:8px;text-align:left;cursor:pointer;transition:background .12s}\n.cl-shpop-btn:hover{background:rgba(245,245,240,.06)}\n@media(prefers-reduced-motion:reduce){.cl-shpop-btn{transition:none}}\nhtml[data-motion=reduce] .cl-shpop-btn{transition:none}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": false,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": true,
+        "reducedMotionReviewed": true
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Decorative ratings need aria-label for the value."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 20,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "stacked-column-footer",
+      "slug": "stacked-column-footer",
+      "name": "Stacked Column Footer",
+      "description": "A multi-column footer with links grouped under headings, plus a copyright bar.",
+      "category": "footers",
+      "categoryName": "Footers",
+      "subcategory": null,
+      "family": "footer",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "footers",
+        "medium",
+        "contained",
+        "responsive",
+        "hover"
+      ],
+      "complexity": "Medium",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-ftstk",
+      "source": {
+        "html": "<footer class=\"cl-ftstk\"><div class=\"cl-ftstk-cols\"><div class=\"cl-ftstk-col\"><h4>Product</h4><a href=\"#\">Components</a><a href=\"#\">Templates</a><a href=\"#\">Pricing</a></div><div class=\"cl-ftstk-col\"><h4>Resources</h4><a href=\"#\">Docs</a><a href=\"#\">Blog</a><a href=\"#\">Changelog</a></div><div class=\"cl-ftstk-col\"><h4>Company</h4><a href=\"#\">About</a><a href=\"#\">Contact</a><a href=\"#\">Careers</a></div></div><div class=\"cl-ftstk-bar\">&copy; 2026 Codely. All rights reserved.</div></footer>",
+        "css": ".cl-ftstk{padding:48px 24px 0;background:#151719;border-top:1px solid rgba(245,245,240,.06)}\n.cl-ftstk-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:720px;margin:0 auto}\n.cl-ftstk-col h4{margin:0 0 12px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;text-transform:uppercase;letter-spacing:.04em}\n.cl-ftstk-col a{display:block;padding:4px 0;font:14px/1.6 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.5);text-decoration:none}\n.cl-ftstk-col a:hover{color:#B9F36B}\n.cl-ftstk-bar{margin-top:40px;padding:16px 0;border-top:1px solid rgba(245,245,240,.06);font:13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.3);text-align:center}\n@media(max-width:600px){.cl-ftstk-cols{grid-template-columns:1fr}}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Use contentinfo landmark. Links should be descriptive."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 21,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "logo-and-newsletter-footer",
+      "slug": "logo-and-newsletter-footer",
+      "name": "Logo and Newsletter Footer",
+      "description": "A footer with the brand logo on the left and a newsletter signup on the right.",
+      "category": "footers",
+      "categoryName": "Footers",
+      "subcategory": null,
+      "family": "footer",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "footers",
+        "medium",
+        "contained",
+        "responsive"
+      ],
+      "complexity": "Medium",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-ftnews",
+      "source": {
+        "html": "<footer class=\"cl-ftnews\"><div class=\"cl-ftnews-brand\"><strong>Codely</strong><p>The creative development platform.</p></div><div class=\"cl-ftnews-sub\"><label for=\"cl-ftnews-em\">Stay updated</label><div class=\"cl-ftnews-row\"><input type=\"email\" id=\"cl-ftnews-em\" placeholder=\"you@example.com\" class=\"cl-ftnews-in\"><button class=\"cl-ftnews-btn\">Subscribe</button></div></div></footer>",
+        "css": ".cl-ftnews{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:40px 24px;background:#151719;border-top:1px solid rgba(245,245,240,.06)}\n.cl-ftnews-brand strong{font:700 20px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n.cl-ftnews-brand p{margin:6px 0 0;font:14px/1.4 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.4)}\n.cl-ftnews-sub label{display:block;margin-bottom:8px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n.cl-ftnews-row{display:flex;gap:6px}\n.cl-ftnews-in{padding:10px 14px;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.1);border-radius:8px;outline:none;min-width:200px}\n.cl-ftnews-in:focus{border-color:#B9F36B}\n.cl-ftnews-btn{padding:10px 18px;font:600 14px/1 var(--font-ui,Inter,sans-serif);color:#151719;background:#B9F36B;border:none;border-radius:8px;cursor:pointer}\n@media(max-width:600px){.cl-ftnews{flex-direction:column;align-items:flex-start}}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Use contentinfo landmark. Links should be descriptive."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 22,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "avatar-with-online-status-ring",
+      "slug": "avatar-with-online-status-ring",
+      "name": "Avatar with Online Status Ring",
+      "description": "A circular avatar image with an online/offline status indicator dot.",
+      "category": "avatars",
+      "categoryName": "Avatars & Profiles",
+      "subcategory": null,
+      "family": "avatars",
+      "designStyles": [
+        "gradient"
+      ],
+      "tags": [
+        "avatars",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-avstat",
+      "source": {
+        "html": "<div class=\"cl-avstat\"><div class=\"cl-avstat-img\"></div><span class=\"cl-avstat-dot cl-avstat-online\"></span></div>",
+        "css": ".cl-avstat{position:relative;display:inline-flex;width:44px;height:44px}\n.cl-avstat-img{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#A78BFA,#B9F36B)}\n.cl-avstat-dot{position:absolute;bottom:1px;right:1px;width:12px;height:12px;border-radius:50%;border:2px solid #151719}\n.cl-avstat-online{background:#B9F36B}\n.cl-avstat-offline{background:rgba(245,245,240,.3)}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Avatar images need alt text with the person’s name; initials fallbacks should be aria-hidden with a visible name nearby."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 23,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "initial-letter-avatar",
+      "slug": "initial-letter-avatar",
+      "name": "Initial Letter Avatar",
+      "description": "A circle avatar showing the first letter of a name with a generated background color.",
+      "category": "avatars",
+      "categoryName": "Avatars & Profiles",
+      "subcategory": null,
+      "family": "avatars",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "avatars",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-avltr",
+      "source": {
+        "html": "<div class=\"cl-avltr\" style=\"--cl-avltr-bg:#A78BFA\">K</div>",
+        "css": ".cl-avltr{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--cl-avltr-bg,#B9F36B);font:600 18px/1 var(--font-ui,Inter,sans-serif);color:#151719}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Avatar images need alt text with the person’s name; initials fallbacks should be aria-hidden with a visible name nearby."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 24,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "command-palette-search",
+      "slug": "command-palette-search",
+      "name": "Command Palette Search",
+      "description": "A spotlight-style command palette with keyboard shortcut hint and grouped results.",
+      "category": "search",
+      "categoryName": "Search & Filters",
+      "subcategory": null,
+      "family": "search",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "search",
+        "medium",
+        "contained",
+        "hover"
+      ],
+      "complexity": "Medium",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-cmdpal",
+      "source": {
+        "html": "<div class=\"cl-cmdpal\"><div class=\"cl-cmdpal-bar\"><span class=\"cl-cmdpal-icon\">&#128269;</span><input type=\"text\" class=\"cl-cmdpal-in\" placeholder=\"Search components, tools, docs...\" value=\"button\"><kbd class=\"cl-cmdpal-kbd\">Esc</kbd></div><div class=\"cl-cmdpal-grp\"><span class=\"cl-cmdpal-lbl\">Components</span><div class=\"cl-cmdpal-item cl-cmdpal-sel\">Gradient Border Button</div><div class=\"cl-cmdpal-item\">Icon FAB Button</div></div></div>",
+        "css": ".cl-cmdpal{max-width:520px;background:#151719;border:1px solid rgba(245,245,240,.1);border-radius:16px;box-shadow:0 16px 64px rgba(0,0,0,.5);overflow:hidden}\n.cl-cmdpal-bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(245,245,240,.08)}\n.cl-cmdpal-icon{font-size:16px;color:rgba(245,245,240,.4)}\n.cl-cmdpal-in{flex:1;padding:0;font:15px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:transparent;border:none;outline:none}\n.cl-cmdpal-kbd{padding:3px 7px;font:11px/1 var(--font-mono,monospace);color:rgba(245,245,240,.4);background:rgba(245,245,240,.06);border:1px solid rgba(245,245,240,.1);border-radius:4px}\n.cl-cmdpal-grp{padding:8px}\n.cl-cmdpal-lbl{display:block;padding:6px 10px;font:600 11px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.35);text-transform:uppercase;letter-spacing:.04em}\n.cl-cmdpal-item{padding:10px 12px;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;border-radius:8px;cursor:pointer}\n.cl-cmdpal-item:hover{background:rgba(245,245,240,.04)}\n.cl-cmdpal-sel{background:rgba(185,243,107,.08);color:#B9F36B}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Search inputs need a label (visible or aria-label) and role=search on the wrapper. Announce result counts."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 25,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "chat-message-with-timestamp",
+      "slug": "chat-message-with-timestamp",
+      "name": "Chat Message with Timestamp",
+      "description": "A single chat message bubble with sender name and timestamp.",
+      "category": "chat",
+      "categoryName": "Chat & Messaging",
+      "subcategory": null,
+      "family": "chat",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "chat",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-chatts",
+      "source": {
+        "html": "<div class=\"cl-chatts\"><div class=\"cl-chatts-head\"><strong>Kristine</strong><time>2:34 PM</time></div><div class=\"cl-chatts-body\">Have you checked the new component batch?</div></div>",
+        "css": ".cl-chatts{max-width:360px}\n.cl-chatts-head{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}\n.cl-chatts-head strong{font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n.cl-chatts-head time{font:11px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.3)}\n.cl-chatts-body{padding:12px 16px;font:14px/1.5 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.06);border-radius:4px 14px 14px 14px}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": false,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Put new messages in a role=\"log\" region so screen readers hear them. Label the composer, and make Enter-to-send discoverable."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 26,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "chat-input-with-attachments",
+      "slug": "chat-input-with-attachments",
+      "name": "Chat Input with Attachments",
+      "description": "A chat input bar with attachment button, text field, and send button.",
+      "category": "chat",
+      "categoryName": "Chat & Messaging",
+      "subcategory": null,
+      "family": "input",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "chat",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-chatin",
+      "source": {
+        "html": "<div class=\"cl-chatin\"><button class=\"cl-chatin-att\" aria-label=\"Attach file\">&#128206;</button><input type=\"text\" class=\"cl-chatin-in\" placeholder=\"Type a message...\"><button class=\"cl-chatin-send\" aria-label=\"Send\">&#10148;</button></div>",
+        "css": ".cl-chatin{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#151719;border:1px solid rgba(245,245,240,.1);border-radius:14px;max-width:480px}\n.cl-chatin-att,.cl-chatin-send{padding:8px;font-size:16px;background:transparent;border:none;cursor:pointer}\n.cl-chatin-att{color:rgba(245,245,240,.4)}\n.cl-chatin-send{color:#B9F36B}\n.cl-chatin-in{flex:1;padding:6px 0;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:transparent;border:none;outline:none}\n.cl-chatin-in::placeholder{color:rgba(245,245,240,.3)}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Put new messages in a role=\"log\" region so screen readers hear them. Label the composer, and make Enter-to-send discoverable."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 27,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "compact-month-calendar-widget",
+      "slug": "compact-month-calendar-widget",
+      "name": "Compact Month Calendar Widget",
+      "description": "A compact calendar widget showing the current month with today highlighted.",
+      "category": "calendar",
+      "categoryName": "Calendar & Dates",
+      "subcategory": null,
+      "family": "calendar",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "calendar",
+        "medium",
+        "contained",
+        "hover"
+      ],
+      "complexity": "Medium",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-mincal",
+      "source": {
+        "html": "<div class=\"cl-mincal\"><div class=\"cl-mincal-hd\"><button class=\"cl-mincal-nav\" aria-label=\"Previous month\">&#8249;</button><span>December 2026</span><button class=\"cl-mincal-nav\" aria-label=\"Next month\">&#8250;</button></div><div class=\"cl-mincal-grid\"><span class=\"cl-mincal-dow\">Su</span><span class=\"cl-mincal-dow\">Mo</span><span class=\"cl-mincal-dow\">Tu</span><span class=\"cl-mincal-dow\">We</span><span class=\"cl-mincal-dow\">Th</span><span class=\"cl-mincal-dow\">Fr</span><span class=\"cl-mincal-dow\">Sa</span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span class=\"cl-mincal-today\">13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div></div>",
+        "css": ".cl-mincal{max-width:280px;padding:16px;background:#151719;border:1px solid rgba(245,245,240,.08);border-radius:14px}\n.cl-mincal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font:600 14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n.cl-mincal-nav{padding:4px 8px;font-size:18px;color:rgba(245,245,240,.5);background:transparent;border:none;cursor:pointer;border-radius:6px}\n.cl-mincal-nav:hover{background:rgba(245,245,240,.06)}\n.cl-mincal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}\n.cl-mincal-grid span{padding:6px 0;font:13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.7);border-radius:6px}\n.cl-mincal-dow{font-weight:600;font-size:11px;color:rgba(245,245,240,.3);text-transform:uppercase}\n.cl-mincal-today{background:#B9F36B;color:#151719;font-weight:700}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Date grids should be a role=\"grid\" or a table with arrow-key movement; every day button needs a full date label, and the selected day aria-pressed or aria-selected."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 28,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "event-chip-for-calendar",
+      "slug": "event-chip-for-calendar",
+      "name": "Event Chip for Calendar",
+      "description": "A colored chip showing a calendar event with time and title.",
+      "category": "calendar",
+      "categoryName": "Calendar & Dates",
+      "subcategory": null,
+      "family": "calendar",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "calendar",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-evchip",
+      "source": {
+        "html": "<div class=\"cl-evchip cl-evchip-lime\"><span class=\"cl-evchip-time\">10:00</span><span class=\"cl-evchip-title\">Design review</span></div>",
+        "css": ".cl-evchip{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:6px;font:13px/1 var(--font-ui,Inter,sans-serif)}\n.cl-evchip-lime{background:rgba(185,243,107,.12);color:#B9F36B;border-left:3px solid #B9F36B}\n.cl-evchip-violet{background:rgba(167,139,250,.12);color:#A78BFA;border-left:3px solid #A78BFA}\n.cl-evchip-time{font-weight:600;flex-shrink:0}\n.cl-evchip-title{color:#F5F5F0}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Date grids should be a role=\"grid\" or a table with arrow-key movement; every day button needs a full date label, and the selected day aria-pressed or aria-selected."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 29,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "team-role-badge-card",
+      "slug": "team-role-badge-card",
+      "name": "Team Role Badge Card",
+      "description": "A team member card with avatar, name, role, and a colored role badge.",
+      "category": "team",
+      "categoryName": "Team & About",
+      "subcategory": null,
+      "family": "card",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "team",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-tmrole",
+      "source": {
+        "html": "<div class=\"cl-tmrole\"><div class=\"cl-tmrole-av\" style=\"--cl-avltr-bg:#A78BFA\">K</div><div class=\"cl-tmrole-info\"><strong>Kristine Danan</strong><span class=\"cl-tmrole-badge\">Founder</span></div></div>",
+        "css": ".cl-tmrole{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#151719;border:1px solid rgba(245,245,240,.06);border-radius:12px;max-width:300px}\n.cl-tmrole-av{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--cl-avltr-bg,#A78BFA);font:600 16px/1 var(--font-ui,Inter,sans-serif);color:#151719;flex-shrink:0}\n.cl-tmrole-info{display:flex;flex-direction:column;gap:4px}\n.cl-tmrole-info strong{font:600 14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n.cl-tmrole-badge{display:inline-flex;padding:3px 8px;font:600 11px/1 var(--font-ui,Inter,sans-serif);color:#B9F36B;background:rgba(185,243,107,.1);border-radius:4px;text-transform:uppercase;width:fit-content}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Photos of people need alt text with their name. Social icon links need an aria-label like \"Maya on LinkedIn\"."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 30,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "gradient-fade-divider",
+      "slug": "gradient-fade-divider",
+      "name": "Gradient Fade Divider",
+      "description": "A horizontal divider that fades from transparent to the accent color and back.",
+      "category": "dividers",
+      "categoryName": "Dividers",
+      "subcategory": null,
+      "family": "dividers",
+      "designStyles": [
+        "gradient"
+      ],
+      "tags": [
+        "dividers",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-gdiv",
+      "source": {
+        "html": "<hr class=\"cl-gdiv\">",
+        "css": ".cl-gdiv{border:none;height:1px;background:linear-gradient(90deg,transparent,#B9F36B,transparent);margin:32px 0}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Decorative, use role=separator or aria-hidden."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 31,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "text-centered-section-divider",
+      "slug": "text-centered-section-divider",
+      "name": "Text-Centered Section Divider",
+      "description": "A divider with a centered label text, useful for separating form or content sections.",
+      "category": "dividers",
+      "categoryName": "Dividers",
+      "subcategory": null,
+      "family": "dividers",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "dividers",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-ldiv",
+      "source": {
+        "html": "<div class=\"cl-ldiv\"><span>or continue with</span></div>",
+        "css": ".cl-ldiv{display:flex;align-items:center;gap:12px;margin:24px 0}\n.cl-ldiv::before,.cl-ldiv::after{content:\"\";flex:1;height:1px;background:rgba(245,245,240,.1)}\n.cl-ldiv span{font:13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.35);white-space:nowrap}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": false,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Decorative, use role=separator or aria-hidden."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 32,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "welcome-hero-banner",
+      "slug": "welcome-hero-banner",
+      "name": "Welcome Hero Banner",
+      "description": "A full-width onboarding hero banner with greeting, subtitle, and a get-started button.",
+      "category": "onboarding",
+      "categoryName": "Onboarding",
+      "subcategory": null,
+      "family": "hero",
+      "designStyles": [
+        "gradient"
+      ],
+      "tags": [
+        "onboarding",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-welhero",
+      "source": {
+        "html": "<div class=\"cl-welhero\"><h1>Welcome to Codely</h1><p>Your creative development journey starts here.</p><button class=\"cl-welhero-btn\">Get started</button></div>",
+        "css": ".cl-welhero{text-align:center;padding:clamp(40px,8vw,80px) 24px;background:linear-gradient(180deg,rgba(185,243,107,.06),transparent);border-radius:20px}\n.cl-welhero h1{margin:0 0 10px;font:700 clamp(28px,5vw,48px)/1.1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n.cl-welhero p{margin:0 0 24px;font:clamp(16px,2vw,20px)/1.5 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.55)}\n.cl-welhero-btn{padding:14px 32px;font:600 15px/1 var(--font-ui,Inter,sans-serif);color:#151719;background:#B9F36B;border:none;border-radius:10px;cursor:pointer}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Tours must be skippable, keep focus inside the current step, and return focus to the page when closed."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 33,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "feature-checklist-onboarding",
+      "slug": "feature-checklist-onboarding",
+      "name": "Feature Checklist Onboarding",
+      "description": "A checklist for onboarding steps with completed and pending states.",
+      "category": "onboarding",
+      "categoryName": "Onboarding",
+      "subcategory": null,
+      "family": "onboarding",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "onboarding",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-onbchk",
+      "source": {
+        "html": "<div class=\"cl-onbchk\"><h3>Quick setup</h3><label class=\"cl-onbchk-row cl-onbchk-done\"><span class=\"cl-onbchk-box\">&#10003;</span>Create your account</label><label class=\"cl-onbchk-row cl-onbchk-done\"><span class=\"cl-onbchk-box\">&#10003;</span>Choose your plan</label><label class=\"cl-onbchk-row\"><span class=\"cl-onbchk-box\"></span>Import your first project</label></div>",
+        "css": ".cl-onbchk{max-width:360px;padding:20px;background:#151719;border:1px solid rgba(245,245,240,.06);border-radius:14px}\n.cl-onbchk h3{margin:0 0 14px;font:600 16px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n.cl-onbchk-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(245,245,240,.04);font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;cursor:pointer}\n.cl-onbchk-box{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;border:1px solid rgba(245,245,240,.15);font-size:12px;color:transparent;flex-shrink:0}\n.cl-onbchk-done .cl-onbchk-box{background:#B9F36B;border-color:#B9F36B;color:#151719}\n.cl-onbchk-done{color:rgba(245,245,240,.4)}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Tours must be skippable, keep focus inside the current step, and return focus to the page when closed."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 34,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "image-with-caption-overlay",
+      "slug": "image-with-caption-overlay",
+      "name": "Image with Caption Overlay",
+      "description": "An image card with a text caption overlaid at the bottom using a gradient scrim.",
+      "category": "images",
+      "categoryName": "Images",
+      "subcategory": null,
+      "family": "images",
+      "designStyles": [
+        "gradient"
+      ],
+      "tags": [
+        "images",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-imgcap",
+      "source": {
+        "html": "<div class=\"cl-imgcap\"><div class=\"cl-imgcap-ph\"></div><div class=\"cl-imgcap-scrim\"><p>Mountain landscape at sunset</p></div></div>",
+        "css": ".cl-imgcap{position:relative;width:100%;max-width:400px;aspect-ratio:3/2;border-radius:14px;overflow:hidden}\n.cl-imgcap-ph{width:100%;height:100%;background:linear-gradient(135deg,#2a2d32,#151719)}\n.cl-imgcap-scrim{position:absolute;bottom:0;left:0;right:0;padding:24px 16px 14px;background:linear-gradient(to top,rgba(21,23,25,.85),transparent)}\n.cl-imgcap-scrim p{margin:0;font:14px/1.3 var(--font-ui,Inter,sans-serif);color:#F5F5F0}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": false,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Requires alt text. Decorative images use alt=\"\"."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 35,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "before-after-image-slider",
+      "slug": "before-after-image-slider",
+      "name": "Before-After Image Slider",
+      "description": "A before/after comparison with a draggable divider line.",
+      "category": "images",
+      "categoryName": "Images",
+      "subcategory": null,
+      "family": "images",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "images",
+        "medium",
+        "contained"
+      ],
+      "complexity": "Medium",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-imba",
+      "source": {
+        "html": "<div class=\"cl-imba\"><div class=\"cl-imba-before\"><div class=\"cl-imba-ph\" style=\"background:linear-gradient(135deg,#2a2d32,#151719)\"></div><span class=\"cl-imba-lbl\">Before</span></div><div class=\"cl-imba-after\"><div class=\"cl-imba-ph\" style=\"background:linear-gradient(135deg,#B9F36B,#A78BFA)\"></div><span class=\"cl-imba-lbl\">After</span></div><div class=\"cl-imba-line\"></div></div>",
+        "css": ".cl-imba{position:relative;width:100%;max-width:480px;aspect-ratio:16/9;border-radius:14px;overflow:hidden}\n.cl-imba-before,.cl-imba-after{position:absolute;top:0;bottom:0;overflow:hidden}\n.cl-imba-before{left:0;right:50%;z-index:1}\n.cl-imba-after{left:0;right:0}\n.cl-imba-ph{width:480px;height:100%}\n.cl-imba-lbl{position:absolute;bottom:12px;padding:4px 10px;font:600 12px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(21,23,25,.6);border-radius:4px}\n.cl-imba-before .cl-imba-lbl{left:12px}\n.cl-imba-after .cl-imba-lbl{right:12px}\n.cl-imba-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#F5F5F0;z-index:2;cursor:ew-resize}\n.cl-imba-line::after{content:\"\";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:#F5F5F0;border:2px solid #151719}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Requires alt text. Decorative images use alt=\"\"."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 36,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "flip-card-countdown",
+      "slug": "flip-card-countdown",
+      "name": "Flip Card Countdown",
+      "description": "A countdown display with flip-card style digit boxes.",
+      "category": "countdown",
+      "categoryName": "Countdown Timers",
+      "subcategory": null,
+      "family": "card",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "countdown",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-flipcd",
+      "source": {
+        "html": "<div class=\"cl-flipcd\"><div class=\"cl-flipcd-unit\"><div class=\"cl-flipcd-num\">04</div><span>Days</span></div><div class=\"cl-flipcd-sep\">:</div><div class=\"cl-flipcd-unit\"><div class=\"cl-flipcd-num\">12</div><span>Hours</span></div><div class=\"cl-flipcd-sep\">:</div><div class=\"cl-flipcd-unit\"><div class=\"cl-flipcd-num\">38</div><span>Min</span></div></div>",
+        "css": ".cl-flipcd{display:flex;align-items:center;gap:8px}\n.cl-flipcd-unit{display:flex;flex-direction:column;align-items:center;gap:6px}\n.cl-flipcd-num{padding:14px 18px;font:700 32px/1 var(--font-mono,JetBrains Mono,monospace);color:#F5F5F0;background:#151719;border:1px solid rgba(245,245,240,.08);border-radius:10px;min-width:64px;text-align:center;position:relative;overflow:hidden}\n.cl-flipcd-num::after{content:\"\";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(245,245,240,.06)}\n.cl-flipcd-unit span{font:600 11px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.35);text-transform:uppercase;letter-spacing:.04em}\n.cl-flipcd-sep{font:700 28px/1 var(--font-mono,JetBrains Mono,monospace);color:rgba(245,245,240,.2);padding-bottom:20px}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": false,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Use aria-live for updates. Provide static fallback."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 37,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "comparison-stat-bar",
+      "slug": "comparison-stat-bar",
+      "name": "Comparison Stat Bar",
+      "description": "A horizontal bar comparing two values with labeled ends.",
+      "category": "stats",
+      "categoryName": "Counters & Stats",
+      "subcategory": null,
+      "family": "stats",
+      "designStyles": [
+        "gradient"
+      ],
+      "tags": [
+        "stats",
+        "easy",
+        "contained"
+      ],
+      "complexity": "Easy",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-cmpbar",
+      "source": {
+        "html": "<div class=\"cl-cmpbar\"><div class=\"cl-cmpbar-labels\"><span>Free tier</span><span>Pro tier</span></div><div class=\"cl-cmpbar-track\"><div class=\"cl-cmpbar-fill\" style=\"width:35%\"></div></div><div class=\"cl-cmpbar-vals\"><span>100</span><span>2,000+</span></div></div>",
+        "css": ".cl-cmpbar{max-width:400px}\n.cl-cmpbar-labels{display:flex;justify-content:space-between;margin-bottom:6px;font:600 12px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.5)}\n.cl-cmpbar-track{width:100%;height:8px;background:rgba(245,245,240,.06);border-radius:4px;overflow:hidden}\n.cl-cmpbar-fill{height:100%;background:linear-gradient(90deg,#B9F36B,#A78BFA);border-radius:4px}\n.cl-cmpbar-vals{display:flex;justify-content:space-between;margin-top:6px;font:700 14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": false,
+        "reducedMotionReviewed": false
+      },
+      "responsive": {
+        "mediaQueriesPresent": false,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Animated numbers must end on the real value in the HTML so screen readers and no-JS visitors see it."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 38,
+        "licenseStatus": "review-required"
+      }
+    },
+    {
+      "id": "metric-ring-gauge",
+      "slug": "metric-ring-gauge",
+      "name": "Metric Ring Gauge",
+      "description": "A circular gauge showing a percentage with a colored ring.",
+      "category": "stats",
+      "categoryName": "Counters & Stats",
+      "subcategory": null,
+      "family": "stats",
+      "designStyles": [
+        "unclassified"
+      ],
+      "tags": [
+        "stats",
+        "medium",
+        "contained",
+        "motion",
+        "responsive"
+      ],
+      "complexity": "Medium",
+      "frameworks": [
+        "html",
+        "css"
+      ],
+      "dependencies": [],
+      "selector": ".cl-mring",
+      "source": {
+        "html": "<div class=\"cl-mring\"><svg viewBox=\"0 0 100 100\" class=\"cl-mring-svg\"><circle cx=\"50\" cy=\"50\" r=\"42\" class=\"cl-mring-bg\"/><circle cx=\"50\" cy=\"50\" r=\"42\" class=\"cl-mring-fill\" stroke-dasharray=\"264\" stroke-dashoffset=\"66\"/></svg><div class=\"cl-mring-val\">75%</div></div>",
+        "css": ".cl-mring{position:relative;width:100px;height:100px;display:inline-flex;align-items:center;justify-content:center}\n.cl-mring-svg{width:100%;height:100%;transform:rotate(-90deg)}\n.cl-mring-bg{fill:none;stroke:rgba(245,245,240,.06);stroke-width:6}\n.cl-mring-fill{fill:none;stroke:#B9F36B;stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .6s ease}\n.cl-mring-val{position:absolute;font:700 22px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}\n@media(prefers-reduced-motion:reduce){.cl-mring-fill{transition:none}}\nhtml[data-motion=reduce] .cl-mring-fill{transition:none}",
+        "javascript": ""
+      },
+      "preview": {
+        "layout": "center",
+        "sandbox": "allow-scripts"
+      },
+      "customization": {
+        "accentColor": true,
+        "schemaStatus": "not-defined"
+      },
+      "animation": {
+        "present": true,
+        "reducedMotionReviewed": true
+      },
+      "responsive": {
+        "mediaQueriesPresent": true,
+        "status": "needs-review"
+      },
+      "darkMode": {
+        "status": "unspecified"
+      },
+      "accessibility": {
+        "status": "needs-review",
+        "categoryGuidance": "Animated numbers must end on the real value in the HTML so screen readers and no-JS visitors see it."
+      },
+      "quality": {
+        "responsiveReviewed": false,
+        "accessibilityReviewed": false,
+        "reducedMotionReviewed": false,
+        "visualReviewed": false,
+        "duplicateReviewed": false
+      },
+      "installation": {
+        "standalone": true,
+        "notes": [
+          "Paste the HTML and CSS into the target page."
+        ]
+      },
+      "relatedComponents": [],
+      "relatedPrompts": [],
+      "version": "1.0.0",
+      "status": "legacy-import",
+      "provenance": {
+        "sourceFile": "recipes-38.js",
+        "sourceIndex": 39,
         "licenseStatus": "review-required"
       }
     }
