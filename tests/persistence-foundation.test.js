@@ -7,6 +7,8 @@ const path = require('node:path');
 const { loadPersistenceConfig } = require('../server/persistence/config.js');
 const Contracts = require('../server/persistence/contracts.js');
 const { createPostgresProjectRepository, assertSchemaCompatibility } = require('../server/persistence/postgres.js');
+const { createLegacyJsonSources } = require('../server/persistence/legacy-json.js');
+const os = require('node:os');
 
 const owner = '11111111-1111-4111-8111-111111111111';
 const projectId = '22222222-2222-4222-8222-222222222222';
@@ -26,6 +28,18 @@ test('repository contracts reject incomplete providers', function () {
   assert.throws(function () { Contracts.requireUuid('../account'); }, function (error) { return error.code === 'invalid_identifier'; });
 });
 
+test('legacy JSON is an explicit compatibility and migration source', function () {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-legacy-'));
+  try {
+    const sources = createLegacyJsonSources(directory);
+    assert.equal(sources.kind, 'legacy-json');
+    assert.equal(sources.authoritativeForSharedMode, false);
+    assert.equal(sources.migrationSource, true);
+    assert.deepEqual(sources.projects.list(owner), []);
+    assert.throws(function () { createLegacyJsonSources('relative-data'); }, /absolute path/);
+  } finally { fs.rmSync(directory, { recursive: true, force: true }); }
+});
+
 test('PostgreSQL project save uses transaction, ownership and compare-and-swap revision', async function () {
   const calls = [], stored = { id: projectId, owner_id: owner, revision: 3, archived: false, document: project('Before'), brain: {}, created_at: new Date('2026-01-01T00:00:00Z'), updated_at: new Date('2026-01-02T00:00:00Z') };
   const client = {
@@ -41,6 +55,7 @@ test('PostgreSQL project save uses transaction, ownership and compare-and-swap r
   const saved = await createPostgresProjectRepository(pool).save(owner, projectId, 3, project('After'), 'Cross-device save');
   assert.equal(saved.revision, 4); assert.equal(saved.project.name, 'After');
   assert.ok(calls.some(function (call) { return call.sql === 'BEGIN'; }));
+  assert.ok(calls.some(function (call) { return /set_config/.test(call.sql) && call.values[0] === owner; }));
   assert.ok(calls.some(function (call) { return /FOR UPDATE/.test(call.sql); }));
   assert.ok(calls.some(function (call) { return /revision=revision\+1/.test(call.sql) && call.values[3] === 3; }));
   assert.ok(calls.some(function (call) { return call.sql === 'COMMIT'; }));
@@ -59,7 +74,7 @@ test('schema compatibility rejects older and newer databases', async function ()
 
 test('foundation migration defines required durable data and isolation controls', function () {
   const sql = fs.readFileSync(path.join(__dirname, '..', 'migrations', 'postgres', '001_codely_foundation.sql'), 'utf8');
-  ['codely_accounts', 'codely_sessions', 'codely_auth_throttle', 'codely_projects', 'codely_project_revisions', 'codely_favorites', 'codely_collections', 'codely_brand_profiles', 'codely_assets', 'codely_ai_usage_ledger', 'codely_idempotency', 'ENABLE ROW LEVEL SECURITY'].forEach(function (term) { assert.match(sql, new RegExp(term)); });
+  ['codely_accounts', 'codely_sessions', 'codely_auth_throttle', 'codely_projects', 'codely_project_revisions', 'codely_favorites', 'codely_collections', 'codely_brand_profiles', 'codely_assets', 'codely_ai_usage_ledger', 'codely_idempotency', 'ENABLE ROW LEVEL SECURITY', 'codely_project_revisions_owner', 'codely_collection_items_owner', 'codely_ai_usage_owner'].forEach(function (term) { assert.match(sql, new RegExp(term)); });
   assert.match(sql, /PRIMARY KEY \(project_id, revision\)/);
   assert.match(sql, /UNIQUE \(account_id, request_id\)/);
   assert.doesNotMatch(sql, /password\s*=|service[_-]?role/i);

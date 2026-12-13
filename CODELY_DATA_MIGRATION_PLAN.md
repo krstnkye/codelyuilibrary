@@ -3,6 +3,12 @@
 Date: 2026-12-12
 Status: design and dry-run plan only; migration is not authorized
 
+## Milestone 3.6B implementation boundary
+
+The PostgreSQL v1 target schema now exists at `migrations/postgres/001_codely_foundation.sql`, with provider-independent contracts in `server/persistence/`. It has not been run against PostgreSQL and is not connected to the founder-facing server. No source records were read, copied or modified during this implementation.
+
+Before any dry-run, the founder must privately confirm the canonical account store and the intended account by masked email plus stable UUID. Administrator status, display name and synthetic testing accounts are insufficient evidence. The confirmation record stays outside Git and contains no hash or token.
+
 ## Safety principles
 
 - Never request, reveal or export plaintext passwords.
@@ -75,3 +81,14 @@ Before cutover, preserve the encrypted source backup and target snapshot. If val
 - Synthetic users and agent fixtures are absent.
 
 Founder approval is required after the dry-run report and again immediately before any real import or cutover.
+
+## Tooling still required before a dry-run
+
+- Read-only JSON/browser export parsers with fail-closed schema reports.
+- An encrypted backup destination chosen by the founder.
+- A migration ledger keyed by source checksum and migration ID.
+- A staging importer that preserves UUIDs and scrypt strings inside one transaction.
+- Count, ownership, revision and referential-integrity reconciliation reports.
+- A separately tested rollback and isolated restore command.
+
+None of these should accept the real founder data until code review, isolated synthetic tests and explicit approval are complete.

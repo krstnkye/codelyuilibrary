@@ -64,3 +64,12 @@ Updated: 2026-12-11
 Account-sync extension: a valid create/save response followed by failed final account confirmation rejects normally and adds `remoteWriteConfirmed: true`. The caller preserves its local draft and existing confirmed link, discloses the accepted remote write, and requires reauthentication; it never exposes the discarded project payload across accounts.
 
 Final consolidation authority: Agent 03 must follow `CODELY_HANDOFF_TO_AGENT03.md`, preserve the newer bounded/cancellation/persistence/export behavior, and pass `CODELY_AGENT01_VALIDATION_REPORT.md` gates before representing the master backend as validated.
+
+## Milestone 3.6B persistence boundary
+
+- `server/persistence/contracts.js` defines the shared repository vocabulary and stable error codes.
+- `CODELY_PROJECT_CORE_CONTRACT.md` freezes project summaries, sync states and conflict behavior for Agent 02.
+- PostgreSQL mode requires explicit configuration and never falls back to JSON when unavailable.
+- The existing routes and JSON stores remain authoritative in the founder application until live PostgreSQL, two-instance, isolation, migration and recovery acceptance pass.
+- Agent 02 must not label browser saves as account-synced and must preserve drafts for every documented error state.
+- Agent 03 owns independent PostgreSQL/account-isolation, stale-write, restart, backup/restore and cross-instance acceptance once an isolated runtime is approved.

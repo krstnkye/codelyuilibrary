@@ -169,24 +169,36 @@ CREATE INDEX IF NOT EXISTS codely_idempotency_expiry ON codely_idempotency(expir
 -- Tenant ownership is always included in application queries. Optional provider-managed RLS can
 -- additionally set `codely.account_id` per transaction and enable the policies below.
 ALTER TABLE codely_projects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE codely_project_revisions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE codely_account_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE codely_favorites ENABLE ROW LEVEL SECURITY;
 ALTER TABLE codely_collections ENABLE ROW LEVEL SECURITY;
+ALTER TABLE codely_collection_items ENABLE ROW LEVEL SECURITY;
 ALTER TABLE codely_brand_profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE codely_assets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE codely_ai_usage_ledger ENABLE ROW LEVEL SECURITY;
+ALTER TABLE codely_idempotency ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS codely_projects_owner ON codely_projects;
 CREATE POLICY codely_projects_owner ON codely_projects USING (owner_id = nullif(current_setting('codely.account_id', true), '')::uuid) WITH CHECK (owner_id = nullif(current_setting('codely.account_id', true), '')::uuid);
+DROP POLICY IF EXISTS codely_project_revisions_owner ON codely_project_revisions;
+CREATE POLICY codely_project_revisions_owner ON codely_project_revisions USING (EXISTS (SELECT 1 FROM codely_projects p WHERE p.id = project_id AND p.owner_id = nullif(current_setting('codely.account_id', true), '')::uuid)) WITH CHECK (created_by = nullif(current_setting('codely.account_id', true), '')::uuid AND EXISTS (SELECT 1 FROM codely_projects p WHERE p.id = project_id AND p.owner_id = nullif(current_setting('codely.account_id', true), '')::uuid));
 DROP POLICY IF EXISTS codely_settings_owner ON codely_account_settings;
 CREATE POLICY codely_settings_owner ON codely_account_settings USING (account_id = nullif(current_setting('codely.account_id', true), '')::uuid) WITH CHECK (account_id = nullif(current_setting('codely.account_id', true), '')::uuid);
 DROP POLICY IF EXISTS codely_favorites_owner ON codely_favorites;
 CREATE POLICY codely_favorites_owner ON codely_favorites USING (account_id = nullif(current_setting('codely.account_id', true), '')::uuid) WITH CHECK (account_id = nullif(current_setting('codely.account_id', true), '')::uuid);
 DROP POLICY IF EXISTS codely_collections_owner ON codely_collections;
 CREATE POLICY codely_collections_owner ON codely_collections USING (account_id = nullif(current_setting('codely.account_id', true), '')::uuid) WITH CHECK (account_id = nullif(current_setting('codely.account_id', true), '')::uuid);
+DROP POLICY IF EXISTS codely_collection_items_owner ON codely_collection_items;
+CREATE POLICY codely_collection_items_owner ON codely_collection_items USING (EXISTS (SELECT 1 FROM codely_collections c WHERE c.id = collection_id AND c.account_id = nullif(current_setting('codely.account_id', true), '')::uuid)) WITH CHECK (EXISTS (SELECT 1 FROM codely_collections c WHERE c.id = collection_id AND c.account_id = nullif(current_setting('codely.account_id', true), '')::uuid));
 DROP POLICY IF EXISTS codely_brands_owner ON codely_brand_profiles;
 CREATE POLICY codely_brands_owner ON codely_brand_profiles USING (account_id = nullif(current_setting('codely.account_id', true), '')::uuid) WITH CHECK (account_id = nullif(current_setting('codely.account_id', true), '')::uuid);
 DROP POLICY IF EXISTS codely_assets_owner ON codely_assets;
 CREATE POLICY codely_assets_owner ON codely_assets USING (account_id = nullif(current_setting('codely.account_id', true), '')::uuid) WITH CHECK (account_id = nullif(current_setting('codely.account_id', true), '')::uuid);
+DROP POLICY IF EXISTS codely_ai_usage_owner ON codely_ai_usage_ledger;
+CREATE POLICY codely_ai_usage_owner ON codely_ai_usage_ledger USING (account_id = nullif(current_setting('codely.account_id', true), '')::uuid) WITH CHECK (account_id = nullif(current_setting('codely.account_id', true), '')::uuid);
+DROP POLICY IF EXISTS codely_idempotency_owner ON codely_idempotency;
+CREATE POLICY codely_idempotency_owner ON codely_idempotency USING (account_id = nullif(current_setting('codely.account_id', true), '')::uuid) WITH CHECK (account_id = nullif(current_setting('codely.account_id', true), '')::uuid);
 
 INSERT INTO codely_schema_migrations(version, name, checksum)
 VALUES (1, 'codely_foundation', 'managed-by-repository-manifest')

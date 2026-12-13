@@ -8,6 +8,21 @@ function rows(result) { return result && Array.isArray(result.rows) ? result.row
 function row(result) { return rows(result)[0] || null; }
 function copy(value) { return JSON.parse(JSON.stringify(value)); }
 
+async function withOwner(pool, ownerId, work) {
+  requireUuid(ownerId, 'ownerId');
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query("SELECT set_config('codely.account_id', $1, true)", [ownerId]);
+    const result = await work(client);
+    await client.query('COMMIT');
+    return result;
+  } catch (error) {
+    try { await client.query('ROLLBACK'); } catch (ignore) {}
+    throw error;
+  } finally { client.release(); }
+}
+
 function projectView(record) {
   if (!record) return null;
   const brain = ProjectBrain.normalize(record.brain || {});
@@ -27,31 +42,30 @@ function createPostgresProjectRepository(pool) {
   if (!pool || typeof pool.query !== 'function' || typeof pool.connect !== 'function') throw unavailable('A PostgreSQL pool is required.');
   return {
     create: async function (ownerId, document, options) {
-      requireUuid(ownerId, 'ownerId');
       const normalized = Project.normalize(document), brain = ProjectBrain.empty();
-      const result = await pool.query(
-        'INSERT INTO codely_projects (owner_id, document, brain) VALUES ($1, $2::jsonb, $3::jsonb) RETURNING *',
-        [ownerId, JSON.stringify(normalized), JSON.stringify(brain)]
-      );
-      return projectView(row(result));
+      return withOwner(pool, ownerId, async function (client) {
+        const result = await client.query('INSERT INTO codely_projects (owner_id, document, brain) VALUES ($1, $2::jsonb, $3::jsonb) RETURNING *', [ownerId, JSON.stringify(normalized), JSON.stringify(brain)]);
+        return projectView(row(result));
+      });
     },
     list: async function (ownerId, includeArchived) {
-      requireUuid(ownerId, 'ownerId');
-      const result = await pool.query(
-        'SELECT * FROM codely_projects WHERE owner_id = $1 AND ($2::boolean OR archived = false) ORDER BY updated_at DESC',
-        [ownerId, !!includeArchived]
-      );
-      return rows(result).map(projectView);
+      return withOwner(pool, ownerId, async function (client) {
+        const result = await client.query('SELECT * FROM codely_projects WHERE owner_id = $1 AND ($2::boolean OR archived = false) ORDER BY updated_at DESC', [ownerId, !!includeArchived]);
+        return rows(result).map(projectView);
+      });
     },
     get: async function (ownerId, projectId) {
-      requireUuid(ownerId, 'ownerId'); requireUuid(projectId, 'projectId');
-      return projectView(row(await pool.query('SELECT * FROM codely_projects WHERE id = $1 AND owner_id = $2', [projectId, ownerId])));
+      requireUuid(projectId, 'projectId');
+      return withOwner(pool, ownerId, async function (client) {
+        return projectView(row(await client.query('SELECT * FROM codely_projects WHERE id = $1 AND owner_id = $2', [projectId, ownerId])));
+      });
     },
     save: async function (ownerId, projectId, baseRevision, document, label) {
       requireUuid(ownerId, 'ownerId'); requireUuid(projectId, 'projectId'); requireRevision(baseRevision, 'baseRevision');
       const normalized = Project.normalize(document), client = await pool.connect();
       try {
         await client.query('BEGIN');
+        await client.query("SELECT set_config('codely.account_id', $1, true)", [ownerId]);
         const locked = row(await client.query('SELECT * FROM codely_projects WHERE id = $1 AND owner_id = $2 FOR UPDATE', [projectId, ownerId]));
         if (!locked) { await client.query('ROLLBACK'); return null; }
         if (Number(locked.revision) !== baseRevision) { await client.query('ROLLBACK'); throw revisionConflict(Number(locked.revision)); }
@@ -73,13 +87,15 @@ function createPostgresProjectRepository(pool) {
       } finally { client.release(); }
     },
     history: async function (ownerId, projectId) {
-      requireUuid(ownerId, 'ownerId'); requireUuid(projectId, 'projectId');
-      const current = row(await pool.query('SELECT revision, updated_at FROM codely_projects WHERE id=$1 AND owner_id=$2', [projectId, ownerId]));
-      if (!current) return null;
-      const result = await pool.query('SELECT revision, created_at, label FROM codely_project_revisions WHERE project_id=$1 ORDER BY revision DESC', [projectId]);
-      return [{ revision: Number(current.revision), at: new Date(current.updated_at).toISOString(), label: 'Current' }].concat(rows(result).map(function (item) {
-        return { revision: Number(item.revision), at: new Date(item.created_at).toISOString(), label: item.label };
-      }));
+      requireUuid(projectId, 'projectId');
+      return withOwner(pool, ownerId, async function (client) {
+        const current = row(await client.query('SELECT revision, updated_at FROM codely_projects WHERE id=$1 AND owner_id=$2', [projectId, ownerId]));
+        if (!current) return null;
+        const result = await client.query('SELECT revision, created_at, label FROM codely_project_revisions WHERE project_id=$1 ORDER BY revision DESC', [projectId]);
+        return [{ revision: Number(current.revision), at: new Date(current.updated_at).toISOString(), label: 'Current' }].concat(rows(result).map(function (item) {
+          return { revision: Number(item.revision), at: new Date(item.created_at).toISOString(), label: item.label };
+        }));
+      });
     }
   };
 }
@@ -95,4 +111,4 @@ async function assertSchemaCompatibility(pool, expectedVersion) {
   return actual;
 }
 
-module.exports = { createPostgresProjectRepository, assertSchemaCompatibility, projectView };
+module.exports = { createPostgresProjectRepository, assertSchemaCompatibility, projectView, withOwner };
