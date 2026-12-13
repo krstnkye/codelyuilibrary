@@ -1,0 +1,42 @@
+# Codely isolated PostgreSQL QA
+
+This is a QA-only harness. It does not modify production code, founder data, authoritative branches, or deployment infrastructure.
+
+## Requirements
+
+- Node.js 20+
+- Docker Engine and Compose
+- Repository dependency `pg` installed with `npm ci`
+
+## One-command acceptance
+
+From the repository root:
+
+```text
+npm ci --ignore-scripts
+bash qa/postgres/run-acceptance.sh
+```
+
+The script starts disposable PostgreSQL 16, applies migration `001_codely_foundation.sql`, creates the synthetic non-owner role, seeds two synthetic accounts, runs live tests, performs a backup/restore drill, and removes the container and volume on exit.
+
+## Manual execution
+
+```text
+docker compose -f qa/postgres/docker-compose.yml up -d --wait
+docker compose -f qa/postgres/docker-compose.yml exec -T db psql -U codely_app -d codely_test < migrations/postgres/001_codely_foundation.sql
+docker compose -f qa/postgres/docker-compose.yml exec -T db psql -U codely_app -d codely_test < qa/postgres/fixtures/prepare-runtime.sql
+docker compose -f qa/postgres/docker-compose.yml exec -T db psql -U codely_app -d codely_test < qa/postgres/fixtures/synthetic.sql
+DATABASE_ADMIN_URL=postgres://codely_app:qa-admin-pass@127.0.0.1:55432/codely_test \
+DATABASE_URL=postgres://codely_app:qa-admin-pass@127.0.0.1:55432/codely_test \
+DATABASE_RUNTIME_URL=postgres://codely_runtime:qa-runtime-pass@127.0.0.1:55432/codely_test \
+POSTGRES_ACCEPTANCE_REQUIRED=1 \
+node --test qa/postgres/postgres.acceptance.test.js qa/postgres/missing-functionality.test.js
+bash qa/postgres/backup-restore.sh
+docker compose -f qa/postgres/docker-compose.yml down -v
+```
+
+Without `POSTGRES_ACCEPTANCE_REQUIRED=1`, missing database URLs produce explicit skipped tests, never false passes. With it set, missing configuration fails the run.
+
+## Agent 01 integration
+
+Cherry-pick this QA contribution branch or copy only `qa/postgres/` into the target integration branch. Do not cherry-pick production implementation from this QA branch. Keep the TODO suite visible until each missing capability is implemented and independently accepted.

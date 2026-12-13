@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: codely_app
+      POSTGRES_PASSWORD: qa-admin-pass
+      POSTGRES_DB: codely_test
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codely_app -d codely_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
