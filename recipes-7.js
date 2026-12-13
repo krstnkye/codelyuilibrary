@@ -125,10 +125,14 @@ css:`.cl-cfol-area{min-height:360px;display:grid;place-content:center;gap:14px;t
 .cl-cfol.dot{width:8px;height:8px;background:#B9F36B}
 .cl-cfol.ring{width:36px;height:36px;border:1.5px solid rgba(185,243,107,.6);transition:width .2s,height .2s,background .2s}
 .cl-cfol.ring.big{width:64px;height:64px;background:rgba(185,243,107,.12)}
-@media (hover:none){.cl-cfol{display:none}}`,
+@media (hover:none){.cl-cfol{display:none}}
+@media (prefers-reduced-motion:reduce){.cl-cfol.ring{transition:none}}`,
 js:`(function(){var d=document.querySelector('.cl-cfol.dot'),r=document.querySelector('.cl-cfol.ring');if(!d)return;var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
-addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;d.style.left=mx+'px';d.style.top=my+'px'});
-(function loop(){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(loop)})();
+var calm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null,raf=0;
+function place(){r.style.left=rx+'px';r.style.top=ry+'px'}
+function loop(){raf=0;rx+=(mx-rx)*.15;ry+=(my-ry)*.15;place();if(Math.abs(mx-rx)>.5||Math.abs(my-ry)>.5)raf=requestAnimationFrame(loop)}
+addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;d.style.left=mx+'px';d.style.top=my+'px';if(calm&&calm.matches){rx=mx;ry=my;place();return}if(!raf)raf=requestAnimationFrame(loop)});
+place();
 document.querySelectorAll('a,button').forEach(function(el){el.addEventListener('mouseenter',function(){r.classList.add('big')});el.addEventListener('mouseleave',function(){r.classList.remove('big')})})})();`});
 
 R({c:'cursor',n:'Sparkle Trail Cursor',d:'Little sparkles spawn behind the mouse and fade away.',l:'Medium',s:'.cl-spk',p:'full',
@@ -224,7 +228,8 @@ css:`.cl-setl{width:380px;max-width:100%;border-radius:16px;background:#22272B;b
 .cl-setl i{position:relative;flex:none;width:44px;height:24px;border-radius:999px;background:#343A3F;transition:.25s}
 .cl-setl i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.25s}
 .cl-setl input:checked+i{background:#B9F36B}.cl-setl input:checked+i::after{transform:translateX(20px)}
-.cl-setl input:focus-visible+i{outline:2px solid #A78BFA;outline-offset:2px}`});
+.cl-setl input:focus-visible+i{outline:2px solid #A78BFA;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.cl-setl i,.cl-setl i::after{transition:none}}`});
 
 R({c:'toggles',n:'Animated Checkbox',d:'Custom checkbox where the tick draws itself in when checked.',l:'Easy',s:'.cl-achk',
 h:`<div class="cl-achk-w"><label class="cl-achk"><input type="checkbox" checked><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6"/><path d="M6 12.5l4 4 8-9"/></svg>I agree to the terms</label><label class="cl-achk"><input type="checkbox"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6"/><path d="M6 12.5l4 4 8-9"/></svg>Send me updates</label></div>`,

@@ -18,7 +18,9 @@ css:`.cl-pulse{display:inline-block;padding:14px 28px;background:#B9F36B;color:#
 R({c:'buttons',n:'Neon Glow Button',d:'A soft neon glow that intensifies on hover. Great on dark sections.',l:'Easy',s:'.cl-glow',
 h:`<a href="#" class="cl-glow">Join Now</a>`,
 css:`.cl-glow{display:inline-block;padding:14px 32px;background:#B9F36B;color:#151719;font-weight:700;border-radius:999px;text-decoration:none;box-shadow:0 0 12px rgba(185,243,107,.45);transition:box-shadow .3s,transform .3s}
-.cl-glow:hover{box-shadow:0 0 28px rgba(185,243,107,.85),0 0 60px rgba(185,243,107,.35);transform:translateY(-2px)}`});
+.cl-glow:hover{box-shadow:0 0 28px rgba(185,243,107,.85),0 0 60px rgba(185,243,107,.35);transform:translateY(-2px)}
+.cl-glow:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.cl-glow{transition:box-shadow .15s}.cl-glow:hover{transform:none}}`});
 
 R({c:'buttons',n:'Shine Sweep Button',d:'A light streak sweeps across the button every few seconds to catch the eye.',l:'Easy',s:'.cl-shine',
 h:`<a href="#" class="cl-shine">Buy Now &ndash; $47</a>`,
@@ -69,8 +71,12 @@ css:`.cl-radar{position:relative;display:inline-block;padding:14px 30px;backgrou
 
 R({c:'buttons',n:'Magnetic Button',d:'The button leans toward the cursor as it approaches. Desktop only, safe on mobile.',l:'Advanced',s:'.cl-magnet',
 h:`<a href="#" class="cl-magnet">Book a Call</a>`,
-css:`.cl-magnet{display:inline-block;padding:16px 34px;background:#B9F36B;color:#151719;font-weight:700;border-radius:999px;text-decoration:none;transition:transform .2s ease-out}`,
-js:`document.querySelectorAll('.cl-magnet').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;b.style.transform='translate('+x*.25+'px,'+y*.35+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});`});
+css:`.cl-magnet{display:inline-block;padding:16px 34px;background:#B9F36B;color:#151719;font-weight:700;border-radius:999px;text-decoration:none;transition:transform .2s ease-out,box-shadow .2s}
+.cl-magnet:hover{box-shadow:0 0 0 3px rgba(185,243,107,.35)}
+.cl-magnet:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.cl-magnet{transition:box-shadow .15s;transform:none!important}}`,
+js:`var calm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+document.querySelectorAll('.cl-magnet').forEach(function(b){b.addEventListener('mousemove',function(e){if(calm&&calm.matches)return;var r=b.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;b.style.transform='translate('+x*.25+'px,'+y*.35+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});`});
 
 R({c:'buttons',n:'Loading State Button',d:'Shows a spinner and "Processing..." on click so visitors do not double-submit.',l:'Medium',s:'.cl-loadbtn',
 h:`<button class="cl-loadbtn"><span class="cl-loadbtn-label">Complete Order</span></button>`,
@@ -85,7 +91,8 @@ R({c:'images',n:'Hover Zoom Frame',d:'Image zooms slightly inside a rounded fram
 h:`<div class="cl-zoom"><img src="{{IMG}}" alt="Product"></div>`,
 css:`.cl-zoom{width:280px;max-width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:16px}
 .cl-zoom img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.cl-zoom:hover img{transform:scale(1.08)}`});
+.cl-zoom:hover img{transform:scale(1.08)}
+@media (prefers-reduced-motion:reduce){.cl-zoom img{transition:filter .15s}.cl-zoom:hover img{transform:none;filter:brightness(1.08)}}`});
 
 R({c:'images',n:'3D Tilt Image',d:'The image tilts toward the cursor for a premium product-showcase feel.',l:'Advanced',s:'.cl-tilt',
 h:`<div class="cl-tilt"><img src="{{IMG}}" alt="Product"></div>`,
@@ -96,8 +103,10 @@ js:`document.querySelectorAll('.cl-tilt').forEach(function(w){var i=w.querySelec
 R({c:'images',n:'Clip Reveal on Scroll',d:'Image wipes into view from left to right when scrolled into the viewport.',l:'Medium',s:'.cl-clipreveal',
 h:`<img class="cl-clipreveal" src="{{IMG}}" alt="Showcase">`,
 css:`.cl-clipreveal{width:300px;max-width:100%;border-radius:14px;clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
-.cl-clipreveal.is-visible{clip-path:inset(0 0 0 0)}`,
-js:`var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.2});document.querySelectorAll('.cl-clipreveal').forEach(function(el){io.observe(el)});`});
+.cl-clipreveal.is-visible{clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.cl-clipreveal{clip-path:none;transition:none}}`,
+js:`function show(){document.querySelectorAll('.cl-clipreveal').forEach(function(el){el.classList.add('is-visible')})}
+if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window)){show()}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.2});document.querySelectorAll('.cl-clipreveal').forEach(function(el){io.observe(el)})}`});
 
 R({c:'images',n:'Glow Frame Image',d:'Neon outline glow around a product photo or headshot.',l:'Easy',s:'.cl-glowframe',
 h:`<img class="cl-glowframe" src="{{IMG}}" alt="Product">`,
