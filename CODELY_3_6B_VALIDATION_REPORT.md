@@ -8,6 +8,16 @@
 - Focused persistence suite: 9/9 passed, including strict driver selection, bounded TLS pool configuration, redacted outage handling, readiness/schema checks and project compare-and-swap behavior.
 - Live PostgreSQL, two-instance, backup/restore and outage acceptance: blocked in this environment because `docker`, `podman` and `psql` are unavailable. Prior Agent 03 evidence is preserved but is not presented as a fresh execution.
 
+## Durable authentication repository checkpoint
+
+- `npm test`: 149/149 passed.
+- Focused persistence/authentication: 13/13 passed.
+- `npm run lint`: passed, 324 files and 809 recipes.
+- `npm run check`: passed at 809 components, 57 chunks, 300 reduced-motion recipes and 953 Knowledge resources with zero production errors/warnings.
+- Agent 03 contracts/HTTP: 29/29 passed.
+- Verified by deterministic repository tests: pending account creation without a password, scrypt compatibility, UUID/session-version preservation, hashed-session creation/revocation, invalid raw-token rejection, transactional exponential lockout, schema-v2 guard and repeatable additive migration shape.
+- Not yet verified: real PostgreSQL syntax/execution for migration 002, durable sign-in after application wiring, multi-instance login, restart, grants/RLS or outage behavior.
+
 ## Environment
 
 - Windows local development
