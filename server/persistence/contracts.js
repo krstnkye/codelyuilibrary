@@ -1,7 +1,7 @@
 'use strict';
 
 const DRIVERS = Object.freeze({ JSON: 'json', POSTGRES: 'postgres' });
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 function persistenceError(message, code, status, details) {
   const error = new Error(message);
@@ -45,6 +45,7 @@ function assertRepository(name, repository, methods) {
 const REQUIRED = Object.freeze({
   accounts: ['findById', 'findByEmail', 'create', 'update'],
   sessions: ['create', 'findByTokenHash', 'touch', 'revoke', 'revokeForAccount'],
+  authThrottle: ['get', 'recordFailure', 'clear'],
   projects: ['create', 'list', 'get', 'save', 'history'],
   personalization: ['getSettings', 'saveSettings', 'listFavorites', 'replaceFavorites', 'listCollections', 'saveCollection'],
   brands: ['list', 'get', 'save'],

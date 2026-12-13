@@ -1,6 +1,6 @@
-# Codely PostgreSQL schema v1
+# Codely PostgreSQL schema v2
 
-**Migration:** `migrations/postgres/001_codely_foundation.sql`
+**Migrations:** `migrations/postgres/001_codely_foundation.sql`, `migrations/postgres/002_auth_compatibility.sql`
 **Execution status:** structurally tested only; not executed against PostgreSQL in this environment.
 
 ## Tables
@@ -32,6 +32,8 @@ Private owner-scoped tables include owner indexes and RLS policies using a trans
 ## Password and session compatibility
 
 `password_hash` preserves the existing `scrypt$N$r$p$salt$key` value without conversion. Plaintext passwords are never migrated. Session tokens are newly issued; only SHA-256 token hashes are stored. Existing process-local sessions are deliberately not migrated.
+
+Schema v2 permits a null password hash for pending access requests and preserves payment confirmation, approval attribution and temporary-password expiry. The account repository retains existing UUIDs and scrypt strings. The session repository persists only SHA-256 token/CSRF hashes with expiry, revocation and `session_version`; the throttle repository stores only opaque SHA-256 scopes and updates lock state transactionally.
 
 ## Planned follow-up migrations
 

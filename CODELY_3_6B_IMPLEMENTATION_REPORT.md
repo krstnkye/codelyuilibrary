@@ -3,6 +3,8 @@
 ## Implemented
 
 - Pinned `pg` runtime dependency plus a bounded pool factory with strict PostgreSQL-only configuration, certificate-verifying TLS, connection/idle/statement timeouts, safe pool-error reporting, schema readiness verification and graceful close.
+- PostgreSQL account repository preserving existing UUIDs, normalized email, nullable pending hashes, compatible scrypt strings, roles, access dates and `sessionVersion` revocation.
+- Durable hashed-session repository and transactional opaque-scope authentication throttling; raw tokens, emails and passwords are not persisted by these adapters.
 - Provider-independent repository method contracts for accounts, sessions, projects, personalization, brands, asset metadata, usage and idempotency.
 - Explicit `json` or `postgres` configuration. PostgreSQL mode requires `DATABASE_URL` and cannot silently fall back.
 - Test-database opt-in guard and environment/schema-version validation.
@@ -12,10 +14,10 @@
 
 ## Deliberately not integrated
 
-The founder application still uses the validated JSON stores. Account/session/personalization/brand/asset/usage PostgreSQL repositories are contracts and schema only. PostgreSQL is not installed locally, so the migration, grants, RLS, multi-instance behavior, backup and restore are unvalidated.
+The founder application still uses the validated JSON stores. The PostgreSQL account/session/throttle adapters exist but are not wired into `server/auth.js`; personalization/brand/asset/usage repositories remain contracts and schema only. PostgreSQL is not installed locally, so the migrations, grants, RLS, multi-instance behavior, backup and restore are unvalidated.
 
 No real account, project, asset or browser record was modified. No cloud service was provisioned and no site was deployed.
 
 ## Current completion branch
 
-`codex/milestone-3-6b-postgres-completion` starts from unified founder master `2616802`. Focused pool/foundation tests pass 9/9 and lint passes. Live execution remains blocked on an authorized disposable PostgreSQL runtime; `docker`, `podman` and `psql` are unavailable on the current machine. Account/session/usage/idempotency and personalization repositories are the next implementation checkpoints.
+`codex/milestone-3-6b-postgres-completion` starts from unified founder master `2616802`. Focused persistence/authentication tests pass 13/13 and lint passes. Live execution remains blocked on an authorized disposable PostgreSQL runtime; `docker`, `podman` and `psql` are unavailable on the current machine. Application wiring, durable usage/idempotency and personalization repositories are the next implementation checkpoints.

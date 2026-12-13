@@ -20,7 +20,7 @@ test('shared persistence never silently falls back without PostgreSQL configurat
   assert.throws(function () { loadPersistenceConfig({ CODELY_PERSISTENCE_DRIVER: 'postgres' }); }, function (error) { return error.code === 'database_url_required' && error.status === 503; });
   assert.throws(function () { loadPersistenceConfig({ CODELY_PERSISTENCE_DRIVER: 'postgres', DATABASE_URL: 'postgres://synthetic', CODELY_ENVIRONMENT: 'test' }); }, function (error) { return error.code === 'test_database_not_authorized'; });
   const config = loadPersistenceConfig({ CODELY_PERSISTENCE_DRIVER: 'postgres', DATABASE_URL: 'postgres://synthetic', CODELY_ENVIRONMENT: 'test', CODELY_ALLOW_TEST_DATABASE: 'true', CODELY_DATABASE_SSL: 'false' });
-  assert.equal(config.shared, true); assert.equal(config.ssl, false); assert.equal(config.expectedSchemaVersion, 1);
+  assert.equal(config.shared, true); assert.equal(config.ssl, false); assert.equal(config.expectedSchemaVersion, 2);
 });
 
 test('PostgreSQL pool is bounded, TLS-verifying and never logs credentials', async function () {
@@ -38,8 +38,8 @@ test('PostgreSQL pool is bounded, TLS-verifying and never logs credentials', asy
 
 test('PostgreSQL readiness is explicit and fails closed', async function () {
   const queries = [];
-  const ready = await verifyPostgresPool({ query: async function (sql) { queries.push(sql); return /max\(version\)/.test(sql) ? { rows: [{ version: 1 }] } : { rows: [{ ready: 1 }] }; } }, 1);
-  assert.deepEqual(ready, { ready: true, schemaVersion: 1 });
+  const ready = await verifyPostgresPool({ query: async function (sql) { queries.push(sql); return /max\(version\)/.test(sql) ? { rows: [{ version: 2 }] } : { rows: [{ ready: 1 }] }; } }, 2);
+  assert.deepEqual(ready, { ready: true, schemaVersion: 2 });
   assert.equal(queries.length, 2);
   await assert.rejects(verifyPostgresPool({ query: async function () { const error = new Error('private connection detail'); error.code = 'ECONNREFUSED'; throw error; } }, 1), function (error) { return error.code === 'persistence_unavailable' && error.status === 503 && error.causeCode === 'ECONNREFUSED' && !/private/.test(error.message); });
 });
@@ -90,8 +90,8 @@ test('PostgreSQL project save returns an explicit stale revision conflict', asyn
 });
 
 test('schema compatibility rejects older and newer databases', async function () {
-  assert.equal(await assertSchemaCompatibility({ query: async function () { return { rows: [{ version: 1 }] }; } }, 1), 1);
-  await assert.rejects(assertSchemaCompatibility({ query: async function () { return { rows: [{ version: 2 }] }; } }, 1), function (error) { return error.code === 'schema_version_mismatch' && error.details.actual === 2; });
+  assert.equal(await assertSchemaCompatibility({ query: async function () { return { rows: [{ version: 2 }] }; } }, 2), 2);
+  await assert.rejects(assertSchemaCompatibility({ query: async function () { return { rows: [{ version: 1 }] }; } }, 2), function (error) { return error.code === 'schema_version_mismatch' && error.details.actual === 1; });
 });
 
 test('foundation migration defines required durable data and isolation controls', function () {
@@ -99,5 +99,11 @@ test('foundation migration defines required durable data and isolation controls'
   ['codely_accounts', 'codely_sessions', 'codely_auth_throttle', 'codely_projects', 'codely_project_revisions', 'codely_favorites', 'codely_collections', 'codely_brand_profiles', 'codely_assets', 'codely_ai_usage_ledger', 'codely_idempotency', 'ENABLE ROW LEVEL SECURITY', 'codely_project_revisions_owner', 'codely_collection_items_owner', 'codely_ai_usage_owner'].forEach(function (term) { assert.match(sql, new RegExp(term)); });
   assert.match(sql, /PRIMARY KEY \(project_id, revision\)/);
   assert.match(sql, /UNIQUE \(account_id, request_id\)/);
+  assert.doesNotMatch(sql, /password\s*=|service[_-]?role/i);
+});
+
+test('authentication compatibility migration is additive and repeatable', function () {
+  const sql = fs.readFileSync(path.join(__dirname, '..', 'migrations', 'postgres', '002_auth_compatibility.sql'), 'utf8');
+  ['DROP NOT NULL', 'payment_confirmed', 'approved_at', 'approved_by', 'temp_expires_at', "VALUES (2, 'auth_compatibility'", 'ON CONFLICT (version) DO NOTHING', 'IF NOT EXISTS'].forEach(function (term) { assert.match(sql, new RegExp(term.replace(/[()]/g, '\\$&'))); });
   assert.doesNotMatch(sql, /password\s*=|service[_-]?role/i);
 });
