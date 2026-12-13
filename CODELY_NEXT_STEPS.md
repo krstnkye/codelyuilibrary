@@ -1,6 +1,16 @@
 # Codely continuation checkpoint
 
 Updated: 2026-12-13
+## Milestone 3.6 frontend sync checkpoint
+
+- Agent 02 consumed the finalized Project Core contracts from `8deae09` without adding routes, storage, schemas or database behavior.
+- `core/persistence-ui.js` is the reusable version-1 presentation state machine. Creator now distinguishes **Saved on this device**, **Unsaved changes**, in-flight account saving, a confirmed server revision, offline/unconfirmed writes, conflicts, session expiry and account changes.
+- A response can advance the UI only when request ID, account ID and local revision still match. Editing during a save invalidates that response and preserves the newer local draft.
+- Existing local recovery, conflict reload-with-backup and conflict duplication remain active. Account-scoped cache, private-asset and confirmed-statistics helpers are implemented and unit-tested but are not surfaced as working services because Agent 01 has not published those endpoints.
+- Claude Design retains the global header/search, navigation, dashboard and shared visual-system work. Do not fold that hotfix into this persistence contribution.
+
+Exact continuation: Agent 01 reviews the consumer against the finalized contract, then Agent 03 repeats the two-account/session/conflict browser cases on the contribution branch. PostgreSQL, assets and account statistics remain unavailable until their backend gates pass.
+
 ## Agent 02 pre-launch correction checkpoint
 
 - Branch `codex/agent02-prelaunch-frontend-corrections` preserves the accessibility contribution and the published audit/specification work.
