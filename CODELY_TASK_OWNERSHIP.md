@@ -26,6 +26,7 @@ Updated: 2026-12-13
 | Agent 02 — Milestone 3.6 frontend sync foundation | `codex/agent02-milestone-3-6-frontend-sync-foundation` / `9f54585` from `8deae09` | Reusable Project Core sync-state consumer, truthful Creator status UI and focused frontend acceptance | Implementation and full validation complete; ready for isolated integration. No server, schema, migration or database ownership |
 | Agent 01 — Milestone 3.6A persistence inventory | `codex/milestone-3-6a-persistence-inventory` from `36eead4` | Read-only persistence inventory, masked founder-data discovery, real-data audit and centralized database/migration architecture planning | Completed and integrated as documentation only; no production code, stored record, database, cloud service or deployment changed |
 | Agent 01 — Founder environment stabilization | `codex/founder-environment-stabilization` from `e55e877` | Explicit founder/recovery/synthetic environments, startup guards, safe environment disclosure and reproducible Windows founder startup | Completed and validated; private data remained outside Git. Source locks released for authorized master integration |
+| Agent 01 — Milestone 3.6B PostgreSQL completion | `codex/milestone-3-6b-postgres-completion` from master `2616802` | Reconcile the published database foundation, add the pinned PostgreSQL pool and missing account/session/usage/idempotency repositories, then prepare isolated two-instance acceptance | Active on a separate experimental worktree; owns `server/persistence/**`, `migrations/postgres/**`, focused persistence tests, package manifests and database contract documents. Founder master/data remain untouched; live PostgreSQL execution is blocked on an authorized disposable runtime |
 
 ## Shared-file ownership
 
@@ -44,6 +45,7 @@ Updated: 2026-12-13
 
 ## Current locks
 
+- Agent 01 owns the Milestone 3.6B completion paths listed above until a validated contribution checkpoint is published. No database code may be merged into the founder-facing master before live isolated PostgreSQL and two-instance acceptance.
 - Agent 02's frontend-only persistence-state module, narrow Creator sync-status presentation, one additive script include and focused tests are complete. Claude Design retains navigation, global header/search, dashboard composition and shared visual-system ownership; this contribution adds no competing redesign.
 - Milestone 3.6A completed the seven persistence/audit/planning documents and coordinated status records. Its documentation locks are released after validation; application code, schemas, stored records, `.data`, synthetic fixtures and Agent 02 accessibility files were not modified.
 - Knowledge Core implementation, test and master-delivery locks are released after combined validation and publication. Agent 02 retains exclusive ownership of its interrupted recipe accessibility and browser-locator work.
