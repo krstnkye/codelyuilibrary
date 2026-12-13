@@ -23,7 +23,7 @@
 | 19 | Templates and curated packs | Open | Claude 2 | | 12 original templates, 6 job-focused packs |
 | 20 | Six reduced-motion failures | **Done**; Agent 03 test 4/6, 2 need an assertion correction | Claude 2, Agent 03 | `9e8fa9a` | Agent 03 re-run after assertion review |
 | 21 | Remaining reduced-motion inventory | **268 fixed**, 40 JS-motion open | Claude 2 | `1e8d20b` | Agent 03 audit reports 0 missing |
-| 22 | Component library 1,800–2,200 | **1,089** (checkpoint 1 reached, pending acceptance) | Claude 2, Agent 03 | `f28aaf0` | See expansion progress |
+| 22 | Component library 1,800–2,200 | **1,250** (checkpoint 2 reached, pending acceptance) | Claude 2, Agent 03 | `1b92ef1` | 1,250 validated recipes across 57 categories, 132/132 tests, 0 lint/check errors |
 | 23 | Knowledge Core id collisions `ai` / `playground` | Not changed | Agent 01 | | Unique ids across resource types |
 | 24 | Code Checker false JS errors (found in audit) | **Done** | Claude 2 | `002c28d` | Valid JS produces no error |
 | 25 | Code Doctor false "Added max-width" and brace corruption (found in audit) | **Done** | Claude 2 | `002c28d` | Reports only changes it made; mixed HTML never gets appended braces |
