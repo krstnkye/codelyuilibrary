@@ -99,6 +99,12 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);
   }
+  await p.goto(base+'#components?q='+encodeURIComponent('Animated hero for a luxury brand'));await p.waitForTimeout(450);
+  ok(await p.locator('[data-results] .cx-comp').count()>0&&/hero/i.test(await p.locator('[data-results] .cx-comp h3').first().textContent()),'natural-language component search ranks the requested family');
+  await p.goto(base+'#components?q='+encodeURIComponent('quantum teleportation widget'));await p.waitForTimeout(450);
+  ok(await p.isVisible('text=No components match')&&await p.isVisible('text=Related alternatives')&&await p.locator('[data-results] .cx-comp').count()===0,'no-match search stays honest and labels partial alternatives separately');
+  await p.goto(base+'#finder');await p.waitForTimeout(350);
+  ok(await p.locator('.fsteps .fstep').count()===5,'Find My Component includes target implementation compatibility');
   await p.goto(base+'#platform-systeme');await p.waitForTimeout(250);
   ok(await p.isVisible('text=Manual implementation guide')&&await p.isVisible('text=Codely does not connect to or publish directly to Systeme.io'),'platform pages label manual guidance without implying a native connection');
   ok(await p.isVisible('text=Complete website and funnel publishing to this platform is unsupported'),'platform pages disclose unsupported project publishing');
@@ -275,7 +281,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.click('[data-mode="generate"]');await p.fill('#ai-prompt','Sign-in form with show password');await p.click('[data-go]');await p.waitForSelector('[data-res] [data-pg]');await p.click('[data-res] [data-pg]');await p.waitForTimeout(800);
   ok(p.url().includes('#playground')&&(await p.inputValue('#cx-pg-ta')).length>20,'AI result opens in playground');
   await p.goto(base+'#home');await p.waitForTimeout(600);await p.fill('#cx-home-q','a glowing blue pricing table with three plans');await p.press('#cx-home-q','Enter');await p.waitForTimeout(1800);
-  ok(await p.isVisible('[data-res] [data-pg]'),'home prompt runs AI directly');
+  ok(p.url().includes('#components?q=')&&await p.locator('[data-results] .cx-comp').count()>0&&await p.getByRole('heading',{name:'Three-Tier Pricing Table',exact:true}).isVisible(),'home search uses ranked approved resources before offering AI generation');
   await p.goto(base+'#learn');await p.waitForTimeout(400);ok(await p.locator('[data-list] a').count()===11,'11 lessons');
   await p.goto(base+'#learn/accessible-forms');await p.waitForTimeout(600);ok(await p.isVisible('text=Try it in the Playground'),'lesson renders with try-it');
   await p.goto(base+'#pricing');await p.waitForTimeout(300);ok(await p.isVisible('text=Free while Codely grows'),'pricing');

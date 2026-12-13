@@ -551,11 +551,11 @@ function renderSearch(app){
   var q=($('#q').value||'').toLowerCase().trim();
   var sec=el('div','page');
   if(!q){sec.innerHTML='<div class="empty">Type something to search...</div>';app.appendChild(sec);return}
-  var results=R.filter(function(r){
-    return r.n.toLowerCase().indexOf(q)!==-1||r.d.toLowerCase().indexOf(q)!==-1||r.c.indexOf(q)!==-1;
-  });
+  var results;
+  if(window.CodelyRegistry&&window.CX&&CX.reg)results=CodelyRegistry.query(CX.reg,{q:q}).map(function(rec){return rec.raw});
+  else results=R.filter(function(r){return r.n.toLowerCase().indexOf(q)!==-1||r.d.toLowerCase().indexOf(q)!==-1||r.c.indexOf(q)!==-1});
   sec.innerHTML='<div class="page-h"><h1>Search: "'+esc(q)+'"</h1><p style="color:var(--mute)">'+results.length+' result'+(results.length!==1?'s':'')+'</p></div>';
-  if(!results.length){sec.innerHTML+='<div class="empty">No recipes found. Try a different keyword.</div>';app.appendChild(sec);return}
+  if(!results.length){sec.innerHTML+='<div class="empty">No approved recipes match the full request. Try fewer words or <a href="#components?q='+encodeURIComponent(q)+'">review related alternatives</a>.</div>';app.appendChild(sec);return}
   var grid=el('div','rgrid');
   results.forEach(function(r){grid.appendChild(recipeCard(r))});
   sec.appendChild(grid);

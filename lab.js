@@ -1139,6 +1139,13 @@ function viewFinder(app,API){
       {v:'webinar',l:'Webinar page',d:'Registrations'},
       {v:'any',l:'Any page',d:'General website'}
     ]},
+    {q:'Where will you use it?',key:'framework',opts:[
+      {v:'any',l:'Not sure yet',d:'Show portable options'},
+      {v:'html',l:'HTML / CSS / JS',d:'Standalone source'},
+      {v:'react',l:'React or Next.js',d:'Codely conversion available'},
+      {v:'tailwind',l:'Tailwind CSS',d:'Only recipes with reviewed Tailwind source'},
+      {v:'systeme',l:'Systeme.io',d:'Portable source and manual installation guide'}
+    ]},
     {q:'How complex can it be?',key:'complexity',opts:[
       {v:'any',l:'Any level',d:'Show everything'},
       {v:'Simple',l:'Simple',d:'CSS only, quick paste'},
@@ -1172,6 +1179,11 @@ function viewFinder(app,API){
 
   function score(r){
     var s=0,a=answers,why=[];
+    if(a.framework==='tailwind'&&!r.tw)return{s:0,why:[]};
+    if(a.framework&&a.framework!=='any'){
+      s+=1;
+      why.push(a.framework==='tailwind'?'Reviewed Tailwind source':a.framework==='systeme'?'Portable manual install':a.framework==='react'?'React conversion available':'Standalone source');
+    }
     if(a.kind&&KIND_MAP[a.kind]&&KIND_MAP[a.kind].indexOf(r.cat)>-1){s+=4;why.push(CATS[r.cat]||r.cat)}
     if(a.page&&PAGE_MAP[a.page]&&PAGE_MAP[a.page].indexOf(r.cat)>-1){s+=2;why.push('Fits '+a.page+' page')}
     if(a.complexity&&a.complexity!=='any'&&cx(r)===a.complexity){s+=2;why.push(a.complexity)}
@@ -1206,7 +1218,7 @@ function viewFinder(app,API){
     });
     h+='</div></fieldset>';
     if(step>0)h+='<button class="btn" id="f-back">&larr; Back</button>';
-    shell(h,sideGuide('Answer four quick questions and I will pick the best recipes for your page.'));
+    shell(h,sideGuide('Answer five quick questions and I will rank compatible recipes for your page.'));
 
     app.querySelectorAll('input[type=radio]').forEach(function(inp){
       inp.addEventListener('change',function(){
