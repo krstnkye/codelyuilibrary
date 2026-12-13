@@ -62,6 +62,14 @@
 - `npm run check`: passed with 809 components, 57 chunks, 300 reduced-motion recipes and 953 Knowledge resources; zero registry or Knowledge warnings.
 - Live PostgreSQL coverage now exercises Brand Profile and asset-metadata owner isolation. It remains skipped locally. Binary storage, signed/private retrieval and physical deletion are not implemented or represented as accepted.
 
+## Durable usage and idempotency checkpoint
+
+- Focused usage/composition: 7/7 passed.
+- Full `npm test`: 168 passed, 8 live-PostgreSQL checks skipped, 11 unfinished HTTP/storage capabilities reported as TODO, zero failures (187 total).
+- `npm run lint`: passed, 340 files and 809 recipes.
+- `npm run check`: passed with 809 components, 57 chunks, 300 reduced-motion recipes and 953 Knowledge resources; zero registry or Knowledge warnings.
+- The live harness now tests concurrent duplicate usage reservations and cross-pool idempotency replay. It remains skipped locally and must be executed by Agent 03 before acceptance.
+
 ## Executed validation
 
 Focused Node tests validate explicit driver selection, no silent fallback, test-target authorization, repository shape, UUID rejection, explicit legacy migration sources, transactional project save SQL, stale revision conflict, schema compatibility and required migration/RLS controls.

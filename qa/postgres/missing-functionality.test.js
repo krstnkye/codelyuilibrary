@@ -14,6 +14,6 @@ for (const name of [
   'two running application instances sharing PostgreSQL',
   'personalization HTTP wiring',
   'private binary storage authorization and retrieval',
-  'AI usage ledger repository and reservation lifecycle',
-  'idempotency repository and replay semantics'
+  'AI usage HTTP/provider wiring',
+  'idempotency HTTP operation wiring'
 ]) test.todo(name);

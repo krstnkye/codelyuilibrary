@@ -13,6 +13,7 @@ const { createPostgresSessionRepository } = require('../../server/persistence/se
 const { createPostgresAuthThrottleRepository } = require('../../server/persistence/auth-throttle.js');
 const { createPostgresPersonalizationRepository } = require('../../server/persistence/personalization.js');
 const { createPostgresBrandRepository, createPostgresAssetRepository } = require('../../server/persistence/brands-assets.js');
+const { createPostgresUsageRepository, createPostgresIdempotencyRepository } = require('../../server/persistence/usage-idempotency.js');
 const { ACCOUNTS, project } = require('./fixtures/synthetic.js');
 
 const root = path.resolve(__dirname, '../..');
@@ -144,6 +145,25 @@ liveTest('brand profiles and private asset metadata remain owner scoped', async 
     assert.equal(asset.metadata.kind, 'font'); assert.equal(await assets.get(ACCOUNTS.bob, asset.id), null);
     assert.ok((await assets.markDeleted(ACCOUNTS.alice, asset.id)).deletedAt);
   } finally { await closePostgresPool(pool); await admin.end(); }
+});
+
+liveTest('AI usage reservations and idempotency are durable across pools', async () => {
+  const admin = new Pool({ connectionString: adminUrl });
+  const one = createPostgresPool(config(databaseUrl)), two = createPostgresPool(config(databaseUrl));
+  const requestId = '55555555-5555-4555-8555-555555555555', key = 'qa-idempotency-key-0001', hash = 'f'.repeat(64);
+  try {
+    await applyMigration(admin); await seed(admin);
+    await admin.query('DELETE FROM codely_ai_usage_ledger WHERE account_id=$1 AND request_id=$2', [ACCOUNTS.alice, requestId]);
+    await admin.query('DELETE FROM codely_idempotency WHERE account_id=$1 AND operation=$2 AND idempotency_key=$3', [ACCOUNTS.alice, 'qa:create', key]);
+    const usageOne = createPostgresUsageRepository(one), usageTwo = createPostgresUsageRepository(two);
+    const results = await Promise.all([usageOne.reserve(ACCOUNTS.alice, { requestId: requestId, surface: 'ai-studio', accountDailyLimit: 20, serverDailyLimit: 500 }), usageTwo.reserve(ACCOUNTS.alice, { requestId: requestId, surface: 'ai-studio', accountDailyLimit: 20, serverDailyLimit: 500 })]);
+    assert.equal(results.filter(result => result.duplicate === false).length, 1); assert.equal(results.filter(result => result.duplicate === true).length, 1);
+    assert.equal((await usageTwo.summary(ACCOUNTS.alice)).used >= 1, true);
+    const idemOne = createPostgresIdempotencyRepository(one), idemTwo = createPostgresIdempotencyRepository(two);
+    assert.equal((await idemOne.claim(ACCOUNTS.alice, 'qa:create', key, hash, '2099-01-01T00:00:00Z')).state, 'claimed');
+    assert.equal(await idemOne.complete(ACCOUNTS.alice, 'qa:create', key, 201, { ok: true }), true);
+    assert.equal((await idemTwo.claim(ACCOUNTS.alice, 'qa:create', key, hash, '2099-01-01T00:00:00Z')).state, 'replay');
+  } finally { await closePostgresPool(one); await closePostgresPool(two); await admin.end(); }
 });
 
 rlsTest('non-owner role enforces account and tenant isolation', async () => {

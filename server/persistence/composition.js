@@ -10,6 +10,7 @@ const { createPostgresAuthThrottleRepository } = require('./auth-throttle.js');
 const { createPostgresProjectRepository } = require('./postgres.js');
 const { createPostgresPersonalizationRepository } = require('./personalization.js');
 const { createPostgresBrandRepository, createPostgresAssetRepository } = require('./brands-assets.js');
+const { createPostgresUsageRepository, createPostgresIdempotencyRepository } = require('./usage-idempotency.js');
 
 function postgresRepositories(pool) {
   return Object.freeze({
@@ -19,7 +20,9 @@ function postgresRepositories(pool) {
     projects: createPostgresProjectRepository(pool),
     personalization: createPostgresPersonalizationRepository(pool),
     brands: createPostgresBrandRepository(pool),
-    assets: createPostgresAssetRepository(pool)
+    assets: createPostgresAssetRepository(pool),
+    usage: createPostgresUsageRepository(pool),
+    idempotency: createPostgresIdempotencyRepository(pool)
   });
 }
 
