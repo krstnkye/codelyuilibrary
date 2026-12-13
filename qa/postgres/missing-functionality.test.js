@@ -13,7 +13,7 @@ for (const name of [
   'live TLS certificate and hostname verification',
   'two running application instances sharing PostgreSQL',
   'personalization HTTP wiring',
-  'private asset repository and storage authorization',
+  'private binary storage authorization and retrieval',
   'AI usage ledger repository and reservation lifecycle',
   'idempotency repository and replay semantics'
 ]) test.todo(name);

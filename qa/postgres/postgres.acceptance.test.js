@@ -12,6 +12,7 @@ const { createPostgresAccountRepository } = require('../../server/persistence/ac
 const { createPostgresSessionRepository } = require('../../server/persistence/sessions.js');
 const { createPostgresAuthThrottleRepository } = require('../../server/persistence/auth-throttle.js');
 const { createPostgresPersonalizationRepository } = require('../../server/persistence/personalization.js');
+const { createPostgresBrandRepository, createPostgresAssetRepository } = require('../../server/persistence/brands-assets.js');
 const { ACCOUNTS, project } = require('./fixtures/synthetic.js');
 
 const root = path.resolve(__dirname, '../..');
@@ -126,6 +127,22 @@ liveTest('settings, recently used, favorites and collections synchronize through
     const collection = await repo.saveCollection(ACCOUNTS.alice, { name: 'Launch', resources: ['component:glass-hero', 'prompt:launch'] });
     assert.equal(collection.revision, 1); assert.deepEqual((await repo.listCollections(ACCOUNTS.alice))[0].resources, ['component:glass-hero', 'prompt:launch']);
     assert.deepEqual(await repo.listFavorites(ACCOUNTS.bob), []);
+  } finally { await closePostgresPool(pool); await admin.end(); }
+});
+
+liveTest('brand profiles and private asset metadata remain owner scoped', async () => {
+  const admin = new Pool({ connectionString: adminUrl });
+  const pool = createPostgresPool(config(databaseUrl));
+  try {
+    await applyMigration(admin); await seed(admin);
+    await admin.query("DELETE FROM codely_assets WHERE storage_key LIKE 'accounts/11111111-1111-4111-8111-111111111111/qa/%'");
+    const brands = createPostgresBrandRepository(pool), assets = createPostgresAssetRepository(pool);
+    const profile = { id: 'qa-brand', name: 'QA Brand', logoAssetIds: [], colors: { primary: '#165DFF' }, typography: { heading: 'Inter', body: 'Inter', code: '' }, personality: ['clear'], tone: 'Direct', layoutPreferences: [], motionGuidelines: 'Respect reduced motion', approvedAssetIds: [], instructions: '' };
+    const brand = await brands.save(ACCOUNTS.alice, { profile: profile });
+    assert.equal(brand.revision, 1); assert.equal((await brands.list(ACCOUNTS.bob)).length, 0);
+    const asset = await assets.create(ACCOUNTS.alice, { storageKey: 'accounts/' + ACCOUNTS.alice + '/qa/font-1', originalName: 'QA.woff2', mediaType: 'font/woff2', byteSize: 100, sha256: 'e'.repeat(64), metadata: { kind: 'font', licenseAcknowledged: true } });
+    assert.equal(asset.metadata.kind, 'font'); assert.equal(await assets.get(ACCOUNTS.bob, asset.id), null);
+    assert.ok((await assets.markDeleted(ACCOUNTS.alice, asset.id)).deletedAt);
   } finally { await closePostgresPool(pool); await admin.end(); }
 });
 

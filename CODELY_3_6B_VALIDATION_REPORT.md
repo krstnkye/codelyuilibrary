@@ -54,6 +54,14 @@
 - `npm run check`: passed with 809 components, 57 chunks, 300 reduced-motion recipes and 953 Knowledge resources; zero registry or Knowledge warnings.
 - A concrete live PostgreSQL test now covers settings, preferences, recently used, favorites, collections and cross-account isolation. It remains skipped locally and requires Agent 03's disposable database execution.
 
+## Brand and asset metadata checkpoint
+
+- Focused brand/asset/personalization/composition: 13/13 passed.
+- Full `npm test`: 165 passed, 7 live-PostgreSQL checks skipped, 11 unfinished HTTP/storage/usage capabilities reported as TODO, zero failures (183 total).
+- `npm run lint`: passed, 338 files and 809 recipes.
+- `npm run check`: passed with 809 components, 57 chunks, 300 reduced-motion recipes and 953 Knowledge resources; zero registry or Knowledge warnings.
+- Live PostgreSQL coverage now exercises Brand Profile and asset-metadata owner isolation. It remains skipped locally. Binary storage, signed/private retrieval and physical deletion are not implemented or represented as accepted.
+
 ## Executed validation
 
 Focused Node tests validate explicit driver selection, no silent fallback, test-target authorization, repository shape, UUID rejection, explicit legacy migration sources, transactional project save SQL, stale revision conflict, schema compatibility and required migration/RLS controls.

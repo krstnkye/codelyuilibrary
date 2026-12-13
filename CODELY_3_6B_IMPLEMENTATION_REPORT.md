@@ -10,6 +10,7 @@
 - Central persistence composition initializes the configured driver, verifies PostgreSQL schema readiness before exposing repositories, closes failed pools, and validates the complete repository set by default.
 - The existing synchronous HTTP application now rejects PostgreSQL mode with `postgres_application_wiring_incomplete` instead of silently opening founder JSON stores. JSON founder mode is unchanged; partial PostgreSQL composition requires an explicit development-only option.
 - Owner-scoped personalization repository for revision-protected account settings/preferences/recently-used keys, atomic favorites replacement and revision-protected ordered collections. Credential-like settings keys, unsafe resource identifiers and oversized documents are rejected.
+- Revision-protected reusable Brand Profiles plus private asset metadata for project assets, fonts and profile photos. Asset records enforce account-namespaced storage keys, ownership, media/size/digest rules, font license acknowledgment and recoverable deletion tombstones. Binary object storage and HTTP retrieval are explicitly not implemented by this checkpoint.
 - Provider-independent repository method contracts for accounts, sessions, projects, personalization, brands, asset metadata, usage and idempotency.
 - Explicit `json` or `postgres` configuration. PostgreSQL mode requires `DATABASE_URL` and cannot silently fall back.
 - Test-database opt-in guard and environment/schema-version validation.
