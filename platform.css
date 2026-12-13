@@ -565,8 +565,8 @@ html[data-motion=reduced] .cxp .cx-marq-track{width:auto}
 .cx-profile-fixed{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;align-items:baseline;font-size:var(--fs-sm)}
 .cx-profile-fixed strong{overflow-wrap:anywhere}
 .cx-profile-fixed small{grid-column:2}
-.cx-auth-tablewrap{overflow-x:auto;margin-top:var(--sp-3)}
-.cx-auth-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.cx-auth-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:var(--sp-3)}
+.cx-auth-table{width:100%;min-width:720px;border-collapse:collapse;font-size:var(--fs-sm)}
 .cx-auth-table th{text-align:left;font-weight:600;color:var(--c-muted);padding:8px 10px;border-bottom:1px solid var(--c-border);white-space:nowrap}
 .cx-auth-table td{padding:10px;border-bottom:1px solid var(--c-border);vertical-align:middle}
 .cx-auth-table tr:last-child td{border-bottom:0}

@@ -43,7 +43,9 @@
     home: '<path d="M3 9l7-5.5L17 9v7.5a1 1 0 0 1-1 1h-3.5v-5h-5v5H4a1 1 0 0 1-1-1z"/>', gear: '<circle cx="10" cy="10" r="2.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/>',
     check: '<path d="M4 10.5l4 4 8-9"/>', warn: '<path d="M10 3l8 14H2z"/><path d="M10 8.5v4M10 14.8v.2"/>', link: '<path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1"/><path d="M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1"/>',
     up: '<path d="M10 16V4M5 9l5-5 5 5"/>', down: '<path d="M10 4v12M5 11l5 5 5-5"/>', history: '<path d="M3 10a7 7 0 1 0 2-4.9L3 7"/><path d="M3 3v4h4M10 6v4l3 2"/>', chevron: '<path d="M7 5l5 5-5 5"/>',
-    stop: '<rect x="5" y="5" width="10" height="10" rx="1.5"/>', upload: '<path d="M10 14V3M5.5 7.5L10 3l4.5 4.5M4 16.5h12"/>', bolt: '<path d="M11 2L4 11h5l-1 7 7-9h-5z"/>', user: '<circle cx="10" cy="6.5" r="3.5"/><path d="M3 17.5a7 7 0 0 1 14 0"/>'
+    stop: '<rect x="5" y="5" width="10" height="10" rx="1.5"/>', upload: '<path d="M10 14V3M5.5 7.5L10 3l4.5 4.5M4 16.5h12"/>', bolt: '<path d="M11 2L4 11h5l-1 7 7-9h-5z"/>', user: '<circle cx="10" cy="6.5" r="3.5"/><path d="M3 17.5a7 7 0 0 1 14 0"/>',
+    shield: '<path d="M10 2.5l6 2.3v4.6c0 4-2.6 6.9-6 8.1-3.4-1.2-6-4.1-6-8.1V4.8z"/><path d="M7.3 10l1.9 1.9 3.6-3.8"/>',
+    signout: '<path d="M8 3.5H5a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 5 16.5h3"/><path d="M12.5 6.5L16 10l-3.5 3.5M16 10H8"/>'
   };
   function icon(n, cls) { return '<svg class="' + (cls || '') + '" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || '') + '</svg>'; }
   CX.icon = icon;
