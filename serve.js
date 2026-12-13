@@ -135,7 +135,7 @@ async function handleChat(req, res, member) {
   delete body.projectBrain;
   if (body.projectId != null) {
     if (typeof body.projectId !== 'string' || !/^[0-9a-f-]{36}$/.test(body.projectId)) return json(res, 400, { error: 'projectId must be a project UUID.' });
-    const projectContext = projects.store.projectContext(member.id, body.projectId);
+    const projectContext = await projects.store.projectContext(member.id, body.projectId);
     if (!projectContext) return json(res, 404, { error: 'Project not found.' });
     body.projectBrain = projectContext;
   }

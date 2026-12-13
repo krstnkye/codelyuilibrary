@@ -108,6 +108,15 @@ liveTest('project persistence, history and concurrent revision conflict', async 
     assert.equal(rejected.reason.code, 'revision_conflict');
     const history = await repoOne.history(ACCOUNTS.alice, created.id);
     assert.deepEqual(history.map(item => item.revision), [2, 1]);
+    assert.equal((await repoOne.getRevision(ACCOUNTS.alice, created.id, 1)).project.name, 'Synthetic project');
+    const brain = await repoOne.updateBrain(ACCOUNTS.alice, created.id, 2, { objectives: ['Synthetic objective'], brand: { name: 'QA' } });
+    assert.equal(brain.revision, 3); assert.equal((await repoTwo.projectContext(ACCOUNTS.alice, created.id)).summary.configured, true);
+    assert.equal((await repoOne.setArchived(ACCOUNTS.alice, created.id, 3, true)).archived, true);
+    assert.equal((await repoTwo.setArchived(ACCOUNTS.alice, created.id, 4, false)).archived, false);
+    const restored = await repoOne.restoreRevision(ACCOUNTS.alice, created.id, 5, 1);
+    assert.equal(restored.revision, 6); assert.equal(restored.project.name, 'Synthetic project');
+    const duplicate = await repoTwo.duplicate(ACCOUNTS.alice, created.id, 6, 'Synthetic duplicate');
+    assert.equal(duplicate.revision, 1); assert.equal(duplicate.project.name, 'Synthetic duplicate');
   } finally { await closePostgresPool(one); await closePostgresPool(two); await admin.end(); }
 });
 

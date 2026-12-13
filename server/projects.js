@@ -32,39 +32,39 @@ function createProjects(options) {
   async function handle(req, res, url, user) {
     try {
       if (url === '/api/projects') {
-        if (req.method === 'GET') return json(res, 200, { projects: store.list(user.id, /(?:^|[?&])archived=1(?:&|$)/.test(req.url.split('?')[1] || '')) });
+        if (req.method === 'GET') return json(res, 200, { projects: await store.list(user.id, /(?:^|[?&])archived=1(?:&|$)/.test(req.url.split('?')[1] || '')) });
         if (!method(req, res, 'POST')) return;
         const input = await body(req, res); if (input === undefined) return;
-        return json(res, 201, { project: store.create(user.id, input.project || input) });
+        return json(res, 201, { project: await store.create(user.id, input.project || input) });
       }
       const match = /^\/api\/projects\/([0-9a-f-]{36})(?:\/(save|history|restore|duplicate|archive|unarchive|brain))?$/.exec(url);
       if (!match) return missing(res);
       const id = match[1], action = match[2] || '';
       if (!action) {
         if (!method(req, res, 'GET')) return;
-        const project = store.get(user.id, id); return project ? json(res, 200, { project: project }) : missing(res);
+        const project = await store.get(user.id, id); return project ? json(res, 200, { project: project }) : missing(res);
       }
       if (action === 'history') {
         if (!method(req, res, 'GET')) return;
-        const history = store.history(user.id, id); return history ? json(res, 200, { revisions: history }) : missing(res);
+        const history = await store.history(user.id, id); return history ? json(res, 200, { revisions: history }) : missing(res);
       }
       if (action === 'brain') {
         if (req.method === 'GET') {
-          const project = store.get(user.id, id);
+          const project = await store.get(user.id, id);
           return project ? json(res, 200, { revision: project.revision, brain: project.brain, summary: project.brainSummary }) : missing(res);
         }
         if (req.method !== 'POST' && req.method !== 'DELETE') return json(res, 405, { error: 'Use GET, POST or DELETE.' });
         const input = await body(req, res); if (input === undefined) return;
-        const result = req.method === 'DELETE' ? store.clearBrain(user.id, id, input.baseRevision) : store.updateBrain(user.id, id, input.baseRevision, input.brain);
+        const result = req.method === 'DELETE' ? await store.clearBrain(user.id, id, input.baseRevision) : await store.updateBrain(user.id, id, input.baseRevision, input.brain);
         return result ? json(res, 200, { project: result }) : missing(res);
       }
       if (!method(req, res, 'POST')) return;
       const input = await body(req, res); if (input === undefined) return;
       let result;
-      if (action === 'save') result = store.update(user.id, id, input.baseRevision, input.project, input.label);
-      else if (action === 'restore') result = store.restoreRevision(user.id, id, input.baseRevision, input.revision);
-      else if (action === 'duplicate') result = store.duplicate(user.id, id, input.baseRevision, input.name);
-      else result = store.setArchived(user.id, id, input.baseRevision, action === 'archive');
+      if (action === 'save') result = await store.update(user.id, id, input.baseRevision, input.project, input.label);
+      else if (action === 'restore') result = await store.restoreRevision(user.id, id, input.baseRevision, input.revision);
+      else if (action === 'duplicate') result = await store.duplicate(user.id, id, input.baseRevision, input.name);
+      else result = await store.setArchived(user.id, id, input.baseRevision, action === 'archive');
       return result ? json(res, action === 'duplicate' ? 201 : 200, { project: result }) : missing(res);
     } catch (error) { sendError(res, error); }
   }

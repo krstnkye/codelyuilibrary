@@ -8,6 +8,11 @@ const { assertMigrationHistory } = require('./migrations.js');
 function rows(result) { return result && Array.isArray(result.rows) ? result.rows : []; }
 function row(result) { return rows(result)[0] || null; }
 function copy(value) { return JSON.parse(JSON.stringify(value)); }
+function fault(message, status, code) { const error = new Error(message); error.status = status; error.code = code; return error; }
+function revisionView(project, revision) {
+  if (!revision) return null;
+  return projectView({ id: project.id, revision: revision.revision, archived: project.archived, created_at: project.created_at, updated_at: revision.created_at, document: revision.document, brain: revision.brain });
+}
 
 async function withOwner(pool, ownerId, work) {
   requireUuid(ownerId, 'ownerId');
@@ -96,6 +101,54 @@ function createPostgresProjectRepository(pool) {
         return [{ revision: Number(current.revision), at: new Date(current.updated_at).toISOString(), label: 'Current' }].concat(rows(result).map(function (item) {
           return { revision: Number(item.revision), at: new Date(item.created_at).toISOString(), label: item.label };
         }));
+      });
+    },
+    getRevision: async function (ownerId, projectId, revision) {
+      requireUuid(projectId, 'projectId'); requireRevision(revision, 'revision');
+      return withOwner(pool, ownerId, async function (client) {
+        const current = row(await client.query('SELECT * FROM codely_projects WHERE id=$1 AND owner_id=$2', [projectId, ownerId]));
+        if (!current) return null;
+        if (Number(current.revision) === revision) return projectView(current);
+        return revisionView(current, row(await client.query('SELECT * FROM codely_project_revisions WHERE project_id=$1 AND revision=$2', [projectId, revision])));
+      });
+    },
+    update: async function (ownerId, projectId, baseRevision, document, label) { return this.save(ownerId, projectId, baseRevision, document, label); },
+    restoreRevision: async function (ownerId, projectId, baseRevision, revision) {
+      requireUuid(ownerId, 'ownerId'); requireUuid(projectId, 'projectId'); requireRevision(baseRevision, 'baseRevision'); requireRevision(revision, 'revision');
+      return withOwner(pool, ownerId, async function (client) {
+        const current = row(await client.query('SELECT * FROM codely_projects WHERE id=$1 AND owner_id=$2 FOR UPDATE', [projectId, ownerId]));
+        if (!current) return null; if (Number(current.revision) !== baseRevision) throw revisionConflict(Number(current.revision));
+        const source = row(await client.query('SELECT * FROM codely_project_revisions WHERE project_id=$1 AND revision=$2', [projectId, revision]));
+        if (!source) throw fault('That revision is no longer available.', 404, 'revision_not_found');
+        await client.query('INSERT INTO codely_project_revisions(project_id,revision,document,brain,label,created_by) VALUES($1,$2,$3::jsonb,$4::jsonb,$5,$6)', [projectId, baseRevision, JSON.stringify(current.document), JSON.stringify(current.brain || {}), 'Restored revision ' + revision, ownerId]);
+        return projectView(row(await client.query('UPDATE codely_projects SET document=$1::jsonb,brain=$2::jsonb,archived=false,revision=revision+1,updated_at=now() WHERE id=$3 AND owner_id=$4 AND revision=$5 RETURNING *', [JSON.stringify(source.document), JSON.stringify(source.brain || {}), projectId, ownerId, baseRevision])));
+      });
+    },
+    duplicate: async function (ownerId, projectId, baseRevision, name) {
+      requireUuid(projectId, 'projectId'); requireRevision(baseRevision, 'baseRevision');
+      return withOwner(pool, ownerId, async function (client) {
+        const source = row(await client.query('SELECT * FROM codely_projects WHERE id=$1 AND owner_id=$2', [projectId, ownerId]));
+        if (!source) return null; if (Number(source.revision) !== baseRevision) throw revisionConflict(Number(source.revision));
+        const document = copy(source.document); document.name = String(name || document.name + ' copy').replace(/\s+/g, ' ').trim().slice(0, Project.LIMITS.name); const normalized = Project.normalize(document);
+        return projectView(row(await client.query('INSERT INTO codely_projects(owner_id,document,brain) VALUES($1,$2::jsonb,$3::jsonb) RETURNING *', [ownerId, JSON.stringify(normalized), JSON.stringify(source.brain || {})])));
+      });
+    },
+    updateBrain: async function (ownerId, projectId, baseRevision, brain) {
+      requireUuid(projectId, 'projectId'); requireRevision(baseRevision, 'baseRevision'); if (brain == null) throw fault('A Project Brain document is required.', 400, 'invalid_brain'); const normalized = ProjectBrain.normalize(brain);
+      return withOwner(pool, ownerId, async function (client) {
+        const current = row(await client.query('SELECT * FROM codely_projects WHERE id=$1 AND owner_id=$2 FOR UPDATE', [projectId, ownerId])); if (!current) return null; if (current.archived) throw fault('Restore this archived project before editing Project Brain.', 409, 'project_archived'); if (Number(current.revision) !== baseRevision) throw revisionConflict(Number(current.revision));
+        await client.query('INSERT INTO codely_project_revisions(project_id,revision,document,brain,label,created_by) VALUES($1,$2,$3::jsonb,$4::jsonb,$5,$6)', [projectId, baseRevision, JSON.stringify(current.document), JSON.stringify(current.brain || {}), 'Updated Project Brain', ownerId]);
+        return projectView(row(await client.query('UPDATE codely_projects SET brain=$1::jsonb,revision=revision+1,updated_at=now() WHERE id=$2 AND owner_id=$3 AND revision=$4 RETURNING *', [JSON.stringify(normalized), projectId, ownerId, baseRevision])));
+      });
+    },
+    clearBrain: async function (ownerId, projectId, baseRevision) { return this.updateBrain(ownerId, projectId, baseRevision, ProjectBrain.empty()); },
+    projectContext: async function (ownerId, projectId) { const project = await this.get(ownerId, projectId); return project ? { id: project.id, revision: project.revision, text: ProjectBrain.context(project.brain, project.project, project.revision), summary: project.brainSummary } : null; },
+    setArchived: async function (ownerId, projectId, baseRevision, archived) {
+      requireUuid(projectId, 'projectId'); requireRevision(baseRevision, 'baseRevision');
+      return withOwner(pool, ownerId, async function (client) {
+        const current = row(await client.query('SELECT * FROM codely_projects WHERE id=$1 AND owner_id=$2 FOR UPDATE', [projectId, ownerId])); if (!current) return null; if (Number(current.revision) !== baseRevision) throw revisionConflict(Number(current.revision));
+        await client.query('INSERT INTO codely_project_revisions(project_id,revision,document,brain,label,created_by) VALUES($1,$2,$3::jsonb,$4::jsonb,$5,$6)', [projectId, baseRevision, JSON.stringify(current.document), JSON.stringify(current.brain || {}), archived ? 'Archived' : 'Restored from archive', ownerId]);
+        return projectView(row(await client.query('UPDATE codely_projects SET archived=$1,revision=revision+1,updated_at=now() WHERE id=$2 AND owner_id=$3 AND revision=$4 RETURNING *', [!!archived, projectId, ownerId, baseRevision])));
       });
     }
   };

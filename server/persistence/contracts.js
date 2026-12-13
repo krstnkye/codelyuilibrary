@@ -46,7 +46,7 @@ const REQUIRED = Object.freeze({
   accounts: ['findById', 'findByEmail', 'create', 'update'],
   sessions: ['create', 'findByTokenHash', 'touch', 'revoke', 'revokeForAccount'],
   authThrottle: ['get', 'recordFailure', 'clear'],
-  projects: ['create', 'list', 'get', 'save', 'history'],
+  projects: ['create', 'list', 'get', 'save', 'update', 'history', 'getRevision', 'restoreRevision', 'duplicate', 'updateBrain', 'clearBrain', 'projectContext', 'setArchived'],
   personalization: ['getSettings', 'saveSettings', 'listFavorites', 'replaceFavorites', 'listCollections', 'saveCollection'],
   brands: ['list', 'get', 'save'],
   assets: ['list', 'get', 'create', 'markDeleted'],

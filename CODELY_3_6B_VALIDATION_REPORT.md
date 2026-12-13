@@ -70,6 +70,14 @@
 - `npm run check`: passed with 809 components, 57 chunks, 300 reduced-motion recipes and 953 Knowledge resources; zero registry or Knowledge warnings.
 - The live harness now tests concurrent duplicate usage reservations and cross-pool idempotency replay. It remains skipped locally and must be executed by Agent 03 before acceptance.
 
+## Independent V2 acceptance and async Project Core checkpoint
+
+- Agent 03's `cae7d03` report and live migration-tamper script are integrated unchanged as historical evidence for exact commit `b2e0b4b`.
+- Current full `npm test`: 168 passed, 8 live-PostgreSQL checks skipped, 11 explicit HTTP/storage TODOs and zero failures (187 total).
+- `npm run lint`: passed, 341 files and 809 recipes. `npm run check`: passed with zero registry/Knowledge warnings. Agent 03 contracts/HTTP: 29/29 passed.
+- Existing JSON project HTTP acceptance remains passing after converting the adapter to await sync or async repositories.
+- The live PostgreSQL project test now extends through revision lookup, Project Brain, archive/unarchive, restore and duplicate. This expanded path has not been executed locally and needs Agent 03 acceptance.
+
 ## Executed validation
 
 Focused Node tests validate explicit driver selection, no silent fallback, test-target authorization, repository shape, UUID rejection, explicit legacy migration sources, transactional project save SQL, stale revision conflict, schema compatibility and required migration/RLS controls.

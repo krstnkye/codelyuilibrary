@@ -79,6 +79,7 @@ Final consolidation authority: Agent 03 must follow `CODELY_HANDOFF_TO_AGENT03.m
 - `CODELY_PROJECT_CORE_CONTRACT.md` freezes project summaries, sync states and conflict behavior for Agent 02.
 - PostgreSQL mode requires explicit configuration and never falls back to JSON when unavailable.
 - `server/persistence/composition.js` is the only supported construction boundary for new shared persistence. It verifies schema history before returning repositories and closes the pool on initialization failure. Until every required repository and async HTTP adapter exists, `serve.js` rejects PostgreSQL mode rather than mixing PostgreSQL and JSON.
+- The project repository contract includes create/list/get/save plus historical reads, restore, duplicate, Project Brain operations and archive transitions. `server/projects.js` is async-compatible with both the existing synchronous JSON store and PostgreSQL repository; client-workspace and authentication composition still block PostgreSQL application activation.
 - The existing routes and JSON stores remain authoritative in the founder application until live PostgreSQL, two-instance, isolation, migration and recovery acceptance pass.
 - Agent 02 must not label browser saves as account-synced and must preserve drafts for every documented error state.
 - Agent 03 owns independent PostgreSQL/account-isolation, stale-write, restart, backup/restore and cross-instance acceptance once an isolated runtime is approved.
