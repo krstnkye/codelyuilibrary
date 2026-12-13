@@ -65,6 +65,7 @@ html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=r
 .sw[aria-checked=true] i{background:var(--acc)}
 .sw[aria-checked=true] i::after{transform:translateX(16px);background:var(--acc-ink)}
 .pop .btn{width:100%;margin-top:8px}
+.sound-volume{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:8px 6px;color:var(--mute);font-size:12px}.sound-volume input{grid-column:1/-1;width:100%;accent-color:var(--acc)}
 
 /* ---------- mascot (3D brand image) ---------- */
 .bot{display:block;overflow:visible}

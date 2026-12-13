@@ -37,6 +37,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.fill('#au-email','e2e@example.com');await p.fill('#au-pass','correct horse battery staple');await p.click('button[type=submit]');
   await p.waitForSelector('#cx-acct',{timeout:15000});await p.waitForTimeout(600);
   ok(await p.locator('script[src="recipes-1.js"]').count()===1,'signed in: the app loads');
+  await p.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(base).origin});
   await p.goto(base+'#account');await p.waitForTimeout(500);
   ok(await p.locator('input[type="email"]:visible').count()===0&&await p.isVisible('text=Your sign-in email cannot be changed.'),'account email is read-only');
   await p.fill('#ac-name','E2E Profile');await p.click('[data-name-form] button[type="submit"]');await p.waitForSelector('text=Your name was set once and is now locked.');
@@ -54,6 +55,23 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   ok(await p.locator('#drawer[role="dialog"][aria-modal="true"][aria-hidden="false"]:not([inert])').count()===1&&await p.evaluate(()=>document.activeElement&&document.querySelector('#drawer').contains(document.activeElement)),'component drawer opens as a named modal and moves focus inside');
   await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#drawer').hidden);
   ok(await legacyTrigger.evaluate(el=>document.activeElement===el),'closing the component drawer restores focus to its trigger');
+  // Recently Used means a confirmed recipe-code copy, not a view or preview.
+  await p.evaluate(()=>localStorage.removeItem('codely-recent'));
+  await p.goto(base+'#component/neon-glow-button');await p.waitForTimeout(700);
+  ok((await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-recent')||'[]'))).length===0,'viewing a component does not add Recently Used');
+  await p.click('.cx-code [data-cp]');await p.waitForTimeout(150);
+  ok((await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-recent')||'[]')))[0]==='neon-glow-button','successful recipe copy adds Recently Used');
+  await p.goto(base+'#recent');await p.waitForTimeout(300);
+  ok(await p.isVisible('text=Recipes whose code you successfully copied'),'Recently Used explains its clipboard-based meaning');
+  // Code Doctor exposes real issue categories and requires context for Other.
+  await p.goto(base+'#doctor');await p.waitForTimeout(250);await p.selectOption('#dr-issue','other');
+  ok(await p.isVisible('#dr-other')&&await p.locator('#dr-issue option').count()===11,'Code Doctor has complete issue categories and Other details');
+  await p.fill('#dr-code','<p>Hello</p>');await p.click('#dr-run');ok(/describe/i.test(await p.textContent('#dr-results')),'Code Doctor validates missing Other description');
+  await p.fill('#dr-other','The card flashes when opened');await p.click('#dr-run');ok(/Manual review requested/.test(await p.textContent('#dr-results')),'Code Doctor preserves the reported Other context');
+  // Mascot Studio state, description and popup stay synchronized.
+  await p.goto(base+'#studio');await p.waitForTimeout(300);await p.click('[data-st="pointing-left"]');
+  ok(/left/.test(await p.textContent('#studio-description'))&&await p.locator('#studio-stage .st-pointing-left').count()===1,'Mascot Studio selection updates pose and description');
+  await p.click('#studio-pop');ok(await p.locator('.bot-pop.on .st-pointing-left').count()===1,'mascot popup uses the currently selected state');
   await p.goto(base+'#account');await p.waitForSelector('#ac-photo',{state:'attached'});
   const avatar=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64');
   await p.setInputFiles('#ac-photo',{name:'avatar.png',mimeType:'image/png',buffer:avatar});await p.waitForSelector('.cx-acct-av img',{timeout:5000});
@@ -243,14 +261,28 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   ok(await p.locator('[data-console] .err').count()>0,'console shows runtime error');
   // brand kit
   await p.goto(base+'#brand-kits?new=1');await p.waitForTimeout(500);
+  await p.click('summary:has-text("Browse font catalog")');await p.fill('[data-kit-font-search]','Playfair Display');await p.waitForTimeout(200);await p.selectOption('[data-kit-font-result]','Playfair Display');await p.selectOption('[data-kit-font-target]','heading');await p.click('[data-kit-font-apply]');
+  ok(await p.inputValue('[data-font="heading"]')==='Playfair Display','Brand Kit applies a font from the shared catalog to live configuration');
   await p.click('[data-save]');ok(await p.textContent('#bk-err')!=='','validation message on empty name');
   await p.fill('#bk-name','Acme');await p.fill('#bk-primary','#3B82F6');await p.click('[data-save]');await p.waitForTimeout(400);
   ws=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')));ok(ws.brandKits.length===1&&ws.activeKit===ws.brandKits[0].id,'brand kit saved and active');
   await p.goto(base+'#component/neon-glow-button');await p.waitForTimeout(600);ok(await p.isVisible('text=Brand: Acme'),'kit variant on detail page');
+  // Shared font catalog updates actual Playground CSS and isolated preview/export source.
+  await p.goto(base+'#playground/neon-glow-button');await p.waitForTimeout(900);await p.fill('[data-font-search]','Space Grotesk');await p.waitForTimeout(200);await p.selectOption('[data-font-family]','Space Grotesk');await p.fill('[data-font-target]','.cl-glow');await p.click('[data-font-apply]');await p.waitForTimeout(500);
+  await p.click('#cx-pgt-css');
+  ok(/codely-font:start/.test(await p.inputValue('#cx-pg-ta'))&&/Space Grotesk/.test(await p.inputValue('#cx-pg-ta')),'Playground font choice updates generated CSS');
+  ok(/Space\+Grotesk/.test(await p.locator('[data-stage] iframe').getAttribute('srcdoc')),'Playground preview uses the same selected font source');
+  // Accessibility findings provide remediation and a copyable fix prompt.
+  await p.click('#cx-pgt-html');await p.fill('#cx-pg-ta','<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">');await p.click('[data-a11y] [data-run]');await p.waitForSelector('[data-fix-prompt]',{timeout:8000});
+  ok(await p.isVisible('text=Why it matters:')&&await p.isVisible('text=Recommended correction:'),'accessibility findings explain impact and remediation');
+  await p.click('[data-fix-prompt]');ok((await p.evaluate(()=>navigator.clipboard.readText())).includes('Fix the accessibility issue'),'Copy fix prompt writes actionable guidance');
   // share
   await p.goto(base+'#projects/'+pid);await p.waitForTimeout(300);await p.click('[data-vis="link"]');await p.waitForTimeout(200);
   await p.goto(base+'#dashboard');await p.waitForTimeout(400);ok(await p.isVisible('text=Launch site'),'dashboard shows project');
   await p.goto(base+'#settings');await p.waitForTimeout(800);ok(await p.isVisible('text=Demo mode'),'settings shows demo mode');
+  ok(await p.getByText('Sound is off by default',{exact:false}).isVisible(),'sound settings explain opt-in browser behavior');
+  await p.click('[data-sound]');await p.locator('#st-sound-volume').evaluate(el=>{el.value='55';el.dispatchEvent(new Event('input',{bubbles:true}))});
+  ok(await p.evaluate(()=>localStorage.getItem('codely-sound')==='true'&&JSON.parse(localStorage.getItem('codely-sound-volume'))===55),'sound preference and volume persist only after opt-in');
   await p.goto(base+'#collections');await p.waitForTimeout(300);ok(await p.isVisible('text=Auth ideas'),'collections page shows mine');
   await p.goto(base+'#ai');await p.waitForTimeout(800);
   ok(await p.isVisible('text=Demo mode'),'demo mode shown');
