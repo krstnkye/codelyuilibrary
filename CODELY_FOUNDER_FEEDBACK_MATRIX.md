@@ -27,3 +27,4 @@
 | 23 | Knowledge Core id collisions `ai` / `playground` | Not changed | Agent 01 | | Unique ids across resource types |
 | 24 | Code Checker false JS errors (found in audit) | **Done** | Claude 2 | `002c28d` | Valid JS produces no error |
 | 25 | Code Doctor false "Added max-width" and brace corruption (found in audit) | **Done** | Claude 2 | `002c28d` | Reports only changes it made; mixed HTML never gets appended braces |
+| 26 | About page founder portrait and mascot integration | **Done** | Claude 2 | pending | Mascot showcase uses canonical `mascot.webp` with ambient glow; founder portrait displayed with rounded corners; responsive mobile layout; reduced-motion support; portrait file excluded from git until publication approved |

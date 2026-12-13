@@ -9,7 +9,8 @@ Source of truth: the semantic tokens at the top of `platform.css` (`--c-*`, `--s
 | Name | Codely — The Creative Development Platform for the AI Era |
 | Founder | Kristine Danan |
 | Taglines | "Built by a creator, for creators." · "Build the unbelievable. Without the complexity." · "Dream it. Design it. Vibe code it. Build it." |
-| Mascot | Robot mascot with ten named states (welcome, thinking, happy, etc.), rendered by `CX.mascot()` |
+| Mascot | Robot mascot with ten named states (welcome, thinking, happy, etc.), rendered by `CX.mascot()`. Canonical asset: `mascot.webp` (login page). Also featured on About page with ambient glow showcase. |
+| Founder portrait | `codely-brand/founder-portrait.webp` (437 x 600, EXIF-stripped). Shown on About page; **not committed to git** pending founder publication approval. |
 
 ## Tokens
 
@@ -119,7 +120,7 @@ Themes: dark (default), midnight, light; each remaps the semantic tokens only.
 | Breakpoint | Layout changes |
 |---|---|
 | ≤ 480 px | Single column, full-width cards, stacked inputs |
-| ≤ 700 px | About page: single column grids; creator recovery stacks |
+| ≤ 700 px | About page: single column grids; mascot showcase stacks vertically; founder portrait centers; creator recovery stacks |
 | ≤ 768 px | Sidebar hidden by default; mobile header |
 | ≤ 900 px | Mobile-only elements hidden |
 | ≤ 1080 px | Tool work areas stack vertically; results panel not sticky |
