@@ -85,6 +85,16 @@
 - Cookies, CSRF, password verification, paid-access enforcement, admin role checks, account lockouts, project ownership and unauthenticated static protection remain covered.
 - This is compatibility preparation, not PostgreSQL authentication acceptance. The PostgreSQL account/session/throttle repositories are not injected into the running application by this checkpoint.
 
+## Repository-backed authentication injection checkpoint
+
+- `createAuth()` now accepts the centralized account, session and authentication-throttle repositories without adding parallel endpoints.
+- Registration and account administration use the account repository; successful login creates only a hashed durable session; session reads touch the durable record; logout, password changes and account disable/reset revoke durable sessions; failed-login locks use an opaque SHA-256 scope.
+- Focused JSON-founder and repository tests: 28/28 passed, including a second `createAuth()` instance resolving the same durable session.
+- Full `npm test`: 169 passed, 8 live-PostgreSQL checks skipped because no disposable database is configured locally, 11 explicit unfinished application/storage checks remain TODO, and 0 failed (188 total).
+- `npm run lint`: passed for 342 files and 809 recipes. `npm run check`: 809 components, 57 chunks, 300 reduced-motion recipes and 953 Knowledge resources with zero registry or Knowledge warnings.
+- The unchanged JSON route remains the only active application driver on localhost:8080.
+- This is not live PostgreSQL HTTP acceptance: `serve.js` still fails closed for PostgreSQL, and Agent 03 must verify real sign-in, restart persistence, expiry/revocation, throttling and two-instance session sharing after the asynchronous application bootstrap is published.
+
 ## Executed validation
 
 Focused Node tests validate explicit driver selection, no silent fallback, test-target authorization, repository shape, UUID rejection, explicit legacy migration sources, transactional project save SQL, stale revision conflict, schema compatibility and required migration/RLS controls.

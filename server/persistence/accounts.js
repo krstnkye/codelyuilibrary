@@ -80,6 +80,10 @@ function normalizePatch(patch) {
 function createPostgresAccountRepository(pool) {
   if (!pool || typeof pool.query !== 'function') throw unavailable('A PostgreSQL pool is required.');
   return {
+    list: async function () {
+      const result = await pool.query('SELECT * FROM codely_accounts ORDER BY created_at DESC');
+      return result && Array.isArray(result.rows) ? result.rows.map(accountView) : [];
+    },
     findById: async function (id) {
       requireUuid(id, 'accountId');
       return accountView(row(await pool.query('SELECT * FROM codely_accounts WHERE id=$1', [id])));

@@ -13,7 +13,7 @@
 - Revision-protected reusable Brand Profiles plus private asset metadata for project assets, fonts and profile photos. Asset records enforce account-namespaced storage keys, ownership, media/size/digest rules, font license acknowledgment and recoverable deletion tombstones. Binary object storage and HTTP retrieval are explicitly not implemented by this checkpoint.
 - Durable AI usage reservations use transaction-scoped server/day and account/day advisory locks before counting or inserting, so independent instances share one allowance. Duplicate request UUIDs are replay-safe; commit/release/failure and daily summaries are durable. Idempotency claims bind a bounded operation/key to a SHA-256 request digest and replay only a matching completed response.
 - PostgreSQL Project Core now implements route parity for historical revision reads, restore, duplicate, Project Brain update/clear/context and archive state. `server/projects.js` awaits either synchronous JSON stores or asynchronous repositories, preserving existing JSON behavior while preparing one route implementation for shared persistence.
-- Authentication and the server request boundary now await account/session resolution and account mutations. This checkpoint preserves the existing JSON store and in-memory session implementation while removing the synchronous assumptions that prevented repository injection; PostgreSQL repositories are not activated yet.
+- Authentication and the server request boundary now await account/session resolution and account mutations. `createAuth()` accepts the centralized account, hashed-session and throttle repositories and uses them for registration, sign-in, session touch/revocation and account lockouts. The existing JSON store and in-memory sessions remain the unchanged founder driver; the PostgreSQL HTTP entry point is still intentionally blocked pending complete route composition and live acceptance.
 - Provider-independent repository method contracts for accounts, sessions, projects, personalization, brands, asset metadata, usage and idempotency.
 - Explicit `json` or `postgres` configuration. PostgreSQL mode requires `DATABASE_URL` and cannot silently fall back.
 - Test-database opt-in guard and environment/schema-version validation.
@@ -23,10 +23,10 @@
 
 ## Deliberately not integrated
 
-The founder application still uses the validated JSON stores. The PostgreSQL account/session/throttle adapters exist but are not wired into `server/auth.js`; personalization/brand/asset/usage repositories remain contracts and schema only. PostgreSQL is not installed locally, so the migrations, grants, RLS, multi-instance behavior, backup and restore are unvalidated.
+The founder application still uses the validated JSON stores. The PostgreSQL account/session/throttle adapters are injectable through `server/auth.js`, but `serve.js` does not activate PostgreSQL HTTP mode yet. Personalization, brand, asset, usage and idempotency repositories exist; their public HTTP composition and private binary storage remain incomplete. PostgreSQL is not installed locally, so this new authentication integration still requires Agent 03's live HTTP and two-instance acceptance.
 
 No real account, project, asset or browser record was modified. No cloud service was provisioned and no site was deployed.
 
 ## Current completion branch
 
-`codex/milestone-3-6b-postgres-completion` starts from unified founder master `2616802`. Focused persistence/authentication tests pass 13/13 and lint passes. Live execution remains blocked on an authorized disposable PostgreSQL runtime; `docker`, `podman` and `psql` are unavailable on the current machine. Application wiring, durable usage/idempotency and personalization repositories are the next implementation checkpoints.
+`codex/milestone-3-6b-postgres-completion` starts from unified founder master `2616802`. The latest focused authentication/persistence compatibility suite passes locally. Agent 03 previously accepted schema v2 and the repository foundation against disposable PostgreSQL at `b2e0b4b`; the newer authentication injection still needs live HTTP acceptance. The exact continuation is the asynchronous application composition/bootstrap layer, followed by route wiring for personalization, brands/assets and durable AI usage.

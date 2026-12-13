@@ -43,7 +43,7 @@ function assertRepository(name, repository, methods) {
 }
 
 const REQUIRED = Object.freeze({
-  accounts: ['findById', 'findByEmail', 'create', 'update'],
+  accounts: ['list', 'findById', 'findByEmail', 'create', 'update'],
   sessions: ['create', 'findByTokenHash', 'touch', 'revoke', 'revokeForAccount'],
   authThrottle: ['get', 'recordFailure', 'clear'],
   projects: ['create', 'list', 'get', 'save', 'update', 'history', 'getRevision', 'restoreRevision', 'duplicate', 'updateBrain', 'clearBrain', 'projectContext', 'setArchived'],

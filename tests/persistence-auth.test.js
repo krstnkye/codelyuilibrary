@@ -24,6 +24,9 @@ test('account repository preserves pending accounts, scrypt hashes and session v
     return { rows: [accountRow()] };
   } };
   const repository = createPostgresAccountRepository(pool);
+  const listed = await repository.list();
+  assert.equal(listed.length, 1); assert.equal(listed[0].id, accountId);
+  assert.match(calls[0].sql, /ORDER BY created_at DESC/);
   const pending = await repository.create({ id: accountId, email: ' MEMBER@example.com ', role: 'user', status: 'pending', hash: null });
   assert.equal(pending.email, 'member@example.com'); assert.equal(pending.hash, null); assert.equal(pending.sessionVersion, 1);
   const updated = await repository.update(accountId, { hash: hash, sessionVersion: 2, mustChangePassword: true });

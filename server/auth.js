@@ -177,7 +177,17 @@ function createAuth(options) {
   const env = options.env || process.env;
   const json = options.json;
   const now = options.now || Date.now;
-  const store = options.store || createStore(path.join(options.dataDir, 'accounts.json'));
+  const repositories = options.repositories || null;
+  const accountRepository = repositories && repositories.accounts;
+  const sessionRepository = repositories && repositories.sessions;
+  const throttleRepository = repositories && repositories.authThrottle;
+  const store = options.store || (accountRepository ? {
+    byEmail: function (email) { return accountRepository.findByEmail(email); },
+    byId: function (id) { return accountRepository.findById(id); },
+    all: function () { return accountRepository.list(); },
+    add: function (record) { return accountRepository.create(record); },
+    update: function (id, patch) { return accountRepository.update(id, patch); }
+  } : createStore(path.join(options.dataDir, 'accounts.json')));
   const dataEnvironment = options.dataEnvironment || { id: 'development', label: 'Local development', founderData: false, synthetic: false, shared: false };
   const trustProxy = env.CODELY_TRUST_PROXY === '1';
   const cookieMode = (env.CODELY_COOKIE_SECURE || 'auto').toLowerCase();
@@ -219,35 +229,45 @@ function createAuth(options) {
   function hit(kind, ip) { const list = recent(kind, ip); list.push(now()); ipHits.set(kind + ':' + ip, list); if (ipHits.size > 20000) ipHits.clear(); return list.length; }
   function over(kind, ip) { return recent(kind, ip).length >= LIMITS[kind].max; }
   function limited(kind, ip) { return hit(kind, ip) > LIMITS[kind].max; }
-  function locked(email) { const f = failures.get(email); return !!(f && f.lockedUntil > now()); }
-  function recordFailure(email) {
+  async function locked(email) {
+    if (throttleRepository) { const state = await throttleRepository.get(sha256('account:' + email)); return !!(state.lockedUntil && Date.parse(state.lockedUntil) > now()); }
+    const f = failures.get(email); return !!(f && f.lockedUntil > now());
+  }
+  async function recordFailure(email) {
+    if (throttleRepository) return throttleRepository.recordFailure(sha256('account:' + email), new Date(now()), { windowMs: 15 * MIN, lockAfter: LIMITS.lockAfter, lockMs: LIMITS.lockMs, lockMaxMs: LIMITS.lockMaxMs });
     const f = failures.get(email) || { count: 0, lockedUntil: 0, locks: 0 };
     f.count++;
     if (f.count >= LIMITS.lockAfter) { f.lockedUntil = now() + Math.min(LIMITS.lockMs * Math.pow(2, f.locks), LIMITS.lockMaxMs); f.locks++; f.count = 0; }
     failures.set(email, f);
     if (failures.size > 50000) failures.clear();
   }
+  async function clearFailures(email) { if (throttleRepository) await throttleRepository.clear(sha256('account:' + email)); else failures.delete(email); }
 
   /* ---- sessions ---- */
   async function readSession(req) {
     const c = parseCookies(req), n = names(req), raw = c[n.sid];
     if (!raw || raw.length > 100) return null;
-    const key = sha256(raw), s = sessions.get(key);
+    const key = sha256(raw), stored = sessionRepository ? await sessionRepository.findByTokenHash(key) : sessions.get(key);
+    const s = stored && sessionRepository ? { userId: stored.accountId, role: stored.role, version: stored.sessionVersion, created: Date.parse(stored.createdAt), lastSeen: Date.parse(stored.lastSeenAt) } : stored;
     if (!s) return null;
     const t = now(), lim = SESSION[s.role === 'admin' ? 'admin' : 'user'];
     const u = await store.byId(s.userId);
-    if (!u || u.disabled || statusOf(u) !== 'active' || accessExpired(u, t) || u.role !== s.role || u.sessionVersion !== s.version || t - s.lastSeen > lim.idle || t - s.created > lim.max) { sessions.delete(key); return null; }
+    if (!u || u.disabled || statusOf(u) !== 'active' || accessExpired(u, t) || u.role !== s.role || u.sessionVersion !== s.version || t - s.lastSeen > lim.idle || t - s.created > lim.max) { if (sessionRepository) await sessionRepository.revoke(key); else sessions.delete(key); return null; }
     s.lastSeen = t;
+    if (sessionRepository) await sessionRepository.touch(key, new Date(t));
     return { key: key, session: s, user: u };
   }
-  function startSession(req, res, user) {
+  async function startSession(req, res, user) {
     const n = names(req), raw = token(32), t = now();
     const lim = SESSION[user.role === 'admin' ? 'admin' : 'user'];
-    sessions.set(sha256(raw), { userId: user.id, role: user.role, version: user.sessionVersion, created: t, lastSeen: t });
+    const csrf = rotateCsrf(req, res);
+    if (sessionRepository) await sessionRepository.create({ accountId: user.id, tokenHash: sha256(raw), csrfHash: sha256(csrf), role: user.role, sessionVersion: user.sessionVersion, expiresAt: new Date(t + lim.max).toISOString(), deviceLabel: 'Codely web session' });
+    else sessions.set(sha256(raw), { userId: user.id, role: user.role, version: user.sessionVersion, created: t, lastSeen: t });
     addCookie(res, cookie(n.sid, raw, { maxAge: lim.max }, n.secure));
-    return rotateCsrf(req, res);
+    return csrf;
   }
-  function endSessionsFor(userId) { sessions.forEach(function (s, k) { if (s.userId === userId) sessions.delete(k); }); }
+  async function endSession(key) { if (sessionRepository) return sessionRepository.revoke(key); return sessions.delete(key); }
+  async function endSessionsFor(userId) { if (sessionRepository) return sessionRepository.revokeForAccount(userId); sessions.forEach(function (s, k) { if (s.userId === userId) sessions.delete(k); }); }
   function sweep() { const t = now(); sessions.forEach(function (s, k) { const lim = SESSION[s.role === 'admin' ? 'admin' : 'user']; if (t - s.lastSeen > lim.idle || t - s.created > lim.max) sessions.delete(k); }); }
   const sweeper = setInterval(sweep, 10 * MIN); if (sweeper.unref) sweeper.unref();
 
@@ -282,14 +302,14 @@ function createAuth(options) {
     const ip = clientIp(req), email = normEmail(body.email), pw = body.password;
     if (limited('loginBurst', ip) || over('loginFail', ip)) return json(res, 429, { error: 'Too many sign-in attempts. Wait 15 minutes and try again.' });
     if (!email || typeof pw !== 'string' || !pw || pw.length > PW_MAX * 4) return json(res, 400, { error: 'Enter your email and password.' });
-    if (locked(email)) return json(res, 429, { error: 'Too many failed attempts for this account. Try again later.' });
+    if (await locked(email)) return json(res, 429, { error: 'Too many failed attempts for this account. Try again later.' });
     const u = await store.byEmail(email);
     let ok = false;
     if (u && u.hash && statusOf(u) === 'active') ok = await verifyPassword(pw, u.hash);
     else await verifyPassword(pw, dummyHash || await hashPassword('x'.repeat(PW_MIN))); // same work for unknown emails
     const roleOk = u && (wantAdmin ? u.role === 'admin' : u.role === 'user');
     if (!ok || !roleOk || u.disabled) {
-      recordFailure(email); hit('loginFail', ip);
+      await recordFailure(email); hit('loginFail', ip);
       if (ok && u && u.disabled) return json(res, 403, { error: 'This account is disabled. Contact support.' });
       return json(res, 401, { error: wantAdmin ? GENERIC : GENERIC_USER });
     }
@@ -299,11 +319,11 @@ function createAuth(options) {
     if (u.mustChangePassword && !(u.tempExpiresAt && Date.parse(u.tempExpiresAt) > now())) {
       return json(res, 401, { error: 'Your temporary password has expired. Ask an admin for a new one.' });
     }
-    failures.delete(email);
+    await clearFailures(email);
     // drop any session this browser already had, then issue a brand new one
-    const cur = await readSession(req); if (cur) sessions.delete(cur.key);
+    const cur = await readSession(req); if (cur) await endSession(cur.key);
     await store.update(u.id, { lastLoginAt: new Date(now()).toISOString() });
-    const csrf = startSession(req, res, u);
+    const csrf = await startSession(req, res, u);
     if (wantAdmin) console.log('[auth] admin sign-in: ' + u.email + ' from ' + ip);
     json(res, 200, { user: publicUser(u), csrfToken: csrf });
   }
@@ -324,7 +344,7 @@ function createAuth(options) {
   async function logout(req, res) {
     const body = await readPost(req, res); if (body === undefined) return;
     const cur = await readSession(req), n = names(req);
-    if (cur) sessions.delete(cur.key);
+    if (cur) await endSession(cur.key);
     addCookie(res, cookie(n.sid, '', { maxAge: 0 }, n.secure));
     const csrf = rotateCsrf(req, res);
     json(res, 200, { ok: true, csrfToken: csrf });
@@ -341,8 +361,8 @@ function createAuth(options) {
     if (problem) return json(res, 400, { error: problem, field: 'password' });
     if (cur.user.mustChangePassword && await verifyPassword(body.password, cur.user.hash)) return json(res, 400, { error: 'Choose a new password, not the temporary one.', field: 'password' });
     const u = await store.update(cur.user.id, { hash: await hashPassword(body.password), mustChangePassword: false, tempExpiresAt: null, sessionVersion: (cur.user.sessionVersion || 1) + 1 });
-    endSessionsFor(u.id); // sign out every other device
-    const csrf = startSession(req, res, u);
+    await endSessionsFor(u.id); // sign out every other device
+    const csrf = await startSession(req, res, u);
     json(res, 200, { ok: true, user: publicUser(u), csrfToken: csrf });
   }
   function validAvatar(value) {
@@ -411,7 +431,7 @@ function createAuth(options) {
     if (!u) return json(res, 404, { error: 'No such account.' });
     if (u.id === cur.user.id) return json(res, 400, { error: 'You cannot disable your own account.' });
     await store.update(u.id, { disabled: disabled, sessionVersion: (u.sessionVersion || 1) + (disabled ? 1 : 0) });
-    if (disabled) endSessionsFor(u.id);
+    if (disabled) await endSessionsFor(u.id);
     console.log('[auth] admin ' + cur.user.email + (disabled ? ' disabled ' : ' enabled ') + u.email);
     json(res, 200, { user: adminView(await store.byId(u.id)) });
   }
@@ -438,8 +458,8 @@ function createAuth(options) {
     const patch = { hash: await hashPassword(temp), mustChangePassword: true, tempExpiresAt: new Date(now() + TEMP_TTL).toISOString(), sessionVersion: (u.sessionVersion || 1) + 1 };
     if (action === 'approve') Object.assign(patch, { status: 'active', paymentConfirmed: true, approvedAt: t, approvedBy: cur.user.email, accessExpiresAt: accessEnd(accessPeriod(body), now()), disabled: false });
     await store.update(u.id, patch);
-    endSessionsFor(u.id);
-    failures.delete(u.email);
+    await endSessionsFor(u.id);
+    await clearFailures(u.email);
     console.log('[auth] admin ' + cur.user.email + (action === 'approve' ? ' approved ' : ' reset the password of ') + u.email);
     json(res, 200, { user: adminView(await store.byId(u.id)), tempPassword: temp, expiresAt: patch.tempExpiresAt });
   }
@@ -451,7 +471,7 @@ function createAuth(options) {
     if (u.role !== 'user' || statusOf(u) !== 'active') return json(res, 400, { error: 'Only active member accounts can be renewed.' });
     if (!period) return json(res, 400, accessPeriodError(body));
     const t = now(), updated = await store.update(u.id, { paymentConfirmed: true, renewedAt: new Date(t).toISOString(), renewedBy: cur.user.email, accessExpiresAt: accessEnd(period, t, u.accessExpiresAt) });
-    failures.delete(u.email);
+    await clearFailures(u.email);
     console.log('[auth] admin ' + cur.user.email + ' renewed ' + u.email + ' for ' + (period.months ? period.months + (period.months === 1 ? ' month' : ' months') : period.days + ' days'));
     json(res, 200, { user: adminView(updated) });
   }
