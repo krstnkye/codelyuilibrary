@@ -1,0 +1,21 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const { buildKnowledge } = require('../../server/knowledge/core.js');
+const Search = require('../../server/knowledge/search.js');
+const root = path.resolve(__dirname, '../..');
+const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'search-benchmark.json'), 'utf8'));
+const k = buildKnowledge(root);
+const exactNames = new Set(k.components.map(c => c.name.toLowerCase()));
+const rows = fixture.queries.map(item => {
+  const started = process.hrtime.bigint();
+  const hits = Search.searchComponents(k, item.q, { limit: 5 });
+  const ms = Number(process.hrtime.bigint() - started) / 1e6;
+  const top = hits.map(h => ({ id: h.doc.id, name: h.doc.name, score: h.score }));
+  const verified = exactNames.has(item.q.toLowerCase());
+  const exactPass = verified ? top[0] && top[0].name.toLowerCase() === item.q.toLowerCase() : null;
+  return { query: item.q, kind: item.kind, verifiedExpected: verified, exactPass, latencyMs: Number(ms.toFixed(3)), top };
+});
+const measured = rows.map(r => r.latencyMs).sort((a, b) => a - b);
+const summary = { queries: rows.length, verifiedExpectedQueries: rows.filter(r => r.verifiedExpected).length, exactNamePass: rows.filter(r => r.exactPass === true).length, exactNameFail: rows.filter(r => r.exactPass === false).length, medianLatencyMs: measured[Math.floor(measured.length / 2)], p95LatencyMs: measured[Math.floor(measured.length * .95)], maxLatencyMs: measured[measured.length - 1], humanJudgmentRequired: rows.filter(r => !r.verifiedExpected).length };
+console.log(JSON.stringify({ summary, rows }, null, 2));
