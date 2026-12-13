@@ -23,6 +23,7 @@ Updated: 2026-12-13
 | Agent 01 — Final Milestone 3.5 integration | `codex/codely-master-recovery` from `36eead4` | Integrate Agent 02 accessibility stabilization, regenerate unified delivery, run complete acceptance and publish recovery branch | Completed and published; integration, generated-artifact, documentation and packaging locks released for independent Agent 03 acceptance |
 | Agent 01 — Final frontend integration | `codex/codely-master-recovery` from `30789df` | Integrate Agent 02 prelaunch frontend corrections, run combined acceptance, refresh unified delivery and publish recovery branch | Completed and validated; master integration and QA-harness locks release after packaging/publication |
 | Agent 01 — Milestone 3.6A persistence inventory | `codex/milestone-3-6a-persistence-inventory` from `36eead4` | Read-only persistence inventory, masked founder-data discovery, real-data audit and centralized database/migration architecture planning | Completed and integrated as documentation only; no production code, stored record, database, cloud service or deployment changed |
+| Agent 02 — Functional excellence | `codex/agent02-functional-excellence` from `e55e877` | Recently Used correctness, shared licensed font catalog, functional Playground/Brand Kit controls, Code Doctor, accessibility guidance, opt-in sound and Mascot Studio synchronization | In progress. Search intelligence is **BLOCKED — awaiting Agent 03 handoff**. Claude Design retains broader layouts, navigation and visual-system ownership |
 
 ## Shared-file ownership
 
@@ -41,6 +42,7 @@ Updated: 2026-12-13
 
 ## Current locks
 
+- Agent 02 owns functional edits in `app.js`, `core/store.js`, new `core/fonts.js`, `platform/workspace.js`, `platform/shell.js`, `lab.js`, one additive `index.html` include, narrowly scoped `platform.css`, focused tests and checkpoint documentation for the functional-excellence batch. No authentication, backend API, database, registry, navigation or shared visual redesign is included.
 - Milestone 3.6A completed the seven persistence/audit/planning documents and coordinated status records. Its documentation locks are released after validation; application code, schemas, stored records, `.data`, synthetic fixtures and Agent 02 accessibility files were not modified.
 - Knowledge Core implementation, test and master-delivery locks are released after combined validation and publication. Agent 02 retains exclusive ownership of its interrupted recipe accessibility and browser-locator work.
 - The Knowledge Core correction batch completed `kinetic-type`, `depth-map`, `sound-garden` and `topology` as coherent v2 prompt-only blueprints. Its definition, derived-data, focused-test and coordination locks are released; Agent 02's recipes, application UI and browser acceptance files were untouched.
