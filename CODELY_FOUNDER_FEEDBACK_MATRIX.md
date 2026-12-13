@@ -28,3 +28,4 @@
 | 24 | Code Checker false JS errors (found in audit) | **Done** | Claude 2 | `002c28d` | Valid JS produces no error |
 | 25 | Code Doctor false "Added max-width" and brace corruption (found in audit) | **Done** | Claude 2 | `002c28d` | Reports only changes it made; mixed HTML never gets appended braces |
 | 26 | About page founder portrait and mascot integration | **Done** | Claude 2 | `23bc9e9` | Mascot showcase uses canonical `mascot.webp` with ambient glow; founder portrait displayed with rounded corners; responsive mobile layout; reduced-motion support; portrait file excluded from git until publication approved |
+| 27 | Graceful portrait fallback when image missing | **Done** | Claude 2 | `27f5a61` | About page hides portrait container via onerror when `codely-brand/founder-portrait.webp` is absent; no broken image shown |
