@@ -20,6 +20,11 @@ Exact continuation: Agent 01 reviews the consumer against the finalized contract
 
 ## Current integration baseline
 
+- Founder environment stabilization is integrated: founder mode requires a private external data directory and verified marker, refuses synthetic/test paths, exposes only a safe environment label, and starts reproducibly through `tools/start-founder.ps1`. Normal authentication was verified against the authorized recovery copy and survives server restart; private records remain outside Git.
+- Agent 03's published QA foundation through `8beb9c3` and Agent 02's frontend persistence consumer are integrated without merging the incomplete PostgreSQL branch.
+- Current combined evidence: 136/136 automated tests, 29/29 independent contracts/HTTP, 21/21 adapted browser, maintained E2E, 28-route smoke audit, lint clean and authoritative check 809 components / 57 chunks / 300 reduced-motion recipes / 953 Knowledge resources with zero production validator warnings.
+- Permanent QA intentionally retains 202 reduced-motion review records (197 unreviewed, five stale metadata records), two ambiguous bare resource IDs and search relevance gaps. Composite `resource.key` values are canonical and collision-free; the six-sample motion regression presently fails 6/6 and is an open remediation gate.
+
 - GitHub pull request #1 integrated Agent 01 checkpoints A–E and the additive AI-3 contract at `e561208`.
 - The local `codex/codely-master-recovery` candidate starts from `origin/main` / `57a9887` and integrates Agent 01 through `08a264d` plus Agent 02 through `01ffb33` without replacing either source branch.
 - Agent 02's explicit Creator account-copy and conflict workflow is now present in the local candidate.

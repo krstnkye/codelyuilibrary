@@ -67,6 +67,7 @@ Updated: 2026-12-13
 | Final prelaunch frontend corrections | `codex/codely-master-recovery` after Agent 02 `65be3d9` | Integrated account/settings truth states, accessible legacy dialogs, platform labeling, V1 contracts, Project Core proposal and Claude Design handoff; stabilized the independent browser harness under standard site isolation | 125/125 automated; 29/29 contracts/HTTP; Chrome 21/21 twice; Edge 21/21; maintained E2E; zero registry/Knowledge errors or warnings |
 | Milestone 3.6B database foundation (separate contribution) | `codex/milestone-3-6b-database-foundation` / `fdbcbb8` from `e55e877` | Strict JSON/PostgreSQL selection, legacy migration sources, repository contracts, PostgreSQL schema v1 and project CAS were implemented on a separate contribution branch; they are not active in the founder-facing master | Branch-level tests passed historically, but full repository adapters and current isolated PostgreSQL/two-instance acceptance remain prerequisites for integration |
 | Milestone 3.6 frontend sync foundation | `codex/agent02-milestone-3-6-frontend-sync-foundation` / `9f54585` from `8deae09` | Contract-only persistence UI state machine; confirmed revision labels; unsaved/saving/offline/session/account/conflict states; late-response guard; account-scoped cache, private-asset and confirmed-stat helpers; Creator recovery preserved | 139/139 automated; 29/29 contracts/HTTP; 21/21 adapted browser; maintained E2E; lint 291/809; repository and Knowledge checks report zero errors/warnings |
+| Founder environment + permanent QA/frontend sync integration | `codex/codely-master-recovery` after `48775de` | Preserved the verified external founder environment, integrated Agent 03's Tier A-E QA foundation and Agent 02's frontend-only persistence-state consumer without activating the unfinished PostgreSQL branch or touching private records | 136/136 automated; lint 306/809; repository check 809/57/300/953 with zero production registry/Knowledge warnings; 29/29 contracts/HTTP; 21/21 adapted browser; maintained E2E and 28-route smoke audit pass under installed Chrome. Permanent QA separately reports 202 motion-review records, two ambiguous bare Knowledge IDs and search relevance gaps; the six-sample motion regression currently fails 6/6 and remains open |
 
 ## Current blockers and decisions
 
@@ -79,7 +80,7 @@ Updated: 2026-12-13
 
 ## Next coordinated batch
 
-1. Agent 01/03 reviews and integrates the narrow Agent 02 accessibility contribution; retain the generated registry, Knowledge artifacts and strengthened 21-check browser harness together.
-2. Connect approved Smart Blocks, Quality findings and canonical compiler exports to Creator; then expose Agent Pack review only for eligible standalone projects.
-3. Integrate the complete AI-3 presentation contract in Studio with real progress, usage, provenance, validation and recoverable failure states.
-4. Build the private client workspace and Brand Vault UI against `docs/CLIENT_WORKSPACE_CONTRACTS.md`, including revoked-link and two-account browser journeys.
+1. Agent 03 independently reproduces the founder-environment/QA/frontend-sync master checkpoint; preserve the 202 motion-review records and search benchmark findings as explicit work, not production-registry warning suppression.
+2. Agent 01 completes the remaining repository adapters on the separate Milestone 3.6B branch and runs isolated PostgreSQL plus two-instance acceptance before proposing integration. No founder record migration is authorized.
+3. Agent 02/Claude review the 197 unreviewed and five stale motion records, fixing or documenting them in scoped recipe batches while preserving normal-motion behavior.
+4. Improve registry search against the published 107-query gold standard; current held-out precision@5 is 0.4 and compatibility is 0.667.
