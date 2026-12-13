@@ -210,5 +210,26 @@
     return 'window.addEventListener("load",function(){setTimeout(function(){try{var r=(' + audit.toString() + ')(document,window);window.__codelySend&&window.__codelySend("a11y",r)}catch(e){window.__codelySend&&window.__codelySend("a11y",{error:String(e)})}},350)});';
   }
   var IMPACTS = ['critical', 'serious', 'moderate', 'minor'];
-  return { audit: audit, injection: injection, IMPACTS: IMPACTS };
+  var GUIDES = {
+    'image-alt': { why: 'Without text, a screen reader cannot communicate the image purpose.', fix: 'Add concise alt text that conveys the same meaning, or alt="" when the image is decorative.', example: '<img src="team.jpg" alt="The design team reviewing a prototype">', verify: 'Inspect the element, then read the page with a screen reader to confirm the description is useful.' },
+    'control-name': { why: 'A screen reader needs a name to tell people what the control does.', fix: 'Add visible text or a concise aria-label.', example: '<button type="button" aria-label="Close dialog">×</button>', verify: 'Inspect the accessibility tree and confirm the control has a clear name.' },
+    'label': { why: 'People need a persistent name for each field, including when using speech or a screen reader.', fix: 'Connect a visible label to the field using matching for and id values.', example: '<label for="email">Email</label><input id="email" type="email">', verify: 'Click the label and confirm focus moves to the field; check its accessible name.' },
+    'reduced-motion': { why: 'Large or continuous movement can cause discomfort and make content harder to use.', fix: 'Provide a static or substantially reduced alternative for people who prefer reduced motion.', example: '@media (prefers-reduced-motion: reduce) { .animated { animation: none; transform: none; } }', verify: 'Enable reduced motion in the browser or operating system and confirm content remains visible and usable.' },
+    'focus-visible': { why: 'Keyboard users need a visible indicator of which control will receive the next action.', fix: 'Add a high-contrast :focus-visible outline without removing the browser fallback.', example: ':focus-visible { outline: 3px solid #A78BFA; outline-offset: 3px; }', verify: 'Use only Tab and Shift+Tab and confirm every interactive control has a visible focus indicator.' },
+    'color-contrast': { why: 'Low contrast makes text difficult to read for people with low vision or in bright environments.', fix: 'Adjust foreground or background colors until normal text reaches at least 4.5:1 (3:1 for large text).', example: 'color: #F5F5F0; background: #151719;', verify: 'Re-run the automated check and manually inspect text over images or gradients.' }
+  };
+  function guidance(finding) {
+    var f = finding || {}, g = GUIDES[f.id] || {};
+    var selector = f.selector || 'the affected element';
+    var fix = g.fix || f.help || 'Review the affected element and make the smallest correction that preserves its purpose.';
+    return {
+      severity: f.impact || 'minor', affected: selector,
+      why: g.why || 'This may create an accessibility barrier and needs a manual review in context.',
+      fix: fix, example: g.example || f.snippet || 'No universal code replacement is safe for this finding.',
+      verify: g.verify || 'Verify the correction manually with keyboard navigation and an appropriate assistive technology.',
+      prompt: 'Fix the accessibility issue "' + (f.message || f.id || 'review finding') + '" at ' + selector + '. ' + fix + ' Preserve the existing design and behavior, then explain how to verify the result.',
+      automated: true
+    };
+  }
+  return { audit: audit, injection: injection, IMPACTS: IMPACTS, guidance: guidance };
 });

@@ -293,7 +293,7 @@
     function built() { return CodelyConvert.build(curFmt, fmt(CX.exportCode(rec, current()))); }
     function renderCode() {
       var out = built();
-      if (!viewer) { viewer = CX.codeViewer(out.files, { onCopy: function () { CX.store.bump(rec.id, 'copy'); } }); $('[data-code]', root).appendChild(viewer); }
+      if (!viewer) { viewer = CX.codeViewer(out.files, { onCopy: function () { CX.store.bump(rec.id, 'copy'); CX.recordRecentCopy(rec.id); } }); $('[data-code]', root).appendChild(viewer); }
       else viewer.setFiles(out.files);
       $('[data-install]', root).innerHTML = '<div class="cx-card"><h3>Install</h3><p class="cx-muted" style="font-size:14px;margin:0 0 6px">' + (out.dependencies.length ? 'Needs: ' + out.dependencies.map(function (d) { return '<code>' + esc(d) + '</code>'; }).join(' ') : 'No dependencies.') + '</p><pre class="cx-mono" style="white-space:pre-wrap;margin:0;padding:10px;border-radius:8px;background:var(--c-bg-2);border:1px solid var(--c-border)">' + esc(out.install) + '</pre></div>' +
         '<div class="cx-card"><h3>Where it goes</h3><p class="cx-muted" style="font-size:14px;margin:0">' + esc(out.placement) + '</p></div>' +
