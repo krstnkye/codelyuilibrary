@@ -16,8 +16,7 @@ Date: 2026-12-13. Branch `claude/strict-product-audit`. Evidence: crawl of every
 | Create | `#ai` | `platform/studio.js` | `/api/ai` or demo | Keep |
 | Create | `#brand-kits` | workspace | local store | Keep, redesign |
 | Check & Fix | `#a11y` | workspace | `core/a11y.js` | Keep |
-| Check & Fix | `#checker` | legacy `app.js` | rules | Merge candidate |
-| Check & Fix | `#doctor` | legacy `app.js` | rules | Merge candidate |
+| Check & Fix | `#checkfix`, `#checker`, `#doctor` | legacy `app.js` | rules | **Merged** — one page with Check and Fix tabs (`62b532a`) |
 | Workspace | `#dashboard`, `#projects`, `#collections`, `#favorites`, `#recent`, `#account`, `#settings` | workspace/account | local store + account API | Keep |
 | Learn | `#learn` | `content/learn.js` | 12 lessons | Keep, expand |
 | Learn › Platform guides | `#platform-{systeme,highlevel,wordpress,wix,shopify,webflow,squarespace,clickfunnels,kartra}` | legacy | static guides | Keep as guides |
@@ -50,7 +49,7 @@ After (`002c28d`): DISCOVER (6), CREATE (3), CHECK & FIX (3), WORKSPACE (7, incl
 | Output | list of errors/warnings/tips | applied fixes, tips, corrected code | severity-ordered a11y findings with a live preview |
 | Engine | about 12 regex/structure rules | about 10 rules, 4 auto-fixes | DOM audit in sandbox (`core/a11y.js`) |
 | Overlap | Doctor re-runs the same smart-quote and brace rules | Checker's rules | distinct |
-| Recommendation | **Merge Checker and Doctor** into one "Code Check & Fix" page: Check tab (current Checker), Fix tab (current Doctor), both routes kept as tab deep links. Needs founder approval. | | Keep separate |
+| Recommendation | **Merged** into "Code Check & Fix" page: Check tab, Fix tab, `#checker`/`#doctor`/`#checkfix` all work (`62b532a`). | | Keep separate |
 
 ### Components vs Sections vs Animations
 
@@ -66,7 +65,7 @@ A viewer for the mascot's ten states. Useful to the brand owner and to developer
 
 ## Consolidations that need founder approval
 
-1. Merge Code Checker and Code Doctor into one page with two tabs (routes kept).
+1. ~~Merge Code Checker and Code Doctor into one page with two tabs (routes kept).~~ **Done** (`62b532a`).
 2. Redirect `#library` and `#explore` to `#components` once Explorer's style/motion filters exist there.
 3. Retire the legacy `#brand` form in favour of Brand Kits after checking that no saved `codely-brand` data would be stranded (needs a one-time import).
 

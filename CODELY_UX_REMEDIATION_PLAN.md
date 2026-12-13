@@ -21,7 +21,7 @@ Date: 2026-12-13. Owners: **C2** Claude 2 (design, components), **X1** Codex/Age
 | R-7 | Accessibility Check: preview at least 50 % width, findings as Problem / Why / Fix / Manual check, "Copy fix prompt" | C2 + X2 | none | At 1280 px preview ≥ 560 px wide; copied prompt lists each finding with selector |
 | R-8 | AI Studio: input first, modes as segmented control, 6 starter prompts, result labels (Model / Library / Unavailable) | C2 + X2; provider X1 | X1 provider status API | No result shows without its origin label; provider outage shows a clear unavailable state |
 | R-9 | Code Doctor "Other" issue with description field | X2 | none | Field appears only for Other; included in the report |
-| R-10 | Merge Checker and Doctor into tabs (needs founder approval) | C2 + X2 | founder | Both old routes open the right tab |
+| R-10 | Merge Checker and Doctor into tabs | `62b532a` | | One "Code Check & Fix" page; `#checker` → Check tab, `#doctor` → Fix tab |
 | R-11 | Dashboard: one Continue card, compact counts, quick actions, real onboarding progress | C2 + X2 | X1 account summaries for synced data | Zero values read as "not started", not as broken |
 | R-12 | Projects: explain local-only saving, save status, export discovery, conflict states from Project Core | C2 + X2 | X1 Project Core freeze | Never says "synced" unless the server confirms |
 | R-13 | Brand Kits: 8 original presets, sections, shared font picker | C2 presets, X2 font catalog | X2 catalog | Applying a preset updates previews; custom font upload only via approved asset contract |

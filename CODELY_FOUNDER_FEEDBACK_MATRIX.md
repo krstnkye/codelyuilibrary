@@ -8,7 +8,7 @@
 | 4 | Nine featured resources on the homepage | **Done** | Claude 2 | `33ae00e` | 3 x 3 grid of real, distinct components with live previews |
 | 5 | Code Doctor / Checker input areas too small | **Done** | Claude 2 | `002c28d` | Code editor ≥ 380 px tall at desktop; results beside input |
 | 6 | Code Doctor "Other" issue with description field | Open | Agent 02 | | Description field appears only for Other and is used in the report |
-| 7 | Do Checker and Doctor differ? | **Answered**: mostly overlapping rule sets; merge proposed | Claude 2 | IA review | Founder decision |
+| 7 | Do Checker and Doctor differ? | **Done** — merged into "Code Check & Fix" with Check/Fix tabs | Claude 2 | `62b532a` | `#checker` and `#doctor` both still work |
 | 8 | Components vs Animations distinction | **Answered**: Animations = any recipe with `@keyframes`; explicit `kind` tag proposed | Agent 01, Agent 02 | IA review | Static components no longer listed as Animations |
 | 9 | Platforms section justified? | **Answered**: manual guides only; moved under Learn | Claude 2 | `002c28d` | Labelled "Manual guide" everywhere, including homepage logos (open) |
 | 10 | Brand Kit redesign with premade kits and font picker | Open | Claude 2 design, Agent 02 font catalog | | 8 original presets, sectioned editor, shared 250–300 family catalog |
