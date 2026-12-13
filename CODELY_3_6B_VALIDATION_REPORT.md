@@ -22,6 +22,10 @@
 
 - Agent 03 contribution `80b4dd7` is integrated as an additive QA-only harness.
 - Focused persistence/authentication/migration tests: 15/15 passed locally.
+- Full `npm test`: 152 passed, 5 live-PostgreSQL checks skipped and 11 explicitly unfinished capabilities reported as TODO (168 total; zero failures).
+- `npm run lint`: passed, 332 files and 809 recipes.
+- `npm run check`: passed with 809 runtime components, 57 chunks, 300 reduced-motion recipes and 953 approved Knowledge resources; zero registry or Knowledge warnings.
+- Agent 03 contracts/HTTP: 29/29 passed.
 - Readiness now rejects missing, renamed, checksum-modified and unknown migration records, not only older/newer maximum versions.
 - Local QA harness result without Docker: one executable outage assertion passed, five live PostgreSQL tests explicitly skipped and eleven unfinished capabilities remained TODO. No skip or TODO is represented as acceptance.
 - Agent 03 live rerun command: `npm ci --ignore-scripts && bash qa/postgres/run-acceptance.sh`. Expected live schema version is 2 and the new account/session/throttle repository test must pass before those repositories are independently accepted.
