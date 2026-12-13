@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "baseCheckpoint": "e23842257e6ee34082d46b3088ca79dc4221e15f",
+  "policy": "TODO and BLOCKED are not acceptance; each must be replaced by live synthetic evidence.",
+  "database": [
+    {"id":"DB-2INST","status":"TODO","requirement":"Two independent application instances synchronize accounts and projects."},
+    {"id":"DB-AUTH","status":"TODO","requirement":"Authentication and session lifecycle use durable PostgreSQL repositories."},
+    {"id":"DB-ASSET","status":"TODO","requirement":"Private assets support authorized upload and authenticated retrieval."},
+    {"id":"DB-AI-RECOVERY","status":"TODO","requirement":"AI reservations recover durably after interruption and restart."},
+    {"id":"DB-IDEMP-RECOVERY","status":"TODO","requirement":"Idempotency claims recover safely and remain digest-bound."},
+    {"id":"DB-TLS","status":"TODO","requirement":"Live TLS certificate and hostname verification is exercised."},
+    {"id":"DB-ROLLBACK","status":"TODO","requirement":"Injected transaction failures roll back all mutations."},
+    {"id":"DB-OUTAGE","status":"TODO","requirement":"Outage and restart recover without silent JSON substitution."}
+  ],
+  "frontend": [
+    {"id":"FE-SIDEBAR","status":"TODO","requirement":"Sidebar is closed by default after successful login."},
+    {"id":"FE-HOME-WIDTH","status":"TODO","requirement":"Authenticated homepage uses the full available width."},
+    {"id":"FE-SYNC-001","status":"TODO","requirement":"Reload acknowledgement clears stale local-dirty state."},
+    {"id":"FE-ADMIN-360","status":"TODO","requirement":"Admin Console has no narrow viewport overflow."},
+    {"id":"FE-CHECK-FIX","status":"TODO","requirement":"Code Check & Fix legacy and canonical routes remain compatible."},
+    {"id":"FE-MASCOT","status":"TODO","requirement":"About reuses the official login mascot asset and behavior."},
+    {"id":"FE-INVENTORY","status":"TODO","requirement":"Expanded inventory counts only approved components."},
+    {"id":"FE-MOTION","status":"TODO","requirement":"Motion defects have normal and reduced-motion coverage."}
+  ]
+}
