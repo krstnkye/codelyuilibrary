@@ -1,18 +1,18 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-13T15:57:39.561Z",
+ "syncedAt": "2026-12-13T19:16:22.318Z",
  "stats": {
-  "components": 1250,
+  "components": 1338,
   "categories": 57,
-  "animated": 378,
-  "sections": 484,
+  "animated": 385,
+  "sections": 509,
   "withTailwind": 26,
-  "withJavaScript": 477,
+  "withJavaScript": 495,
   "lessons": 11,
   "prompts": 42,
-  "resources": 1394,
+  "resources": 1482,
   "resourceTypes": {
-   "component": 1250,
+   "component": 1338,
    "prompt": 42,
    "documentation": 35,
    "product": 6,
@@ -31,19 +31,19 @@
   "frameworks": [
    {
     "id": "html",
-    "count": 1250
+    "count": 1338
    },
    {
     "id": "react",
-    "count": 1250
+    "count": 1338
    },
    {
     "id": "tsx",
-    "count": 1250
+    "count": 1338
    },
    {
     "id": "next",
-    "count": 1250
+    "count": 1338
    },
    {
     "id": "tailwind",
@@ -51,7 +51,7 @@
    },
    {
     "id": "systeme",
-    "count": 1250
+    "count": 1338
    }
   ]
  },
@@ -65,7 +65,7 @@
   {
    "id": "images",
    "name": "Images",
-   "count": 18,
+   "count": 20,
    "accessibility": "Requires alt text. Decorative images use alt=\"\"."
   },
   {
@@ -83,7 +83,7 @@
   {
    "id": "rows",
    "name": "Rows & Sections",
-   "count": 16,
+   "count": 18,
    "accessibility": "Use semantic landmarks (section, article). Ensure logical reading order."
   },
   {
@@ -113,175 +113,175 @@
   {
    "id": "navigation",
    "name": "Navigation",
-   "count": 46,
+   "count": 48,
    "accessibility": "Use nav landmark. Indicate current page with aria-current."
   },
   {
    "id": "modals",
    "name": "Modals & Popups",
-   "count": 26,
+   "count": 28,
    "accessibility": "Focus trap, Escape to close, aria-modal, return focus on close."
   },
   {
    "id": "countdown",
    "name": "Countdown Timers",
-   "count": 14,
+   "count": 16,
    "accessibility": "Use aria-live for updates. Provide static fallback."
   },
   {
    "id": "progress",
    "name": "Progress & Steps",
-   "count": 15,
+   "count": 17,
    "accessibility": "Use role=progressbar with aria-valuenow/min/max."
   },
   {
    "id": "social",
    "name": "Social Proof",
-   "count": 16,
+   "count": 18,
    "accessibility": "Decorative ratings need aria-label for the value."
   },
   {
    "id": "video",
    "name": "Video",
-   "count": 13,
+   "count": 15,
    "accessibility": "Provide captions and transcript. Keyboard-accessible controls."
   },
   {
    "id": "footers",
    "name": "Footers",
-   "count": 15,
+   "count": 17,
    "accessibility": "Use contentinfo landmark. Links should be descriptive."
   },
   {
    "id": "dividers",
    "name": "Dividers",
-   "count": 17,
+   "count": 19,
    "accessibility": "Decorative, use role=separator or aria-hidden."
   },
   {
    "id": "loading",
    "name": "Loading & Animations",
-   "count": 40,
+   "count": 42,
    "accessibility": "Use aria-busy on container. Announce completion."
   },
   {
    "id": "heroes",
    "name": "Hero Sections",
-   "count": 26,
+   "count": 27,
    "accessibility": "Use one h1 per page. Background video must be muted with a pause option. Keep text contrast ≥ 4.5:1 over images."
   },
   {
    "id": "glass",
    "name": "Glass & Neumorphism",
-   "count": 15,
+   "count": 17,
    "accessibility": "Frosted panels lower contrast: test text contrast over the busiest part of the background. backdrop-filter needs a solid fallback."
   },
   {
    "id": "pricing",
    "name": "Pricing Tables",
-   "count": 16,
+   "count": 18,
    "accessibility": "Mark the recommended plan in text, not only colour. Use a real list for features and readable prices (no images)."
   },
   {
    "id": "features",
    "name": "Feature Grids",
-   "count": 25,
+   "count": 26,
    "accessibility": "Icons are decorative (aria-hidden). Each feature needs a heading so screen-reader users can jump between them."
   },
   {
    "id": "testimonials",
    "name": "Testimonials & Team",
-   "count": 22,
+   "count": 24,
    "accessibility": "Use blockquote + cite. Auto-rotating sliders need pause controls and must stop on hover/focus."
   },
   {
    "id": "faq",
    "name": "Accordions & FAQ",
-   "count": 22,
+   "count": 24,
    "accessibility": "Use <details>/<summary> or buttons with aria-expanded and aria-controls. Panels must be reachable by keyboard."
   },
   {
    "id": "tabs",
    "name": "Tabs & Carousels",
-   "count": 14,
+   "count": 16,
    "accessibility": "Tabs use role=tablist/tab/tabpanel with arrow-key support. Carousels need prev/next buttons and a pause control."
   },
   {
    "id": "tooltips",
    "name": "Tooltips & Popovers",
-   "count": 19,
+   "count": 21,
    "accessibility": "Show on focus as well as hover. Link with aria-describedby. Never put essential info only in a tooltip."
   },
   {
    "id": "alerts",
    "name": "Alerts & Toasts",
-   "count": 32,
+   "count": 33,
    "accessibility": "Use role=status for info and role=alert for errors. Toasts need a close button and should not disappear too fast."
   },
   {
    "id": "badges",
    "name": "Badges & Chips",
-   "count": 32,
+   "count": 34,
    "accessibility": "Status badges need text, not only colour. Removable chips need an accessible “Remove” label."
   },
   {
    "id": "avatars",
    "name": "Avatars & Profiles",
-   "count": 16,
+   "count": 18,
    "accessibility": "Avatar images need alt text with the person’s name; initials fallbacks should be aria-hidden with a visible name nearby."
   },
   {
    "id": "cursor",
    "name": "Cursor Effects",
-   "count": 16,
+   "count": 18,
    "accessibility": "Never hide the system cursor on touch devices. Disable trails for prefers-reduced-motion."
   },
   {
    "id": "toggles",
    "name": "Toggles & Switches",
-   "count": 21,
+   "count": 23,
    "accessibility": "Use a real checkbox or role=switch with aria-checked. The label must say what is toggled."
   },
   {
    "id": "stats",
    "name": "Counters & Stats",
-   "count": 21,
+   "count": 23,
    "accessibility": "Animated numbers must end on the real value in the HTML so screen readers and no-JS visitors see it."
   },
   {
    "id": "timeline",
    "name": "Timelines & Steps",
-   "count": 15,
+   "count": 17,
    "accessibility": "Use an ordered list (ol) so the order is announced. Mark the current step with aria-current=\"step\"."
   },
   {
    "id": "pagination",
    "name": "Breadcrumbs & Pagination",
-   "count": 18,
+   "count": 20,
    "accessibility": "Wrap in nav with aria-label. Mark the current page with aria-current=\"page\"."
   },
   {
    "id": "search",
    "name": "Search & Filters",
-   "count": 15,
+   "count": 17,
    "accessibility": "Search inputs need a label (visible or aria-label) and role=search on the wrapper. Announce result counts."
   },
   {
    "id": "decor",
    "name": "CSS Art & Decor",
-   "count": 15,
+   "count": 17,
    "accessibility": "Purely decorative: add aria-hidden=\"true\" and respect prefers-reduced-motion."
   },
   {
    "id": "bento",
    "name": "Bento Grids",
-   "count": 14,
+   "count": 16,
    "accessibility": "Keep a logical reading order in the HTML: the grid only changes the visual placement."
   },
   {
    "id": "auth",
    "name": "Authentication",
-   "count": 22,
+   "count": 24,
    "accessibility": "Use real <label>s, autocomplete attributes (email, current-password, one-time-code) and announce errors with role=\"alert\"."
   },
   {
@@ -311,13 +311,13 @@
   {
    "id": "tables",
    "name": "Data Tables",
-   "count": 19,
+   "count": 21,
    "accessibility": "Use real <table>, <caption>, <th scope>. Sortable headers are buttons inside <th> with aria-sort on the th."
   },
   {
    "id": "charts",
    "name": "Charts & Graphs",
-   "count": 18,
+   "count": 20,
    "accessibility": "Every chart needs a text alternative: an SVG <title>/<desc>, a visible summary, or a hidden data table."
   },
   {
@@ -329,73 +329,73 @@
   {
    "id": "community",
    "name": "Social & Community",
-   "count": 15,
+   "count": 17,
    "accessibility": "Give icon-only actions (like, reply, share) an aria-label and aria-pressed for toggles. Use <article> for each post or comment."
   },
   {
    "id": "media",
    "name": "Files & Media",
-   "count": 18,
+   "count": 20,
    "accessibility": "File inputs must stay real <input type=\"file\"> with a label; dropzones need a keyboard path. Players need labelled buttons, a labelled seek slider and visible time text."
   },
   {
    "id": "chat",
    "name": "Chat & Messaging",
-   "count": 15,
+   "count": 17,
    "accessibility": "Put new messages in a role=\"log\" region so screen readers hear them. Label the composer, and make Enter-to-send discoverable."
   },
   {
    "id": "calendar",
    "name": "Calendar & Dates",
-   "count": 16,
+   "count": 18,
    "accessibility": "Date grids should be a role=\"grid\" or a table with arrow-key movement; every day button needs a full date label, and the selected day aria-pressed or aria-selected."
   },
   {
    "id": "maps",
    "name": "Maps & Location",
-   "count": 13,
+   "count": 15,
    "accessibility": "A map is never the only way to get an address: always show the address as text with a link to open it in a maps app."
   },
   {
    "id": "onboarding",
    "name": "Onboarding",
-   "count": 17,
+   "count": 19,
    "accessibility": "Tours must be skippable, keep focus inside the current step, and return focus to the page when closed."
   },
   {
    "id": "errors",
    "name": "Error Pages",
-   "count": 15,
+   "count": 17,
    "accessibility": "Say what went wrong in plain words in the <h1>, and always give a way forward: a home link, search, or retry button."
   },
   {
    "id": "consent",
    "name": "Cookie Consent",
-   "count": 11,
+   "count": 14,
    "accessibility": "Reject must be as easy to reach as Accept. Use real switches with labels, and let people reopen their choices later."
   },
   {
    "id": "print",
    "name": "Print Layouts",
-   "count": 11,
+   "count": 14,
    "accessibility": "Print styles should hide navigation, keep contrast black on white, print link URLs, and avoid breaking tables and figures across pages."
   },
   {
    "id": "blog",
    "name": "Blog & Articles",
-   "count": 19,
+   "count": 21,
    "accessibility": "Use <article>, one <h1>, real heading levels, <time datetime>, and alt text that describes what the image adds."
   },
   {
    "id": "team",
    "name": "Team & About",
-   "count": 15,
+   "count": 17,
    "accessibility": "Photos of people need alt text with their name. Social icon links need an aria-label like \"Maya on LinkedIn\"."
   },
   {
    "id": "compare",
    "name": "Comparison Tables",
-   "count": 14,
+   "count": 15,
    "accessibility": "Check and cross icons need text (\"Included\", \"Not included\"). Use a real table with <th scope> so each cell is announced with its plan and feature."
   }
  ],
@@ -27100,6 +27100,1724 @@
    ],
    "sourceFile": "recipes-40.js",
    "hash": "fff11dee63466197",
+   "status": "published"
+  },
+  {
+   "id": "age-confirmation-overlay",
+   "name": "Age Confirmation Overlay",
+   "category": "consent",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "693a1b84671ca0da",
+   "status": "published"
+  },
+  {
+   "id": "data-processing-agreement-toggle",
+   "name": "Data Processing Agreement Toggle",
+   "category": "consent",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "40b7ae043b981707",
+   "status": "published"
+  },
+  {
+   "id": "newsletter-frequency-preference",
+   "name": "Newsletter Frequency Preference",
+   "category": "consent",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "b6bb44a23df4df23",
+   "status": "published"
+  },
+  {
+   "id": "invoice-print-template",
+   "name": "Invoice Print Template",
+   "category": "print",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "5099cc39c59c4c55",
+   "status": "published"
+  },
+  {
+   "id": "receipt-confirmation-slip",
+   "name": "Receipt Confirmation Slip",
+   "category": "print",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "59b93769ac2de431",
+   "status": "published"
+  },
+  {
+   "id": "certificate-of-completion",
+   "name": "Certificate of Completion",
+   "category": "print",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "1867f30521a934db",
+   "status": "published"
+  },
+  {
+   "id": "nearby-stores-finder-card",
+   "name": "Nearby Stores Finder Card",
+   "category": "maps",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "9c3545fc522e7911",
+   "status": "published"
+  },
+  {
+   "id": "delivery-range-picker",
+   "name": "Delivery Range Picker",
+   "category": "maps",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "9e5d087b3dd97708",
+   "status": "published"
+  },
+  {
+   "id": "video-transcript-viewer",
+   "name": "Video Transcript Viewer",
+   "category": "video",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "9d93620a08e28b2e",
+   "status": "published"
+  },
+  {
+   "id": "video-speed-control-bar",
+   "name": "Video Speed Control Bar",
+   "category": "video",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "2450963f95b697d9",
+   "status": "published"
+  },
+  {
+   "id": "portfolio-bento-grid",
+   "name": "Portfolio Bento Grid",
+   "category": "bento",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "6c75f9cc04cf9d9f",
+   "status": "published"
+  },
+  {
+   "id": "stats-bento-dashboard",
+   "name": "Stats Bento Dashboard",
+   "category": "bento",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "917b465cf6ffe8f7",
+   "status": "published"
+  },
+  {
+   "id": "pricing-comparison-slider",
+   "name": "Pricing Comparison Slider",
+   "category": "compare",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "9cc148fb2932bd0b",
+   "status": "published"
+  },
+  {
+   "id": "underline-tab-group",
+   "name": "Underline Tab Group",
+   "category": "tabs",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "355cdc32c5de954e",
+   "status": "published"
+  },
+  {
+   "id": "pill-tab-selector",
+   "name": "Pill Tab Selector",
+   "category": "tabs",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "30339a8475a5b1da",
+   "status": "published"
+  },
+  {
+   "id": "flash-sale-countdown-banner",
+   "name": "Flash Sale Countdown Banner",
+   "category": "countdown",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "a2535a5ecb60f5bc",
+   "status": "published"
+  },
+  {
+   "id": "event-countdown-card",
+   "name": "Event Countdown Card",
+   "category": "countdown",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "d2dbdf0ba0395563",
+   "status": "published"
+  },
+  {
+   "id": "command-palette-overlay",
+   "name": "Command Palette Overlay",
+   "category": "search",
+   "tags": [
+    "hover",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "2b450b275b092d78",
+   "status": "published"
+  },
+  {
+   "id": "filtered-tag-search-input",
+   "name": "Filtered Tag Search Input",
+   "category": "search",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "d64229a2c7001efe",
+   "status": "published"
+  },
+  {
+   "id": "vertical-milestone-timeline",
+   "name": "Vertical Milestone Timeline",
+   "category": "timeline",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "e930c01cba6738b4",
+   "status": "published"
+  },
+  {
+   "id": "horizontal-step-progress",
+   "name": "Horizontal Step Progress",
+   "category": "timeline",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "208c05e99682bad5",
+   "status": "published"
+  },
+  {
+   "id": "multi-step-progress-tracker",
+   "name": "Multi-Step Progress Tracker",
+   "category": "progress",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "9ba22983acd25d80",
+   "status": "published"
+  },
+  {
+   "id": "skill-level-bars",
+   "name": "Skill Level Bars",
+   "category": "progress",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "d78e15aef323ea52",
+   "status": "published"
+  },
+  {
+   "id": "discussion-thread-card",
+   "name": "Discussion Thread Card",
+   "category": "community",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "45c10dd18c5535b4",
+   "status": "published"
+  },
+  {
+   "id": "member-reputation-badge",
+   "name": "Member Reputation Badge",
+   "category": "community",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "34a9ea146a16aef4",
+   "status": "published"
+  },
+  {
+   "id": "chat-typing-dots-indicator",
+   "name": "Chat Typing Dots Indicator",
+   "category": "chat",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "86586996e01b8a7c",
+   "status": "published"
+  },
+  {
+   "id": "message-reaction-bar",
+   "name": "Message Reaction Bar",
+   "category": "chat",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "71fbcc04a5b686b2",
+   "status": "published"
+  },
+  {
+   "id": "scheduled-maintenance-screen",
+   "name": "Scheduled Maintenance Screen",
+   "category": "errors",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "10d3e1bb5a0c2783",
+   "status": "published"
+  },
+  {
+   "id": "rate-limit-warning-banner",
+   "name": "Rate Limit Warning Banner",
+   "category": "errors",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "66c2f45541eb531e",
+   "status": "published"
+  },
+  {
+   "id": "team-member-grid-card",
+   "name": "Team Member Grid Card",
+   "category": "team",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "c24c870acbd39f93",
+   "status": "published"
+  },
+  {
+   "id": "organizational-chart-row",
+   "name": "Organizational Chart Row",
+   "category": "team",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "97c9827d6d244516",
+   "status": "published"
+  },
+  {
+   "id": "radial-gradient-mesh-backdrop",
+   "name": "Radial Gradient Mesh Backdrop",
+   "category": "decor",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "a241f01211b92176",
+   "status": "published"
+  },
+  {
+   "id": "dot-grid-pattern-section",
+   "name": "Dot Grid Pattern Section",
+   "category": "decor",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "8a8435880d92d3d8",
+   "status": "published"
+  },
+  {
+   "id": "four-column-footer-with-newsletter",
+   "name": "Four-Column Footer with Newsletter",
+   "category": "footers",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "aa3f19c34fc0c5d3",
+   "status": "published"
+  },
+  {
+   "id": "minimal-centered-footer",
+   "name": "Minimal Centered Footer",
+   "category": "footers",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "10b05a8f276395b5",
+   "status": "published"
+  },
+  {
+   "id": "glass-notification-panel",
+   "name": "Glass Notification Panel",
+   "category": "glass",
+   "tags": [
+    "glass",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "8a4dd91b756bb786",
+   "status": "published"
+  },
+  {
+   "id": "glass-music-player-widget",
+   "name": "Glass Music Player Widget",
+   "category": "glass",
+   "tags": [
+    "gradient",
+    "glass",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "688f7f9e89b44d45",
+   "status": "published"
+  },
+  {
+   "id": "feature-comparison-row",
+   "name": "Feature Comparison Row",
+   "category": "rows",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "71ba7888e04ee9f8",
+   "status": "published"
+  },
+  {
+   "id": "activity-log-row",
+   "name": "Activity Log Row",
+   "category": "rows",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "2fe5315ee775f73d",
+   "status": "published"
+  },
+  {
+   "id": "mini-week-strip",
+   "name": "Mini Week Strip",
+   "category": "calendar",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "9d14b2dd2c5b17b9",
+   "status": "published"
+  },
+  {
+   "id": "event-list-day-view",
+   "name": "Event List Day View",
+   "category": "calendar",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "88a000d4fcb11dea",
+   "status": "published"
+  },
+  {
+   "id": "custom-cursor-trail-effect",
+   "name": "Custom Cursor Trail Effect",
+   "category": "cursor",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "2dcc21d1d4f4fa3f",
+   "status": "published"
+  },
+  {
+   "id": "magnetic-button-effect",
+   "name": "Magnetic Button Effect",
+   "category": "cursor",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "7bbf6dfe7312c670",
+   "status": "published"
+  },
+  {
+   "id": "avatar-group-with-overflow-count",
+   "name": "Avatar Group with Overflow Count",
+   "category": "avatars",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "261a513cf49756b7",
+   "status": "published"
+  },
+  {
+   "id": "avatar-with-editable-badge",
+   "name": "Avatar with Editable Badge",
+   "category": "avatars",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "ab1f684a25859746",
+   "status": "published"
+  },
+  {
+   "id": "annual-vs-monthly-toggle-pricing",
+   "name": "Annual vs Monthly Toggle Pricing",
+   "category": "pricing",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "bf9ff87163114a40",
+   "status": "published"
+  },
+  {
+   "id": "usage-based-pricing-calculator",
+   "name": "Usage-Based Pricing Calculator",
+   "category": "pricing",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "d0f5b11752b32b75",
+   "status": "published"
+  },
+  {
+   "id": "share-sheet-modal",
+   "name": "Share Sheet Modal",
+   "category": "social",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "56794c7d3e3df00a",
+   "status": "published"
+  },
+  {
+   "id": "social-proof-counter-bar",
+   "name": "Social Proof Counter Bar",
+   "category": "social",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "f2f08a9f87bb0e00",
+   "status": "published"
+  },
+  {
+   "id": "feature-tour-tooltip",
+   "name": "Feature Tour Tooltip",
+   "category": "onboarding",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "19909f528a752a60",
+   "status": "published"
+  },
+  {
+   "id": "welcome-checklist-overlay",
+   "name": "Welcome Checklist Overlay",
+   "category": "onboarding",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "1e2d05cf6167a36d",
+   "status": "published"
+  },
+  {
+   "id": "center-fade-gradient-rule",
+   "name": "Center Fade Gradient Rule",
+   "category": "dividers",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "a6c12798925d63c1",
+   "status": "published"
+  },
+  {
+   "id": "text-divider-with-icon",
+   "name": "Text Divider with Icon",
+   "category": "dividers",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "579c57b341c2b1c0",
+   "status": "published"
+  },
+  {
+   "id": "image-comparison-scrubber",
+   "name": "Image Comparison Scrubber",
+   "category": "images",
+   "tags": [
+    "interactive",
+    "gradient"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "a91c7619db4af4f7",
+   "status": "published"
+  },
+  {
+   "id": "lightbox-image-grid",
+   "name": "Lightbox Image Grid",
+   "category": "images",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "8640a2b70455e0ca",
+   "status": "published"
+  },
+  {
+   "id": "numbered-pagination-with-ellipsis",
+   "name": "Numbered Pagination with Ellipsis",
+   "category": "pagination",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "e1fce7c4f90d7fc7",
+   "status": "published"
+  },
+  {
+   "id": "load-more-button-with-count",
+   "name": "Load More Button with Count",
+   "category": "pagination",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "cc8762a638a91072",
+   "status": "published"
+  },
+  {
+   "id": "donut-chart-with-center-label",
+   "name": "Donut Chart with Center Label",
+   "category": "charts",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "630273706927ab8f",
+   "status": "published"
+  },
+  {
+   "id": "stacked-bar-chart",
+   "name": "Stacked Bar Chart",
+   "category": "charts",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "63686df8c50be95d",
+   "status": "published"
+  },
+  {
+   "id": "waveform-audio-controls",
+   "name": "Waveform Audio Controls",
+   "category": "media",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "91c8f2f2186a96bb",
+   "status": "published"
+  },
+  {
+   "id": "podcast-episode-card",
+   "name": "Podcast Episode Card",
+   "category": "media",
+   "tags": [
+    "responsive-tuned",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "492081e5ee0988a7",
+   "status": "published"
+  },
+  {
+   "id": "sortable-data-table-header",
+   "name": "Sortable Data Table Header",
+   "category": "tables",
+   "tags": [
+    "hover",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "deef503052c8b3d0",
+   "status": "published"
+  },
+  {
+   "id": "collapsible-detail-table",
+   "name": "Collapsible Detail Table",
+   "category": "tables",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "b005ddac4b1048e2",
+   "status": "published"
+  },
+  {
+   "id": "blog-post-hero-card",
+   "name": "Blog Post Hero Card",
+   "category": "blog",
+   "tags": [
+    "hover",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "0ee1979f6125ff1f",
+   "status": "published"
+  },
+  {
+   "id": "writer-attribution-byline",
+   "name": "Writer Attribution Byline",
+   "category": "blog",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "892b3f8c12b06b26",
+   "status": "published"
+  },
+  {
+   "id": "descriptive-arrow-tooltip",
+   "name": "Descriptive Arrow Tooltip",
+   "category": "tooltips",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "e964d31cf23ddb28",
+   "status": "published"
+  },
+  {
+   "id": "keyboard-shortcut-hint",
+   "name": "Keyboard Shortcut Hint",
+   "category": "tooltips",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "23e08bb3f8a1e36a",
+   "status": "published"
+  },
+  {
+   "id": "live-metric-counter-card",
+   "name": "Live Metric Counter Card",
+   "category": "stats",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "81bc5ef98b8272d1",
+   "status": "published"
+  },
+  {
+   "id": "comparison-stat-pair",
+   "name": "Comparison Stat Pair",
+   "category": "stats",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "d31c8c850d797cd5",
+   "status": "published"
+  },
+  {
+   "id": "labeled-switch-with-description",
+   "name": "Labeled Switch with Description",
+   "category": "toggles",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "form",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "c02e364086ca2915",
+   "status": "published"
+  },
+  {
+   "id": "button-group-toggle",
+   "name": "Button Group Toggle",
+   "category": "toggles",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "2e986e6b59cd8c5a",
+   "status": "published"
+  },
+  {
+   "id": "six-digit-verification-entry",
+   "name": "Six-Digit Verification Entry",
+   "category": "auth",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "6baeb4f0569340bd",
+   "status": "published"
+  },
+  {
+   "id": "live-password-strength-gauge",
+   "name": "Live Password Strength Gauge",
+   "category": "auth",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "06bc308d283ba28e",
+   "status": "published"
+  },
+  {
+   "id": "video-quote-testimonial",
+   "name": "Video Quote Testimonial",
+   "category": "testimonials",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "58d205baf8f975fb",
+   "status": "published"
+  },
+  {
+   "id": "star-rating-testimonial-row",
+   "name": "Star Rating Testimonial Row",
+   "category": "testimonials",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "3bc545dbc83dd445",
+   "status": "published"
+  },
+  {
+   "id": "searchable-faq-section",
+   "name": "Searchable FAQ Section",
+   "category": "faq",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "91b035c6b49782fd",
+   "status": "published"
+  },
+  {
+   "id": "side-by-side-faq-layout",
+   "name": "Side-by-Side FAQ Layout",
+   "category": "faq",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "85cf2c4995842eb8",
+   "status": "published"
+  },
+  {
+   "id": "six-feature-icon-grid",
+   "name": "Six-Feature Icon Grid",
+   "category": "features",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "147e61a393e25e14",
+   "status": "published"
+  },
+  {
+   "id": "split-hero-with-video-background",
+   "name": "Split Hero with Video Background",
+   "category": "heroes",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "gradient",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "14c249a13a5417f8",
+   "status": "published"
+  },
+  {
+   "id": "confirmation-dialog-with-icon",
+   "name": "Confirmation Dialog with Icon",
+   "category": "modals",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "c518bf620a34ff99",
+   "status": "published"
+  },
+  {
+   "id": "mobile-action-sheet",
+   "name": "Mobile Action Sheet",
+   "category": "modals",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "0586b5b44d4cc252",
+   "status": "published"
+  },
+  {
+   "id": "breadcrumb-navigation-bar",
+   "name": "Breadcrumb Navigation Bar",
+   "category": "navigation",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "e76edb7d8989316a",
+   "status": "published"
+  },
+  {
+   "id": "sidebar-navigation-with-icons",
+   "name": "Sidebar Navigation with Icons",
+   "category": "navigation",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "734a669dd8d5d5aa",
+   "status": "published"
+  },
+  {
+   "id": "status-dot-badge",
+   "name": "Status Dot Badge",
+   "category": "badges",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "7265586c1483e4d5",
+   "status": "published"
+  },
+  {
+   "id": "version-badge-with-copy",
+   "name": "Version Badge with Copy",
+   "category": "badges",
+   "tags": [
+    "interactive"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "ca8e119e3842a997",
+   "status": "published"
+  },
+  {
+   "id": "success-alert-with-action",
+   "name": "Success Alert with Action",
+   "category": "alerts",
+   "tags": [
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "fe019031d055ce21",
+   "status": "published"
+  },
+  {
+   "id": "card-shimmer-skeleton",
+   "name": "Card Shimmer Skeleton",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "e8b98d879a4e5bb0",
+   "status": "published"
+  },
+  {
+   "id": "brand-accent-spinner",
+   "name": "Brand Accent Spinner",
+   "category": "loading",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "frameworks": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "sourceFile": "recipes-41.js",
+   "hash": "d8fa4979fb47ad7a",
    "status": "published"
   }
  ],
@@ -69244,6 +70962,2724 @@
    ],
    "relations": [],
    "hash": "fb981e3a5fc5a5c8"
+  },
+  {
+   "key": "component:age-confirmation-overlay",
+   "id": "age-confirmation-overlay",
+   "type": "component",
+   "name": "Age Confirmation Overlay",
+   "summary": "Full-screen age confirmation overlay with branded backdrop",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/age-confirmation-overlay",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "efb5f19dab4a019b"
+  },
+  {
+   "key": "component:data-processing-agreement-toggle",
+   "id": "data-processing-agreement-toggle",
+   "type": "component",
+   "name": "Data Processing Agreement Toggle",
+   "summary": "Expandable data processing terms with accept/decline",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/data-processing-agreement-toggle",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "64be7887fd6a936a"
+  },
+  {
+   "key": "component:newsletter-frequency-preference",
+   "id": "newsletter-frequency-preference",
+   "type": "component",
+   "name": "Newsletter Frequency Preference",
+   "summary": "Radio-based email frequency selector with descriptions",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/newsletter-frequency-preference",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "form",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "ef40cd0a1a22d468"
+  },
+  {
+   "key": "component:invoice-print-template",
+   "id": "invoice-print-template",
+   "type": "component",
+   "name": "Invoice Print Template",
+   "summary": "Clean invoice layout optimized for printing",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/invoice-print-template",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "b3d8b0e4ac8a20ff"
+  },
+  {
+   "key": "component:receipt-confirmation-slip",
+   "id": "receipt-confirmation-slip",
+   "type": "component",
+   "name": "Receipt Confirmation Slip",
+   "summary": "Minimal receipt with item list and total",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/receipt-confirmation-slip",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "dc78f40199be3806"
+  },
+  {
+   "key": "component:certificate-of-completion",
+   "id": "certificate-of-completion",
+   "type": "component",
+   "name": "Certificate of Completion",
+   "summary": "Printable certificate with decorative border",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/certificate-of-completion",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "e51656e2317911a6"
+  },
+  {
+   "key": "component:nearby-stores-finder-card",
+   "id": "nearby-stores-finder-card",
+   "type": "component",
+   "name": "Nearby Stores Finder Card",
+   "summary": "Map placeholder with nearby store list",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/nearby-stores-finder-card",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "00fba93a04134cca"
+  },
+  {
+   "key": "component:delivery-range-picker",
+   "id": "delivery-range-picker",
+   "type": "component",
+   "name": "Delivery Range Picker",
+   "summary": "Distance slider with area indicator",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/delivery-range-picker",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "ccfa13a479c8fd33"
+  },
+  {
+   "key": "component:video-transcript-viewer",
+   "id": "video-transcript-viewer",
+   "type": "component",
+   "name": "Video Transcript Viewer",
+   "summary": "Side-by-side video placeholder and scrollable transcript",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/video-transcript-viewer",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "478d8a950a9b845d"
+  },
+  {
+   "key": "component:video-speed-control-bar",
+   "id": "video-speed-control-bar",
+   "type": "component",
+   "name": "Video Speed Control Bar",
+   "summary": "Playback speed selector with highlight on active rate",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/video-speed-control-bar",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "012756c7d1deca22"
+  },
+  {
+   "key": "component:portfolio-bento-grid",
+   "id": "portfolio-bento-grid",
+   "type": "component",
+   "name": "Portfolio Bento Grid",
+   "summary": "Asymmetric bento layout for portfolio pieces",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/portfolio-bento-grid",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "9231e5b4f63b684c"
+  },
+  {
+   "key": "component:stats-bento-dashboard",
+   "id": "stats-bento-dashboard",
+   "type": "component",
+   "name": "Stats Bento Dashboard",
+   "summary": "Bento grid with key metrics in varied sizes",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/stats-bento-dashboard",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "54e514098632fd4c"
+  },
+  {
+   "key": "component:pricing-comparison-slider",
+   "id": "pricing-comparison-slider",
+   "type": "component",
+   "name": "Pricing Comparison Slider",
+   "summary": "Two plans side by side with highlight on recommended",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/pricing-comparison-slider",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "e0b603d85d36dfcd"
+  },
+  {
+   "key": "component:underline-tab-group",
+   "id": "underline-tab-group",
+   "type": "component",
+   "name": "Underline Tab Group",
+   "summary": "Horizontal tabs with animated underline indicator",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/underline-tab-group",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "6fccecf22b7d2706"
+  },
+  {
+   "key": "component:pill-tab-selector",
+   "id": "pill-tab-selector",
+   "type": "component",
+   "name": "Pill Tab Selector",
+   "summary": "Rounded pill-shaped tabs with filled active state",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/pill-tab-selector",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "5e4a1349ccabb1a4"
+  },
+  {
+   "key": "component:flash-sale-countdown-banner",
+   "id": "flash-sale-countdown-banner",
+   "type": "component",
+   "name": "Flash Sale Countdown Banner",
+   "summary": "Urgent countdown with pulsing background",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/flash-sale-countdown-banner",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "979eedbcc589f39f"
+  },
+  {
+   "key": "component:event-countdown-card",
+   "id": "event-countdown-card",
+   "type": "component",
+   "name": "Event Countdown Card",
+   "summary": "Card counting down to a specific event date",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/event-countdown-card",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "6622bbbc9f2be582"
+  },
+  {
+   "key": "component:command-palette-overlay",
+   "id": "command-palette-overlay",
+   "type": "component",
+   "name": "Command Palette Overlay",
+   "summary": "Keyboard-activated search with categories and shortcuts",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/command-palette-overlay",
+   "tags": [
+    "hover",
+    "form",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "3d97ccea90ab18ff"
+  },
+  {
+   "key": "component:filtered-tag-search-input",
+   "id": "filtered-tag-search-input",
+   "type": "component",
+   "name": "Filtered Tag Search Input",
+   "summary": "Search input with active filter tags below",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/filtered-tag-search-input",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "form",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "c42bcf216a325370"
+  },
+  {
+   "key": "component:vertical-milestone-timeline",
+   "id": "vertical-milestone-timeline",
+   "type": "component",
+   "name": "Vertical Milestone Timeline",
+   "summary": "Project milestones with alternating left-right cards",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/vertical-milestone-timeline",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "c8f1e62ec694d1df"
+  },
+  {
+   "key": "component:horizontal-step-progress",
+   "id": "horizontal-step-progress",
+   "type": "component",
+   "name": "Horizontal Step Progress",
+   "summary": "Horizontal steps with connecting lines and icons",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/horizontal-step-progress",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "2d8eaa954735850f"
+  },
+  {
+   "key": "component:multi-step-progress-tracker",
+   "id": "multi-step-progress-tracker",
+   "type": "component",
+   "name": "Multi-Step Progress Tracker",
+   "summary": "Numbered steps with active and completed states",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/multi-step-progress-tracker",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "97fb051a477c29d2"
+  },
+  {
+   "key": "component:skill-level-bars",
+   "id": "skill-level-bars",
+   "type": "component",
+   "name": "Skill Level Bars",
+   "summary": "Stacked horizontal bars showing skill proficiency",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/skill-level-bars",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "8dcd338656302ea3"
+  },
+  {
+   "key": "component:discussion-thread-card",
+   "id": "discussion-thread-card",
+   "type": "component",
+   "name": "Discussion Thread Card",
+   "summary": "Forum thread preview with author, replies, and activity",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/discussion-thread-card",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "b462fe2a58fc555b"
+  },
+  {
+   "key": "component:member-reputation-badge",
+   "id": "member-reputation-badge",
+   "type": "component",
+   "name": "Member Reputation Badge",
+   "summary": "User card with points, level, and achievement badges",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/member-reputation-badge",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "c5345bcacbf4277e"
+  },
+  {
+   "key": "component:chat-typing-dots-indicator",
+   "id": "chat-typing-dots-indicator",
+   "type": "component",
+   "name": "Chat Typing Dots Indicator",
+   "summary": "Three animated dots indicating someone is typing",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/chat-typing-dots-indicator",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "motion"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "0b0fb56ad7fb0b60"
+  },
+  {
+   "key": "component:message-reaction-bar",
+   "id": "message-reaction-bar",
+   "type": "component",
+   "name": "Message Reaction Bar",
+   "summary": "Emoji reactions with counts below a chat message",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/message-reaction-bar",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "17de012561d284fd"
+  },
+  {
+   "key": "component:scheduled-maintenance-screen",
+   "id": "scheduled-maintenance-screen",
+   "type": "component",
+   "name": "Scheduled Maintenance Screen",
+   "summary": "Full-screen maintenance notice with estimated return time",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/scheduled-maintenance-screen",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "0103b71cfdc84f77"
+  },
+  {
+   "key": "component:rate-limit-warning-banner",
+   "id": "rate-limit-warning-banner",
+   "type": "component",
+   "name": "Rate Limit Warning Banner",
+   "summary": "Dismissible warning about API rate limits",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/rate-limit-warning-banner",
+   "tags": [
+    "interactive"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "25bc781b4a5b12f6"
+  },
+  {
+   "key": "component:team-member-grid-card",
+   "id": "team-member-grid-card",
+   "type": "component",
+   "name": "Team Member Grid Card",
+   "summary": "Photo placeholder with name, role, and social links",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/team-member-grid-card",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "4f9b936e0fc18b9c"
+  },
+  {
+   "key": "component:organizational-chart-row",
+   "id": "organizational-chart-row",
+   "type": "component",
+   "name": "Organizational Chart Row",
+   "summary": "Hierarchical team structure with reporting lines",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/organizational-chart-row",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "a1ca5873a303c6bb"
+  },
+  {
+   "key": "component:radial-gradient-mesh-backdrop",
+   "id": "radial-gradient-mesh-backdrop",
+   "type": "component",
+   "name": "Radial Gradient Mesh Backdrop",
+   "summary": "Layered radial gradient mesh pattern",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/radial-gradient-mesh-backdrop",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "motion"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "159f3e569f461fc0"
+  },
+  {
+   "key": "component:dot-grid-pattern-section",
+   "id": "dot-grid-pattern-section",
+   "type": "component",
+   "name": "Dot Grid Pattern Section",
+   "summary": "Repeating dot grid with content overlay",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/dot-grid-pattern-section",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "motion"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "454efcc57d316a8a"
+  },
+  {
+   "key": "component:four-column-footer-with-newsletter",
+   "id": "four-column-footer-with-newsletter",
+   "type": "component",
+   "name": "Four-Column Footer with Newsletter",
+   "summary": "Rich footer with navigation columns and email signup",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/four-column-footer-with-newsletter",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "form",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "354e9a2e04427e76"
+  },
+  {
+   "key": "component:minimal-centered-footer",
+   "id": "minimal-centered-footer",
+   "type": "component",
+   "name": "Minimal Centered Footer",
+   "summary": "Simple centered footer with links and copyright",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/minimal-centered-footer",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "6ef88bf79be82007"
+  },
+  {
+   "key": "component:glass-notification-panel",
+   "id": "glass-notification-panel",
+   "type": "component",
+   "name": "Glass Notification Panel",
+   "summary": "Frosted glass notification list with blur backdrop",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/glass-notification-panel",
+   "tags": [
+    "glass",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "287b71198e781107"
+  },
+  {
+   "key": "component:glass-music-player-widget",
+   "id": "glass-music-player-widget",
+   "type": "component",
+   "name": "Glass Music Player Widget",
+   "summary": "Frosted glass mini player with controls",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/glass-music-player-widget",
+   "tags": [
+    "gradient",
+    "glass",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "20cd79ca32db8b48"
+  },
+  {
+   "key": "component:feature-comparison-row",
+   "id": "feature-comparison-row",
+   "type": "component",
+   "name": "Feature Comparison Row",
+   "summary": "Side-by-side feature comparison with check marks",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/feature-comparison-row",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "3fe6ceb08c5f2180"
+  },
+  {
+   "key": "component:activity-log-row",
+   "id": "activity-log-row",
+   "type": "component",
+   "name": "Activity Log Row",
+   "summary": "Timestamped activity entries with user and action",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/activity-log-row",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "17b1dd6e714386d3"
+  },
+  {
+   "key": "component:mini-week-strip",
+   "id": "mini-week-strip",
+   "type": "component",
+   "name": "Mini Week Strip",
+   "summary": "Horizontal scrollable week view with day selection",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/mini-week-strip",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "dbb32df3faa9187e"
+  },
+  {
+   "key": "component:event-list-day-view",
+   "id": "event-list-day-view",
+   "type": "component",
+   "name": "Event List Day View",
+   "summary": "Day header with time-slotted event cards",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/event-list-day-view",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "266653ee667cae38"
+  },
+  {
+   "key": "component:custom-cursor-trail-effect",
+   "id": "custom-cursor-trail-effect",
+   "type": "component",
+   "name": "Custom Cursor Trail Effect",
+   "summary": "Fading dots follow the cursor",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/custom-cursor-trail-effect",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "motion"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "163b287a8b6671ca"
+  },
+  {
+   "key": "component:magnetic-button-effect",
+   "id": "magnetic-button-effect",
+   "type": "component",
+   "name": "Magnetic Button Effect",
+   "summary": "Button subtly pulls toward the cursor on hover",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/magnetic-button-effect",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "motion"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "453821a42817d49b"
+  },
+  {
+   "key": "component:avatar-group-with-overflow-count",
+   "id": "avatar-group-with-overflow-count",
+   "type": "component",
+   "name": "Avatar Group with Overflow Count",
+   "summary": "Stacked avatars showing +N for overflow",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/avatar-group-with-overflow-count",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "ff3d040f87e94bcb"
+  },
+  {
+   "key": "component:avatar-with-editable-badge",
+   "id": "avatar-with-editable-badge",
+   "type": "component",
+   "name": "Avatar with Editable Badge",
+   "summary": "Profile avatar with camera icon overlay for uploads",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/avatar-with-editable-badge",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "form",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "7235f3f27164d135"
+  },
+  {
+   "key": "component:annual-vs-monthly-toggle-pricing",
+   "id": "annual-vs-monthly-toggle-pricing",
+   "type": "component",
+   "name": "Annual vs Monthly Toggle Pricing",
+   "summary": "Pricing card with period toggle and savings badge",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/annual-vs-monthly-toggle-pricing",
+   "tags": [
+    "interactive"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "36f2f4e4bd8f5fa5"
+  },
+  {
+   "key": "component:usage-based-pricing-calculator",
+   "id": "usage-based-pricing-calculator",
+   "type": "component",
+   "name": "Usage-Based Pricing Calculator",
+   "summary": "Slider-driven cost estimator with tier breakdown",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/usage-based-pricing-calculator",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "fac009e3e43c859e"
+  },
+  {
+   "key": "component:share-sheet-modal",
+   "id": "share-sheet-modal",
+   "type": "component",
+   "name": "Share Sheet Modal",
+   "summary": "Share options with copy link, social icons, and QR placeholder",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/share-sheet-modal",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "form",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "ee527e0da22eaee5"
+  },
+  {
+   "key": "component:social-proof-counter-bar",
+   "id": "social-proof-counter-bar",
+   "type": "component",
+   "name": "Social Proof Counter Bar",
+   "summary": "Animated counters showing followers and engagement",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/social-proof-counter-bar",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "a7026047763f0e04"
+  },
+  {
+   "key": "component:feature-tour-tooltip",
+   "id": "feature-tour-tooltip",
+   "type": "component",
+   "name": "Feature Tour Tooltip",
+   "summary": "Pointing tooltip highlighting a UI element during onboarding",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/feature-tour-tooltip",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "014cc929c5e80890"
+  },
+  {
+   "key": "component:welcome-checklist-overlay",
+   "id": "welcome-checklist-overlay",
+   "type": "component",
+   "name": "Welcome Checklist Overlay",
+   "summary": "First-run checklist with progress indicator",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/welcome-checklist-overlay",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "form",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "139d68ad2b077246"
+  },
+  {
+   "key": "component:center-fade-gradient-rule",
+   "id": "center-fade-gradient-rule",
+   "type": "component",
+   "name": "Center Fade Gradient Rule",
+   "summary": "Horizontal divider with gradient fade from center",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/center-fade-gradient-rule",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "421270a8523d809b"
+  },
+  {
+   "key": "component:text-divider-with-icon",
+   "id": "text-divider-with-icon",
+   "type": "component",
+   "name": "Text Divider with Icon",
+   "summary": "Horizontal rule with centered icon and label",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/text-divider-with-icon",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "e8155d70034ac585"
+  },
+  {
+   "key": "component:image-comparison-scrubber",
+   "id": "image-comparison-scrubber",
+   "type": "component",
+   "name": "Image Comparison Scrubber",
+   "summary": "Draggable slider comparing two images",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/image-comparison-scrubber",
+   "tags": [
+    "interactive",
+    "gradient"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "770008a78b69b81f"
+  },
+  {
+   "key": "component:lightbox-image-grid",
+   "id": "lightbox-image-grid",
+   "type": "component",
+   "name": "Lightbox Image Grid",
+   "summary": "Thumbnail grid that opens images in an overlay",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/lightbox-image-grid",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "6814d8ade249aaad"
+  },
+  {
+   "key": "component:numbered-pagination-with-ellipsis",
+   "id": "numbered-pagination-with-ellipsis",
+   "type": "component",
+   "name": "Numbered Pagination with Ellipsis",
+   "summary": "Page numbers with first, last, and ellipsis gaps",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/numbered-pagination-with-ellipsis",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "1273db7a925bc7f1"
+  },
+  {
+   "key": "component:load-more-button-with-count",
+   "id": "load-more-button-with-count",
+   "type": "component",
+   "name": "Load More Button with Count",
+   "summary": "Button showing remaining items to load",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/load-more-button-with-count",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "680a89fdbd86dac2"
+  },
+  {
+   "key": "component:donut-chart-with-center-label",
+   "id": "donut-chart-with-center-label",
+   "type": "component",
+   "name": "Donut Chart with Center Label",
+   "summary": "CSS-only donut chart showing a percentage",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/donut-chart-with-center-label",
+   "tags": [
+    "gradient",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "433bec4050cf35e3"
+  },
+  {
+   "key": "component:stacked-bar-chart",
+   "id": "stacked-bar-chart",
+   "type": "component",
+   "name": "Stacked Bar Chart",
+   "summary": "Horizontal stacked bars with category legend",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/stacked-bar-chart",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "bc666de2bbbcb34c"
+  },
+  {
+   "key": "component:waveform-audio-controls",
+   "id": "waveform-audio-controls",
+   "type": "component",
+   "name": "Waveform Audio Controls",
+   "summary": "Minimal audio player with waveform visualization",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/waveform-audio-controls",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "a4c13788adc50885"
+  },
+  {
+   "key": "component:podcast-episode-card",
+   "id": "podcast-episode-card",
+   "type": "component",
+   "name": "Podcast Episode Card",
+   "summary": "Episode card with play button, title, and description",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/podcast-episode-card",
+   "tags": [
+    "responsive-tuned",
+    "gradient",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "ac0101cfb681d0a9"
+  },
+  {
+   "key": "component:sortable-data-table-header",
+   "id": "sortable-data-table-header",
+   "type": "component",
+   "name": "Sortable Data Table Header",
+   "summary": "Table header with sort indicators on columns",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/sortable-data-table-header",
+   "tags": [
+    "hover",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "1ae03603bb39af64"
+  },
+  {
+   "key": "component:collapsible-detail-table",
+   "id": "collapsible-detail-table",
+   "type": "component",
+   "name": "Collapsible Detail Table",
+   "summary": "Table rows that expand to show detail",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/collapsible-detail-table",
+   "tags": [
+    "interactive"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "2bf89cddf7d41409"
+  },
+  {
+   "key": "component:blog-post-hero-card",
+   "id": "blog-post-hero-card",
+   "type": "component",
+   "name": "Blog Post Hero Card",
+   "summary": "Large featured blog card with image, category, and date",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/blog-post-hero-card",
+   "tags": [
+    "hover",
+    "gradient",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "6a5cd7c73317ce3c"
+  },
+  {
+   "key": "component:writer-attribution-byline",
+   "id": "writer-attribution-byline",
+   "type": "component",
+   "name": "Writer Attribution Byline",
+   "summary": "Inline author info with photo, name, and date",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/writer-attribution-byline",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "10ef05e9bdf1efc1"
+  },
+  {
+   "key": "component:descriptive-arrow-tooltip",
+   "id": "descriptive-arrow-tooltip",
+   "type": "component",
+   "name": "Descriptive Arrow Tooltip",
+   "summary": "Tooltip with title, description, and directional arrow",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/descriptive-arrow-tooltip",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "6edae345376b7f59"
+  },
+  {
+   "key": "component:keyboard-shortcut-hint",
+   "id": "keyboard-shortcut-hint",
+   "type": "component",
+   "name": "Keyboard Shortcut Hint",
+   "summary": "Inline keyboard shortcut display with tooltip styling",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/keyboard-shortcut-hint",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "f46d408b8037f4b2"
+  },
+  {
+   "key": "component:live-metric-counter-card",
+   "id": "live-metric-counter-card",
+   "type": "component",
+   "name": "Live Metric Counter Card",
+   "summary": "Large animated number with trend indicator",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/live-metric-counter-card",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "40ceb7774c033c29"
+  },
+  {
+   "key": "component:comparison-stat-pair",
+   "id": "comparison-stat-pair",
+   "type": "component",
+   "name": "Comparison Stat Pair",
+   "summary": "Two stats side by side with change indicators",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/comparison-stat-pair",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "96224544ebf4a4b1"
+  },
+  {
+   "key": "component:labeled-switch-with-description",
+   "id": "labeled-switch-with-description",
+   "type": "component",
+   "name": "Labeled Switch with Description",
+   "summary": "Toggle switch with title and helper text",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/labeled-switch-with-description",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "form",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "5fcb55251df1fc71"
+  },
+  {
+   "key": "component:button-group-toggle",
+   "id": "button-group-toggle",
+   "type": "component",
+   "name": "Button Group Toggle",
+   "summary": "Segmented control acting as a single-choice toggle",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/button-group-toggle",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "interactive"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "6358a4aca3690d94"
+  },
+  {
+   "key": "component:six-digit-verification-entry",
+   "id": "six-digit-verification-entry",
+   "type": "component",
+   "name": "Six-Digit Verification Entry",
+   "summary": "Six-digit code entry for two-factor authentication",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/six-digit-verification-entry",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "8eb0473e382cca24"
+  },
+  {
+   "key": "component:live-password-strength-gauge",
+   "id": "live-password-strength-gauge",
+   "type": "component",
+   "name": "Live Password Strength Gauge",
+   "summary": "Real-time password strength indicator with criteria",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/live-password-strength-gauge",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "interactive",
+    "form"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "7d2c18f3ff75ca70"
+  },
+  {
+   "key": "component:video-quote-testimonial",
+   "id": "video-quote-testimonial",
+   "type": "component",
+   "name": "Video Quote Testimonial",
+   "summary": "Testimonial with play button overlay and quote",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/video-quote-testimonial",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "gradient",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "512dd08502cb409c"
+  },
+  {
+   "key": "component:star-rating-testimonial-row",
+   "id": "star-rating-testimonial-row",
+   "type": "component",
+   "name": "Star Rating Testimonial Row",
+   "summary": "Horizontal testimonial with star rating and company",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/star-rating-testimonial-row",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "46f43aba4efa2f4d"
+  },
+  {
+   "key": "component:searchable-faq-section",
+   "id": "searchable-faq-section",
+   "type": "component",
+   "name": "Searchable FAQ Section",
+   "summary": "FAQ with search input filtering accordion items",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/searchable-faq-section",
+   "tags": [
+    "interactive",
+    "form"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "edb29e50f141cee4"
+  },
+  {
+   "key": "component:side-by-side-faq-layout",
+   "id": "side-by-side-faq-layout",
+   "type": "component",
+   "name": "Side-by-Side FAQ Layout",
+   "summary": "Two-column FAQ with question on left and answer on right",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/side-by-side-faq-layout",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "7ba5a613b5074faf"
+  },
+  {
+   "key": "component:six-feature-icon-grid",
+   "id": "six-feature-icon-grid",
+   "type": "component",
+   "name": "Six-Feature Icon Grid",
+   "summary": "Three-column grid of features with icons and descriptions",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/six-feature-icon-grid",
+   "tags": [
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "ad89603942dc53d9"
+  },
+  {
+   "key": "component:split-hero-with-video-background",
+   "id": "split-hero-with-video-background",
+   "type": "component",
+   "name": "Split Hero with Video Background",
+   "summary": "Half-text, half-video-placeholder hero section",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/split-hero-with-video-background",
+   "tags": [
+    "transition",
+    "responsive-tuned",
+    "gradient",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "full-width section"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "bb8b87d07b2f7936"
+  },
+  {
+   "key": "component:confirmation-dialog-with-icon",
+   "id": "confirmation-dialog-with-icon",
+   "type": "component",
+   "name": "Confirmation Dialog with Icon",
+   "summary": "Centered confirmation modal with warning icon and two actions",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/confirmation-dialog-with-icon",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "6d1f4b08020adb04"
+  },
+  {
+   "key": "component:mobile-action-sheet",
+   "id": "mobile-action-sheet",
+   "type": "component",
+   "name": "Mobile Action Sheet",
+   "summary": "Mobile-style modal sliding up from the bottom",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/mobile-action-sheet",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "0595e7d23e6a5f17"
+  },
+  {
+   "key": "component:breadcrumb-navigation-bar",
+   "id": "breadcrumb-navigation-bar",
+   "type": "component",
+   "name": "Breadcrumb Navigation Bar",
+   "summary": "Hierarchical breadcrumb trail with separators",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/breadcrumb-navigation-bar",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "1f8bd9d4f4ff612f"
+  },
+  {
+   "key": "component:sidebar-navigation-with-icons",
+   "id": "sidebar-navigation-with-icons",
+   "type": "component",
+   "name": "Sidebar Navigation with Icons",
+   "summary": "Vertical nav with icon-label items and active state",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/sidebar-navigation-with-icons",
+   "tags": [
+    "transition",
+    "hover",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "345e29728f0e3056"
+  },
+  {
+   "key": "component:status-dot-badge",
+   "id": "status-dot-badge",
+   "type": "component",
+   "name": "Status Dot Badge",
+   "summary": "Small colored dots indicating online/offline/busy status",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/status-dot-badge",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "025d9eced9ad0e88"
+  },
+  {
+   "key": "component:version-badge-with-copy",
+   "id": "version-badge-with-copy",
+   "type": "component",
+   "name": "Version Badge with Copy",
+   "summary": "Package version badge that copies to clipboard on click",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/version-badge-with-copy",
+   "tags": [
+    "interactive"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "1b26c093ba12bbf1"
+  },
+  {
+   "key": "component:success-alert-with-action",
+   "id": "success-alert-with-action",
+   "type": "component",
+   "name": "Success Alert with Action",
+   "summary": "Positive feedback alert with undo action",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/success-alert-with-action",
+   "tags": [
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "c5b24adb4df593e5"
+  },
+  {
+   "key": "component:card-shimmer-skeleton",
+   "id": "card-shimmer-skeleton",
+   "type": "component",
+   "name": "Card Shimmer Skeleton",
+   "summary": "Animated skeleton loader mimicking card content",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/card-shimmer-skeleton",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "motion"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "13dead6ec4e633f2"
+  },
+  {
+   "key": "component:brand-accent-spinner",
+   "id": "brand-accent-spinner",
+   "type": "component",
+   "name": "Brand Accent Spinner",
+   "summary": "CSS-only spinning loader with brand accent",
+   "status": "published",
+   "source": "recipes-41.js",
+   "href": "#component/brand-accent-spinner",
+   "tags": [
+    "animated",
+    "responsive-tuned",
+    "css-only"
+   ],
+   "platforms": [
+    "html",
+    "react",
+    "tsx",
+    "next",
+    "systeme"
+   ],
+   "capabilities": [
+    "source implementation",
+    "center layout",
+    "motion"
+   ],
+   "limitations": [
+    "No hand-written Tailwind version is published for this component."
+   ],
+   "relations": [],
+   "hash": "2d2972a1da61c4e3"
   },
   {
    "key": "prompt:ui-component-from-brief",
