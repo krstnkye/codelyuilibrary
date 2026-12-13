@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-14T06:20:38.086Z",
+ "syncedAt": "2026-12-14T06:23:03.723Z",
  "stats": {
   "components": 2200,
   "categories": 57,
@@ -447,6 +447,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -458,7 +459,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "0e9d72148d62aa41",
+   "hash": "887d789a6a8eefc2",
    "status": "published"
   },
   {
@@ -628,6 +629,8 @@
    "category": "buttons",
    "tags": [
     "transition",
+    "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -638,7 +641,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "1ad14e5667c14d21",
+   "hash": "6d3e8ac4c169bd55",
    "status": "published"
   },
   {
@@ -668,6 +671,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -679,7 +683,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "3e72d6db5f45c3f5",
+   "hash": "dd81b0605949c795",
    "status": "published"
   },
   {
@@ -708,6 +712,7 @@
    "category": "images",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "image"
@@ -720,7 +725,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "9d129defda16d434",
+   "hash": "3d2f469ff60be92c",
    "status": "published"
   },
   {
@@ -5551,7 +5556,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "1f21e95d9c688984",
+   "hash": "b1703027bd58ecbb",
    "status": "published"
   },
   {
@@ -5741,6 +5746,7 @@
    "category": "toggles",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -5752,7 +5758,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "c0bbdf77e6f6f241",
+   "hash": "dae2f2c90805565d",
    "status": "published"
   },
   {
@@ -46099,6 +46105,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -46115,7 +46122,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "3af8c257326a179e"
+   "hash": "b5d32fb71c07410a"
   },
   {
    "key": "component:shine-sweep-button",
@@ -46381,6 +46388,8 @@
    "href": "#component/magnetic-button",
    "tags": [
     "transition",
+    "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -46398,7 +46407,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "7edd83d559ef866a"
+   "hash": "724ba7fd79b83c5e"
   },
   {
    "key": "component:loading-state-button",
@@ -46444,6 +46453,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -46462,7 +46472,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4eb1e18d36d046eb"
+   "hash": "8a34feb492da312b"
   },
   {
    "key": "component:3d-tilt-image",
@@ -46506,6 +46516,7 @@
    "href": "#component/clip-reveal-on-scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "image"
@@ -46525,7 +46536,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "88da4b5f26c14e3c"
+   "hash": "5c606ce977a86de8"
   },
   {
    "key": "component:glow-frame-image",
@@ -54167,7 +54178,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e8eb3172229200ef"
+   "hash": "21b7e5404bfb2b11"
   },
   {
    "key": "component:sparkle-trail-cursor",
@@ -54469,6 +54480,7 @@
    "href": "#component/settings-toggle-list",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -54487,7 +54499,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "496e5d32e8b645b4"
+   "hash": "d447d4e387f95d04"
   },
   {
    "key": "component:animated-checkbox",
