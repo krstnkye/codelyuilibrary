@@ -3,6 +3,8 @@
 **Baseline:** `36eead418027e473573005b5e1c67e7e112e77a8`
 **Purpose:** distinguish real account/application data, browser-local records, deterministic demonstrations and unimplemented cloud data. Finding IDs refer to `CODELY_FRONTEND_FUNCTIONALITY_AUDIT.md`.
 
+**Correction status:** `7b1f415` now labels Settings/Dashboard workspace values as “On this device,” renders the authenticated account from the real session, and distinguishes explicit Creator account copies from unavailable whole-workspace sync. Centralized statistics remain unavailable and are not fabricated.
+
 ## Data ownership and persistence matrix
 
 | ID | Affected module / source | Data shown now and current behavior | Expected behavior | Severity | Required backend/API dependency | Priority |

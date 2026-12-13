@@ -2,7 +2,7 @@
 
 This registry prevents simultaneous incompatible work. Claim a batch before editing; completed batches move to `CODELY_PROGRESS.md`.
 
-Updated: 2026-12-12
+Updated: 2026-12-13
 
 ## Active agents
 
@@ -18,6 +18,7 @@ Updated: 2026-12-12
 | Agent 01 — Final browser acceptance integration | `codex/codely-master-recovery` after `fbc6032` | Integrated Agent 02 commits `f7e7cf0..dc84b86`; validated both browser suites and unified contracts | Completed and published to the authorized recovery branch; application, test and master-record locks released |
 | Agent 01 — Knowledge Core master integration | `codex/codely-master-recovery` from `2b4a3d6` | Integrate validated `codex/agent01-knowledge-core-corrections`, refresh the unified installation/package, run combined acceptance and publish the recovery branch | Completed, validated and published to the authorized recovery branch; all integration locks released; Agent 02 recipes and accessibility/browser work remain untouched |
 | Agent 02 — Accessibility stabilization | `codex/agent02-final-accessibility-stabilization` from `36eead4` | Stable animation acceptance, reduced-motion browser coverage and the 69-recipe audit remediation | Integrated into master recovery; implementation and generated-artifact locks released after combined validation |
+| Agent 02 — Pre-launch frontend corrections | `codex/agent02-prelaunch-frontend-corrections` from integrated master `30789df` | Authentication Settings truth, legacy dialog accessibility, platform-guide/data-scope labels, V1 specs and frontend Project Core proposal | Runtime batch complete at `7b1f415`; validation/publication in progress; no backend, schema or database ownership |
 | Agent 01 — Knowledge Core corrections | `codex/agent01-knowledge-core-corrections` from `2b4a3d6` | Complete the four incomplete Codely 2050 experiences and regenerate Knowledge artifacts | Completed at `ceef1cc`; validation and documentation finished, locks released for authorized master integration; no recipe, platform or browser-test files changed |
 | Agent 01 — Final Milestone 3.5 integration | `codex/codely-master-recovery` from `36eead4` | Integrate Agent 02 accessibility stabilization, regenerate unified delivery, run complete acceptance and publish recovery branch | Completed and published; integration, generated-artifact, documentation and packaging locks released for independent Agent 03 acceptance |
 | Agent 01 — Milestone 3.6A persistence inventory | `codex/milestone-3-6a-persistence-inventory` from `36eead4` | Read-only persistence inventory, masked founder-data discovery, real-data audit and centralized database/migration architecture planning | Completed and integrated as documentation only; no production code, stored record, database, cloud service or deployment changed |

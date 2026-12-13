@@ -33,7 +33,7 @@
 | ID | Affected module | Current status | Required improvement / check | Priority | Dependencies | Responsible agent | Acceptance criteria |
 |---|---|---|---|---|---|---|---|
 | ACC-017 | Navigation/overlays | Known defects | Keyboard through shell, palette, sidebar and every launch dialog. | P0 | LCH-004/LCH-006 | Agent 03 | [ ] Visible focus; correct focus trap/restore; inactive UI absent from accessibility tree. |
-| ACC-018 | Reduced motion | 69 component warnings at audit baseline | Audit launch inventory and representative Creator/AI/export output under reduced motion. | P0 | LCH-007 | Agent 03 | [ ] Essential content remains; nonessential motion stops/reduces; no unjustified launch warning. |
+| ACC-018 | Reduced motion | Integrated master reports 809 components, 0 errors, 0 warnings | Audit launch inventory and representative Creator/AI/export output under reduced motion. | P0 | LCH-007 | Agent 03 | [x] Essential content remains; nonessential motion stops/reduces; no unjustified launch warning. |
 | ACC-019 | Responsive layouts | Representative checks pass | Test 360, 390, tablet and desktop across public/auth/app/admin/editor routes. | P0 | Final route list | Agent 03 | [ ] No page overflow, clipped action or inaccessible navigation. |
 | ACC-020 | Themes/contrast | Three themes implemented | Test launch routes and states in dark, midnight and light. | P0 | Final styles | Agent 03 | [ ] Text/actions/status/focus meet approved contrast; no invisible state. |
 | ACC-021 | Forms/errors | Labels generally present | Test labels, instructions, inline/server errors, loading, empty, permission and offline states. | P0 | LCH-002/LCH-025 | Agent 03 | [ ] Errors announced and associated; retry does not duplicate writes. |

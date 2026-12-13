@@ -6,6 +6,8 @@
 **Runtime:** `npm start`, port 8080, isolated synthetic data, hosted AI disabled
 **Scope:** visible product surfaces, route actions, local persistence, account transport, exports, responsive behavior, and accessibility semantics. This is not a security penetration test or a complete manual review of all 809 component recipes.
 
+> Historical evidence note: the findings below describe the audited `36eead4` master. Accessibility is integrated in master as `7ce1449`/`15debf2` and resolves the 69 component warnings (current audit: 809 components, 0 errors, 0 warnings). The pre-launch correction `7b1f415` corrects F-001, F-002 and manual-platform labeling on its contribution branch; that correction remains pending master integration and independent acceptance.
+
 ## Classification key
 
 - **Fully functional:** the visible workflow completed locally and its implementation is present.

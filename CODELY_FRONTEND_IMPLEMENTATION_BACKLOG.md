@@ -31,10 +31,10 @@
 
 | ID | Affected module / files | Current implementation status | Required improvement | Priority | Dependencies | Responsible agent | Acceptance criteria and verification |
 |---|---|---|---|---|---|---|---|
-| FE-001 | Settings/Dashboard — `platform/workspace.js`; tests `tests/e2e.js` | Stale sync/account copy | Render shared storage capability/status language. | P0 | LCH-003; capability contract | Agent 02 | Tests assert Device, Account copy and Full sync states; no implemented sign-in labeled unavailable. |
+| FE-001 | Settings/Dashboard — `platform/workspace.js`; tests `tests/e2e.js` | Implemented on `7b1f415`; integration pending | Preserve current-session rendering and Device / explicit Account copy / unavailable Full sync labels. | P0 integration | LCH-003; future project summary contract | Agent 02 + Agent 01 | Browser tests assert the authenticated account/actions and truthful storage scopes without invented values. |
 | FE-002 | Creator save status — `platform/creator.js`; browser QA | Detailed but Creator-specific | Standardize unsaved/local/uploading/account/conflict/failed vocabulary. | P0 | Project summary/revision API | Agent 02 | Browser tests cover success, offline, 401 and 409 without lost drafts. |
-| FE-003 | Navigation — `platform/shell.js`; route smoke tests | Overloaded | Introduce task-led groups and All tools; rename Platform guides. | P0 | Readiness matrix | Agent 02 + Claude Design | Keyboard/mobile route tests; incomplete modules absent from primary nav. |
-| FE-004 | Legacy overlays — `index.html`, `app.js`, `style.css`; accessibility browser tests | Inactive dialogs exposed | Toggle `hidden`/`inert`/ARIA and restore focus. | P0 | None | Closed overlays have no accessible/focusable descendants; open dialog traps focus and Escape closes. |
+| FE-003 | Navigation — `platform/shell.js`; route smoke tests | Platform-guide truth corrected; broad IA deferred | Claude Design implements task-led groups and All tools using `CODELY_CLAUDE_DESIGN_HANDOFF.md`. | P0 | Readiness matrix | Claude Design + Agent 02 | Keyboard/mobile route tests; incomplete modules absent from primary nav. |
+| FE-004 | Legacy overlays — `index.html`, `app.js`, `lab.js`, `style.css`; browser tests | Implemented on `7b1f415`; integration pending | Preserve `hidden`/`inert`/ARIA, modal focus trap, Escape and trigger restoration. | P0 integration | None | Closed overlays have no accessible/focusable descendants; open dialog traps focus and Escape closes. |
 | FE-005 | Resource readiness — `core/registry.js`, `platform/library.js`, cards/detail | No complete evidence display | Consume status/provenance/data-mode/target metadata. | P0 | A-006 / Agent 01 registry fields | Agent 02 | Cards/detail/export disclose actual readiness and limitations. |
 | FE-006 | Preview/customization — `core/customize.js`, `platform/library.js` | Functional per-resource | Make selected variant/customization one state passed to preview/export. | P0 | Stable resource/variant IDs | Agent 02 | Fixture changes color/content/motion, then compares preview code and archive. |
 | FE-007 | Export review — Creator and component export UI | Multiple entry points | Add canonical file/dependency/asset/compatibility review. | P0 | A-017 export manifest | Agent 02 | No success until a valid download exists; archive inspection passes. |
@@ -64,4 +64,4 @@ For each task:
 
 ## Recommended first batch
 
-Implement FE-001, FE-002, FE-003 and FE-004 after Agent 01 freezes the capability/session responses. These tasks close the largest truth, navigation and accessibility gaps without requiring new backend architecture.
+Integrate and independently verify FE-001 and FE-004, then freeze the Project Core summary contract before FE-002/FE-008. Claude Design owns FE-003's broader information-architecture work; Agent 02 retains route wiring and accessibility acceptance.

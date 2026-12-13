@@ -3,6 +3,8 @@
 **Decision baseline:** `36eead418027e473573005b5e1c67e7e112e77a8`
 **Launch rule:** quality and truthfulness outrank catalog breadth.
 
+> Historical snapshot. The authoritative current matrix is `CODELY_V1_FEATURE_READINESS_MATRIX.md`. Accessibility is integrated as `7ce1449`/`15debf2` and reduced the component audit from 69 warnings to zero; pre-launch corrections are tracked separately until integrated.
+
 ## Include in V1
 
 | Feature / source | Actual readiness | Launch condition | Severity if mislabeled | Backend dependency | Priority |
@@ -60,7 +62,7 @@
 ## Launch gates
 
 1. Resolve F-001 through F-005 and F-011 from `CODELY_FRONTEND_FUNCTIONALITY_AUDIT.md`.
-2. Remediate or exclude all 69 warned motion resources from launch claims.
+2. Integrate and independently verify the zero-warning accessibility contribution; keep readiness claims scoped to actual evidence.
 3. Complete a category/target sampling plan; structural registry validation alone is insufficient.
 4. Verify auth and project isolation after the centralized persistence change.
 5. Test local recovery, explicit account upload, conflict duplication and ZIP contents from a clean installation.

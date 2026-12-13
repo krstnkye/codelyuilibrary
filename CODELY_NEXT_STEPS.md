@@ -1,6 +1,12 @@
 # Codely continuation checkpoint
 
 Updated: 2026-12-13
+## Agent 02 pre-launch correction checkpoint
+
+- Branch `codex/agent02-prelaunch-frontend-corrections` preserves the accessibility contribution and the published audit/specification work.
+- Runtime correction `7b1f415` renders the real authenticated Settings account, labels browser-local data and explicit Creator account copies accurately, labels external platform pages as manual guides, and fixes legacy dialog hidden/inert/focus behavior.
+- `CODELY_PROJECT_CORE_CONTRACT_PROPOSAL.md` is a frontend proposal only; Agent 01 must approve/freeze the final summary and persistence mappings before implementation.
+- Claude Design's navigation/onboarding work should start from `CODELY_CLAUDE_DESIGN_HANDOFF.md`; no broad navigation redesign is included in this branch.
 
 ## Current integration baseline
 
@@ -18,9 +24,9 @@ Updated: 2026-12-13
 
 ## Next three product tasks
 
-1. Agent 03 independently reproduces the final 125/125 automated, 29/29 HTTP/contract, repeated 21/21 adapted-browser and maintained-browser gates on the published master commit.
+1. Agent 01/03 independently validate and integrate the pre-launch correction contribution into the published recovery branch, then rerun all gates on the exact merged commit.
 2. Founder privately confirms whether the three-record non-test account store identified in `CODELY_FOUNDER_DATA_DISCOVERY.md` contains the canonical founder identity; export browser workspace data from every used PC/laptop profile without committing it.
-3. After approval, implement repository interfaces, schema guards and PostgreSQL adapters against an isolated synthetic test database. Do not connect or migrate founder data in that batch.
+3. After approval, Agent 01 versions the Project Core mapping and implements repository interfaces, schema guards and PostgreSQL adapters against an isolated synthetic test database. Do not connect or migrate founder data in that batch.
 
 The website remains local-only at `http://localhost:8080`. GitHub publication is source synchronization, not deployment. Milestone 3.6 and 3.7 are approved planning targets, but paid services, real-data migration and public deployment require separate founder approval.
 

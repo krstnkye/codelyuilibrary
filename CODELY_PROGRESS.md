@@ -2,7 +2,7 @@
 
 This is the live multi-agent checkpoint. Historical expansion results remain in `docs/SESSION_PROGRESS.md`; AI detail remains in `docs/AI_AGENT_PLAN.md`; platform-core detail remains in `docs/PLATFORM_CORE_CHECKPOINT.md`.
 
-Updated: 2026-12-12
+Updated: 2026-12-13
 
 ## Git state
 
@@ -18,6 +18,7 @@ Updated: 2026-12-12
 
 | Batch | Branch / commit | Result | Validation |
 |---|---|---|---|
+| Agent 02 pre-launch frontend corrections | `codex/agent02-prelaunch-frontend-corrections` / `7b1f415` plus launch-doc checkpoint | Real Settings session/actions, device/account data truth, manual platform-guide labels, hidden/inert legacy dialogs and focus restoration; Project Core/Claude Design handoffs | Focused maintained browser assertions pass; final full gates recorded at publication |
 | Admin member management and responsive account controls | `main` through `e677e7b` | Paid member creation, duration, renewals, expiry, searchable paged accounts | Included in full browser suite |
 | Canonical project foundation | `codex/codely-platform-core` / `0d41025` | Schema v1, tenant-isolated persistence, CSRF, optimistic revisions, history, restore and archive | Lint; 70 unit/server tests; repository check; full browser suite |
 | Project integration documentation | `codex/codely-platform-core` / `e1c25ea` | API and Agent 02 integration sequence | Diff checked; references tested implementation |
