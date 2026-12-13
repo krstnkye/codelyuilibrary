@@ -299,5 +299,13 @@
       '<section class="cx-section"><div class="cx-about-statement"><div><span class="cx-eyebrow">Credits</span><h2>Built with care.</h2></div><div><p>Codely is designed and developed by Kristine Danan. Component development, accessibility auditing, design system standardization and quality engineering are supported by a coordinated multi-agent development team working under the founder&apos;s direction.</p><p>All components are original creations. Codely does not copy proprietary products, use unlicensed assets or redistribute protected work. Space Grotesk, Inter and JetBrains Mono are used under their respective open-source licenses.</p></div></div></section>' +
       '<section class="cx-about-promise"><span class="cx-eyebrow">The Codely Promise</span><h2>Powerful enough for real work. Clear enough to enjoy using.</h2><p>Codely will communicate what is working, what remains limited and what an export contains—so creators can make informed decisions for their own projects and their clients.</p><a class="btn pri" href="#create">Start a project</a></section>' + CX.footer() + '</main>';
     $('[data-m]', root).appendChild(CX.mascot('welcome', 120));
+    var portraitImg = $('.cx-founder-img', root);
+    if (portraitImg) {
+      portraitImg.onerror = function () {
+        this.style.display = 'none';
+        var wrap = this.closest('.cx-founder-portrait');
+        if (wrap) wrap.style.display = 'none';
+      };
+    }
   };
 })();
