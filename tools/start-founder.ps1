@@ -14,9 +14,20 @@ $markerValue = Get-Content -LiteralPath $marker -Raw | ConvertFrom-Json
 if ($markerValue.version -ne 1 -or $markerValue.environment -ne 'founder') { throw 'The founder data marker is invalid.' }
 $node = Get-Command node -ErrorAction Stop
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$branch = (& git -C $repo branch --show-current).Trim()
-$commit = (& git -C $repo rev-parse HEAD).Trim()
-if ($LASTEXITCODE -ne 0) { throw 'The source commit could not be verified.' }
+$branch = 'packaged-source'
+$commit = ''
+$insideWorktree = (& git -C $repo rev-parse --is-inside-work-tree 2>$null)
+if ($LASTEXITCODE -eq 0 -and ($insideWorktree -join '').Trim() -eq 'true') {
+  $branch = (& git -C $repo branch --show-current).Trim()
+  $commit = (& git -C $repo rev-parse HEAD).Trim()
+} else {
+  $manifestPath = Join-Path $repo 'Codely_Master_Manifest.json'
+  if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) { throw 'The extracted source manifest is missing; the source commit cannot be verified.' }
+  $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+  if ($manifest.repository -ne 'https://github.com/krstnkye/codelyuilibrary.git' -or $manifest.branch -ne 'codex/codely-master-recovery') { throw 'The extracted source manifest does not identify the authorized Codely recovery branch.' }
+  $commit = [string]$manifest.targetCommit
+}
+if ($commit -notmatch '^[0-9a-f]{40}$') { throw 'The source commit could not be verified.' }
 if (Get-NetTCPConnection -LocalPort 8080 -State Listen -ErrorAction SilentlyContinue) { throw 'Port 8080 is already in use. Stop the existing Codely process explicitly before starting founder mode.' }
 Write-Host "Codely founder environment"
 Write-Host "Source: $branch @ $commit"
