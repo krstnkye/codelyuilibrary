@@ -1,6 +1,13 @@
 # Codely continuation checkpoint
 
 Updated: 2026-12-13
+## Agent 02 functional-excellence checkpoint
+
+- Search Intelligence is **BLOCKED — awaiting Agent 03 handoff**. No additional filesystem search, remote fetch, benchmark tuning or expectation change is authorized until the actual acceptance files arrive.
+- Branch `codex/agent02-functional-excellence` preserves the published Milestone 3.6 frontend synchronization contribution at `1c8cf18` and adds only independent frontend behavior.
+- Implemented: clipboard-confirmed Recently Used, one 270-family open-source font catalog shared by Playground and Brand Kit, preview/export font parity, deterministic Code Doctor categories, actionable accessibility remediation prompts, opt-in sound/volume controls, and synchronized Mascot Studio state/popup behavior.
+- Next continuation after this batch: Agent 03 supplies the immutable search-gold files and independently verifies the baseline before any search ranking source is changed.
+
 ## Agent 02 pre-launch correction checkpoint
 
 - Branch `codex/agent02-prelaunch-frontend-corrections` preserves the accessibility contribution and the published audit/specification work.
@@ -34,6 +41,7 @@ Milestone 3.6A planning is recorded in `CODELY_PERSISTENCE_INVENTORY.md`, `CODEL
 
 ## Blocked work
 
+- Search intelligence acceptance remains blocked until `qa/agent03/search-gold.cjs`, `search-gold.json`, `search-score.cjs`, `CODELY_SEARCH_GOLD_CONTRACT.md`, and `CODELY_AGENT02_SEARCH_HANDOFF.md` are physically available and hash-verifiable.
 - Agent 03 checkpoints `70e497f`, `b2c553e` and `0526c45` remain unavailable; do not infer their contents.
 - Agent 03's original QA Git commit remains unavailable, but its recovered file-level QA contribution and Agent 02's adapted browser harness are integrated and passing.
 - Agent Pack UI remains blocked because current Creator kit blocks use `resourceId: null` and cannot be resolved by the approved production Smart Block registry.

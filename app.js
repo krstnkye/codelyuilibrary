@@ -639,9 +639,10 @@ function renderSaved(app){
 }
 
 function renderRecent(app){
+  recent=lsGet('codely-recent',[]);
   var sec=el('div','page');
-  sec.innerHTML='<div class="page-h"><h1>Recently Used</h1><p style="color:var(--mute)">Your last '+recent.length+' opened recipes</p></div>';
-  if(!recent.length){sec.innerHTML+='<div class="empty">No recently used recipes yet. Open a recipe to see it here.</div>';app.appendChild(sec);return}
+  sec.innerHTML='<div class="page-h"><h1>Recently Used</h1><p style="color:var(--mute)">Recipes whose code you successfully copied on this device</p></div>';
+  if(!recent.length){sec.innerHTML+='<div class="empty">No recently used recipes yet. Copy a recipe\'s code to see it here.</div>';app.appendChild(sec);return}
   var grid=el('div','rgrid');
   recent.forEach(function(id){var r=byId[id];if(r)grid.appendChild(recipeCard(r))});
   sec.appendChild(grid);
@@ -736,11 +737,14 @@ function runChecker(){
 function renderDoctor(app){
   var sec=el('div','page');
   sec.innerHTML='<div class="tool-h"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9" stroke-width="2.5"/><line x1="15" y1="9" x2="15.01" y2="9" stroke-width="2.5"/></svg></div><div><h1>Code Doctor</h1><p style="color:var(--mute)">Describe your issue and paste your code for a fix</p></div></div>';
-  sec.innerHTML+='<div class="tri"><div class="fld"><label>What\'s the issue?</label><select id="dr-issue"><option value="">I don\'t know / just check everything</option><option value="nothing">Nothing shows up</option><option value="styles">Styles not applying</option><option value="animation">Animation not playing</option><option value="js">JavaScript not working</option><option value="mobile">Layout broken on mobile</option><option value="image">Image not showing</option></select></div>'
+  var categories=window.CodelyCodeDoctor?CodelyCodeDoctor.CATEGORIES:[];
+  sec.innerHTML+='<div class="tri"><div class="fld"><label for="dr-issue">Issue category</label><select id="dr-issue">'+categories.map(function(item){return'<option value="'+item.id+'">'+esc(item.label)+'</option>'}).join('')+'</select></div>'
+    +'<div class="fld" id="dr-other-wrap" hidden><label for="dr-other">Describe the other issue</label><textarea id="dr-other" rows="3" placeholder="What did you expect, what happened, and any error message?"></textarea></div>'
     +'<div class="fld"><label>Your code</label><textarea class="code" id="dr-code" rows="10" placeholder="Paste your full code here (HTML, CSS, JS — all together is fine)..."></textarea></div></div>'
     +'<button class="btn pri" id="dr-run" style="margin-top:12px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2z"/><path d="M5 10s1 1.5 3 1.5 3-1.5 3-1.5"/></svg>Fix My Code</button>'
     +'<div id="dr-results"></div>';
   app.appendChild(sec);
+  $('#dr-issue').onchange=function(){var show=this.value==='other';$('#dr-other-wrap').hidden=!show;$('#dr-other').required=show;if(show)$('#dr-other').focus()};
   $('#dr-run').onclick=function(){runDoctor()};
 }
 
@@ -749,65 +753,12 @@ function runDoctor(){
   var issue=$('#dr-issue').value;
   var out=$('#dr-results');
   if(!code.trim()){out.innerHTML='<div class="res tip">Paste your code above first.</div>';return}
-  var fixes=[];var fixed=code;
-  /* smart quotes */
-  if(/[“”‘’]/.test(fixed)){
-    fixed=fixed.replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
-    fixes.push('Replaced smart quotes with straight quotes.');
-  }
-  /* move style/script from wrong place */
-  if(/<style[\s>][\s\S]*?<\/style>/i.test(code)){
-    fixes.push('Found inline &lt;style&gt; block — keep CSS separate if your builder has a CSS field.');
-  }
-  /* brace balance */
-  var ob=(fixed.match(/\{/g)||[]).length,cb=(fixed.match(/\}/g)||[]).length;
-  if(ob>cb){fixed+='\n'+('}'.repeat(ob-cb));fixes.push('Added '+(ob-cb)+' missing closing brace(s).');}
-  /* issue-specific */
-  if(issue==='styles'||issue===''){
-    if(fixed.indexOf('!important')===-1&&fixed.indexOf('{')){
-      fixes.push('Tip: If styles aren\'t applying, try adding <code>!important</code> to your CSS rules. Many builders have high-specificity default styles.');
-    }
-  }
-  if(issue==='mobile'){
-    if(fixed.indexOf('max-width:100%')===-1&&fixed.indexOf('img')!==-1){
-      fixes.push('Added <code>max-width:100%</code> to images for mobile responsiveness.');
-    }
-    if(fixed.indexOf('box-sizing')===-1){
-      fixes.push('Tip: Add <code>box-sizing:border-box</code> to prevent layout overflow on mobile.');
-    }
-  }
-  if(issue==='image'){
-    if(/src=["']http:\/\//i.test(fixed)){
-      fixed=fixed.replace(/src=(["'])http:\/\//gi,'src=$1https://');
-      fixes.push('Changed http:// to https:// for images.');
-    }
-    if(/drive\.google\.com\/file/.test(fixed)){
-      fixes.push('Google Drive link detected. Use the format: <code>https://drive.google.com/uc?export=view&amp;id=YOUR_FILE_ID</code>');
-    }
-    if(/dropbox\.com.*dl=0/.test(fixed)){
-      fixed=fixed.replace(/dl=0/g,'raw=1');
-      fixes.push('Fixed Dropbox link: changed <code>dl=0</code> to <code>raw=1</code> for direct image access.');
-    }
-  }
-  if(issue==='js'||issue===''){
-    if(fixed.indexOf('document.querySelector')!==-1&&fixed.indexOf('DOMContentLoaded')===-1&&fixed.indexOf('readyState')===-1){
-      fixes.push('Tip: Wrap your JS in a DOMContentLoaded listener so elements are ready when the script runs.');
-    }
-  }
-  if(issue==='animation'){
-    if(/@keyframes/.test(fixed)){
-      var kf=fixed.match(/@keyframes\s+([\w-]+)/g)||[];
-      var used=fixed.match(/animation[^:]*:\s*([\w-]+)/g)||[];
-      fixes.push('Found '+kf.length+' @keyframes definition(s) and '+used.length+' animation usage(s). Make sure names match.');
-    }else{
-      fixes.push('No @keyframes found. CSS animations need both the animation property and a @keyframes rule.');
-    }
-  }
-
-  if(!fixes.length)fixes.push('No auto-fixable issues found. The code looks structurally sound.');
-  out.innerHTML='<div class="res ok"><strong>Doctor\'s Report</strong></div>'
-    +fixes.map(function(f){return'<div class="res fix">'+f+'</div>'}).join('')
-    +'<label style="margin-top:16px;display:block">Fixed code:</label><pre class="code" style="max-height:300px;overflow:auto">'+hl(fixed)+'</pre>';
+  try{
+    var result=CodelyCodeDoctor.analyze(code,issue,$('#dr-other').value);
+    out.innerHTML='<div class="res ok"><strong>Deterministic Code Doctor report</strong><br><small>No submitted code was executed. Framework and integration issues may require manual verification.</small></div>'
+      +result.findings.map(function(f){return'<div class="res '+(f.kind==='fixed'?'fix':'tip')+'">'+esc(f.message)+'</div>'}).join('')
+      +'<label style="margin-top:16px;display:block">'+(result.changed?'Corrected':'Reviewed')+' code:</label><pre class="code" style="max-height:300px;overflow:auto">'+hl(result.fixed)+'</pre>';
+  }catch(error){out.innerHTML='<div class="res warn">'+esc(error.message)+'</div>'}
 }
 
 /* ===== BRAND KIT ===== */
@@ -858,12 +809,6 @@ function openDrawer(r){
     return;
   }
   drawerRecipe=r;lastRecipe=r;
-  var id=rid(r);
-  /* add to recent */
-  recent=recent.filter(function(x){return x!==id});
-  recent.unshift(id);if(recent.length>20)recent.pop();
-  lsSet('codely-recent',recent);
-
   $('#d-title').textContent=r.n;
   $('#d-sub').textContent=(CAT_MAP[r.c]?CAT_MAP[r.c].n:r.c)+' · '+r.l;
   /* platform buttons */
@@ -948,7 +893,7 @@ function updateDrawerCode(){
       btn.onclick=function(){
         var t=btn.getAttribute('data-sep');
         var c=genCode(drawerRecipe,currentMode,sel,acc,brand.ink,t);
-        copyText(t==='css'?fmtCSS(c):t==='js'?fmtJS(c):c);
+        copyText(t==='css'?fmtCSS(c):t==='js'?fmtJS(c):c,rid(drawerRecipe));
       };
     });
   }else{sep.innerHTML=''}
@@ -1199,19 +1144,27 @@ function loadPreviewIframe(iframe){
 }
 
 /* ===== COPY ===== */
-function copyText(text){
+function recordRecentCopy(id,confirmed){
+  if(!id||!window.CodelyActivity)return;
+  recent=window.CodelyActivity.recordCopy(lsGet('codely-recent',[]),id,confirmed,20);
+  if(confirmed)lsSet('codely-recent',recent);
+}
+function copyText(text,componentId){
   try{
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){toast('Copied!')}).catch(function(){fallbackCopy(text)});
-    }else{fallbackCopy(text)}
-  }catch(e){fallbackCopy(text)}
+      return navigator.clipboard.writeText(text).then(function(){toast('Copied!');recordRecentCopy(componentId,true);return true}).catch(function(){var ok=fallbackCopy(text);recordRecentCopy(componentId,ok);return ok});
+    }
+    var ok=fallbackCopy(text);recordRecentCopy(componentId,ok);return Promise.resolve(ok);
+  }catch(e){var fallbackOk=fallbackCopy(text);recordRecentCopy(componentId,fallbackOk);return Promise.resolve(fallbackOk)}
 }
 function fallbackCopy(text){
   var ta=document.createElement('textarea');
   ta.value=text;ta.style.cssText='position:fixed;left:-9999px';
   document.body.appendChild(ta);ta.select();
-  try{document.execCommand('copy');toast('Copied!')}catch(e){toast('Copy failed — select manually')}
+  var ok=false;
+  try{ok=!!document.execCommand('copy');if(ok)toast('Copied!');else toast('Copy failed — select manually')}catch(e){toast('Copy failed — select manually')}
   document.body.removeChild(ta);
+  return ok;
 }
 
 /* ===== EVENT DELEGATION ===== */
@@ -1225,7 +1178,7 @@ document.addEventListener('click',function(e){
   if(labCard&&!t.closest('[data-fav]')){var lr=byId[labCard.getAttribute('data-id')];if(lr)openDrawer(lr);return}
   /* copy button (lab) */
   var copyBtn=t.closest('[data-copy]');
-  if(copyBtn){var LAB=window.CL_LAB;if(LAB&&LAB.onCopy)LAB.onCopy(copyBtn);return}
+  if(copyBtn)return;
   /* fav star */
   var favBtn=t.closest('[data-fav]');
   if(favBtn){
@@ -1301,7 +1254,7 @@ $('#d-copy').addEventListener('click',function(){
   var acc=$('#d-color').value||brand.acc;
   var sel=(currentMode==='target')?$('#d-target').value.trim():'';
   var code=genCode(drawerRecipe,currentMode,sel,acc,brand.ink,currentTab);
-  copyText(code);
+  copyText(code,rid(drawerRecipe)).then(function(done){if(done&&window.CL_LAB&&window.CL_LAB.onCopy)window.CL_LAB.onCopy($('#d-copy'))});
 });
 
 $('#d-remix').addEventListener('click',function(){
@@ -1344,7 +1297,7 @@ $('#chb').addEventListener('click',function(e){
   if(rt){rt.disabled=true;chatSend(agentLastMsg,true);return}
   var cc=e.target.closest('[data-agent-copycomp]');
   if(cc){var rec=window.CX&&CX.reg&&CX.reg.byId[cc.getAttribute('data-agent-copycomp')];
-    if(rec&&window.CodelyConvert)copyText(CodelyConvert.allInOne(rec.code));else toast('Open the component to copy its code');return}
+    if(rec&&window.CodelyConvert)copyText(CodelyConvert.allInOne(rec.code),rec.id);else toast('Open the component to copy its code');return}
   var sm=e.target.closest('[data-agent-similar]');
   if(sm){chatSend('Show me components similar to '+sm.getAttribute('data-name')+' (id '+sm.getAttribute('data-agent-similar')+')');return}
   var a=e.target.closest('a[data-agent-link]');

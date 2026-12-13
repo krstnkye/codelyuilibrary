@@ -90,6 +90,7 @@
       : src.kind === 'library' ? 'Your own copy of <a href="#component/' + rec.slug + '">' + esc(rec.name) + '</a>. The library original never changes.'
       : src.kind === 'handoff' ? 'Opened from ' + esc(r.q.from === 'handoff' ? 'AI Studio or templates' : 'another page') + '. Save it to a project to keep it.'
       : 'Scratchpad. Your draft is kept in this browser automatically.';
+    var fontCategories = '<option value="">All categories</option>' + CodelyFonts.CATEGORIES.map(function (cat) { return '<option value="' + esc(cat) + '">' + esc(cat) + '</option>'; }).join('');
     root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Playground</span><h1>' + esc(src.name || 'Playground') + '</h1><p>' + where + '</p></div>' +
       '<div class="cx-row"><button type="button" class="cx-iconbtn" data-undo aria-label="Undo" data-tip="Undo (Ctrl+Z)">' + icon('undo') + '</button><button type="button" class="cx-iconbtn" data-redo aria-label="Redo" data-tip="Redo (Ctrl+Y)">' + icon('redo') + '</button>' +
       '<button type="button" class="btn sm" data-reset>' + icon('reset') + 'Reset</button><button type="button" class="btn sm" data-copy>' + icon('copy') + 'Copy all</button><button type="button" class="btn sm" data-zip>' + icon('download') + 'ZIP</button>' +
@@ -98,6 +99,7 @@
       '</div></div>' +
       '<div class="cx-pg"><aside class="cx-pg-side" aria-label="Playground options"><div class="cx-card"><h2 style="font-size:16px;margin-bottom:10px">Layout</h2><div class="cx-seg" role="group" aria-label="Preview layout"><button type="button" data-lay="center" aria-pressed="' + (src.layout !== 'full') + '">Centered</button><button type="button" data-lay="full" aria-pressed="' + (src.layout === 'full') + '">Full width</button></div></div>' +
       '<div class="cx-card"><div class="cx-row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:16px">Visual controls</h2></div><div class="cx-ctrls" data-ctrls></div></div>' +
+      '<div class="cx-card cx-stack"><div><h2 style="font-size:16px">Typography</h2><p class="cx-hint">270 open-source Google Fonts. Only the selected family is loaded and exported.</p></div><label class="cx-field">Search fonts<input class="cx-input" data-font-search placeholder="Try Space Grotesk"></label><label class="cx-field">Category<select class="cx-select" data-font-category>' + fontCategories + '</select></label><label class="cx-field">Family<select class="cx-select" data-font-family></select></label><div class="cx-grid" style="--min:110px"><label class="cx-field">Weight<select class="cx-select" data-font-weight></select></label><label class="cx-field">Style<select class="cx-select" data-font-style><option value="normal">Normal</option><option value="italic">Italic</option></select></label></div><label class="cx-field">CSS target<input class="cx-input" data-font-target value="' + esc(rec ? rec.selector || 'body' : 'body') + '" placeholder=".hero-title"></label><div class="cx-row"><button type="button" class="btn xs" data-font-fav aria-pressed="false">' + icon('star') + 'Favorite</button><button type="button" class="btn xs pri" data-font-apply>Apply to preview &amp; code</button></div><p class="cx-hint" data-font-meta></p></div>' +
       '<div class="cx-card"><h2 style="font-size:16px;margin-bottom:8px">Ask Codely</h2><p class="cx-hint" style="margin:0 0 10px">Send this code to AI Studio to explain it, repair it, or convert it.</p><div class="cx-row"><button type="button" class="btn xs" data-ai="explain">Explain</button><button type="button" class="btn xs" data-ai="repair">Repair</button><button type="button" class="btn xs" data-ai="convert">Convert</button></div></div>' +
       '<div class="cx-card"><h2 style="font-size:16px;margin-bottom:8px">Keyboard</h2><p class="cx-hint" style="margin:0">Tab inserts two spaces. Press <span class="cx-kbd">Esc</span> then <span class="cx-kbd">Tab</span> to leave the editor. <span class="cx-kbd">Ctrl</span>+<span class="cx-kbd">Z</span> undo, <span class="cx-kbd">Ctrl</span>+<span class="cx-kbd">Y</span> redo, <span class="cx-kbd">Ctrl</span>+<span class="cx-kbd">S</span> save.</p></div></aside>' +
       '<div class="cx-pg-main"><div class="cx-pg-work"><div class="cx-editor"><div class="cx-tabs" role="tablist" aria-label="Code language">' + ['html', 'css', 'js'].map(function (l) { return '<button type="button" role="tab" class="cx-tab" id="cx-pgt-' + l + '" aria-controls="cx-pg-ta" data-lang="' + l + '" aria-selected="' + (l === lang) + '">' + l.toUpperCase() + '</button>'; }).join('') + '</div>' +
@@ -184,12 +186,42 @@
       });
     }
 
+    /* shared font catalog: choosing a family changes the actual CSS used by preview and export */
+    var fontSearch = $('[data-font-search]', root), fontCategory = $('[data-font-category]', root), fontFamily = $('[data-font-family]', root), fontWeight = $('[data-font-weight]', root), fontStyle = $('[data-font-style]', root), fontMeta = $('[data-font-meta]', root), fontFav = $('[data-font-fav]', root);
+    function fontList(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; } }
+    function saveFontList(key, list) { try { localStorage.setItem(key, JSON.stringify(list.slice(0, 20))); } catch (e) {} }
+    function refreshWeights() {
+      var font = CodelyFonts.byFamily(fontFamily.value), variants = font ? font.variants : ['400'];
+      var weights = variants.map(function (v) { return v.replace('i', ''); }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      fontWeight.innerHTML = weights.map(function (v) { return '<option value="' + v + '">' + v + '</option>'; }).join('');
+      fontStyle.querySelector('[value="italic"]').disabled = !variants.some(function (v) { return /i$/.test(v); });
+      var favs = fontList('codely-font-favorites'); fontFav.setAttribute('aria-pressed', String(favs.indexOf(fontFamily.value) !== -1));
+      fontMeta.innerHTML = font ? esc(font.category + ' · ' + font.variants.length + ' variants · ') + '<a href="' + esc(font.sourceUrl) + '" target="_blank" rel="noopener">Open-source font details</a>' : 'Choose a catalog family.';
+    }
+    function refreshFonts() {
+      var found = CodelyFonts.search(fontSearch.value, fontCategory.value, 60), recent = fontList('codely-font-recent'), favs = fontList('codely-font-favorites');
+      found.sort(function (a, b) { return (favs.indexOf(b.family) !== -1) - (favs.indexOf(a.family) !== -1) || (recent.indexOf(a.family) < 0) - (recent.indexOf(b.family) < 0); });
+      fontFamily.innerHTML = found.length ? found.map(function (font) { return '<option value="' + esc(font.family) + '">' + esc(font.family + ' — ' + font.category) + '</option>'; }).join('') : '<option value="">No matching fonts</option>';
+      refreshWeights();
+    }
+    fontSearch.oninput = U.debounce(refreshFonts, 120); fontCategory.onchange = refreshFonts; fontFamily.onchange = refreshWeights;
+    fontFav.onclick = function () { if (!fontFamily.value) return; var list = fontList('codely-font-favorites'), i = list.indexOf(fontFamily.value); if (i < 0) list.unshift(fontFamily.value); else list.splice(i, 1); saveFontList('codely-font-favorites', list); refreshWeights(); };
+    $('[data-font-apply]', root).onclick = function () {
+      if (!fontFamily.value) { CX.notify('Choose a font family first', 'error'); return; }
+      var target = $('[data-font-target]', root).value.trim() || 'body';
+      code = CodelyFonts.apply(code, { family: fontFamily.value, weight: fontWeight.value, style: fontStyle.value }, target);
+      CodelyFonts.load(fontFamily.value, [fontWeight.value + (fontStyle.value === 'italic' ? 'i' : '')]);
+      var recent = fontList('codely-font-recent').filter(function (name) { return name !== fontFamily.value; }); recent.unshift(fontFamily.value); saveFontList('codely-font-recent', recent);
+      showLang(); st.refresh(); persist(); hist = hist.slice(0, hi + 1); hist.push(clone(code)); hi = hist.length - 1; ctrlBase = null; reanalyze(true); CX.notify(fontFamily.value + ' applied to ' + target);
+    };
+    refreshFonts();
+
     $('[data-reset]', root).onclick = function () {
       CX.confirm('Reset the code?', src.kind === 'project' ? 'The editor goes back to the last saved version. Saved versions are not touched.' : src.kind === 'library' ? 'The editor goes back to the library original.' : 'The editor goes back to where this session started.', 'Reset').then(function (ok) {
         if (!ok) return; ctrlBase = null; setCode(original, 'Code reset'); hist.push(clone(code)); hi = hist.length - 1; reanalyze(true);
       });
     };
-    $('[data-copy]', root).onclick = function () { CX.copy(CodelyConvert.allInOne(code), 'Code'); if (src.componentId) CX.store.bump(src.componentId, 'copy'); };
+    $('[data-copy]', root).onclick = function () { CX.copy(CodelyConvert.allInOne(code), 'Code').then(function (done) { if (done && src.componentId) { CX.store.bump(src.componentId, 'copy'); CX.recordRecentCopy(src.componentId); } }); };
     $('[data-zip]', root).onclick = function () { CX.exportZip(Object.assign({ name: src.name || 'component' }, code), ['html', 'react', 'tsx', 'next', 'systeme'], rec ? rec.accessibility : null); };
     $$('[data-ai]', root).forEach(function (b) { b.onclick = function () { CX.aiHandoff = { code: clone(code), name: src.name }; location.hash = '#ai?mode=' + b.getAttribute('data-ai') + '&from=playground'; }; });
 
@@ -449,15 +481,17 @@
   function kitEditor(root, kit) {
     var D = CodelyBrand.DEFAULTS;
     var k = kit ? clone(kit) : { name: '', logo: '', colors: { primary: D.primary, secondary: D.secondary, accent: D.accent, background: D.background, surface: D.surface, text: D.text, muted: D.muted }, fonts: { heading: 'Space Grotesk', body: 'Inter', code: 'JetBrains Mono' }, radius: 12, spacing: 'comfortable', shadow: 'soft', mode: 'dark' };
+    var fontOptions = CodelyFonts.CATALOG.map(function (font) { return '<option value="' + esc(font.family) + '"></option>'; }).join('');
+    var fontCategories = '<option value="">All categories</option>' + CodelyFonts.CATEGORIES.map(function (cat) { return '<option value="' + esc(cat) + '">' + esc(cat) + '</option>'; }).join('');
     CX.setMeta(kit ? 'Edit ' + kit.name : 'New brand kit');
     root.innerHTML = '<div class="cx-page"><nav class="cx-crumbs" aria-label="Breadcrumb"><a href="#brand-kits">Brand kits</a><span aria-hidden="true">/</span><span aria-current="page">' + (kit ? esc(kit.name) : 'New') + '</span></nav><div class="cx-head"><div><h1>' + (kit ? 'Edit brand kit' : 'New brand kit') + '</h1><p>Changes preview live. Nothing is saved until you press Save.</p></div><div class="cx-row"><a class="btn" href="#brand-kits">Cancel</a><button type="button" class="btn pri" data-save>' + icon('save') + 'Save brand kit</button></div></div>' +
       '<div class="cx-split"><form class="cx-stack" data-form novalidate><div class="cx-card cx-stack"><div class="cx-field"><label for="bk-name">Brand name</label><input class="cx-input" id="bk-name" maxlength="80" required value="' + esc(k.name) + '"><span class="cx-hint" id="bk-err" role="alert" style="color:var(--c-error)"></span></div>' +
       '<div class="cx-field"><label for="bk-logo">Logo (PNG, JPG, SVG or WebP, up to 300 KB)</label><div class="cx-row"><input type="file" id="bk-logo" accept="image/png,image/jpeg,image/svg+xml,image/webp"><img data-logo alt="Logo preview" style="width:40px;height:40px;object-fit:contain;' + (k.logo ? '' : 'display:none') + '" src="' + esc(k.logo || '') + '"><button type="button" class="btn xs" data-nologo' + (k.logo ? '' : ' hidden') + '>Remove</button></div></div></div>' +
       '<div class="cx-card"><h2 style="font-size:16px;margin-bottom:10px">Colours</h2><div class="cx-grid" style="--min:200px">' + COLOR_FIELDS.map(function (f) { var v = k.colors[f[0]] || ''; return '<div class="cx-field"><label for="bk-' + f[0] + '">' + f[1] + '</label><div class="cx-color"><input type="color" data-c="' + f[0] + '" value="' + esc(v || D[f[0]]) + '" aria-label="' + f[1] + ' colour picker"><input class="cx-input" id="bk-' + f[0] + '" data-hex="' + f[0] + '" value="' + esc(v) + '" placeholder="' + (f[0] === 'primary' ? 'Required' : 'Optional') + '" maxlength="7" style="font-family:var(--font-code)"></div></div>'; }).join('') + '</div></div>' +
-      '<div class="cx-card"><h2 style="font-size:16px;margin-bottom:10px">Type and shape</h2><datalist id="bk-fonts"><option>Inter</option><option>Space Grotesk</option><option>JetBrains Mono</option><option>Poppins</option><option>DM Sans</option><option>Manrope</option><option>Playfair Display</option><option>Montserrat</option></datalist><div class="cx-grid" style="--min:180px">' +
+      '<div class="cx-card cx-stack"><div><h2 style="font-size:16px;margin-bottom:4px">Type and shape</h2><p class="cx-hint">Choose from the same 270-family open-source catalog used by Playground. Only selected fonts load in previews.</p></div><datalist id="bk-fonts">' + fontOptions + '</datalist><div class="cx-grid" style="--min:180px">' +
       [['heading', 'Heading font'], ['body', 'Body font'], ['code', 'Code font']].map(function (f) { return '<div class="cx-field"><label for="bk-f-' + f[0] + '">' + f[1] + '</label><input class="cx-input" id="bk-f-' + f[0] + '" data-font="' + f[0] + '" list="bk-fonts" value="' + esc(k.fonts[f[0]] || '') + '"></div>'; }).join('') +
       '<div class="cx-ctrl"><label for="bk-radius">Corner radius</label><output for="bk-radius">' + k.radius + 'px</output><input class="cx-range" type="range" id="bk-radius" min="0" max="32" value="' + k.radius + '"></div>' +
-      sel('spacing', 'Spacing', [['compact', 'Compact'], ['comfortable', 'Comfortable'], ['spacious', 'Spacious']], k.spacing) + sel('shadow', 'Shadow', [['none', 'None'], ['soft', 'Soft'], ['strong', 'Strong'], ['glow', 'Glow']], k.shadow) + sel('mode', 'Mode', [['dark', 'Dark'], ['light', 'Light'], ['both', 'Dark and light']], k.mode) + '</div></div></form>' +
+      sel('spacing', 'Spacing', [['compact', 'Compact'], ['comfortable', 'Comfortable'], ['spacious', 'Spacious']], k.spacing) + sel('shadow', 'Shadow', [['none', 'None'], ['soft', 'Soft'], ['strong', 'Strong'], ['glow', 'Glow']], k.shadow) + sel('mode', 'Mode', [['dark', 'Dark'], ['light', 'Light'], ['both', 'Dark and light']], k.mode) + '</div><details><summary>Browse font catalog</summary><div class="cx-stack cx-mt-s"><div class="cx-grid" style="--min:150px"><label class="cx-field">Search<input class="cx-input" data-kit-font-search placeholder="Search 270 families"></label><label class="cx-field">Category<select class="cx-select" data-kit-font-category>' + fontCategories + '</select></label><label class="cx-field">Results<select class="cx-select" data-kit-font-result></select></label><label class="cx-field">Apply to<select class="cx-select" data-kit-font-target><option value="heading">Heading</option><option value="body">Body</option><option value="code">Code</option></select></label></div><div class="cx-row"><button class="btn xs pri" type="button" data-kit-font-apply>Use selected font</button><span class="cx-hint" data-kit-font-meta></span></div></div></details></div></form>' +
       '<aside class="cx-stack"><div class="cx-card"><h2 style="font-size:16px;margin-bottom:10px">Preview</h2><iframe data-prev title="Brand kit preview" style="width:100%;height:360px;border:1px solid var(--c-border);border-radius:var(--radius-md)"></iframe></div><div class="cx-card"><h2 style="font-size:16px;margin-bottom:10px">Contrast</h2><div data-contrast></div></div></aside></div></div>';
     function sel(key, label, opts, v) { return '<div class="cx-field"><label for="bk-' + key + '">' + label + '</label><select class="cx-select" id="bk-' + key + '" data-s="' + key + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>'; }
     var form = $('[data-form]', root);
@@ -470,6 +504,7 @@
     }
     function preview() {
       read();
+      ['heading', 'body', 'code'].forEach(function (slot) { if (CodelyFonts.byFamily(k.fonts[slot])) CodelyFonts.load(k.fonts[slot]); });
       var ok = /^#[0-9a-f]{6}$/i, kk = clone(k); Object.keys(kk.colors).forEach(function (c) { if (!ok.test(kk.colors[c])) delete kk.colors[c]; });
       var t = CodelyBrand.tokens(kk), css = CodelyBrand.toCSS(Object.assign({ name: kk.name || 'Brand' }, kk)) +
         'body{background:var(--color-background);color:var(--color-text);font-family:var(--font-body);padding:20px;display:block!important}h3{font-family:var(--font-heading);margin:0 0 6px;font-size:20px}p{color:var(--color-muted);margin:0 0 14px;font-size:14px}' +
@@ -481,6 +516,15 @@
       $('[data-contrast]', root).innerHTML = '<table class="cx-contrast"><thead><tr><th scope="col">Pair</th><th scope="col">Ratio</th><th scope="col">Result</th></tr></thead><tbody>' + rows.map(function (x) { return '<tr><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:' + x.bg + ';border:1px solid var(--c-border);vertical-align:-1px"></span> ' + esc(x.pair) + '</td><td>' + x.ratio + ':1</td><td class="' + (x.pass ? 'cx-pass' : 'cx-fail') + '">' + (x.pass ? x.rating : 'Fails (needs ' + x.need + ':1)') + '</td></tr>'; }).join('') + '</tbody></table>';
     }
     var later = U.debounce(preview, 200);
+    var kitFontSearch = $('[data-kit-font-search]', root), kitFontCategory = $('[data-kit-font-category]', root), kitFontResult = $('[data-kit-font-result]', root), kitFontMeta = $('[data-kit-font-meta]', root);
+    function refreshKitFonts() {
+      var found = CodelyFonts.search(kitFontSearch.value, kitFontCategory.value, 60);
+      kitFontResult.innerHTML = found.length ? found.map(function (font) { return '<option value="' + esc(font.family) + '">' + esc(font.family + ' — ' + font.category) + '</option>'; }).join('') : '<option value="">No matching fonts</option>';
+      var selected = CodelyFonts.byFamily(kitFontResult.value); kitFontMeta.innerHTML = selected ? '<a href="' + esc(selected.sourceUrl) + '" target="_blank" rel="noopener">Open-source font details</a>' : 'Try another search.';
+    }
+    kitFontSearch.oninput = U.debounce(refreshKitFonts, 120); kitFontCategory.onchange = refreshKitFonts; kitFontResult.onchange = refreshKitFonts;
+    $('[data-kit-font-apply]', root).onclick = function () { var family = kitFontResult.value, target = $('[data-kit-font-target]', root).value; if (!family) return; $('[data-font="' + target + '"]', root).value = family; CodelyFonts.load(family); preview(); CX.notify(family + ' applied to ' + target + ' type'); };
+    refreshKitFonts();
     form.addEventListener('input', function (e) {
       var t = e.target;
       if (t.hasAttribute('data-c')) { $('[data-hex="' + t.getAttribute('data-c') + '"]', root).value = t.value.toUpperCase(); }
@@ -513,7 +557,7 @@
     root.innerHTML = '<div class="cx-page cx-narrow"><div class="cx-head"><div><span class="cx-eyebrow">Workspace</span><h1>Settings</h1><p>Preferences are stored in this browser.</p></div></div><div class="cx-stack">' +
       '<section class="cx-card cx-stack"><h2 style="font-size:18px">Appearance</h2><div class="cx-field"><span class="cx-label" id="st-th">Theme</span><div class="cx-seg" role="group" aria-labelledby="st-th">' + CX.THEMES.map(function (t) { return '<button type="button" data-th="' + t.k + '" aria-pressed="' + (t.k === theme) + '">' + esc(t.n) + '</button>'; }).join('') + '</div></div>' +
       '<div class="cx-field"><span class="cx-label" id="st-mo">Motion</span><div class="cx-seg" role="group" aria-labelledby="st-mo"><button type="button" data-mo="system" aria-pressed="' + (motion === 'system') + '">Follow system</button><button type="button" data-mo="reduce" aria-pressed="' + (motion === 'reduce') + '">Reduce</button><button type="button" data-mo="full" aria-pressed="' + (motion === 'full') + '">Full</button></div></div>' +
-      '<div class="cx-row"><button type="button" class="btn sm" data-intro>' + icon('play') + 'Replay intro</button>' + (LAB.setSound ? '<button type="button" class="btn sm" data-sound aria-pressed="' + !!LAB.getSound() + '">Sound effects: ' + (LAB.getSound() ? 'on' : 'off') + '</button>' : '') + '</div></section>' +
+      '<div class="cx-row"><button type="button" class="btn sm" data-intro>' + icon('play') + 'Replay intro</button>' + (LAB.setSound ? '<button type="button" class="btn sm" data-sound aria-pressed="' + !!LAB.getSound() + '">Sound effects: ' + (LAB.getSound() ? 'on' : 'off') + '</button>' : '') + '</div>' + (LAB.setSoundVolume ? '<label class="cx-ctrl" for="st-sound-volume">Sound volume <output for="st-sound-volume">' + LAB.getSoundVolume() + '%</output><input class="cx-range" id="st-sound-volume" type="range" min="0" max="100" step="5" value="' + LAB.getSoundVolume() + '"></label>' : '') + '<p class="cx-hint">Sound is off by default and starts only after you opt in. Browser autoplay restrictions are respected.</p></section>' +
       '<section class="cx-card cx-stack"><h2 style="font-size:18px">AI provider</h2><div class="cx-provider" data-ai><span class="cx-spin"></span> Checking…</div><p class="cx-hint" style="margin:0">API keys are only ever set on the server in a <code>.env</code> file. Codely never asks for keys in the browser.</p></section>' +
       '<section class="cx-card cx-stack"><h2 style="font-size:18px">Your data</h2>' + localNote() + '<div class="cx-row"><button type="button" class="btn sm" data-exp>' + icon('download') + 'Export workspace (.json)</button><label class="btn sm" style="cursor:pointer">' + icon('upload') + 'Import workspace<input type="file" accept="application/json,.json" data-imp class="cx-sr"></label></div><p class="cx-hint" style="margin:0">Import adds projects, collections, brand kits and favorites. It never overwrites or deletes what you already have.</p>' +
       '<hr style="border:0;border-top:1px solid var(--c-border);width:100%"><div><h3 style="font-size:15px;color:var(--c-error)">Danger zone</h3><p class="cx-hint">Deletes every project, collection, brand kit, favorite and AI result in this browser.</p><button type="button" class="btn sm danger" data-clear>' + icon('trash') + 'Delete all local data</button></div></section>' +
@@ -522,6 +566,7 @@
     $$('[data-mo]', root).forEach(function (b) { b.onclick = function () { var v = b.getAttribute('data-mo'); if (LAB.setMotion) LAB.setMotion(v === 'system' ? null : v); $$('[data-mo]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); CX.notify('Motion: ' + b.textContent, 'info'); }; });
     $('[data-intro]', root).onclick = function () { if (LAB.replayBoot) LAB.replayBoot(); else CX.notify('Intro is not available', 'info'); };
     var sb = $('[data-sound]', root); if (sb) sb.onclick = function () { var on = !LAB.getSound(); LAB.setSound(on); sb.setAttribute('aria-pressed', String(on)); sb.textContent = 'Sound effects: ' + (on ? 'on' : 'off'); };
+    var svl = $('#st-sound-volume', root); if (svl) svl.oninput = function () { LAB.setSoundVolume(svl.value); svl.parentNode.querySelector('output').textContent = LAB.getSoundVolume() + '%'; };
     var accountBox = $('[data-settings-account]', root);
     CX.auth.ready().then(function (user) {
       if (!accountBox.isConnected) return;
