@@ -270,6 +270,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.click('#cx-pgt-css');
   ok(/codely-font:start/.test(await p.inputValue('#cx-pg-ta'))&&/Space Grotesk/.test(await p.inputValue('#cx-pg-ta')),'Playground font choice updates generated CSS');
   ok(/Space\+Grotesk/.test(await p.locator('[data-stage] iframe').getAttribute('srcdoc')),'Playground preview uses the same selected font source');
+  ok(/Space Grotesk/.test(await p.locator('[data-stage] iframe').contentFrame().locator('.cl-glow').evaluate(el=>getComputedStyle(el).fontFamily)),'Playground preview applies the selected font to the target');
   // Accessibility findings provide remediation and a copyable fix prompt.
   await p.click('#cx-pgt-html');await p.fill('#cx-pg-ta','<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">');await p.click('[data-a11y] [data-run]');await p.waitForSelector('[data-fix-prompt]',{timeout:8000});
   ok(await p.isVisible('text=Why it matters:')&&await p.isVisible('text=Recommended correction:'),'accessibility findings explain impact and remediation');
