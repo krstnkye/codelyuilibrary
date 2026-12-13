@@ -6,20 +6,23 @@ R({c:'pagination',n:'Slash Breadcrumb',d:'Minimal breadcrumb trail with forward-
 h:`<nav class="cl-bread-slash" aria-label="Breadcrumb"><ol><li><a href="#">Home</a></li><li><a href="#">Products</a></li><li aria-current="page">Headphones</li></ol></nav>`,
 css:`.cl-bread-slash ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0;font:500 14px/1.4 Inter,sans-serif;color:#999}
 .cl-bread-slash li+li::before{content:"/";margin-right:4px;color:#666}
-.cl-bread-slash a{color:#F5F5F0;text-decoration:none;transition:color .2s}.cl-bread-slash a:hover{color:#B9F36B;text-decoration:underline}`});
+.cl-bread-slash a{color:#F5F5F0;text-decoration:none;transition:color .2s}.cl-bread-slash a:hover{color:#B9F36B;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.cl-bread-slash,.cl-bread-slash *,.cl-bread-slash::before,.cl-bread-slash::after,.cl-bread-slash *::before,.cl-bread-slash *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'pagination',n:'Chevron Breadcrumb',d:'Breadcrumb with right-pointing chevron icons between items.',l:'Easy',s:'.cl-bread-chev',
 h:`<nav class="cl-bread-chev" aria-label="Breadcrumb"><ol><li><a href="#">Dashboard</a></li><li><a href="#">Settings</a></li><li aria-current="page">Profile</li></ol></nav>`,
 css:`.cl-bread-chev ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font:500 14px/1.4 Inter,sans-serif;color:#888}
 .cl-bread-chev li+li::before{content:"›";margin-right:6px;font-size:16px;color:#555}
-.cl-bread-chev a{color:#F5F5F0;text-decoration:none;transition:color .2s}.cl-bread-chev a:hover{color:#B9F36B}`});
+.cl-bread-chev a{color:#F5F5F0;text-decoration:none;transition:color .2s}.cl-bread-chev a:hover{color:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-bread-chev,.cl-bread-chev *,.cl-bread-chev::before,.cl-bread-chev::after,.cl-bread-chev *::before,.cl-bread-chev *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'pagination',n:'Pill Breadcrumb',d:'Each breadcrumb step sits inside a pill-shaped chip with active state highlighted.',l:'Easy',s:'.cl-bread-pill',
 h:`<nav class="cl-bread-pill" aria-label="Breadcrumb"><ol><li><a href="#">Home</a></li><li><a href="#">Category</a></li><li aria-current="page"><span>Item</span></li></ol></nav>`,
 css:`.cl-bread-pill ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font:500 13px/1.4 Inter,sans-serif}
 .cl-bread-pill a,.cl-bread-pill span{display:inline-block;padding:5px 14px;border-radius:999px;text-decoration:none;transition:all .2s}
 .cl-bread-pill a{background:#1e2024;color:#ccc}.cl-bread-pill a:hover{background:#B9F36B;color:#151719}
-.cl-bread-pill [aria-current] span{background:#B9F36B;color:#151719;font-weight:700}`});
+.cl-bread-pill [aria-current] span{background:#B9F36B;color:#151719;font-weight:700}
+@media (prefers-reduced-motion:reduce){.cl-bread-pill,.cl-bread-pill *,.cl-bread-pill::before,.cl-bread-pill::after,.cl-bread-pill *::before,.cl-bread-pill *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'pagination',n:'Arrow Breadcrumb',d:'Breadcrumb with arrow-shaped items using CSS clip-path, like a progress trail.',l:'Medium',s:'.cl-bread-arrow',
 h:`<nav class="cl-bread-arrow" aria-label="Breadcrumb"><ol><li><a href="#">Shipping</a></li><li><a href="#">Payment</a></li><li aria-current="page"><span>Review</span></li></ol></nav>`,
@@ -28,14 +31,16 @@ css:`.cl-bread-arrow ol{display:flex;list-style:none;margin:0;padding:0;font:600
 .cl-bread-arrow a,.cl-bread-arrow span{display:block;padding:10px 24px 10px 32px;background:#1e2024;color:#ccc;text-decoration:none;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);transition:background .2s,color .2s}
 .cl-bread-arrow li:first-child a{padding-left:16px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
 .cl-bread-arrow a:hover{background:#333;color:#B9F36B}
-.cl-bread-arrow [aria-current] span{background:#B9F36B;color:#151719}`});
+.cl-bread-arrow [aria-current] span{background:#B9F36B;color:#151719}
+@media (prefers-reduced-motion:reduce){.cl-bread-arrow,.cl-bread-arrow *,.cl-bread-arrow::before,.cl-bread-arrow::after,.cl-bread-arrow *::before,.cl-bread-arrow *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'timeline',n:'Dot Stepper',d:'Minimal dot stepper with active dot enlarged and filled.',l:'Easy',s:'.cl-stepper-dot',
 h:`<nav class="cl-stepper-dot" aria-label="Step 2 of 4"><ol><li class="done"></li><li class="active"></li><li></li><li></li></ol></nav>`,
 css:`.cl-stepper-dot ol{display:flex;justify-content:center;gap:12px;list-style:none;margin:0;padding:0}
 .cl-stepper-dot li{width:10px;height:10px;border-radius:50%;background:#333;transition:all .3s}
 .cl-stepper-dot .done{background:#B9F36B}
-.cl-stepper-dot .active{width:14px;height:14px;background:#A78BFA;box-shadow:0 0 0 3px rgba(167,139,250,.3)}`});
+.cl-stepper-dot .active{width:14px;height:14px;background:#A78BFA;box-shadow:0 0 0 3px rgba(167,139,250,.3)}
+@media (prefers-reduced-motion:reduce){.cl-stepper-dot,.cl-stepper-dot *,.cl-stepper-dot::before,.cl-stepper-dot::after,.cl-stepper-dot *::before,.cl-stepper-dot *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'timeline',n:'Bar Stepper',d:'Progress bar stepper showing completion percentage with labeled steps below.',l:'Medium',s:'.cl-stepper-bar',
 h:`<div class="cl-stepper-bar" role="progressbar" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100"><div class="track"><div class="fill" style="width:66%"></div></div><div class="labels"><span class="done">Account</span><span class="done">Details</span><span class="active">Review</span></div></div>`,
@@ -43,7 +48,8 @@ css:`.cl-stepper-bar{width:100%;max-width:480px;font:500 13px/1.4 Inter,sans-ser
 .cl-stepper-bar .track{height:6px;border-radius:3px;background:#1e2024;overflow:hidden}
 .cl-stepper-bar .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#B9F36B,#A78BFA);transition:width .4s ease}
 .cl-stepper-bar .labels{display:flex;justify-content:space-between;margin-top:10px;color:#666}
-.cl-stepper-bar .done{color:#B9F36B}.cl-stepper-bar .active{color:#A78BFA;font-weight:700}`});
+.cl-stepper-bar .done{color:#B9F36B}.cl-stepper-bar .active{color:#A78BFA;font-weight:700}
+@media (prefers-reduced-motion:reduce){.cl-stepper-bar,.cl-stepper-bar *,.cl-stepper-bar::before,.cl-stepper-bar::after,.cl-stepper-bar *::before,.cl-stepper-bar *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'timeline',n:'Icon Stepper',d:'Stepper with icon circles for each step and label below.',l:'Medium',s:'.cl-stepper-icon',
 h:`<nav class="cl-stepper-icon" aria-label="Progress"><ol><li class="done"><span>📦</span><small>Pack</small></li><li class="active"><span>🚚</span><small>Ship</small></li><li><span>🏠</span><small>Deliver</small></li></ol></nav>`,
@@ -65,7 +71,8 @@ css:`.cl-sidebar-icon{width:56px;min-height:320px;background:#151719;border-righ
 .cl-sidebar-icon a{display:flex;align-items:center;gap:12px;padding:10px 16px;color:#888;text-decoration:none;font:500 14px/1 Inter,sans-serif;white-space:nowrap;border-radius:0 8px 8px 0;transition:all .2s}
 .cl-sidebar-icon a:hover{background:#1e2024;color:#F5F5F0}
 .cl-sidebar-icon a.active{color:#B9F36B;background:rgba(185,243,107,.08)}
-.cl-sidebar-icon span{opacity:0;transition:opacity .2s}.cl-sidebar-icon:hover span{opacity:1}`});
+.cl-sidebar-icon span{opacity:0;transition:opacity .2s}.cl-sidebar-icon:hover span{opacity:1}
+@media (prefers-reduced-motion:reduce){.cl-sidebar-icon,.cl-sidebar-icon *,.cl-sidebar-icon::before,.cl-sidebar-icon::after,.cl-sidebar-icon *::before,.cl-sidebar-icon *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'navigation',n:'Minimal Sidebar',d:'Clean sidebar with text links grouped by section headers.',l:'Easy',s:'.cl-sidebar-min',
 h:`<aside class="cl-sidebar-min"><nav><h3>Main</h3><a href="#" class="active">Dashboard</a><a href="#">Projects</a><a href="#">Reports</a><h3>Account</h3><a href="#">Settings</a><a href="#">Billing</a></nav></aside>`,
@@ -74,7 +81,8 @@ css:`.cl-sidebar-min{width:220px;min-height:400px;background:#151719;border-righ
 .cl-sidebar-min h3:first-child{margin-top:0}
 .cl-sidebar-min a{display:block;padding:6px 12px;color:#aaa;text-decoration:none;border-radius:6px;transition:all .2s}
 .cl-sidebar-min a:hover{background:#1e2024;color:#F5F5F0}
-.cl-sidebar-min a.active{background:rgba(185,243,107,.1);color:#B9F36B;font-weight:600}`});
+.cl-sidebar-min a.active{background:rgba(185,243,107,.1);color:#B9F36B;font-weight:600}
+@media (prefers-reduced-motion:reduce){.cl-sidebar-min,.cl-sidebar-min *,.cl-sidebar-min::before,.cl-sidebar-min::after,.cl-sidebar-min *::before,.cl-sidebar-min *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'modals',n:'Right Slide Drawer',d:'Off-canvas panel that slides in from the right with overlay backdrop.',l:'Medium',s:'.cl-drawer-right',
 h:`<div class="cl-drawer-right"><button type="button" class="trigger">Open Drawer</button><div class="overlay" aria-hidden="true"></div><aside class="panel" role="dialog" aria-label="Drawer"><button type="button" class="close" aria-label="Close">&times;</button><h3>Drawer Title</h3><p>Your content here.</p></aside></div>`,
@@ -86,7 +94,8 @@ css:`.cl-drawer-right{position:relative;font:400 14px/1.5 Inter,sans-serif}
 .cl-drawer-right .close:hover{color:#F5F5F0}
 .cl-drawer-right.open .overlay{opacity:1;pointer-events:auto}
 .cl-drawer-right.open .panel{transform:translateX(0)}
-.cl-drawer-right h3{margin:0 0 16px;color:#F5F5F0;font-size:18px}.cl-drawer-right p{color:#aaa}`,
+.cl-drawer-right h3{margin:0 0 16px;color:#F5F5F0;font-size:18px}.cl-drawer-right p{color:#aaa}
+@media (prefers-reduced-motion:reduce){.cl-drawer-right,.cl-drawer-right *,.cl-drawer-right::before,.cl-drawer-right::after,.cl-drawer-right *::before,.cl-drawer-right *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-drawer-right');if(!w)return;var t=w.querySelector('.trigger'),o=w.querySelector('.overlay'),c=w.querySelector('.close');function toggle(){w.classList.toggle('open')}t.addEventListener('click',toggle);o.addEventListener('click',toggle);c.addEventListener('click',toggle)})()`});
 
 R({c:'alerts',n:'Toast Notification',d:'Sliding toast notification that appears at the bottom-right and auto-dismisses.',l:'Medium',s:'.cl-toast',
@@ -102,7 +111,8 @@ h:`<div class="cl-banner-notify" role="alert"><p>🎉 New feature available! <a 
 css:`.cl-banner-notify{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 20px;background:linear-gradient(90deg,#B9F36B,#A78BFA);font:600 14px/1.4 Inter,sans-serif;color:#151719}
 .cl-banner-notify a{color:#151719;text-underline-offset:3px}
 .cl-banner-notify button{background:none;border:0;font-size:20px;cursor:pointer;color:#151719;padding:0 4px;opacity:.7;transition:opacity .2s}
-.cl-banner-notify button:hover{opacity:1}`,
+.cl-banner-notify button:hover{opacity:1}
+@media (prefers-reduced-motion:reduce){.cl-banner-notify,.cl-banner-notify *,.cl-banner-notify::before,.cl-banner-notify::after,.cl-banner-notify *::before,.cl-banner-notify *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var b=document.querySelector('.cl-banner-notify button');if(b)b.addEventListener('click',function(){b.closest('.cl-banner-notify').remove()})})()`});
 
 R({c:'alerts',n:'Inline Alert Notification',d:'Colored inline notification boxes for success, error, warning, and info states.',l:'Easy',s:'.cl-notify-inline',
@@ -122,7 +132,8 @@ h:`<span class="cl-chip">Design <button type="button" aria-label="Remove">&times
 <span class="cl-chip">React <button type="button" aria-label="Remove">&times;</button></span>`,
 css:`.cl-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:#1e2024;color:#F5F5F0;border-radius:999px;font:500 13px/1 Inter,sans-serif}
 .cl-chip button{background:none;border:0;color:#888;font-size:16px;cursor:pointer;padding:0;line-height:1;transition:color .2s}
-.cl-chip button:hover{color:#ef4444}`});
+.cl-chip button:hover{color:#ef4444}
+@media (prefers-reduced-motion:reduce){.cl-chip,.cl-chip *,.cl-chip::before,.cl-chip::after,.cl-chip *::before,.cl-chip *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'badges',n:'Colored Chip Set',d:'Multi-color chip set with predefined brand colors.',l:'Easy',s:'.cl-chip-color',
 h:`<div class="cl-chip-set"><span class="cl-chip-color lime">Active</span><span class="cl-chip-color violet">Review</span><span class="cl-chip-color red">Urgent</span><span class="cl-chip-color gray">Draft</span></div>`,
@@ -138,7 +149,8 @@ h:`<div class="cl-chip-toggle" role="group" aria-label="Filters"><button type="b
 css:`.cl-chip-toggle{display:flex;flex-wrap:wrap;gap:8px}
 .cl-chip-toggle button{padding:7px 16px;background:#1e2024;color:#aaa;border:1px solid #333;border-radius:999px;font:500 13px/1 Inter,sans-serif;cursor:pointer;transition:all .2s}
 .cl-chip-toggle button:hover{border-color:#666;color:#F5F5F0}
-.cl-chip-toggle button.active{background:#B9F36B;color:#151719;border-color:#B9F36B;font-weight:700}`,
+.cl-chip-toggle button.active{background:#B9F36B;color:#151719;border-color:#B9F36B;font-weight:700}
+@media (prefers-reduced-motion:reduce){.cl-chip-toggle,.cl-chip-toggle *,.cl-chip-toggle::before,.cl-chip-toggle::after,.cl-chip-toggle *::before,.cl-chip-toggle *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var g=document.querySelector('.cl-chip-toggle');if(!g)return;g.addEventListener('click',function(e){if(e.target.tagName==='BUTTON'){g.querySelectorAll('button').forEach(function(b){b.classList.remove('active')});e.target.classList.add('active')}})})()`});
 
 R({c:'badges',n:'Avatar Chip',d:'Chip with a small avatar circle before the label.',l:'Easy',s:'.cl-chip-avatar',
@@ -236,7 +248,8 @@ css:`.cl-spotlight-wrap{font:400 14px/1.5 Inter,sans-serif}
 .cl-spotlight .results{max-height:300px;overflow-y:auto;padding:8px}
 .cl-spotlight .item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:#ccc;cursor:pointer;transition:background .15s}
 .cl-spotlight .item:hover,.cl-spotlight .item.active{background:#222;color:#F5F5F0}
-.cl-spotlight .item .key{margin-left:auto;padding:2px 8px;background:#333;border-radius:4px;font:500 11px monospace;color:#888}`,
+.cl-spotlight .item .key{margin-left:auto;padding:2px 8px;background:#333;border-radius:4px;font:500 11px monospace;color:#888}
+@media (prefers-reduced-motion:reduce){.cl-spotlight-wrap,.cl-spotlight-wrap *,.cl-spotlight,.cl-spotlight *,.cl-spotlight::before,.cl-spotlight::after,.cl-spotlight *::before,.cl-spotlight *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-spotlight-wrap');if(!w)return;var items=[{n:'Home',k:'H'},{n:'Settings',k:'S'},{n:'Profile',k:'P'},{n:'Components',k:'C'},{n:'Search',k:'/'}];
 w.querySelector('.trigger').addEventListener('click',open);document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();open()}});
 function open(){var ov=document.createElement('div');ov.className='cl-spotlight-overlay';var box=document.createElement('div');box.className='cl-spotlight';var inp0=document.createElement('input');inp0.placeholder='Type a command…';inp0.setAttribute('aria-label','Search commands');box.appendChild(inp0);var r=document.createElement('div');r.className='results';render(r,'');box.appendChild(r);ov.appendChild(box);document.body.appendChild(ov);var inp=inp0;inp.focus();inp.addEventListener('input',function(){render(r,inp.value)});ov.addEventListener('click',function(e){if(e.target===ov)ov.remove()});inp.addEventListener('keydown',function(e){if(e.key==='Escape')ov.remove()})}
@@ -254,7 +267,8 @@ css:`.cl-color-pick{display:flex;flex-wrap:wrap;gap:8px}
 .cl-color-pick button{width:36px;height:36px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;position:relative;transition:all .2s}
 .cl-color-pick button:hover{transform:scale(1.1)}
 .cl-color-pick button.active{border-color:#F5F5F0;box-shadow:0 0 0 2px var(--c)}
-.cl-color-pick button.active::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:900;color:#151719}`,
+.cl-color-pick button.active::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:900;color:#151719}
+@media (prefers-reduced-motion:reduce){.cl-color-pick,.cl-color-pick *,.cl-color-pick::before,.cl-color-pick::after,.cl-color-pick *::before,.cl-color-pick *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-color-pick');if(!w)return;w.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;w.querySelectorAll('button').forEach(function(x){x.classList.remove('active')});b.classList.add('active')})})()`});
 
 /* ============ FILE UPLOADERS ============ */
@@ -263,7 +277,8 @@ h:`<label class="cl-upload-btn"><input type="file" hidden><span class="btn">Choo
 css:`.cl-upload-btn{display:inline-flex;align-items:center;gap:12px;font:400 14px/1 Inter,sans-serif;cursor:pointer}
 .cl-upload-btn .btn{padding:8px 16px;background:#B9F36B;color:#151719;font-weight:700;border-radius:8px;transition:background .2s}
 .cl-upload-btn:hover .btn{background:#a8e250}
-.cl-upload-btn .name{color:#888}`,
+.cl-upload-btn .name{color:#888}
+@media (prefers-reduced-motion:reduce){.cl-upload-btn,.cl-upload-btn *,.cl-upload-btn::before,.cl-upload-btn::after,.cl-upload-btn *::before,.cl-upload-btn *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var l=document.querySelector('.cl-upload-btn');if(!l)return;l.querySelector('input').addEventListener('change',function(e){var n=l.querySelector('.name');n.textContent=e.target.files.length?e.target.files[0].name:'No file chosen'})})()`});
 
 /* ============ SLIDERS / RANGES ============ */

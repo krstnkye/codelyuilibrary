@@ -67,7 +67,8 @@ css:`.cl-msform{width:360px;max-width:100%;padding:24px;border-radius:18px;backg
 .cl-msform input,.cl-msform select{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #2a3446;background:#151719;color:#fff;font-size:16px}
 .cl-msform>div{display:flex;justify-content:space-between;margin-top:16px}
 .cl-msform button{padding:11px 20px;border-radius:10px;border:0;font-weight:800;cursor:pointer;background:#B9F36B;color:#151719}
-.cl-msform [data-back]{background:#232c3d;color:#cbd5e1}`,
+.cl-msform [data-back]{background:#232c3d;color:#cbd5e1}
+@media (prefers-reduced-motion:reduce){.cl-msform,.cl-msform *,.cl-msform::before,.cl-msform::after,.cl-msform *::before,.cl-msform *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`document.querySelectorAll('.cl-msform').forEach(function(f){var fs=f.querySelectorAll('fieldset'),i=0,bar=f.querySelector('i span'),nx=f.querySelector('[data-next]'),bk=f.querySelector('[data-back]');function show(){fs.forEach(function(x,k){x.hidden=k!==i});bar.style.width=((i+1)/fs.length*100)+'%';bk.style.visibility=i?'visible':'hidden';nx.textContent=i===fs.length-1?'Submit':'Next'}nx.addEventListener('click',function(){var inp=fs[i].querySelector('input');if(inp&&!inp.reportValidity())return;if(i<fs.length-1){i++;show()}else{f.innerHTML='<h3 style="margin:0">\\u2713 Thanks! We will be in touch.</h3>'}});bk.addEventListener('click',function(){if(i>0){i--;show()}});show()});`});
 
 /* ============ SOCIAL PROOF ============ */
@@ -141,7 +142,8 @@ css:`.cl-featured{text-align:center;font-family:system-ui}
 .cl-featured small{color:#64748b;text-transform:uppercase;letter-spacing:.15em;font-size:11px}
 .cl-featured div{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:12px}
 .cl-featured span{color:#94a3b8;font-weight:800;font-size:18px;filter:grayscale(1);opacity:.7;transition:opacity .2s}
-.cl-featured span:hover{opacity:1;color:#fff}`});
+.cl-featured span:hover{opacity:1;color:#fff}
+@media (prefers-reduced-motion:reduce){.cl-featured,.cl-featured *,.cl-featured::before,.cl-featured::after,.cl-featured *::before,.cl-featured *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ VIDEO ELEMENTS ============ */
 R({c:'video',n:'Pulsing Play Button',d:'Round play button with radiating pulse rings.',l:'Easy',s:'.cl-play',
@@ -159,7 +161,8 @@ css:`.cl-vthumb{position:relative;display:block;width:340px;max-width:100%;aspec
 .cl-vthumb::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);transition:background .3s}
 .cl-vthumb:hover img{transform:scale(1.05)}.cl-vthumb:hover::after{background:rgba(0,0,0,.15)}
 .cl-vthumb-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:64px;height:64px;border-radius:50%;background:#B9F36B;color:#151719;display:grid;place-items:center;font-size:24px;padding-left:4px;box-sizing:border-box}
-.cl-vthumb small{position:absolute;right:10px;bottom:10px;z-index:1;background:rgba(0,0,0,.75);color:#fff;font:600 12px system-ui;padding:3px 7px;border-radius:6px}`});
+.cl-vthumb small{position:absolute;right:10px;bottom:10px;z-index:1;background:rgba(0,0,0,.75);color:#fff;font:600 12px system-ui;padding:3px 7px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.cl-vthumb,.cl-vthumb *,.cl-vthumb::before,.cl-vthumb::after,.cl-vthumb *::before,.cl-vthumb *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'video',n:'Responsive 16:9 Embed',d:'Keeps YouTube / Vimeo / Wistia embeds perfectly 16:9 on every screen.',l:'Easy',s:'.cl-embed',
 h:`<div class="cl-embed"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`,
@@ -194,7 +197,8 @@ h:`<ol class="cl-chapters"><li data-t="0"><b>00:00</b> Introduction</li><li data
 css:`.cl-chapters{width:320px;max-width:100%;list-style:none;margin:0;padding:8px;border-radius:14px;background:#141b28;font:15px system-ui;color:#e2e8f0}
 .cl-chapters li{padding:12px;border-radius:10px;cursor:pointer;transition:background .2s}
 .cl-chapters li:hover,.cl-chapters li.is-active{background:#1e293b}
-.cl-chapters b{color:#B9F36B;margin-right:10px;font-variant-numeric:tabular-nums}`,
+.cl-chapters b{color:#B9F36B;margin-right:10px;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.cl-chapters,.cl-chapters *,.cl-chapters::before,.cl-chapters::after,.cl-chapters *::before,.cl-chapters *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`document.querySelectorAll('.cl-chapters li').forEach(function(li){li.addEventListener('click',function(){li.parentNode.querySelectorAll('li').forEach(function(x){x.classList.remove('is-active')});li.classList.add('is-active');var v=document.querySelector('video');if(v){v.currentTime=+li.getAttribute('data-t');v.play()}})});`});
 
 R({c:'video',n:'Delayed CTA Reveal',d:'Hides the buy button until a set time into your VSL (default 30s).',l:'Medium',s:'.cl-delaycta',
@@ -240,7 +244,8 @@ css:`.cl-social{display:flex;gap:12px}
 .cl-social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#141b28;border:1px solid #232c3d;transition:all .25s}
 .cl-social svg{width:20px;height:20px;fill:#cbd5e1;transition:fill .25s}
 .cl-social a:hover{background:#B9F36B;box-shadow:0 0 18px rgba(185,243,107,.5);transform:translateY(-3px)}
-.cl-social a:hover svg{fill:#151719}`});
+.cl-social a:hover svg{fill:#151719}
+@media (prefers-reduced-motion:reduce){.cl-social,.cl-social *,.cl-social::before,.cl-social::after,.cl-social *::before,.cl-social *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'footers',n:'Income Disclaimer Footer',d:'Small-print disclaimer block common on sales funnels. Edit the wording with your legal advisor.',l:'Easy',s:'.cl-disclaim',p:'full',
 h:`<footer class="cl-disclaim"><p><b>Disclaimer:</b> Results vary and depend on many factors including effort and experience. We make no guarantee of earnings. This site is not part of or endorsed by any social media platform.</p><small>&copy; 2026 YourBrand &middot; <a href="#">Privacy</a> &middot; <a href="#">Terms</a></small></footer>`,
@@ -251,7 +256,8 @@ R({c:'footers',n:'Footer with Back-to-Top',d:'Footer row with a circular back-to
 h:`<div style="height:60vh"></div><footer class="cl-foottop"><small>&copy; 2026 YourBrand</small><button aria-label="Back to top">&uarr;</button></footer>`,
 css:`.cl-foottop{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:#151719;border-top:1px solid #1e293b;font:14px system-ui;color:#64748b}
 .cl-foottop button{width:42px;height:42px;border-radius:50%;border:1px solid #B9F36B;background:none;color:#B9F36B;font-size:18px;cursor:pointer;transition:all .2s}
-.cl-foottop button:hover{background:#B9F36B;color:#151719}`,
+.cl-foottop button:hover{background:#B9F36B;color:#151719}
+@media (prefers-reduced-motion:reduce){.cl-foottop,.cl-foottop *,.cl-foottop::before,.cl-foottop::after,.cl-foottop *::before,.cl-foottop *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`document.querySelectorAll('.cl-foottop button').forEach(function(b){b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})});`});
 
 R({c:'footers',n:'Final CTA Footer Band',d:'Last-chance CTA band that sits right above the footer.',l:'Easy',s:'.cl-footcta',p:'full',

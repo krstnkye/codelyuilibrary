@@ -32,12 +32,14 @@ R({c:'buttons',n:'Arrow Slide Button',d:'The arrow glides forward on hover, hint
 h:`<a href="#" class="cl-arrow">Continue <span>&rarr;</span></a>`,
 css:`.cl-arrow{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;background:#B9F36B;color:#151719;font-weight:700;border-radius:10px;text-decoration:none}
 .cl-arrow span{transition:transform .25s ease}
-.cl-arrow:hover span{transform:translateX(6px)}`});
+.cl-arrow:hover span{transform:translateX(6px)}
+@media (prefers-reduced-motion:reduce){.cl-arrow,.cl-arrow *,.cl-arrow::before,.cl-arrow::after,.cl-arrow *::before,.cl-arrow *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'buttons',n:'Gradient Border Button',d:'Transparent button with a crisp gradient outline that fills softly on hover.',l:'Easy',s:'.cl-gborder',
 h:`<a href="#" class="cl-gborder">Watch the Demo</a>`,
 css:`.cl-gborder{display:inline-block;padding:14px 30px;border-radius:12px;color:#fff;font-weight:600;text-decoration:none;border:2px solid transparent;background:linear-gradient(#151719,#151719) padding-box,linear-gradient(90deg,#B9F36B,#22d3ee) border-box;transition:background .3s}
-.cl-gborder:hover{background:linear-gradient(#141b28,#141b28) padding-box,linear-gradient(90deg,#22d3ee,#B9F36B) border-box}`});
+.cl-gborder:hover{background:linear-gradient(#141b28,#141b28) padding-box,linear-gradient(90deg,#22d3ee,#B9F36B) border-box}
+@media (prefers-reduced-motion:reduce){.cl-gborder,.cl-gborder *,.cl-gborder::before,.cl-gborder::after,.cl-gborder *::before,.cl-gborder *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'buttons',n:'Ripple Click Button',d:'Material-style ripple spreads from where the visitor clicks.',l:'Medium',s:'.cl-ripple',
 h:`<button class="cl-ripple">Click Me</button>`,
@@ -56,12 +58,14 @@ R({c:'buttons',n:'Outline Fill Button',d:'Outline button whose colour fills in f
 h:`<a href="#" class="cl-fill">Learn More</a>`,
 css:`.cl-fill{position:relative;display:inline-block;padding:14px 30px;border:2px solid #B9F36B;color:#B9F36B;font-weight:700;border-radius:10px;text-decoration:none;overflow:hidden;z-index:0;transition:color .3s}
 .cl-fill::before{content:"";position:absolute;inset:0;background:#B9F36B;transform:scaleX(0);transform-origin:left;transition:transform .35s ease;z-index:-1}
-.cl-fill:hover{color:#151719}.cl-fill:hover::before{transform:scaleX(1)}`});
+.cl-fill:hover{color:#151719}.cl-fill:hover::before{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.cl-fill,.cl-fill *,.cl-fill::before,.cl-fill::after,.cl-fill *::before,.cl-fill *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'buttons',n:'3D Press Button',d:'Chunky tactile button that presses down when clicked.',l:'Easy',s:'.cl-press',
 h:`<button class="cl-press">Add to Cart</button>`,
 css:`.cl-press{padding:14px 30px;background:#B9F36B;color:#151719;font-weight:800;font-size:16px;border:0;border-radius:12px;cursor:pointer;box-shadow:0 6px 0 #5f9a00,0 10px 20px rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s}
-.cl-press:active{transform:translateY(5px);box-shadow:0 1px 0 #5f9a00,0 4px 10px rgba(0,0,0,.3)}`});
+.cl-press:active{transform:translateY(5px);box-shadow:0 1px 0 #5f9a00,0 4px 10px rgba(0,0,0,.3)}
+@media (prefers-reduced-motion:reduce){.cl-press,.cl-press *,.cl-press::before,.cl-press::after,.cl-press *::before,.cl-press *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'buttons',n:'Radar Ring Button',d:'An expanding ring radiates outward like a radar ping.',l:'Medium',s:'.cl-radar',
 h:`<a href="#" class="cl-radar">Register Free</a>`,
@@ -97,7 +101,8 @@ css:`.cl-zoom{width:280px;max-width:100%;aspect-ratio:4/3;overflow:hidden;border
 R({c:'images',n:'3D Tilt Image',d:'The image tilts toward the cursor for a premium product-showcase feel.',l:'Advanced',s:'.cl-tilt',
 h:`<div class="cl-tilt"><img src="{{IMG}}" alt="Product"></div>`,
 css:`.cl-tilt{width:280px;max-width:100%;perspective:800px}
-.cl-tilt img{width:100%;display:block;border-radius:16px;transition:transform .15s ease-out;box-shadow:0 20px 40px rgba(0,0,0,.4)}`,
+.cl-tilt img{width:100%;display:block;border-radius:16px;transition:transform .15s ease-out;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){.cl-tilt,.cl-tilt *,.cl-tilt::before,.cl-tilt::after,.cl-tilt *::before,.cl-tilt *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`document.querySelectorAll('.cl-tilt').forEach(function(w){var i=w.querySelector('img');w.addEventListener('mousemove',function(e){var r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;i.style.transform='rotateY('+x*16+'deg) rotateX('+(-y*16)+'deg)'});w.addEventListener('mouseleave',function(){i.style.transform=''})});`});
 
 R({c:'images',n:'Clip Reveal on Scroll',d:'Image wipes into view from left to right when scrolled into the viewport.',l:'Medium',s:'.cl-clipreveal',
@@ -129,7 +134,8 @@ css:`.cl-ribbon{position:relative;width:280px;max-width:100%;overflow:hidden;bor
 R({c:'images',n:'Grayscale to Colour',d:'Image starts in black and white and blooms into colour on hover.',l:'Easy',s:'.cl-gray',
 h:`<img class="cl-gray" src="{{IMG}}" alt="Photo">`,
 css:`.cl-gray{width:280px;max-width:100%;border-radius:14px;filter:grayscale(1) brightness(.85);transition:filter .5s ease}
-.cl-gray:hover{filter:grayscale(0) brightness(1)}`});
+.cl-gray:hover{filter:grayscale(0) brightness(1)}
+@media (prefers-reduced-motion:reduce){.cl-gray,.cl-gray *,.cl-gray::before,.cl-gray::after,.cl-gray *::before,.cl-gray *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'images',n:'Before / After Slider',d:'Drag the handle to compare two images. Uses a native range input, so it works on touch.',l:'Advanced',s:'.cl-ba',
 h:`<div class="cl-ba"><img src="{{IMG}}" alt="After"><div class="cl-ba-before"><img src="{{IMG}}" alt="Before"></div><input type="range" min="0" max="100" value="50" aria-label="Compare"></div>`,
@@ -146,7 +152,8 @@ h:`<figure class="cl-polaroid"><img src="{{IMG}}" alt="Memory"><figcaption>Day 1
 css:`.cl-polaroid{margin:0;width:230px;background:#fff;padding:12px 12px 16px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.4);transform:rotate(-4deg);transition:transform .35s}
 .cl-polaroid:hover{transform:rotate(0) scale(1.04)}
 .cl-polaroid img{width:100%;display:block}
-.cl-polaroid figcaption{font:500 15px/1.2 'Comic Sans MS',cursive;color:#333;text-align:center;margin-top:10px}`});
+.cl-polaroid figcaption{font:500 15px/1.2 'Comic Sans MS',cursive;color:#333;text-align:center;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.cl-polaroid,.cl-polaroid *,.cl-polaroid::before,.cl-polaroid::after,.cl-polaroid *::before,.cl-polaroid *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'images',n:'Caption Slide-Up Overlay',d:'A caption panel slides up over the image on hover.',l:'Easy',s:'.cl-caption',
 h:`<div class="cl-caption"><img src="{{IMG}}" alt="Course"><div><strong>Module 1</strong><p>Foundations in 30 minutes</p></div></div>`,
@@ -154,7 +161,8 @@ css:`.cl-caption{position:relative;width:280px;max-width:100%;overflow:hidden;bo
 .cl-caption img{width:100%;display:block}
 .cl-caption div{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(11,15,23,.95));color:#fff;transform:translateY(100%);transition:transform .35s ease}
 .cl-caption p{margin:4px 0 0;font-size:14px;opacity:.8}
-.cl-caption:hover div{transform:none}`});
+.cl-caption:hover div{transform:none}
+@media (prefers-reduced-motion:reduce){.cl-caption,.cl-caption *,.cl-caption::before,.cl-caption::after,.cl-caption *::before,.cl-caption *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'images',n:'Ken Burns Pan',d:'A slow cinematic zoom-and-pan for hero images.',l:'Easy',s:'.cl-kenburns',
 h:`<div class="cl-kenburns"><img src="{{IMG}}" alt="Hero"></div>`,
@@ -206,7 +214,8 @@ js:`document.querySelectorAll('.cl-letters').forEach(function(el){var t=el.textC
 R({c:'text',n:'Animated Link Underline',d:'Underline grows from left to right on hover.',l:'Easy',s:'.cl-uline',
 h:`<a href="#" class="cl-uline">Read the full story</a>`,
 css:`.cl-uline{color:#fff;font:600 18px system-ui,sans-serif;text-decoration:none;background:linear-gradient(#B9F36B,#B9F36B) left bottom/0 2px no-repeat;padding-bottom:3px;transition:background-size .3s}
-.cl-uline:hover{background-size:100% 2px}`});
+.cl-uline:hover{background-size:100% 2px}
+@media (prefers-reduced-motion:reduce){.cl-uline,.cl-uline *,.cl-uline::before,.cl-uline::after,.cl-uline *::before,.cl-uline *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'text',n:'Neon Flicker Text',d:'Retro neon sign glow with an occasional flicker.',l:'Easy',s:'.cl-neon',
 h:`<h2 class="cl-neon">OPEN NOW</h2>`,
@@ -285,7 +294,8 @@ js:`var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isI
 R({c:'scroll',n:'Back to Top Button',d:'Floating button appears after scrolling and smoothly returns to the top.',l:'Easy',s:'.cl-totop',p:'full',
 h:`<div style="height:180vh;padding:30px;color:#cbd5e1;font:16px system-ui">Scroll down, the button appears bottom-right.</div><button class="cl-totop" aria-label="Back to top">&uarr;</button>`,
 css:`.cl-totop{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:0;background:#B9F36B;color:#151719;font-size:22px;font-weight:800;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s;box-shadow:0 8px 20px rgba(0,0,0,.35);z-index:999}
-.cl-totop.is-shown{opacity:1;pointer-events:auto;transform:none}`,
+.cl-totop.is-shown{opacity:1;pointer-events:auto;transform:none}
+@media (prefers-reduced-motion:reduce){.cl-totop,.cl-totop *,.cl-totop::before,.cl-totop::after,.cl-totop *::before,.cl-totop *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`var b=document.querySelector('.cl-totop');window.addEventListener('scroll',function(){b.classList.toggle('is-shown',window.scrollY>300)},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});`});
 
 R({c:'scroll',n:'Parallax Layer',d:'Background layer moves slower than the page for depth.',l:'Medium',s:'.cl-parallax',p:'full',
@@ -298,7 +308,8 @@ js:`var secs=document.querySelectorAll('.cl-parallax');function upd(){secs.forEa
 R({c:'scroll',n:'Hide-on-Scroll Header',d:'Header slides away when scrolling down and returns when scrolling up.',l:'Medium',s:'.cl-smarthead',p:'full',
 h:`<header class="cl-smarthead">YourBrand</header><div style="height:200vh;padding:90px 30px;color:#cbd5e1;font:16px system-ui">Scroll down, then up a little.</div>`,
 css:`.cl-smarthead{position:fixed;top:0;left:0;right:0;padding:18px 24px;background:rgba(11,15,23,.9);backdrop-filter:blur(8px);color:#B9F36B;font:800 18px system-ui;transition:transform .3s;z-index:999}
-.cl-smarthead.is-hidden{transform:translateY(-100%)}`,
+.cl-smarthead.is-hidden{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.cl-smarthead,.cl-smarthead *,.cl-smarthead::before,.cl-smarthead::after,.cl-smarthead *::before,.cl-smarthead *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`var h=document.querySelector('.cl-smarthead'),last=0;window.addEventListener('scroll',function(){var y=window.scrollY;h.classList.toggle('is-hidden',y>last&&y>80);last=y},{passive:true});`});
 
 R({c:'scroll',n:'Count-Up When Visible',d:'Stats count up only when they scroll into view.',l:'Medium',s:'.cl-statcount',p:'full',
@@ -344,7 +355,8 @@ css:`.cl-faq{max-width:640px;margin:30px auto;padding:0 20px;font-family:system-
 .cl-faq summary::-webkit-details-marker{display:none}
 .cl-faq summary::after{content:"+";color:#B9F36B;font-size:22px;line-height:1;transition:transform .25s}
 .cl-faq details[open] summary::after{transform:rotate(45deg)}
-.cl-faq p{color:#94a3b8;margin:0 0 18px}`});
+.cl-faq p{color:#94a3b8;margin:0 0 18px}
+@media (prefers-reduced-motion:reduce){.cl-faq,.cl-faq *,.cl-faq::before,.cl-faq::after,.cl-faq *::before,.cl-faq *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'rows',n:'Logo Marquee Strip',d:'Infinite scrolling strip of client or "as seen on" logos.',l:'Medium',s:'.cl-marquee',p:'full',
 h:`<div class="cl-marquee"><div class="cl-marquee-track"><span>ACME</span><span>NOVA</span><span>PIXEL</span><span>ORBIT</span><span>VERTEX</span><span>ACME</span><span>NOVA</span><span>PIXEL</span><span>ORBIT</span><span>VERTEX</span></div></div>`,
@@ -379,7 +391,8 @@ h:`<div class="cl-liftcard"><div class="cl-liftcard-ic">&#9733;</div><h3>Done-fo
 css:`.cl-liftcard{width:280px;padding:26px;border-radius:18px;background:#141b28;border:1px solid #232c3d;color:#fff;font-family:system-ui;transition:transform .3s,box-shadow .3s,border-color .3s}
 .cl-liftcard:hover{transform:translateY(-8px);border-color:#B9F36B;box-shadow:0 20px 40px rgba(0,0,0,.45)}
 .cl-liftcard-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(185,243,107,.12);color:#B9F36B;font-size:20px}
-.cl-liftcard h3{margin:16px 0 6px}.cl-liftcard p{margin:0;color:#94a3b8}`});
+.cl-liftcard h3{margin:16px 0 6px}.cl-liftcard p{margin:0;color:#94a3b8}
+@media (prefers-reduced-motion:reduce){.cl-liftcard,.cl-liftcard *,.cl-liftcard::before,.cl-liftcard::after,.cl-liftcard *::before,.cl-liftcard *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'cards',n:'Highlighted Pricing Card',d:'Pricing card with a "Most Popular" tag, feature list and CTA.',l:'Medium',s:'.cl-pricecard',
 h:`<div class="cl-pricecard"><span class="cl-pricecard-tag">Most Popular</span><h3>Pro</h3><p class="cl-pricecard-amt">$49<small>/mo</small></p><ul><li>Unlimited funnels</li><li>All templates</li><li>Priority support</li></ul><a href="#">Start Pro</a></div>`,
@@ -414,14 +427,16 @@ css:`.cl-flip{width:260px;height:180px;perspective:1000px;font-family:system-ui;
 .cl-flip-front,.cl-flip-back{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .cl-flip small{font-size:13px;font-weight:500;opacity:.7}
 .cl-flip-front{background:#141b28;color:#fff;border:1px solid #232c3d}
-.cl-flip-back{background:#B9F36B;color:#151719;transform:rotateY(180deg)}`});
+.cl-flip-back{background:#B9F36B;color:#151719;transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.cl-flip,.cl-flip *,.cl-flip::before,.cl-flip::after,.cl-flip *::before,.cl-flip *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'cards',n:'Spotlight Hover Card',d:'A soft light follows the cursor across the card surface.',l:'Advanced',s:'.cl-spot',
 h:`<div class="cl-spot"><h3>Analytics</h3><p>See every click, opt-in and sale in real time.</p></div>`,
 css:`.cl-spot{position:relative;width:300px;padding:28px;border-radius:18px;background:#141b28;border:1px solid #232c3d;color:#fff;font-family:system-ui;overflow:hidden;--x:50%;--y:50%}
 .cl-spot::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--x) var(--y),rgba(185,243,107,.18),transparent 60%);opacity:0;transition:opacity .3s}
 .cl-spot:hover::before{opacity:1}
-.cl-spot h3,.cl-spot p{position:relative;margin:0}.cl-spot p{color:#94a3b8;margin-top:6px}`,
+.cl-spot h3,.cl-spot p{position:relative;margin:0}.cl-spot p{color:#94a3b8;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.cl-spot,.cl-spot *,.cl-spot::before,.cl-spot::after,.cl-spot *::before,.cl-spot *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`document.querySelectorAll('.cl-spot').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')})});`});
 
 R({c:'cards',n:'Animated Border Card',d:'A rotating gradient border runs around the card edge.',l:'Medium',s:'.cl-bordercard',

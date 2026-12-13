@@ -20,7 +20,8 @@ css:`.cl-resp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(22
 R({c:'forms',n:'Skip to Content Link',d:'Screen reader skip link that appears on focus.',l:'Easy',s:'.cl-skip-link',
 h:`<a href="#main" class="cl-skip-link">Skip to main content</a><div id="main" style="padding:16px;color:#888;font:14px Inter,sans-serif">Main content area</div>`,
 css:`.cl-skip-link{position:absolute;top:-100%;left:16px;z-index:9999;padding:10px 16px;background:#B9F36B;color:#151719;font:600 14px Inter,sans-serif;border-radius:0 0 8px 8px;text-decoration:none;transition:top .15s}
-.cl-skip-link:focus{top:0}`});
+.cl-skip-link:focus{top:0}
+@media (prefers-reduced-motion:reduce){.cl-skip-link,.cl-skip-link *,.cl-skip-link::before,.cl-skip-link::after,.cl-skip-link *::before,.cl-skip-link *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'forms',n:'Focus Ring Styles',d:'Custom focus ring styles for keyboard navigation.',l:'Easy',s:'.cl-focus-demo',
 h:`<div class="cl-focus-demo"><button type="button">Default Focus</button><button type="button" class="ring">Custom Ring</button><button type="button" class="glow">Glow Focus</button></div>`,
@@ -41,7 +42,8 @@ R({c:'hover',n:'Tilt Card',d:'Card that tilts toward the cursor with a 3D perspe
 h:`<div class="cl-tilt-card"><h3>Hover to tilt</h3><p>3D perspective effect</p></div>`,
 css:`.cl-tilt-card{width:260px;padding:32px;background:#1e2024;border:1px solid #222;border-radius:14px;text-align:center;transition:transform .2s;will-change:transform;font:400 14px Inter,sans-serif}
 .cl-tilt-card h3{margin:0 0 6px;color:#F5F5F0;font:700 18px "Space Grotesk",sans-serif}
-.cl-tilt-card p{margin:0;color:#888}`,
+.cl-tilt-card p{margin:0;color:#888}
+@media (prefers-reduced-motion:reduce){.cl-tilt-card,.cl-tilt-card *,.cl-tilt-card::before,.cl-tilt-card::after,.cl-tilt-card *::before,.cl-tilt-card *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var c=document.querySelector('.cl-tilt-card');if(!c)return;c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5;var y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(600px) rotateX('+(-y*8)+'deg) rotateY('+(x*8)+'deg)'});c.addEventListener('mouseleave',function(){c.style.transform='perspective(600px) rotateX(0) rotateY(0)'})})();`});
 
 R({c:'hover',n:'Hover Reveal',d:'Card content revealed on hover with a slide-up animation.',l:'Easy',s:'.cl-hover-reveal',
@@ -51,7 +53,8 @@ css:`.cl-hover-reveal{position:relative;width:280px;height:200px;border-radius:1
 .cl-hover-reveal .overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:linear-gradient(to top,rgba(21,23,25,.9),transparent);transform:translateY(40px);opacity:0;transition:all .3s cubic-bezier(.2,0,0,1)}
 .cl-hover-reveal:hover .overlay{transform:translateY(0);opacity:1}
 .cl-hover-reveal h3{margin:0 0 2px;color:#F5F5F0;font:700 16px "Space Grotesk",sans-serif}
-.cl-hover-reveal p{margin:0;color:#B9F36B;font:500 13px Inter,sans-serif}`});
+.cl-hover-reveal p{margin:0;color:#B9F36B;font:500 13px Inter,sans-serif}
+@media (prefers-reduced-motion:reduce){.cl-hover-reveal,.cl-hover-reveal *,.cl-hover-reveal::before,.cl-hover-reveal::after,.cl-hover-reveal *::before,.cl-hover-reveal *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ LAYOUT HELPERS ============ */
 R({c:'layouts',n:'Sticky Header Layout',d:'Page layout with a sticky header that stays on scroll.',l:'Easy',s:'.cl-sticky-layout',
@@ -71,7 +74,8 @@ js:`(function(){var b=document.querySelector('.cl-copy-url');if(!b)return;b.oncl
 R({c:'buttons',n:'Scroll to Top',d:'Floating button that scrolls the page back to the top.',l:'Easy',s:'.cl-scroll-top',
 h:`<button type="button" class="cl-scroll-top" aria-label="Scroll to top">↑</button>`,
 css:`.cl-scroll-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:#B9F36B;color:#151719;border:0;font:700 18px "Space Grotesk",sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(185,243,107,.2);transition:all .2s}
-.cl-scroll-top:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(185,243,107,.3)}`});
+.cl-scroll-top:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(185,243,107,.3)}
+@media (prefers-reduced-motion:reduce){.cl-scroll-top,.cl-scroll-top *,.cl-scroll-top::before,.cl-scroll-top::after,.cl-scroll-top *::before,.cl-scroll-top *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'text',n:'Text Gradient',d:'Heading with a gradient text effect.',l:'Easy',s:'.cl-text-gradient',
 h:`<h1 class="cl-text-gradient">Beautiful Gradient Text</h1>`,

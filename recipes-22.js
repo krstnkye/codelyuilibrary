@@ -64,7 +64,8 @@ css:`.clm-lbl{position:relative;display:grid;grid-template-columns:repeat(3,1fr)
 .clm-lbl.on .pill{transform:translate(-50%,-50%) scale(1)}
 .clm-lbl.on a{cursor:none}
 @media (max-width:640px){.clm-lbl{grid-template-columns:1fr 1fr}}
-@media (hover:none){.clm-lbl .pill{display:none}}`,
+@media (hover:none){.clm-lbl .pill{display:none}}
+@media (prefers-reduced-motion:reduce){.clm-lbl,.clm-lbl *,.clm-lbl::before,.clm-lbl::after,.clm-lbl *::before,.clm-lbl *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var s=document.querySelector('.clm-lbl');if(!s||(window.matchMedia&&matchMedia('(hover: none)').matches))return;var p=s.querySelector('.pill');
   s.addEventListener('pointermove',function(e){var b=s.getBoundingClientRect(),a=e.target.closest('[data-cur]');p.style.left=(e.clientX-b.left)+'px';p.style.top=(e.clientY-b.top)+'px';

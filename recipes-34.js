@@ -8,7 +8,8 @@ h:`<div class="cl-tabs-badge"><button type="button" class="active">Inbox <span c
 css:`.cl-tabs-badge{display:flex;border-bottom:1px solid #222;font:500 14px Inter,sans-serif}
 .cl-tabs-badge button{display:flex;align-items:center;gap:6px;padding:12px 18px;background:0;border:0;border-bottom:2px solid transparent;color:#888;cursor:pointer;transition:all .15s}
 .cl-tabs-badge .active{color:#B9F36B;border-bottom-color:#B9F36B}
-.cl-tabs-badge .badge{padding:1px 7px;background:rgba(239,68,68,.2);color:#ef4444;border-radius:999px;font-size:11px;font-weight:700}`});
+.cl-tabs-badge .badge{padding:1px 7px;background:rgba(239,68,68,.2);color:#ef4444;border-radius:999px;font-size:11px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.cl-tabs-badge,.cl-tabs-badge *,.cl-tabs-badge::before,.cl-tabs-badge::after,.cl-tabs-badge *::before,.cl-tabs-badge *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ FORMS EXPANDED ============ */
 R({c:'forms',n:'Inline Edit Field',d:'Click-to-edit text field that toggles between display and input.',l:'Medium',s:'.cl-inline-edit',
@@ -17,7 +18,8 @@ css:`.cl-inline-edit{display:inline-flex;align-items:center;gap:8px;font:500 16p
 .cl-inline-edit .value{color:#F5F5F0;padding:4px 8px;border-radius:6px;border:1px solid transparent;transition:border-color .15s}
 .cl-inline-edit:hover .value{border-color:#333}
 .cl-inline-edit .edit{background:0;border:0;color:#666;font-size:14px;cursor:pointer;padding:4px;opacity:0;transition:opacity .15s}
-.cl-inline-edit:hover .edit{opacity:1}`});
+.cl-inline-edit:hover .edit{opacity:1}
+@media (prefers-reduced-motion:reduce){.cl-inline-edit,.cl-inline-edit *,.cl-inline-edit::before,.cl-inline-edit::after,.cl-inline-edit *::before,.cl-inline-edit *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'forms',n:'Address Form',d:'Structured address form with city, state, zip fields.',l:'Medium',s:'.cl-form-address',
 h:`<div class="cl-form-address"><label>Street Address<input type="text" placeholder="123 Main St"></label><div class="row"><label>City<input type="text" placeholder="City"></label><label>State<input type="text" placeholder="State"></label><label class="sm">Zip<input type="text" placeholder="12345"></label></div></div>`,
@@ -26,7 +28,8 @@ css:`.cl-form-address{max-width:460px;font:400 14px/1.5 Inter,sans-serif}
 .cl-form-address input{display:block;width:100%;margin-top:6px;padding:10px 14px;background:#1e2024;border:1px solid #333;border-radius:8px;color:#F5F5F0;font:inherit;box-sizing:border-box;transition:border-color .2s}
 .cl-form-address input:focus{outline:0;border-color:#B9F36B}
 .cl-form-address .row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
-.cl-form-address .sm input{max-width:100px}`});
+.cl-form-address .sm input{max-width:100px}
+@media (prefers-reduced-motion:reduce){.cl-form-address,.cl-form-address *,.cl-form-address::before,.cl-form-address::after,.cl-form-address *::before,.cl-form-address *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ DATA TABLES ============ */
 R({c:'dashboards',n:'Admin Stats Bar',d:'Admin top bar with key metrics.',l:'Easy',s:'.cl-admin-stats',
@@ -41,7 +44,8 @@ h:`<div class="cl-quick-actions"><button type="button"><span>📄</span>New Proj
 css:`.cl-quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font:500 12px Inter,sans-serif}
 .cl-quick-actions button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;background:#1e2024;border:1px solid #222;border-radius:12px;color:#ccc;cursor:pointer;transition:all .15s}
 .cl-quick-actions button:hover{border-color:#333;background:#1a1c1e}
-.cl-quick-actions span{font-size:24px}`});
+.cl-quick-actions span{font-size:24px}
+@media (prefers-reduced-motion:reduce){.cl-quick-actions,.cl-quick-actions *,.cl-quick-actions::before,.cl-quick-actions::after,.cl-quick-actions *::before,.cl-quick-actions *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'dividers',n:'Accent Separator',d:'Section separator with accent dot decoration.',l:'Easy',s:'.cl-sep-dots',
 h:`<div class="cl-sep-dots"><span></span><span></span><span></span></div>`,
@@ -95,4 +99,5 @@ h:`<div class="cl-scroll-dots"><span class="done"></span><span class="active"></
 css:`.cl-scroll-dots{display:flex;flex-direction:column;gap:8px;padding:16px}
 .cl-scroll-dots span{width:8px;height:8px;border-radius:50%;background:#333;transition:all .2s}
 .cl-scroll-dots .active{background:#B9F36B;height:20px;border-radius:4px}
-.cl-scroll-dots .done{background:#B9F36B;opacity:.4}`});
+.cl-scroll-dots .done{background:#B9F36B;opacity:.4}
+@media (prefers-reduced-motion:reduce){.cl-scroll-dots,.cl-scroll-dots *,.cl-scroll-dots::before,.cl-scroll-dots::after,.cl-scroll-dots *::before,.cl-scroll-dots *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});

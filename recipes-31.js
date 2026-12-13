@@ -89,7 +89,8 @@ h:`<div class="cl-copy-btn-wrap"><code class="cl-copy-code">npm install codely-u
 css:`.cl-copy-btn-wrap{display:inline-flex;align-items:center;gap:0;background:#1e2024;border:1px solid #333;border-radius:8px;overflow:hidden;font:400 13px "JetBrains Mono",monospace}
 .cl-copy-code{padding:8px 14px;color:#ccc;margin:0}
 .cl-copy-btn{padding:8px 14px;background:#151719;border:0;border-left:1px solid #333;color:#888;cursor:pointer;font:500 12px Inter,sans-serif;transition:color .15s}
-.cl-copy-btn:hover{color:#B9F36B}`});
+.cl-copy-btn:hover{color:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-copy-btn,.cl-copy-btn *,.cl-copy-btn::before,.cl-copy-btn::after,.cl-copy-btn *::before,.cl-copy-btn *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'alerts',n:'Notification Badge',d:'Icon with notification count badge.',l:'Easy',s:'.cl-notif-badge',
 h:`<div class="cl-notif-badge"><span class="icon">🔔</span><span class="count">5</span></div>`,
@@ -101,4 +102,5 @@ h:`<button type="button" class="cl-icon-tip" data-tip="Settings">⚙</button>`,
 css:`.cl-icon-tip{position:relative;width:36px;height:36px;display:grid;place-items:center;background:#1e2024;border:1px solid #333;border-radius:8px;color:#888;font-size:18px;cursor:pointer;transition:color .15s}
 .cl-icon-tip:hover{color:#F5F5F0}
 .cl-icon-tip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);padding:4px 10px;background:#F5F5F0;color:#151719;font:600 11px Inter,sans-serif;border-radius:5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
-.cl-icon-tip:hover::after{opacity:1}`});
+.cl-icon-tip:hover::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.cl-icon-tip,.cl-icon-tip *,.cl-icon-tip::before,.cl-icon-tip::after,.cl-icon-tip *::before,.cl-icon-tip *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});

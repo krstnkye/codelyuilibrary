@@ -135,7 +135,8 @@ css:`.cl9-signin{width:min(380px,100%);padding:28px;border-radius:20px;backgroun
 .cl9-link{color:#B9F36B;font-size:13px;text-decoration:none}
 .cl9-link:hover,.cl9-link:focus-visible{text-decoration:underline}
 .cl9-alt{margin:0;text-align:center;color:#A3AAB0;font-size:14px}
-.cl9-ok{margin:0;min-height:18px;text-align:center;color:#B9F36B;font-size:14px}`,
+.cl9-ok{margin:0;min-height:18px;text-align:center;color:#B9F36B;font-size:14px}
+@media (prefers-reduced-motion:reduce){.cl9-signin,.cl9-signin *,.cl9-signin::before,.cl9-signin::after,.cl9-signin *::before,.cl9-signin *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var form=document.querySelector('[data-signin]');if(!form)return;
 var email=form.querySelector('#cl9-email'),pass=form.querySelector('#cl9-pass'),toggle=form.querySelector('[data-toggle-pass]'),status=form.querySelector('[data-status]');

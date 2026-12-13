@@ -22,14 +22,16 @@ css:`.cl-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(140p
 .cl-gallery .img{width:100%;height:100%;display:grid;place-items:center;font-size:32px;background:#151719}
 .cl-gallery .overlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.6);opacity:0;transition:opacity .2s}
 .cl-gallery .item:hover .overlay{opacity:1}
-.cl-gallery .overlay span{color:#F5F5F0;font-weight:600}`});
+.cl-gallery .overlay span{color:#F5F5F0;font-weight:600}
+@media (prefers-reduced-motion:reduce){.cl-gallery,.cl-gallery *,.cl-gallery::before,.cl-gallery::after,.cl-gallery *::before,.cl-gallery *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'images',n:'Image Thumbnail Grid',d:'Small thumbnail images with rounded corners in a grid.',l:'Easy',s:'.cl-thumb-grid',
 h:`<div class="cl-thumb-grid"><div class="thumb">🖼</div><div class="thumb">🖼</div><div class="thumb">🖼</div><div class="thumb">🖼</div><div class="thumb add">+</div></div>`,
 css:`.cl-thumb-grid{display:flex;gap:8px;flex-wrap:wrap}
 .cl-thumb-grid .thumb{width:64px;height:64px;background:#1e2024;border:1px solid #222;border-radius:10px;display:grid;place-items:center;font-size:24px;cursor:pointer;transition:border-color .15s}
 .cl-thumb-grid .thumb:hover{border-color:#333}
-.cl-thumb-grid .add{border-style:dashed;color:#666;font-size:20px;font-weight:700}`});
+.cl-thumb-grid .add{border-style:dashed;color:#666;font-size:20px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.cl-thumb-grid,.cl-thumb-grid *,.cl-thumb-grid::before,.cl-thumb-grid::after,.cl-thumb-grid *::before,.cl-thumb-grid *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ CAROUSELS (expanded) ============ */
 R({c:'tables',n:'Key-Value Pairs',d:'Horizontal key-value display for data details.',l:'Easy',s:'.cl-kv',
@@ -65,7 +67,8 @@ css:`.cl-select-drop{position:relative;display:inline-block;font:500 13px Inter,
 .cl-select-drop .options{position:absolute;top:calc(100% + 4px);left:0;width:100%;background:#1e2024;border:1px solid #333;border-radius:10px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:10}
 .cl-select-drop .opt{padding:8px 12px;border-radius:6px;color:#ccc;cursor:pointer;transition:background .1s}
 .cl-select-drop .opt:hover{background:#2a2d31}
-.cl-select-drop .opt.active{color:#B9F36B;background:rgba(185,243,107,.05)}`});
+.cl-select-drop .opt.active{color:#B9F36B;background:rgba(185,243,107,.05)}
+@media (prefers-reduced-motion:reduce){.cl-select-drop,.cl-select-drop *,.cl-select-drop::before,.cl-select-drop::after,.cl-select-drop *::before,.cl-select-drop *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ MISC EXTRAS ============ */
 R({c:'blog',n:'Changelog Entry',d:'Version changelog entry with date, badge, and description.',l:'Easy',s:'.cl-changelog',
@@ -85,7 +88,8 @@ R({c:'badges',n:'Tag Cloud',d:'Weighted tag cloud with varying sizes.',l:'Easy',
 h:`<div class="cl-tag-cloud"><span style="font-size:20px">React</span><span style="font-size:14px">Angular</span><span style="font-size:18px">Vue</span><span style="font-size:12px">Ember</span><span style="font-size:22px">CSS</span><span style="font-size:16px">Svelte</span><span style="font-size:11px">jQuery</span><span style="font-size:19px">TypeScript</span><span style="font-size:13px">Tailwind</span><span style="font-size:15px">Next.js</span></div>`,
 css:`.cl-tag-cloud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:16px}
 .cl-tag-cloud span{color:#888;font-weight:600;font-family:"Space Grotesk",sans-serif;cursor:pointer;transition:color .15s}
-.cl-tag-cloud span:hover{color:#B9F36B}`});
+.cl-tag-cloud span:hover{color:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-tag-cloud,.cl-tag-cloud *,.cl-tag-cloud::before,.cl-tag-cloud::after,.cl-tag-cloud *::before,.cl-tag-cloud *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'compare',n:'Comparison Table',d:'Feature comparison table with check marks and crosses.',l:'Medium',s:'.cl-compare-table',
 h:`<table class="cl-compare-table"><thead><tr><th>Feature</th><th>Free</th><th>Pro</th><th>Enterprise</th></tr></thead><tbody><tr><td>Components</td><td>100</td><td>All</td><td>All</td></tr><tr><td>Themes</td><td>✕</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Priority Support</td><td>✕</td><td class="yes">✓</td><td class="yes">✓</td></tr><tr><td>Custom Branding</td><td>✕</td><td>✕</td><td class="yes">✓</td></tr></tbody></table>`,

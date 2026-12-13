@@ -11,7 +11,8 @@ css:`.cl-dropdown-search{position:relative;display:inline-block;font:400 14px/1.
 .cl-dropdown-search input{width:100%;box-sizing:border-box;padding:10px 12px;background:none;border:0;border-bottom:1px solid #222;color:#F5F5F0;font:inherit;outline:none}
 .cl-dropdown-search .list{max-height:200px;overflow-y:auto;list-style:none;margin:0;padding:4px}
 .cl-dropdown-search .list li{padding:8px 12px;color:#ccc;border-radius:6px;cursor:pointer;transition:background .15s}
-.cl-dropdown-search .list li:hover{background:#222;color:#F5F5F0}`,
+.cl-dropdown-search .list li:hover{background:#222;color:#F5F5F0}
+@media (prefers-reduced-motion:reduce){.cl-dropdown-search,.cl-dropdown-search *,.cl-dropdown-search::before,.cl-dropdown-search::after,.cl-dropdown-search *::before,.cl-dropdown-search *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-dropdown-search');if(!w)return;var t=w.querySelector('.trigger'),inp=w.querySelector('input'),list=w.querySelector('.list');var items=['Japan','Germany','Brazil','Canada','Australia','France','India','Mexico','Italy','Spain','Sweden','Norway'];items.forEach(function(i){var li=document.createElement('li');li.textContent=i;li.setAttribute('role','option');list.appendChild(li)});t.addEventListener('click',function(e){e.stopPropagation();w.classList.toggle('open');if(w.classList.contains('open'))inp.focus()});inp.addEventListener('input',function(){var q=inp.value.toLowerCase();list.querySelectorAll('li').forEach(function(li){li.style.display=li.textContent.toLowerCase().indexOf(q)>-1?'':'none'})});list.addEventListener('click',function(e){if(e.target.tagName==='LI'){t.textContent=e.target.textContent+' ▾';w.classList.remove('open')}});document.addEventListener('click',function(){w.classList.remove('open')});w.addEventListener('click',function(e){e.stopPropagation()})})()`});
 
 R({c:'navigation',n:'Multi-Select Dropdown',d:'Dropdown with checkboxes for selecting multiple items.',l:'Advanced',s:'.cl-dropdown-multi',
@@ -22,7 +23,8 @@ css:`.cl-dropdown-multi{position:relative;display:inline-block;font:400 14px/1.5
 .cl-dropdown-multi.open .panel{opacity:1;pointer-events:auto}
 .cl-dropdown-multi label{display:flex;align-items:center;gap:8px;padding:8px 10px;color:#ccc;border-radius:6px;cursor:pointer;transition:background .15s}
 .cl-dropdown-multi label:hover{background:#222}
-.cl-dropdown-multi input[type="checkbox"]{accent-color:#B9F36B}`,
+.cl-dropdown-multi input[type="checkbox"]{accent-color:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-dropdown-multi,.cl-dropdown-multi *,.cl-dropdown-multi::before,.cl-dropdown-multi::after,.cl-dropdown-multi *::before,.cl-dropdown-multi *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-dropdown-multi');if(!w)return;var t=w.querySelector('.trigger'),p=w.querySelector('.panel');t.addEventListener('click',function(e){e.stopPropagation();w.classList.toggle('open')});p.addEventListener('change',function(){var n=p.querySelectorAll('input:checked').length;t.textContent='Tags ('+n+' selected) ▾'});document.addEventListener('click',function(){w.classList.remove('open')});w.addEventListener('click',function(e){e.stopPropagation()})})()`});
 
 /* ============ POPOVERS ============ */
@@ -33,7 +35,8 @@ css:`.cl-popover-wrap{position:relative;display:inline-block;font:400 14px/1.5 I
 .cl-popover{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:240px;padding:14px 16px;background:#1a1c1e;border:1px solid #333;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:100}
 .cl-popover .arrow{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%) rotate(45deg);width:10px;height:10px;background:#1a1c1e;border-right:1px solid #333;border-bottom:1px solid #333}
 .cl-popover p{margin:0 0 4px;color:#ccc;font-size:13px}.cl-popover strong{color:#F5F5F0}
-.cl-popover-wrap:hover .cl-popover{opacity:1;pointer-events:auto}`});
+.cl-popover-wrap:hover .cl-popover{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.cl-popover,.cl-popover *,.cl-popover::before,.cl-popover::after,.cl-popover *::before,.cl-popover *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'tooltips',n:'Click Popover',d:'Popover that opens on click with close button and richer content.',l:'Medium',s:'.cl-popover-click',
 h:`<div class="cl-popover-click"><button type="button" class="trigger">Show Details</button><div class="pop" role="dialog"><button type="button" class="close" aria-label="Close">&times;</button><h4>Details</h4><p>Extended content goes here with more information.</p><a href="#">Learn more →</a></div></div>`,
@@ -43,7 +46,8 @@ css:`.cl-popover-click{position:relative;display:inline-block;font:400 14px/1.5 
 .cl-popover-click.open .pop{opacity:1;pointer-events:auto}
 .cl-popover-click .close{position:absolute;top:8px;right:8px;background:none;border:0;color:#888;font-size:18px;cursor:pointer}
 .cl-popover-click h4{margin:0 0 8px;color:#F5F5F0}.cl-popover-click p{color:#aaa;margin:0 0 10px;font-size:13px}
-.cl-popover-click a{color:#B9F36B;font-size:13px;text-decoration:none}`,
+.cl-popover-click a{color:#B9F36B;font-size:13px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.cl-popover-click,.cl-popover-click *,.cl-popover-click::before,.cl-popover-click::after,.cl-popover-click *::before,.cl-popover-click *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-popover-click');if(!w)return;var t=w.querySelector('.trigger'),c=w.querySelector('.close');t.addEventListener('click',function(e){e.stopPropagation();w.classList.toggle('open')});c.addEventListener('click',function(){w.classList.remove('open')});document.addEventListener('click',function(){w.classList.remove('open')});w.addEventListener('click',function(e){e.stopPropagation()})})()`});
 
 /* ============ CAROUSELS ============ */
@@ -56,7 +60,8 @@ css:`.cl-carousel{position:relative;font:400 14px/1.5 Inter,sans-serif;max-width
 .cl-carousel .card h3{margin:0 0 8px;color:#F5F5F0;font-size:16px}.cl-carousel .card p{color:#aaa;margin:0;font-size:13px}
 .cl-carousel .prev,.cl-carousel .next{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;background:#151719;border:1px solid #333;border-radius:50%;color:#F5F5F0;font-size:20px;cursor:pointer;z-index:2;transition:all .2s}
 .cl-carousel .prev{left:-18px}.cl-carousel .next{right:-18px}
-.cl-carousel .prev:hover,.cl-carousel .next:hover{background:#B9F36B;color:#151719;border-color:#B9F36B}`,
+.cl-carousel .prev:hover,.cl-carousel .next:hover{background:#B9F36B;color:#151719;border-color:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-carousel,.cl-carousel *,.cl-carousel::before,.cl-carousel::after,.cl-carousel *::before,.cl-carousel *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-carousel');if(!w)return;var t=w.querySelector('.track');w.querySelector('.prev').addEventListener('click',function(){t.scrollBy({left:-240,behavior:'smooth'})});w.querySelector('.next').addEventListener('click',function(){t.scrollBy({left:240,behavior:'smooth'})})})()`});
 
 R({c:'loading',n:'Dots Spinner',d:'Three bouncing dots loading animation.',l:'Easy',s:'.cl-spin-dots',
@@ -88,7 +93,8 @@ css:`.cl-switch-ios{display:inline-flex;align-items:center;gap:10px;cursor:point
 .cl-switch-ios .track{position:relative;width:44px;height:24px;background:#333;border-radius:12px;transition:background .2s}
 .cl-switch-ios .thumb{position:absolute;top:2px;left:2px;width:20px;height:20px;background:#fff;border-radius:50%;transition:transform .2s}
 .cl-switch-ios input:checked+.track{background:#B9F36B}
-.cl-switch-ios input:checked+.track .thumb{transform:translateX(20px)}`});
+.cl-switch-ios input:checked+.track .thumb{transform:translateX(20px)}
+@media (prefers-reduced-motion:reduce){.cl-switch-ios,.cl-switch-ios *,.cl-switch-ios::before,.cl-switch-ios::after,.cl-switch-ios *::before,.cl-switch-ios *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'toggles',n:'Labeled Toggle',d:'Toggle switch with on/off labels inside the track.',l:'Easy',s:'.cl-switch-label',
 h:`<label class="cl-switch-label"><input type="checkbox"><span class="track"><span class="on">ON</span><span class="off">OFF</span><span class="thumb"></span></span></label>`,
@@ -101,7 +107,8 @@ css:`.cl-switch-label{display:inline-block;cursor:pointer}
 .cl-switch-label input:checked+.track{background:#B9F36B}
 .cl-switch-label input:checked+.track .thumb{transform:translateX(32px)}
 .cl-switch-label input:checked+.track .on{opacity:1}
-.cl-switch-label input:checked+.track .off{opacity:0}`});
+.cl-switch-label input:checked+.track .off{opacity:0}
+@media (prefers-reduced-motion:reduce){.cl-switch-label,.cl-switch-label *,.cl-switch-label::before,.cl-switch-label::after,.cl-switch-label *::before,.cl-switch-label *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'toggles',n:'Icon Toggle',d:'Toggle switch that swaps between sun and moon icons for theme switching.',l:'Medium',s:'.cl-switch-theme',
 h:`<label class="cl-switch-theme"><input type="checkbox"><span class="track"><span class="icon sun">☀️</span><span class="icon moon">🌙</span><span class="thumb"></span></span></label>`,
@@ -111,7 +118,8 @@ css:`.cl-switch-theme{display:inline-block;cursor:pointer}
 .cl-switch-theme .icon{font-size:14px;line-height:1;z-index:1}
 .cl-switch-theme .thumb{position:absolute;top:2px;left:2px;width:22px;height:22px;background:#333;border-radius:50%;transition:transform .3s,background .2s}
 .cl-switch-theme input:checked+.track{background:#0f172a;border-color:#334155}
-.cl-switch-theme input:checked+.track .thumb{transform:translateX(24px);background:#A78BFA}`});
+.cl-switch-theme input:checked+.track .thumb{transform:translateX(24px);background:#A78BFA}
+@media (prefers-reduced-motion:reduce){.cl-switch-theme,.cl-switch-theme *,.cl-switch-theme::before,.cl-switch-theme::after,.cl-switch-theme *::before,.cl-switch-theme *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ ACCORDIONS (expanded) ============ */
 R({c:'faq',n:'Simple Accordion',d:'Clean expandable accordion with plus/minus toggle icons.',l:'Medium',s:'.cl-accordion',
@@ -125,7 +133,8 @@ css:`.cl-accordion{max-width:500px;font:400 14px/1.6 Inter,sans-serif}
 .cl-accordion .icon::before{width:12px;height:2px;top:9px;left:4px}
 .cl-accordion .icon::after{width:2px;height:12px;top:4px;left:9px}
 .cl-accordion details[open] .icon::after{transform:rotate(90deg)}
-.cl-accordion .content{padding:0 0 16px;color:#aaa}`});
+.cl-accordion .content{padding:0 0 16px;color:#aaa}
+@media (prefers-reduced-motion:reduce){.cl-accordion,.cl-accordion *,.cl-accordion::before,.cl-accordion::after,.cl-accordion *::before,.cl-accordion *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'faq',n:'Bordered Accordion',d:'Accordion with bordered cards for each item and smooth height animation.',l:'Medium',s:'.cl-accordion-border',
 h:`<div class="cl-accordion-border"><div class="item open"><button type="button" class="head">Getting Started <span>−</span></button><div class="body"><p>Install the package and import the components you need.</p></div></div><div class="item"><button type="button" class="head">Configuration <span>+</span></button><div class="body"><p>Customize tokens, themes, and breakpoints.</p></div></div><div class="item"><button type="button" class="head">Deployment <span>+</span></button><div class="body"><p>Deploy to any static host or CDN.</p></div></div></div>`,
@@ -136,7 +145,8 @@ css:`.cl-accordion-border{max-width:500px;display:flex;flex-direction:column;gap
 .cl-accordion-border .head span{color:#888}
 .cl-accordion-border .body{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s;padding:0 16px}
 .cl-accordion-border .item.open .body{max-height:200px;padding:0 16px 14px}
-.cl-accordion-border .body p{margin:0;color:#aaa}`,
+.cl-accordion-border .body p{margin:0;color:#aaa}
+@media (prefers-reduced-motion:reduce){.cl-accordion-border,.cl-accordion-border *,.cl-accordion-border::before,.cl-accordion-border::after,.cl-accordion-border *::before,.cl-accordion-border *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-accordion-border');if(!w)return;w.addEventListener('click',function(e){var b=e.target.closest('.head');if(!b)return;var item=b.closest('.item');var wasOpen=item.classList.contains('open');w.querySelectorAll('.item').forEach(function(i){i.classList.remove('open');i.querySelector('span').textContent='+'});if(!wasOpen){item.classList.add('open');item.querySelector('span').textContent='−'}})})()`});
 
 /* ============ SPLIT VIEWS ============ */
@@ -148,7 +158,8 @@ css:`.cl-split{display:flex;height:300px;border:1px solid #222;border-radius:12p
 .cl-split .right{flex:1;background:#1a1c1e;min-width:100px}
 .cl-split h3{margin:0 0 8px;color:#F5F5F0;font-size:16px}.cl-split p{color:#aaa;margin:0}
 .cl-split .divider{width:6px;background:#222;cursor:col-resize;flex-shrink:0;transition:background .2s}
-.cl-split .divider:hover{background:#B9F36B}`,
+.cl-split .divider:hover{background:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-split,.cl-split *,.cl-split::before,.cl-split::after,.cl-split *::before,.cl-split *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-split');if(!w)return;var d=w.querySelector('.divider'),l=w.querySelector('.left'),dragging=false;d.addEventListener('mousedown',function(){dragging=true;document.body.style.cursor='col-resize';document.body.style.userSelect='none'});document.addEventListener('mousemove',function(e){if(!dragging)return;var rect=w.getBoundingClientRect();var x=e.clientX-rect.left;var pct=Math.max(15,Math.min(85,(x/rect.width)*100));l.style.flex='0 0 '+pct+'%'});document.addEventListener('mouseup',function(){dragging=false;document.body.style.cursor='';document.body.style.userSelect=''})})()`});
 
 R({c:'layouts',n:'Before/After Image Compare',d:'Slider-based before/after image comparison with draggable handle.',l:'Advanced',s:'.cl-compare-slider',
@@ -185,7 +196,8 @@ R({c:'buttons',n:'Scroll To Top Button',d:'Floating button that appears on scrol
 h:`<div class="cl-scroll-top-demo" style="height:200px;overflow:auto;background:#151719;border-radius:12px;padding:20px;position:relative"><p style="color:#888;font:400 14px Inter,sans-serif">Scroll down to see the button…</p><div style="height:600px"></div><button type="button" class="cl-scroll-top" aria-label="Scroll to top">↑</button></div>`,
 css:`.cl-scroll-top{position:sticky;bottom:16px;float:right;width:40px;height:40px;display:grid;place-items:center;background:#B9F36B;color:#151719;border:0;border-radius:50%;font-size:18px;font-weight:700;cursor:pointer;opacity:0;transition:opacity .3s,transform .3s;transform:translateY(10px);box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .cl-scroll-top.show{opacity:1;transform:translateY(0)}
-.cl-scroll-top:hover{background:#a8e250;transform:scale(1.1)}`,
+.cl-scroll-top:hover{background:#a8e250;transform:scale(1.1)}
+@media (prefers-reduced-motion:reduce){.cl-scroll-top,.cl-scroll-top *,.cl-scroll-top::before,.cl-scroll-top::after,.cl-scroll-top *::before,.cl-scroll-top *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var demo=document.querySelector('.cl-scroll-top-demo');if(!demo)return;var btn=demo.querySelector('.cl-scroll-top');demo.addEventListener('scroll',function(){btn.classList.toggle('show',demo.scrollTop>100)});btn.addEventListener('click',function(){demo.scrollTo({top:0,behavior:'smooth'})})})()`});
 
 /* ============ QUANTITY SELECTORS ============ */
@@ -195,7 +207,8 @@ css:`.cl-qty{display:inline-flex;align-items:center;border:1px solid #333;border
 .cl-qty button{width:36px;height:36px;display:grid;place-items:center;background:none;border:0;color:#F5F5F0;font-size:18px;cursor:pointer;transition:background .2s}
 .cl-qty button:hover{background:#1e2024}
 .cl-qty input{width:40px;text-align:center;background:none;border:0;border-left:1px solid #333;border-right:1px solid #333;color:#F5F5F0;font:inherit;outline:none;-moz-appearance:textfield}
-.cl-qty input::-webkit-outer-spin-button,.cl-qty input::-webkit-inner-spin-button{-webkit-appearance:none}`,
+.cl-qty input::-webkit-outer-spin-button,.cl-qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+@media (prefers-reduced-motion:reduce){.cl-qty,.cl-qty *,.cl-qty::before,.cl-qty::after,.cl-qty *::before,.cl-qty *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-qty');if(!w)return;var inp=w.querySelector('input'),mn=+inp.min||1,mx=+inp.max||99;w.querySelector('.minus').addEventListener('click',function(){var v=Math.max(mn,(+inp.value||1)-1);inp.value=v});w.querySelector('.plus').addEventListener('click',function(){var v=Math.min(mx,(+inp.value||1)+1);inp.value=v})})()`});
 
 /* ============ RADIO CARDS ============ */
@@ -209,4 +222,5 @@ css:`.cl-radio-card-group{display:flex;gap:12px;flex-wrap:wrap;font:400 14px/1.5
 .cl-radio-card input:checked+.card{border-color:#B9F36B;background:rgba(185,243,107,.05)}
 .cl-radio-card strong{display:block;color:#F5F5F0;font-size:16px;margin-bottom:4px}
 .cl-radio-card p{color:#888;margin:0 0 10px;font-size:13px}
-.cl-radio-card .price{color:#B9F36B;font:700 18px "Space Grotesk",sans-serif}`});
+.cl-radio-card .price{color:#B9F36B;font:700 18px "Space Grotesk",sans-serif}
+@media (prefers-reduced-motion:reduce){.cl-radio-card,.cl-radio-card *,.cl-radio-card::before,.cl-radio-card::after,.cl-radio-card *::before,.cl-radio-card *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});

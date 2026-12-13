@@ -64,7 +64,8 @@ h:`<button type="button" class="cli-stack">Claim my spot</button>`,
 css:`.cli-stack{padding:15px 30px;border:2px solid #151719;border-radius:10px;background:#B9F36B;color:#151719;font:800 16px "Space Grotesk",Inter,sans-serif;cursor:pointer;box-shadow:6px 6px 0 #A78BFA,6px 6px 0 2px #151719;transition:transform .12s,box-shadow .12s}
 .cli-stack:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #A78BFA,8px 8px 0 2px #151719}
 .cli-stack:active{transform:translate(6px,6px);box-shadow:0 0 0 #A78BFA,0 0 0 0 #151719}
-.cli-stack:focus-visible{outline:3px solid #F5F5F0;outline-offset:4px}`,
+.cli-stack:focus-visible{outline:3px solid #F5F5F0;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.cli-stack,.cli-stack *,.cli-stack::before,.cli-stack::after,.cli-stack *::before,.cli-stack *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:``});
 
 R({c:'buttons', n:'Icon Expand Button', d:'A round icon button that expands to reveal its label on hover or focus — great for floating actions.', l:'Easy', s:'.cli-expand', p:'center', tags:['fab','expand','icon'],
@@ -334,7 +335,8 @@ css:`.cli-dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1
 .cli-dir strong{font:700 22px "Space Grotesk",Inter,sans-serif}.cli-dir small{color:#92999F;font-size:14px}
 .cli-dir.in strong,.cli-dir.in small{color:#151719}
 .cli-dir:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
-.cli-dir:focus-visible .fill{transform:none}.cli-dir:focus-visible strong,.cli-dir:focus-visible small{color:#151719}`,
+.cli-dir:focus-visible .fill{transform:none}.cli-dir:focus-visible strong,.cli-dir:focus-visible small{color:#151719}
+@media (prefers-reduced-motion:reduce){.cli-dir,.cli-dir *,.cli-dir::before,.cli-dir::after,.cli-dir *::before,.cli-dir *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   function side(el,e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;return Math.abs(x)>Math.abs(y)?(x>0?'translate(101%,0)':'translate(-101%,0)'):(y>0?'translate(0,101%)':'translate(0,-101%)');}
   document.querySelectorAll('.cli-dir').forEach(function(c){var f=c.querySelector('.fill');
@@ -360,7 +362,8 @@ css:`.cli-ugl{display:grid;gap:4px;width:240px;font:600 16px Inter,system-ui,san
 .cli-ugl a::before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:4px;border-radius:4px;background:#B9F36B;transform:scaleY(0);transition:transform .25s}
 .cli-ugl a:hover,.cli-ugl a:focus-visible,.cli-ugl a[aria-current]{color:#F5F5F0;padding-left:22px;outline:none}
 .cli-ugl a:hover::before,.cli-ugl a:focus-visible::before,.cli-ugl a[aria-current]::before{transform:scaleY(1)}
-.cli-ugl a:focus-visible{background:#22272B}`,
+.cli-ugl a:focus-visible{background:#22272B}
+@media (prefers-reduced-motion:reduce){.cli-ugl,.cli-ugl *,.cli-ugl::before,.cli-ugl::after,.cli-ugl *::before,.cli-ugl *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:``});
 
 R({c:'hover', n:'Pixelate Reveal Image', d:'An image that starts pixelated and sharpens into focus on hover, using a canvas mosaic.', l:'Advanced', s:'.cli-pix', p:'center', tags:['pixel','canvas','image'],
@@ -369,7 +372,8 @@ css:`.cli-pix{position:relative;margin:0;width:min(320px,100%);font:13px Inter,s
 .cli-pix img,.cli-pix canvas{display:block;width:100%;aspect-ratio:32/22;border-radius:14px;object-fit:cover}
 .cli-pix canvas{position:absolute;left:0;top:0;image-rendering:pixelated;transition:opacity .4s}
 .cli-pix:hover canvas{opacity:0}
-.cli-pix figcaption{margin-top:8px}`,
+.cli-pix figcaption{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.cli-pix,.cli-pix *,.cli-pix::before,.cli-pix::after,.cli-pix *::before,.cli-pix *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var f=document.querySelector('.cli-pix');if(!f)return;var img=f.querySelector('img'),c=f.querySelector('canvas'),x=c.getContext('2d');
   function draw(){try{var s=16;x.imageSmoothingEnabled=false;x.drawImage(img,0,0,c.width/s,c.height/s);x.drawImage(c,0,0,c.width/s,c.height/s,0,0,c.width,c.height);}catch(e){c.style.display='none';}}
@@ -573,7 +577,8 @@ css:`.cli-cross{position:relative;display:grid;place-items:center;min-height:360
 .cli-cross .h,.cli-cross .v{position:absolute;background:rgba(185,243,107,.6);pointer-events:none;opacity:0;transition:opacity .2s}
 .cli-cross .h{left:0;right:0;height:1px;top:0}.cli-cross .v{top:0;bottom:0;width:1px;left:0}
 .cli-cross .xy{position:absolute;left:0;top:0;padding:3px 7px;border-radius:5px;background:#B9F36B;color:#151719;font:600 11px "JetBrains Mono",monospace;pointer-events:none;opacity:0}
-.cli-cross:hover .h,.cli-cross:hover .v,.cli-cross:hover .xy{opacity:1}`,
+.cli-cross:hover .h,.cli-cross:hover .v,.cli-cross:hover .xy{opacity:1}
+@media (prefers-reduced-motion:reduce){.cli-cross,.cli-cross *,.cli-cross::before,.cli-cross::after,.cli-cross *::before,.cli-cross *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var s=document.querySelector('.cli-cross');if(!s)return;var h=s.querySelector('.h'),v=s.querySelector('.v'),xy=s.querySelector('.xy');
   s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect(),x=Math.round(e.clientX-r.left),y=Math.round(e.clientY-r.top);

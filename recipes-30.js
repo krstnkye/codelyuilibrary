@@ -14,7 +14,8 @@ css:`.cl-layout-dash{display:grid;grid-template-columns:220px 1fr;min-height:300
 .cl-layout-dash header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid #222}
 .cl-layout-dash h2{margin:0;color:#F5F5F0;font:700 18px "Space Grotesk",sans-serif}
 .cl-layout-dash .user{color:#888;font-size:13px}
-.cl-layout-dash .content{flex:1;padding:24px}`});
+.cl-layout-dash .content{flex:1;padding:24px}
+@media (prefers-reduced-motion:reduce){.cl-layout-dash,.cl-layout-dash *,.cl-layout-dash::before,.cl-layout-dash::after,.cl-layout-dash *::before,.cl-layout-dash *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'layouts',n:'Holy Grail Layout',d:'Classic three-column layout with header and footer.',l:'Medium',s:'.cl-layout-holy',
 h:`<div class="cl-layout-holy"><header>Header</header><div class="body"><aside class="left">Sidebar</aside><main>Main Content</main><aside class="right">Widgets</aside></div><footer>Footer</footer></div>`,
@@ -33,7 +34,8 @@ css:`.cl-grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(2
 .cl-grid-cards .card{padding:20px;background:#1e2024;border:1px solid #222;border-radius:12px;transition:border-color .2s}
 .cl-grid-cards .card:hover{border-color:#333}
 .cl-grid-cards h3{margin:0 0 6px;color:#F5F5F0;font:700 15px "Space Grotesk",sans-serif}
-.cl-grid-cards p{color:#888;margin:0;font-size:13px}`});
+.cl-grid-cards p{color:#888;margin:0;font-size:13px}
+@media (prefers-reduced-motion:reduce){.cl-grid-cards,.cl-grid-cards *,.cl-grid-cards::before,.cl-grid-cards::after,.cl-grid-cards *::before,.cl-grid-cards *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'layouts',n:'Masonry Grid',d:'CSS-only masonry-style grid layout with varying heights.',l:'Medium',s:'.cl-grid-masonry',
 h:`<div class="cl-grid-masonry"><div class="item" style="height:120px">1</div><div class="item" style="height:180px">2</div><div class="item" style="height:100px">3</div><div class="item" style="height:160px">4</div><div class="item" style="height:140px">5</div><div class="item" style="height:200px">6</div></div>`,
@@ -47,7 +49,8 @@ css:`.cl-nav-center{display:grid;grid-template-columns:1fr auto 1fr;align-items:
 .cl-nav-center .left{display:flex;gap:20px}
 .cl-nav-center .right{display:flex;gap:20px;justify-content:flex-end}
 .cl-nav-center a{color:#888;text-decoration:none;transition:color .15s}.cl-nav-center a:hover{color:#F5F5F0}
-.cl-nav-center strong{font:800 22px "Space Grotesk",sans-serif;color:#B9F36B;text-align:center}`});
+.cl-nav-center strong{font:800 22px "Space Grotesk",sans-serif;color:#B9F36B;text-align:center}
+@media (prefers-reduced-motion:reduce){.cl-nav-center,.cl-nav-center *,.cl-nav-center::before,.cl-nav-center::after,.cl-nav-center *::before,.cl-nav-center *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'heroes',n:'Minimal Hero',d:'Clean hero with large heading, subtext, and two CTAs.',l:'Easy',s:'.cl-hero-minimal',
 h:`<section class="cl-hero-minimal"><h1>Build beautiful interfaces</h1><p>A complete UI library with 1000+ components for modern web development.</p><div class="ctas"><button type="button" class="pri">Get Started</button><button type="button" class="sec">View Docs →</button></div></section>`,
@@ -65,7 +68,8 @@ css:`.cl-sidebar-collapse{width:220px;min-height:350px;background:#1a1c1e;border
 .cl-sidebar-collapse a{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#888;text-decoration:none;transition:all .15s}
 .cl-sidebar-collapse a:hover{color:#ccc;background:#1e2024}
 .cl-sidebar-collapse .active{color:#B9F36B;background:rgba(185,243,107,.05)}
-.cl-sidebar-collapse .ico{font-size:18px;flex-shrink:0}`});
+.cl-sidebar-collapse .ico{font-size:18px;flex-shrink:0}
+@media (prefers-reduced-motion:reduce){.cl-sidebar-collapse,.cl-sidebar-collapse *,.cl-sidebar-collapse::before,.cl-sidebar-collapse::after,.cl-sidebar-collapse *::before,.cl-sidebar-collapse *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'scroll',n:'Infinite Scroll Trigger',d:'Bottom of list scroll trigger with loading indicator.',l:'Easy',s:'.cl-scroll-trigger',
 h:`<div class="cl-scroll-trigger"><div class="item">Item 1</div><div class="item">Item 2</div><div class="item">Item 3</div><div class="loading"><span class="spin"></span> Loading more…</div></div>`,
@@ -121,10 +125,12 @@ css:`.cl-social-share{display:flex;gap:8px;font:600 12px Inter,sans-serif}
 .cl-social-share .tw{background:#1a1a2e;color:#ccc}
 .cl-social-share .fb{background:#1877f2;color:#fff}
 .cl-social-share .ln{background:#0a66c2;color:#fff}
-.cl-social-share .cp{background:#1e2024;color:#888;border:1px solid #333}`});
+.cl-social-share .cp{background:#1e2024;color:#888;border:1px solid #333}
+@media (prefers-reduced-motion:reduce){.cl-social-share,.cl-social-share *,.cl-social-share::before,.cl-social-share::after,.cl-social-share *::before,.cl-social-share *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'social',n:'Social Links',d:'Social media icon links with hover color effects.',l:'Easy',s:'.cl-social-links',
 h:`<div class="cl-social-links"><a href="#" title="Twitter">𝕏</a><a href="#" title="GitHub">GH</a><a href="#" title="Discord">DC</a><a href="#" title="YouTube">YT</a></div>`,
 css:`.cl-social-links{display:flex;gap:12px}
 .cl-social-links a{width:36px;height:36px;display:grid;place-items:center;background:#1e2024;border:1px solid #333;border-radius:8px;color:#888;text-decoration:none;font:700 12px Inter,sans-serif;transition:all .15s}
-.cl-social-links a:hover{border-color:#B9F36B;color:#B9F36B}`});
+.cl-social-links a:hover{border-color:#B9F36B;color:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-social-links,.cl-social-links *,.cl-social-links::before,.cl-social-links::after,.cl-social-links *::before,.cl-social-links *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});

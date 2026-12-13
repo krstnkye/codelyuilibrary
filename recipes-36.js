@@ -47,7 +47,8 @@ css:`.cl-vtile{position:relative;width:220px;aspect-ratio:9/14;margin:0;border-r
 .cl-vtile button:hover{scale:1.08}.cl-vtile button:focus-visible{outline:2px solid #B9F36B;outline-offset:3px}
 .cl-vtile svg{width:20px;height:20px;fill:#F5F5F0;margin-left:3px}
 .cl-vtile figcaption{position:absolute;inset:auto 0 0;padding:16px;background:linear-gradient(transparent,#000a)}
-.cl-vtile strong{display:block;font:600 15px "Space Grotesk",sans-serif}.cl-vtile span{color:#c9c9c9}`});
+.cl-vtile strong{display:block;font:600 15px "Space Grotesk",sans-serif}.cl-vtile span{color:#c9c9c9}
+@media (prefers-reduced-motion:reduce){.cl-vtile,.cl-vtile *,.cl-vtile::before,.cl-vtile::after,.cl-vtile *::before,.cl-vtile *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ MAPS ============ */
 R({c:'maps',n:'Store Locator Card',d:'Stylised map panel with pins and a list of nearby locations.',l:'Medium',s:'.cl-locator',
@@ -108,7 +109,8 @@ css:`.cl-bento-media{display:grid;grid-template-columns:2fr 1fr;grid-template-ro
 .cl-bento-media span{opacity:0;translate:0 6px;transition:.25s}
 .cl-bento-media a:hover span,.cl-bento-media a:focus-visible span{opacity:1;translate:0}
 .cl-bento-media a:focus-visible{outline:2px solid #B9F36B;outline-offset:2px}
-@media(hover:none){.cl-bento-media span{opacity:1;translate:0}}`});
+@media(hover:none){.cl-bento-media span{opacity:1;translate:0}}
+@media (prefers-reduced-motion:reduce){.cl-bento-media,.cl-bento-media *,.cl-bento-media::before,.cl-bento-media::after,.cl-bento-media *::before,.cl-bento-media *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ CONSENT ============ */
 R({c:'consent',n:'Cookie Choice Sheet',d:'Bottom sheet with three clear choices and per-category toggles.',l:'Medium',s:'.cl-cookie-sheet',
@@ -225,7 +227,8 @@ css:`.cl-setup{max-width:360px;padding:20px;border-radius:16px;background:#1a1c1
 .cl-setup .bar i{display:block;height:100%;width:25%;background:#B9F36B;transition:width .3s}
 .cl-setup label{display:flex;gap:10px;align-items:center;padding:9px 0;cursor:pointer}
 .cl-setup input{accent-color:#B9F36B;width:16px;height:16px}
-.cl-setup input:checked+*,.cl-setup label:has(input:checked){color:#8b8f94;text-decoration:line-through}`,
+.cl-setup input:checked+*,.cl-setup label:has(input:checked){color:#8b8f94;text-decoration:line-through}
+@media (prefers-reduced-motion:reduce){.cl-setup,.cl-setup *,.cl-setup::before,.cl-setup::after,.cl-setup *::before,.cl-setup *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-setup');if(!w)return;var c=w.querySelectorAll('input'),b=w.querySelector('header b'),i=w.querySelector('.bar i');function u(){var n=0;c.forEach(function(x){if(x.checked)n++});b.textContent=n;i.style.width=(n/c.length*100)+'%'}w.addEventListener('change',u);u()})()`});
 
 R({c:'onboarding',n:'Role Picker Step',d:'First-run step asking what the person does, with large selectable cards.',l:'Easy',s:'.cl-rolepick',
@@ -268,7 +271,8 @@ h:`<p class="cl-defn">Every colour is stored as a <button type="button" aria-des
 css:`.cl-defn{max-width:460px;font:400 15px/1.6 Inter,sans-serif;color:#d6d7d9}
 .cl-defn button{position:relative;padding:0;border:0;background:none;font:inherit;color:#F5F5F0;text-decoration:underline dotted #B9F36B;text-underline-offset:4px;cursor:help}
 .cl-defn [role=tooltip]{position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 4px;width:220px;padding:10px 12px;border-radius:10px;background:#F5F5F0;color:#151719;font:400 13px/1.4 Inter,sans-serif;text-align:left;opacity:0;pointer-events:none;transition:.18s}
-.cl-defn button:hover [role=tooltip],.cl-defn button:focus-visible [role=tooltip]{opacity:1;translate:-50% 0}`});
+.cl-defn button:hover [role=tooltip],.cl-defn button:focus-visible [role=tooltip]{opacity:1;translate:-50% 0}
+@media (prefers-reduced-motion:reduce){.cl-defn,.cl-defn *,.cl-defn::before,.cl-defn::after,.cl-defn *::before,.cl-defn *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'tooltips',n:'Keyboard Hint Tooltip',d:'Icon button whose tooltip shows the action and its keyboard shortcut.',l:'Easy',s:'.cl-kbtip',
 h:`<button type="button" class="cl-kbtip" aria-label="Copy code (Ctrl C)"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="6" width="10" height="11" rx="2"/><path d="M4 13V4a1 1 0 0 1 1-1h8"/></svg><span aria-hidden="true">Copy code <kbd>Ctrl</kbd><kbd>C</kbd></span></button>`,
@@ -277,7 +281,8 @@ css:`.cl-kbtip{position:relative;width:40px;height:40px;border-radius:10px;borde
 .cl-kbtip span{position:absolute;top:calc(100% + 8px);left:50%;translate:-50% -4px;white-space:nowrap;padding:6px 8px;border-radius:8px;background:#F5F5F0;color:#151719;font:500 12px Inter,sans-serif;opacity:0;pointer-events:none;transition:.15s}
 .cl-kbtip kbd{margin-left:4px;padding:1px 5px;border-radius:4px;background:#151719;color:#F5F5F0;font:500 11px "JetBrains Mono",monospace}
 .cl-kbtip:hover span,.cl-kbtip:focus-visible span{opacity:1;translate:-50% 0}
-.cl-kbtip:focus-visible{outline:2px solid #B9F36B;outline-offset:2px}`});
+.cl-kbtip:focus-visible{outline:2px solid #B9F36B;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.cl-kbtip,.cl-kbtip *,.cl-kbtip::before,.cl-kbtip::after,.cl-kbtip *::before,.cl-kbtip *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ EMPTY STATES ============ */
 R({c:'empty',n:'Empty Search Results',d:'No-results state that echoes the query and offers two ways forward.',l:'Easy',s:'.cl-nores',
@@ -352,4 +357,5 @@ css:`.cl-goalring{position:relative;width:160px;margin:0;font:400 12px Inter,san
 .cl-goalring circle{fill:none;stroke:#24272b;stroke-width:10}
 .cl-goalring .v{stroke:#B9F36B;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:calc(314.16 - 314.16 * var(--v) / 100);transition:stroke-dashoffset .8s}
 .cl-goalring figcaption{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.cl-goalring strong{font:700 30px/1 "Space Grotesk",sans-serif;color:#F5F5F0}`});
+.cl-goalring strong{font:700 30px/1 "Space Grotesk",sans-serif;color:#F5F5F0}
+@media (prefers-reduced-motion:reduce){.cl-goalring,.cl-goalring *,.cl-goalring::before,.cl-goalring::after,.cl-goalring *::before,.cl-goalring *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});

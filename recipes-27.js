@@ -20,7 +20,8 @@ css:`.cl-table-sort{width:100%;border-collapse:collapse;font:400 14px/1.5 Inter,
 .cl-table-sort th:hover{color:#F5F5F0}
 .cl-table-sort th.asc,.cl-table-sort th.desc{color:#B9F36B}
 .cl-table-sort td{padding:12px 16px;border-bottom:1px solid #1e2024}
-.cl-table-sort tbody tr:hover{background:#1e2024}`});
+.cl-table-sort tbody tr:hover{background:#1e2024}
+@media (prefers-reduced-motion:reduce){.cl-table-sort,.cl-table-sort *,.cl-table-sort::before,.cl-table-sort::after,.cl-table-sort *::before,.cl-table-sort *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'tables',n:'Action Table',d:'Data table with action buttons in each row for edit/delete operations.',l:'Medium',s:'.cl-table-action',
 h:`<table class="cl-table-action"><thead><tr><th>Project</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody><tr><td>Landing Page</td><td><span class="dot green"></span> Live</td><td>2 hours ago</td><td class="actions"><button type="button">Edit</button><button type="button" class="del">Delete</button></td></tr><tr><td>Dashboard</td><td><span class="dot yellow"></span> Draft</td><td>Yesterday</td><td class="actions"><button type="button">Edit</button><button type="button" class="del">Delete</button></td></tr></tbody></table>`,
@@ -32,7 +33,8 @@ css:`.cl-table-action{width:100%;border-collapse:collapse;font:400 14px/1.5 Inte
 .cl-table-action .actions{display:flex;gap:8px;justify-content:flex-end}
 .cl-table-action .actions button{padding:5px 12px;background:#1e2024;border:1px solid #333;border-radius:6px;color:#ccc;font:500 12px Inter,sans-serif;cursor:pointer;transition:all .2s}
 .cl-table-action .actions button:hover{border-color:#666}
-.cl-table-action .actions .del:hover{border-color:#ef4444;color:#ef4444}`});
+.cl-table-action .actions .del:hover{border-color:#ef4444;color:#ef4444}
+@media (prefers-reduced-motion:reduce){.cl-table-action,.cl-table-action *,.cl-table-action::before,.cl-table-action::after,.cl-table-action *::before,.cl-table-action *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'tables',n:'Responsive Card Table',d:'Table that transforms into cards on mobile screens.',l:'Medium',s:'.cl-table-resp',
 h:`<table class="cl-table-resp"><thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody><tr><td data-label="Name">Alice Johnson</td><td data-label="Email">alice@example.com</td><td data-label="Role">Designer</td></tr><tr><td data-label="Name">Bob Smith</td><td data-label="Email">bob@example.com</td><td data-label="Role">Developer</td></tr></tbody></table>`,
@@ -72,7 +74,8 @@ css:`.cl-stat-compare{padding:16px;background:#1e2024;border-radius:12px;border:
 .cl-stat-compare .bar{position:relative;height:20px;background:#151719;border-radius:4px;overflow:hidden}
 .cl-stat-compare .fill{position:absolute;top:0;left:0;height:100%;border-radius:4px;transition:width .5s ease}
 .cl-stat-compare .fill.current{background:rgba(185,243,107,.5);z-index:1}
-.cl-stat-compare .fill.prev{background:rgba(167,139,250,.3)}`});
+.cl-stat-compare .fill.prev{background:rgba(167,139,250,.3)}
+@media (prefers-reduced-motion:reduce){.cl-stat-compare,.cl-stat-compare *,.cl-stat-compare::before,.cl-stat-compare::after,.cl-stat-compare *::before,.cl-stat-compare *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ CHARTS (CSS-only) ============ */
 R({c:'charts',n:'Horizontal Bar Chart',d:'CSS-only horizontal bar chart with labels and values.',l:'Easy',s:'.cl-chart-hbar',
@@ -82,14 +85,16 @@ css:`.cl-chart-hbar{max-width:400px;font:400 13px/1.5 Inter,sans-serif}
 .cl-chart-hbar .label{min-width:60px;color:#888;text-align:right}
 .cl-chart-hbar .bar{flex:1;height:28px;background:#151719;border-radius:6px;position:relative;overflow:hidden}
 .cl-chart-hbar .bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:linear-gradient(90deg,#B9F36B,#A78BFA);border-radius:6px;transition:width .6s ease}
-.cl-chart-hbar .val{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:1;color:#F5F5F0;font-weight:600;font-size:12px}`});
+.cl-chart-hbar .val{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:1;color:#F5F5F0;font-weight:600;font-size:12px}
+@media (prefers-reduced-motion:reduce){.cl-chart-hbar,.cl-chart-hbar *,.cl-chart-hbar::before,.cl-chart-hbar::after,.cl-chart-hbar *::before,.cl-chart-hbar *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'charts',n:'Vertical Bar Chart',d:'CSS-only vertical bar chart with labeled columns.',l:'Easy',s:'.cl-chart-vbar',
 h:`<div class="cl-chart-vbar"><div class="col"><div class="bar" style="--h:70%"></div><span>Mon</span></div><div class="col"><div class="bar" style="--h:45%"></div><span>Tue</span></div><div class="col"><div class="bar" style="--h:85%"></div><span>Wed</span></div><div class="col"><div class="bar" style="--h:60%"></div><span>Thu</span></div><div class="col"><div class="bar" style="--h:92%"></div><span>Fri</span></div><div class="col"><div class="bar" style="--h:30%"></div><span>Sat</span></div><div class="col"><div class="bar" style="--h:50%"></div><span>Sun</span></div></div>`,
 css:`.cl-chart-vbar{display:flex;align-items:end;gap:8px;height:200px;padding:0 16px;font:400 12px/1 Inter,sans-serif}
 .cl-chart-vbar .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%}
 .cl-chart-vbar .bar{width:100%;margin-top:auto;background:linear-gradient(to top,#B9F36B,#A78BFA);border-radius:4px 4px 0 0;height:var(--h);transition:height .6s ease;min-height:4px}
-.cl-chart-vbar span{color:#888}`});
+.cl-chart-vbar span{color:#888}
+@media (prefers-reduced-motion:reduce){.cl-chart-vbar,.cl-chart-vbar *,.cl-chart-vbar::before,.cl-chart-vbar::after,.cl-chart-vbar *::before,.cl-chart-vbar *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'charts',n:'Donut Chart',d:'CSS-only donut/ring chart with centered percentage label.',l:'Medium',s:'.cl-chart-donut',
 h:`<div class="cl-chart-donut" style="--pct:72;--clr:#B9F36B"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" class="bg"/><circle cx="18" cy="18" r="15.9" class="fg"/></svg><span class="label">72%</span></div>`,
@@ -97,7 +102,8 @@ css:`.cl-chart-donut{position:relative;width:120px;height:120px}
 .cl-chart-donut svg{width:100%;height:100%;transform:rotate(-90deg)}
 .cl-chart-donut .bg{fill:none;stroke:#1e2024;stroke-width:3}
 .cl-chart-donut .fg{fill:none;stroke:var(--clr);stroke-width:3;stroke-dasharray:calc(var(--pct) * 1),100;stroke-linecap:round;transition:stroke-dasharray .6s ease}
-.cl-chart-donut .label{position:absolute;inset:0;display:grid;place-items:center;font:800 24px "Space Grotesk",sans-serif;color:#F5F5F0}`});
+.cl-chart-donut .label{position:absolute;inset:0;display:grid;place-items:center;font:800 24px "Space Grotesk",sans-serif;color:#F5F5F0}
+@media (prefers-reduced-motion:reduce){.cl-chart-donut,.cl-chart-donut *,.cl-chart-donut::before,.cl-chart-donut::after,.cl-chart-donut *::before,.cl-chart-donut *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ TAGS ============ */
 R({c:'badges',n:'Outline Badge',d:'Badge with colored outline border and transparent background.',l:'Easy',s:'.cl-badge-outline',
@@ -137,13 +143,15 @@ R({c:'tooltips',n:'CSS Tooltip Top',d:'Pure CSS tooltip that appears above the e
 h:`<button type="button" class="cl-tip-top" data-tip="Save changes">Save</button>`,
 css:`.cl-tip-top{position:relative;padding:8px 16px;background:#1e2024;color:#F5F5F0;border:1px solid #333;border-radius:6px;font:500 14px Inter,sans-serif;cursor:pointer}
 .cl-tip-top::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:6px 12px;background:#F5F5F0;color:#151719;font-size:12px;font-weight:600;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
-.cl-tip-top:hover::after{opacity:1}`});
+.cl-tip-top:hover::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.cl-tip-top,.cl-tip-top *,.cl-tip-top::before,.cl-tip-top::after,.cl-tip-top *::before,.cl-tip-top *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'tooltips',n:'CSS Tooltip Bottom',d:'Pure CSS tooltip that appears below the element.',l:'Easy',s:'.cl-tip-bottom',
 h:`<button type="button" class="cl-tip-bottom" data-tip="Delete item">Delete</button>`,
 css:`.cl-tip-bottom{position:relative;padding:8px 16px;background:#ef4444;color:#fff;border:0;border-radius:6px;font:500 14px Inter,sans-serif;cursor:pointer}
 .cl-tip-bottom::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:6px 12px;background:#F5F5F0;color:#151719;font-size:12px;font-weight:600;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
-.cl-tip-bottom:hover::after{opacity:1}`});
+.cl-tip-bottom:hover::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.cl-tip-bottom,.cl-tip-bottom *,.cl-tip-bottom::before,.cl-tip-bottom::after,.cl-tip-bottom *::before,.cl-tip-bottom *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'tooltips',n:'Rich Tooltip',d:'Tooltip with title, description, and shortcut hint.',l:'Medium',s:'.cl-tip-rich',
 h:`<div class="cl-tip-rich-wrap"><button type="button" class="trigger">Hover me</button><div class="cl-tip-rich"><strong>Quick Save</strong><p>Save all open files at once.</p><kbd>⌘S</kbd></div></div>`,
@@ -153,7 +161,8 @@ css:`.cl-tip-rich-wrap{position:relative;display:inline-block;font:400 14px/1.5 
 .cl-tip-rich-wrap:hover .cl-tip-rich{opacity:1;pointer-events:auto}
 .cl-tip-rich strong{display:block;color:#F5F5F0;font-size:13px;margin-bottom:4px}
 .cl-tip-rich p{color:#888;margin:0 0 8px;font-size:12px}
-.cl-tip-rich kbd{display:inline-block;padding:2px 6px;background:#151719;border:1px solid #333;border-radius:4px;font:600 11px "JetBrains Mono",monospace;color:#888}`});
+.cl-tip-rich kbd{display:inline-block;padding:2px 6px;background:#151719;border:1px solid #333;border-radius:4px;font:600 11px "JetBrains Mono",monospace;color:#888}
+@media (prefers-reduced-motion:reduce){.cl-tip-rich,.cl-tip-rich *,.cl-tip-rich::before,.cl-tip-rich::after,.cl-tip-rich *::before,.cl-tip-rich *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ LOADING SCREENS ============ */
 R({c:'loading',n:'Full Page Loader',d:'Full-page loading overlay with centered spinner and text.',l:'Medium',s:'.cl-loader-page',
@@ -183,7 +192,8 @@ R({c:'hover',n:'Card Tilt Hover',d:'Card that tilts toward the cursor on hover w
 h:`<div class="cl-tilt-card"><h3>Hover Me</h3><p>This card tilts toward your cursor.</p></div>`,
 css:`.cl-tilt-card{width:260px;padding:32px;background:#1e2024;border:1px solid #222;border-radius:16px;font:400 14px/1.5 Inter,sans-serif;cursor:default;transition:transform .15s ease,box-shadow .15s;transform-style:preserve-3d;perspective:800px}
 .cl-tilt-card:hover{box-shadow:0 20px 40px rgba(0,0,0,.3)}
-.cl-tilt-card h3{margin:0 0 8px;color:#F5F5F0}.cl-tilt-card p{color:#888;margin:0}`,
+.cl-tilt-card h3{margin:0 0 8px;color:#F5F5F0}.cl-tilt-card p{color:#888;margin:0}
+@media (prefers-reduced-motion:reduce){.cl-tilt-card,.cl-tilt-card *,.cl-tilt-card::before,.cl-tilt-card::after,.cl-tilt-card *::before,.cl-tilt-card *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var c=document.querySelector('.cl-tilt-card');if(!c)return;c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var x=((e.clientX-r.left)/r.width-.5)*12;var y=((e.clientY-r.top)/r.height-.5)*-12;c.style.transform='rotateY('+x+'deg) rotateX('+y+'deg)'});c.addEventListener('mouseleave',function(){c.style.transform=''})})()`});
 
 R({c:'decor',n:'Gradient Mesh Background',d:'Abstract gradient mesh background using radial gradients.',l:'Easy',s:'.cl-mesh-bg',

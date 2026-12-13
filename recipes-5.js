@@ -232,7 +232,8 @@ R({c:'glass',n:'Neumorphic Button',d:'Soft extruded button that presses in when 
 h:`<div class="cl-neu-bg"><button class="cl-neub">Press me</button></div>`,
 css:`.cl-neu-bg{padding:50px;background:#22272B;border-radius:20px}
 .cl-neub{padding:16px 34px;border:0;border-radius:14px;background:#22272B;color:#B9F36B;font:inherit;font-weight:700;cursor:pointer;box-shadow:6px 6px 14px #16191c,-6px -6px 14px #2e353a;transition:box-shadow .2s}
-.cl-neub:active{box-shadow:inset 6px 6px 12px #16191c,inset -6px -6px 12px #2e353a}`});
+.cl-neub:active{box-shadow:inset 6px 6px 12px #16191c,inset -6px -6px 12px #2e353a}
+@media (prefers-reduced-motion:reduce){.cl-neub,.cl-neub *,.cl-neub::before,.cl-neub::after,.cl-neub *::before,.cl-neub *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'glass',n:'Neumorphic Card',d:'Soft UI stat card with raised edges and an inset progress track.',l:'Medium',s:'.cl-neuc',
 h:`<div class="cl-neu-bg2"><div class="cl-neuc"><small>Weekly goal</small><b>72%</b><div class="cl-neuc-t"><i style="width:72%"></i></div></div></div>`,
@@ -249,7 +250,8 @@ css:`.cl-neut{display:flex;align-items:center;gap:14px;cursor:pointer;color:#F5F
 .cl-neut span{position:relative;width:64px;height:32px;border-radius:999px;background:#22272B;box-shadow:inset 4px 4px 8px #16191c,inset -4px -4px 8px #2e353a}
 .cl-neut span::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#92999F;box-shadow:3px 3px 6px #16191c;transition:.25s}
 .cl-neut input:checked+span::after{left:36px;background:#B9F36B}
-.cl-neut input:focus-visible+span{outline:2px solid #B9F36B;outline-offset:3px}`});
+.cl-neut input:focus-visible+span{outline:2px solid #B9F36B;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.cl-neut,.cl-neut *,.cl-neut::before,.cl-neut::after,.cl-neut *::before,.cl-neut *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'glass',n:'Glass Login Panel',d:'Frosted sign-in form over a colourful background.',l:'Medium',s:'.cl-glog',
 h:`<div class="cl-glog-bg"><form class="cl-glog" onsubmit="event.preventDefault()"><h3>Welcome back</h3>
@@ -277,7 +279,8 @@ css:`.cl-dock-bg{padding:90px 30px 30px;border-radius:20px;background:linear-gra
 .cl-dock{display:flex;align-items:flex-end;gap:10px;padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .cl-dock a{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.1);font-size:24px;text-decoration:none;transition:transform .2s;transform-origin:bottom}
 .cl-dock a:hover,.cl-dock a:focus-visible{transform:scale(1.45);outline:none}
-.cl-dock a:hover+a,.cl-dock a:has(+a:hover){transform:scale(1.2)}`});
+.cl-dock a:hover+a,.cl-dock a:has(+a:hover){transform:scale(1.2)}
+@media (prefers-reduced-motion:reduce){.cl-dock,.cl-dock *,.cl-dock::before,.cl-dock::after,.cl-dock *::before,.cl-dock *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ================= PRICING ================= */
 R({c:'pricing',n:'Three-Tier Pricing Table',d:'Classic Basic / Pro / Agency pricing with a highlighted “most popular” plan.',l:'Medium',s:'.cl-pt3',p:'full',
@@ -378,7 +381,8 @@ css:`.cl-hpp{border:0;padding:0;margin:0;display:grid;gap:10px;width:340px;max-w
 .cl-hpp b{flex:1}.cl-hpp em{font-style:normal;font-weight:700}
 .cl-hpp i{font-style:normal;font-size:11px;font-weight:700;background:#A78BFA;color:#151719;padding:3px 8px;border-radius:999px}
 .cl-hpp input:checked+span{border-color:#B9F36B;background:rgba(185,243,107,.08)}
-.cl-hpp input:focus-visible+span{outline:2px solid #B9F36B;outline-offset:2px}`});
+.cl-hpp input:focus-visible+span{outline:2px solid #B9F36B;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.cl-hpp,.cl-hpp *,.cl-hpp::before,.cl-hpp::after,.cl-hpp *::before,.cl-hpp *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ================= FEATURE GRIDS ================= */
 R({c:'features',n:'Icon Feature Grid',d:'Six features in a responsive grid, each with icon, title and short text.',l:'Easy',s:'.cl-fg',p:'full',
@@ -393,7 +397,8 @@ css:`.cl-fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr)
 .cl-fg>div{padding:24px;border-radius:16px;background:#22272B;border:1px solid #343A3F;transition:border-color .2s,transform .2s}
 .cl-fg>div:hover{border-color:#B9F36B;transform:translateY(-3px)}
 .cl-fg i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(185,243,107,.12);font-style:normal;font-size:20px;margin-bottom:14px}
-.cl-fg h4{margin:0 0 6px;font-size:17px}.cl-fg p{margin:0;color:#92999F;font-size:14px}`});
+.cl-fg h4{margin:0 0 6px;font-size:17px}.cl-fg p{margin:0;color:#92999F;font-size:14px}
+@media (prefers-reduced-motion:reduce){.cl-fg,.cl-fg *,.cl-fg::before,.cl-fg::after,.cl-fg *::before,.cl-fg *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'features',n:'Bento Grid',d:'Modern asymmetric “bento box” feature layout with mixed tile sizes.',l:'Medium',s:'.cl-bento',p:'full',
 h:`<section class="cl-bento">
@@ -450,7 +455,8 @@ h:`<div class="cl-logos"><p>Trusted by teams at</p><div><span>ACME</span><span>G
 css:`.cl-logos{text-align:center;color:#92999F}.cl-logos p{font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 18px}
 .cl-logos div{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#343A3F;border:1px solid #343A3F;border-radius:14px;overflow:hidden;max-width:520px}
 .cl-logos span{padding:22px;background:#22272B;font-weight:800;font-size:18px;letter-spacing:.04em;filter:grayscale(1);opacity:.6;transition:.25s}
-.cl-logos span:hover{opacity:1;color:#B9F36B}`});
+.cl-logos span:hover{opacity:1;color:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-logos,.cl-logos *,.cl-logos::before,.cl-logos::after,.cl-logos *::before,.cl-logos *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'features',n:'Feature Tabs with Preview',d:'Clickable feature list on the left swaps the preview panel on the right.',l:'Medium',s:'.cl-ftp',
 h:`<div class="cl-ftp"><div class="cl-ftp-l" role="tablist"><button role="tab" aria-selected="true" data-i="0"><b>Design</b><span>Drag and drop sections.</span></button><button role="tab" aria-selected="false" data-i="1"><b>Automate</b><span>Emails send themselves.</span></button><button role="tab" aria-selected="false" data-i="2"><b>Analyze</b><span>See every conversion.</span></button></div>
@@ -463,5 +469,6 @@ css:`.cl-ftp{display:grid;grid-template-columns:220px 1fr;gap:16px;width:580px;m
 .cl-ftp-r{position:relative;border-radius:16px;background:linear-gradient(135deg,#2B3136,#151719);border:1px solid #343A3F;min-height:200px}
 .cl-ftp-r .p{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:700;opacity:0;transform:scale(.97);transition:.3s}
 .cl-ftp-r .p.on{opacity:1;transform:none}
-@media(max-width:560px){.cl-ftp{grid-template-columns:1fr}}`,
+@media(max-width:560px){.cl-ftp{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.cl-ftp,.cl-ftp *,.cl-ftp::before,.cl-ftp::after,.cl-ftp *::before,.cl-ftp *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.cl-ftp').forEach(function(w){var bs=w.querySelectorAll('[role=tab]'),ps=w.querySelectorAll('.p');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-selected',x===b)});ps.forEach(function(p,i){p.classList.toggle('on',i==b.dataset.i)})})})});})();`});

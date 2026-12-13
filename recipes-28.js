@@ -77,21 +77,24 @@ R({c:'pagination',n:'Dot Pagination',d:'Minimal dot-style pagination for carouse
 h:`<div class="cl-pagination-dots"><span></span><span class="active"></span><span></span><span></span><span></span></div>`,
 css:`.cl-pagination-dots{display:flex;gap:8px;justify-content:center;padding:16px}
 .cl-pagination-dots span{width:8px;height:8px;border-radius:50%;background:#333;cursor:pointer;transition:all .2s}
-.cl-pagination-dots .active{width:24px;border-radius:4px;background:#B9F36B}`});
+.cl-pagination-dots .active{width:24px;border-radius:4px;background:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-pagination-dots,.cl-pagination-dots *,.cl-pagination-dots::before,.cl-pagination-dots::after,.cl-pagination-dots *::before,.cl-pagination-dots *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'pagination',n:'Cursor Pagination',d:'API-style cursor pagination with prev/next and page info.',l:'Easy',s:'.cl-pagination-cursor',
 h:`<div class="cl-pagination-cursor"><button type="button">← Previous</button><span>Page 3 of 12</span><button type="button">Next →</button></div>`,
 css:`.cl-pagination-cursor{display:flex;align-items:center;justify-content:space-between;padding:12px 0;font:500 13px/1 Inter,sans-serif}
 .cl-pagination-cursor button{padding:8px 16px;background:#1e2024;border:1px solid #333;border-radius:8px;color:#ccc;cursor:pointer;transition:border-color .2s}
 .cl-pagination-cursor button:hover{border-color:#B9F36B;color:#F5F5F0}
-.cl-pagination-cursor span{color:#666}`});
+.cl-pagination-cursor span{color:#666}
+@media (prefers-reduced-motion:reduce){.cl-pagination-cursor,.cl-pagination-cursor *,.cl-pagination-cursor::before,.cl-pagination-cursor::after,.cl-pagination-cursor *::before,.cl-pagination-cursor *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ TABS (expanded) ============ */
 R({c:'tabs',n:'Pill Tabs',d:'Rounded pill-shaped tabs with filled active state.',l:'Easy',s:'.cl-tabs-pill',
 h:`<div class="cl-tabs-pill"><button type="button" class="active">All</button><button type="button">Design</button><button type="button">Code</button><button type="button">Docs</button></div>`,
 css:`.cl-tabs-pill{display:flex;gap:6px;padding:4px;background:#1e2024;border-radius:12px;font:500 13px/1 Inter,sans-serif;width:fit-content}
 .cl-tabs-pill button{padding:8px 18px;background:0;border:0;border-radius:8px;color:#888;cursor:pointer;transition:all .2s}
-.cl-tabs-pill .active{background:#B9F36B;color:#151719;font-weight:600}`});
+.cl-tabs-pill .active{background:#B9F36B;color:#151719;font-weight:600}
+@media (prefers-reduced-motion:reduce){.cl-tabs-pill,.cl-tabs-pill *,.cl-tabs-pill::before,.cl-tabs-pill::after,.cl-tabs-pill *::before,.cl-tabs-pill *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'navigation',n:'Context Menu',d:'Right-click context menu with nested submenus indicated by arrows.',l:'Medium',s:'.cl-menu-ctx',
 h:`<div class="cl-menu-ctx"><div class="item">Cut</div><div class="item">Copy</div><div class="item">Paste</div><div class="sep"></div><div class="item sub">Share →</div><div class="sep"></div><div class="item">Select All</div></div>`,
@@ -99,7 +102,8 @@ css:`.cl-menu-ctx{width:180px;background:#1a1c1e;border:1px solid #333;border-ra
 .cl-menu-ctx .item{padding:8px 12px;border-radius:5px;color:#ccc;cursor:pointer;transition:background .1s}
 .cl-menu-ctx .item:hover{background:#2a2d31}
 .cl-menu-ctx .sub{display:flex;justify-content:space-between}
-.cl-menu-ctx .sep{height:1px;background:#222;margin:4px 0}`});
+.cl-menu-ctx .sep{height:1px;background:#222;margin:4px 0}
+@media (prefers-reduced-motion:reduce){.cl-menu-ctx,.cl-menu-ctx *,.cl-menu-ctx::before,.cl-menu-ctx::after,.cl-menu-ctx *::before,.cl-menu-ctx *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'badges',n:'Keyboard Shortcut List',d:'List of keyboard shortcuts with key badges.',l:'Easy',s:'.cl-kbd-list',
 h:`<div class="cl-kbd-list"><div class="row"><span>Search</span><div class="keys"><kbd>⌘</kbd><kbd>K</kbd></div></div><div class="row"><span>New File</span><div class="keys"><kbd>⌘</kbd><kbd>N</kbd></div></div><div class="row"><span>Save</span><div class="keys"><kbd>⌘</kbd><kbd>S</kbd></div></div><div class="row"><span>Toggle Sidebar</span><div class="keys"><kbd>⌘</kbd><kbd>B</kbd></div></div></div>`,
@@ -140,7 +144,8 @@ css:`.cl-card-feat{max-width:280px;padding:24px;background:#1e2024;border:1px so
 .cl-card-feat:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .cl-card-feat .icon{font-size:28px;margin-bottom:12px}
 .cl-card-feat h3{margin:0 0 6px;color:#F5F5F0;font:700 16px "Space Grotesk",sans-serif}
-.cl-card-feat p{color:#888;margin:0}`});
+.cl-card-feat p{color:#888;margin:0}
+@media (prefers-reduced-motion:reduce){.cl-card-feat,.cl-card-feat *,.cl-card-feat::before,.cl-card-feat::after,.cl-card-feat *::before,.cl-card-feat *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'cards',n:'Pricing Card',d:'Pricing tier card with price, features list, and CTA button.',l:'Medium',s:'.cl-card-price',
 h:`<div class="cl-card-price"><span class="tier">Pro</span><div class="price"><strong>$19</strong><span>/month</span></div><ul><li>✓ Unlimited projects</li><li>✓ Priority support</li><li>✓ Custom themes</li><li>✓ API access</li></ul><button type="button">Get Started</button></div>`,
@@ -162,7 +167,8 @@ css:`.cl-list-settings{max-width:400px;font:400 14px/1.4 Inter,sans-serif}
 .cl-list-settings .toggle{width:44px;height:24px;background:#333;border-radius:12px;position:relative;cursor:pointer;flex-shrink:0;transition:background .2s}
 .cl-list-settings .toggle.on{background:#B9F36B}
 .cl-list-settings .thumb{width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:left .2s}
-.cl-list-settings .toggle.on .thumb{left:22px}`});
+.cl-list-settings .toggle.on .thumb{left:22px}
+@media (prefers-reduced-motion:reduce){.cl-list-settings,.cl-list-settings *,.cl-list-settings::before,.cl-list-settings::after,.cl-list-settings *::before,.cl-list-settings *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'forms',n:'Login Form',d:'Complete login form with email, password, remember me, and forgot password.',l:'Medium',s:'.cl-form-login',
 h:`<form class="cl-form-login" onsubmit="return false"><h2>Sign In</h2><label>Email<input type="email" placeholder="you@example.com"></label><label>Password<input type="password" placeholder="••••••••"></label><div class="row"><label class="check"><input type="checkbox"> Remember me</label><a href="#">Forgot password?</a></div><button type="submit">Sign In</button></form>`,
@@ -175,7 +181,8 @@ css:`.cl-form-login{max-width:360px;padding:32px;background:#1e2024;border-radiu
 .cl-form-login .check{display:flex;align-items:center;gap:6px;color:#888;margin:0}
 .cl-form-login .check input{accent-color:#B9F36B}
 .cl-form-login a{color:#A78BFA;text-decoration:none;font-size:13px}
-.cl-form-login button{width:100%;box-sizing:border-box;padding:12px;background:#B9F36B;color:#151719;border:0;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer}`});
+.cl-form-login button{width:100%;box-sizing:border-box;padding:12px;background:#B9F36B;color:#151719;border:0;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cl-form-login,.cl-form-login *,.cl-form-login::before,.cl-form-login::after,.cl-form-login *::before,.cl-form-login *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'forms',n:'Contact Form',d:'Contact form with name, email, message, and submit button.',l:'Medium',s:'.cl-form-contact',
 h:`<form class="cl-form-contact" onsubmit="return false"><h3>Get in Touch</h3><div class="grid"><label>Name<input type="text" placeholder="Your name"></label><label>Email<input type="email" placeholder="you@example.com"></label></div><label>Message<textarea rows="4" placeholder="Your message…"></textarea></label><button type="submit">Send Message</button></form>`,
@@ -185,7 +192,8 @@ css:`.cl-form-contact{max-width:480px;padding:28px;background:#1e2024;border-rad
 .cl-form-contact label{display:block;color:#888;font-size:13px;font-weight:500;margin-bottom:16px}
 .cl-form-contact input,.cl-form-contact textarea{display:block;width:100%;margin-top:6px;padding:10px 14px;background:#151719;border:1px solid #333;border-radius:8px;color:#F5F5F0;font:400 14px Inter,sans-serif;box-sizing:border-box;resize:vertical;transition:border-color .2s}
 .cl-form-contact input:focus,.cl-form-contact textarea:focus{outline:0;border-color:#B9F36B}
-.cl-form-contact button{padding:12px 28px;background:#B9F36B;color:#151719;border:0;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer}`});
+.cl-form-contact button{padding:12px 28px;background:#B9F36B;color:#151719;border:0;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cl-form-contact,.cl-form-contact *,.cl-form-contact::before,.cl-form-contact::after,.cl-form-contact *::before,.cl-form-contact *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ MISC EXTRAS ============ */
 R({c:'text',n:'Inline Code',d:'Styled inline code element for documentation.',l:'Easy',s:'.cl-code-inline',

@@ -52,7 +52,8 @@ css:`.cl-collapsible{border:1px solid #222;border-radius:12px;overflow:hidden;fo
 .cl-collapsible .head{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;background:#1e2024;border:0;color:#F5F5F0;font:600 14px Inter,sans-serif;cursor:pointer}
 .cl-collapsible .arrow{color:#888;transition:transform .2s}
 .cl-collapsible .head.open .arrow{transform:rotate(180deg)}
-.cl-collapsible .body{padding:16px;color:#888}`});
+.cl-collapsible .body{padding:16px;color:#888}
+@media (prefers-reduced-motion:reduce){.cl-collapsible,.cl-collapsible *,.cl-collapsible::before,.cl-collapsible::after,.cl-collapsible *::before,.cl-collapsible *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'layouts',n:'Callout Box',d:'Highlighted callout box for important information.',l:'Easy',s:'.cl-callout',
 h:`<div class="cl-callout"><span class="icon">💡</span><div><strong>Pro Tip</strong><p>Use CSS custom properties for easy theme switching.</p></div></div>`,
@@ -108,7 +109,8 @@ R({c:'forms',n:'Theme Switcher',d:'Dark/light theme toggle with preview.',l:'Eas
 h:`<div class="cl-theme-switch"><button type="button" class="active">🌙 Dark</button><button type="button">☀ Light</button><button type="button">💻 System</button></div>`,
 css:`.cl-theme-switch{display:flex;gap:6px;padding:4px;background:#151719;border-radius:10px;font:500 13px Inter,sans-serif;width:fit-content}
 .cl-theme-switch button{padding:8px 16px;background:0;border:0;border-radius:7px;color:#888;cursor:pointer;transition:all .15s}
-.cl-theme-switch .active{background:#1e2024;color:#F5F5F0;box-shadow:0 2px 4px rgba(0,0,0,.2)}`});
+.cl-theme-switch .active{background:#1e2024;color:#F5F5F0;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+@media (prefers-reduced-motion:reduce){.cl-theme-switch,.cl-theme-switch *,.cl-theme-switch::before,.cl-theme-switch::after,.cl-theme-switch *::before,.cl-theme-switch *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'forms',n:'Danger Zone',d:'Settings danger zone with destructive action buttons.',l:'Easy',s:'.cl-danger-zone',
 h:`<div class="cl-danger-zone"><h4>Danger Zone</h4><div class="item"><div><strong>Delete Account</strong><span>Permanently delete your account and all data.</span></div><button type="button">Delete Account</button></div><div class="item"><div><strong>Transfer Ownership</strong><span>Transfer this project to another user.</span></div><button type="button">Transfer</button></div></div>`,
@@ -125,7 +127,8 @@ h:`<div style="height:200px;overflow-y:auto;background:#151719;border-radius:12p
 css:`.cl-sticky-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(21,23,25,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #222;z-index:10;font:500 14px Inter,sans-serif}
 .cl-sticky-head strong{color:#B9F36B;font:700 18px "Space Grotesk",sans-serif}
 .cl-sticky-head nav{display:flex;gap:16px}
-.cl-sticky-head a{color:#888;text-decoration:none;transition:color .15s}.cl-sticky-head a:hover{color:#F5F5F0}`});
+.cl-sticky-head a{color:#888;text-decoration:none;transition:color .15s}.cl-sticky-head a:hover{color:#F5F5F0}
+@media (prefers-reduced-motion:reduce){.cl-sticky-head,.cl-sticky-head *,.cl-sticky-head::before,.cl-sticky-head::after,.cl-sticky-head *::before,.cl-sticky-head *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'backgrounds',n:'Scroll Reveal',d:'Element that fades in when scrolled into viewport.',l:'Medium',s:'.cl-reveal',
 h:`<div style="height:200px;overflow-y:auto;background:#151719;border-radius:12px;padding:20px"><div style="height:300px"><p style="color:#888;font:400 14px Inter,sans-serif">Scroll down…</p></div><div class="cl-reveal"><h3>I appear on scroll!</h3></div></div>`,
@@ -137,7 +140,8 @@ js:`(function(){var els=document.querySelectorAll('.cl-reveal');if(!els.length)r
 R({c:'backgrounds',n:'Back to Top',d:'Fixed back-to-top button that appears on scroll.',l:'Easy',s:'.cl-back-top',
 h:`<button type="button" class="cl-back-top" title="Back to top">↑</button>`,
 css:`.cl-back-top{width:40px;height:40px;display:grid;place-items:center;background:#1e2024;border:1px solid #333;border-radius:50%;color:#888;font-size:18px;cursor:pointer;transition:all .2s}
-.cl-back-top:hover{background:#B9F36B;color:#151719;border-color:#B9F36B}`});
+.cl-back-top:hover{background:#B9F36B;color:#151719;border-color:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-back-top,.cl-back-top *,.cl-back-top::before,.cl-back-top::after,.cl-back-top *::before,.cl-back-top *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'backgrounds',n:'Responsive Hide/Show',d:'Utility classes to show/hide elements at breakpoints.',l:'Easy',s:'.cl-show-mobile',
 h:`<div><span class="cl-show-mobile" style="color:#B9F36B;font:600 14px Inter,sans-serif">📱 Visible on mobile only</span><span class="cl-show-desktop" style="color:#A78BFA;font:600 14px Inter,sans-serif">🖥 Visible on desktop only</span></div>`,
@@ -148,7 +152,8 @@ css:`.cl-show-mobile{display:none}
 R({c:'backgrounds',n:'Focus Ring',d:'Custom accessible focus ring styling for interactive elements.',l:'Easy',s:'.cl-focus-ring',
 h:`<button type="button" class="cl-focus-ring">Tab to me</button>`,
 css:`.cl-focus-ring{padding:10px 24px;background:#1e2024;color:#F5F5F0;border:1px solid #333;border-radius:8px;font:600 14px Inter,sans-serif;cursor:pointer;outline:none;transition:box-shadow .15s}
-.cl-focus-ring:focus-visible{box-shadow:0 0 0 3px rgba(185,243,107,.4);border-color:#B9F36B}`});
+.cl-focus-ring:focus-visible{box-shadow:0 0 0 3px rgba(185,243,107,.4);border-color:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-focus-ring,.cl-focus-ring *,.cl-focus-ring::before,.cl-focus-ring::after,.cl-focus-ring *::before,.cl-focus-ring *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'backgrounds',n:'Skeleton Card',d:'Loading skeleton placeholder for card content.',l:'Easy',s:'.cl-skeleton-card',
 h:`<div class="cl-skeleton-card"><div class="img sk"></div><div class="line sk w80"></div><div class="line sk w60"></div><div class="line sk w40"></div></div>`,

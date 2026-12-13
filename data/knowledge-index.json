@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-13T09:25:40.853Z",
+ "syncedAt": "2026-12-13T09:30:58.281Z",
  "stats": {
   "components": 1089,
   "categories": 57,
@@ -490,6 +490,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -500,7 +501,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "f61b5ed8ada27b2b",
+   "hash": "aa062d2a73b8ba3c",
    "status": "published"
   },
   {
@@ -510,6 +511,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -521,7 +523,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "8cc19a0c239c7299",
+   "hash": "7e4edb4c87a89c46",
    "status": "published"
   },
   {
@@ -571,6 +573,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -581,7 +584,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "f18098a525b6d53e",
+   "hash": "85fdfcbaac367a5e",
    "status": "published"
   },
   {
@@ -590,6 +593,7 @@
    "category": "buttons",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -600,7 +604,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "d2b584d46a194196",
+   "hash": "94e040b66685008a",
    "status": "published"
   },
   {
@@ -692,6 +696,7 @@
    "category": "images",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -703,7 +708,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "b5aea62fb4c472c6",
+   "hash": "05262a6a3adf676d",
    "status": "published"
   },
   {
@@ -794,6 +799,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -805,7 +811,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "2c08b9bb9cc23825",
+   "hash": "e599e9a7e337f474",
    "status": "published"
   },
   {
@@ -835,6 +841,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -846,7 +853,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "345277c951d1371f",
+   "hash": "0d7f902d29925f2e",
    "status": "published"
   },
   {
@@ -856,6 +863,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "image",
     "css-only"
@@ -868,7 +876,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "330cacfe17af8ba6",
+   "hash": "06c672182a3bdc24",
    "status": "published"
   },
   {
@@ -1018,6 +1026,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -1029,7 +1038,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "b0e7445da84b9a1a",
+   "hash": "4b3342c604d09218",
    "status": "published"
   },
   {
@@ -1256,6 +1265,7 @@
    "category": "scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -1268,7 +1278,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "50c22ac7058b179f",
+   "hash": "649562ad661ee011",
    "status": "published"
   },
   {
@@ -1298,6 +1308,7 @@
    "category": "scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "glass",
@@ -1311,7 +1322,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "31c352bfd1ac86c5",
+   "hash": "fb675bb8a26f7fbf",
    "status": "published"
   },
   {
@@ -1420,6 +1431,7 @@
    "category": "rows",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -1431,7 +1443,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "29e2b0e5249e8bed",
+   "hash": "9b695cf5d50098eb",
    "status": "published"
   },
   {
@@ -1523,6 +1535,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -1534,7 +1547,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "67ad8a27b26758a0",
+   "hash": "c3b412e740dfbda3",
    "status": "published"
   },
   {
@@ -1603,6 +1616,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -1613,7 +1627,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "7dedd7792fb53b76",
+   "hash": "08f9a916daf317c3",
    "status": "published"
   },
   {
@@ -1623,6 +1637,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -1634,7 +1649,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "00ee94e576689f51",
+   "hash": "68761b85e5f563a5",
    "status": "published"
   },
   {
@@ -1738,6 +1753,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -1749,7 +1765,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "9e5f730906a0622d",
+   "hash": "8148b500f823b5a2",
    "status": "published"
   },
   {
@@ -1758,6 +1774,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -1770,7 +1787,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "5a32b4945a4e5bd7",
+   "hash": "b10a9d4e0b95ae22",
    "status": "published"
   },
   {
@@ -1779,6 +1796,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -1790,7 +1808,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "f8f07e8681553df1",
+   "hash": "c43bbfd315b64768",
    "status": "published"
   },
   {
@@ -1799,6 +1817,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -1810,7 +1829,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "0cdbdc44084bd425",
+   "hash": "14fae88fdb454748",
    "status": "published"
   },
   {
@@ -1819,6 +1838,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -1830,7 +1850,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "0ab4f43d6ebdc7b3",
+   "hash": "cf8d9402628da099",
    "status": "published"
   },
   {
@@ -2144,6 +2164,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2154,7 +2175,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "c82f61e1a181d9b9",
+   "hash": "090ea8225ebd7c56",
    "status": "published"
   },
   {
@@ -2164,6 +2185,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2174,7 +2196,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "3f0f6771193b4824",
+   "hash": "2ab7d2d2d30c1c95",
    "status": "published"
   },
   {
@@ -2184,6 +2206,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2194,7 +2217,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "77888358b42b97bf",
+   "hash": "6cbb4f2b80c3c214",
    "status": "published"
   },
   {
@@ -2204,6 +2227,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2214,7 +2238,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "c6765ec7ed448262",
+   "hash": "d30776271d082358",
    "status": "published"
   },
   {
@@ -2224,6 +2248,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -2235,7 +2260,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "db792287d700e789",
+   "hash": "2397bf50cfdd6909",
    "status": "published"
   },
   {
@@ -2245,6 +2270,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2255,7 +2281,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "051f658a0cfe74ec",
+   "hash": "de92ea10e3a6b048",
    "status": "published"
   },
   {
@@ -2265,6 +2291,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2275,7 +2302,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "a5e05a5045ba9800",
+   "hash": "62cb216d3c30f670",
    "status": "published"
   },
   {
@@ -2285,6 +2312,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2295,7 +2323,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "6e13b87453819082",
+   "hash": "93df0f089bf50197",
    "status": "published"
   },
   {
@@ -2305,6 +2333,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -2316,7 +2345,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "365552eb1ab3415d",
+   "hash": "b197adbad147e257",
    "status": "published"
   },
   {
@@ -2345,6 +2374,7 @@
    "category": "navigation",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -2356,7 +2386,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "98541ba93fd42838",
+   "hash": "3a386b0117a93c1b",
    "status": "published"
   },
   {
@@ -2366,6 +2396,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -2376,7 +2407,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "a485f25fc9b6feb3",
+   "hash": "a698db0972d0e720",
    "status": "published"
   },
   {
@@ -2386,6 +2417,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2396,7 +2428,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "dddfef9e86d361bb",
+   "hash": "c1caf2d0497bf8e0",
    "status": "published"
   },
   {
@@ -2465,6 +2497,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -2476,7 +2509,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "18d86a6e4ec13363",
+   "hash": "55220ce8cd331a78",
    "status": "published"
   },
   {
@@ -2605,6 +2638,7 @@
    "category": "modals",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -2616,7 +2650,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "1e827aab3c0a1d5c",
+   "hash": "cc95b3057eb9672a",
    "status": "published"
   },
   {
@@ -2956,6 +2990,7 @@
    "category": "progress",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -2967,7 +3002,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "3abbb66c50ede6d7",
+   "hash": "9ead5e01ea62a68e",
    "status": "published"
   },
   {
@@ -3131,6 +3166,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -3141,7 +3177,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "5badc0c92f5ef727",
+   "hash": "2f307807d7c49430",
    "status": "published"
   },
   {
@@ -3171,6 +3207,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -3182,7 +3219,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "c52cad8f7561a843",
+   "hash": "37f78bfaad8e04e8",
    "status": "published"
   },
   {
@@ -3269,6 +3306,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -3279,7 +3317,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "1abec14fc6c0c1c5",
+   "hash": "74b9341956f2bec0",
    "status": "published"
   },
   {
@@ -3391,6 +3429,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "svg",
     "css-only"
    ],
@@ -3402,7 +3441,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "235b43568705d837",
+   "hash": "dd61b8e32f1528ed",
    "status": "published"
   },
   {
@@ -3431,6 +3470,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -3443,7 +3483,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "5017c3d065cc2187",
+   "hash": "6d8a9d112b823c03",
    "status": "published"
   },
   {
@@ -4233,6 +4273,7 @@
    "category": "glass",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -4243,7 +4284,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "be7ec78e6f04b4a6",
+   "hash": "ffc5e692a8e4b3fc",
    "status": "published"
   },
   {
@@ -4270,6 +4311,7 @@
    "category": "glass",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -4281,7 +4323,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "8e283e0891b0b463",
+   "hash": "4b608ac979dff034",
    "status": "published"
   },
   {
@@ -4332,6 +4374,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "glass",
     "css-only"
@@ -4344,7 +4387,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "1aaf988eb77002a3",
+   "hash": "30608a54d6842079",
    "status": "published"
   },
   {
@@ -4467,6 +4510,7 @@
    "category": "pricing",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -4478,7 +4522,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "8900908703a45378",
+   "hash": "e65d81b6582a9504",
    "status": "published"
   },
   {
@@ -4488,6 +4532,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -4500,7 +4545,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "d112dafea39c6b75",
+   "hash": "64a96c98654541f1",
    "status": "published"
   },
   {
@@ -4610,6 +4655,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -4620,7 +4666,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "ff929e1beb3a1c69",
+   "hash": "e3b2508a722420de",
    "status": "published"
   },
   {
@@ -4641,7 +4687,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "324f5d0baba0d528",
+   "hash": "d58d15ef4e2b70b5",
    "status": "published"
   },
   {
@@ -4708,6 +4754,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "image",
     "css-only",
@@ -4721,7 +4768,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "bd5165b2344223ed",
+   "hash": "746c6c3da2ba0d25",
    "status": "published"
   },
   {
@@ -4731,6 +4778,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -4742,7 +4790,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "687fd061f6c99b52",
+   "hash": "8892b9aca1a93af7",
    "status": "published"
   },
   {
@@ -4792,6 +4840,7 @@
    "category": "faq",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -4803,7 +4852,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "f866b977557e40b4",
+   "hash": "fe9594a78af2968b",
    "status": "published"
   },
   {
@@ -4812,6 +4861,7 @@
    "category": "faq",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -4822,7 +4872,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "0a4cd2f6b1227b66",
+   "hash": "d319940e9aa2934b",
    "status": "published"
   },
   {
@@ -4870,6 +4920,7 @@
    "category": "faq",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -4880,7 +4931,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "8b2e2fda649cb4ef",
+   "hash": "98658faef1af4b2e",
    "status": "published"
   },
   {
@@ -4910,6 +4961,7 @@
    "category": "tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -4920,7 +4972,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "c328b656594421a6",
+   "hash": "d8e7213c8734e8ab",
    "status": "published"
   },
   {
@@ -4929,6 +4981,7 @@
    "category": "tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -4939,7 +4992,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "e5f1a050672865c8",
+   "hash": "3b0097960016405b",
    "status": "published"
   },
   {
@@ -4967,6 +5020,7 @@
    "category": "tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "image"
@@ -4979,7 +5033,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "8e49fd62f18e0699",
+   "hash": "68a0908c3dce89bd",
    "status": "published"
   },
   {
@@ -5030,6 +5084,7 @@
    "category": "tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -5041,7 +5096,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "071ff2eab9d405dc",
+   "hash": "4cf7ba2851f0464d",
    "status": "published"
   },
   {
@@ -5051,6 +5106,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -5062,7 +5118,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "9a736904ed83871c",
+   "hash": "7d85c67d543d21c0",
    "status": "published"
   },
   {
@@ -5072,6 +5128,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -5082,7 +5139,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "91e81dd27e07f44f",
+   "hash": "1e6803fa4b58a263",
    "status": "published"
   },
   {
@@ -5110,6 +5167,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -5121,7 +5179,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "77ffa0c1f7c82652",
+   "hash": "e67c6ef46450c154",
    "status": "published"
   },
   {
@@ -5131,6 +5189,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -5141,7 +5200,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "4dd1c6496de2a3bd",
+   "hash": "92248e0248284383",
    "status": "published"
   },
   {
@@ -5324,6 +5383,7 @@
    "category": "badges",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -5335,7 +5395,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "47b07e374e857357",
+   "hash": "e4400487630bd17e",
    "status": "published"
   },
   {
@@ -5422,6 +5482,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -5433,7 +5494,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "6bd045857da4cd97",
+   "hash": "382d8fb0a85229e6",
    "status": "published"
   },
   {
@@ -5502,6 +5563,7 @@
    "category": "avatars",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "image"
@@ -5514,7 +5576,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "faf871d3bdedec68",
+   "hash": "018e14f24756e1ec",
    "status": "published"
   },
   {
@@ -5524,6 +5586,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -5535,7 +5598,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "53c95f159cf01b05",
+   "hash": "fb196b9fbf60b0cc",
    "status": "published"
   },
   {
@@ -5586,6 +5649,7 @@
    "category": "cursor",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -5596,7 +5660,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "de23286843ca0b2e",
+   "hash": "2a9fffd6101c278c",
    "status": "published"
   },
   {
@@ -5626,6 +5690,7 @@
    "category": "cursor",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -5637,7 +5702,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "4ebcc00ab0afd48a",
+   "hash": "98a4e03ebed8b9b9",
    "status": "published"
   },
   {
@@ -5667,6 +5732,7 @@
    "category": "cursor",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -5678,7 +5744,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "87d12f489cc9e38a",
+   "hash": "95a2f75e0a7588fa",
    "status": "published"
   },
   {
@@ -5687,6 +5753,7 @@
    "category": "toggles",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -5697,7 +5764,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "afbf8410d4465e14",
+   "hash": "ced3ce41c2c6f076",
    "status": "published"
   },
   {
@@ -5706,6 +5773,7 @@
    "category": "toggles",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -5717,7 +5785,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "1ae5069cdb392142",
+   "hash": "784e1ed6203ae9fe",
    "status": "published"
   },
   {
@@ -5726,6 +5794,7 @@
    "category": "toggles",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -5737,7 +5806,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "a2267835c0bf0787",
+   "hash": "e305049066e96f03",
    "status": "published"
   },
   {
@@ -5767,6 +5836,7 @@
    "category": "toggles",
    "tags": [
     "transition",
+    "responsive-tuned",
     "svg",
     "form",
     "css-only"
@@ -5779,7 +5849,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "c667896926e84a97",
+   "hash": "7ed380013d683a50",
    "status": "published"
   },
   {
@@ -5788,6 +5858,7 @@
    "category": "toggles",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -5799,7 +5870,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "3f20b44776eb069f",
+   "hash": "0b9a0acdd2c77bda",
    "status": "published"
   },
   {
@@ -5911,6 +5982,7 @@
    "category": "stats",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -5921,7 +5993,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "54255b83a4cb6920",
+   "hash": "6b2b10808103e6db",
    "status": "published"
   },
   {
@@ -6124,6 +6196,7 @@
    "category": "pagination",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -6134,7 +6207,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "166e1f289d30bd9c",
+   "hash": "499dee8d5cfe01e3",
    "status": "published"
   },
   {
@@ -6163,6 +6236,7 @@
    "category": "search",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -6174,7 +6248,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "62023a81bb30e4f5",
+   "hash": "104d136330937527",
    "status": "published"
   },
   {
@@ -6204,6 +6278,7 @@
    "category": "search",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -6214,7 +6289,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "aca46d7d1b4111cd",
+   "hash": "080b222d64decc8e",
    "status": "published"
   },
   {
@@ -6734,7 +6809,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "a180e9d2d507b2b9",
+   "hash": "0ab55c9394558eaa",
    "status": "published"
   },
   {
@@ -6744,6 +6819,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -6755,7 +6831,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "2a33ed1cef316ac1",
+   "hash": "9d62a94403c7a724",
    "status": "published"
   },
   {
@@ -6764,6 +6840,7 @@
    "category": "navigation",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -6774,7 +6851,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "8d518056c1608eaa",
+   "hash": "ffcc58ae82410192",
    "status": "published"
   },
   {
@@ -6784,6 +6861,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "glass",
     "css-only"
@@ -6796,7 +6874,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "e012545c8f84b7c7",
+   "hash": "af4ac8461480b98d",
    "status": "published"
   },
   {
@@ -6887,6 +6965,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -6897,7 +6976,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "0af64a2e5b20772b",
+   "hash": "524925d0084600c6",
    "status": "published"
   },
   {
@@ -6907,6 +6986,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "image",
     "css-only"
@@ -6919,7 +6999,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "7cc94810e42f3e34",
+   "hash": "0d48d79dbbde09df",
    "status": "published"
   },
   {
@@ -6929,6 +7009,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -6940,7 +7021,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "609d74cfc21adfcb",
+   "hash": "9f67e7e17c8d2c00",
    "status": "published"
   },
   {
@@ -6950,6 +7031,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -6960,7 +7042,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "9231cc026ac09c27",
+   "hash": "57592bf5a54d2cbb",
    "status": "published"
   },
   {
@@ -6993,6 +7075,7 @@
    "category": "modals",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -7003,7 +7086,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "3e7dfe4b07793d36",
+   "hash": "0895d695fe4801ba",
    "status": "published"
   },
   {
@@ -7103,6 +7186,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -7115,7 +7199,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-9.js",
-   "hash": "48d2098c61929464",
+   "hash": "be84f6149b6d0d7d",
    "status": "published"
   },
   {
@@ -8362,6 +8446,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "sidebar",
     "icons",
@@ -8375,7 +8460,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-11.js",
-   "hash": "345c5c426b89f02b",
+   "hash": "e5d106de615cfabf",
    "status": "published"
   },
   {
@@ -8434,6 +8519,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "pagination",
     "ellipsis"
@@ -8446,7 +8532,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-11.js",
-   "hash": "4940965645f5bfe6",
+   "hash": "14e81583e83db2a8",
    "status": "published"
   },
   {
@@ -8638,6 +8724,7 @@
    "category": "tables",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "table",
     "expand",
@@ -8651,7 +8738,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-11.js",
-   "hash": "1934665b1325d18d",
+   "hash": "4f4544b5c6ff0049",
    "status": "published"
   },
   {
@@ -9210,6 +9297,7 @@
    "category": "ecommerce",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form",
     "variants",
@@ -9224,7 +9312,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-12.js",
-   "hash": "282e633e70c7da41",
+   "hash": "9d8b820c685942a6",
    "status": "published"
   },
   {
@@ -9422,6 +9510,7 @@
    "category": "ecommerce",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only",
     "shipping",
@@ -9436,7 +9525,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-12.js",
-   "hash": "7017b44f0adfe3ab",
+   "hash": "b32bde6048132da3",
    "status": "published"
   },
   {
@@ -9644,6 +9733,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "reactions",
     "emoji",
@@ -9657,7 +9747,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-12.js",
-   "hash": "03616179eabee3e2",
+   "hash": "bcaa512e2323e377",
    "status": "published"
   },
   {
@@ -10423,6 +10513,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "glass",
     "form",
@@ -10438,7 +10529,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "2ecc69b7d4f2aa1d",
+   "hash": "8438acde4541864c",
    "status": "published"
   },
   {
@@ -10447,6 +10538,7 @@
    "category": "media",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form",
     "image",
@@ -10462,7 +10554,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "8dd52e0c622c8d4f",
+   "hash": "0c85e9a1077a859c",
    "status": "published"
   },
   {
@@ -10593,6 +10685,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "full-width",
     "files",
@@ -10607,7 +10700,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "46b83cae93bf5682",
+   "hash": "d0fde51ecfe6822b",
    "status": "published"
   },
   {
@@ -10617,6 +10710,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "drag",
     "sortable",
@@ -10630,7 +10724,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "1405b6306b27c3cf",
+   "hash": "0cdf02d162f0ccec",
    "status": "published"
   },
   {
@@ -10654,7 +10748,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "9c88038558cd8306",
+   "hash": "d1897b5f8cca08ab",
    "status": "published"
   },
   {
@@ -10904,6 +10998,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "reactions",
     "chat"
@@ -10916,7 +11011,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "d7944fbc8f931389",
+   "hash": "af4753f6e7e3e0e3",
    "status": "published"
   },
   {
@@ -11158,7 +11253,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "6198219db083718b",
+   "hash": "039c2bcfaca34d1a",
    "status": "published"
   },
   {
@@ -11284,6 +11379,7 @@
    "category": "maps",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "form",
@@ -11299,7 +11395,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "3529e578db057ef1",
+   "hash": "dc81d521be3067f2",
    "status": "published"
   },
   {
@@ -11358,6 +11454,7 @@
    "category": "ecommerce",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "swatches",
@@ -11372,7 +11469,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-15.js",
-   "hash": "6f9153c5c6671e84",
+   "hash": "8f5ee36bda144bf5",
    "status": "published"
   },
   {
@@ -11478,6 +11575,7 @@
    "category": "ecommerce",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "form",
@@ -11493,7 +11591,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-15.js",
-   "hash": "1026b65ccb8ba539",
+   "hash": "5e8a24c1144a75a1",
    "status": "published"
   },
   {
@@ -11525,6 +11623,7 @@
    "category": "ecommerce",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form",
     "variants",
@@ -11539,7 +11638,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-15.js",
-   "hash": "d4da8d30e79f2d09",
+   "hash": "caa9e849680ea312",
    "status": "published"
   },
   {
@@ -11782,6 +11881,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form",
     "todo",
@@ -11796,7 +11896,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-15.js",
-   "hash": "9d9aece61128d9ac",
+   "hash": "b4b44fc51cf50596",
    "status": "published"
   },
   {
@@ -11915,6 +12015,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "full-width",
@@ -11930,7 +12031,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-15.js",
-   "hash": "88973297b86d2aca",
+   "hash": "956037862d54dd3e",
    "status": "published"
   },
   {
@@ -11963,6 +12064,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "svg",
     "css-only",
     "social",
@@ -11977,7 +12079,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-15.js",
-   "hash": "0a8e61c57b59e2a5",
+   "hash": "96d8658b520f0543",
    "status": "published"
   },
   {
@@ -12324,6 +12426,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "svg",
     "form",
@@ -12339,7 +12442,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-16.js",
-   "hash": "e6613cc3cbf1ce85",
+   "hash": "a869b4a8e212c018",
    "status": "published"
   },
   {
@@ -12374,6 +12477,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "interests",
     "chips",
@@ -12387,7 +12491,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-16.js",
-   "hash": "f22bc725aaf5a188",
+   "hash": "d5b88dc171e12487",
    "status": "published"
   },
   {
@@ -12436,7 +12540,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-16.js",
-   "hash": "186b5d6d7f0ab3b6",
+   "hash": "50e95958856f085c",
    "status": "published"
   },
   {
@@ -12633,7 +12737,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-16.js",
-   "hash": "eeb563c9f56ad6bd",
+   "hash": "164a565c6d51e894",
    "status": "published"
   },
   {
@@ -12808,7 +12912,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-16.js",
-   "hash": "6634a116105186de",
+   "hash": "a132b737c742ba07",
    "status": "published"
   },
   {
@@ -12918,6 +13022,7 @@
    "category": "consent",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only",
     "consent",
@@ -12932,7 +13037,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-16.js",
-   "hash": "7d957660063390d8",
+   "hash": "4e8d8e17e79d36fc",
    "status": "published"
   },
   {
@@ -13174,7 +13279,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-16.js",
-   "hash": "761bc68ae33ebfb9",
+   "hash": "1566c7cd50e43dbe",
    "status": "published"
   },
   {
@@ -13222,7 +13327,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-16.js",
-   "hash": "d26a20572a57cd3d",
+   "hash": "43c47de4afe5f57c",
    "status": "published"
   },
   {
@@ -13324,6 +13429,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "full-width",
     "social-proof",
@@ -13338,7 +13444,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-17.js",
-   "hash": "84553753607880be",
+   "hash": "f0b8a6a8b72eff4b",
    "status": "published"
   },
   {
@@ -13677,7 +13783,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-17.js",
-   "hash": "59e094f7aa8a3bf1",
+   "hash": "cf7d63f226b3578c",
    "status": "published"
   },
   {
@@ -13711,6 +13817,7 @@
    "category": "faq",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "full-width",
     "faq",
@@ -13725,7 +13832,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-17.js",
-   "hash": "54f1ad1493717827",
+   "hash": "b0b540c4dc57b9e5",
    "status": "published"
   },
   {
@@ -13926,6 +14033,7 @@
    "category": "compare",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form",
     "full-width",
@@ -13941,7 +14049,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-17.js",
-   "hash": "79d6525e02ff62d4",
+   "hash": "0f6f74be64d45f1e",
    "status": "published"
   },
   {
@@ -13966,7 +14074,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-17.js",
-   "hash": "726e22f63e3bc519",
+   "hash": "f3810436c78214fe",
    "status": "published"
   },
   {
@@ -14315,6 +14423,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "retro",
     "brutalist",
@@ -14328,7 +14437,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-18.js",
-   "hash": "55053b4368796ec8",
+   "hash": "9739192b60a90aaa",
    "status": "published"
   },
   {
@@ -14734,6 +14843,7 @@
    "category": "hover",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "direction",
     "fill",
@@ -14747,7 +14857,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-18.js",
-   "hash": "95f05725e4a10f62",
+   "hash": "be588a18cb1caace",
    "status": "published"
   },
   {
@@ -14783,6 +14893,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "nav",
     "list",
@@ -14796,7 +14907,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-18.js",
-   "hash": "7993b704fd09756f",
+   "hash": "e3765fdb661de887",
    "status": "published"
   },
   {
@@ -14806,6 +14917,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "image",
     "pixel",
@@ -14819,7 +14931,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-18.js",
-   "hash": "df7d083a35516b50",
+   "hash": "ce62de0cabd82582",
    "status": "published"
   },
   {
@@ -15211,6 +15323,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "full-width",
@@ -15226,7 +15339,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-18.js",
-   "hash": "38888e83741c7632",
+   "hash": "acc0fc86303f8a28",
    "status": "published"
   },
   {
@@ -15331,6 +15444,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form",
     "lead",
@@ -15345,7 +15459,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "01e738b8786cde6b",
+   "hash": "0e7750518a4288a0",
    "status": "published"
   },
   {
@@ -15355,6 +15469,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form",
     "feedback",
@@ -15369,7 +15484,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "c7755aa213ee7b98",
+   "hash": "0d059527ddfbdaa9",
    "status": "published"
   },
   {
@@ -15401,6 +15516,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "svg",
     "form",
@@ -15416,7 +15532,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "a8a0b62c80781cf3",
+   "hash": "73294f0f22901705",
    "status": "published"
   },
   {
@@ -15472,6 +15588,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "form",
     "css-only",
     "budget",
@@ -15486,7 +15603,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "6c0f2c639f471752",
+   "hash": "77e76c7b4770a96b",
    "status": "published"
   },
   {
@@ -15495,6 +15612,7 @@
    "category": "toggles",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "svg",
     "switch",
@@ -15509,7 +15627,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "a08162f571d18cb8",
+   "hash": "b52d4ba90019a810",
    "status": "published"
   },
   {
@@ -15518,6 +15636,7 @@
    "category": "toggles",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "svg",
     "sound",
@@ -15532,7 +15651,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "c79d0eca51eba6d5",
+   "hash": "42ae71a6638db443",
    "status": "published"
   },
   {
@@ -15541,6 +15660,7 @@
    "category": "toggles",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "add-ons",
     "upsell",
@@ -15554,7 +15674,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "f78c7c0ebc6f4b66",
+   "hash": "f8512571fbc7637e",
    "status": "published"
   },
   {
@@ -15563,6 +15683,7 @@
    "category": "toggles",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "rocker",
     "3d",
@@ -15576,7 +15697,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "b714f4cc79c2da1a",
+   "hash": "dfe34e550f6d08b9",
    "status": "published"
   },
   {
@@ -15721,7 +15842,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "8497afce3bc0ee8c",
+   "hash": "a2d7ee4a2cfa73ee",
    "status": "published"
   },
   {
@@ -15746,7 +15867,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "35f5838de42b6940",
+   "hash": "5c81d670b8c7d750",
    "status": "published"
   },
   {
@@ -15823,6 +15944,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "load more",
     "progress",
@@ -15836,7 +15958,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "b70b0ff7459f90e2",
+   "hash": "99533e3d1bad5370",
    "status": "published"
   },
   {
@@ -15846,6 +15968,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "shortcut",
     "kbd",
@@ -15859,7 +15982,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "f2576ee5490e42af",
+   "hash": "4427df0d6eca9b90",
    "status": "published"
   },
   {
@@ -15869,6 +15992,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "mention",
@@ -15883,7 +16007,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "94c8d119d9d5dd73",
+   "hash": "7d3bab61a2ce1a10",
    "status": "published"
   },
   {
@@ -15961,6 +16085,7 @@
    "category": "alerts",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "offline",
     "online",
@@ -15974,7 +16099,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "1b19b71d66154826",
+   "hash": "41ea947f3b0c2924",
    "status": "published"
   },
   {
@@ -16099,6 +16224,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "avatar group",
     "tooltip",
@@ -16112,7 +16238,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "98283559fec010a5",
+   "hash": "837025608f0685de",
    "status": "published"
   },
   {
@@ -16146,6 +16272,7 @@
    "category": "progress",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form",
     "battery",
@@ -16160,7 +16287,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "dc25497245604629",
+   "hash": "36ffaabaad3e74f5",
    "status": "published"
   },
   {
@@ -16328,7 +16455,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-20.js",
-   "hash": "c49e7f33c4ab93b3",
+   "hash": "dff6d4cc9deff11f",
    "status": "published"
   },
   {
@@ -16338,6 +16465,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form",
     "full-width",
@@ -16353,7 +16481,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-20.js",
-   "hash": "96ed8ed1da6bed7e",
+   "hash": "1d2cad808b4047a3",
    "status": "published"
   },
   {
@@ -16450,7 +16578,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-20.js",
-   "hash": "b203b237c17b64da",
+   "hash": "97559f8765d36b60",
    "status": "published"
   },
   {
@@ -16597,6 +16725,7 @@
    "category": "faq",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "faq",
     "expand all",
@@ -16610,7 +16739,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-20.js",
-   "hash": "fb2acfdff456b54c",
+   "hash": "7090ed93f2ff990d",
    "status": "published"
   },
   {
@@ -16742,6 +16871,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "full-width",
     "logos",
@@ -16756,7 +16886,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-20.js",
-   "hash": "68755a2a7178769f",
+   "hash": "9c52444a3b9a9fcc",
    "status": "published"
   },
   {
@@ -16782,7 +16912,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-20.js",
-   "hash": "927f026b087838a4",
+   "hash": "8c5b344dd07ee7ff",
    "status": "published"
   },
   {
@@ -16864,6 +16994,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "hiring",
@@ -16878,7 +17009,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-20.js",
-   "hash": "b93dec326d5e925e",
+   "hash": "0956a24547cd0a9d",
    "status": "published"
   },
   {
@@ -16911,6 +17042,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form",
     "newsletter",
@@ -16925,7 +17057,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-20.js",
-   "hash": "77e26da0caabacb5",
+   "hash": "22401d1f3806a6b5",
    "status": "published"
   },
   {
@@ -16979,6 +17111,7 @@
    "category": "compare",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "compare",
@@ -16993,7 +17126,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-20.js",
-   "hash": "99824de67d7b96c1",
+   "hash": "8c3e40464fd7d635",
    "status": "published"
   },
   {
@@ -17282,7 +17415,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-21.js",
-   "hash": "55d4fb905c6e3352",
+   "hash": "c86d5c9a76cd886a",
    "status": "published"
   },
   {
@@ -17374,7 +17507,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-21.js",
-   "hash": "42e832970db2dbc9",
+   "hash": "530f99b49f6d1b13",
    "status": "published"
   },
   {
@@ -17384,6 +17517,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "csat",
     "rating",
@@ -17397,7 +17531,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-21.js",
-   "hash": "43a9f5dcbf9b3a09",
+   "hash": "e486c961a5c7e36f",
    "status": "published"
   },
   {
@@ -17406,6 +17540,7 @@
    "category": "community",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "feedback",
     "upvote",
@@ -17419,7 +17554,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-21.js",
-   "hash": "2cad03e2659d9858",
+   "hash": "a9f8083d97e31b5b",
    "status": "published"
   },
   {
@@ -17538,6 +17673,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "profile",
@@ -17552,7 +17688,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-21.js",
-   "hash": "bf7297885452b093",
+   "hash": "abcf1e8e5258a4bf",
    "status": "published"
   },
   {
@@ -17575,7 +17711,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-21.js",
-   "hash": "b6f36acae0020ad6",
+   "hash": "b253eeb07c50d487",
    "status": "published"
   },
   {
@@ -17962,7 +18098,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-22.js",
-   "hash": "f1147b083c68bbd5",
+   "hash": "54749bf89ce7605c",
    "status": "published"
   },
   {
@@ -18328,6 +18464,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -18338,7 +18475,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "a5f51bfa7e856962",
+   "hash": "51a2e2632d05d049",
    "status": "published"
   },
   {
@@ -18348,6 +18485,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -18358,7 +18496,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "8da9057594fad9c8",
+   "hash": "2a94c2dc14f7b39c",
    "status": "published"
   },
   {
@@ -18368,6 +18506,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -18378,7 +18517,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "de3d06f395c59849",
+   "hash": "03cd9acca47c3f69",
    "status": "published"
   },
   {
@@ -18388,6 +18527,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -18398,7 +18538,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "dbb3d067ecfbafc7",
+   "hash": "1852fb9bf45747bf",
    "status": "published"
   },
   {
@@ -18407,6 +18547,7 @@
    "category": "timeline",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -18417,7 +18558,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "30601c3dfd3c76b4",
+   "hash": "12cc6b43f4e35b19",
    "status": "published"
   },
   {
@@ -18426,6 +18567,7 @@
    "category": "timeline",
    "tags": [
     "transition",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -18437,7 +18579,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "ca83a6b9c3ae6931",
+   "hash": "d5e5dd8863a06d18",
    "status": "published"
   },
   {
@@ -18465,6 +18607,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "svg",
     "css-only"
    ],
@@ -18476,7 +18619,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "61a3385c30cbd535",
+   "hash": "18879bd342880ece",
    "status": "published"
   },
   {
@@ -18486,6 +18629,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -18496,7 +18640,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "f188534bdd1dd451",
+   "hash": "b43cb01d713aa687",
    "status": "published"
   },
   {
@@ -18506,6 +18650,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -18516,7 +18661,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "e14a74518da838cb",
+   "hash": "8523c83f2949da6a",
    "status": "published"
   },
   {
@@ -18545,6 +18690,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -18556,7 +18702,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "28129d90d3037028",
+   "hash": "f2f49b8d6b658d1d",
    "status": "published"
   },
   {
@@ -18584,6 +18730,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -18594,7 +18741,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "b388509e0645b21c",
+   "hash": "4f76ad2cfe1b5d11",
    "status": "published"
   },
   {
@@ -18622,6 +18769,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -18632,7 +18780,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "62007786a53b52ea",
+   "hash": "f67001acc28975ea",
    "status": "published"
   },
   {
@@ -18844,6 +18992,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -18854,7 +19003,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "e7d36461e5acce59",
+   "hash": "55c26b095a5e145b",
    "status": "published"
   },
   {
@@ -18882,6 +19031,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -18892,7 +19042,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "165aa79a352bfdaa",
+   "hash": "8be7579562c59129",
    "status": "published"
   },
   {
@@ -18902,6 +19052,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -18913,7 +19064,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "c42a2bea9a0c516a",
+   "hash": "2bbfb3ed19e7699e",
    "status": "published"
   },
   {
@@ -18943,6 +19094,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -18954,7 +19106,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "b5dc5870ccfb3b60",
+   "hash": "39a668ac576740c6",
    "status": "published"
   },
   {
@@ -18964,6 +19116,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -18975,7 +19128,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "8ae08105115360d2",
+   "hash": "c55596192fcaff7e",
    "status": "published"
   },
   {
@@ -18985,6 +19138,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -18995,7 +19149,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "09fc2fc9e22ce914",
+   "hash": "d10f036747d01e95",
    "status": "published"
   },
   {
@@ -19004,6 +19158,7 @@
    "category": "tooltips",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -19014,7 +19169,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "ef5ffa85e1dfb4d0",
+   "hash": "63d976c9da712c98",
    "status": "published"
   },
   {
@@ -19024,6 +19179,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "scroll"
    ],
@@ -19035,7 +19191,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "442e64a76a655847",
+   "hash": "14ee5a961df98097",
    "status": "published"
   },
   {
@@ -19104,6 +19260,7 @@
    "category": "toggles",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -19115,7 +19272,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "41ae2aa9b7e82846",
+   "hash": "0116c5df2468abb1",
    "status": "published"
   },
   {
@@ -19124,6 +19281,7 @@
    "category": "toggles",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -19135,7 +19293,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "8993f22dbc8277bd",
+   "hash": "6324a61858bdd730",
    "status": "published"
   },
   {
@@ -19144,6 +19302,7 @@
    "category": "toggles",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -19155,7 +19314,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "14c2fbe3a5118728",
+   "hash": "86d79c203099b51a",
    "status": "published"
   },
   {
@@ -19164,6 +19323,7 @@
    "category": "faq",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -19174,7 +19334,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "c1fd8395b7888701",
+   "hash": "1e04e084e76e7474",
    "status": "published"
   },
   {
@@ -19184,6 +19344,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -19194,7 +19355,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "d725f3913b17aee1",
+   "hash": "d2e0863fa72e9a90",
    "status": "published"
   },
   {
@@ -19204,6 +19365,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -19214,7 +19376,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "3f09b2f34163dfb2",
+   "hash": "8e3c6c404bd0542a",
    "status": "published"
   },
   {
@@ -19278,6 +19440,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "scroll"
    ],
@@ -19289,7 +19452,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "b4d6b1682062040c",
+   "hash": "3fde25c3112d84ee",
    "status": "published"
   },
   {
@@ -19299,6 +19462,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -19310,7 +19474,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "4d74b38a04924cbc",
+   "hash": "ca3f0d3cef6d29c4",
    "status": "published"
   },
   {
@@ -19320,6 +19484,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -19331,7 +19496,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "9d36348002b9b06a",
+   "hash": "4a74642c8a424a5c",
    "status": "published"
   },
   {
@@ -19341,6 +19506,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -19351,7 +19517,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-25.js",
-   "hash": "12b7a4aedba48594",
+   "hash": "18dc94d27e3b0734",
    "status": "published"
   },
   {
@@ -19360,6 +19526,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -19371,7 +19538,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-25.js",
-   "hash": "08fb63a7dee2539c",
+   "hash": "397a86b0a51151dc",
    "status": "published"
   },
   {
@@ -19381,6 +19548,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -19392,7 +19560,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-25.js",
-   "hash": "274bfa1a0b3cfbad",
+   "hash": "0ed42db2afe09d57",
    "status": "published"
   },
   {
@@ -19401,6 +19569,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -19412,7 +19581,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-25.js",
-   "hash": "a4bd8494329a5d45",
+   "hash": "5a6c96523ba871c0",
    "status": "published"
   },
   {
@@ -19421,6 +19590,7 @@
    "category": "calendar",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -19432,7 +19602,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-25.js",
-   "hash": "8b91e46bf829ef49",
+   "hash": "9d1b45e544a727cb",
    "status": "published"
   },
   {
@@ -19442,6 +19612,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -19452,7 +19623,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-25.js",
-   "hash": "5d32ce1b48a1cab6",
+   "hash": "0a025733770212a7",
    "status": "published"
   },
   {
@@ -19480,6 +19651,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -19490,7 +19662,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-25.js",
-   "hash": "792fdc029a2c5bd7",
+   "hash": "beacfd928f044828",
    "status": "published"
   },
   {
@@ -19518,6 +19690,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -19529,7 +19702,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-25.js",
-   "hash": "50bc8c74d6e1c8bd",
+   "hash": "3ff0a0870330366f",
    "status": "published"
   },
   {
@@ -19539,6 +19712,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -19549,7 +19723,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-25.js",
-   "hash": "60d70dd00db99414",
+   "hash": "fa52fd7b5615ff3e",
    "status": "published"
   },
   {
@@ -19577,6 +19751,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "svg",
     "css-only"
    ],
@@ -19588,7 +19763,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-25.js",
-   "hash": "794a70383016fe00",
+   "hash": "aa8681e9b7c9b65a",
    "status": "published"
   },
   {
@@ -19598,6 +19773,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -19608,7 +19784,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-25.js",
-   "hash": "90ee43923d3ee4aa",
+   "hash": "92c8b2e349e693f2",
    "status": "published"
   },
   {
@@ -19630,7 +19806,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "3d5f954517bdd0da",
+   "hash": "3946ca72da1b258b",
    "status": "published"
   },
   {
@@ -19640,6 +19816,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -19650,7 +19827,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "0b6734ad10f6e900",
+   "hash": "e2a6d1d8f9d2bc78",
    "status": "published"
   },
   {
@@ -19671,7 +19848,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "f08e5697ed601c8f",
+   "hash": "a2ee23dff5cb7293",
    "status": "published"
   },
   {
@@ -19681,6 +19858,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -19692,7 +19870,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "71a0575c2df31de6",
+   "hash": "649f276afb19ef03",
    "status": "published"
   },
   {
@@ -19759,6 +19937,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -19769,7 +19948,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "732508c4fb98c729",
+   "hash": "c19ffe67d30793e3",
    "status": "published"
   },
   {
@@ -19779,6 +19958,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -19790,7 +19970,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "dd8336fbdeca1b9f",
+   "hash": "a9d3ec27ede10936",
    "status": "published"
   },
   {
@@ -19800,6 +19980,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -19810,7 +19991,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "b8c1d34f712e56f3",
+   "hash": "626ca4c0a94d7283",
    "status": "published"
   },
   {
@@ -19820,6 +20001,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -19830,7 +20012,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "3ada2fb93ddf5c89",
+   "hash": "c5c489957ef78687",
    "status": "published"
   },
   {
@@ -19877,6 +20059,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -19888,7 +20071,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "311230b1b2328248",
+   "hash": "4de8614931a5dd31",
    "status": "published"
   },
   {
@@ -19898,6 +20081,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -19908,7 +20092,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "0e50f1002400f299",
+   "hash": "d0e2b4c3907ff7e8",
    "status": "published"
   },
   {
@@ -19929,7 +20113,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "4a5c929538a87e7d",
+   "hash": "6b07ecc87a64e124",
    "status": "published"
   },
   {
@@ -19939,6 +20123,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -19949,7 +20134,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "b4343b4e1a764a37",
+   "hash": "e6e0fc5b25de5750",
    "status": "published"
   },
   {
@@ -20051,6 +20236,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -20061,7 +20247,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-27.js",
-   "hash": "a1626330a710b862",
+   "hash": "13b75a3bac8911e1",
    "status": "published"
   },
   {
@@ -20071,6 +20257,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -20081,7 +20268,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-27.js",
-   "hash": "5288a86217595d0a",
+   "hash": "f6d6f401dba0a68a",
    "status": "published"
   },
   {
@@ -20164,6 +20351,7 @@
    "category": "stats",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -20174,7 +20362,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-27.js",
-   "hash": "36cde2fcdf878a8d",
+   "hash": "ff0195e5e4ea844e",
    "status": "published"
   },
   {
@@ -20183,6 +20371,7 @@
    "category": "charts",
    "tags": [
     "transition",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -20194,7 +20383,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-27.js",
-   "hash": "d982c528d4ebd3bd",
+   "hash": "2f18bffcaf791292",
    "status": "published"
   },
   {
@@ -20203,6 +20392,7 @@
    "category": "charts",
    "tags": [
     "transition",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -20214,7 +20404,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-27.js",
-   "hash": "6283a28799bccf97",
+   "hash": "b18219105c1b0844",
    "status": "published"
   },
   {
@@ -20223,6 +20413,7 @@
    "category": "charts",
    "tags": [
     "transition",
+    "responsive-tuned",
     "svg",
     "css-only"
    ],
@@ -20234,7 +20425,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-27.js",
-   "hash": "20311b8cfba1b069",
+   "hash": "02be7661ef406676",
    "status": "published"
   },
   {
@@ -20317,6 +20508,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -20327,7 +20519,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-27.js",
-   "hash": "e93d443e637bb2e6",
+   "hash": "941a20c8337867f3",
    "status": "published"
   },
   {
@@ -20337,6 +20529,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -20347,7 +20540,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-27.js",
-   "hash": "79c1073e9681b0a9",
+   "hash": "a060749509574783",
    "status": "published"
   },
   {
@@ -20357,6 +20550,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -20367,7 +20561,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-27.js",
-   "hash": "9cf23a8233faae8c",
+   "hash": "8687c3d2d34ad26e",
    "status": "published"
   },
   {
@@ -20437,6 +20631,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -20447,7 +20642,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-27.js",
-   "hash": "735a2282134ab347",
+   "hash": "957ac6912e2e75b0",
    "status": "published"
   },
   {
@@ -20677,6 +20872,7 @@
    "category": "pagination",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -20687,7 +20883,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-28.js",
-   "hash": "07c8eefab59eb54e",
+   "hash": "70e35acd355ca3a5",
    "status": "published"
   },
   {
@@ -20697,6 +20893,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -20707,7 +20904,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-28.js",
-   "hash": "a3772c267a5162eb",
+   "hash": "69a0d4c60c66118d",
    "status": "published"
   },
   {
@@ -20716,6 +20913,7 @@
    "category": "tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -20726,7 +20924,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-28.js",
-   "hash": "06853f6891717c01",
+   "hash": "d40413b7b98f985e",
    "status": "published"
   },
   {
@@ -20736,6 +20934,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -20746,7 +20945,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-28.js",
-   "hash": "68a7432a634f12dd",
+   "hash": "4dcdb203884028c2",
    "status": "published"
   },
   {
@@ -20829,6 +21028,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -20839,7 +21039,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-28.js",
-   "hash": "0ae5d9c2f8bde2bc",
+   "hash": "8ecd19fd8d2a7b8a",
    "status": "published"
   },
   {
@@ -20866,6 +21066,7 @@
    "category": "cards",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -20876,7 +21077,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-28.js",
-   "hash": "a105645727f302ca",
+   "hash": "9819cbab7d698cf9",
    "status": "published"
   },
   {
@@ -20885,6 +21086,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -20896,7 +21098,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-28.js",
-   "hash": "6f4e3260c261b4ae",
+   "hash": "efec1c0455daf0ff",
    "status": "published"
   },
   {
@@ -20905,6 +21107,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -20916,7 +21119,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-28.js",
-   "hash": "869d276ac6b4e3d6",
+   "hash": "51cece957305a4a1",
    "status": "published"
   },
   {
@@ -20962,6 +21165,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -20972,7 +21176,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-29.js",
-   "hash": "b95090361cf516cd",
+   "hash": "9a05a1370b085cf2",
    "status": "published"
   },
   {
@@ -21021,6 +21225,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -21032,7 +21237,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-29.js",
-   "hash": "52e81123307a3241",
+   "hash": "b236ee8f0a79d125",
    "status": "published"
   },
   {
@@ -21042,6 +21247,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21052,7 +21258,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-29.js",
-   "hash": "fcae344bbf3eb0c2",
+   "hash": "70731fd208f8042f",
    "status": "published"
   },
   {
@@ -21062,6 +21268,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21072,7 +21279,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-29.js",
-   "hash": "dde285fdf0e7a0d8",
+   "hash": "0f3f4140f2c058f5",
    "status": "published"
   },
   {
@@ -21082,6 +21289,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21092,7 +21300,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-29.js",
-   "hash": "b1263790ebadf39e",
+   "hash": "e7a234c750d9a495",
    "status": "published"
   },
   {
@@ -21102,6 +21310,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21112,7 +21321,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-29.js",
-   "hash": "b4bd49c66ba8174d",
+   "hash": "b2ab11dad9137e71",
    "status": "published"
   },
   {
@@ -21175,6 +21384,7 @@
    "category": "toggles",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -21186,7 +21396,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-29.js",
-   "hash": "25be6ae8145300d8",
+   "hash": "d323c46cf98b4002",
    "status": "published"
   },
   {
@@ -21196,6 +21406,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21206,7 +21417,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-29.js",
-   "hash": "a9947fda0046b5f6",
+   "hash": "15e758865df70261",
    "status": "published"
   },
   {
@@ -21289,6 +21500,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21299,7 +21511,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-29.js",
-   "hash": "074386af575e6bae",
+   "hash": "819e18874d70451e",
    "status": "published"
   },
   {
@@ -21308,6 +21520,7 @@
    "category": "pricing",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -21319,7 +21532,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-29.js",
-   "hash": "eb1e9460a9c4ea58",
+   "hash": "c7029f89d930cfd7",
    "status": "published"
   },
   {
@@ -21329,6 +21542,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21339,7 +21553,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-30.js",
-   "hash": "bc30fe3f1ac177bc",
+   "hash": "303afbbc1080da82",
    "status": "published"
   },
   {
@@ -21367,6 +21581,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21377,7 +21592,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-30.js",
-   "hash": "a8b9cd6c0da0f475",
+   "hash": "55de4d05fd19af5c",
    "status": "published"
   },
   {
@@ -21405,6 +21620,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21415,7 +21631,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-30.js",
-   "hash": "247b2b8a53936fea",
+   "hash": "5664c5979505a336",
    "status": "published"
   },
   {
@@ -21443,6 +21659,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21453,7 +21670,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-30.js",
-   "hash": "8bec55ad0906ddba",
+   "hash": "ef11b4c1b4755bf0",
    "status": "published"
   },
   {
@@ -21582,6 +21799,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21592,7 +21810,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-30.js",
-   "hash": "2ed62089b292e343",
+   "hash": "bcce4cdb6b1db13a",
    "status": "published"
   },
   {
@@ -21602,6 +21820,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21612,7 +21831,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-30.js",
-   "hash": "5383a2459f553b7e",
+   "hash": "6e68baee3ab11226",
    "status": "published"
   },
   {
@@ -21767,6 +21986,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21777,7 +21997,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-31.js",
-   "hash": "7a25e5ff24432488",
+   "hash": "c75d119f9e8ea0a6",
    "status": "published"
   },
   {
@@ -21805,6 +22025,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21815,7 +22036,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-31.js",
-   "hash": "191ead2ec055e16f",
+   "hash": "f4c679dc34114090",
    "status": "published"
   },
   {
@@ -21843,6 +22064,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21853,7 +22075,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-32.js",
-   "hash": "d87f311b51df2ea2",
+   "hash": "072037a93a717044",
    "status": "published"
   },
   {
@@ -21863,6 +22085,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21873,7 +22096,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-32.js",
-   "hash": "442f9a724048048c",
+   "hash": "687e373af91d0a72",
    "status": "published"
   },
   {
@@ -21937,6 +22160,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21947,7 +22171,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-32.js",
-   "hash": "39c54d29e4b8f7c1",
+   "hash": "5632921261717cae",
    "status": "published"
   },
   {
@@ -21975,6 +22199,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -21985,7 +22210,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-32.js",
-   "hash": "f11ff4fbd6b2b923",
+   "hash": "0a34d18eb10e9706",
    "status": "published"
   },
   {
@@ -22159,6 +22384,7 @@
    "category": "layouts",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -22169,7 +22395,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-33.js",
-   "hash": "2374af55b33353d2",
+   "hash": "0067a92ef416a02b",
    "status": "published"
   },
   {
@@ -22269,6 +22495,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -22279,7 +22506,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-33.js",
-   "hash": "c1849be8ae00ecb9",
+   "hash": "d4fa935eebe8e4c4",
    "status": "published"
   },
   {
@@ -22307,6 +22534,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "glass",
     "css-only"
    ],
@@ -22318,7 +22546,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-33.js",
-   "hash": "239081d1c88db714",
+   "hash": "ee2f59b97ceadd13",
    "status": "published"
   },
   {
@@ -22348,6 +22576,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -22358,7 +22587,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-33.js",
-   "hash": "79844994980534a0",
+   "hash": "66911d3c24048a6c",
    "status": "published"
   },
   {
@@ -22386,6 +22615,7 @@
    "category": "backgrounds",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -22396,7 +22626,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-33.js",
-   "hash": "63907f6a13f30687",
+   "hash": "524113e547a19f5e",
    "status": "published"
   },
   {
@@ -22498,6 +22728,7 @@
    "category": "navigation",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -22508,7 +22739,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-34.js",
-   "hash": "34298bd63e91fd14",
+   "hash": "a4c8c2faa3318063",
    "status": "published"
   },
   {
@@ -22518,6 +22749,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -22528,7 +22760,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-34.js",
-   "hash": "cc9674d394862836",
+   "hash": "db9d437490a5a91e",
    "status": "published"
   },
   {
@@ -22537,6 +22769,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -22548,7 +22781,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-34.js",
-   "hash": "cae7f584b4997e49",
+   "hash": "91878c7be4800b4b",
    "status": "published"
   },
   {
@@ -22576,6 +22809,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -22586,7 +22820,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-34.js",
-   "hash": "9b090fbc40f990a0",
+   "hash": "81ea4e4d339dc866",
    "status": "published"
   },
   {
@@ -22703,6 +22937,7 @@
    "category": "scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -22713,7 +22948,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-34.js",
-   "hash": "a99abed19bca5bbd",
+   "hash": "90709f6ca569e57d",
    "status": "published"
   },
   {
@@ -22777,6 +23012,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -22787,7 +23023,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-35.js",
-   "hash": "df6d4731390e7c5e",
+   "hash": "a9923596b32cb812",
    "status": "published"
   },
   {
@@ -22832,6 +23068,7 @@
    "category": "hover",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -22842,7 +23079,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-35.js",
-   "hash": "cc7e32462bad5826",
+   "hash": "c8b3b35cac7d16c8",
    "status": "published"
   },
   {
@@ -22852,6 +23089,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -22863,7 +23101,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-35.js",
-   "hash": "7a5e6ac539eda19f",
+   "hash": "f3f79bc3b756cdd4",
    "status": "published"
   },
   {
@@ -22912,6 +23150,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -22922,7 +23161,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-35.js",
-   "hash": "a5957902bc9d0343",
+   "hash": "d351ff0793b0c957",
    "status": "published"
   },
   {
@@ -23110,6 +23349,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "glass",
     "svg",
@@ -23123,7 +23363,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-36.js",
-   "hash": "b9b693740bea6b5b",
+   "hash": "cd4cc022155bcb8e",
    "status": "published"
   },
   {
@@ -23241,7 +23481,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-36.js",
-   "hash": "b7b7cfca0025b249",
+   "hash": "fcc368ab246d5a74",
    "status": "published"
   },
   {
@@ -23465,6 +23705,7 @@
    "category": "onboarding",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -23476,7 +23717,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-36.js",
-   "hash": "68d17eda5af8a1b7",
+   "hash": "6958226473df9b68",
    "status": "published"
   },
   {
@@ -23544,6 +23785,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -23554,7 +23796,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-36.js",
-   "hash": "5229b2a001b6ee9a",
+   "hash": "a33e462637d0c14f",
    "status": "published"
   },
   {
@@ -23564,6 +23806,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "svg",
     "css-only"
    ],
@@ -23575,7 +23818,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-36.js",
-   "hash": "3ee0fc5757bce0cc",
+   "hash": "3bb1c2e57348a53c",
    "status": "published"
   },
   {
@@ -23716,6 +23959,7 @@
    "category": "progress",
    "tags": [
     "transition",
+    "responsive-tuned",
     "svg",
     "css-only"
    ],
@@ -23727,7 +23971,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-36.js",
-   "hash": "3eb7397e307d8c54",
+   "hash": "a54c586d6b26068c",
    "status": "published"
   }
  ],
@@ -24751,6 +24995,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -24768,7 +25013,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "cb38c86720f6b7e3"
+   "hash": "e988ad000511df3e"
   },
   {
    "key": "component:gradient-border-button",
@@ -24782,6 +25027,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -24800,7 +25046,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "2afeab1b704fadc2"
+   "hash": "548a45cf7ac60b9b"
   },
   {
    "key": "component:ripple-click-button",
@@ -24878,6 +25124,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -24895,7 +25142,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "cff832d02fe94cad"
+   "hash": "49083431fae604d0"
   },
   {
    "key": "component:3d-press-button",
@@ -24908,6 +25155,7 @@
    "href": "#component/3d-press-button",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -24925,7 +25173,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "0831c7a8b6a86e55"
+   "hash": "b1b35b09fe9bead2"
   },
   {
    "key": "component:radar-ring-button",
@@ -25067,6 +25315,7 @@
    "href": "#component/3d-tilt-image",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -25085,7 +25334,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "da6cf856c4bb4da5"
+   "hash": "ee5aa15d77fb5bf0"
   },
   {
    "key": "component:clip-reveal-on-scroll",
@@ -25225,6 +25474,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -25243,7 +25493,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "14e7fcada09a1ae2"
+   "hash": "20551970e0e8486b"
   },
   {
    "key": "component:before-after-slider",
@@ -25288,6 +25538,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -25306,7 +25557,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9490efd247eb86a0"
+   "hash": "eb803ae49e66f3b9"
   },
   {
    "key": "component:caption-slide-up-overlay",
@@ -25320,6 +25571,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "image",
     "css-only"
@@ -25339,7 +25591,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "70e09a39fa002d11"
+   "hash": "8bd89a43979fcc6d"
   },
   {
    "key": "component:ken-burns-pan",
@@ -25577,6 +25829,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -25596,7 +25849,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a61b01a692fd1936"
+   "hash": "2153bc75f61fd969"
   },
   {
    "key": "component:neon-flicker-text",
@@ -25964,6 +26217,7 @@
    "href": "#component/back-to-top-button",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -25985,7 +26239,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "7b843552f9a2a86f"
+   "hash": "dd2b01710747b33c"
   },
   {
    "key": "component:parallax-layer",
@@ -26032,6 +26286,7 @@
    "href": "#component/hide-on-scroll-header",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "glass",
@@ -26054,7 +26309,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d1b8aa36ab525d5f"
+   "hash": "76679095a2aa7d49"
   },
   {
    "key": "component:count-up-when-visible",
@@ -26228,6 +26483,7 @@
    "href": "#component/faq-accordion",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -26247,7 +26503,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "cd3ea7923326f615"
+   "hash": "79725702a06bb5a9"
   },
   {
    "key": "component:logo-marquee-strip",
@@ -26392,6 +26648,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -26408,7 +26665,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "801da0f377072fd7"
+   "hash": "1eede528fb7e4fe7"
   },
   {
    "key": "component:highlighted-pricing-card",
@@ -26508,6 +26765,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -26525,7 +26783,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "fbfae2651ee62355"
+   "hash": "7c1584814e0c3798"
   },
   {
    "key": "component:spotlight-hover-card",
@@ -26539,6 +26797,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -26557,7 +26816,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f2a49297af85a8e7"
+   "hash": "00b39b56bb027b57"
   },
   {
    "key": "component:animated-border-card",
@@ -26721,6 +26980,7 @@
    "href": "#component/floating-label-input",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -26739,7 +26999,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "80dc572e540155bb"
+   "hash": "62c64de0a1cf24f9"
   },
   {
    "key": "component:glow-focus-input",
@@ -26752,6 +27012,7 @@
    "href": "#component/glow-focus-input",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -26769,7 +27030,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "718760b41b7e2d28"
+   "hash": "23bbd91393de6c1a"
   },
   {
    "key": "component:custom-checkbox",
@@ -26782,6 +27043,7 @@
    "href": "#component/custom-checkbox",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -26800,7 +27062,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "5d1f8dbae051798d"
+   "hash": "44cee12c1ebc927f"
   },
   {
    "key": "component:toggle-switch",
@@ -26813,6 +27075,7 @@
    "href": "#component/toggle-switch",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -26831,7 +27094,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "97f77398a46380be"
+   "hash": "7a6308cd9f92bf96"
   },
   {
    "key": "component:pill-radio-selector",
@@ -26844,6 +27107,7 @@
    "href": "#component/pill-radio-selector",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -26862,7 +27126,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f00f1c3bc1f904e7"
+   "hash": "d047d09bb5328d79"
   },
   {
    "key": "component:submit-with-success-state",
@@ -27366,6 +27630,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -27384,7 +27649,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1cd3e066412acb73"
+   "hash": "af56b0b7af004a95"
   },
   {
    "key": "component:center-out-underline",
@@ -27398,6 +27663,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -27416,7 +27682,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9f527aeed35143c5"
+   "hash": "e3c85570e5c99024"
   },
   {
    "key": "component:border-draw",
@@ -27430,6 +27696,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -27448,7 +27715,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ae50f4e5dd8d1e04"
+   "hash": "287c999886d4046e"
   },
   {
    "key": "component:icon-spin",
@@ -27462,6 +27729,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -27480,7 +27748,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ec5dff9fdedd0f7f"
+   "hash": "fdf8cb9eca91096d"
   },
   {
    "key": "component:fill-from-bottom",
@@ -27494,6 +27762,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -27513,7 +27782,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1fb665709f758412"
+   "hash": "65035993771af1d0"
   },
   {
    "key": "component:text-swap-slide",
@@ -27527,6 +27796,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -27545,7 +27815,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "c63723dd5e108694"
+   "hash": "fb913cf328d9c12c"
   },
   {
    "key": "component:focus-dim-siblings",
@@ -27559,6 +27829,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -27577,7 +27848,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e4dbaf2160b1b61a"
+   "hash": "577622c62900df8e"
   },
   {
    "key": "component:hover-tooltip",
@@ -27591,6 +27862,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -27609,7 +27881,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "426f020d849e20ff"
+   "hash": "786171232cf2ec0b"
   },
   {
    "key": "component:image-tint-overlay",
@@ -27623,6 +27895,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -27642,7 +27915,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "16b83666b5bf3ff8"
+   "hash": "ee4999b63b1dde98"
   },
   {
    "key": "component:sticky-blur-navbar",
@@ -27687,6 +27960,7 @@
    "href": "#component/mobile-hamburger-menu",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -27706,7 +27980,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4ce4f3296ffa0c27"
+   "hash": "c35cef085c8ebfd4"
   },
   {
    "key": "component:sliding-underline-nav",
@@ -27720,6 +27994,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -27737,7 +28012,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "25402b4f086b52f9"
+   "hash": "1181749c10e92488"
   },
   {
    "key": "component:pill-navigation",
@@ -27751,6 +28026,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -27768,7 +28044,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "57d680895542575c"
+   "hash": "3be4c4ef373cd6f7"
   },
   {
    "key": "component:dismissible-announcement-bar",
@@ -27874,6 +28150,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -27893,7 +28170,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "93ce9dbf88aa439d"
+   "hash": "01c675ab83cbfeca"
   },
   {
    "key": "component:content-tabs",
@@ -28100,6 +28377,7 @@
    "href": "#component/mobile-bottom-sheet",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -28119,7 +28397,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "990592e8fad3b170"
+   "hash": "e8d940ec3a7d731a"
   },
   {
    "key": "component:image-lightbox",
@@ -28656,6 +28934,7 @@
    "href": "#component/multi-step-form",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -28674,7 +28953,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "023c089f42ba82a9"
+   "hash": "6a10bf62140d1aca"
   },
   {
    "key": "component:recent-activity-popup",
@@ -28934,6 +29213,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -28951,7 +29231,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b943fe289264ee54"
+   "hash": "9d2bfcbc7c587b33"
   },
   {
    "key": "component:pulsing-play-button",
@@ -28997,6 +29277,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -29015,7 +29296,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d4c5a95fecc7367e"
+   "hash": "f703ec646dcc3ad5"
   },
   {
    "key": "component:responsive-16-9-embed",
@@ -29151,6 +29432,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -29168,7 +29450,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "73499049fbadef85"
+   "hash": "70251d74a417df48"
   },
   {
    "key": "component:delayed-cta-reveal",
@@ -29342,6 +29624,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "svg",
     "css-only"
    ],
@@ -29361,7 +29644,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "5c73e04e57821fae"
+   "hash": "1861b613f3b18c49"
   },
   {
    "key": "component:income-disclaimer-footer",
@@ -29406,6 +29689,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -29426,7 +29710,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d807ce8b6404aea3"
+   "hash": "3e9b9594e36056e7"
   },
   {
    "key": "component:final-cta-footer-band",
@@ -30676,6 +30960,7 @@
    "href": "#component/neumorphic-button",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -30693,7 +30978,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d267c131734c3dfe"
+   "hash": "cf9d5496f5b1b249"
   },
   {
    "key": "component:neumorphic-card",
@@ -30735,6 +31020,7 @@
    "href": "#component/neumorphic-toggle",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -30753,7 +31039,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3b69ac67012a08ed"
+   "hash": "94b84376fe10326e"
   },
   {
    "key": "component:glass-login-panel",
@@ -30830,6 +31116,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "glass",
     "css-only"
@@ -30849,7 +31136,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "aa2b825a4c6209a1"
+   "hash": "5209a55b1b03b631"
   },
   {
    "key": "component:three-tier-pricing-table",
@@ -31048,6 +31335,7 @@
    "href": "#component/horizontal-plan-picker",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -31067,7 +31355,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ba9dd6e2521e8efc"
+   "hash": "c1b188e9de65fa22"
   },
   {
    "key": "component:icon-feature-grid",
@@ -31081,6 +31369,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -31099,7 +31388,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "35197fb9d9c121fd"
+   "hash": "d84becc246bd5f5e"
   },
   {
    "key": "component:bento-grid",
@@ -31273,6 +31562,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -31291,7 +31581,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e54efe82a492aeec"
+   "hash": "26592a8c7993b9be"
   },
   {
    "key": "component:feature-tabs-with-preview",
@@ -31324,7 +31614,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b84545bcf69e26e9"
+   "hash": "8568d43265b1845e"
   },
   {
    "key": "component:fading-quote-carousel",
@@ -31431,6 +31721,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "image",
     "css-only",
@@ -31452,7 +31743,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "86f20fa82037a869"
+   "hash": "fc84b87ad4f06346"
   },
   {
    "key": "component:video-testimonial-card",
@@ -31466,6 +31757,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -31485,7 +31777,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "8217314960efa306"
+   "hash": "43307c97090f36f1"
   },
   {
    "key": "component:infinite-testimonial-marquee",
@@ -31564,6 +31856,7 @@
    "href": "#component/plus-icon-faq",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -31581,7 +31874,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "07f7794ea14ebd76"
+   "hash": "4fb86f15796324bc"
   },
   {
    "key": "component:single-open-accordion",
@@ -31594,6 +31887,7 @@
    "href": "#component/single-open-accordion",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -31612,7 +31906,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ed7de80dc624d65a"
+   "hash": "023e3e376400ee82"
   },
   {
    "key": "component:two-column-faq-section",
@@ -31688,6 +31982,7 @@
    "href": "#component/numbered-accordion",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -31706,7 +32001,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "37bca6ef9b68290e"
+   "hash": "fa7c4a8d28424bdb"
   },
   {
    "key": "component:glass-faq-cards",
@@ -31752,6 +32047,7 @@
    "href": "#component/underline-tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -31769,7 +32065,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "77519c0129bc12c9"
+   "hash": "83cfc27f73d6f032"
   },
   {
    "key": "component:pill-segmented-tabs",
@@ -31782,6 +32078,7 @@
    "href": "#component/pill-segmented-tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -31799,7 +32096,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f8471749384e947f"
+   "hash": "f627b2f24a1dafb8"
   },
   {
    "key": "component:vertical-tabs",
@@ -31842,6 +32139,7 @@
    "href": "#component/image-carousel",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "image"
@@ -31861,7 +32159,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b935f11a698bfc64"
+   "hash": "edeb1fbb138fdc9c"
   },
   {
    "key": "component:card-carousel-multi-item",
@@ -31939,6 +32237,7 @@
    "href": "#component/3d-coverflow-carousel",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -31957,7 +32256,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d816c1dd7a400e06"
+   "hash": "b233dd8df3f97ace"
   },
   {
    "key": "component:css-tooltip",
@@ -31971,6 +32270,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -31987,7 +32287,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "93c137963b5d9499"
+   "hash": "5f6fbacac5ad6e3a"
   },
   {
    "key": "component:four-direction-tooltips",
@@ -32001,6 +32301,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -32018,7 +32319,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ab096940f74b7315"
+   "hash": "29494c2d2fbd54c4"
   },
   {
    "key": "component:info-icon-popover",
@@ -32061,6 +32362,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -32079,7 +32381,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "add7aad2249946ef"
+   "hash": "80f0c70c53c050cf"
   },
   {
    "key": "component:animated-bounce-tooltip",
@@ -32093,6 +32395,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -32110,7 +32413,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "cd1d9b7ae3ecf6f6"
+   "hash": "62cc6a5130c4364c"
   },
   {
    "key": "component:alert-banners-set",
@@ -32397,6 +32700,7 @@
    "href": "#component/selectable-choice-chips",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -32415,7 +32719,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d613814e6d21123b"
+   "hash": "55b3825015f04d7f"
   },
   {
    "key": "component:ribbon-corner-badge",
@@ -32552,6 +32856,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -32570,7 +32875,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "6ad564324d8b8391"
+   "hash": "50630f35216952a6"
   },
   {
    "key": "component:avatar-with-status-dot",
@@ -32675,6 +32980,7 @@
    "href": "#component/profile-card",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "image"
@@ -32694,7 +33000,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "dbc2a5f27145be64"
+   "hash": "a565952f6af23d8a"
   },
   {
    "key": "component:user-menu-dropdown",
@@ -32708,6 +33014,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -32726,7 +33033,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4c369bf8d0fb050e"
+   "hash": "ef594b4cb34eaeb0"
   },
   {
    "key": "component:smooth-follower-cursor",
@@ -32807,6 +33114,7 @@
    "href": "#component/magnetic-buttons",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -32825,7 +33133,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3ce50220d3969838"
+   "hash": "684b06ac72307c78"
   },
   {
    "key": "component:spotlight-reveal-cursor",
@@ -32872,6 +33180,7 @@
    "href": "#component/cursor-label-bubble",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -32891,7 +33200,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "5d88c2ce182704b6"
+   "hash": "cd4a4e0f9e57c2f5"
   },
   {
    "key": "component:click-ripple-burst",
@@ -32938,6 +33247,7 @@
    "href": "#component/tilt-on-mouse-card",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -32957,7 +33267,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "990ef38cdc5d5a2f"
+   "hash": "ce451323fd642c73"
   },
   {
    "key": "component:dark-light-mode-toggle",
@@ -32970,6 +33280,7 @@
    "href": "#component/dark-light-mode-toggle",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -32987,7 +33298,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a6bed209e2e35cf9"
+   "hash": "90d478043b568c4e"
   },
   {
    "key": "component:ios-style-switch",
@@ -33000,6 +33311,7 @@
    "href": "#component/ios-style-switch",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -33018,7 +33330,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d91710a75c6e78e7"
+   "hash": "6b533d9290e2cb25"
   },
   {
    "key": "component:labeled-on-off-switch",
@@ -33031,6 +33343,7 @@
    "href": "#component/labeled-on-off-switch",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -33049,7 +33362,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ae7471439170bd72"
+   "hash": "776f8ce742816c25"
   },
   {
    "key": "component:settings-toggle-list",
@@ -33094,6 +33407,7 @@
    "href": "#component/animated-checkbox",
    "tags": [
     "transition",
+    "responsive-tuned",
     "svg",
     "form",
     "css-only"
@@ -33113,7 +33427,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d7702e0173ee44f7"
+   "hash": "ae0bedbc56bec0d6"
   },
   {
    "key": "component:radio-button-cards",
@@ -33126,6 +33440,7 @@
    "href": "#component/radio-button-cards",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -33144,7 +33459,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "51f1f7e751b78c7a"
+   "hash": "b2f0854779b879dd"
   },
   {
    "key": "component:like-heart-toggle",
@@ -33316,6 +33631,7 @@
    "href": "#component/odometer-rolling-digits",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -33333,7 +33649,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "066bbed3244723e7"
+   "hash": "6af6f7fa1bee2950"
   },
   {
    "key": "component:progress-goal-tracker",
@@ -33654,6 +33970,7 @@
    "href": "#component/dots-pagination",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -33671,7 +33988,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d874ba46a0253f63"
+   "hash": "dc8c07af9c51d64c"
   },
   {
    "key": "component:load-more-button",
@@ -33716,6 +34033,7 @@
    "href": "#component/expanding-search-bar",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -33734,7 +34052,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d980a3e9aa671447"
+   "hash": "1cc5096d2ec4291e"
   },
   {
    "key": "component:command-palette",
@@ -33780,6 +34098,7 @@
    "href": "#component/live-filter-grid",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -33797,7 +34116,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9dee92d7872c3291"
+   "hash": "c4cddff2a25ac06f"
   },
   {
    "key": "component:search-with-suggestions",
@@ -34627,7 +34946,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "72cda951fc95ff18"
+   "hash": "4be2589f4405cb4d"
   },
   {
    "key": "component:collapsible-sidebar-layout",
@@ -34641,6 +34960,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -34660,7 +34980,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "109137fb9d5c6042"
+   "hash": "d014eb71f0db8b83"
   },
   {
    "key": "component:bottom-mobile-tab-bar",
@@ -34673,6 +34993,7 @@
    "href": "#component/bottom-mobile-tab-bar",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -34690,7 +35011,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "056474a70b536de8"
+   "hash": "0ce9eaa99cb8c924"
   },
   {
    "key": "component:glass-button",
@@ -34704,6 +35025,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "glass",
     "css-only"
@@ -34723,7 +35045,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "7491a2de99b625d6"
+   "hash": "0135eee72d787c83"
   },
   {
    "key": "component:animated-gradient-border-button",
@@ -34866,6 +35188,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -34884,7 +35207,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a16be86c897c8a49"
+   "hash": "6eeb72924af22af9"
   },
   {
    "key": "component:image-zoom-with-caption-slide",
@@ -34898,6 +35221,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "image",
     "css-only"
@@ -34918,7 +35242,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1c9fd8d66034cdc2"
+   "hash": "ceccdaf0da00cc1a"
   },
   {
    "key": "component:border-draw-on-hover",
@@ -34932,6 +35256,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -34951,7 +35276,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f31eda475ac6c3e2"
+   "hash": "6c3ef182e0ab7f6b"
   },
   {
    "key": "component:flip-card-3d",
@@ -34965,6 +35290,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -34982,7 +35308,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d067373b17d78a23"
+   "hash": "2c705d2b2e78cb04"
   },
   {
    "key": "component:glow-border-product-card",
@@ -35031,6 +35357,7 @@
    "href": "#component/slide-in-side-drawer",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -35048,7 +35375,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "5171200c497a8f39"
+   "hash": "aeb706969cfca52b"
   },
   {
    "key": "component:exit-intent-discount-popup",
@@ -35198,6 +35525,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -35216,7 +35544,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "93f9614d4c6ef72b"
+   "hash": "53fe8b5d06a5874e"
   },
   {
    "key": "component:sign-up-with-password-strength",
@@ -37117,6 +37445,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "sidebar",
     "icons",
@@ -37137,7 +37466,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "45d46fa18184cdb7"
+   "hash": "5b87fc34525d27e0"
   },
   {
    "key": "component:scroll-progress-navbar",
@@ -37223,6 +37552,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "pagination",
     "ellipsis"
@@ -37242,7 +37572,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d534b3bedf3e90bd"
+   "hash": "446abe5873dbc917"
   },
   {
    "key": "component:table-footer-pagination",
@@ -37529,6 +37859,7 @@
    "href": "#component/expandable-row-table",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "table",
     "expand",
@@ -37549,7 +37880,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "5baaee0511b84ffa"
+   "hash": "d5d7819e5d195516"
   },
   {
    "key": "component:stacked-mobile-table",
@@ -38385,6 +38716,7 @@
    "href": "#component/size-and-colour-picker",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form",
     "variants",
@@ -38406,7 +38738,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ec537864a2982831"
+   "hash": "108bb0b8e161a024"
   },
   {
    "key": "component:quantity-stepper",
@@ -38699,6 +39031,7 @@
    "href": "#component/shipping-method-selector",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only",
     "shipping",
@@ -38720,7 +39053,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "45d13fc27d5f81c5"
+   "hash": "4c455c776f7705fe"
   },
   {
    "key": "component:product-quick-view-modal",
@@ -39025,6 +39358,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "reactions",
     "emoji",
@@ -39045,7 +39379,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e906216f18460c91"
+   "hash": "436fa1117dc35cd1"
   },
   {
    "key": "component:notification-center-list",
@@ -40182,6 +40516,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "glass",
     "form",
@@ -40204,7 +40539,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "db5c731ca095cf90"
+   "hash": "4aba53b0c42da3c2"
   },
   {
    "key": "component:avatar-upload-with-zoom",
@@ -40217,6 +40552,7 @@
    "href": "#component/avatar-upload-with-zoom",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form",
     "image",
@@ -40239,7 +40575,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "8dfb11347b42e69d"
+   "hash": "320c58843bafff54"
   },
   {
    "key": "component:filterable-photo-gallery",
@@ -40431,6 +40767,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "full-width",
     "files",
@@ -40453,7 +40790,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1669bc1d8c166e23"
+   "hash": "c87c4f71c5665345"
   },
   {
    "key": "component:sortable-drag-and-drop-list",
@@ -40467,6 +40804,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "drag",
     "sortable",
@@ -40487,7 +40825,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d1646de76c9ed6d1"
+   "hash": "2019e8f65b9c42a6"
   },
   {
    "key": "component:kanban-drag-and-drop-board",
@@ -40523,7 +40861,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ece34e231d849e52"
+   "hash": "372ef18eb805296c"
   },
   {
    "key": "component:file-type-icon-set",
@@ -40894,6 +41232,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "reactions",
     "chat"
@@ -40913,7 +41252,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9935aeaec4abbe6e"
+   "hash": "612f8cc410bc87e7"
   },
   {
    "key": "component:chat-date-separators-and-system-messages",
@@ -41279,7 +41618,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3d1adb4536286683"
+   "hash": "6ab1adde563a8053"
   },
   {
    "key": "component:contact-map-with-address-card",
@@ -41468,6 +41807,7 @@
    "href": "#component/delivery-radius-selector",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "form",
@@ -41490,7 +41830,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d85d5d05c78b4661"
+   "hash": "67b3c90bd7f45066"
   },
   {
    "key": "component:filterable-product-grid",
@@ -41578,6 +41918,7 @@
    "href": "#component/colour-swatch-product-preview",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "swatches",
@@ -41599,7 +41940,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b138a3478700b7dd"
+   "hash": "f9fa473ad0b8fde5"
   },
   {
    "key": "component:size-guide-dialog",
@@ -41756,6 +42097,7 @@
    "href": "#component/frequently-bought-together",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "form",
@@ -41778,7 +42120,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "aa075c63e7b3fefb"
+   "hash": "a9b2b489cbc483c4"
   },
   {
    "key": "component:back-in-stock-notify-form",
@@ -41825,6 +42167,7 @@
    "href": "#component/variant-selector-with-stock-levels",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form",
     "variants",
@@ -41846,7 +42189,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e7cfa7e6e8e0f625"
+   "hash": "e951865d95d3b27c"
   },
   {
    "key": "component:shop-by-category-tiles",
@@ -42213,6 +42556,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form",
     "todo",
@@ -42235,7 +42579,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ad0ca2eae8b63fdb"
+   "hash": "78db65cd714b33f5"
   },
   {
    "key": "component:activity-goal-rings",
@@ -42419,6 +42763,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "full-width",
@@ -42442,7 +42787,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1fa838590ad719dd"
+   "hash": "efd1dc5abf2162f7"
   },
   {
    "key": "component:api-keys-manager",
@@ -42492,6 +42837,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "svg",
     "css-only",
     "social",
@@ -42514,7 +42860,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3087933ef195baa9"
+   "hash": "fff66d64980f0f02"
   },
   {
    "key": "component:split-screen-login-page",
@@ -43041,6 +43387,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "svg",
     "form",
@@ -43064,7 +43411,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "68381ef53cd8a7b8"
+   "hash": "46dd648c1cce6d64"
   },
   {
    "key": "component:role-selection-cards",
@@ -43115,6 +43462,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "interests",
     "chips",
@@ -43136,7 +43484,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "c5ad3fd90217733a"
+   "hash": "8e454fa4f74d867f"
   },
   {
    "key": "component:swipe-intro-carousel",
@@ -43209,7 +43557,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "718f4021d72bb575"
+   "hash": "37954416e5a36c6f"
   },
   {
    "key": "component:product-hotspots",
@@ -43507,7 +43855,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "8b6fb97a280e1e41"
+   "hash": "b35dbe01b6b7f941"
   },
   {
    "key": "component:500-server-error-with-retry",
@@ -43770,7 +44118,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3801af8e5af94a6c"
+   "hash": "06f13f416ab74eca"
   },
   {
    "key": "component:bottom-cookie-banner-with-choices",
@@ -43935,6 +44283,7 @@
    "href": "#component/granular-marketing-consent-checkboxes",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only",
     "consent",
@@ -43956,7 +44305,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "dbf83edc99613234"
+   "hash": "8b19816ca2751496"
   },
   {
    "key": "component:printable-invoice",
@@ -44317,7 +44666,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "8880fa818e6471ea"
+   "hash": "6e58b56cbd015e2c"
   },
   {
    "key": "component:drop-cap-and-pull-quote-typography",
@@ -44389,7 +44738,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "47659026dad09751"
+   "hash": "29933c2fe7e08d9f"
   },
   {
    "key": "component:blog-category-filter-tabs",
@@ -44544,6 +44893,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "full-width",
     "social-proof",
@@ -44566,7 +44916,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a10b512954139a63"
+   "hash": "1ec80478fc06805c"
   },
   {
    "key": "component:case-study-metric-testimonial",
@@ -45075,7 +45425,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1fa6cb3aea2c99c7"
+   "hash": "06b5be9b9e88395c"
   },
   {
    "key": "component:office-culture-photo-mosaic",
@@ -45125,6 +45475,7 @@
    "href": "#component/faq-category-tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "full-width",
     "faq",
@@ -45147,7 +45498,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4b81e7e4fa89ef87"
+   "hash": "a7eb543bd6ea09b1"
   },
   {
    "key": "component:chat-style-faq",
@@ -45449,6 +45800,7 @@
    "href": "#component/show-differences-only-toggle",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form",
     "full-width",
@@ -45472,7 +45824,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9067eff67a615560"
+   "hash": "05b87dac1cbabff0"
   },
   {
    "key": "component:product-spec-compare-cards",
@@ -45509,7 +45861,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "824e2845b288617c"
+   "hash": "377d23e2a53cbcb1"
   },
   {
    "key": "component:old-way-vs-new-way-cards",
@@ -46033,6 +46385,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "retro",
     "brutalist",
@@ -46053,7 +46406,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e913a2a3b343374b"
+   "hash": "3741a294d80b0c81"
   },
   {
    "key": "component:icon-expand-button",
@@ -46663,6 +47016,7 @@
    "href": "#component/directional-hover-fill-card",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "direction",
     "fill",
@@ -46684,7 +47038,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "80473277440bcfb8"
+   "hash": "c7dfedc5135d0919"
   },
   {
    "key": "component:glare-sweep-card",
@@ -46736,6 +47090,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "nav",
     "list",
@@ -46757,7 +47112,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "aa0c84c24b92d226"
+   "hash": "71c51501ccd8c559"
   },
   {
    "key": "component:pixelate-reveal-image",
@@ -46771,6 +47126,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "image",
     "pixel",
@@ -46792,7 +47148,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "75ca2cfff3d49bb8"
+   "hash": "ad6c2b115a80d21e"
   },
   {
    "key": "component:stacked-photos-spread",
@@ -47386,6 +47742,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "full-width",
@@ -47410,7 +47767,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f9597d8dfed666c1"
+   "hash": "6d043a4e4b77049b"
   },
   {
    "key": "component:curtain-reveal-section",
@@ -47569,6 +47926,7 @@
    "href": "#component/inline-sentence-form",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form",
     "lead",
@@ -47590,7 +47948,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a9f1ae93428236be"
+   "hash": "c7b8f16445f46519"
   },
   {
    "key": "component:emoji-feedback-form",
@@ -47604,6 +47962,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form",
     "feedback",
@@ -47625,7 +47984,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a87580430c3db775"
+   "hash": "c9069666da7a2927"
   },
   {
    "key": "component:credit-card-live-preview-form",
@@ -47672,6 +48031,7 @@
    "href": "#component/character-counter-textarea",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "svg",
     "form",
@@ -47694,7 +48054,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3579ac5111957fb7"
+   "hash": "c75a49f87fd2295a"
   },
   {
    "key": "component:tag-input-with-suggestions",
@@ -47776,6 +48136,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "form",
     "css-only",
     "budget",
@@ -47797,7 +48158,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "0801286aa93efd00"
+   "hash": "ffc3e396c6922d9d"
   },
   {
    "key": "component:lock-unlock-toggle",
@@ -47810,6 +48171,7 @@
    "href": "#component/lock-unlock-toggle",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "svg",
     "switch",
@@ -47831,7 +48193,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1ffc5f870ecccb16"
+   "hash": "1b428e202089b96c"
   },
   {
    "key": "component:mute-speaker-toggle",
@@ -47844,6 +48206,7 @@
    "href": "#component/mute-speaker-toggle",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "svg",
     "sound",
@@ -47865,7 +48228,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a92dd69a8b25d526"
+   "hash": "691f7b672f3087cc"
   },
   {
    "key": "component:plan-feature-toggle-cards",
@@ -47878,6 +48241,7 @@
    "href": "#component/plan-feature-toggle-cards",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "add-ons",
     "upsell",
@@ -47898,7 +48262,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3077582610805f5f"
+   "hash": "b8c602057b559bce"
   },
   {
    "key": "component:rocker-switch",
@@ -47911,6 +48275,7 @@
    "href": "#component/rocker-switch",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "rocker",
     "3d",
@@ -47931,7 +48296,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "329f4c816505216f"
+   "hash": "c0d22199b36a5d26"
   },
   {
    "key": "component:search-with-recent-searches",
@@ -48145,7 +48510,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "afecdd659cf03247"
+   "hash": "cd0686b25bb1e529"
   },
   {
    "key": "component:split-navbar-centered-logo",
@@ -48182,7 +48547,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a0316f29457eb4cb"
+   "hash": "b7c002f58ba6ca72"
   },
   {
    "key": "component:code-language-tabs",
@@ -48297,6 +48662,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "load more",
     "progress",
@@ -48317,7 +48683,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "74b6b6888f00a641"
+   "hash": "09bbb19415af1757"
   },
   {
    "key": "component:keyboard-shortcut-tooltip",
@@ -48331,6 +48697,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "shortcut",
     "kbd",
@@ -48351,7 +48718,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d4ddda5cbcaf73fa"
+   "hash": "3aaee3da52e36137"
   },
   {
    "key": "component:rich-profile-hover-card",
@@ -48365,6 +48732,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "mention",
@@ -48386,7 +48754,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d3f04f8502da683d"
+   "hash": "08cbc6f83e901851"
   },
   {
    "key": "component:onboarding-hint-beacon",
@@ -48503,6 +48871,7 @@
    "href": "#component/network-status-toast",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "offline",
     "online",
@@ -48523,7 +48892,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9ca548c354e88904"
+   "hash": "1d97dcfa48f5ec3b"
   },
   {
    "key": "component:share-dialog-with-qr-code",
@@ -48708,6 +49077,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "avatar group",
     "tooltip",
@@ -48728,7 +49098,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a9515fe985da17b4"
+   "hash": "4eaa7811ca924be9"
   },
   {
    "key": "component:animated-avatar-ring-story",
@@ -48778,6 +49148,7 @@
    "href": "#component/battery-level-meter",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form",
     "battery",
@@ -48799,7 +49170,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a2e5bfa25c460285"
+   "hash": "9fd347d807739945"
   },
   {
    "key": "component:milestone-progress-track",
@@ -49052,7 +49423,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "79bc4334cbc83f7f"
+   "hash": "7429e8259aab4917"
   },
   {
    "key": "component:integration-logos-grid-with-search",
@@ -49066,6 +49437,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form",
     "full-width",
@@ -49089,7 +49461,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "61214a14ccd25a1f"
+   "hash": "36f62caa1f0fc470"
   },
   {
    "key": "component:problem-solution-cards",
@@ -49235,7 +49607,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "2b85e36e7ea8fd1e"
+   "hash": "b226c90eb31ab2a9"
   },
   {
    "key": "component:pricing-with-seat-calculator",
@@ -49460,6 +49832,7 @@
    "href": "#component/faq-with-expand-all",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "faq",
     "expand all",
@@ -49481,7 +49854,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d857f27d4b119d7f"
+   "hash": "4d6a7131638a7a04"
   },
   {
    "key": "component:faq-with-contact-card-sidebar",
@@ -49677,6 +50050,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "full-width",
     "logos",
@@ -49699,7 +50073,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3fff60f483e334dc"
+   "hash": "816f07b47fc83ac0"
   },
   {
    "key": "component:video-feature-row",
@@ -49737,7 +50111,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "82712e638b84dabf"
+   "hash": "a137d6f6be345983"
   },
   {
    "key": "component:docs-three-pane-layout",
@@ -49859,6 +50233,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only",
     "hiring",
@@ -49881,7 +50256,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "25c5f1445d0102c3"
+   "hash": "7f13f39ae620d981"
   },
   {
    "key": "component:article-reading-time-header",
@@ -49930,6 +50305,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form",
     "newsletter",
@@ -49952,7 +50328,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "19d5efc041c6a6fc"
+   "hash": "601c23f699221bab"
   },
   {
    "key": "component:stat-cards-with-mini-bars",
@@ -50034,6 +50410,7 @@
    "href": "#component/plan-comparison-slider-cards",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "compare",
@@ -50056,7 +50433,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b2da76c23da8850b"
+   "hash": "9f53d54d772b279b"
   },
   {
    "key": "component:goal-progress-dashboard-card",
@@ -50494,7 +50871,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d145c5439a2099e9"
+   "hash": "e7af75c8b0cafc65"
   },
   {
    "key": "component:cart-line-item-with-saved-for-later",
@@ -50632,7 +51009,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4dd95fc6ee92a639"
+   "hash": "685cba3a8d3ba4a7"
   },
   {
    "key": "component:support-chat-rating-prompt",
@@ -50646,6 +51023,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "csat",
     "rating",
@@ -50666,7 +51044,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "93fd7b8dbeba509e"
+   "hash": "cebb68dcb7c3e660"
   },
   {
    "key": "component:upvote-feature-request-list",
@@ -50679,6 +51057,7 @@
    "href": "#component/upvote-feature-request-list",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "feedback",
     "upvote",
@@ -50699,7 +51078,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "c4b8e08a1c1cce35"
+   "hash": "1aa3ad8af68b327d"
   },
   {
    "key": "component:event-rsvp-card-with-attendees",
@@ -50877,6 +51256,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "profile",
@@ -50899,7 +51279,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "dd5f6196bbe6644a"
+   "hash": "a439db8b57a6d95d"
   },
   {
    "key": "component:goal-picker-onboarding-step",
@@ -50934,7 +51314,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "2b678c25a43ce856"
+   "hash": "629fd672b3795975"
   },
   {
    "key": "component:no-favorites-yet-state",
@@ -51522,7 +51902,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1953cfd9e2baaea9"
+   "hash": "834816cd932626ca"
   },
   {
    "key": "component:magnetic-grid-cursor",
@@ -52081,6 +52461,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -52098,7 +52479,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "da05c2bd0e39e51f"
+   "hash": "ba8f291f6c810cb2"
   },
   {
    "key": "component:chevron-breadcrumb",
@@ -52112,6 +52493,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -52129,7 +52511,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d71bdd97adc2feb5"
+   "hash": "c2296f795c372554"
   },
   {
    "key": "component:pill-breadcrumb",
@@ -52143,6 +52525,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -52160,7 +52543,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f489358aefcfc7f2"
+   "hash": "50eba2908d91e898"
   },
   {
    "key": "component:arrow-breadcrumb",
@@ -52174,6 +52557,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -52191,7 +52575,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4d0172c1c98cd79e"
+   "hash": "5ddc02f619fb1a0e"
   },
   {
    "key": "component:dot-stepper",
@@ -52204,6 +52588,7 @@
    "href": "#component/dot-stepper",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -52221,7 +52606,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "362ab6fb8658fbbf"
+   "hash": "77d0d2d3fb750559"
   },
   {
    "key": "component:bar-stepper",
@@ -52234,6 +52619,7 @@
    "href": "#component/bar-stepper",
    "tags": [
     "transition",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -52252,7 +52638,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b250281cbe5d8dfd"
+   "hash": "58a8ca1b01ea16d0"
   },
   {
    "key": "component:icon-stepper",
@@ -52295,6 +52681,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "svg",
     "css-only"
    ],
@@ -52313,7 +52700,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "446fe33a5f6c8df4"
+   "hash": "bc2fabbbf4e3eeef"
   },
   {
    "key": "component:minimal-sidebar",
@@ -52327,6 +52714,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -52344,7 +52732,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "6aef83249db7b9ba"
+   "hash": "d2449480fac996ba"
   },
   {
    "key": "component:right-slide-drawer",
@@ -52358,6 +52746,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -52375,7 +52764,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b9514b622a4a55fb"
+   "hash": "1da47d9ded5c240c"
   },
   {
    "key": "component:toast-notification",
@@ -52419,6 +52808,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -52437,7 +52827,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "20404e1e788af3d0"
+   "hash": "b16f82246373f7d4"
   },
   {
    "key": "component:inline-alert-notification",
@@ -52480,6 +52870,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -52497,7 +52888,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ddf5e4f46d567121"
+   "hash": "1b19ca2cbff19e92"
   },
   {
    "key": "component:colored-chip-set",
@@ -52540,6 +52931,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -52557,7 +52949,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "dbdfd4a51e6b2bc7"
+   "hash": "7509a357e94b5cd7"
   },
   {
    "key": "component:avatar-chip",
@@ -52890,6 +53282,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -52907,7 +53300,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "bd274f2864e97f88"
+   "hash": "407c6655502892d6"
   },
   {
    "key": "component:keyboard-shortcut-badge",
@@ -52950,6 +53343,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -52967,7 +53361,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "114da811595bbd88"
+   "hash": "05ff61537cda6635"
   },
   {
    "key": "component:compact-file-upload-button",
@@ -52981,6 +53375,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -52999,7 +53394,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "884523cdcc9af138"
+   "hash": "1b8ef59666800197"
   },
   {
    "key": "component:click-to-copy",
@@ -53044,6 +53439,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -53062,7 +53458,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9cf16d7c548874c9"
+   "hash": "178aee2f89c84a5f"
   },
   {
    "key": "component:multi-select-dropdown",
@@ -53076,6 +53472,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -53094,7 +53491,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "7111e1d27df72509"
+   "hash": "a11a52df79d18cfd"
   },
   {
    "key": "component:info-popover",
@@ -53108,6 +53505,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -53125,7 +53523,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "34a8b602022b46d7"
+   "hash": "6b5a4f05240d2d12"
   },
   {
    "key": "component:click-popover",
@@ -53138,6 +53536,7 @@
    "href": "#component/click-popover",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -53155,7 +53554,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a6eebc48a2ab17dd"
+   "hash": "ac63ec47abaa5492"
   },
   {
    "key": "component:card-carousel",
@@ -53169,6 +53568,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "scroll"
    ],
@@ -53187,7 +53587,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "18efc2ee4272b9fb"
+   "hash": "c3a9e72970b1c2c1"
   },
   {
    "key": "component:dots-spinner",
@@ -53296,6 +53696,7 @@
    "href": "#component/ios-style-toggle",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -53314,7 +53715,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4076828228e05ffd"
+   "hash": "292bbadd01d0b107"
   },
   {
    "key": "component:labeled-toggle",
@@ -53327,6 +53728,7 @@
    "href": "#component/labeled-toggle",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -53345,7 +53747,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "47629a357471e325"
+   "hash": "63a1ae417ba2d296"
   },
   {
    "key": "component:icon-toggle",
@@ -53358,6 +53760,7 @@
    "href": "#component/icon-toggle",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -53376,7 +53779,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e7ce5d8beab89df6"
+   "hash": "5717e923702b4b81"
   },
   {
    "key": "component:simple-accordion",
@@ -53389,6 +53792,7 @@
    "href": "#component/simple-accordion",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -53407,7 +53811,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "7e5589a7559534f6"
+   "hash": "2e85460bbf875e12"
   },
   {
    "key": "component:bordered-accordion",
@@ -53421,6 +53825,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -53439,7 +53844,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3c7e1fc7accbbb2d"
+   "hash": "6b8f128802a87b38"
   },
   {
    "key": "component:resizable-split-pane",
@@ -53453,6 +53858,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -53471,7 +53877,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f1998dafbdba8435"
+   "hash": "c8dca8c1be888309"
   },
   {
    "key": "component:before-after-image-compare",
@@ -53575,6 +53981,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "scroll"
    ],
@@ -53593,7 +54000,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3ff8cd9382da26a0"
+   "hash": "c1cb7993448d5f73"
   },
   {
    "key": "component:plus-minus-counter",
@@ -53607,6 +54014,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -53625,7 +54033,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "023de4af52e8887c"
+   "hash": "486813172ddafbb8"
   },
   {
    "key": "component:plan-selection-card",
@@ -53639,6 +54047,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -53657,7 +54066,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "280caf4b15a48287"
+   "hash": "94468f950b487839"
   },
   {
    "key": "component:segmented-select",
@@ -53671,6 +54080,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -53688,7 +54098,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "cb3991eafb40f9ce"
+   "hash": "d9cdd1680a1c1a65"
   },
   {
    "key": "component:switch-checkbox",
@@ -53701,6 +54111,7 @@
    "href": "#component/switch-checkbox",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -53719,7 +54130,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a6fac26c9efb8bd1"
+   "hash": "e57d2242d1ba1972"
   },
   {
    "key": "component:checkbox-card",
@@ -53733,6 +54144,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -53751,7 +54163,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "765876b01455c1bc"
+   "hash": "a705f1538a203279"
   },
   {
    "key": "component:otp-input-boxes",
@@ -53764,6 +54176,7 @@
    "href": "#component/otp-input-boxes",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -53782,7 +54195,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3b6acc4760b71198"
+   "hash": "7d4708a910daed86"
   },
   {
    "key": "component:date-input-styled",
@@ -53795,6 +54208,7 @@
    "href": "#component/date-input-styled",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -53813,7 +54227,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a38808daf31f13da"
+   "hash": "cde3f3e6aa7448b8"
   },
   {
    "key": "component:user-profile-card",
@@ -53827,6 +54241,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -53844,7 +54259,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "927314ec1ec81569"
+   "hash": "6a131f75f69a9053"
   },
   {
    "key": "component:horizontal-profile-card",
@@ -53887,6 +54302,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -53905,7 +54321,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d4f12ac070b3bfd8"
+   "hash": "b437f45d6b73f9a8"
   },
   {
    "key": "component:empty-inbox",
@@ -53949,6 +54365,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -53968,7 +54385,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "8eebc79f3b976530"
+   "hash": "7ff8579043c60b50"
   },
   {
    "key": "component:500-server-error",
@@ -53982,6 +54399,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -54000,7 +54418,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d0ec4a4e84fd0105"
+   "hash": "b56345d076c4e886"
   },
   {
    "key": "component:bottom-cookie-banner",
@@ -54043,6 +54461,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "svg",
     "css-only"
    ],
@@ -54061,7 +54480,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "874ddf76a52c6c6d"
+   "hash": "ae16b33d9f92d942"
   },
   {
    "key": "component:tab-bar",
@@ -54075,6 +54494,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -54092,7 +54512,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3833f2bc7e604771"
+   "hash": "edb008e136790f6e"
   },
   {
    "key": "component:transparent-navbar",
@@ -54125,7 +54545,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "8ed3ead1ff3d7418"
+   "hash": "ce24202a86ebcc7d"
   },
   {
    "key": "component:centered-logo-navbar",
@@ -54139,6 +54559,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -54156,7 +54577,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f4b055fe0cb52214"
+   "hash": "eee27f3271dea9c6"
   },
   {
    "key": "component:hamburger-menu-navbar",
@@ -54188,7 +54609,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4171345467c4fe6f"
+   "hash": "2a3489d98a9d10cf"
   },
   {
    "key": "component:gradient-hero",
@@ -54202,6 +54623,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -54221,7 +54643,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "2189706931b4f964"
+   "hash": "48565f7ca4682d8b"
   },
   {
    "key": "component:split-hero",
@@ -54328,6 +54750,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -54346,7 +54769,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d2ee46a1e4d48e68"
+   "hash": "991949e1876ead5f"
   },
   {
    "key": "component:toggle-pricing",
@@ -54360,6 +54783,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -54379,7 +54803,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "920401ee9ff405f0"
+   "hash": "55436ace072febe2"
   },
   {
    "key": "component:team-list",
@@ -54393,6 +54817,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -54411,7 +54836,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "72688a5eff34a564"
+   "hash": "7ab31c2fcbb8040a"
   },
   {
    "key": "component:blog-list-row",
@@ -54425,6 +54850,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -54443,7 +54869,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "5a5fbb2193873980"
+   "hash": "44aff706f76c157d"
   },
   {
    "key": "component:featured-blog-hero",
@@ -54518,6 +54944,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -54537,7 +54964,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ad8f4ba3c7df322f"
+   "hash": "db4852275fa1aceb"
   },
   {
    "key": "component:minimal-cta-with-arrow",
@@ -54551,6 +54978,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -54569,7 +54997,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "8bbc84dc7e5d4fef"
+   "hash": "38931c307a20d2dd"
   },
   {
    "key": "component:multi-column-footer",
@@ -54602,7 +55030,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b532a00d640e8296"
+   "hash": "a4d3fb47d33c52ec"
   },
   {
    "key": "component:minimal-footer",
@@ -54616,6 +55044,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -54634,7 +55063,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3309d697c7014476"
+   "hash": "3fb07af7a383c4a2"
   },
   {
    "key": "component:review-score-badge",
@@ -54795,6 +55224,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -54812,7 +55242,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "98595db2d1b1d146"
+   "hash": "594c20068c239ab7"
   },
   {
    "key": "component:action-table",
@@ -54826,6 +55256,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -54843,7 +55274,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1b3a9d202331d924"
+   "hash": "157ba70725deb819"
   },
   {
    "key": "component:responsive-card-table",
@@ -54974,6 +55405,7 @@
    "href": "#component/comparison-stat",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -54991,7 +55423,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "c01f8573f25450c2"
+   "hash": "9a66d49cca807ba8"
   },
   {
    "key": "component:horizontal-bar-chart",
@@ -55004,6 +55436,7 @@
    "href": "#component/horizontal-bar-chart",
    "tags": [
     "transition",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -55022,7 +55455,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4f1f6c4137404549"
+   "hash": "7e31ff38eb8bbea8"
   },
   {
    "key": "component:vertical-bar-chart",
@@ -55035,6 +55468,7 @@
    "href": "#component/vertical-bar-chart",
    "tags": [
     "transition",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -55053,7 +55487,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f97810812c9e1b47"
+   "hash": "7c3dfb0ea998b6cf"
   },
   {
    "key": "component:donut-chart",
@@ -55066,6 +55500,7 @@
    "href": "#component/donut-chart",
    "tags": [
     "transition",
+    "responsive-tuned",
     "svg",
     "css-only"
    ],
@@ -55084,7 +55519,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "7dc844c443893197"
+   "hash": "c376166e730292a5"
   },
   {
    "key": "component:outline-badge",
@@ -55215,6 +55650,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -55232,7 +55668,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d2d1d2059ff9ae0f"
+   "hash": "871e33542210d062"
   },
   {
    "key": "component:css-tooltip-bottom",
@@ -55246,6 +55682,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -55263,7 +55700,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "0908972517749b9e"
+   "hash": "a9f9efb22389183e"
   },
   {
    "key": "component:rich-tooltip",
@@ -55277,6 +55714,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -55294,7 +55732,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "53eb7b2426e8d0a4"
+   "hash": "d643800b3f9c12bd"
   },
   {
    "key": "component:full-page-loader",
@@ -55404,6 +55842,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -55422,7 +55861,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4d9c9fcea222407f"
+   "hash": "51016d37132c5539"
   },
   {
    "key": "component:gradient-mesh-background",
@@ -55791,6 +56230,7 @@
    "href": "#component/dot-pagination",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -55808,7 +56248,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "7a9912bd9fd8e897"
+   "hash": "6233cbee0b8f3178"
   },
   {
    "key": "component:cursor-pagination",
@@ -55822,6 +56262,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -55839,7 +56280,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "2bd9927826a6ac40"
+   "hash": "6932ecbcfd507ab3"
   },
   {
    "key": "component:pill-tabs",
@@ -55852,6 +56293,7 @@
    "href": "#component/pill-tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -55869,7 +56311,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9d2e0930ef00d27f"
+   "hash": "d6b1cefb59c9475f"
   },
   {
    "key": "component:context-menu",
@@ -55883,6 +56325,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -55900,7 +56343,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "bdff29cc67751aec"
+   "hash": "5bab971b5f2e77bc"
   },
   {
    "key": "component:keyboard-shortcut-list",
@@ -56033,6 +56476,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -56050,7 +56494,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9f619fd12674c2cb"
+   "hash": "77451470ea1d8190"
   },
   {
    "key": "component:pricing-card",
@@ -56092,6 +56536,7 @@
    "href": "#component/settings-list",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -56109,7 +56554,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "71dc1b316a46fb19"
+   "hash": "1eac293d2d1e513d"
   },
   {
    "key": "component:login-form",
@@ -56122,6 +56567,7 @@
    "href": "#component/login-form",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -56140,7 +56586,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b0fb7cdad2a74d28"
+   "hash": "d3af3a3c42f298d6"
   },
   {
    "key": "component:contact-form",
@@ -56153,6 +56599,7 @@
    "href": "#component/contact-form",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -56171,7 +56618,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3d794cc3934728d8"
+   "hash": "3e16cf8b68c848ff"
   },
   {
    "key": "component:inline-code",
@@ -56245,6 +56692,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -56262,7 +56710,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "16717db33577c11f"
+   "hash": "747bd6f034fd376a"
   },
   {
    "key": "component:loading-button",
@@ -56338,6 +56786,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -56356,7 +56805,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "43f7f390e1d9dd83"
+   "hash": "34a8d18a16fdbea5"
   },
   {
    "key": "component:outline-button",
@@ -56370,6 +56819,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -56387,7 +56837,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1083f28f97d305f8"
+   "hash": "8dda4f7217e2528f"
   },
   {
    "key": "component:soft-button",
@@ -56401,6 +56851,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -56418,7 +56869,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "97985268d7c4e017"
+   "hash": "836dbecd614a6dae"
   },
   {
    "key": "component:button-group",
@@ -56432,6 +56883,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -56449,7 +56901,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "de2ac0b527d3540d"
+   "hash": "0569ce2ab093e7c2"
   },
   {
    "key": "component:fab-button",
@@ -56463,6 +56915,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -56480,7 +56933,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "738b0ec87f140c30"
+   "hash": "6cf20f94c67769a4"
   },
   {
    "key": "component:error-toast",
@@ -56580,6 +57033,7 @@
    "href": "#component/switch-with-label",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -56598,7 +57052,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1c880c4dbe62eb9b"
+   "hash": "4a40b104bdd66f30"
   },
   {
    "key": "component:filter-chip",
@@ -56612,6 +57066,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -56629,7 +57084,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "23916c89eb7123c9"
+   "hash": "654987d0b47bd5c4"
   },
   {
    "key": "component:removable-chip",
@@ -56760,6 +57215,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -56777,7 +57233,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f82473828b2fe58f"
+   "hash": "5501f539b3a7df63"
   },
   {
    "key": "component:pricing-toggle",
@@ -56790,6 +57246,7 @@
    "href": "#component/pricing-toggle",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -56809,7 +57266,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a8aea64f0b46874f"
+   "hash": "3fee748444f55892"
   },
   {
    "key": "component:dashboard-layout",
@@ -56823,6 +57280,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -56841,7 +57299,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "85d5623821da1555"
+   "hash": "b9296e3aad09a71d"
   },
   {
    "key": "component:holy-grail-layout",
@@ -56885,6 +57343,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -56903,7 +57362,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3a38f13ed4df77d6"
+   "hash": "8865bdea0de78e2d"
   },
   {
    "key": "component:masonry-grid",
@@ -56947,6 +57406,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -56964,7 +57424,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "c15738e37fb8b22b"
+   "hash": "3d489b70d60c52ce"
   },
   {
    "key": "component:minimal-hero",
@@ -57008,6 +57468,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -57025,7 +57486,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4ccd647b754489e0"
+   "hash": "1dfb13b270bd7aeb"
   },
   {
    "key": "component:infinite-scroll-trigger",
@@ -57229,6 +57690,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -57246,7 +57708,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d4926afd5842ee31"
+   "hash": "3a7afa097dff133b"
   },
   {
    "key": "component:social-links",
@@ -57260,6 +57722,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -57277,7 +57740,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "20837659b13f69cb"
+   "hash": "518af1b268ba6d16"
   },
   {
    "key": "component:kpi-grid",
@@ -57532,6 +57995,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -57549,7 +58013,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "156526df4f0dc14a"
+   "hash": "b47acb968c7be8db"
   },
   {
    "key": "component:notification-badge",
@@ -57592,6 +58056,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -57609,7 +58074,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "153900aa0f38686d"
+   "hash": "378771f37bcf3822"
   },
   {
    "key": "component:chat-bubble",
@@ -57652,6 +58117,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -57669,7 +58135,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d7a7a76713d80597"
+   "hash": "b0aec83a05dfff5d"
   },
   {
    "key": "component:image-thumbnail-grid",
@@ -57683,6 +58149,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -57700,7 +58167,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4e1d9bbd9104b999"
+   "hash": "905b665fac90c247"
   },
   {
    "key": "component:key-value-pairs",
@@ -57801,6 +58268,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -57818,7 +58286,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e34b265610148bc7"
+   "hash": "39cd5c5adcaf0179"
   },
   {
    "key": "component:changelog-entry",
@@ -57862,6 +58330,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -57879,7 +58348,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a70af0612056c6b4"
+   "hash": "30b4d14132d8fa2e"
   },
   {
    "key": "component:comparison-table",
@@ -58165,6 +58634,7 @@
    "href": "#component/collapsible-section",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -58183,7 +58653,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "212d83d084a7c0df"
+   "hash": "57b9f5470ae5b6ff"
   },
   {
    "key": "component:callout-box",
@@ -58345,6 +58815,7 @@
    "href": "#component/theme-switcher",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -58362,7 +58833,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "27b391b0f3e8618c"
+   "hash": "fa3f0e861b541469"
   },
   {
    "key": "component:danger-zone",
@@ -58405,6 +58876,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "glass",
     "css-only"
    ],
@@ -58424,7 +58896,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3fc74d72a5ce1d85"
+   "hash": "08015013b3918681"
   },
   {
    "key": "component:scroll-reveal",
@@ -58470,6 +58942,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -58488,7 +58961,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "443e1ec9f788350f"
+   "hash": "7629b935110db51e"
   },
   {
    "key": "component:responsive-hide-show",
@@ -58532,6 +59005,7 @@
    "href": "#component/focus-ring",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -58550,7 +59024,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "0f3d74be22e0978d"
+   "hash": "bf30644e57a5596f"
   },
   {
    "key": "component:skeleton-card",
@@ -58714,6 +59188,7 @@
    "href": "#component/tab-navigation-with-badge",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -58731,7 +59206,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "bfd11533520cd498"
+   "hash": "da2df3209d420845"
   },
   {
    "key": "component:inline-edit-field",
@@ -58745,6 +59220,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -58762,7 +59238,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4af6a2cca67ff56d"
+   "hash": "5364ca219f7afd0c"
   },
   {
    "key": "component:address-form",
@@ -58775,6 +59251,7 @@
    "href": "#component/address-form",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -58793,7 +59270,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "19130a8896a1e440"
+   "hash": "adbc33da441bbca2"
   },
   {
    "key": "component:admin-stats-bar",
@@ -58837,6 +59314,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -58855,7 +59333,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "73d579471165d63c"
+   "hash": "614a7b745bf90b31"
   },
   {
    "key": "component:accent-separator",
@@ -59045,6 +59523,7 @@
    "href": "#component/scroll-indicator-dots",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -59063,7 +59542,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "7265eb17dce665aa"
+   "hash": "9727322e7013a447"
   },
   {
    "key": "component:stack-to-grid",
@@ -59167,6 +59646,7 @@
    "href": "#component/skip-to-content-link",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -59184,7 +59664,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "eb24bae74b8bbc7b"
+   "hash": "af893192e54b4751"
   },
   {
    "key": "component:focus-ring-styles",
@@ -59255,6 +59735,7 @@
    "href": "#component/tilt-card",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -59273,7 +59754,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e588fc5b33482851"
+   "hash": "335605899001dbf5"
   },
   {
    "key": "component:hover-reveal",
@@ -59287,6 +59768,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -59306,7 +59788,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "921450bc0f1fb38b"
+   "hash": "00186e43cfe879ff"
   },
   {
    "key": "component:sticky-header-layout",
@@ -59382,6 +59864,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -59399,7 +59882,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3b6cd0e325e0e2d6"
+   "hash": "5f53d303c92d4b82"
   },
   {
    "key": "component:text-gradient",
@@ -59695,6 +60178,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "glass",
     "svg",
@@ -59715,7 +60199,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3ad525fc9356f178"
+   "hash": "c33893032d14e2ee"
   },
   {
    "key": "component:store-locator-card",
@@ -59901,7 +60385,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "222308d4ea3f16ed"
+   "hash": "f0d44d1659975e7b"
   },
   {
    "key": "component:cookie-choice-sheet",
@@ -60254,6 +60738,7 @@
    "href": "#component/setup-checklist-card",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -60273,7 +60758,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f55701ae0dbaf9ea"
+   "hash": "98005e0f3c75a369"
   },
   {
    "key": "component:role-picker-step",
@@ -60381,6 +60866,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -60398,7 +60884,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "8867acb7bbb7c222"
+   "hash": "0772d013ca740a23"
   },
   {
    "key": "component:keyboard-hint-tooltip",
@@ -60412,6 +60898,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "svg",
     "css-only"
    ],
@@ -60430,7 +60917,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "64e00d44da9ae412"
+   "hash": "1586e50fea47d584"
   },
   {
    "key": "component:empty-search-results",
@@ -60656,6 +61143,7 @@
    "href": "#component/circular-goal-ring",
    "tags": [
     "transition",
+    "responsive-tuned",
     "svg",
     "css-only"
    ],
@@ -60674,7 +61162,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "96eb56dd384f4f98"
+   "hash": "0a519468b08c42b6"
   },
   {
    "key": "prompt:ui-component-from-brief",

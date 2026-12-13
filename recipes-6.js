@@ -56,7 +56,8 @@ css:`.cl-team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1f
 .cl-team nav{display:flex;gap:8px;max-height:0;overflow:hidden;transition:max-height .3s,margin .3s}
 .cl-team nav a{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#B9F36B;color:#151719;font-weight:700;text-decoration:none;font-size:13px}
 .cl-team article:hover img{transform:scale(1.06)}
-.cl-team article:hover nav,.cl-team article:focus-within nav{max-height:40px;margin-top:10px}`});
+.cl-team article:hover nav,.cl-team article:focus-within nav{max-height:40px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.cl-team,.cl-team *,.cl-team::before,.cl-team::after,.cl-team *::before,.cl-team *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'testimonials',n:'Video Testimonial Card',d:'Thumbnail with a play button that swaps in the video on click.',l:'Medium',s:'.cl-vtc',
 h:`<div class="cl-vtc"><button class="cl-vtc-th" aria-label="Play testimonial from Nina"><img src="{{IMG}}" alt=""><span>▶</span></button><div class="cl-vtc-i"><b>Nina, Shopify store owner</b><p>“Revenue doubled after I rebuilt my product page.”</p></div></div>`,
@@ -65,7 +66,8 @@ css:`.cl-vtc{width:340px;max-width:100%;border-radius:18px;overflow:hidden;backg
 .cl-vtc-th img,.cl-vtc-th video{width:100%;height:100%;object-fit:cover;display:block}
 .cl-vtc-th span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#B9F36B;color:#151719;display:grid;place-items:center;font-size:20px;box-shadow:0 0 0 10px rgba(185,243,107,.25);transition:.2s}
 .cl-vtc-th:hover span{transform:translate(-50%,-50%) scale(1.1)}
-.cl-vtc-i{padding:16px 18px}.cl-vtc-i p{margin:6px 0 0;color:#92999F}`,
+.cl-vtc-i{padding:16px 18px}.cl-vtc-i p{margin:6px 0 0;color:#92999F}
+@media (prefers-reduced-motion:reduce){.cl-vtc,.cl-vtc *,.cl-vtc::before,.cl-vtc::after,.cl-vtc *::before,.cl-vtc *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.cl-vtc-th').forEach(function(b){b.addEventListener('click',function(){
 b.innerHTML='<video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" controls autoplay playsinline></video>'},{once:true})});})();`});
 
@@ -101,7 +103,8 @@ css:`.cl-faq{width:560px;max-width:100%;display:grid;gap:10px;color:#F5F5F0}
 .cl-faq summary::-webkit-details-marker{display:none}
 .cl-faq summary::after{content:"+";font-size:22px;line-height:1;color:#B9F36B;transition:transform .25s}
 .cl-faq details[open] summary::after{transform:rotate(45deg)}
-.cl-faq p{margin:0 0 18px;color:#92999F;line-height:1.6}`});
+.cl-faq p{margin:0 0 18px;color:#92999F;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.cl-faq,.cl-faq *,.cl-faq::before,.cl-faq::after,.cl-faq *::before,.cl-faq *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'faq',n:'Single-Open Accordion',d:'Accordion where opening one item closes the others, with animated height.',l:'Medium',s:'.cl-acc1',
 h:`<div class="cl-acc1">
@@ -115,7 +118,8 @@ css:`.cl-acc1{width:520px;max-width:100%;border-radius:16px;overflow:hidden;bord
 .cl-acc1 button[aria-expanded=true]::after{transform:rotate(180deg)}
 .cl-acc1 .pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;background:#1b1f22}
 .cl-acc1 button[aria-expanded=true]+.pn{grid-template-rows:1fr}
-.cl-acc1 .pn>div{overflow:hidden}.cl-acc1 p{margin:0;padding:16px 20px;color:#92999F}`,
+.cl-acc1 .pn>div{overflow:hidden}.cl-acc1 p{margin:0;padding:16px 20px;color:#92999F}
+@media (prefers-reduced-motion:reduce){.cl-acc1,.cl-acc1 *,.cl-acc1::before,.cl-acc1::after,.cl-acc1 *::before,.cl-acc1 *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.cl-acc1').forEach(function(a){var bs=a.querySelectorAll('button');bs.forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';bs.forEach(function(x){x.setAttribute('aria-expanded','false')});b.setAttribute('aria-expanded',String(!o))})})});})();`});
 
 R({c:'faq',n:'Two-Column FAQ Section',d:'Heading and contact prompt on the left, questions on the right.',l:'Easy',s:'.cl-faq2',p:'full',
@@ -151,7 +155,8 @@ css:`.cl-nacc{width:500px;max-width:100%;color:#F5F5F0}
 .cl-nacc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;font-size:18px;font-weight:600}
 .cl-nacc summary::-webkit-details-marker{display:none}
 .cl-nacc b{font-size:14px;color:#92999F;transition:color .2s}.cl-nacc details[open] b{color:#B9F36B}
-.cl-nacc p{margin:10px 0 0 36px;color:#92999F}`});
+.cl-nacc p{margin:10px 0 0 36px;color:#92999F}
+@media (prefers-reduced-motion:reduce){.cl-nacc,.cl-nacc *,.cl-nacc::before,.cl-nacc::after,.cl-nacc *::before,.cl-nacc *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'faq',n:'Glass FAQ Cards',d:'FAQ items as frosted cards in a grid, each with an expandable answer.',l:'Easy',s:'.cl-gfaq',
 h:`<div class="cl-gfaq"><details><summary>Is it beginner friendly?</summary><p>Yes, every recipe includes paste instructions.</p></details><details><summary>Mobile responsive?</summary><p>All recipes are tested on phone, tablet and desktop.</p></details></div>`,
@@ -169,7 +174,8 @@ css:`.cl-utab{width:460px;max-width:100%;color:#F5F5F0}
 .cl-utab [role=tab]{padding:12px 16px;border:0;background:none;color:#92999F;font:inherit;font-weight:600;cursor:pointer}
 .cl-utab [role=tab][aria-selected=true]{color:#F5F5F0}
 .cl-utab .bar{position:absolute;bottom:-1px;height:2px;background:#B9F36B;transition:left .3s,width .3s}
-.cl-utab [role=tabpanel]{padding:18px 4px;color:#92999F}`,
+.cl-utab [role=tabpanel]{padding:18px 4px;color:#92999F}
+@media (prefers-reduced-motion:reduce){.cl-utab,.cl-utab *,.cl-utab::before,.cl-utab::after,.cl-utab *::before,.cl-utab *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.cl-utab').forEach(function(w){var ts=[].slice.call(w.querySelectorAll('[role=tab]')),ps=w.querySelectorAll('[role=tabpanel]'),bar=w.querySelector('.bar');
 function sel(i,f){ts.forEach(function(t,j){t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;ps[j].hidden=j!==i});bar.style.left=ts[i].offsetLeft+'px';bar.style.width=ts[i].offsetWidth+'px';if(f)ts[i].focus()}
 ts.forEach(function(t,i){t.onclick=function(){sel(i)};t.onkeydown=function(e){if(e.key==='ArrowRight')sel((i+1)%ts.length,1);if(e.key==='ArrowLeft')sel((i-1+ts.length)%ts.length,1)}});sel(0)});})();`});
@@ -179,7 +185,8 @@ h:`<div class="cl-ptab" role="tablist"><span class="pill"></span><button role="t
 css:`.cl-ptab{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px;border-radius:999px;background:#22272B;border:1px solid #343A3F}
 .cl-ptab button{position:relative;z-index:1;padding:10px 22px;border:0;background:none;color:#92999F;font:inherit;font-weight:600;cursor:pointer;transition:color .25s}
 .cl-ptab button[aria-selected=true]{color:#151719}
-.cl-ptab .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:#B9F36B;transition:transform .3s cubic-bezier(.4,1.3,.6,1)}`,
+.cl-ptab .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:#B9F36B;transition:transform .3s cubic-bezier(.4,1.3,.6,1)}
+@media (prefers-reduced-motion:reduce){.cl-ptab,.cl-ptab *,.cl-ptab::before,.cl-ptab::after,.cl-ptab *::before,.cl-ptab *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.cl-ptab').forEach(function(w){var bs=w.querySelectorAll('button'),p=w.querySelector('.pill');p.style.width=bs[0].offsetWidth+'px';
 bs.forEach(function(b,i){b.onclick=function(){bs.forEach(function(x){x.setAttribute('aria-selected',x===b)});p.style.transform='translateX('+(i*b.offsetWidth)+'px)'}})});})();`});
 
@@ -204,7 +211,8 @@ css:`.cl-car{position:relative;width:520px;max-width:100%}
 .cl-car button{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(21,23,25,.7);color:#fff;font-size:24px;cursor:pointer}
 .cl-car .pv{left:10px}.cl-car .nx{right:10px}
 .cl-car .dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
-.cl-car .dots i{width:8px;height:8px;border-radius:999px;background:#343A3F;transition:.3s}.cl-car .dots i.on{background:#B9F36B;width:20px}`,
+.cl-car .dots i{width:8px;height:8px;border-radius:999px;background:#343A3F;transition:.3s}.cl-car .dots i.on{background:#B9F36B;width:20px}
+@media (prefers-reduced-motion:reduce){.cl-car,.cl-car *,.cl-car::before,.cl-car::after,.cl-car *::before,.cl-car *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.cl-car').forEach(function(c){var t=c.querySelector('.cl-car-tr'),n=t.children.length,d=c.querySelector('.dots');for(var k=0;k<n;k++)d.appendChild(document.createElement('i'));
 function cur(){return Math.round(t.scrollLeft/t.clientWidth)}function upd(){[].forEach.call(d.children,function(x,j){x.classList.toggle('on',j===cur())})}
 function go(i){t.scrollLeft=((i+n)%n)*t.clientWidth}c.querySelector('.pv').onclick=function(){go(cur()-1)};c.querySelector('.nx').onclick=function(){go(cur()+1)};t.addEventListener('scroll',upd);upd()});})();`});
@@ -234,7 +242,8 @@ b.onclick=function(){on=!on;if(on){t=setInterval(nx,3500);b.textContent='❚❚'
 R({c:'tabs',n:'3D Coverflow Carousel',d:'Cards rotate in 3D around a centre card. Click a side card to bring it forward.',l:'Advanced',s:'.cl-cov',
 h:`<div class="cl-cov"><div class="c">1</div><div class="c">2</div><div class="c">3</div><div class="c">4</div><div class="c">5</div></div>`,
 css:`.cl-cov{position:relative;width:480px;max-width:100%;height:220px;perspective:900px}
-.cl-cov .c{position:absolute;left:50%;top:10px;width:160px;height:200px;margin-left:-80px;border-radius:16px;display:grid;place-items:center;font-size:40px;font-weight:800;color:#151719;background:linear-gradient(135deg,#B9F36B,#A78BFA);transition:transform .5s,opacity .5s,filter .5s;cursor:pointer;box-shadow:0 20px 40px rgba(0,0,0,.4)}`,
+.cl-cov .c{position:absolute;left:50%;top:10px;width:160px;height:200px;margin-left:-80px;border-radius:16px;display:grid;place-items:center;font-size:40px;font-weight:800;color:#151719;background:linear-gradient(135deg,#B9F36B,#A78BFA);transition:transform .5s,opacity .5s,filter .5s;cursor:pointer;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){.cl-cov,.cl-cov *,.cl-cov::before,.cl-cov::after,.cl-cov *::before,.cl-cov *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.cl-cov').forEach(function(w){var cs=[].slice.call(w.querySelectorAll('.c')),a=2;
 function lay(){cs.forEach(function(c,i){var o=i-a;c.style.transform='translateX('+(o*110)+'px) translateZ('+(-Math.abs(o)*120)+'px) rotateY('+(-o*35)+'deg)';c.style.zIndex=10-Math.abs(o);c.style.filter=o?'brightness(.6)':'none'})}
 cs.forEach(function(c,i){c.onclick=function(){a=i;lay()}});lay()});})();`});
@@ -246,7 +255,8 @@ css:`.cl-tip{position:relative;padding:12px 20px;border-radius:10px;border:1px s
 .cl-tip::after,.cl-tip::before{position:absolute;left:50%;opacity:0;pointer-events:none;transition:.2s;transform:translate(-50%,4px)}
 .cl-tip::after{content:attr(data-tip);bottom:calc(100% + 10px);white-space:nowrap;padding:8px 12px;border-radius:8px;background:#B9F36B;color:#151719;font-size:13px;font-weight:600}
 .cl-tip::before{content:"";bottom:calc(100% + 4px);border:6px solid transparent;border-top-color:#B9F36B;border-bottom:0}
-.cl-tip:hover::after,.cl-tip:hover::before,.cl-tip:focus-visible::after,.cl-tip:focus-visible::before{opacity:1;transform:translate(-50%,0)}`});
+.cl-tip:hover::after,.cl-tip:hover::before,.cl-tip:focus-visible::after,.cl-tip:focus-visible::before{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.cl-tip,.cl-tip *,.cl-tip::before,.cl-tip::after,.cl-tip *::before,.cl-tip *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'tooltips',n:'Four-Direction Tooltips',d:'Tooltip variants for top, right, bottom and left placement.',l:'Easy',s:'.cl-tip4',
 h:`<div class="cl-tip4-w"><span class="cl-tip4 t" tabindex="0" data-tip="Top">Top</span><span class="cl-tip4 r" tabindex="0" data-tip="Right">Right</span><span class="cl-tip4 b" tabindex="0" data-tip="Bottom">Bottom</span><span class="cl-tip4 l" tabindex="0" data-tip="Left">Left</span></div>`,
@@ -257,7 +267,8 @@ css:`.cl-tip4-w{display:flex;gap:30px;padding:50px 60px}
 .cl-tip4.t::after{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%)}
 .cl-tip4.b::after{top:calc(100% + 8px);left:50%;transform:translateX(-50%)}
 .cl-tip4.r::after{left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
-.cl-tip4.l::after{right:calc(100% + 8px);top:50%;transform:translateY(-50%)}`});
+.cl-tip4.l::after{right:calc(100% + 8px);top:50%;transform:translateY(-50%)}
+@media (prefers-reduced-motion:reduce){.cl-tip4,.cl-tip4 *,.cl-tip4::before,.cl-tip4::after,.cl-tip4 *::before,.cl-tip4 *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'tooltips',n:'Info Icon Popover',d:'Small “i” icon that opens a rich popover on click, closes on outside click or Escape.',l:'Medium',s:'.cl-pop',
 h:`<p class="cl-pop-p">Annual billing <span class="cl-pop"><button aria-expanded="false" aria-label="More info">i</button><span class="cl-pop-b" role="dialog"><b>Save 20%</b>Pay yearly and get two months free. Cancel anytime from your dashboard.</span></span></p>`,
@@ -278,14 +289,16 @@ css:`.cl-hcard-p{color:#92999F}
 .cl-hcard-b{position:absolute;left:0;bottom:calc(100% + 10px);width:220px;padding:16px;border-radius:14px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;display:grid;gap:3px;opacity:0;visibility:hidden;transform:translateY(6px);transition:.2s;box-shadow:0 14px 30px rgba(0,0,0,.4);font-weight:400}
 .cl-hcard-b img{width:44px;height:44px;border-radius:50%;object-fit:cover;margin-bottom:6px}
 .cl-hcard-b small{color:#92999F}.cl-hcard-b em{font-style:normal;font-size:13px;color:#A78BFA}
-.cl-hcard:hover .cl-hcard-b,.cl-hcard:focus .cl-hcard-b{opacity:1;visibility:visible;transform:none}`});
+.cl-hcard:hover .cl-hcard-b,.cl-hcard:focus .cl-hcard-b{opacity:1;visibility:visible;transform:none}
+@media (prefers-reduced-motion:reduce){.cl-hcard,.cl-hcard *,.cl-hcard::before,.cl-hcard::after,.cl-hcard *::before,.cl-hcard *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'tooltips',n:'Animated Bounce Tooltip',d:'Tooltip that pops in with a springy bounce. Fun for CTAs.',l:'Easy',s:'.cl-btip',
 h:`<a href="#" class="cl-btip">Claim bonus<span>Only 7 left!</span></a>`,
 css:`.cl-btip{position:relative;display:inline-block;padding:14px 26px;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;text-decoration:none}
 .cl-btip span{position:absolute;bottom:calc(100% + 12px);left:50%;padding:6px 12px;border-radius:8px;background:#FF7777;color:#fff;font-size:12px;white-space:nowrap;transform:translateX(-50%) scale(0);transform-origin:bottom center;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
 .cl-btip span::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#FF7777}
-.cl-btip:hover span,.cl-btip:focus-visible span{transform:translateX(-50%) scale(1)}`});
+.cl-btip:hover span,.cl-btip:focus-visible span{transform:translateX(-50%) scale(1)}
+@media (prefers-reduced-motion:reduce){.cl-btip,.cl-btip *,.cl-btip::before,.cl-btip::after,.cl-btip *::before,.cl-btip *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ================= ALERTS & TOASTS ================= */
 R({c:'alerts',n:'Alert Banners Set',d:'Success, info, warning and error alert boxes with icons and close buttons.',l:'Easy',s:'.cl-alr',

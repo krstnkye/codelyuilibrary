@@ -10,14 +10,16 @@ css:`.cl-nav-glass{display:flex;align-items:center;justify-content:space-between
 .cl-nav-glass .links a{color:#aaa;text-decoration:none;transition:color .2s}.cl-nav-glass .links a:hover{color:#F5F5F0}
 .cl-nav-glass .cta{padding:8px 18px;background:#B9F36B;color:#151719;font-weight:700;border-radius:8px;text-decoration:none;transition:background .2s}
 .cl-nav-glass .cta:hover{background:#a8e250}
-@media (max-width:640px){.cl-nav-glass .links{display:none}}`});
+@media (max-width:640px){.cl-nav-glass .links{display:none}}
+@media (prefers-reduced-motion:reduce){.cl-nav-glass,.cl-nav-glass *,.cl-nav-glass::before,.cl-nav-glass::after,.cl-nav-glass *::before,.cl-nav-glass *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'navigation',n:'Centered Logo Navbar',d:'Navbar with centered logo and links split on both sides.',l:'Easy',s:'.cl-nav-center',
 h:`<nav class="cl-nav-center"><div class="left"><a href="#">Products</a><a href="#">Resources</a></div><a href="#" class="logo">CL</a><div class="right"><a href="#">Blog</a><a href="#">Contact</a></div></nav>`,
 css:`.cl-nav-center{display:flex;align-items:center;justify-content:center;gap:32px;padding:14px 24px;background:#151719;border-bottom:1px solid #222;font:500 14px/1 Inter,sans-serif}
 .cl-nav-center .left,.cl-nav-center .right{display:flex;gap:20px}
 .cl-nav-center a{color:#888;text-decoration:none;transition:color .2s}.cl-nav-center a:hover{color:#F5F5F0}
-.cl-nav-center .logo{width:40px;height:40px;display:grid;place-items:center;background:#B9F36B;color:#151719;font:800 16px "Space Grotesk",sans-serif;border-radius:10px;text-decoration:none}`});
+.cl-nav-center .logo{width:40px;height:40px;display:grid;place-items:center;background:#B9F36B;color:#151719;font:800 16px "Space Grotesk",sans-serif;border-radius:10px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.cl-nav-center,.cl-nav-center *,.cl-nav-center::before,.cl-nav-center::after,.cl-nav-center *::before,.cl-nav-center *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'navigation',n:'Hamburger Menu Navbar',d:'Responsive navbar that collapses to a hamburger menu on mobile.',l:'Medium',s:'.cl-nav-burger',
 h:`<nav class="cl-nav-burger"><a href="#" class="logo">Codely</a><button type="button" class="burger" aria-label="Menu"><span></span><span></span><span></span></button><div class="menu"><a href="#">Home</a><a href="#">About</a><a href="#">Services</a><a href="#">Contact</a></div></nav>`,
@@ -27,7 +29,8 @@ css:`.cl-nav-burger{display:flex;align-items:center;justify-content:space-betwee
 .cl-nav-burger .burger span{display:block;width:22px;height:2px;background:#F5F5F0;transition:all .2s}
 .cl-nav-burger .menu{display:flex;gap:20px}
 .cl-nav-burger .menu a{color:#888;text-decoration:none;transition:color .2s}.cl-nav-burger .menu a:hover{color:#F5F5F0}
-@media (max-width:640px){.cl-nav-burger .burger{display:flex}.cl-nav-burger .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#151719;padding:12px 20px;border-bottom:1px solid #222}.cl-nav-burger.open .menu{display:flex}}`,
+@media (max-width:640px){.cl-nav-burger .burger{display:flex}.cl-nav-burger .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#151719;padding:12px 20px;border-bottom:1px solid #222}.cl-nav-burger.open .menu{display:flex}}
+@media (prefers-reduced-motion:reduce){.cl-nav-burger,.cl-nav-burger *,.cl-nav-burger::before,.cl-nav-burger::after,.cl-nav-burger *::before,.cl-nav-burger *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var n=document.querySelector('.cl-nav-burger');if(!n)return;n.querySelector('.burger').addEventListener('click',function(){n.classList.toggle('open')})})()`});
 
 /* ============ HERO CTA SECTIONS ============ */
@@ -40,7 +43,8 @@ css:`.cl-hero-gradient{padding:80px 24px;text-align:center;background:linear-gra
 .cl-hero-gradient .primary{padding:14px 28px;background:#B9F36B;color:#151719;font-weight:700;border-radius:10px;text-decoration:none;transition:background .2s}
 .cl-hero-gradient .primary:hover{background:#a8e250}
 .cl-hero-gradient .secondary{padding:14px 28px;background:none;border:1px solid #333;color:#F5F5F0;font-weight:600;border-radius:10px;text-decoration:none;transition:all .2s}
-.cl-hero-gradient .secondary:hover{border-color:#B9F36B;color:#B9F36B}`});
+.cl-hero-gradient .secondary:hover{border-color:#B9F36B;color:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-hero-gradient,.cl-hero-gradient *,.cl-hero-gradient::before,.cl-hero-gradient::after,.cl-hero-gradient *::before,.cl-hero-gradient *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'heroes',n:'Split Hero',d:'Hero with text on one side and decorative element on the other.',l:'Medium',s:'.cl-hero-split',
 h:`<section class="cl-hero-split"><div class="text"><span class="badge">NEW</span><h1>The Future of UI Development</h1><p>Beautifully designed, production-ready components.</p><a href="#" class="cta">Start Building →</a></div><div class="visual"><div class="box"></div></div></section>`,
@@ -86,7 +90,8 @@ css:`.cl-pricing-3{display:flex;justify-content:center;gap:16px;padding:24px;fle
 .cl-pricing-3 button{padding:12px;background:none;border:1px solid #333;border-radius:8px;color:#F5F5F0;font:600 14px Inter,sans-serif;cursor:pointer;transition:all .2s}
 .cl-pricing-3 button:hover{border-color:#B9F36B;color:#B9F36B}
 .cl-pricing-3 .featured button{background:#B9F36B;border-color:#B9F36B;color:#151719}
-.cl-pricing-3 .featured button:hover{background:#a8e250}`});
+.cl-pricing-3 .featured button:hover{background:#a8e250}
+@media (prefers-reduced-motion:reduce){.cl-pricing-3,.cl-pricing-3 *,.cl-pricing-3::before,.cl-pricing-3::after,.cl-pricing-3 *::before,.cl-pricing-3 *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'pricing',n:'Toggle Pricing',d:'Pricing cards with monthly/annual toggle showing savings.',l:'Medium',s:'.cl-pricing-toggle',
 h:`<div class="cl-pricing-toggle"><div class="toggle"><span>Monthly</span><label class="sw"><input type="checkbox" checked><span class="track"><span class="thumb"></span></span></label><span>Annual <small>Save 20%</small></span></div><div class="plans"><div class="plan"><h3>Basic</h3><div class="price annual">$9<span>/mo</span></div><div class="price monthly" style="display:none">$12<span>/mo</span></div><button type="button">Choose Basic</button></div><div class="plan"><h3>Premium</h3><div class="price annual">$29<span>/mo</span></div><div class="price monthly" style="display:none">$39<span>/mo</span></div><button type="button">Choose Premium</button></div></div></div>`,
@@ -104,7 +109,8 @@ css:`.cl-pricing-toggle{padding:24px;font:400 14px/1.5 Inter,sans-serif;text-ali
 .cl-pricing-toggle .price{font:800 32px "Space Grotesk",sans-serif;color:#F5F5F0;margin-bottom:16px}
 .cl-pricing-toggle .price span{font-size:14px;font-weight:400;color:#888}
 .cl-pricing-toggle button{width:100%;box-sizing:border-box;padding:10px;background:none;border:1px solid #333;border-radius:8px;color:#F5F5F0;font:600 14px Inter,sans-serif;cursor:pointer;transition:all .2s}
-.cl-pricing-toggle button:hover{border-color:#B9F36B;color:#B9F36B}`,
+.cl-pricing-toggle button:hover{border-color:#B9F36B;color:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-pricing-toggle,.cl-pricing-toggle *,.cl-pricing-toggle::before,.cl-pricing-toggle::after,.cl-pricing-toggle *::before,.cl-pricing-toggle *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-pricing-toggle');if(!w)return;w.querySelector('input').addEventListener('change',function(e){var annual=e.target.checked;w.querySelectorAll('.annual').forEach(function(el){el.style.display=annual?'':'none'});w.querySelectorAll('.monthly').forEach(function(el){el.style.display=annual?'none':''})})})()`});
 
 /* ============ TEAM CARDS ============ */
@@ -114,7 +120,8 @@ css:`.cl-team-list{max-width:400px;font:400 14px/1.5 Inter,sans-serif}
 .cl-team-list .row{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid #222;transition:background .2s}
 .cl-team-list .row:hover{background:#1e2024}
 .cl-team-list .av{width:40px;height:40px;border-radius:50%;background:#B9F36B;color:#151719;display:grid;place-items:center;font:700 14px Inter,sans-serif;flex-shrink:0}
-.cl-team-list strong{display:block;color:#F5F5F0}.cl-team-list span{color:#888;font-size:13px}`});
+.cl-team-list strong{display:block;color:#F5F5F0}.cl-team-list span{color:#888;font-size:13px}
+@media (prefers-reduced-motion:reduce){.cl-team-list,.cl-team-list *,.cl-team-list::before,.cl-team-list::after,.cl-team-list *::before,.cl-team-list *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ BLOG CARDS ============ */
 R({c:'blog',n:'Blog List Row',d:'Compact horizontal blog post row for list views.',l:'Easy',s:'.cl-blog-row',
@@ -123,7 +130,8 @@ css:`.cl-blog-row{display:flex;align-items:center;gap:16px;padding:14px 0;border
 .cl-blog-row time{color:#666;font:500 13px Inter,sans-serif;white-space:nowrap;min-width:48px}
 .cl-blog-row h4{margin:0;font-size:14px}.cl-blog-row h4 a{color:#F5F5F0;text-decoration:none;transition:color .2s}.cl-blog-row h4 a:hover{color:#B9F36B}
 .cl-blog-row p{color:#888;margin:2px 0 0;font-size:13px}
-.cl-blog-row .cat{margin-left:auto;padding:3px 10px;background:#1e2024;color:#888;border-radius:4px;font:600 11px Inter,sans-serif;text-transform:uppercase;white-space:nowrap}`});
+.cl-blog-row .cat{margin-left:auto;padding:3px 10px;background:#1e2024;color:#888;border-radius:4px;font:600 11px Inter,sans-serif;text-transform:uppercase;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.cl-blog-row,.cl-blog-row *,.cl-blog-row::before,.cl-blog-row::after,.cl-blog-row *::before,.cl-blog-row *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'blog',n:'Featured Blog Hero',d:'Large featured blog post card with overlay text on a full-width image.',l:'Medium',s:'.cl-blog-hero',
 h:`<article class="cl-blog-hero"><div class="overlay"></div><div class="content"><span class="cat">Featured</span><h2>The State of Web Design in 2027</h2><p>Trends, tools, and techniques shaping the next generation of web experiences.</p><div class="meta"><span>Jane Doe</span><time>Dec 9, 2026</time><span>8 min read</span></div></div></article>`,
@@ -150,13 +158,15 @@ css:`.cl-cta-banner{padding:56px 24px;text-align:center;background:linear-gradie
 .cl-cta-banner h2{margin:0 0 8px;font:800 28px "Space Grotesk",sans-serif;color:#F5F5F0}
 .cl-cta-banner p{color:#888;margin:0 0 24px}
 .cl-cta-banner .btn{display:inline-block;padding:14px 32px;background:#B9F36B;color:#151719;font-weight:700;border-radius:10px;text-decoration:none;font-size:16px;transition:background .2s}
-.cl-cta-banner .btn:hover{background:#a8e250}`});
+.cl-cta-banner .btn:hover{background:#a8e250}
+@media (prefers-reduced-motion:reduce){.cl-cta-banner,.cl-cta-banner *,.cl-cta-banner::before,.cl-cta-banner::after,.cl-cta-banner *::before,.cl-cta-banner *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'rows',n:'Minimal CTA with Arrow',d:'Simple one-line CTA link with animated arrow.',l:'Easy',s:'.cl-cta-arrow',
 h:`<a href="#" class="cl-cta-arrow">Start your free trial <span>→</span></a>`,
 css:`.cl-cta-arrow{display:inline-flex;align-items:center;gap:8px;color:#B9F36B;font:600 16px/1 Inter,sans-serif;text-decoration:none;transition:gap .2s}
 .cl-cta-arrow:hover{gap:14px}
-.cl-cta-arrow span{transition:transform .2s}.cl-cta-arrow:hover span{transform:translateX(4px)}`});
+.cl-cta-arrow span{transition:transform .2s}.cl-cta-arrow:hover span{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.cl-cta-arrow,.cl-cta-arrow *,.cl-cta-arrow::before,.cl-cta-arrow::after,.cl-cta-arrow *::before,.cl-cta-arrow *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ FOOTER SECTIONS ============ */
 R({c:'footers',n:'Multi-Column Footer',d:'Full-width footer with logo, link columns, and bottom bar.',l:'Medium',s:'.cl-footer-cols',
@@ -171,14 +181,16 @@ css:`.cl-footer-cols{padding:0;background:#0d0f11;border-top:1px solid #222;font
 .cl-footer-cols .col a:hover{color:#F5F5F0}
 .cl-footer-cols .bottom{padding:16px 24px;border-top:1px solid #222;text-align:center}
 .cl-footer-cols .bottom p{margin:0;color:#666;font-size:12px}
-@media (max-width:640px){.cl-footer-cols .top{grid-template-columns:1fr 1fr}}`});
+@media (max-width:640px){.cl-footer-cols .top{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.cl-footer-cols,.cl-footer-cols *,.cl-footer-cols::before,.cl-footer-cols::after,.cl-footer-cols *::before,.cl-footer-cols *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'footers',n:'Minimal Footer',d:'Simple centered footer with links and copyright.',l:'Easy',s:'.cl-footer-min',
 h:`<footer class="cl-footer-min"><div class="links"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Support</a></div><p>© 2026 Codely. All rights reserved.</p></footer>`,
 css:`.cl-footer-min{padding:24px;text-align:center;border-top:1px solid #222;font:400 13px/1.5 Inter,sans-serif}
 .cl-footer-min .links{display:flex;justify-content:center;gap:20px;margin-bottom:12px}
 .cl-footer-min a{color:#888;text-decoration:none;transition:color .2s}.cl-footer-min a:hover{color:#F5F5F0}
-.cl-footer-min p{color:#666;margin:0}`});
+.cl-footer-min p{color:#666;margin:0}
+@media (prefers-reduced-motion:reduce){.cl-footer-min,.cl-footer-min *,.cl-footer-min::before,.cl-footer-min::after,.cl-footer-min *::before,.cl-footer-min *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ SOCIAL PROOF ============ */
 R({c:'social',n:'Review Score Badge',d:'Compact review score badge with star and rating number.',l:'Easy',s:'.cl-review-badge',
