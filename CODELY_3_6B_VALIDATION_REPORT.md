@@ -78,6 +78,13 @@
 - Existing JSON project HTTP acceptance remains passing after converting the adapter to await sync or async repositories.
 - The live PostgreSQL project test now extends through revision lookup, Project Brain, archive/unarchive, restore and duplicate. This expanded path has not been executed locally and needs Agent 03 acceptance.
 
+## Async authentication compatibility checkpoint
+
+- Existing JSON authentication and server acceptance: 20/20 passed.
+- Account lookup/mutation, session lookup and server authorization are now awaited throughout the existing route implementation.
+- Cookies, CSRF, password verification, paid-access enforcement, admin role checks, account lockouts, project ownership and unauthenticated static protection remain covered.
+- This is compatibility preparation, not PostgreSQL authentication acceptance. The PostgreSQL account/session/throttle repositories are not injected into the running application by this checkpoint.
+
 ## Executed validation
 
 Focused Node tests validate explicit driver selection, no silent fallback, test-target authorization, repository shape, UUID rejection, explicit legacy migration sources, transactional project save SQL, stale revision conflict, schema compatibility and required migration/RLS controls.

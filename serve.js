@@ -161,7 +161,7 @@ async function handleChat(req, res, member) {
   }
 }
 
-function serveStatic(req, res, base) {
+async function serveStatic(req, res, base) {
   base = base || root;
   let p;
   try { p = decodeURIComponent(req.url.split('?')[0]).replace(/\\/g, '/'); } catch (e) { return send(res, 400, 'Bad request'); }
@@ -171,7 +171,7 @@ function serveStatic(req, res, base) {
   const f = path.join(base, p);
   if (f !== base && !f.startsWith(base + path.sep)) return send(res, 403, 'Forbidden');
   if (BLOCKED.test(p)) return send(res, 404, 'Not found');
-  const signedIn = !!auth.member(req);
+  const signedIn = !!await auth.member(req);
   if (!signedIn && !PUBLIC.test(p)) {
     if (p === '/index.html') return fs.readFile(SIGN_IN_PAGE, function (err, data) {
       if (err) return send(res, 500, 'Sign-in page missing', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -186,11 +186,11 @@ function serveStatic(req, res, base) {
   });
 }
 
-function handle(req, res, base) {
+async function handle(req, res, base) {
   const url = req.url.split('?')[0];
   if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { auth.handle(req, res, url); return; }
   if (url.indexOf('/client-preview/') === 0 || url.indexOf('/api/client-preview/') === 0) { clientWorkspaces.handlePublic(req, res, url).then(function (handled) { if (handled === false && !res.headersSent) json(res, 404, { error: 'Preview not found.' }); }).catch(function (error) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(error); }); return; }
-  const member = url.indexOf('/api/') === 0 ? auth.member(req) : null;
+  const member = url.indexOf('/api/') === 0 ? await auth.member(req) : null;
   if (url.indexOf('/api/') === 0 && !member) return json(res, 401, { error: 'Sign in first.' });
   if (url === '/api/projects' || url.indexOf('/api/projects/') === 0) { projects.handle(req, res, url, member); return; }
   if (url === '/api/client-workspaces' || url.indexOf('/api/client-workspaces/') === 0) { clientWorkspaces.handle(req, res, url, member); return; }
@@ -198,12 +198,12 @@ function handle(req, res, base) {
   if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res, member).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(e); }); }
   if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res, member).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
-  serveStatic(req, res, base);
+  await serveStatic(req, res, base);
 }
 /* createServer(folder) serves any folder with the same rules; tools/server-check.js uses it. */
 function createServer(rootDirectory) {
   const base = path.resolve(rootDirectory || root);
-  return http.createServer(function (req, res) { handle(req, res, base); });
+  return http.createServer(function (req, res) { handle(req, res, base).catch(function (error) { console.error('[server]', error); if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); }); });
 }
 const server = createServer(root);
 
