@@ -70,6 +70,7 @@ function buildKnowledge(rootDirectory) {
       group: r.group, groupName: r.groupName, tags: r.tags, difficulty: r.difficulty, frameworks: r.frameworks,
       dependencies: r.dependencies.map(function (d) { return d.name; }), layout: r.layout, isSection: r.isSection,
       isAnimation: r.isAnimation, accessibility: r.accessibility, compat: r.compat.baseline,
+      order: r.order,
       sourceFile: r.raw.__sourceFile || '', addedAt: r.createdAt, updatedAt: r.updatedAt,
       size: { html: (r.code.html || '').length, css: (r.code.css || '').length, js: (r.code.js || '').length, tailwind: (r.code.tailwind || '').length },
       hash: hash(src), status: 'published'

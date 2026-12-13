@@ -3,6 +3,7 @@
    source 0.4. Small synonym map for common UI words. No network, no extra cost; scales to many
    thousands of records (inverted index, built once per knowledge rebuild). */
 'use strict';
+const Intent = require('../../core/search-intelligence.js');
 
 const STOP = new Set('a an and are as at be but by can do for from get give have how i in is it me my need of on or please show some that the this to use want what which with you your yung ang mga para gusto ako ko mo naman lang po ba na sa ng codely component components'.split(' '));
 const SYN = {
@@ -124,17 +125,18 @@ function indexResources(resources) {
 /* Component search with filters: {category, group, framework, tag, difficulty, animated, section, limit}. */
 function searchComponents(k, q, f) {
   f = f || {};
-  const cat = f.category ? String(f.category).toLowerCase() : '';
-  const filter = function (c) {
-    if (cat && c.category !== cat && c.categoryName.toLowerCase() !== cat && c.group !== cat) return false;
-    if (f.framework && c.frameworks.indexOf(f.framework) === -1) return false;
-    if (f.tag && c.tags.indexOf(String(f.tag).toLowerCase()) === -1) return false;
-    if (f.difficulty && c.difficulty.toLowerCase() !== String(f.difficulty).toLowerCase()) return false;
-    if (f.animated === true && !c.isAnimation) return false;
-    if (f.section === true && !c.isSection) return false;
-    return true;
-  };
-  return search(k.componentIndex, q, { filter: filter }).slice(0, Math.min(f.limit || 6, 20));
+  const analyzed = Intent.analyze(q);
+  /* The inverted index narrows ordinary queries before the richer shared reranker.
+     This keeps server retrieval comfortably below the 5 ms budget at 2,000+ records.
+     Empty-term constraint queries still inspect the full approved registry. */
+  const candidates = analyzed.terms.length ? search(k.componentIndex, q).slice(0, 160).map(function (hit) { return hit.doc; }) : k.components;
+  const ranked = Intent.rank(candidates, analyzed, {
+    category: f.category ? String(f.category).toLowerCase() : '', group: f.group,
+    framework: f.framework, tag: f.tag ? String(f.tag).toLowerCase() : '',
+    difficulty: f.difficulty, animated: f.animated, section: f.section,
+    limit: Math.min(f.limit || 6, 20)
+  });
+  return ranked.map(function (item) { return { doc: item.record, score: item.score, matchedTerms: item.matchedTerms, intent: item.intent }; });
 }
 function searchDocs(k, q, f) {
   f = f || {};
