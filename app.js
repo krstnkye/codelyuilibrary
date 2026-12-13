@@ -321,8 +321,7 @@ function buildSidebar(){
   h+=nl('brand-kits',navIcon('brand','v'),'Brand Kits');
   h+='<h6>CHECK &amp; FIX</h6>';
   h+=nl('a11y',navIcon('check','v'),'Accessibility Check');
-  h+=nl('checker',navIcon('check'),'Code Checker');
-  h+=nl('doctor',navIcon('doc','v'),'Code Doctor');
+  h+=nl('checkfix',navIcon('check'),'Code Check &amp; Fix');
   h+='<h6>WORKSPACE</h6>';
   h+=nl('dashboard',navIcon('grid','v'),'Dashboard');
   h+=nl('projects',navIcon('col'),'Projects');
@@ -380,7 +379,7 @@ function route(){
   var app=$('#app');
   app.innerHTML='';
   /* highlight sidebar */
-  $$('.sb a.nl').forEach(function(a){var on=a.getAttribute('data-v')===h||a.getAttribute('data-v')===view;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $$('.sb a.nl').forEach(function(a){var dv=a.getAttribute('data-v');var on=dv===h||dv===view||(dv==='checkfix'&&(view==='checker'||view==='doctor'));a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   /* legacy views: clear a stale top-nav highlight left by the previous page */
   $$('.cx-topnav a').forEach(function(a){if(a.getAttribute('data-nav')===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   /* close mobile sidebar */
@@ -421,8 +420,9 @@ function route(){
     else if(view==='collection'&&sub)renderCollection(sub,app);
     else if(view==='components')renderComponents(app);
     else if(view==='playground')renderPlayground(app);
-    else if(view==='checker')renderChecker(app);
-    else if(view==='doctor')renderDoctor(app);
+    else if(view==='checker')renderCheckFix(app,'check');
+    else if(view==='doctor')renderCheckFix(app,'fix');
+    else if(view==='checkfix')renderCheckFix(app,'check');
     else if(view==='brand')renderBrand(app);
     else if(view==='saved')renderSaved(app);
     else if(view==='recent')renderRecent(app);
@@ -681,19 +681,55 @@ function renderPlayground(app){
 }
 
 /* ===== CODE CHECKER ===== */
-function renderChecker(app){
+function renderCheckFix(app,tab){
+  tab=tab||'check';
   var sec=el('div','page');
-  sec.innerHTML='<div class="tool-h"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div><div><h1>Code Checker</h1><p style="color:var(--mute)">Paste your code to check for common issues</p></div></div>';
-  sec.innerHTML+='<p class="tool-scope">Rule-based checks for common paste mistakes: smart quotes, unbalanced CSS braces, HTML inside CSS, JavaScript syntax errors, duplicate IDs, selectors that match nothing, insecure image links and platform notes. It is not a full validator or linter. Want an automatic repair attempt instead? Use <a href="#doctor">Code Doctor</a>.</p>'
+  sec.innerHTML='<div class="tool-h"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div><div><h1>Code Check &amp; Fix</h1><p style="color:var(--mute)">Paste your code to check for issues or get automatic fixes</p></div></div>';
+  var isCheck=tab==='check';
+  sec.innerHTML+='<div class="cf-tabs" role="tablist" aria-label="Check or Fix">'
+    +'<button role="tab" class="cf-tab'+(isCheck?' on':'')+'" id="cf-tab-check" aria-selected="'+(isCheck?'true':'false')+'" aria-controls="cf-panel-check" tabindex="'+(isCheck?'0':'-1')+'">Check</button>'
+    +'<button role="tab" class="cf-tab'+(!isCheck?' on':'')+'" id="cf-tab-fix" aria-selected="'+(!isCheck?'true':'false')+'" aria-controls="cf-panel-fix" tabindex="'+(!isCheck?'0':'-1')+'">Fix</button>'
+    +'</div>';
+  /* Check panel */
+  sec.innerHTML+='<div role="tabpanel" id="cf-panel-check" aria-labelledby="cf-tab-check"'+(isCheck?'':' hidden')+'>'
+    +'<p class="tool-scope">Rule-based checks for common paste mistakes: smart quotes, unbalanced CSS braces, HTML inside CSS, JavaScript syntax errors, duplicate IDs, selectors that match nothing, insecure image links and platform notes. It is not a full validator or linter. Want an automatic repair attempt instead? Switch to the <b>Fix</b> tab.</p>'
     +'<div class="tool-work"><div class="tool-in">'
     +'<div class="form-grid"><div class="fld"><label for="ck-pf">Where will this code run?</label><select id="ck-pf">'+PFS.map(function(p){return'<option value="'+p.k+'">'+p.n+'</option>'}).join('')+'</select></div><div class="fld"><label for="ck-sel">Target selector (optional)</label><input class="inp" id="ck-sel" placeholder=".my-element"></div></div>'
     +'<div class="tool-ed"><label for="ck-html">HTML</label><textarea class="code" id="ck-html" rows="9" spellcheck="false" placeholder="Paste your HTML here..."></textarea></div>'
     +'<div class="tool-ed"><label for="ck-css">CSS</label><textarea class="code" id="ck-css" rows="9" spellcheck="false" placeholder="Paste your CSS here..."></textarea></div>'
     +'<div class="tool-ed"><label for="ck-js">JavaScript</label><textarea class="code" id="ck-js" rows="7" spellcheck="false" placeholder="Paste your JS here..."></textarea></div>'
     +'<button type="button" class="btn pri" id="ck-run" style="margin-top:12px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M5.5 8l2 2 3-3.5"/></svg>Check Code</button>'
-    +'</div><div class="tool-out" aria-live="polite"><h2 class="tool-out-h">Results</h2><div id="ck-results"><div class="tool-empty">Paste code on the left and choose <b>Check Code</b>. Errors, warnings and platform tips appear here, most serious first.</div></div></div></div>';
+    +'</div><div class="tool-out" aria-live="polite"><h2 class="tool-out-h">Results</h2><div id="ck-results"><div class="tool-empty">Paste code on the left and choose <b>Check Code</b>. Errors, warnings and platform tips appear here, most serious first.</div></div></div></div>'
+    +'</div>';
+  /* Fix panel */
+  sec.innerHTML+='<div role="tabpanel" id="cf-panel-fix" aria-labelledby="cf-tab-fix"'+(!isCheck?'':' hidden')+'>'
+    +'<p class="tool-scope">Code Doctor runs rule-based repairs on pasted code. It applies safe automatic fixes (smart quotes, missing closing braces, http image links, Dropbox links) and gives tips for the issue you pick. It does not use AI and cannot see your live site. Only want a list of problems? Switch to the <b>Check</b> tab.</p>'
+    +'<div class="tool-work"><div class="tool-in">'
+    +'<div class="fld"><label for="dr-issue">What\'s the issue?</label><select id="dr-issue"><option value="">I don\'t know / just check everything</option><option value="nothing">Nothing shows up</option><option value="styles">Styles not applying</option><option value="animation">Animation not playing</option><option value="js">JavaScript not working</option><option value="mobile">Layout broken on mobile</option><option value="image">Image not showing</option></select></div>'
+    +'<div class="tool-ed"><label for="dr-code">Your code</label><textarea class="code" id="dr-code" rows="18" spellcheck="false" placeholder="Paste your full code here (HTML, CSS, JS — all together is fine)..."></textarea></div>'
+    +'<button type="button" class="btn pri" id="dr-run" style="margin-top:12px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2z"/><path d="M5 10s1 1.5 3 1.5 3-1.5 3-1.5"/></svg>Fix My Code</button>'
+    +'</div><div class="tool-out" aria-live="polite"><h2 class="tool-out-h">Report</h2><div id="dr-results"><div class="tool-empty">Pick the issue, paste your code and choose <b>Fix My Code</b>. Applied fixes and tips appear here, followed by the corrected code to copy.</div></div></div></div>'
+    +'</div>';
   app.appendChild(sec);
+  /* Tab switching */
+  var tabs=sec.querySelectorAll('.cf-tab');
+  var panels=[sec.querySelector('#cf-panel-check'),sec.querySelector('#cf-panel-fix')];
+  function switchTab(idx){
+    tabs.forEach(function(t,i){var on=i===idx;t.classList.toggle('on',on);t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});
+    panels.forEach(function(p,i){if(i===idx)p.removeAttribute('hidden');else p.setAttribute('hidden','')});
+    tabs[idx].focus();
+  }
+  tabs[0].onclick=function(){switchTab(0)};
+  tabs[1].onclick=function(){switchTab(1)};
+  sec.querySelector('.cf-tabs').onkeydown=function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      var cur=e.key==='ArrowRight'?1:0;
+      switchTab(cur);
+      e.preventDefault();
+    }
+  };
   $('#ck-run').onclick=function(){runChecker()};
+  $('#dr-run').onclick=function(){runDoctor()};
 }
 
 function runChecker(){
@@ -765,19 +801,7 @@ function runChecker(){
 }
 
 /* ===== CODE DOCTOR ===== */
-function renderDoctor(app){
-  var sec=el('div','page');
-  sec.innerHTML='<div class="tool-h"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9" stroke-width="2.5"/><line x1="15" y1="9" x2="15.01" y2="9" stroke-width="2.5"/></svg></div><div><h1>Code Doctor</h1><p style="color:var(--mute)">Describe your issue and paste your code for a fix</p></div></div>';
-  sec.innerHTML+='<p class="tool-scope">Code Doctor runs rule-based repairs on pasted code. It applies safe automatic fixes (smart quotes, missing closing braces, http image links, Dropbox links) and gives tips for the issue you pick. It does not use AI and cannot see your live site. Only want a list of problems? Use <a href="#checker">Code Checker</a>.</p>'
-    +'<div class="tool-work"><div class="tool-in">'
-    +'<div class="fld"><label for="dr-issue">What\'s the issue?</label><select id="dr-issue"><option value="">I don\'t know / just check everything</option><option value="nothing">Nothing shows up</option><option value="styles">Styles not applying</option><option value="animation">Animation not playing</option><option value="js">JavaScript not working</option><option value="mobile">Layout broken on mobile</option><option value="image">Image not showing</option></select></div>'
-    +'<div class="tool-ed"><label for="dr-code">Your code</label><textarea class="code" id="dr-code" rows="18" spellcheck="false" placeholder="Paste your full code here (HTML, CSS, JS — all together is fine)..."></textarea></div>'
-    +'<button type="button" class="btn pri" id="dr-run" style="margin-top:12px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2z"/><path d="M5 10s1 1.5 3 1.5 3-1.5 3-1.5"/></svg>Fix My Code</button>'
-    +'</div><div class="tool-out" aria-live="polite"><h2 class="tool-out-h">Report</h2><div id="dr-results"><div class="tool-empty">Pick the issue, paste your code and choose <b>Fix My Code</b>. Applied fixes and tips appear here, followed by the corrected code to copy.</div></div></div></div>';
-  app.appendChild(sec);
-  $('#dr-run').onclick=function(){runDoctor()};
-}
-
+/* ===== CODE DOCTOR (fix engine, used by Check & Fix page) ===== */
 function runDoctor(){
   var code=$('#dr-code').value;
   var issue=$('#dr-issue').value;
