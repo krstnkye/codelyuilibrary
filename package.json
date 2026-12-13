@@ -4,7 +4,9 @@
   "private": true,
   "description": "Codely: AI-powered UI library and visual builder. Vanilla JS, no build step.",
   "license": "UNLICENSED",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node serve.js . 8080",
     "serve": "node serve.js . 8080",
@@ -35,7 +37,8 @@
     "qa:tier-d": "node --test tests/persistence-foundation.test.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.18.0"
+    "@anthropic-ai/sdk": "^1.18.0",
+    "pg": "8.23.1"
   },
   "devDependencies": {
     "playwright": "^1.50.0"

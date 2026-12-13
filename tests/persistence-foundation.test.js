@@ -8,6 +8,7 @@ const { loadPersistenceConfig } = require('../server/persistence/config.js');
 const Contracts = require('../server/persistence/contracts.js');
 const { createPostgresProjectRepository, assertSchemaCompatibility } = require('../server/persistence/postgres.js');
 const { createLegacyJsonSources } = require('../server/persistence/legacy-json.js');
+const { createPostgresPool, verifyPostgresPool, closePostgresPool } = require('../server/persistence/pool.js');
 const os = require('node:os');
 
 const owner = '11111111-1111-4111-8111-111111111111';
@@ -20,6 +21,27 @@ test('shared persistence never silently falls back without PostgreSQL configurat
   assert.throws(function () { loadPersistenceConfig({ CODELY_PERSISTENCE_DRIVER: 'postgres', DATABASE_URL: 'postgres://synthetic', CODELY_ENVIRONMENT: 'test' }); }, function (error) { return error.code === 'test_database_not_authorized'; });
   const config = loadPersistenceConfig({ CODELY_PERSISTENCE_DRIVER: 'postgres', DATABASE_URL: 'postgres://synthetic', CODELY_ENVIRONMENT: 'test', CODELY_ALLOW_TEST_DATABASE: 'true', CODELY_DATABASE_SSL: 'false' });
   assert.equal(config.shared, true); assert.equal(config.ssl, false); assert.equal(config.expectedSchemaVersion, 1);
+});
+
+test('PostgreSQL pool is bounded, TLS-verifying and never logs credentials', async function () {
+  let supplied, handler, ended = false;
+  function Pool(options) { supplied = options; this.on = function (name, fn) { if (name === 'error') handler = fn; }; this.end = async function () { ended = true; }; }
+  const config = loadPersistenceConfig({ CODELY_PERSISTENCE_DRIVER: 'postgres', DATABASE_URL: 'postgres://user:secret@example.test/codely', CODELY_DATABASE_SSL: 'true', CODELY_DATABASE_CA: 'line1\\nline2', CODELY_DATABASE_POOL_MAX: '4', CODELY_DATABASE_CONNECT_TIMEOUT_MS: '2500', CODELY_DATABASE_IDLE_TIMEOUT_MS: '9000', CODELY_DATABASE_STATEMENT_TIMEOUT_MS: '7000' });
+  let safeError;
+  const pool = createPostgresPool(config, { pg: { Pool: Pool }, onPoolError: function (error) { safeError = error; } });
+  assert.equal(supplied.max, 4); assert.equal(supplied.connectionTimeoutMillis, 2500); assert.equal(supplied.statement_timeout, 7000);
+  assert.deepEqual(supplied.ssl, { rejectUnauthorized: true, ca: 'line1\nline2' });
+  handler(Object.assign(new Error('postgres://user:secret@example.test/codely'), { code: 'ECONNRESET' }));
+  assert.deepEqual(safeError, { code: 'ECONNRESET', message: 'The shared database connection failed.' });
+  await closePostgresPool(pool); assert.equal(ended, true);
+});
+
+test('PostgreSQL readiness is explicit and fails closed', async function () {
+  const queries = [];
+  const ready = await verifyPostgresPool({ query: async function (sql) { queries.push(sql); return /max\(version\)/.test(sql) ? { rows: [{ version: 1 }] } : { rows: [{ ready: 1 }] }; } }, 1);
+  assert.deepEqual(ready, { ready: true, schemaVersion: 1 });
+  assert.equal(queries.length, 2);
+  await assert.rejects(verifyPostgresPool({ query: async function () { const error = new Error('private connection detail'); error.code = 'ECONNREFUSED'; throw error; } }, 1), function (error) { return error.code === 'persistence_unavailable' && error.status === 503 && error.causeCode === 'ECONNREFUSED' && !/private/.test(error.message); });
 });
 
 test('repository contracts reject incomplete providers', function () {
