@@ -47,7 +47,7 @@ Exact continuation: Agent 01 reviews the consumer against the finalized contract
 
 The website remains local-only at `http://localhost:8080`. GitHub publication is source synchronization, not deployment. Milestone 3.6 and 3.7 are approved planning targets, but paid services, real-data migration and public deployment require separate founder approval.
 
-Milestone 3.6A planning is recorded in `CODELY_PERSISTENCE_INVENTORY.md`, `CODELY_FOUNDER_DATA_DISCOVERY.md`, `CODELY_REAL_DATA_AUDIT.md`, `CODELY_DATABASE_ARCHITECTURE_PROPOSAL.md`, `CODELY_DATA_MIGRATION_PLAN.md`, `CODELY_ENVIRONMENT_SEPARATION.md` and `CODELY_CROSS_DEVICE_ACCEPTANCE_PLAN.md`. The exact continuation point is an isolated PostgreSQL adapter proof only after founder confirmation and approval.
+Milestone 3.6A planning is recorded in `CODELY_PERSISTENCE_INVENTORY.md`, `CODELY_FOUNDER_DATA_DISCOVERY.md`, `CODELY_REAL_DATA_AUDIT.md`, `CODELY_DATABASE_ARCHITECTURE_PROPOSAL.md`, `CODELY_DATA_MIGRATION_PLAN.md`, `CODELY_ENVIRONMENT_SEPARATION.md` and `CODELY_CROSS_DEVICE_ACCEPTANCE_PLAN.md`. The isolated PostgreSQL foundation is now implemented on `codex/milestone-3-6b-database-foundation`: contracts, schema v1, explicit environment guards and project CAS behavior have deterministic tests. The exact continuation point is to provide an approved disposable PostgreSQL runtime, execute the migration, validate grants/RLS, finish the remaining repositories, and run two Codely instances with synthetic accounts. Do not connect founder data or the founder-facing server before those gates pass.
 
 ## Blocked work
 

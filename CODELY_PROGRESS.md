@@ -71,6 +71,8 @@ Updated: 2026-12-13
 
 ## Current blockers and decisions
 
+- Milestone 3.6B is isolated from the founder application. PostgreSQL schema/runtime, RLS/grants, remaining repositories, cross-instance persistence and restore have not been executed. Do not merge or configure this branch as shared persistence until those gates pass.
+
 - Agent 03's original Git commit `6770902c` is not available from the remote, but its recovered four-file QA suite and eight historical reports are integrated from the founder-supplied archive. The independent contracts/HTTP gate passes 29/29, and Agent 02's compatible adaptation of its browser requirements passes 19/19.
 - Milestone 5 client/agency product UI remains unimplemented, but authorization, persistence and handoff contracts are available in `docs/CLIENT_WORKSPACE_CONTRACTS.md`.
 - Generated runtime data is synchronized at 809 recipe records and 57 chunks, but `index.html` still loads recipes eagerly. Do not claim incremental startup.
