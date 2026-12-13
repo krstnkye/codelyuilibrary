@@ -17,13 +17,15 @@ npm ci --ignore-scripts
 bash qa/postgres/run-acceptance.sh
 ```
 
-The script starts disposable PostgreSQL 16, applies migration `001_codely_foundation.sql`, creates the synthetic non-owner role, seeds two synthetic accounts, runs live tests, performs a backup/restore drill, and removes the container and volume on exit.
+The script starts disposable PostgreSQL 16, applies every migration in filename order, creates the synthetic non-owner role, seeds synthetic accounts, runs live tests, performs a backup/restore drill, and removes the container and volume on exit.
 
 ## Manual execution
 
 ```text
 docker compose -f qa/postgres/docker-compose.yml up -d --wait
-docker compose -f qa/postgres/docker-compose.yml exec -T db psql -U codely_app -d codely_test < migrations/postgres/001_codely_foundation.sql
+for migration in migrations/postgres/*.sql; do
+  docker compose -f qa/postgres/docker-compose.yml exec -T db psql -v ON_ERROR_STOP=1 -U codely_app -d codely_test < "$migration"
+done
 docker compose -f qa/postgres/docker-compose.yml exec -T db psql -U codely_app -d codely_test < qa/postgres/fixtures/prepare-runtime.sql
 docker compose -f qa/postgres/docker-compose.yml exec -T db psql -U codely_app -d codely_test < qa/postgres/fixtures/synthetic.sql
 DATABASE_ADMIN_URL=postgres://codely_app:qa-admin-pass@127.0.0.1:55432/codely_test \

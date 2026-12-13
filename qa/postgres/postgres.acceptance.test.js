@@ -8,6 +8,9 @@ const { Pool } = require('pg');
 const { loadPersistenceConfig } = require('../../server/persistence/config.js');
 const { createPostgresPool, verifyPostgresPool, closePostgresPool } = require('../../server/persistence/pool.js');
 const { createPostgresProjectRepository } = require('../../server/persistence/postgres.js');
+const { createPostgresAccountRepository } = require('../../server/persistence/accounts.js');
+const { createPostgresSessionRepository } = require('../../server/persistence/sessions.js');
+const { createPostgresAuthThrottleRepository } = require('../../server/persistence/auth-throttle.js');
 const { ACCOUNTS, project } = require('./fixtures/synthetic.js');
 
 const root = path.resolve(__dirname, '../..');
@@ -34,8 +37,10 @@ function config(url, overrides) {
 }
 
 async function applyMigration(pool) {
-  const sql = fs.readFileSync(path.join(root, 'migrations/postgres/001_codely_foundation.sql'), 'utf8');
-  await pool.query(sql);
+  const directory = path.join(root, 'migrations', 'postgres');
+  for (const name of fs.readdirSync(directory).filter(name => /^\d+.*\.sql$/.test(name)).sort()) {
+    await pool.query(fs.readFileSync(path.join(directory, name), 'utf8'));
+  }
 }
 
 async function seed(pool) {
@@ -47,14 +52,40 @@ async function seed(pool) {
 
 liveTest('schema readiness and migration repeatability', async () => {
   const admin = new Pool({ connectionString: adminUrl });
+  const application = createPostgresPool(config(databaseUrl));
   try {
     await applyMigration(admin);
     await applyMigration(admin);
     const version = await admin.query('SELECT max(version)::int AS version FROM codely_schema_migrations');
-    assert.equal(version.rows[0].version, 1);
+    assert.equal(version.rows[0].version, 2);
+    assert.deepEqual(await verifyPostgresPool(application, 2), { ready: true, schemaVersion: 2 });
     const tables = await admin.query("SELECT count(*)::int AS count FROM pg_tables WHERE schemaname='public' AND tablename LIKE 'codely_%'");
     assert.equal(tables.rows[0].count, 14);
-  } finally { await admin.end(); }
+  } finally { await closePostgresPool(application); await admin.end(); }
+});
+
+liveTest('account, hashed session and authentication throttle repositories persist durably', async () => {
+  const pool = createPostgresPool(config(databaseUrl));
+  const accountId = '33333333-3333-4333-8333-333333333333';
+  const passwordHash = 'scrypt$32768$8$1$YWJjZGVmZ2hpamtsbW5vcA==$YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXo=';
+  const tokenHash = 'c'.repeat(64), scopeHash = 'd'.repeat(64);
+  try {
+    await applyMigration(pool);
+    await pool.query('DELETE FROM codely_sessions WHERE account_id=$1', [accountId]);
+    await pool.query('DELETE FROM codely_auth_throttle WHERE scope_hash=$1', [scopeHash]);
+    await pool.query('DELETE FROM codely_accounts WHERE id=$1', [accountId]);
+    const accounts = createPostgresAccountRepository(pool), sessions = createPostgresSessionRepository(pool), throttle = createPostgresAuthThrottleRepository(pool);
+    const created = await accounts.create({ id: accountId, email: 'durable-auth@qa.invalid', name: 'Synthetic Durable Auth', role: 'user', status: 'active', hash: passwordHash, sessionVersion: 1 });
+    assert.equal(created.id, accountId); assert.equal(created.hash, passwordHash);
+    const updated = await accounts.update(accountId, { sessionVersion: 2, lastLoginAt: '2026-12-14T00:00:00.000Z' });
+    assert.equal(updated.sessionVersion, 2);
+    const session = await sessions.create({ accountId, tokenHash, role: 'user', sessionVersion: 2, expiresAt: '2099-01-01T00:00:00.000Z', deviceLabel: 'Synthetic instance A' });
+    assert.equal(session.tokenHash, tokenHash); assert.equal((await sessions.findByTokenHash(tokenHash)).accountId, accountId);
+    assert.equal(await sessions.revoke(tokenHash), true); assert.equal(await sessions.findByTokenHash(tokenHash), null);
+    let lock;
+    for (let i = 0; i < 5; i += 1) lock = await throttle.recordFailure(scopeHash, new Date(Date.UTC(2026, 11, 14, 0, 0, i)), { windowMs: 900000, lockAfter: 5, lockMs: 900000, lockMaxMs: 86400000 });
+    assert.equal(lock.lockCount, 1); assert.ok(lock.lockedUntil);
+  } finally { await closePostgresPool(pool); }
 });
 
 liveTest('project persistence, history and concurrent revision conflict', async () => {
@@ -98,6 +129,6 @@ liveTest('bounded query timeout is enforced by the pool', async () => {
 
 test('database outage is explicit and never falls back to JSON', async () => {
   const bad = createPostgresPool(config('postgres://invalid:invalid@127.0.0.1:39999/codely_test', { CODELY_DATABASE_CONNECT_TIMEOUT_MS: '1000' }));
-  try { await assert.rejects(verifyPostgresPool(bad, 1), error => error.code === 'persistence_unavailable' && error.status === 503 && /did not switch to local JSON/.test(error.message)); }
+  try { await assert.rejects(verifyPostgresPool(bad, 2), error => error.code === 'persistence_unavailable' && error.status === 503 && /did not switch to local JSON/.test(error.message)); }
   finally { await closePostgresPool(bad); }
 });

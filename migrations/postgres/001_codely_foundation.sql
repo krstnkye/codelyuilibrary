@@ -201,7 +201,7 @@ DROP POLICY IF EXISTS codely_idempotency_owner ON codely_idempotency;
 CREATE POLICY codely_idempotency_owner ON codely_idempotency USING (account_id = nullif(current_setting('codely.account_id', true), '')::uuid) WITH CHECK (account_id = nullif(current_setting('codely.account_id', true), '')::uuid);
 
 INSERT INTO codely_schema_migrations(version, name, checksum)
-VALUES (1, 'codely_foundation', 'managed-by-repository-manifest')
+VALUES (1, 'codely_foundation', '693c01ff1ed60fcdfe959c37e34c99e3cfcc76aeaedbc92b0ce5af8cd29f2939')
 ON CONFLICT (version) DO NOTHING;
 
 COMMIT;

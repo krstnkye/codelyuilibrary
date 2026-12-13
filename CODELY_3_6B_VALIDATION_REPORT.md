@@ -18,6 +18,14 @@
 - Verified by deterministic repository tests: pending account creation without a password, scrypt compatibility, UUID/session-version preservation, hashed-session creation/revocation, invalid raw-token rejection, transactional exponential lockout, schema-v2 guard and repeatable additive migration shape.
 - Not yet verified: real PostgreSQL syntax/execution for migration 002, durable sign-in after application wiring, multi-instance login, restart, grants/RLS or outage behavior.
 
+## Migration integrity and permanent QA checkpoint
+
+- Agent 03 contribution `80b4dd7` is integrated as an additive QA-only harness.
+- Focused persistence/authentication/migration tests: 15/15 passed locally.
+- Readiness now rejects missing, renamed, checksum-modified and unknown migration records, not only older/newer maximum versions.
+- Local QA harness result without Docker: one executable outage assertion passed, five live PostgreSQL tests explicitly skipped and eleven unfinished capabilities remained TODO. No skip or TODO is represented as acceptance.
+- Agent 03 live rerun command: `npm ci --ignore-scripts && bash qa/postgres/run-acceptance.sh`. Expected live schema version is 2 and the new account/session/throttle repository test must pass before those repositories are independently accepted.
+
 ## Environment
 
 - Windows local development

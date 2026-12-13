@@ -17,7 +17,7 @@ END $$;
 ALTER TABLE codely_auth_throttle VALIDATE CONSTRAINT codely_auth_throttle_scope_hash_format;
 
 INSERT INTO codely_schema_migrations(version, name, checksum)
-VALUES (2, 'auth_compatibility', 'managed-by-repository-manifest')
+VALUES (2, 'auth_compatibility', '9b30372ebb73624070ddd1933b46113210b9bfc6f4ecdb141dad7b4f9ab82e7c')
 ON CONFLICT (version) DO NOTHING;
 
 COMMIT;

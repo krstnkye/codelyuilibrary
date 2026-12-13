@@ -9,6 +9,7 @@ const Contracts = require('../server/persistence/contracts.js');
 const { createPostgresProjectRepository, assertSchemaCompatibility } = require('../server/persistence/postgres.js');
 const { createLegacyJsonSources } = require('../server/persistence/legacy-json.js');
 const { createPostgresPool, verifyPostgresPool, closePostgresPool } = require('../server/persistence/pool.js');
+const { loadExpectedMigrations } = require('../server/persistence/migrations.js');
 const os = require('node:os');
 
 const owner = '11111111-1111-4111-8111-111111111111';
@@ -38,9 +39,10 @@ test('PostgreSQL pool is bounded, TLS-verifying and never logs credentials', asy
 
 test('PostgreSQL readiness is explicit and fails closed', async function () {
   const queries = [];
-  const ready = await verifyPostgresPool({ query: async function (sql) { queries.push(sql); return /max\(version\)/.test(sql) ? { rows: [{ version: 2 }] } : { rows: [{ ready: 1 }] }; } }, 2);
+  const expected = loadExpectedMigrations(path.join(__dirname, '..'));
+  const ready = await verifyPostgresPool({ query: async function (sql) { queries.push(sql); if (/max\(version\)/.test(sql)) return { rows: [{ version: 2 }] }; if (/SELECT version,name,checksum/.test(sql)) return { rows: expected.map(function (item) { return { version: item.version, name: item.name, checksum: item.sha256 }; }) }; return { rows: [{ ready: 1 }] }; } }, 2);
   assert.deepEqual(ready, { ready: true, schemaVersion: 2 });
-  assert.equal(queries.length, 2);
+  assert.equal(queries.length, 3);
   await assert.rejects(verifyPostgresPool({ query: async function () { const error = new Error('private connection detail'); error.code = 'ECONNREFUSED'; throw error; } }, 1), function (error) { return error.code === 'persistence_unavailable' && error.status === 503 && error.causeCode === 'ECONNREFUSED' && !/private/.test(error.message); });
 });
 

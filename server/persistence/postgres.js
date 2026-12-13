@@ -3,6 +3,7 @@
 const Project = require('../../core/project.js');
 const ProjectBrain = require('../../core/project-brain.js');
 const { requireUuid, requireRevision, revisionConflict, unavailable } = require('./contracts.js');
+const { assertMigrationHistory } = require('./migrations.js');
 
 function rows(result) { return result && Array.isArray(result.rows) ? result.rows : []; }
 function row(result) { return rows(result)[0] || null; }
@@ -100,7 +101,7 @@ function createPostgresProjectRepository(pool) {
   };
 }
 
-async function assertSchemaCompatibility(pool, expectedVersion) {
+async function assertSchemaCompatibility(pool, expectedVersion, expectedMigrations) {
   const result = await pool.query('SELECT max(version) AS version FROM codely_schema_migrations');
   const actual = Number(row(result) && row(result).version || 0);
   if (actual !== expectedVersion) {
@@ -108,6 +109,7 @@ async function assertSchemaCompatibility(pool, expectedVersion) {
     error.code = 'schema_version_mismatch'; error.details = { expected: expectedVersion, actual: actual };
     throw error;
   }
+  if (expectedMigrations) await assertMigrationHistory(pool, expectedMigrations);
   return actual;
 }
 

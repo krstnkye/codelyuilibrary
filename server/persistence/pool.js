@@ -2,6 +2,8 @@
 
 const { DRIVERS, unavailable } = require('./contracts.js');
 const { assertSchemaCompatibility } = require('./postgres.js');
+const path = require('path');
+const { loadExpectedMigrations } = require('./migrations.js');
 
 function createPostgresPool(config, options) {
   options = options || {};
@@ -28,11 +30,12 @@ function createPostgresPool(config, options) {
   return pool;
 }
 
-async function verifyPostgresPool(pool, expectedSchemaVersion) {
+async function verifyPostgresPool(pool, expectedSchemaVersion, options) {
   if (!pool || typeof pool.query !== 'function') throw unavailable('A PostgreSQL pool is required.');
   try {
     await pool.query('SELECT 1 AS ready');
-    await assertSchemaCompatibility(pool, expectedSchemaVersion);
+    const expected = options && options.expectedMigrations || loadExpectedMigrations(options && options.root || path.join(__dirname, '..', '..'));
+    await assertSchemaCompatibility(pool, expectedSchemaVersion, expected);
     return { ready: true, schemaVersion: expectedSchemaVersion };
   } catch (error) {
     if (error && error.code === 'schema_version_mismatch') throw error;

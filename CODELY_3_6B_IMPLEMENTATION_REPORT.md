@@ -5,6 +5,8 @@
 - Pinned `pg` runtime dependency plus a bounded pool factory with strict PostgreSQL-only configuration, certificate-verifying TLS, connection/idle/statement timeouts, safe pool-error reporting, schema readiness verification and graceful close.
 - PostgreSQL account repository preserving existing UUIDs, normalized email, nullable pending hashes, compatible scrypt strings, roles, access dates and `sessionVersion` revocation.
 - Durable hashed-session repository and transactional opaque-scope authentication throttling; raw tokens, emails and passwords are not persisted by these adapters.
+- Canonical ordered migration manifest and full readiness comparison of version, name and normalized SHA-256; same-version schema drift no longer passes readiness.
+- Agent 03's reusable disposable-PostgreSQL harness, updated for schema v2 and live account/session/throttle repository acceptance.
 - Provider-independent repository method contracts for accounts, sessions, projects, personalization, brands, asset metadata, usage and idempotency.
 - Explicit `json` or `postgres` configuration. PostgreSQL mode requires `DATABASE_URL` and cannot silently fall back.
 - Test-database opt-in guard and environment/schema-version validation.
