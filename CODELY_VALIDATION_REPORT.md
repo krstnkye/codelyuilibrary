@@ -96,4 +96,10 @@ Fresh combined results on 2026-12-13:
 | Maintained `npm run e2e` | Passed: complete authenticated suite with no console errors |
 | Adapted `qa/agent03/browser.cjs` | Passed: 21/21 twice consecutively; 0 failed, blocked or untested |
 
-On this Windows host, installed Chrome/Edge crashed internally in Chromium site-instance code when the independent sandboxed-iframe harness used their default site-isolation configuration. The same unchanged assertions passed twice after adding the browser-only `--disable-site-isolation-trials` launch flag. No application code, acceptance assertion or isolation policy was weakened; preview iframes remain opaque-origin sandboxes without `allow-same-origin`. Independent Agent 03 reproduction on the published commit remains the final acceptance gate.
+The earlier Windows Chromium site-instance crash is resolved in the test setup without disabling site isolation. The synthetic parent page now receives a localhost HTTP SiteInstance before the opaque-origin `srcdoc` child is attached and the harness waits for the actual child document. Chrome passes 21/21 twice, Edge passes 21/21, and the maintained Chrome suite passes using standard security settings. Preview iframes remain opaque-origin sandboxes without `allow-same-origin`. See `CODELY_BROWSER_VALIDATION_REPORT.md`; independent Agent 03 reproduction remains the final acceptance gate.
+
+## Final prelaunch frontend integration
+
+Agent 02 commits `fa964b1`, `7b1f415` and `65be3d9` are integrated after master `30789df`. They preserve the accessibility and Knowledge gates while adding truthful authenticated-account Settings, browser-local workspace disclosure, accessible legacy dialogs, accurate manual-integration labels, V1 launch documentation, the Project Core proposal and Claude Design handoff.
+
+Fresh combined validation remains 125/125 automated, 29/29 contracts/HTTP, 21/21 adapted browser on Chrome and Edge, complete maintained E2E, 809 runtime components, 300 reduced-motion recipes, 953 approved resources, and zero registry or Knowledge errors/warnings.

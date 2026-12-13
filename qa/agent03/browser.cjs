@@ -74,6 +74,10 @@ function unzip(buffer) {
         return recipe;
       });
       async function mount(page, recipe) {
+        // Assign a normal HTTP SiteInstance before attaching the opaque-origin
+        // srcdoc frame. Chromium on Windows can terminate an unassigned
+        // about:blank page when site isolation creates the sandboxed child.
+        if (page.url() === 'about:blank') await page.goto(base + '/auth');
         await page.setContent('<iframe title="Reduced-motion component preview" sandbox="allow-scripts"></iframe>');
         const locator = page.locator('iframe');
         await locator.evaluate(function (frame, source) {
@@ -83,6 +87,7 @@ function unzip(buffer) {
         const frame = handle && await handle.contentFrame();
         assert.ok(frame, 'representative component frame is missing');
         await frame.waitForLoadState('domcontentloaded');
+        await frame.waitForFunction(function () { return document.body && document.body.children.length > 0; });
         return frame;
       }
 
