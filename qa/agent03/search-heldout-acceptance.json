@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "purpose": "Independent acceptance set; not part of the exposed 107-query benchmark and not used for tuning.",
+  "derivation": "Exact IDs and accepted families are derived from the current 809-record registry metadata. No fabricated resources are expected. Ambiguous natural-language cases use family/compatibility predicates and remain reviewable.",
+  "cases": [
+    {"id":"H01","query":"Soft Bounce Button","objective":"exact-name ranking","expected":"soft-bounce-button first"},
+    {"id":"H02","query":"soft bounc button","objective":"one-edit typo tolerance","expected":"soft-bounce-button first"},
+    {"id":"H03","query":"pindutan","objective":"Taglish synonym","expected":"top result is a button from the derived acceptable set"},
+    {"id":"H04","query":"dialog popup","objective":"synonym matching","expected":"top result group is modals"},
+    {"id":"H05","query":"React navigation","objective":"framework compatibility and family ranking","expected":"top result group navigation; every result React-compatible"},
+    {"id":"H06","query":"Systeme.io pricing","objective":"Systeme.io compatibility","expected":"top result group pricing; every result Systeme-compatible"},
+    {"id":"H07","query":"luxury editorial hero","objective":"natural-language family ranking","expected":"top result group heroes"},
+    {"id":"H08","query":"drag drop file uploader","objective":"function ranking","expected":"drag-and-drop-file-uploader first"},
+    {"id":"H09","query":"quantum teleportation widget","objective":"honest no-match","expected":"empty result"},
+    {"id":"H10","query":"unicorn blockchain teleporter","objective":"honest no-match","expected":"empty result"},
+    {"id":"H11","query":"animated cursor effect","objective":"animation and cursor family ranking","expected":"top result group hover"},
+    {"id":"H12","query":"Next.js analytics dashboard","objective":"framework compatibility and family ranking","expected":"top result group dashboards; every result Next-compatible"}
+  ]
+}
