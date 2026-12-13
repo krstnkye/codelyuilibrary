@@ -12,7 +12,7 @@ for (const name of [
   'live migration checksum verification',
   'live TLS certificate and hostname verification',
   'two running application instances sharing PostgreSQL',
-  'personalization repositories',
+  'personalization HTTP wiring',
   'private asset repository and storage authorization',
   'AI usage ledger repository and reservation lifecycle',
   'idempotency repository and replay semantics'

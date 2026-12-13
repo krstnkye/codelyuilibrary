@@ -9,6 +9,7 @@
 - Agent 03's reusable disposable-PostgreSQL harness, updated for schema v2 and live account/session/throttle repository acceptance.
 - Central persistence composition initializes the configured driver, verifies PostgreSQL schema readiness before exposing repositories, closes failed pools, and validates the complete repository set by default.
 - The existing synchronous HTTP application now rejects PostgreSQL mode with `postgres_application_wiring_incomplete` instead of silently opening founder JSON stores. JSON founder mode is unchanged; partial PostgreSQL composition requires an explicit development-only option.
+- Owner-scoped personalization repository for revision-protected account settings/preferences/recently-used keys, atomic favorites replacement and revision-protected ordered collections. Credential-like settings keys, unsafe resource identifiers and oversized documents are rejected.
 - Provider-independent repository method contracts for accounts, sessions, projects, personalization, brands, asset metadata, usage and idempotency.
 - Explicit `json` or `postgres` configuration. PostgreSQL mode requires `DATABASE_URL` and cannot silently fall back.
 - Test-database opt-in guard and environment/schema-version validation.

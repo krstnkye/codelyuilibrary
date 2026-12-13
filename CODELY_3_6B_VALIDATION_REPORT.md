@@ -46,6 +46,14 @@
 - `npm run check`: passed at 809 components, 57 chunks, 300 reduced-motion recipes and 953 Knowledge resources with zero production warnings.
 - PostgreSQL configuration now fails closed with `postgres_application_wiring_incomplete` in the existing synchronous HTTP entry point. This is a safety gate, not a claim that HTTP PostgreSQL persistence is complete.
 
+## Personalization repository checkpoint
+
+- Focused personalization/composition/foundation: 19/19 passed.
+- Full `npm test`: 161 passed, 6 live-PostgreSQL checks skipped, 11 unfinished HTTP/storage/usage capabilities reported as TODO, zero failures (178 total).
+- `npm run lint`: passed, 336 files and 809 recipes.
+- `npm run check`: passed with 809 components, 57 chunks, 300 reduced-motion recipes and 953 Knowledge resources; zero registry or Knowledge warnings.
+- A concrete live PostgreSQL test now covers settings, preferences, recently used, favorites, collections and cross-account isolation. It remains skipped locally and requires Agent 03's disposable database execution.
+
 ## Executed validation
 
 Focused Node tests validate explicit driver selection, no silent fallback, test-target authorization, repository shape, UUID rejection, explicit legacy migration sources, transactional project save SQL, stale revision conflict, schema compatibility and required migration/RLS controls.

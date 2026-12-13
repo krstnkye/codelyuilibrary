@@ -8,13 +8,15 @@ const { createPostgresAccountRepository } = require('./accounts.js');
 const { createPostgresSessionRepository } = require('./sessions.js');
 const { createPostgresAuthThrottleRepository } = require('./auth-throttle.js');
 const { createPostgresProjectRepository } = require('./postgres.js');
+const { createPostgresPersonalizationRepository } = require('./personalization.js');
 
 function postgresRepositories(pool) {
   return Object.freeze({
     accounts: createPostgresAccountRepository(pool),
     sessions: createPostgresSessionRepository(pool),
     authThrottle: createPostgresAuthThrottleRepository(pool),
-    projects: createPostgresProjectRepository(pool)
+    projects: createPostgresProjectRepository(pool),
+    personalization: createPostgresPersonalizationRepository(pool)
   });
 }
 

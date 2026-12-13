@@ -11,6 +11,7 @@ const { createPostgresProjectRepository } = require('../../server/persistence/po
 const { createPostgresAccountRepository } = require('../../server/persistence/accounts.js');
 const { createPostgresSessionRepository } = require('../../server/persistence/sessions.js');
 const { createPostgresAuthThrottleRepository } = require('../../server/persistence/auth-throttle.js');
+const { createPostgresPersonalizationRepository } = require('../../server/persistence/personalization.js');
 const { ACCOUNTS, project } = require('./fixtures/synthetic.js');
 
 const root = path.resolve(__dirname, '../..');
@@ -106,6 +107,26 @@ liveTest('project persistence, history and concurrent revision conflict', async 
     const history = await repoOne.history(ACCOUNTS.alice, created.id);
     assert.deepEqual(history.map(item => item.revision), [2, 1]);
   } finally { await closePostgresPool(one); await closePostgresPool(two); await admin.end(); }
+});
+
+liveTest('settings, recently used, favorites and collections synchronize through PostgreSQL', async () => {
+  const admin = new Pool({ connectionString: adminUrl });
+  const pool = createPostgresPool(config(databaseUrl));
+  try {
+    await applyMigration(admin); await seed(admin);
+    await admin.query('DELETE FROM codely_collection_items WHERE collection_id IN (SELECT id FROM codely_collections WHERE account_id=$1)', [ACCOUNTS.alice]);
+    await admin.query('DELETE FROM codely_collections WHERE account_id=$1', [ACCOUNTS.alice]);
+    await admin.query('DELETE FROM codely_favorites WHERE account_id=$1', [ACCOUNTS.alice]);
+    await admin.query('DELETE FROM codely_account_settings WHERE account_id=$1', [ACCOUNTS.alice]);
+    const repo = createPostgresPersonalizationRepository(pool);
+    const settings = await repo.saveSettings(ACCOUNTS.alice, 0, { preferences: { theme: 'dark' }, recentlyUsed: ['component:glass-hero'] });
+    assert.equal(settings.revision, 1); assert.equal((await repo.getSettings(ACCOUNTS.alice)).preferences.theme, 'dark');
+    assert.deepEqual(await repo.replaceFavorites(ACCOUNTS.alice, ['component:glass-hero', 'prompt:launch']), ['component:glass-hero', 'prompt:launch']);
+    assert.deepEqual(await repo.listFavorites(ACCOUNTS.alice), ['component:glass-hero', 'prompt:launch']);
+    const collection = await repo.saveCollection(ACCOUNTS.alice, { name: 'Launch', resources: ['component:glass-hero', 'prompt:launch'] });
+    assert.equal(collection.revision, 1); assert.deepEqual((await repo.listCollections(ACCOUNTS.alice))[0].resources, ['component:glass-hero', 'prompt:launch']);
+    assert.deepEqual(await repo.listFavorites(ACCOUNTS.bob), []);
+  } finally { await closePostgresPool(pool); await admin.end(); }
 });
 
 rlsTest('non-owner role enforces account and tenant isolation', async () => {

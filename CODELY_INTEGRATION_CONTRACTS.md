@@ -72,6 +72,7 @@ Final consolidation authority: Agent 03 must follow `CODELY_HANDOFF_TO_AGENT03.m
 
 - `server/persistence/contracts.js` defines the shared repository vocabulary and stable error codes.
 - `server/persistence/accounts.js`, `sessions.js` and `auth-throttle.js` preserve the existing JSON authentication fields while storing only compatible password hashes, SHA-256 session/CSRF hashes and opaque throttle scopes. These adapters are not active until `server/auth.js` is deliberately wired and live PostgreSQL acceptance passes.
+- `server/persistence/personalization.js` stores account settings, preferences and bounded recently-used resource keys in one optimistic-revision document; favorites replacement and collection writes are transactional and owner-scoped. Public HTTP routes are not yet active.
 - Schema version 2 is the required database version for this branch. Startup must reject older/newer schemas rather than applying migrations automatically or falling back to JSON.
 - `CODELY_PROJECT_CORE_CONTRACT.md` freezes project summaries, sync states and conflict behavior for Agent 02.
 - PostgreSQL mode requires explicit configuration and never falls back to JSON when unavailable.
