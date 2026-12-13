@@ -1,15 +1,15 @@
 {
-  "syncedAt": "2026-12-13T19:37:05.384Z",
-  "previousSync": "2026-12-13T19:37:04.859Z",
-  "durationMs": 311,
+  "syncedAt": "2026-12-13T19:44:09.473Z",
+  "previousSync": "2026-12-13T19:44:08.910Z",
+  "durationMs": 351,
   "totals": {
-    "components": 1500,
+    "components": 1558,
     "categories": 57,
     "prompts": 42,
     "docs": 83,
-    "resources": 1644,
+    "resources": 1702,
     "resourceTypes": {
-      "component": 1500,
+      "component": 1558,
       "prompt": 42,
       "documentation": 35,
       "product": 6,
