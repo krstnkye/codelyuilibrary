@@ -24,6 +24,8 @@ Updated: 2026-12-13
 
 ## Next three product tasks
 
+0. Preserve the verified founder environment: use the external founder directory only through `tools/start-founder.ps1`; never package it, and re-run normal sign-in after restart. This provides durable local access only, not cross-device synchronization.
+
 1. Agent 01/03 independently validate and integrate the pre-launch correction contribution into the published recovery branch, then rerun all gates on the exact merged commit.
 2. Founder privately confirms whether the three-record non-test account store identified in `CODELY_FOUNDER_DATA_DISCOVERY.md` contains the canonical founder identity; export browser workspace data from every used PC/laptop profile without committing it.
 3. After approval, Agent 01 versions the Project Core mapping and implements repository interfaces, schema guards and PostgreSQL adapters against an isolated synthetic test database. Do not connect or migrate founder data in that batch.

@@ -23,6 +23,7 @@ Updated: 2026-12-13
 | Agent 01 — Final Milestone 3.5 integration | `codex/codely-master-recovery` from `36eead4` | Integrate Agent 02 accessibility stabilization, regenerate unified delivery, run complete acceptance and publish recovery branch | Completed and published; integration, generated-artifact, documentation and packaging locks released for independent Agent 03 acceptance |
 | Agent 01 — Final frontend integration | `codex/codely-master-recovery` from `30789df` | Integrate Agent 02 prelaunch frontend corrections, run combined acceptance, refresh unified delivery and publish recovery branch | Completed and validated; master integration and QA-harness locks release after packaging/publication |
 | Agent 01 — Milestone 3.6A persistence inventory | `codex/milestone-3-6a-persistence-inventory` from `36eead4` | Read-only persistence inventory, masked founder-data discovery, real-data audit and centralized database/migration architecture planning | Completed and integrated as documentation only; no production code, stored record, database, cloud service or deployment changed |
+| Agent 01 — Founder environment stabilization | `codex/founder-environment-stabilization` from `e55e877` | Explicit founder/recovery/synthetic environments, startup guards, safe environment disclosure and reproducible Windows founder startup | Active isolated worktree; owns `server/data-environment.js`, founder startup tooling, narrow auth/session/settings integration and focused tests. Private data remains outside Git |
 
 ## Shared-file ownership
 
