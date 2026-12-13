@@ -491,7 +491,7 @@
       var u = auth.user;
       if (!u) { b.setAttribute('href', '#login'); b.removeAttribute('aria-haspopup'); b.innerHTML = SVG_LOCK + '<span>Sign in</span>'; b.onclick = null; return; }
       b.setAttribute('href', '#account'); b.setAttribute('aria-haspopup', 'menu');
-      b.innerHTML = avatar(u) + '<span class="cx-acct-name">' + esc(u.name || u.email.split('@')[0]) + '</span>';
+      var full = u.name || u.email.split('@')[0]; b.innerHTML = avatar(u) + '<span class="cx-acct-name">' + esc(String(full).split(' ')[0]) + '</span>'; b.title = full;
       b.setAttribute('aria-label', 'Account menu for ' + u.email);
       b.onclick = function (e) {
         e.preventDefault();

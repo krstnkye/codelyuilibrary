@@ -503,7 +503,7 @@ function buildTopBarControls(){
   var ctl=document.createElement('div');
   ctl.className='lab-ctl';
   ctl.innerHTML='<button class="xr-btn" id="xr-toggle" aria-pressed="'+getXray()+'" title="Design X-Ray"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6"/><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/><circle cx="8" cy="8" r="2.5"/></svg><span>X-Ray</span></button>'
-    +'<button class="gear" id="lab-gear" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="9" r="3"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.1 3.1l1.4 1.4M13.5 13.5l1.4 1.4M3.1 14.9l1.4-1.4M13.5 4.5l1.4-1.4"/></svg></button>';
+    +'<button class="gear" id="lab-gear" aria-expanded="false" aria-label="Quick preferences: motion, X-Ray and sound" title="Quick preferences"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h7M14 5h1M3 13h1M8 13h7"/><circle cx="12" cy="5" r="2"/><circle cx="6" cy="13" r="2"/></svg></button>';
 
   // insert before the ask button
   var ask=top.querySelector('#ask-btn');

@@ -651,3 +651,45 @@ html[data-motion=reduce] .cx-auth-wave *,html[data-motion=reduced] .cx-auth-wave
 .cr-history-list>div{background:var(--c-bg-2);padding:12px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .cr-history-list strong,.cr-history-list small{display:block}
 .cr-history-list small{color:var(--c-muted);margin-top:3px}
+
+/* ---------- Claude Design: global header and sidebar (strict audit batch 1) ---------- */
+/* Search never collapses below a usable width, so the icon and the shortcut hint cannot overlap. */
+@media (min-width:561px){.top .search{flex:1 1 260px;min-width:220px}}
+.top .search input{text-overflow:ellipsis}
+/* The top links duplicate the sidebar. Show them only when the sidebar is hidden on desktop. */
+@media (min-width:1081px){html:not(.sb-collapsed) .cx-topnav{display:none}}
+/* One sidebar toggle on desktop (the header button). The in-sidebar close button stays for the mobile drawer. */
+@media (min-width:901px){.sb-hide{display:none}}
+/* Account chip: truncate long names cleanly. */
+.top .cx-acct{min-width:0;max-width:200px}
+.cx-acct-name{white-space:nowrap;display:inline-block;vertical-align:middle}
+/* Collapsible sidebar groups for secondary destinations. */
+.sb details.sb-more{margin:2px 0}
+.sb details.sb-more>summary{list-style:none;display:flex;align-items:center;gap:8px;margin:12px 0 4px;padding:6px 10px;border-radius:8px;font:600 11px/1 var(--bf);color:var(--dim);text-transform:uppercase;letter-spacing:.02em;cursor:pointer}
+.sb details.sb-more>summary::-webkit-details-marker{display:none}
+.sb details.sb-more>summary::after{content:"";margin-left:auto;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.sb details.sb-more[open]>summary::after{transform:rotate(45deg)}
+.sb details.sb-more>summary:hover{color:var(--c-text);background:var(--c-surface)}
+.sb details.sb-more>summary:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.sb details.sb-more>summary::after{transition:none}}
+html[data-motion=reduce] .sb details.sb-more>summary::after{transition:none}
+
+/* ---------- Claude Design: Code Checker and Code Doctor workspace ---------- */
+.tool-scope{max-width:820px;margin:12px 0 4px;color:var(--c-muted);font-size:14px;line-height:1.55}
+.tool-scope a{color:var(--c-primary)}
+.tool-work{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:20px;align-items:start;margin-top:16px}
+.tool-in{min-width:0}
+.tool-ed{margin-top:14px}
+.tool-ed label{display:block;font-size:12.5px;font-weight:600;color:var(--c-muted);margin-bottom:6px}
+.tool-ed textarea.code{display:block;width:100%;min-height:180px;padding:14px;border:1px solid var(--c-border);border-radius:12px;background:#0d0f11;color:#d3dceb}
+.tool-ed textarea.code:focus{border-color:var(--c-primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-primary) 22%,transparent)}
+#dr-code{min-height:380px}
+.tool-out{position:sticky;top:88px;padding:16px;border:1px solid var(--c-border);border-radius:14px;background:var(--c-surface);max-height:calc(100vh - 110px);overflow:auto}
+.tool-out-h{font-size:15px;margin:0 0 12px}
+.tool-out #ck-results>*+*,.tool-out #dr-results>*+*{margin-top:8px}
+.tool-empty{color:var(--c-muted);font-size:13.5px;line-height:1.55;padding:18px;border:1px dashed var(--c-border);border-radius:12px}
+.tool-fixed-h{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.tool-fixed-h label{font-weight:600;font-size:13px}
+@media (max-width:1080px){.tool-work{grid-template-columns:1fr}.tool-out{position:static;max-height:none}}
+.tool-out .res span{color:var(--c-text);font-size:13.5px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.tool-out .res code{white-space:normal}
