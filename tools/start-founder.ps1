@@ -16,8 +16,7 @@ $node = Get-Command node -ErrorAction Stop
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $branch = 'packaged-source'
 $commit = ''
-$insideWorktree = (& git -C $repo rev-parse --is-inside-work-tree 2>$null)
-if ($LASTEXITCODE -eq 0 -and ($insideWorktree -join '').Trim() -eq 'true') {
+if (Test-Path -LiteralPath (Join-Path $repo '.git')) {
   $branch = (& git -C $repo branch --show-current).Trim()
   $commit = (& git -C $repo rev-parse HEAD).Trim()
 } else {
