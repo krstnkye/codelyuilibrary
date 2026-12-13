@@ -1,6 +1,6 @@
 # Codely continuation checkpoint
 
-Updated: 2026-12-12
+Updated: 2026-12-13
 
 ## Current integration baseline
 
@@ -11,8 +11,9 @@ Updated: 2026-12-12
 - Agent 03's current-contract two-account acceptance and verified reconciliation records are integrated at `629a4d9`.
 - Critical acceptance fixes are preserved at `c40ebf1`: late cancellation produces no subsequent tool events or dispatches, and published-registry results cannot use empty, unknown or mismatched provenance.
 - Agent 02's final acceptance commits `f7e7cf0`, `e00be80` and `dc84b86` are integrated as `dda55a8`, `86433bc` and `fbc6032`.
-- The combined candidate passes 124/124 automated tests and the complete maintained browser suite.
-- The recovered Agent 03 contracts/HTTP suite passes 29/29, and Agent 02's adapted browser harness passes 19/19 with no blocked or untested requirements.
+- Agent 02's accessibility commits `86bceb9` and `db89e55` are integrated as `7ce1449` and `15debf2`; all 809 recipes clear the component audit and 300 include reduced-motion handling.
+- The combined candidate passes 125/125 automated tests and the complete maintained browser suite.
+- The recovered Agent 03 contracts/HTTP suite passes 29/29, and Agent 02's adapted browser harness passes 21/21 twice consecutively with no failed, blocked or untested requirements.
 - Agent 01's `codex/agent01-knowledge-core-corrections` contribution is integrated after `84eb7f9`: Knowledge synchronization indexes 953 approved resources with zero errors and zero warnings. Independent Agent 03 review found no contribution defect.
 
 ## Next three product tasks

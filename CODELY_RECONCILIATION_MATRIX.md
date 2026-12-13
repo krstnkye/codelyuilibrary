@@ -1,6 +1,6 @@
 # Codely master reconciliation matrix
 
-Updated: 2026-12-12
+Updated: 2026-12-13
 
 Candidate branch: `codex/codely-master-recovery`
 
@@ -66,6 +66,8 @@ Agent 03 checkpoints `70e497f`, `b2c553e` and `0526c45` and their Cloud archives
 Agent 03's reported QA Git commit `6770902c03d48eaa027b04da2457ab20df3f5585` remains absent from the authoritative remote and accessible Git object databases. Its four essential QA files and eight historical reports were recovered from the founder-supplied archive and integrated semantically at `ae74a9a`; the independent contracts/HTTP suite passes 29/29. The archive explicitly records that its patch was reconstructed from pasted source, so it is evidence-equivalent at the file level, not a recovered original Git commit.
 
 Agent 02 adapted `qa/agent03/browser.cjs` without weakening its requirements. The current master passes all 19 Creator and AI-2 gates with 0 failed, blocked or untested, while the maintained browser suite also passes.
+
+Agent 02's final accessibility range (`86bceb9`, `db89e55`) is integrated as `7ce1449`, `15debf2`. It adds two reduced-motion requirements to the adapted harness, bringing it to 21 checks. The master passes all 21 twice consecutively, preserves normal animation timeline progression, validates reduced motion in component, AI Studio and Creator previews/exports, and reduces the component audit from 69 warnings to zero. Agent 02's documentation-only frontend audit `8a4c5e5` is preserved as `4be3ac3`.
 
 ## Knowledge Core correction integration
 

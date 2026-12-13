@@ -1,6 +1,6 @@
 # Codely master candidate validation report
 
-Date: 2026-12-12
+Date: 2026-12-13
 
 Branch: `codex/codely-master-recovery`
 
@@ -80,3 +80,20 @@ The dedicated `codex/agent02-final-accessibility-stabilization` contribution sta
 The component audit moved from 69 warnings to 0 without applying a global `animation:none`: affected recipes use scoped, near-instant, single-iteration fallbacks so content and necessary interaction feedback remain available. Canonical runtime and Knowledge artifacts were regenerated through `npm run components:export`.
 
 Fresh results: 125/125 automated tests; 29/29 Agent 03 contracts/HTTP; 21/21 adapted browser checks in five consecutive runs; complete maintained E2E suite; lint 252 files/809 recipes; repository check 809 components/57 chunks/953 resources with zero errors and zero warnings.
+
+## Final Milestone 3.5 integrated checkpoint
+
+Agent 02's accessibility implementation commits `86bceb9` and `db89e55` are integrated into `codex/codely-master-recovery` as `7ce1449` and `15debf2`. The read-only Milestone 3.6A persistence audit and Agent 02's frontend audit at `8a4c5e5` are also preserved without changing application persistence or external data.
+
+Fresh combined results on 2026-12-13:
+
+| Command / check | Result |
+|---|---|
+| `npm test` | Passed: 125/125 |
+| `npm run lint` | Passed: 252 source files and 809 recipes |
+| `npm run check` | Passed: 809 components, 57 chunks, 953 approved resources, 42 prompts; 0 registry errors, 0 registry warnings, 0 Knowledge errors and 0 Knowledge warnings |
+| `node --test qa/agent03/contracts.cjs qa/agent03/http.cjs` | Passed: 29/29 |
+| Maintained `npm run e2e` | Passed: complete authenticated suite with no console errors |
+| Adapted `qa/agent03/browser.cjs` | Passed: 21/21 twice consecutively; 0 failed, blocked or untested |
+
+On this Windows host, installed Chrome/Edge crashed internally in Chromium site-instance code when the independent sandboxed-iframe harness used their default site-isolation configuration. The same unchanged assertions passed twice after adding the browser-only `--disable-site-isolation-trials` launch flag. No application code, acceptance assertion or isolation policy was weakened; preview iframes remain opaque-origin sandboxes without `allow-same-origin`. Independent Agent 03 reproduction on the published commit remains the final acceptance gate.

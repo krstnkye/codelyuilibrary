@@ -1,6 +1,6 @@
 # Founder Testing Baseline 02
 
-Date: 2026-12-12
+Date: 2026-12-13
 
 ## Local address
 
@@ -47,4 +47,4 @@ Hosted AI requires a server-side provider key. Without one, Codely must show det
 
 This testing installation is local-only. GitHub stores the authoritative source, but no Vercel, Netlify, Render, Railway or other public deployment is authorized. Do not expose the local server publicly or activate paid infrastructure without separate founder approval.
 
-The current Knowledge Core contains 953 approved resources and zero Knowledge warnings. The component audit still reports 69 reduced-motion warnings assigned to Agent 02; do not interpret the passing Knowledge checks as resolution of those component-level findings.
+The current Knowledge Core contains 953 approved resources with zero Knowledge warnings. The component audit covers all 809 recipes and now reports zero errors and zero warnings; 300 recipes provide component-level reduced-motion handling. Independent Agent 03 acceptance and founder approval remain required before Milestone 3.5 is declared complete.
