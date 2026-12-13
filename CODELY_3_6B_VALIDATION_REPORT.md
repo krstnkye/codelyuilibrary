@@ -1,5 +1,13 @@
 # Milestone 3.6B validation report
 
+## PostgreSQL pool completion checkpoint
+
+- `npm test`: 145/145 passed on the separate completion branch.
+- `npm run lint`: passed, 320 files and 809 recipes.
+- `npm run check`: passed, 809 runtime components, 57 chunks, 300 recipes with reduced-motion rules and 953 Knowledge resources; zero production registry/Knowledge errors or warnings.
+- Focused persistence suite: 9/9 passed, including strict driver selection, bounded TLS pool configuration, redacted outage handling, readiness/schema checks and project compare-and-swap behavior.
+- Live PostgreSQL, two-instance, backup/restore and outage acceptance: blocked in this environment because `docker`, `podman` and `psql` are unavailable. Prior Agent 03 evidence is preserved but is not presented as a fresh execution.
+
 ## Environment
 
 - Windows local development
