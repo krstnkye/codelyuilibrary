@@ -264,6 +264,7 @@ function showBoot(onDone){
   var div=document.createElement('div');
   div.className='boot'+(reduced?' static':' run');
   div.setAttribute('role','dialog');
+  div.setAttribute('aria-modal','true');
   div.setAttribute('aria-label','Codely boot sequence');
   div.innerHTML='<div class="boot-in">'
     +'<div class="boot-term"><div class="boot-bar"><i></i><i></i><i></i><span>terminal</span></div>'
@@ -286,6 +287,8 @@ function showBoot(onDone){
 
   function finish(){
     setIntroSeen();
+    div.setAttribute('aria-hidden','true');
+    div.setAttribute('inert','');
     div.classList.add('out');
     document.body.classList.remove('booting');
     trapClose();

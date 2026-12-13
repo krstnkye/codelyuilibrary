@@ -8,7 +8,7 @@
   function err(e) { CX.notify(e && e.message ? e.message : String(e), 'error'); }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function codeOf(c) { return { html: c && c.html || '', css: c && c.css || '', js: c && c.js || '' }; }
-  function localNote() { return '<div class="cx-local">' + icon('user') + '<span><b>Local workspace.</b> Saved in this browser only. Export it from <a href="#settings">Settings</a> to back it up. Cloud accounts and sync: Coming Soon.</span></div>'; }
+  function localNote() { return '<div class="cx-local" data-local-scope>' + icon('user') + '<span><b>On this device.</b> Workspace projects, collections, favorites, brand kits and AI history shown here are saved in this browser only. Export them from <a href="#settings">Settings</a> to back them up. Creator account copies are saved only when you explicitly choose that action; they are not included in these workspace totals. Full workspace sync and team sharing are unavailable.</span></div>'; }
   function empty(title, text, actions, state) {
     var d = el('div', { class: 'cx-empty' }, '<div data-m></div><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p><div class="cx-row" style="justify-content:center">' + (actions || '') + '</div>');
     $('[data-m]', d).appendChild(CX.mascot(state || 'waiting', 90));
@@ -239,19 +239,19 @@
       '<div class="cx-grid cx-mt" style="--min:170px">' + [['folder', 'Projects', ps.length, '#projects'], ['layers', 'Collections', s.collections().length, '#collections'], ['star', 'Favorites', favs.length, '#favorites'], ['palette', 'Brand kits', s.brandKits().length, '#brand-kits'], ['spark', 'AI results', hist.length, '#ai']].map(function (x) {
         return '<a class="cx-card hoverable" href="' + x[3] + '" style="text-decoration:none;color:inherit"><div class="cx-row" style="justify-content:space-between"><span class="cx-muted">' + x[1] + '</span>' + icon(x[0]) + '</div><div style="font:700 30px/1.1 var(--font-head);margin-top:8px">' + x[2] + '</div></a>';
       }).join('') + '</div>' +
-      '<section class="cx-section"><div class="cx-row" style="justify-content:space-between"><h2>Recent projects</h2><a href="#projects">All projects</a></div><div class="cx-grid cx-mt-s" style="--min:260px" data-rp></div></section>' +
+      '<section class="cx-section"><div class="cx-row" style="justify-content:space-between"><h2>Recent projects on this device</h2><a href="#projects">All projects</a></div><div class="cx-grid cx-mt-s" style="--min:260px" data-rp></div></section>' +
       '<section class="cx-section"><div class="cx-row" style="justify-content:space-between"><h2>Favorites</h2><a href="#favorites">All favorites</a></div><div class="cx-results grid cx-mt-s" data-fv></div></section>' +
-      '<section class="cx-section"><h2>Recent AI work</h2><div class="cx-hist cx-mt-s" data-ah></div></section>' + CX.footer() + '</div>';
+      '<section class="cx-section"><h2>Recent AI work on this device</h2><div class="cx-hist cx-mt-s" data-ah></div></section>' + CX.footer() + '</div>';
     $('[data-np]', root).onclick = function () { CX.newProject(function (p) { location.hash = '#projects/' + p.id; }); };
     var rp = $('[data-rp]', root);
-    if (!ps.length) rp.appendChild(empty('No projects yet', 'Projects hold the components and pages you are building, with version history.', '<button type="button" class="btn pri" data-np2>' + icon('plus') + 'Create your first project</button>', 'pointing-right'));
+    if (!ps.length) rp.appendChild(empty('No projects on this device yet', 'Device-local projects hold the components and pages you are building, with version history.', '<button type="button" class="btn pri" data-np2>' + icon('plus') + 'Create your first project</button>', 'pointing-right'));
     ps.slice(0, 6).forEach(function (p) { rp.appendChild(projectCard(p)); });
     var np2 = $('[data-np2]', root); if (np2) np2.onclick = $('[data-np]', root).onclick;
     var fv = $('[data-fv]', root);
     if (!favs.length) fv.appendChild(empty('No favorites yet', 'Tap the star on any component to keep it here.', '<a class="btn" href="#components">Browse components</a>', 'idle'));
     favs.slice(-4).reverse().forEach(function (id) { fv.appendChild(CX.card(CX.reg.byId[id])); });
     var ah = $('[data-ah]', root);
-    ah.innerHTML = hist.length ? hist.slice(0, 6).map(function (h) { return '<button type="button" data-h="' + esc(h.id) + '"><b>' + esc(h.result && h.result.title || h.mode) + '</b><small>' + esc(h.mode) + ' · ' + esc(U.ago(h.at)) + '</small></button>'; }).join('') : '<p class="cx-muted">Nothing yet. Results you generate in AI Studio appear here.</p>';
+    ah.innerHTML = hist.length ? hist.slice(0, 6).map(function (h) { return '<button type="button" data-h="' + esc(h.id) + '"><b>' + esc(h.result && h.result.title || h.mode) + '</b><small>' + esc(h.mode) + ' · ' + esc(U.ago(h.at)) + '</small></button>'; }).join('') : '<p class="cx-muted">No AI results saved on this device yet. Results you generate in AI Studio appear here.</p>';
     $$('[data-h]', ah).forEach(function (b) { b.onclick = function () { location.hash = '#ai?history=' + encodeURIComponent(b.getAttribute('data-h')); }; });
   };
   function projectCard(p) {
@@ -517,11 +517,24 @@
       '<section class="cx-card cx-stack"><h2 style="font-size:18px">AI provider</h2><div class="cx-provider" data-ai><span class="cx-spin"></span> Checking…</div><p class="cx-hint" style="margin:0">API keys are only ever set on the server in a <code>.env</code> file. Codely never asks for keys in the browser.</p></section>' +
       '<section class="cx-card cx-stack"><h2 style="font-size:18px">Your data</h2>' + localNote() + '<div class="cx-row"><button type="button" class="btn sm" data-exp>' + icon('download') + 'Export workspace (.json)</button><label class="btn sm" style="cursor:pointer">' + icon('upload') + 'Import workspace<input type="file" accept="application/json,.json" data-imp class="cx-sr"></label></div><p class="cx-hint" style="margin:0">Import adds projects, collections, brand kits and favorites. It never overwrites or deletes what you already have.</p>' +
       '<hr style="border:0;border-top:1px solid var(--c-border);width:100%"><div><h3 style="font-size:15px;color:var(--c-error)">Danger zone</h3><p class="cx-hint">Deletes every project, collection, brand kit, favorite and AI result in this browser.</p><button type="button" class="btn sm danger" data-clear>' + icon('trash') + 'Delete all local data</button></div></section>' +
-      '<section class="cx-card cx-stack"><h2 style="font-size:18px">Account</h2><p class="cx-muted" style="margin:0">Sign-in, cloud sync and team sharing: <span class="cx-badge vio">Coming Soon</span></p></section></div></div>';
+      '<section class="cx-card cx-stack" data-settings-account aria-live="polite"><h2 style="font-size:18px">Account</h2><div class="cx-provider"><span class="cx-spin"></span> Checking your authenticated session…</div></section></div></div>';
     $$('[data-th]', root).forEach(function (b) { b.onclick = function () { CX.applyTheme(b.getAttribute('data-th')); $$('[data-th]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }; });
     $$('[data-mo]', root).forEach(function (b) { b.onclick = function () { var v = b.getAttribute('data-mo'); if (LAB.setMotion) LAB.setMotion(v === 'system' ? null : v); $$('[data-mo]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); CX.notify('Motion: ' + b.textContent, 'info'); }; });
     $('[data-intro]', root).onclick = function () { if (LAB.replayBoot) LAB.replayBoot(); else CX.notify('Intro is not available', 'info'); };
     var sb = $('[data-sound]', root); if (sb) sb.onclick = function () { var on = !LAB.getSound(); LAB.setSound(on); sb.setAttribute('aria-pressed', String(on)); sb.textContent = 'Sound effects: ' + (on ? 'on' : 'off'); };
+    var accountBox = $('[data-settings-account]', root);
+    CX.auth.ready().then(function (user) {
+      if (!accountBox.isConnected) return;
+      if (!user) {
+        accountBox.innerHTML = '<h2 style="font-size:18px">Account</h2><div class="cx-stack"><p class="cx-muted" style="margin:0"><b>Session status unavailable.</b> Codely could not confirm the current authenticated account. Your device-local workspace remains available.</p><a class="btn sm" href="#login">Open sign in</a><p class="cx-hint" style="margin:0">Full workspace sync and team sharing are unavailable.</p></div>';
+        return;
+      }
+      var display = user.name ? '<b>' + esc(user.name) + '</b><span class="cx-hint">' + esc(user.email) + '</span>' : '<b>' + esc(user.email) + '</b>';
+      accountBox.innerHTML = '<h2 style="font-size:18px">Account</h2><div class="cx-row" style="justify-content:space-between"><div class="cx-stack" style="gap:3px">' + display + '<span class="cx-badge pri">Signed in · ' + esc(user.role || 'member') + '</span></div></div><div class="cx-row"><a class="btn sm" href="#account">' + icon('user') + 'Manage account</a>' + (user.role === 'admin' ? '<a class="btn sm" href="#admin">Admin console</a>' : '') + '<button type="button" class="btn sm" data-settings-signout>Sign out</button></div><p class="cx-hint" style="margin:0">Authentication and private Creator account copies are supported. Full workspace sync and team sharing are unavailable.</p>';
+      $('[data-settings-signout]', accountBox).onclick = function () { CX.auth.signOut(); };
+    }).catch(function () {
+      if (accountBox.isConnected) accountBox.innerHTML = '<h2 style="font-size:18px">Account</h2><p class="cx-muted" style="margin:0">Session status unavailable. Check your connection and try again. Device-local workspace data is unchanged.</p>';
+    });
     $('[data-exp]', root).onclick = function () { CX.download('codely-workspace-' + new Date().toISOString().slice(0, 10) + '.json', CX.store.exportWorkspace(), 'application/json'); };
     $('[data-imp]', root).onchange = function () {
       var f = this.files[0], inp = this; if (!f) return;
