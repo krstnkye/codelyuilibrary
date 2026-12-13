@@ -66,6 +66,12 @@ Milestone 3.6A planning is recorded in `CODELY_PERSISTENCE_INVENTORY.md`, `CODEL
 - Complete-project WordPress, GoHighLevel, Systeme.io and other external-platform adapters are not implemented or verified.
 - Client identities, team roles and binary Brand Vault assets require additional authorized backend contracts.
 
+## Search intelligence continuation
+
+- Agent 02's contribution uses one shared deterministic ranker across browser discovery and server Knowledge Core retrieval. It does not change the Agent 03 gold fixture.
+- Agent 03 should rerun the original scorer, independently label the 88 curator-required rows, and correct only demonstrably invalid fixture derivations through its own review process. In particular, empty acceptable/highly-relevant sets create mathematical aggregate ceilings.
+- Agent 01 should integrate the contribution only after exact-commit regression validation. The next product improvement is a reviewed platform-compatibility model; do not infer native platform support from code-export guidance.
+
 ## Required gates
 
 Current combined validation passes `npm run lint`, `npm test`, `npm run check` and `npm run e2e`. Re-run all four after any consolidation change. Verify the isolated founder account database separately because `.data` and synthetic test data are intentionally excluded from Git and transfer archives.
