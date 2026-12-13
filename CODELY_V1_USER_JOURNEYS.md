@@ -1,6 +1,7 @@
-# Codely V1 user journey map
+# Codely V1 user journeys
 
-**Baseline:** `36eead418027e473573005b5e1c67e7e112e77a8`
+**Master baseline:** `36eead418027e473573005b5e1c67e7e112e77a8`
+**Frontend correction checkpoint:** `7b1f415` (full commit recorded after publication)
 
 ## Journey 1 — Discover → Preview → Customize → Save → Export
 

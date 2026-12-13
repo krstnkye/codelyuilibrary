@@ -1,5 +1,7 @@
 # Codely UX improvement plan
 
+> Audit-era plan for baseline `36eead4`. Current implementation status is authoritative in `CODELY_FRONTEND_IMPLEMENTATION_BACKLOG.md`; the 69 motion warnings and the audited Settings/dialog defects have since been corrected on separate Agent 02 contributions pending integration.
+
 **Baseline:** `36eead418027e473573005b5e1c67e7e112e77a8`
 **Principle:** reduce ambiguity before adding features. This plan does not authorize backend or production changes.
 
