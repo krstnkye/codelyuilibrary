@@ -41,6 +41,20 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   ok(await p.locator('input[type="email"]:visible').count()===0&&await p.isVisible('text=Your sign-in email cannot be changed.'),'account email is read-only');
   await p.fill('#ac-name','E2E Profile');await p.click('[data-name-form] button[type="submit"]');await p.waitForSelector('text=Your name was set once and is now locked.');
   ok(await p.locator('#ac-name').count()===0&&await p.isVisible('text=E2E Profile'),'profile name can be set only once');
+  await p.goto(base+'#settings');await p.waitForSelector('[data-settings-account]');
+  ok(await p.locator('[data-settings-account]').getByText('e2e@example.com',{exact:true}).isVisible()&&await p.getByRole('link',{name:'Manage account',exact:true}).isVisible(),'settings shows the current authenticated account and a supported account action');
+  ok(await p.locator('[data-settings-account]').getByRole('button',{name:'Sign out',exact:true}).isVisible()&&await p.locator('[data-settings-account]').getByText('Full workspace sync and team sharing are unavailable',{exact:false}).isVisible(),'settings accurately separates authentication from unavailable workspace sync');
+  ok(await p.isVisible('text=On this device')&&await p.isVisible('text=Creator account copies are saved only when you explicitly choose that action'),'settings distinguishes browser-local workspace data from explicit account copies');
+  ok(await p.locator('#drawer[hidden][inert][aria-hidden="true"]').count()===1&&await p.locator('#chat[hidden][inert][aria-hidden="true"]').count()===1,'closed legacy dialogs are hidden from focus and the accessibility tree');
+  await p.goto(base+'#components');await p.waitForTimeout(300);await p.click('#fab');await p.waitForFunction(()=>document.activeElement&&document.activeElement.id==='chin');
+  ok(await p.locator('#chat[aria-hidden="false"]:not([inert])').count()===1&&await p.evaluate(()=>document.activeElement&&document.activeElement.id==='chin'),'Ask Codely opens with dialog semantics and moves focus to its input');
+  await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#chat').hidden);
+  ok(await p.evaluate(()=>document.activeElement&&document.activeElement.id==='fab'),'closing Ask Codely restores focus to its trigger');
+  await p.goto(base+'#cat-buttons');await p.waitForSelector('[data-open]');const legacyTrigger=p.locator('[data-open]').first();await legacyTrigger.focus();await legacyTrigger.click();await p.waitForSelector('#drawer:not([hidden])');
+  ok(await p.locator('#drawer[role="dialog"][aria-modal="true"][aria-hidden="false"]:not([inert])').count()===1&&await p.evaluate(()=>document.activeElement&&document.querySelector('#drawer').contains(document.activeElement)),'component drawer opens as a named modal and moves focus inside');
+  await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#drawer').hidden);
+  ok(await legacyTrigger.evaluate(el=>document.activeElement===el),'closing the component drawer restores focus to its trigger');
+  await p.goto(base+'#account');await p.waitForSelector('#ac-photo',{state:'attached'});
   const avatar=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64');
   await p.setInputFiles('#ac-photo',{name:'avatar.png',mimeType:'image/png',buffer:avatar});await p.waitForSelector('.cx-acct-av img',{timeout:5000});
   ok(await p.locator('.cx-acct-av img').count()>0,'profile photo appears across account surfaces');
@@ -85,6 +99,9 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);
   }
+  await p.goto(base+'#platform-systeme');await p.waitForTimeout(250);
+  ok(await p.isVisible('text=Manual implementation guide')&&await p.isVisible('text=Codely does not connect to or publish directly to Systeme.io'),'platform pages label manual guidance without implying a native connection');
+  ok(await p.isVisible('text=Complete website and funnel publishing to this platform is unsupported'),'platform pages disclose unsupported project publishing');
   const searchMetadata=await p.locator('meta[name="claude:search"]').getAttribute('content');
   ok(/809 component recipes/.test(searchMetadata||'')&&!/809 original components/.test(searchMetadata||''),'public metadata distinguishes recipe inventory from independent verification');
   await p.goto(base+'#about');await p.waitForTimeout(250);

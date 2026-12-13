@@ -63,8 +63,8 @@
 </div>
 
 <!-- generator drawer -->
-<div class="scrim" id="scrim"></div>
-<div class="drawer" id="drawer" role="dialog" aria-label="Component detail" aria-modal="true">
+<div class="scrim" id="scrim" hidden aria-hidden="true"></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Component detail" aria-modal="true" aria-hidden="true" inert hidden>
   <div class="dh">
     <div>
       <div class="dh-title" id="d-title">Recipe Name</div>
@@ -88,7 +88,8 @@
     </div>
 
     <!-- platform selector -->
-    <label class="lab">Platform</label>
+    <label class="lab">Export target and manual guide</label>
+    <p class="mini-note">Codely exports code and provides manual instructions. Selecting a target does not connect or publish to that platform.</p>
     <div class="pfgrid" id="d-pf"></div>
 
     <!-- mode -->
@@ -133,7 +134,7 @@
 </div>
 
 <!-- chat panel -->
-<div class="chat" id="chat" role="dialog" aria-label="Ask Codely AI">
+<div class="chat" id="chat" role="dialog" aria-label="Ask Codely AI" aria-hidden="true" inert hidden>
   <div class="chh">
     <div style="display:flex;align-items:center;gap:10px">
       <div class="av"><img src="mascot.webp" alt="" width="30" height="42"></div>
@@ -141,7 +142,7 @@
     </div>
     <div class="acts">
       <button class="btn sm ghost" id="chat-new" title="New chat">New</button>
-      <button class="btn sm ghost" id="chat-close" title="Close">&times;</button>
+      <button class="btn sm ghost" id="chat-close" title="Close" aria-label="Close Ask Codely">&times;</button>
     </div>
   </div>
   <div class="chb" id="chb"></div>

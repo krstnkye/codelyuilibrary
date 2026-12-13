@@ -318,7 +318,7 @@ function buildSidebar(){
   h+='<a href="#favorites" class="nl" data-v="favorites">'+navIcon('star')+'Favorites<span class="ct" id="fav-ct">'+favs.length+'</span></a>';
   h+='<a href="#brand-kits" class="nl" data-v="brand-kits">'+navIcon('brand','v')+'Brand Kits</a>';
   h+='<a href="#settings" class="nl" data-v="settings">'+navIcon('doc')+'Settings</a>';
-  h+='<h6>PLATFORMS</h6>';
+  h+='<h6>PLATFORM GUIDES</h6>';
   PFS.forEach(function(p){
     if(p.k==='generic')return;
     h+='<a href="#platform-'+p.k+'" class="nl" data-v="platform-'+p.k+'">'+pfIcon(p)+p.n+'</a>';
@@ -566,7 +566,8 @@ function renderPlatform(pfk,app){
   var pf=PF_MAP[pfk];
   if(!pf){app.innerHTML='<div class="page"><div class="empty">Platform not found.</div></div>';return}
   var sec=el('div','page');
-  sec.innerHTML='<div class="page-h"><div style="display:flex;align-items:center;gap:14px">'+pfIcon(pf,'pf-lg')+'<div><h1>'+pf.n+'</h1><p style="color:var(--mute);margin-top:2px">How to use Codely recipes on '+pf.n+'</p></div></div></div>';
+  sec.innerHTML='<div class="page-h"><div style="display:flex;align-items:center;gap:14px">'+pfIcon(pf,'pf-lg')+'<div><span class="badge">Manual implementation guide</span><h1>'+pf.n+'</h1><p style="color:var(--mute);margin-top:2px">Code export and platform-specific paste instructions</p></div></div></div>'
+    +'<div class="note"><strong>No native connection.</strong> Codely does not connect to or publish directly to '+pf.n+'. Complete website and funnel publishing to this platform is unsupported. Verify plan requirements and platform policies before adding custom code.</div>';
   var steps=PF_STEPS[pfk]||PF_STEPS.generic;
   var box=el('div','box');
   box.innerHTML='<h3 style="margin-bottom:12px">Where to paste your code</h3>';
@@ -576,11 +577,11 @@ function renderPlatform(pfk,app){
   sec.appendChild(box);
 
   var tips=el('div','tips');
-  tips.innerHTML='<div class="note g"><strong>Pro tip:</strong> When selecting a recipe, choose "'+pf.n+'" as the platform in the generator drawer to get platform-specific code and instructions.</div>';
+  tips.innerHTML='<div class="note g"><strong>Manual workflow:</strong> When selecting a recipe, choose "'+pf.n+'" as the export target to get code and paste instructions. This does not create a platform connection.</div>';
   sec.appendChild(tips);
 
   /* all recipes */
-  sec.innerHTML+='<div class="sec-h"><h2>All Recipes</h2><p style="color:var(--mute)">Every recipe works on '+pf.n+'</p></div>';
+  sec.innerHTML+='<div class="sec-h"><h2>Available Recipes</h2><p style="color:var(--mute)">Review each recipe\'s source and requirements for compatibility with '+pf.n+'.</p></div>';
   var grid=el('div','rgrid');
   R.slice(0,12).forEach(function(r){grid.appendChild(recipeCard(r))});
   sec.appendChild(grid);
@@ -832,6 +833,21 @@ function renderBrand(app){
 }
 
 /* ===== GENERATOR DRAWER ===== */
+var drawerCloseTimer=null,chatCloseTimer=null,chatReturnFocus=null;
+function showLegacyPanel(node,timer){
+  clearTimeout(timer);
+  node.hidden=false;
+  node.removeAttribute('inert');
+  node.setAttribute('aria-hidden','false');
+}
+function hideLegacyPanel(node,delay,onHidden){
+  node.setAttribute('aria-hidden','true');
+  node.setAttribute('inert','');
+  return setTimeout(function(){
+    if(!node.classList.contains('on'))node.hidden=true;
+    if(onHidden)onHidden();
+  },delay);
+}
 function openDrawer(r){
   if(r&&r._loaded===false&&window.CL_STORE){
     var loadingId=rid(r);
@@ -875,15 +891,23 @@ function openDrawer(r){
   updateSteps();
   updateDrawerFav();
   /* open */
-  $('#scrim').classList.add('on');
-  $('#drawer').classList.add('on');
+  var scrim=$('#scrim'),drawer=$('#drawer');
+  clearTimeout(drawerCloseTimer);
+  scrim.hidden=false;scrim.setAttribute('aria-hidden','false');
+  showLegacyPanel(drawer,drawerCloseTimer);
+  scrim.classList.add('on');drawer.classList.add('on');
   document.body.style.overflow='hidden';
+  if(window.CL_LAB&&CL_LAB.trapOpen)CL_LAB.trapOpen(drawer);
+  else $('#d-close').focus();
 }
 
 function closeDrawer(){
-  $('#scrim').classList.remove('on');
-  $('#drawer').classList.remove('on');
+  var scrim=$('#scrim'),drawer=$('#drawer');
+  scrim.classList.remove('on');scrim.setAttribute('aria-hidden','true');
+  drawer.classList.remove('on');
+  drawerCloseTimer=hideLegacyPanel(drawer,340,function(){scrim.hidden=true});
   document.body.style.overflow='';
+  if(window.CL_LAB&&CL_LAB.trapClose)CL_LAB.trapClose();
   drawerRecipe=null;
   if(location.hash.indexOf('#component/')===0){
     history.replaceState(null,'',location.pathname+location.search+'#explore');
@@ -934,7 +958,7 @@ function updateSteps(){
   var steps=PF_STEPS[currentPf]||PF_STEPS.generic;
   var pf=PF_MAP[currentPf];
   var wrap=$('#d-steps');
-  wrap.innerHTML='<label class="lab">WHERE TO PASTE THIS — '+(pf?pf.n.toUpperCase():'YOUR PLATFORM')+'</label><div class="steps">'+steps.map(function(s){return'<div class="step"><strong>'+s.t+'</strong><p>'+s.s+'</p></div>'}).join('')+'</div>';
+  wrap.innerHTML='<label class="lab">MANUAL PASTE GUIDE — '+(pf?pf.n.toUpperCase():'YOUR TARGET')+'</label><p class="mini-note">Code export only. Codely does not connect to or publish directly to this platform.</p><div class="steps">'+steps.map(function(s){return'<div class="step"><strong>'+s.t+'</strong><p>'+s.s+'</p></div>'}).join('')+'</div>';
 }
 
 function updateDrawerFav(){
@@ -946,8 +970,8 @@ function updateDrawerFav(){
 }
 
 /* ===== CHAT ===== */
-function openChat(){$('#chat').classList.add('on');$('#fab').style.display='none';chatStatusLabel();if(!chatHistory.length)chatWelcome();setTimeout(function(){var i=$('#chin');if(i)i.focus()},60)}
-function closeChat(){$('#chat').classList.remove('on');$('#fab').style.display=''}
+function openChat(){var chat=$('#chat');chatReturnFocus=document.activeElement;clearTimeout(chatCloseTimer);showLegacyPanel(chat,chatCloseTimer);chat.classList.add('on');$('#fab').style.display='none';chatStatusLabel();if(!chatHistory.length)chatWelcome();setTimeout(function(){var i=$('#chin');if(i)i.focus()},60)}
+function closeChat(){var chat=$('#chat');chat.classList.remove('on');chatCloseTimer=hideLegacyPanel(chat,280);$('#fab').style.display='';if(chatReturnFocus&&chatReturnFocus.isConnected)chatReturnFocus.focus();chatReturnFocus=null}
 
 function chatWelcome(){
   var chb=$('#chb');
