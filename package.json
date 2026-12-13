@@ -21,7 +21,13 @@
     "components:scaffold": "node tools/component-factory.js scaffold",
     "test": "node --test",
     "lint": "node tests/lint.js",
-    "e2e": "node tests/e2e.js"
+    "e2e": "node tests/e2e.js",
+    "qa:registry": "node qa/agent03/registry-gates.cjs",
+    "qa:routes": "node qa/agent03/route-audit.cjs",
+    "qa:tier-a": "npm test && npm run lint && npm run check && npm run qa:registry",
+    "qa:tier-b": "node --test qa/agent03/contracts.cjs qa/agent03/http.cjs",
+    "qa:tier-c": "npm run e2e && node qa/agent03/browser.cjs",
+    "qa:tier-d": "node --test tests/persistence-foundation.test.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0"
