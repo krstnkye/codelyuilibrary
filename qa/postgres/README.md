@@ -17,7 +17,7 @@ npm ci --ignore-scripts
 bash qa/postgres/run-acceptance.sh
 ```
 
-The script starts disposable PostgreSQL 16, applies every migration in filename order, creates the synthetic non-owner role, seeds synthetic accounts, runs live tests, performs a backup/restore drill, and removes the container and volume on exit.
+The script starts disposable PostgreSQL 16, applies every migration in filename order, creates the synthetic non-owner role, seeds synthetic accounts, runs repository tests, **recreates the database and synthetic fixtures**, then runs the two-instance HTTP tests, performs a backup/restore drill, and removes the container and volume on exit. The phase reset is required because repository tests intentionally consume quota reservations.
 
 ## Manual execution
 
