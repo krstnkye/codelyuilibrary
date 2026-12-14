@@ -1419,36 +1419,52 @@ function viewPlayground(app,API,recipeId,workspace){
   return true;
 }
 
-/* ===== STUDIO VIEW (Mascot Animation Studio) ===== */
+/* ===== STUDIO VIEW (Mascot Studio) ===== */
 function viewStudio(app){
   var states=['welcome','thinking','coding','explaining','pointing-left','pointing-right','pointing-up','pointing-down','celebrating','confused','sleeping','waiting','goodbye'];
   var descriptions={welcome:'Friendly arrival for onboarding and returning creators.',thinking:'A reflective state for analysis and generation.',coding:'Active implementation and technical work.',explaining:'Guidance, documentation, and contextual help.','pointing-left':'Direct attention to a control on the left.','pointing-right':'Direct attention to a control on the right.','pointing-up':'Direct attention to navigation or content above.','pointing-down':'Direct attention to the next step below.',celebrating:'Acknowledge a real completed action.',confused:'Support an error or blocked state without blame.',sleeping:'Quiet idle state for long inactivity.',waiting:'Communicate a bounded in-progress operation.',goodbye:'A calm sign-off state.'};
   var current='welcome';
   var studioBot=null;
 
-  var h='<div class="xhead"><div><span class="kick">Lab</span><h1>Mascot Animation Studio</h1></div></div>'
+  /* Every state, named the same way everywhere, with the real product moment that uses it (founder item 18). */
+  var USES={
+    welcome:'About page and the immersive Showcase home greet you with it.',
+    thinking:'AI Studio while a result is being generated; Find My Component while it searches.',
+    coding:'The component configurator while you adjust a recipe.',
+    explaining:'The Explore view while it walks you through categories.',
+    pointing:'Empty states point at the button that gets you started.',
+    celebrating:'After you copy code or save to a project (at most once every 15 seconds).',
+    confused:'Error and not-found pages, and when an accessibility check finds serious issues.',
+    sleeping:'When a component search finds nothing.',
+    waiting:'Empty states that have no single next step, and Accessibility Check when results need a manual review.',
+    goodbye:'Not used in the product yet.'
+  };
+  ['left','right','up','down'].forEach(function(d){USES['pointing-'+d]=USES.pointing});
+  function title(s){s=s.replace('-',' ');return s.charAt(0).toUpperCase()+s.slice(1)}
+  var h='<div class="xhead"><div><span class="kick">Lab</span><h1>Mascot Studio</h1><p class="studio-sub">Preview every state of the Codely mascot and see where each one appears in the product. With reduced motion turned on, each state shows a still pose.</p></div></div>'
     +'<div class="studio">'
     +'<div class="studio-stage-w">'
     +'<div id="studio-stage" class="studio-stage"></div>'
-    +'<p id="studio-label" class="studio-label">State: <b>'+current+'</b></p>'
+    +'<p id="studio-label" class="studio-label" aria-live="polite">State: <b>'+title(current)+'</b></p>'
     +'<p id="studio-description" class="studio-label">'+descriptions[current]+'</p>'
+    +'<p id="studio-use" class="studio-use">'+USES[current]+'</p>'
     +'</div>'
     +'<div class="studio-side">'
-    +'<h3>Animation states</h3>'
-    +'<div class="opts studio-states">';
+    +'<h3 id="studio-states-h">States</h3>'
+    +'<div class="opts studio-states" role="group" aria-labelledby="studio-states-h">';
   states.forEach(function(s){
-    h+='<button class="btn sm" data-st="'+s+'" aria-pressed="'+(s===current)+'">'+s+'</button>';
+    h+='<button type="button" class="btn sm'+(USES[s].indexOf('Not used')===0?' studio-unused':'')+'" data-st="'+s+'" aria-pressed="'+(s===current)+'">'+title(s)+'</button>';
   });
   h+='</div>'
-    +'<h3>Features</h3><ul class="studio-feats">'
-    +'<li>3D brand mascot with a unique motion for every state</li>'
-    +'<li>State effects: thinking dots, code tags, sparkles, sleepy Zzz</li>'
-    +'<li>Idle sleep after 60s inactivity</li>'
-    +'<li>Priority queue prevents animation conflicts</li>'
-    +'<li>Pauses when offscreen (IntersectionObserver)</li>'
-    +'<li>Reduced motion: static pose, no animation</li>'
+    +'<p class="studio-key"><span class="studio-dot"></span>Dashed outline: state not used in the product yet.</p>'
+    +'<h3>How it behaves</h3><ul class="studio-feats">'
+    +'<li>One motion per state, plus effects: thinking dots, code tags, sparkles, sleepy Zzz</li>'
+    +'<li>Falls asleep after 60 seconds without input</li>'
+    +'<li>A priority queue stops two animations fighting</li>'
+    +'<li>Pauses when scrolled off screen</li>'
+    +'<li>Reduced motion: still pose, no animation</li>'
     +'</ul>'
-    +'<button class="btn pri" id="studio-pop">Show popup</button>'
+    +'<button type="button" class="btn pri" id="studio-pop">Show popup</button>'
     +'</div></div>';
 
   app.innerHTML=h;
@@ -1467,9 +1483,10 @@ function viewStudio(app){
       btn.setAttribute('aria-pressed','true');
       if(studioBot)studioBot.play(current,{force:true});
       var lbl=document.getElementById('studio-label');
-      if(lbl)lbl.innerHTML='State: <b>'+current+'</b>';
+      if(lbl)lbl.innerHTML='State: <b>'+title(current)+'</b>';
       var desc=document.getElementById('studio-description');
       if(desc)desc.textContent=descriptions[current];
+      var use=document.getElementById('studio-use');if(use)use.textContent=USES[current];
     });
   });
 
