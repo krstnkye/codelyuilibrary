@@ -43,10 +43,10 @@ R({c:'ecommerce', n:'Product Image Gallery', d:'Main product image with clickabl
 h:`<div class="clc-gal" data-gal>
   <div class="main"><img src="{{IMG}}" alt="Sneaker, side view"></div>
   <div class="thumbs" role="group" aria-label="Product images">
-    <button type="button" aria-pressed="true" data-alt="Sneaker, side view"><img src="{{IMG}}" alt=""></button>
-    <button type="button" aria-pressed="false" data-alt="Sneaker, top view"><img src="{{IMG}}" alt=""></button>
-    <button type="button" aria-pressed="false" data-alt="Sneaker sole"><img src="{{IMG}}" alt=""></button>
-    <button type="button" aria-pressed="false" data-alt="Sneaker on foot"><img src="{{IMG}}" alt=""></button>
+    <button aria-label="Sneaker, side view" type="button" aria-pressed="true" data-alt="Sneaker, side view"><img src="{{IMG}}" alt=""></button>
+    <button aria-label="Sneaker, top view" type="button" aria-pressed="false" data-alt="Sneaker, top view"><img src="{{IMG}}" alt=""></button>
+    <button aria-label="Sneaker sole" type="button" aria-pressed="false" data-alt="Sneaker sole"><img src="{{IMG}}" alt=""></button>
+    <button aria-label="Sneaker on foot" type="button" aria-pressed="false" data-alt="Sneaker on foot"><img src="{{IMG}}" alt=""></button>
   </div>
 </div>`,
 css:`.clc-gal{box-sizing:border-box;width:min(420px,100%);font-family:Inter,system-ui,sans-serif}
@@ -97,7 +97,10 @@ css:`.clc-var{box-sizing:border-box;width:min(380px,100%);color:#C9CDD1;font-fam
 .clc-var .sz input:checked+span{border-color:#B9F36B;background:rgba(185,243,107,.12);color:#B9F36B}
 .clc-var .sz input:disabled+span{color:#5A6168;text-decoration:line-through;cursor:not-allowed}
 .clc-var label:has(:focus-visible){outline:2px solid #B9F36B;outline-offset:3px;border-radius:12px}
-.clc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}`,
+.clc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.clc-var,.clc-var *,.clc-var::before,.clc-var::after,.clc-var *::before,.clc-var *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+/* a11y: contrast and focus */.clc-var .clc-sr{color:#ffffff}.clc-var .sz > label:nth-of-type(1) > span{color:#8c9095}
+/* a11y: contrast and focus */.clc-var .clc-sr{color:#151719}`,
 js:`(function(){
 var f=document.querySelector('[data-var]');if(!f)return;
 f.addEventListener('change',function(e){var o=f.querySelector('[data-out="'+(e.target.name==='clc-c'?'c':'s')+'"]');if(o)o.textContent=e.target.value;});
@@ -362,7 +365,8 @@ css:`.clc-shipm{box-sizing:border-box;width:min(440px,100%);margin:0;padding:0;b
 .clc-shipm input{width:18px;height:18px;margin:0;accent-color:#B9F36B}
 .clc-shipm .t{flex:1}.clc-shipm b{display:block;color:#F5F5F0;font-size:14.5px}.clc-shipm small{color:#92999F;font-size:12.5px}
 .clc-shipm em{margin-left:6px;padding:1px 8px;border-radius:999px;background:#A78BFA;color:#151719;font-style:normal;font-size:11px}
-.clc-shipm .p{color:#F5F5F0;font-weight:700}`, js:''});
+.clc-shipm .p{color:#F5F5F0;font-weight:700}
+@media (prefers-reduced-motion:reduce){.clc-shipm,.clc-shipm *,.clc-shipm::before,.clc-shipm::after,.clc-shipm *::before,.clc-shipm *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`, js:''});
 
 R({c:'ecommerce', n:'Product Quick View Modal', d:'A native dialog quick view with image, price, variant select and add-to-cart, opened from a product card.', l:'Medium', s:'.clc-qv', p:'center', tags:['modal','product','dialog'],
 h:`<div class="clc-qv" data-qv>
@@ -657,7 +661,8 @@ css:`.clc-react{box-sizing:border-box;width:min(440px,100%);padding:16px;border-
 .clc-react .pick[hidden]{display:none}
 .clc-react .pick button{width:36px;height:36px;border:0;border-radius:8px;background:none;font-size:20px;cursor:pointer}
 .clc-react .pick button:hover{background:#343A3F}
-.clc-react button:focus-visible{outline:2px solid #B9F36B;outline-offset:2px}`,
+.clc-react button:focus-visible{outline:2px solid #B9F36B;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.clc-react,.clc-react *,.clc-react::before,.clc-react::after,.clc-react *::before,.clc-react *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var w=document.querySelector('[data-react]');if(!w)return;
 var chips=w.querySelector('.chips'),more=w.querySelector('.more'),pick=w.querySelector('.pick');

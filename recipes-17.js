@@ -20,7 +20,8 @@ css:`.clh-tweets{max-width:1000px;margin:0 auto;padding:44px 20px;font:15px Inte
 .clh-tweets header{display:flex;gap:10px;align-items:center;margin-bottom:10px}
 .clh-tweets .av{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--c);color:#151719;font-weight:800;font-size:13px}
 .clh-tweets b{display:flex;align-items:center;gap:4px}.clh-tweets b i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#A78BFA;color:#151719;font-style:normal;font-size:10px}
-.clh-tweets small{color:#92999F}.clh-tweets p{margin:0 0 10px;line-height:1.55}.clh-tweets em{font-style:normal;color:#B9F36B}.clh-tweets time{color:#92999F;font-size:13px}`,
+.clh-tweets small{color:#92999F}.clh-tweets p{margin:0 0 10px;line-height:1.55}.clh-tweets em{font-style:normal;color:#B9F36B}.clh-tweets time{color:#92999F;font-size:13px}
+@media (prefers-reduced-motion:reduce){.clh-tweets,.clh-tweets *,.clh-tweets::before,.clh-tweets::after,.clh-tweets *::before,.clh-tweets *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:``});
 
 R({c:'testimonials', n:'Case Study Metric Testimonial', d:'A big results-led testimonial: client logo, headline metric, quote, person and a "Read the case study" link, split in two columns.', l:'Easy', s:'.clh-case', p:'full', tags:['case-study','metrics','b2b'],
@@ -274,7 +275,8 @@ css:`.clh-miles{display:grid;grid-template-columns:repeat(4,1fr);max-width:1000p
 .clh-miles div{padding:16px}.clh-miles div+div{border-left:1px solid #343A3F}
 .clh-miles b{display:block;font:700 clamp(32px,5vw,52px)/1 "Space Grotesk",sans-serif;background:linear-gradient(135deg,#B9F36B,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
 .clh-miles span{display:block;margin-top:8px;color:#92999F}
-@media (max-width:680px){.clh-miles{grid-template-columns:1fr 1fr}.clh-miles div:nth-child(3){border-left:0}.clh-miles div:nth-child(n+3){border-top:1px solid #343A3F}}`,
+@media (max-width:680px){.clh-miles{grid-template-columns:1fr 1fr}.clh-miles div:nth-child(3){border-left:0}.clh-miles div:nth-child(n+3){border-top:1px solid #343A3F}}
+@media (prefers-reduced-motion:reduce){.clh-miles,.clh-miles *,.clh-miles::before,.clh-miles::after,.clh-miles *::before,.clh-miles *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var w=document.querySelector('[data-miles]');if(!w)return;var bs=w.querySelectorAll('[data-to]'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function fmt(b,v){return (b.dataset.to>9999?Math.round(v).toLocaleString():Math.round(v))+(v>=+b.dataset.to?(b.dataset.suf||''):'');}
@@ -291,7 +293,7 @@ h:`<section class="clh-bio" data-bio>
     <li><button type="button" data-n="Ana Ortiz" data-r="Product Designer" data-b="Ana designs most of the components you copy every day and obsesses over focus states and spacing." data-f="Bakes sourdough every Sunday." style="--c:#F5C76B"><span>AO</span><b>Ana Ortiz</b><small>Design</small></button></li>
     <li><button type="button" data-n="Jordan Reyes" data-r="Customer Success" data-b="Jordan answers your emails, runs onboarding calls and turns your feedback into our roadmap." data-f="Ran a marathon in every continent except Antarctica (so far)." style="--c:#5EE7F5"><span>JR</span><b>Jordan Reyes</b><small>Support</small></button></li>
   </ul>
-  <dialog aria-labelledby="clh-bio-n"><button type="button" class="x" aria-label="Close">×</button><span class="av" aria-hidden="true"></span><h3 id="clh-bio-n"></h3><p class="r"></p><p class="b"></p><p class="f"></p><a href="#">Connect on LinkedIn →</a></dialog>
+  <dialog aria-labelledby="clh-bio-n"><button type="button" class="x" aria-label="Close">×</button><span class="av" aria-hidden="true"></span><h3 id="clh-bio-n">Team member</h3><p class="r"></p><p class="b"></p><p class="f"></p><a href="#">Connect on LinkedIn →</a></dialog>
 </section>`,
 css:`.clh-bio{font:15px Inter,system-ui,sans-serif;color:#F5F5F0}
 .clh-bio ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,150px);gap:14px}
@@ -365,7 +367,8 @@ css:`.clh-jobs{max-width:820px;margin:0 auto;padding:40px 20px;font:15px Inter,s
 .clh-jobs li a{flex:none;padding:10px 16px;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;text-decoration:none}
 .clh-jobs .none{color:#92999F}.clh-jobs .none a{color:#B9F36B}
 .clh-jobs :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
-@media (max-width:560px){.clh-jobs li{flex-direction:column;align-items:flex-start}}`,
+@media (max-width:560px){.clh-jobs li{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.clh-jobs,.clh-jobs *,.clh-jobs::before,.clh-jobs::after,.clh-jobs *::before,.clh-jobs *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var w=document.querySelector('[data-jobs]');if(!w)return;var sel=w.querySelector('select'),items=w.querySelectorAll('li');
 function run(){var v=sel.value,n=0;items.forEach(function(li){var on=v==='all'||li.dataset.d===v;li.hidden=!on;if(on)n++;});w.querySelector('.ct').textContent=n+' open role'+(n===1?'':'s');w.querySelector('.none').hidden=n>0;}
@@ -413,7 +416,8 @@ css:`.clh-faqtabs{max-width:720px;margin:0 auto;padding:40px 20px;font:15px Inte
 .clh-faqtabs summary{display:flex;justify-content:space-between;padding:18px 4px;font-weight:600;cursor:pointer;list-style:none}.clh-faqtabs summary::-webkit-details-marker{display:none}
 .clh-faqtabs summary::after{content:"+";color:#B9F36B;font-size:20px;transition:transform .2s}.clh-faqtabs details[open] summary::after{transform:rotate(45deg)}
 .clh-faqtabs details p{margin:0 4px 18px;color:#C9CED2;line-height:1.6}
-.clh-faqtabs :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}`,
+.clh-faqtabs :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.clh-faqtabs,.clh-faqtabs *,.clh-faqtabs::before,.clh-faqtabs::after,.clh-faqtabs *::before,.clh-faqtabs *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var w=document.querySelector('[data-faqtabs]');if(!w)return;var tabs=w.querySelectorAll('[role=tab]');
 function sel(i,f){tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});if(f)tabs[i].focus();}
@@ -467,7 +471,8 @@ css:`.clh-faqside{display:grid;grid-template-columns:200px 1fr;gap:32px;max-widt
 .clh-faqside h3{margin:0 0 12px;padding-top:8px;font:700 22px "Space Grotesk",sans-serif;scroll-margin-top:10px}
 .clh-faqside dl{margin:0 0 30px}.clh-faqside dt{margin-top:14px;font-weight:700}.clh-faqside dd{margin:6px 0 0;padding-bottom:14px;border-bottom:1px solid #343A3F;color:#C9CED2;line-height:1.6}
 .clh-faqside a:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
-@media (max-width:680px){.clh-faqside{grid-template-columns:1fr}.clh-faqside nav{display:flex;overflow:auto;background:#151719;z-index:1}}`,
+@media (max-width:680px){.clh-faqside{grid-template-columns:1fr}.clh-faqside nav{display:flex;overflow:auto;background:#151719;z-index:1}}
+@media (prefers-reduced-motion:reduce){.clh-faqside,.clh-faqside *,.clh-faqside::before,.clh-faqside::after,.clh-faqside *::before,.clh-faqside *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var w=document.querySelector('[data-faqside]');if(!w)return;var links=w.querySelectorAll('nav a'),hs=w.querySelectorAll('h3');
 function upd(){var cur=hs[0];hs.forEach(function(h){if(h.offsetTop-w.scrollTop-w.offsetTop<140)cur=h;});links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+cur.id)});}
@@ -484,7 +489,7 @@ h:`<section class="clh-faqgrid" data-faqgrid>
     <button type="button" data-a="Yes. Use components on unlimited personal and client projects. You just can't resell the library itself."><i aria-hidden="true">📜</i><b>What's the license?</b></button>
     <button type="button" data-a="Email support replies within one business day. Team plans get a shared Slack channel."><i aria-hidden="true">💬</i><b>How does support work?</b></button>
   </div>
-  <dialog aria-labelledby="clh-fg-h"><h3 id="clh-fg-h"></h3><p></p><button type="button">Close</button></dialog>
+  <dialog aria-labelledby="clh-fg-h"><h3 id="clh-fg-h">Answer</h3><p></p><button type="button">Close</button></dialog>
 </section>`,
 css:`.clh-faqgrid{max-width:900px;margin:0 auto;padding:40px 20px;font:15px Inter,system-ui,sans-serif;color:#F5F5F0}
 .clh-faqgrid h2{margin:0 0 20px;text-align:center;font:700 30px "Space Grotesk",sans-serif}
@@ -658,7 +663,8 @@ css:`.clh-diff{max-width:760px;margin:0 auto;padding:36px 20px;font:15px Inter,s
 .clh-diff thead th{background:#2B3136;font:700 15px "Space Grotesk",sans-serif}.clh-diff th[scope=row]{text-align:left;color:#92999F;font-weight:600}
 .clh-diff tr.diff td{color:#F5F5F0}.clh-diff tr.diff th[scope=row]::after{content:" •";color:#B9F36B}
 .clh-diff tr.same td{color:#92999F}
-.clh-diff .st{margin:10px 0 0;color:#92999F;font-size:13px}`,
+.clh-diff .st{margin:10px 0 0;color:#92999F;font-size:13px}
+@media (prefers-reduced-motion:reduce){.clh-diff,.clh-diff *,.clh-diff::before,.clh-diff::after,.clh-diff *::before,.clh-diff *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var w=document.querySelector('[data-diff]');if(!w)return;var rows=w.querySelectorAll('tbody tr'),sw=w.querySelector('input'),same=0;
 rows.forEach(function(r){var v=Array.prototype.map.call(r.querySelectorAll('td'),function(t){return t.textContent});var s=v.every(function(x){return x===v[0]});r.classList.add(s?'same':'diff');if(s)same++;});
@@ -684,7 +690,8 @@ css:`.clh-pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align
 .clh-pcards .best button{background:#B9F36B;border-color:#B9F36B;color:#151719}
 .clh-pcards button[aria-pressed=true]{background:#A78BFA!important;border-color:#A78BFA!important;color:#151719!important}
 .clh-pcards button:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
-@media (max-width:760px){.clh-pcards{grid-template-columns:1fr}}`,
+@media (max-width:760px){.clh-pcards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.clh-pcards,.clh-pcards *,.clh-pcards::before,.clh-pcards::after,.clh-pcards *::before,.clh-pcards *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var w=document.querySelector('[data-pcards]');if(!w)return;
 w.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){w.querySelectorAll('article').forEach(function(a){var x=a.querySelector('button'),on=x===b;a.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.textContent=on?'✓ Selected':'Select '+a.querySelector('h3').textContent;});});});
@@ -838,7 +845,8 @@ css:`.clh-orbit{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:
 .clh-orbit .sys:hover .ring{animation-play-state:paused}
 @keyframes clh-spin{to{transform:rotate(360deg)}}
 @media (max-width:760px){.clh-orbit{grid-template-columns:1fr;text-align:center}}
-@media (prefers-reduced-motion:reduce){.clh-orbit .ring{animation:none}}`,
+@media (prefers-reduced-motion:reduce){.clh-orbit .ring{animation:none}}
+@media(max-width:480px){.clh-orbit{grid-template-columns:1fr}.clh-orbit .sys{width:min(320px,78vw)}.clh-orbit .r2 i{--rad:min(150px,36vw)}.clh-orbit .r1 i{--rad:min(86px,21vw)}}`,
 js:``});
 
 R({c:'features', n:'Three-Step How It Works', d:'Three numbered steps connected by a dashed line that draws in when scrolled into view, each with icon, title and description.', l:'Easy', s:'.clh-how', p:'full', tags:['steps','process','how-it-works'],

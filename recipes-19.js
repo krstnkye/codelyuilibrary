@@ -18,7 +18,8 @@ css:`.clj-sent{max-width:720px;padding:20px;font:600 clamp(20px,3.2vw,30px)/1.8 
 .clj-sent input:focus,.clj-sent select:focus{outline:none;border-bottom:2px solid #B9F36B}
 .clj-sent button{padding:14px 26px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font:700 16px Inter,system-ui,sans-serif;cursor:pointer}
 .clj-sent button:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
-.clj-sent .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}`,
+.clj-sent .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.clj-sent,.clj-sent *,.clj-sent::before,.clj-sent::after,.clj-sent *::before,.clj-sent *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var f=document.querySelector('.clj-sent');if(f)f.addEventListener('submit',function(e){e.preventDefault();});})();`});
 
 R({c:'forms', n:'Emoji Feedback Form', d:'A quick satisfaction widget: five emoji faces as a radio group, then an optional comment box that slides open.', l:'Easy', s:'.clj-emo', p:'center', tags:['feedback','emoji','rating'],
@@ -49,7 +50,8 @@ css:`.clj-emo{width:min(420px,100%);box-sizing:border-box;padding:22px;border-ra
 .clj-emo:has(input:checked) .more{max-height:240px;opacity:1;margin-top:18px}
 .clj-emo textarea{padding:10px;border-radius:10px;border:1px solid #343A3F;background:#151719;color:#F5F5F0;font:inherit;resize:vertical}
 .clj-emo textarea:focus{outline:2px solid #B9F36B;border-color:transparent}
-.clj-emo button{justify-self:start;padding:10px 18px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;cursor:pointer}`,
+.clj-emo button{justify-self:start;padding:10px 18px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.clj-emo,.clj-emo *,.clj-emo::before,.clj-emo::after,.clj-emo *::before,.clj-emo *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var f=document.querySelector('.clj-emo');if(f)f.addEventListener('submit',function(e){e.preventDefault();});})();`});
 
 R({c:'forms', n:'Credit Card Live Preview Form', d:'A payment form with a card mockup that updates live as you type the number, name and expiry. Detects Visa/Mastercard/Amex from the first digits.', l:'Advanced', s:'.clj-cc', p:'center', tags:['payment','card','checkout'],
@@ -97,7 +99,8 @@ css:`.clj-cnt{display:grid;gap:8px;width:min(420px,100%);box-sizing:border-box;f
 .clj-cnt svg{width:24px;height:24px;transform:rotate(-90deg)}
 .clj-cnt circle{fill:none;stroke:#343A3F;stroke-width:4}.clj-cnt .p{stroke:#B9F36B;stroke-dasharray:94.25;stroke-dashoffset:94.25;transition:stroke-dashoffset .15s,stroke .2s}
 .clj-cnt.warn .p{stroke:#F5C76B}.clj-cnt.warn .ft span{color:#F5C76B}
-.clj-cnt.over .p{stroke:#FF7777}.clj-cnt.over .ft span{color:#FF7777}`,
+.clj-cnt.over .p{stroke:#FF7777}.clj-cnt.over .ft span{color:#FF7777}
+@media (prefers-reduced-motion:reduce){.clj-cnt,.clj-cnt *,.clj-cnt::before,.clj-cnt::after,.clj-cnt *::before,.clj-cnt *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var w=document.querySelector('.clj-cnt');if(!w)return;var t=w.querySelector('textarea'),p=w.querySelector('.p'),n=w.querySelector('#clj-cnt-n'),max=+t.getAttribute('data-max');
   function upd(){var len=t.value.length,left=max-len;p.style.strokeDashoffset=94.25*(1-Math.min(1,len/max));
@@ -183,7 +186,8 @@ css:`.clj-budget{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width
 .clj-budget span{display:block;padding:18px;border-radius:12px;border:1.5px solid #343A3F;background:#22272B;color:#F5F5F0;font-weight:600;text-align:center;transition:border-color .2s,background .2s}
 .clj-budget label:hover span{border-color:#92999F}
 .clj-budget input:checked+span{border-color:#B9F36B;background:rgba(185,243,107,.1);color:#B9F36B}
-.clj-budget input:focus-visible+span{outline:2px solid #A78BFA;outline-offset:2px}`,
+.clj-budget input:focus-visible+span{outline:2px solid #A78BFA;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.clj-budget,.clj-budget *,.clj-budget::before,.clj-budget::after,.clj-budget *::before,.clj-budget *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:``});
 
 /* ---------- TOGGLES ---------- */
@@ -196,7 +200,8 @@ css:`.clj-lock{position:relative;width:76px;height:40px;border:0;border-radius:9
 .clj-lock[aria-checked=true]{background:#B9F36B}
 .clj-lock[aria-checked=true] .k{transform:translateX(36px)}
 .clj-lock[aria-checked=true] .sh{transform:none}
-.clj-lock:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}`,
+.clj-lock:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.clj-lock,.clj-lock *,.clj-lock::before,.clj-lock::after,.clj-lock *::before,.clj-lock *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.clj-lock').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-checked',b.getAttribute('aria-checked')==='true'?'false':'true');});});})();`});
 
 R({c:'toggles', n:'Mute Speaker Toggle', d:'A round toggle for sound that animates sound waves in and out.', l:'Easy', s:'.clj-mute', p:'center', tags:['sound','audio','icon toggle'],
@@ -209,7 +214,8 @@ css:`.clj-mute{display:grid;place-items:center;width:58px;height:58px;border:1px
 .clj-mute[aria-pressed=true]{color:#B9F36B;border-color:#B9F36B}
 .clj-mute[aria-pressed=false] .w1,.clj-mute[aria-pressed=false] .w2{opacity:0;transform:scale(.6)}
 .clj-mute[aria-pressed=false] .x{opacity:1;transform:none}
-.clj-mute:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}`,
+.clj-mute:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.clj-mute,.clj-mute *,.clj-mute::before,.clj-mute::after,.clj-mute *::before,.clj-mute *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.clj-mute').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');});});})();`});
 
 R({c:'toggles', n:'Plan Feature Toggle Cards', d:'Add-on cards that act as toggles — each shows price and flips to "Added" with a check when switched on, updating a total.', l:'Medium', s:'.clj-addon', p:'center', tags:['add-ons','upsell','total'],
@@ -227,7 +233,8 @@ css:`.clj-addon{display:grid;gap:10px;width:min(420px,100%);box-sizing:border-bo
 .clj-addon button[aria-pressed=true]::before{content:"✓";display:grid;place-items:center;border-color:#B9F36B;background:#B9F36B;color:#151719;font:900 12px Inter,sans-serif}
 .clj-addon button[aria-pressed=true] span{color:#B9F36B}
 .clj-addon button:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
-.clj-addon p{margin:6px 0 0;text-align:right;color:#92999F}.clj-addon strong{color:#F5F5F0;font-size:18px}`,
+.clj-addon p{margin:6px 0 0;text-align:right;color:#92999F}.clj-addon strong{color:#F5F5F0;font-size:18px}
+@media (prefers-reduced-motion:reduce){.clj-addon,.clj-addon *,.clj-addon::before,.clj-addon::after,.clj-addon *::before,.clj-addon *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var w=document.querySelector('.clj-addon');if(!w)return;var bs=w.querySelectorAll('button'),out=w.querySelector('strong');
   function tot(){var t=0;bs.forEach(function(b){if(b.getAttribute('aria-pressed')==='true')t+=+b.getAttribute('data-price');});out.textContent='$'+t+'/mo';}
@@ -242,7 +249,8 @@ css:`.clj-rock{display:grid;grid-template-columns:1fr 1fr;width:120px;height:56p
 .clj-rock .off{border-radius:0 6px 6px 0;background:#343A3F;color:#F5F5F0;transform:rotateY(0)}
 .clj-rock[aria-checked=true] .on{background:#B9F36B;color:#151719;transform:rotateY(0)}
 .clj-rock[aria-checked=true] .off{background:#2B3136;color:#92999F;transform:rotateY(18deg);transform-origin:left}
-.clj-rock:focus-visible{outline:2px solid #A78BFA;outline-offset:4px}`,
+.clj-rock:focus-visible{outline:2px solid #A78BFA;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.clj-rock,.clj-rock *,.clj-rock::before,.clj-rock::after,.clj-rock *::before,.clj-rock *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.clj-rock').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-checked',b.getAttribute('aria-checked')==='true'?'false':'true');});});})();`});
 
 /* ---------- SEARCH ---------- */
@@ -264,7 +272,8 @@ css:`.clj-recent{position:relative;width:min(440px,100%);box-sizing:border-box;f
 .clj-recent ul{list-style:none;margin:0;padding:0}
 .clj-recent li button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 8px;border:0;border-radius:8px;background:none;color:#F5F5F0;font:inherit;text-align:left;cursor:pointer}
 .clj-recent li button::before{content:"↺";color:#92999F}
-.clj-recent li button:hover,.clj-recent li button:focus-visible{background:#343A3F;outline:none}`,
+.clj-recent li button:hover,.clj-recent li button:focus-visible{background:#343A3F;outline:none}
+/* a11y: contrast and focus */.clj-recent :focus-visible{outline:2px solid #B9F36B;outline-offset:2px}`,
 js:`(function(){
   var _f=document.querySelector('.clj-recent');if(_f)_f.addEventListener('submit',function(e){e.preventDefault();});
   var f=document.querySelector('.clj-recent');if(!f)return;var inp=f.querySelector('input'),pop=f.querySelector('.pop'),ul=f.querySelector('ul'),K='clj-recent-searches',list;
@@ -418,7 +427,8 @@ css:`.clj-tocp{display:grid;grid-template-columns:200px 1fr;gap:40px;max-width:9
 .clj-tocp .trk i{display:block;height:0;background:#B9F36B;border-radius:2px}
 .clj-tocp section{min-height:260px}
 .clj-tocp h2{margin:0 0 8px;color:#F5F5F0;font:700 26px "Space Grotesk",Inter,sans-serif}
-@media (max-width:640px){.clj-tocp{grid-template-columns:1fr}.clj-tocp nav{position:static}}`,
+@media (max-width:640px){.clj-tocp{grid-template-columns:1fr}.clj-tocp nav{position:static}}
+@media (prefers-reduced-motion:reduce){.clj-tocp,.clj-tocp *,.clj-tocp::before,.clj-tocp::after,.clj-tocp *::before,.clj-tocp *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var w=document.querySelector('.clj-tocp');if(!w)return;var art=w.querySelector('article'),bar=w.querySelector('.trk i'),links=w.querySelectorAll('nav a');
   function upd(){var r=art.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh*.3-r.top)/(r.height-vh*.4)));bar.style.height=(p*100)+'%';
@@ -438,7 +448,9 @@ css:`.clj-splitnav{display:grid;grid-template-columns:1fr auto 1fr;align-items:c
 .clj-splitnav a{color:#92999F;text-decoration:none;transition:color .2s}.clj-splitnav a:hover,.clj-splitnav a:focus-visible{color:#F5F5F0;outline:none;text-decoration:underline;text-underline-offset:5px}
 .clj-splitnav .logo{color:#F5F5F0;font:800 22px "Space Grotesk",Inter,sans-serif;letter-spacing:.25em}
 .clj-splitnav .cta{padding:9px 16px;border-radius:999px;background:#B9F36B;color:#151719;font-weight:700}.clj-splitnav .cta:hover{color:#151719}
-@media (max-width:640px){.clj-splitnav{grid-template-columns:auto 1fr;gap:10px}.clj-splitnav nav{display:none}.clj-splitnav .logo{grid-column:1}}`,
+@media (max-width:640px){.clj-splitnav{grid-template-columns:auto 1fr;gap:10px}.clj-splitnav nav{display:none}.clj-splitnav .logo{grid-column:1}}
+@media (prefers-reduced-motion:reduce){.clj-splitnav,.clj-splitnav *,.clj-splitnav::before,.clj-splitnav::after,.clj-splitnav *::before,.clj-splitnav *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+/* a11y: contrast and focus */.clj-splitnav :focus-visible{outline:2px solid #B9F36B;outline-offset:2px}`,
 js:``});
 
 /* ---------- TABS ---------- */
@@ -521,7 +533,8 @@ css:`.clj-pbp{display:grid;justify-items:center;gap:12px;width:min(300px,100%);f
 .clj-pbp .bar i{display:block;height:100%;width:20%;background:#B9F36B;transition:width .4s}
 .clj-pbp button{padding:11px 22px;border:1px solid #343A3F;border-radius:999px;background:#22272B;color:#F5F5F0;font:600 14px Inter,sans-serif;cursor:pointer}
 .clj-pbp button:hover{border-color:#B9F36B}.clj-pbp button:disabled{opacity:.4;cursor:default}
-.clj-pbp button:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}`,
+.clj-pbp button:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.clj-pbp,.clj-pbp *,.clj-pbp::before,.clj-pbp::after,.clj-pbp *::before,.clj-pbp *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var w=document.querySelector('.clj-pbp');if(!w)return;var n=24,T=120,b=w.querySelector('button'),o=w.querySelector('b'),bar=w.querySelector('.bar i');
   b.addEventListener('click',function(){n=Math.min(T,n+24);o.textContent=n;bar.style.width=(n/T*100)+'%';if(n>=T){b.disabled=true;b.textContent='All loaded';}});
@@ -540,7 +553,8 @@ css:`.clj-kbdtip{display:inline-flex;gap:4px;padding:5px;margin-top:50px;border-
 .clj-kbdtip [role=tooltip]{position:absolute;left:50%;bottom:calc(100% + 10px);display:flex;align-items:center;gap:4px;padding:6px 9px;border-radius:8px;background:#F5F5F0;color:#151719;font:600 12px Inter,sans-serif;white-space:nowrap;transform:translate(-50%,4px);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
 .clj-kbdtip [role=tooltip]::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#F5F5F0}
 .clj-kbdtip kbd{padding:1px 5px;border-radius:4px;background:#151719;color:#B9F36B;font:600 11px "JetBrains Mono",monospace}
-.clj-kbdtip button:hover [role=tooltip],.clj-kbdtip button:focus-visible [role=tooltip]{opacity:1;transform:translate(-50%,0)}`,
+.clj-kbdtip button:hover [role=tooltip],.clj-kbdtip button:focus-visible [role=tooltip]{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.clj-kbdtip,.clj-kbdtip *,.clj-kbdtip::before,.clj-kbdtip::after,.clj-kbdtip *::before,.clj-kbdtip *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:``});
 
 R({c:'tooltips', n:'Rich Profile Hover Card', d:'Hover or focus a @mention to reveal a rich profile card with avatar, bio, stats and a follow button.', l:'Medium', s:'.clj-hcard', p:'center', tags:['mention','profile','popover'],
@@ -552,7 +566,8 @@ css:`.clj-hcard{margin:120px 0 0;font:16px Inter,system-ui,sans-serif;color:#929
 .clj-hcard .wrap:hover .card,.clj-hcard a:focus-visible+.card{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .clj-hcard .av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#B9F36B,#A78BFA);color:#151719;font-weight:800;margin-bottom:4px}
 .clj-hcard strong{color:#F5F5F0}.clj-hcard small{font-size:12px}.clj-hcard em{font-style:normal;color:#F5F5F0;font-size:13px;margin:4px 0}
-.clj-hcard .st{font-size:12px}.clj-hcard .st b{color:#F5F5F0}`,
+.clj-hcard .st{font-size:12px}.clj-hcard .st b{color:#F5F5F0}
+@media (prefers-reduced-motion:reduce){.clj-hcard,.clj-hcard *,.clj-hcard::before,.clj-hcard::after,.clj-hcard *::before,.clj-hcard *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:``});
 
 R({c:'tooltips', n:'Onboarding Hint Beacon', d:'A pulsing beacon dot that opens a small hint popover with "Got it" — for pointing out new features.', l:'Easy', s:'.clj-beacon', p:'center', tags:['beacon','hint','new feature'],
@@ -624,7 +639,8 @@ h:`<div class="clj-net" role="status" aria-live="polite"><span class="dot" aria-
 css:`.clj-net{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;background:#22272B;border:1px solid #343A3F;font:600 14px Inter,system-ui,sans-serif;color:#F5F5F0;transition:background .3s,border-color .3s}
 .clj-net .dot{width:10px;height:10px;border-radius:50%;background:#B9F36B;box-shadow:0 0 0 4px rgba(185,243,107,.2)}
 .clj-net.off{background:rgba(255,119,119,.1);border-color:#FF7777}.clj-net.off .dot{background:#FF7777;box-shadow:0 0 0 4px rgba(255,119,119,.2)}
-.clj-net button{margin-left:6px;padding:5px 10px;border:1px solid #343A3F;border-radius:999px;background:none;color:#92999F;font:500 12px Inter,sans-serif;cursor:pointer}`,
+.clj-net button{margin-left:6px;padding:5px 10px;border:1px solid #343A3F;border-radius:999px;background:none;color:#92999F;font:500 12px Inter,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.clj-net,.clj-net *,.clj-net::before,.clj-net::after,.clj-net *::before,.clj-net *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var w=document.querySelector('.clj-net');if(!w)return;var t=w.querySelector('.t'),sim=false;
   function set(on){w.classList.toggle('off',!on);t.textContent=on?'Back online':'You\\'re offline. Changes will sync later.';}
@@ -763,7 +779,8 @@ css:`.clj-avg{display:flex;list-style:none;margin:40px 0 0;padding:0}
 .clj-avg li::after{content:attr(data-n);position:absolute;bottom:calc(100% + 8px);left:50%;padding:4px 8px;border-radius:6px;background:#F5F5F0;color:#151719;font:600 12px Inter,sans-serif;white-space:nowrap;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .15s}
 .clj-avg li:hover,.clj-avg li:focus-visible{transform:translateY(-5px);z-index:2;outline:none}
 .clj-avg li:focus-visible{box-shadow:0 0 0 2px #A78BFA}
-.clj-avg li:hover::after,.clj-avg li:focus-visible::after{opacity:1}`,
+.clj-avg li:hover::after,.clj-avg li:focus-visible::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.clj-avg,.clj-avg *,.clj-avg::before,.clj-avg::after,.clj-avg *::before,.clj-avg *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:``});
 
 R({c:'avatars', n:'Animated Avatar Ring Story', d:'A story-style avatar with a rotating gradient ring that turns grey once it has been viewed.', l:'Easy', s:'.clj-story', p:'center', tags:['story','ring','avatar'],
@@ -785,7 +802,8 @@ css:`.clj-batt{display:grid;justify-items:center;gap:12px;font:600 14px Inter,sy
 .clj-batt .b::after{content:"";position:absolute;right:-11px;top:16px;width:6px;height:22px;border-radius:0 4px 4px 0;background:#F5F5F0}
 .clj-batt i{display:block;height:100%;border-radius:6px;background:#B9F36B;transition:width .3s,background .3s}
 .clj-batt.mid i{background:#F5C76B}.clj-batt.low i{background:#FF7777}
-.clj-batt input{width:140px;accent-color:#B9F36B}`,
+.clj-batt input{width:140px;accent-color:#B9F36B}
+@media (prefers-reduced-motion:reduce){.clj-batt,.clj-batt *,.clj-batt::before,.clj-batt::after,.clj-batt *::before,.clj-batt *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var w=document.querySelector('.clj-batt');if(!w)return;var m=w.querySelector('.b'),i=m.querySelector('i'),s=w.querySelector('span'),r=w.querySelector('input');
   function set(v){i.style.width=v+'%';m.setAttribute('aria-valuenow',v);s.textContent=v+'% credits left';w.classList.toggle('mid',v<=50&&v>20);w.classList.toggle('low',v<=20);}

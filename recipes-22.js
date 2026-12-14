@@ -26,7 +26,8 @@ R({c:'cursor', n:'Comet Tail Cursor', d:'A glowing comet tail of fading dots tha
 h:`<section class="clm-comet"><canvas aria-hidden="true"></canvas><h2>Leave a trail</h2></section>`,
 css:`.clm-comet{position:relative;display:grid;place-items:center;min-height:360px;background:#0f1113;overflow:hidden}
 .clm-comet canvas{position:absolute;inset:0;width:100%;height:100%}
-.clm-comet h2{position:relative;margin:0;color:#F5F5F0;font:700 clamp(26px,5vw,44px) "Space Grotesk",Inter,sans-serif;pointer-events:none}`,
+.clm-comet h2{position:relative;margin:0;color:#F5F5F0;font:700 clamp(26px,5vw,44px) "Space Grotesk",Inter,sans-serif;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.clm-comet,.clm-comet *,.clm-comet::before,.clm-comet::after,.clm-comet *::before,.clm-comet *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var s=document.querySelector('.clm-comet');if(!s||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
   var c=s.querySelector('canvas'),x=c.getContext('2d'),pts=[],dpr=Math.min(2,window.devicePixelRatio||1),W,H;
@@ -64,7 +65,8 @@ css:`.clm-lbl{position:relative;display:grid;grid-template-columns:repeat(3,1fr)
 .clm-lbl.on .pill{transform:translate(-50%,-50%) scale(1)}
 .clm-lbl.on a{cursor:none}
 @media (max-width:640px){.clm-lbl{grid-template-columns:1fr 1fr}}
-@media (hover:none){.clm-lbl .pill{display:none}}`,
+@media (hover:none){.clm-lbl .pill{display:none}}
+@media (prefers-reduced-motion:reduce){.clm-lbl,.clm-lbl *,.clm-lbl::before,.clm-lbl::after,.clm-lbl *::before,.clm-lbl *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var s=document.querySelector('.clm-lbl');if(!s||(window.matchMedia&&matchMedia('(hover: none)').matches))return;var p=s.querySelector('.pill');
   s.addEventListener('pointermove',function(e){var b=s.getBoundingClientRect(),a=e.target.closest('[data-cur]');p.style.left=(e.clientX-b.left)+'px';p.style.top=(e.clientY-b.top)+'px';
@@ -77,7 +79,8 @@ h:`<section class="clm-mag" aria-hidden="true"></section>`,
 css:`.clm-mag{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:0;min-height:340px;padding:20px;background:#151719;align-content:center}
 .clm-mag i{display:grid;place-items:center;height:34px}
 .clm-mag i::before{content:"";width:16px;height:2px;border-radius:2px;background:#343A3F;transform:rotate(var(--a,0deg));transition:background .2s}
-.clm-mag i.n::before{background:#B9F36B}`,
+.clm-mag i.n::before{background:#B9F36B}
+@media (prefers-reduced-motion:reduce){.clm-mag,.clm-mag *,.clm-mag::before,.clm-mag::after,.clm-mag *::before,.clm-mag *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var s=document.querySelector('.clm-mag');if(!s)return;for(var i=0;i<220;i++)s.appendChild(document.createElement('i'));var cells=s.children;
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(still)return;
@@ -181,7 +184,8 @@ h:`<section class="clm-skew"><h2>Scroll fast</h2><img src="{{IMG}}" alt="Gallery
 css:`.clm-skew{display:grid;justify-items:center;gap:40px;padding:80px 20px;background:#151719}
 .clm-skew h2{margin:0;color:#F5F5F0;font:800 clamp(34px,7vw,80px) "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em}
 .clm-skew h2,.clm-skew img{transform:skewY(var(--sk,0deg));will-change:transform}
-.clm-skew img{width:min(620px,100%);aspect-ratio:16/10;object-fit:cover;border-radius:18px}`,
+.clm-skew img{width:min(620px,100%);aspect-ratio:16/10;object-fit:cover;border-radius:18px}
+@media (prefers-reduced-motion:reduce){.clm-skew,.clm-skew *,.clm-skew::before,.clm-skew::after,.clm-skew *::before,.clm-skew *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var s=document.querySelector('.clm-skew');if(!s||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
   var last=window.scrollY,cur=0;
