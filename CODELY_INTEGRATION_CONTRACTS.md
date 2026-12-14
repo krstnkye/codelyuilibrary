@@ -88,3 +88,11 @@ Final consolidation authority: Agent 03 must follow `CODELY_HANDOFF_TO_AGENT03.m
 - The existing routes and JSON stores remain authoritative in the founder application until live PostgreSQL, two-instance, isolation, migration and recovery acceptance pass.
 - Agent 02 must not label browser saves as account-synced and must preserve drafts for every documented error state.
 - Agent 03 owns independent PostgreSQL/account-isolation, stale-write, restart, backup/restore and cross-instance acceptance once an isolated runtime is approved.
+
+### Durable hosted-AI usage
+
+- `createProvider({ usageRepository })` consumes the centralized usage repository. Hosted Studio and chat operations share the durable account/server ledger; deterministic registry answers remain free.
+- Clients may send `X-Codely-Request-Id` as a UUID. The server generates one when absent, rejects malformed values, and rejects a duplicate accepted UUID before provider work. Durable response replay is not yet available.
+- `provider.statusAsync(accountId)` is the durable usage-status boundary. Synchronous `status(accountId)` remains compatible with founder JSON startup and process-local development counters.
+- PostgreSQL HTTP AI activation requires the synthetic test guards plus `CODELY_ENABLE_POSTGRES_AI_ACCEPTANCE=1`. Without it, the routes fail closed with `persistence_route_unavailable`; they never substitute process-local accounting.
+- Abandoned reservation recovery and idempotent result storage remain release blockers.

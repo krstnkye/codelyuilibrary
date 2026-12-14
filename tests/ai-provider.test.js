@@ -84,6 +84,50 @@ test('server allowance, enforcement switch, cancellation, and provider failures 
   assert.equal(failed.status('member-a').usage.succeeded, 0);
 });
 
+test('durable usage repositories reserve before dispatch and finalize successful hosted work', async function () {
+  const calls = [], accountId = '11111111-1111-4111-8111-111111111111', requestId = '22222222-2222-4222-8222-222222222222';
+  const usageRepository = {
+    reserve: async function (owner, input) { calls.push(['reserve', owner, input]); return { accepted: true, duplicate: false }; },
+    commit: async function (owner, id, input) { calls.push(['commit', owner, id, input]); return { status: 'committed' }; },
+    release: async function (owner, id, failed) { calls.push(['release', owner, id, failed]); return { status: failed ? 'failed' : 'released' }; },
+    summary: async function (owner) { calls.push(['summary', owner]); return { day: '2026-12-14', used: 1, reserved: 0, committed: 1 }; }
+  };
+  const p = createProvider({ env: { CODELY_AI_PROVIDER: 'anthropic', CODELY_AI_ACCOUNT_DAILY_REQUESTS: '7', CODELY_AI_DAILY_REQUESTS: '70' }, client: fakeClient({ stop_reason: 'end_turn', usage: { input_tokens: 12, output_tokens: 8 }, content: [{ type: 'text', text: JSON.stringify(good()) }] }), usageRepository: usageRepository });
+  const result = await p.run('generate', { prompt: 'a blue button' }, undefined, accountId, requestId);
+  assert.equal(result.title, 'Blue button');
+  assert.deepEqual(calls[0], ['reserve', accountId, { requestId: requestId, surface: 'ai-studio', requestUnits: 1, accountDailyLimit: 7, serverDailyLimit: 70 }]);
+  assert.equal(calls[1][0], 'commit');
+  assert.equal(calls[1][1], accountId);
+  assert.equal(calls[1][2], requestId);
+  assert.equal(calls[1][3].provider, 'anthropic');
+  const status = await p.statusAsync(accountId);
+  assert.equal(status.usage.durable, true);
+  assert.equal(status.usage.requests, 1);
+  assert.equal(status.usage.committed, 1);
+  assert.equal(status.usage.resets, 'midnight UTC');
+});
+
+test('durable usage releases failed work and refuses duplicate request dispatch', async function () {
+  const accountId = '33333333-3333-4333-8333-333333333333', requestId = '44444444-4444-4444-8444-444444444444', released = [];
+  const failedRepository = {
+    reserve: async function () { return { accepted: true, duplicate: false }; },
+    commit: async function () { throw new Error('commit should not run'); },
+    release: async function (owner, id, failed) { released.push([owner, id, failed]); },
+    summary: async function () { return { day: '2026-12-14', used: 1, reserved: 0, committed: 0 }; }
+  };
+  const failed = createProvider({ env: { CODELY_AI_PROVIDER: 'anthropic' }, client: { messages: { stream: function () { return { finalMessage: function () { return Promise.reject(new Error('provider unavailable')); } }; } } }, usageRepository: failedRepository });
+  await assert.rejects(failed.run('generate', { prompt: 'a blue button' }, undefined, accountId, requestId), /provider unavailable/);
+  assert.deepEqual(released, [[accountId, requestId, true]]);
+
+  let providerCalls = 0;
+  const duplicate = createProvider({ env: { CODELY_AI_PROVIDER: 'anthropic' }, client: { messages: { stream: function () { providerCalls++; return fakeClient({}).messages.stream(); } } }, usageRepository: {
+    reserve: async function () { return { accepted: true, duplicate: true, usage: { status: 'committed' } }; },
+    commit: async function () {}, release: async function () {}, summary: async function () { return { day: '2026-12-14', used: 1, reserved: 0, committed: 1 }; }
+  } });
+  await assert.rejects(duplicate.run('generate', { prompt: 'a blue button' }, undefined, accountId, requestId), function (error) { return error.status === 409 && error.code === 'duplicate_ai_request'; });
+  assert.equal(providerCalls, 0, 'a duplicate request id cannot dispatch provider work again');
+});
+
 test('selected components are grounded from the approved registry with variant-safe provenance', async function () {
   const seen = [], response = good();
   response.variants = [{ title: 'Alternate', code: { html: '<button type="button">Alternate</button>', css: '', js: '' } }];

@@ -8,7 +8,7 @@
    Usage: node serve.js [folder] [port]      (defaults: this folder, 8080)
           npm start */
 'use strict';
-const http = require('http'), fs = require('fs'), path = require('path');
+const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 
 const root = path.resolve(process.argv[2] || __dirname);
 loadEnv(path.join(__dirname, '.env'));
@@ -112,6 +112,17 @@ function aiStatusCode(e) {
 function aiErrorText(status, e) {
   return status === 401 ? 'The AI provider rejected the server API key. Check the key in .env.' : e.message;
 }
+function aiRequestId(req) {
+  const supplied = req.headers['x-codely-request-id'];
+  if (supplied == null || supplied === '') return crypto.randomUUID();
+  if (Array.isArray(supplied) || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(supplied))) {
+    const error = new Error('X-Codely-Request-Id must be a UUID.'); error.status = 400; error.code = 'invalid_ai_request_id'; throw error;
+  }
+  return String(supplied).toLowerCase();
+}
+async function providerStatus(app, accountId) {
+  return app.provider.statusAsync ? app.provider.statusAsync(accountId) : app.provider.status(accountId);
+}
 
 async function handleAI(req, res, member, app) {
   const body = await readAIBody(req, res);
@@ -120,8 +131,9 @@ async function handleAI(req, res, member, app) {
   const ac = new AbortController();
   res.on('close', function () { if (!res.writableEnded) ac.abort(); });
   try {
-    const result = await app.provider.run(body.mode, body.input, ac.signal, member.id);
-    const status = app.provider.status(member.id);
+    const requestId = aiRequestId(req);
+    const result = await app.provider.run(body.mode, body.input, ac.signal, member.id, requestId);
+    const status = await providerStatus(app, member.id);
     json(res, 200, { result: result, provider: status.provider || 'server', contract: AIContract.studio(result, status) });
   } catch (e) {
     if (ac.signal.aborted) return;
@@ -152,9 +164,10 @@ async function handleChat(req, res, member, app) {
     res.write('data: ' + JSON.stringify(obj) + '\n\n');
   }
   try {
-    const out = await app.provider.chat(body, function (ev) { event(typeof ev === 'string' ? { t: 'delta', text: ev } : ev); }, ac.signal, member.id);
+    const requestId = aiRequestId(req);
+    const out = await app.provider.chat(body, function (ev) { event(typeof ev === 'string' ? { t: 'delta', text: ev } : ev); }, ac.signal, member.id, requestId);
     if (ac.signal.aborted) return;
-    const status = app.provider.status(member.id);
+    const status = await providerStatus(app, member.id);
     event({ t: 'done', refused: !!out.refused, truncated: !!out.truncated, instant: !!out.instant, usage: out.usage || null, tools: out.toolsUsed || [], mode: out.mode || null, provider: out.instant ? 'Codely registry' : status.provider, contract: AIContract.chat(out, status) });
     res.end();
   } catch (e) {
@@ -212,7 +225,7 @@ async function handle(req, res, base, app) {
   if (url === '/api/ai/status' || url === '/api/ai/chat' || url === '/api/ai') {
     if (app.aiEnabled === false) return json(res, 503, { error: 'AI usage persistence is not yet wired in this test build.', code: 'persistence_route_unavailable' });
   }
-  if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, app.provider.status(member.id)); }
+  if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, await providerStatus(app, member.id)); }
   if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res, member, app).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(e); }); }
   if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res, member, app).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
@@ -245,7 +258,8 @@ async function createPostgresTestApplication(options) {
   const testBrands = createBrandRoutes({ repository: persistence.repositories.brands, auth: testAuth, json: json });
   const storage = options.storage || (options.storageRoot ? createLocalPrivateStorage({ root: path.resolve(options.storageRoot) }) : null);
   const testAssets = storage ? createAssetRoutes({ repository: persistence.repositories.assets, storage: storage, auth: testAuth, json: json, send: send }) : null;
-  const testApplication = Object.freeze({ auth: testAuth, projects: testProjects, personalization: testPersonalization, brands: testBrands, assets: testAssets, clientWorkspaces: null, provider: options.provider || createProvider({ env: env }), persistence: persistence, aiEnabled: false });
+  const testProvider = options.providerFactory ? options.providerFactory(persistence.repositories) : (options.provider || createProvider({ env: env, usageRepository: persistence.repositories.usage }));
+  const testApplication = Object.freeze({ auth: testAuth, projects: testProjects, personalization: testPersonalization, brands: testBrands, assets: testAssets, clientWorkspaces: null, provider: testProvider, persistence: persistence, aiEnabled: env.CODELY_ENABLE_POSTGRES_AI_ACCEPTANCE === '1' });
   const testServer = createServer(options.root || root, testApplication);
   let closed = false;
   async function close() {

@@ -5,9 +5,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { Pool } = require('pg');
 const { createPostgresTestApplication } = require('../../serve.js');
+const { createProvider } = require('../../server/ai-provider.js');
 const { hashPassword } = require('../../server/auth.js');
+const AI = require('../../core/ai.js');
 const { ACCOUNTS, project } = require('./fixtures/synthetic.js');
 
 const databaseUrl = process.env.DATABASE_URL || '';
@@ -16,8 +19,8 @@ const liveTest = databaseUrl ? test : (required ? function (name, fn) { return t
 
 function env() {
   return {
-    CODELY_PERSISTENCE_DRIVER: 'postgres', CODELY_ENVIRONMENT: 'test', CODELY_ALLOW_TEST_DATABASE: 'true', CODELY_ENABLE_POSTGRES_HTTP_ACCEPTANCE: '1',
-    DATABASE_URL: databaseUrl, CODELY_DATABASE_SSL: 'false', CODELY_COOKIE_SECURE: '0', CODELY_AI_PROVIDER: 'none', CODELY_REQUEST_RATE_LIMIT: '50'
+    CODELY_PERSISTENCE_DRIVER: 'postgres', CODELY_ENVIRONMENT: 'test', CODELY_ALLOW_TEST_DATABASE: 'true', CODELY_ENABLE_POSTGRES_HTTP_ACCEPTANCE: '1', CODELY_ENABLE_POSTGRES_AI_ACCEPTANCE: '1',
+    DATABASE_URL: databaseUrl, CODELY_DATABASE_SSL: 'false', CODELY_COOKIE_SECURE: '0', CODELY_AI_PROVIDER: 'anthropic', CODELY_AI_ACCOUNT_DAILY_REQUESTS: '1', CODELY_AI_DAILY_REQUESTS: '5', CODELY_REQUEST_RATE_LIMIT: '50'
   };
 }
 
@@ -31,7 +34,7 @@ function client(base, initial) {
     clone: function (nextBase) { return client(nextBase, jar); },
     session: function () { return fetch(base + '/api/auth/session', { headers: { cookie: cookies() } }).then(result); },
     get: function (path) { return fetch(base + path, { headers: { cookie: cookies() } }).then(result); },
-    write: function (method, path, body) { return fetch(base + path, { method: method, headers: { 'content-type': 'application/json', origin: base, cookie: cookies(), 'x-csrf-token': csrf }, body: JSON.stringify(body || {}) }).then(result); },
+    write: function (method, path, body, headers) { return fetch(base + path, { method: method, headers: Object.assign({ 'content-type': 'application/json', origin: base, cookie: cookies(), 'x-csrf-token': csrf }, headers || {}), body: JSON.stringify(body || {}) }).then(result); },
     upload: function (path, bytes, headers) { return fetch(base + path, { method: 'POST', headers: Object.assign({ origin: base, cookie: cookies(), 'x-csrf-token': csrf }, headers || {}), body: bytes }).then(result); },
     remove: function (path) { return fetch(base + path, { method: 'DELETE', headers: { origin: base, cookie: cookies(), 'x-csrf-token': csrf } }).then(result); },
     bytes: async function (path) { const response = await fetch(base + path, { headers: { cookie: cookies() } }); return { status: response.status, body: Buffer.from(await response.arrayBuffer()) }; }
@@ -39,6 +42,10 @@ function client(base, initial) {
 }
 
 async function listen(application) { await new Promise(function (resolve) { application.server.listen(0, '127.0.0.1', resolve); }); return 'http://127.0.0.1:' + application.server.address().port; }
+function providerFactory(environment) {
+  const generated = AI.emptyResult('PostgreSQL quota test'); generated.code = { html: '<button type="button" class="qa-ai">Test</button>', css: '.qa-ai{color:#151719}', js: '' };
+  return function (repositories) { return createProvider({ env: environment, usageRepository: repositories.usage, client: { messages: { stream: function () { return { finalMessage: function () { return Promise.resolve({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(generated) }] }); } }; } } } }); };
+}
 
 liveTest('two PostgreSQL-backed Codely HTTP instances share sessions, projects and personalization', async function (t) {
   const password = 'synthetic acceptance passphrase';
@@ -48,7 +55,8 @@ liveTest('two PostgreSQL-backed Codely HTTP instances share sessions, projects a
   await admin.query("UPDATE codely_accounts SET password_hash=$1,status='active',disabled=false,must_change_password=false,payment_confirmed=true,access_expires_at='2099-01-01T00:00:00Z',session_version=session_version+1 WHERE id=ANY($2::uuid[])", [passwordHash, [ACCOUNTS.alice, ACCOUNTS.bob]]);
   await admin.query('DELETE FROM codely_sessions WHERE account_id=ANY($1::uuid[])', [[ACCOUNTS.alice, ACCOUNTS.bob]]);
 
-  const first = await createPostgresTestApplication({ env: env(), storageRoot: storageRoot }), second = await createPostgresTestApplication({ env: env(), storageRoot: storageRoot });
+  const environment = env(), makeProvider = providerFactory(environment);
+  const first = await createPostgresTestApplication({ env: environment, storageRoot: storageRoot, providerFactory: makeProvider }), second = await createPostgresTestApplication({ env: environment, storageRoot: storageRoot, providerFactory: makeProvider });
   let third = null;
   t.after(async function () { if (third) await third.close(); await first.close(); await second.close(); await admin.end(); fs.rmSync(storageRoot, { recursive: true, force: true }); });
   const baseA = await listen(first), baseB = await listen(second);
@@ -82,12 +90,17 @@ liveTest('two PostgreSQL-backed Codely HTTP instances share sessions, projects a
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
   const uploaded = await aliceA.upload('/api/account/assets', png, { 'content-type': 'image/png', 'x-codely-file-name': 'qa-profile.png', 'x-codely-asset-kind': 'profile-photo' });
   assert.equal(uploaded.status, 201); assert.equal(uploaded.body.asset.storageKey, undefined); assert.deepEqual((await aliceB.bytes('/api/account/assets/' + uploaded.body.asset.id + '/content')).body, png);
+  const usageRequest = crypto.randomUUID();
+  assert.equal((await aliceA.write('POST', '/api/ai', { mode: 'generate', input: { prompt: 'a shared quota button' } }, { 'x-codely-request-id': usageRequest })).status, 200);
+  const durableStatus = await aliceB.get('/api/ai/status'); assert.equal(durableStatus.status, 200); assert.equal(durableStatus.body.usage.requests, 1); assert.equal(durableStatus.body.usage.durable, true);
+  const duplicateUsage = await aliceB.write('POST', '/api/ai', { mode: 'generate', input: { prompt: 'a shared quota button' } }, { 'x-codely-request-id': usageRequest }); assert.equal(duplicateUsage.status, 409);
+  assert.equal((await aliceB.write('POST', '/api/ai', { mode: 'generate', input: { prompt: 'another shared quota button' } }, { 'x-codely-request-id': crypto.randomUUID() })).status, 429);
 
   const bob = client(baseB); await bob.session(); assert.equal((await bob.write('POST', '/api/auth/login', { email: 'bob@qa.invalid', password: password })).status, 200);
   assert.equal((await bob.get('/api/projects/' + created.id)).status, 404); assert.deepEqual((await bob.get('/api/account/favorites')).body.favorites, []); assert.equal((await bob.get('/api/account/brands/' + brand.body.brandProfile.id)).status, 404); assert.equal((await bob.bytes('/api/account/assets/' + uploaded.body.asset.id + '/content')).status, 404);
 
   await first.close();
-  third = await createPostgresTestApplication({ env: env(), storageRoot: storageRoot }); const baseC = await listen(third); const aliceC = aliceA.clone(baseC);
+  third = await createPostgresTestApplication({ env: environment, storageRoot: storageRoot, providerFactory: makeProvider }); const baseC = await listen(third); const aliceC = aliceA.clone(baseC);
   const afterRestart = await aliceC.session(); assert.equal(afterRestart.status, 200); assert.equal(afterRestart.body.user.id, ACCOUNTS.alice);
   assert.ok((await aliceC.get('/api/projects')).body.projects.some(function (value) { return value.id === created.id; }));
   assert.deepEqual((await aliceC.bytes('/api/account/assets/' + uploaded.body.asset.id + '/content')).body, png);

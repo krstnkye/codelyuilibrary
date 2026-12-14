@@ -5,7 +5,8 @@
    changing this file. API keys are read from the environment and never leave the server.
    Studio output is constrained to RESULT_SCHEMA (JSON) and validated again before it is
    returned to the browser. Hosted usage is counted per UTC day and capped for both the
-   signed-in account and this server process. The counters are intentionally in-memory. */
+   signed-in account and the server. The JSON application keeps process-local development
+   counters; PostgreSQL acceptance injects a durable usage repository. */
 'use strict';
 const path = require('path');
 const crypto = require('crypto');
@@ -138,6 +139,7 @@ function createProvider(opts) {
   const picked = selectAdapter(env, { fetch: opts.fetch, anthropicClient: opts.client });
   const adapter = picked.adapter;
   const knowledge = opts.knowledge || createKnowledge(opts.root || path.join(__dirname, '..'));
+  const usageRepository = opts.usageRepository || null;
   function positiveInt(value, fallback) { const n = Number(value); return Number.isSafeInteger(n) && n > 0 ? n : fallback; }
   function enabled(value) { return value == null || !/^(0|false|off|no)$/i.test(String(value).trim()); }
   function emptyUsage() { return { requests: 0, succeeded: 0, failed: 0, cancelled: 0, inputTokens: 0, outputTokens: 0, instant: 0 }; }
@@ -159,7 +161,7 @@ function createProvider(opts) {
   }
   /* Synchronous reservation happens before provider I/O, so concurrent requests cannot pass
      the same remaining slot in this Node process. */
-  function reserve(accountId) {
+  function reserveLocal(accountId) {
     const u = today(), a = accountUsage(accountId);
     if (enforceLimits && u.requests >= dailyCap) { const e = new Error('Codely AI reached the daily request limit on this server (' + dailyCap + '). It resets at midnight UTC.'); e.status = 429; throw e; }
     if (enforceLimits && a && a.requests >= accountCap) { const e = new Error('Your Codely AI daily request limit is reached. It resets at midnight UTC.'); e.status = 429; throw e; }
@@ -167,7 +169,7 @@ function createProvider(opts) {
     if (a) a.requests++;
     return { day: u.day, account: a, done: false };
   }
-  function finish(reservation, outcome, tokens) {
+  function finishLocal(reservation, outcome, tokens) {
     if (!reservation || reservation.done || today().day !== reservation.day) return;
     reservation.done = true;
     const targets = reservation.account ? [usage, reservation.account] : [usage];
@@ -183,23 +185,48 @@ function createProvider(opts) {
   }
   function cancelled(signal) { if (signal && signal.aborted) { const e = new Error('The AI request was cancelled.'); e.name = 'AbortError'; e.status = 499; throw e; } }
   function notConfigured() { const e = new Error('No AI provider is configured. ' + (picked.reason || '')); e.status = 503; return e; }
+  async function reserveHosted(accountId, surface, requestId) {
+    if (!usageRepository) return reserveLocal(accountId);
+    if (!accountId) { const e = new Error('An authenticated account is required for hosted AI.'); e.status = 401; throw e; }
+    const id = requestId || crypto.randomUUID();
+    const result = await usageRepository.reserve(accountId, { requestId: id, surface: surface, requestUnits: 1, accountDailyLimit: enforceLimits ? accountCap : 1000000, serverDailyLimit: enforceLimits ? dailyCap : 1000000 });
+    if (!result.accepted) { const e = new Error(result.reason === 'server_limit' ? 'Codely AI reached the daily server allowance. It resets at midnight UTC.' : 'Your Codely AI daily allowance is reached. It resets at midnight UTC.'); e.status = 429; e.code = result.reason; throw e; }
+    if (result.duplicate) { const e = new Error('This AI request was already accepted. Use a new request identifier instead of dispatching it twice.'); e.status = 409; e.code = 'duplicate_ai_request'; throw e; }
+    return { durable: true, accountId: accountId, requestId: id, done: false, duplicate: !!result.duplicate };
+  }
+  async function finishHosted(reservation, outcome, tokens) {
+    if (!reservation || reservation.done) return;
+    if (!reservation.durable) return finishLocal(reservation, outcome, tokens);
+    reservation.done = true;
+    if (outcome === 'succeeded') await usageRepository.commit(reservation.accountId, reservation.requestId, { provider: adapter && adapter.id, model: adapter && adapter.model, providerMetadata: { inputTokens: tokens && tokens.inputTokens || 0, outputTokens: tokens && tokens.outputTokens || 0 } });
+    else await usageRepository.release(reservation.accountId, reservation.requestId, outcome === 'failed');
+  }
+  function statusView(accountId) {
+    const u = today(), a = accountUsage(accountId), view = a || u;
+    const base = { modes: Modes.list(), usage: { day: u.day, requests: usageRepository ? null : view.requests, succeeded: usageRepository ? null : view.succeeded, failed: usageRepository ? null : view.failed, cancelled: usageRepository ? null : view.cancelled, dailyLimit: a ? accountCap : dailyCap, inputTokens: usageRepository ? null : view.inputTokens, outputTokens: usageRepository ? null : view.outputTokens, instantAnswers: view.instant, scope: a ? 'account' : 'server', enforced: enforceLimits, durable: !!usageRepository, resets: usageRepository ? 'midnight UTC' : 'process restart or midnight UTC', server: { requests: usageRepository ? null : u.requests, dailyLimit: dailyCap } } };
+    if (adapter) return Object.assign({ configured: true, provider: adapter.name, providerId: adapter.id, model: adapter.model, features: { studio: true, chat: true, stream: true, tools: true, knowledge: true } }, base);
+    return Object.assign({ configured: false, reason: picked.reason, features: { chat: false, instant: true, knowledge: true } }, base);
+  }
   return {
     adapter: adapter,
     knowledge: knowledge,
     status: function (accountId) {
-      const u = today();
-      const a = accountUsage(accountId), view = a || u;
-      const base = { modes: Modes.list(), usage: { day: u.day, requests: view.requests, succeeded: view.succeeded, failed: view.failed, cancelled: view.cancelled, dailyLimit: a ? accountCap : dailyCap, inputTokens: view.inputTokens, outputTokens: view.outputTokens, instantAnswers: view.instant, scope: a ? 'account' : 'server', enforced: enforceLimits, durable: false, resets: 'process restart or midnight UTC', server: { requests: u.requests, dailyLimit: dailyCap } } };
-      if (adapter) return Object.assign({ configured: true, provider: adapter.name, providerId: adapter.id, model: adapter.model, features: { studio: true, chat: true, stream: true, tools: true, knowledge: true } }, base);
-      return Object.assign({ configured: false, reason: picked.reason, features: { chat: false, instant: true, knowledge: true } }, base);
+      return statusView(accountId);
     },
-    run: async function (mode, input, signal, accountId) {
+    statusAsync: async function (accountId) {
+      const value = statusView(accountId);
+      if (!usageRepository || !accountId) return value;
+      const summary = await usageRepository.summary(accountId);
+      value.usage.day = summary.day; value.usage.requests = summary.used; value.usage.reserved = summary.reserved; value.usage.succeeded = summary.committed; value.usage.committed = summary.committed;
+      return value;
+    },
+    run: async function (mode, input, signal, accountId, requestId) {
       if (!adapter) throw notConfigured();
       const approved = knowledge.get(), grounding = groundInput(mode, input, approved);
       input = grounding.input;
       const prompt = buildPrompt(mode, input);
       cancelled(signal);
-      const reservation = reserve(accountId);
+      const reservation = await reserveHosted(accountId, 'ai-studio', requestId);
       let out;
       try {
         out = await adapter.generateJSON({ system: SYSTEM, messages: [{ role: 'user', content: prompt }], schema: CodelyAI.RESULT_SCHEMA, maxTokens: 32000, signal: signal });
@@ -208,7 +235,7 @@ function createProvider(opts) {
           const r = CodelyAI.emptyResult('Request declined');
           r.summary = 'The AI model declined this request. Try rephrasing it as a UI component or page.';
           r.warnings = ['needs-input'];
-          finish(reservation, 'succeeded', out.usage);
+          await finishHosted(reservation, 'succeeded', out.usage);
           return r;
         }
         if (out.truncated) { const e = new Error('The result was too long and got cut off. Ask for a smaller component.'); e.status = 502; throw e; }
@@ -218,30 +245,30 @@ function createProvider(opts) {
         validateCompatibility(mode, input, grounding, result);
         const v = CodelyAI.validate(result, approved);
         if (!v.ok) { const er = new Error('The AI result failed validation: ' + v.errors.slice(0, 3).join('; ')); er.status = 502; throw er; }
-        finish(reservation, 'succeeded', out.usage);
+        await finishHosted(reservation, 'succeeded', out.usage);
         return result;
       } catch (e) {
-        finish(reservation, (signal && signal.aborted) || e.name === 'AbortError' ? 'cancelled' : 'failed', out && out.usage);
+        await finishHosted(reservation, (signal && signal.aborted) || e.name === 'AbortError' ? 'cancelled' : 'failed', out && out.usage);
         throw e;
       }
     },
     /* emit(event) gets {t:'delta',text} / {t:'tool',...} / {t:'sources',...}. Instant answers work without a provider. */
-    chat: async function (body, emit, signal, accountId) {
+    chat: async function (body, emit, signal, accountId, requestId) {
       const k = knowledge.get();
       const input = Agent.checkInput(body);
       const last = input.messages[input.messages.length - 1].content;
       if (Agent.instant(k, last)) { today().instant++; const a = accountUsage(accountId); if (a) a.instant++; return Agent.chat(null, k, body, emit, signal); }
       if (!adapter) throw notConfigured();
       cancelled(signal);
-      const reservation = reserve(accountId);
+      const reservation = await reserveHosted(accountId, 'ask-codely', requestId);
       let out;
       try {
         out = await Agent.chat(adapter, k, body, emit, signal);
         cancelled(signal);
-        finish(reservation, 'succeeded', out.usage);
+        await finishHosted(reservation, 'succeeded', out.usage);
         return out;
       } catch (e) {
-        finish(reservation, (signal && signal.aborted) || e.name === 'AbortError' ? 'cancelled' : 'failed', out && out.usage);
+        await finishHosted(reservation, (signal && signal.aborted) || e.name === 'AbortError' ? 'cancelled' : 'failed', out && out.usage);
         throw e;
       }
     }

@@ -143,3 +143,11 @@ Live PostgreSQL, two-instance, physical PC/laptop, backup/restore and private as
 ## Security interpretation
 
 Static SQL and mock-client tests prove contract shape and transaction intent. They do not prove PostgreSQL syntax in the target provider, RLS/grant effectiveness, serializable concurrency, TLS, pooling or operational durability. Those are Milestone 3.6B acceptance blockers.
+
+## Durable AI application boundary checkpoint
+
+- `node --test tests/ai-provider.test.js tests/server.test.js tests/persistence-composition.test.js`: 23/23 passed before the final HTTP request-ID assertion was added; the subsequent complete suite passed.
+- `npm test`: 177 passed, 9 live-infrastructure skips, 27 explicit TODO gates and 0 failed (213 total).
+- Verified with deterministic repository doubles: reserve-before-dispatch, shared Studio/chat limits, commit/release outcomes, duplicate request rejection without provider execution, durable status and unchanged founder JSON behavior.
+- The live Agent 03 test now makes AI calls through two independent Codely servers, observes the shared durable count, rejects a duplicate UUID and enforces the account cap. It remains skipped locally without `DATABASE_URL` and is not represented as passed.
+- Not locally verified: live PostgreSQL quota concurrency through HTTP, restart recovery of abandoned reservations, result replay, live provider execution or server-wide administrative totals.

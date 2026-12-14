@@ -104,6 +104,8 @@ test('AI endpoint validates requests', async function () {
   assert.equal(r.status, 413);
   r = await fetch(base + '/api/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mode: 'generate', input: { prompt: 'a button' } }) });
   assert.equal(r.status, 503);
+  r = await fetch(base + '/api/ai', { method: 'POST', headers: { 'content-type': 'application/json', 'x-codely-request-id': 'not-a-uuid' }, body: JSON.stringify({ mode: 'generate', input: { prompt: 'a button' } }) });
+  assert.equal(r.status, 400); assert.equal((await r.json()).contract.error.code, 'invalid_ai_request_id');
   r = await fetch(base + '/api/ai');
   assert.equal(r.status, 405);
 });
