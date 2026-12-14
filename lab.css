@@ -784,3 +784,10 @@ html[data-motion=reduce] .csel-list,html[data-motion=reduce] .csel-chev,html[dat
 .sb a.nl.on .ni .f,.sb a.nl.on .ni .g,.sb a.nl.on .ni .g2{fill:var(--acc-ink)}
 .sb a.nl{gap:12px;padding:7px 10px}
 html[data-motion=reduce] .ni,html[data-motion=reduce] .pf-logo{transition:none}
+
+/* ---------- Claude Design: Mascot Studio consistency ---------- */
+.studio-sub{max-width:62ch;margin:10px 0 0;color:var(--c-muted,#A3A9AE);font-size:16px;line-height:1.55}
+.studio-use{max-width:42ch;margin:6px auto 0;text-align:center;color:var(--c-muted,#A3A9AE);font-size:14px;line-height:1.5}
+.studio-states .studio-unused{border-style:dashed}
+.studio-key{display:flex;align-items:center;gap:8px;margin:10px 0 0;color:var(--c-muted,#A3A9AE);font-size:12.5px}
+.studio-dot{width:14px;height:14px;border:1px dashed currentColor;border-radius:4px}
