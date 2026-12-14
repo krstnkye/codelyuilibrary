@@ -666,6 +666,7 @@ html[data-motion=reduce] .cx-auth-wave *,html[data-motion=reduced] .cx-auth-wave
 .cr-history-list>div{background:var(--c-bg-2);padding:12px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .cr-history-list strong,.cr-history-list small{display:block}
 .cr-history-list small{color:var(--c-muted);margin-top:3px}
+
 /* ---------- Claude Design: global header and sidebar (strict audit batch 1) ---------- */
 /* Search never collapses below a usable width, so the icon and the shortcut hint cannot overlap. */
 @media (min-width:561px){.top .search{flex:1 1 260px;min-width:220px}}

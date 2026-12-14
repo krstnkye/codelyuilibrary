@@ -1,0 +1,780 @@
+{
+ "batch": "claude-recovery-23-36",
+ "source": "Claude branch a551793 (handoff bundle codely-latest-qa.bundle), recipes-23.js..recipes-36.js",
+ "reviewedOn": "2026-12-13",
+ "candidates": 429,
+ "approved": 280,
+ "heldBack": 149,
+ "gates": [
+  "node --check",
+  "npm run lint",
+  "component-factory validate (0 errors, 0 warnings)",
+  "component-factory audit (0 findings)",
+  "tests/component-reduced-motion.test.js",
+  "core/a11y.js audit in headless Chrome: 0 critical/serious on approved items",
+  "near-duplicate token similarity < 0.72 against the whole library",
+  "render check at 1024px: no page errors, no horizontal overflow"
+ ],
+ "fixesApplied": {
+  "reducedMotionFallbacks": [
+   "Card Skeleton",
+   "Text Skeleton",
+   "Avatar Row Skeleton",
+   "Table Skeleton",
+   "Image Grid Skeleton",
+   "Bar Spinner",
+   "Loading Button",
+   "Infinite Scroll Trigger",
+   "Animated Border",
+   "Typewriter Text"
+  ],
+  "boxSizingBorderBox": 8
+ },
+ "held": [
+  {
+   "name": "Dot Breadcrumb",
+   "file": "recipes-23.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Numbered Stepper",
+   "file": "recipes-23.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Vertical Stepper",
+   "file": "recipes-23.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Dark Sidebar with Avatar",
+   "file": "recipes-23.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Bottom Sheet Drawer",
+   "file": "recipes-23.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Snackbar Notification",
+   "file": "recipes-23.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Side Ribbon",
+   "file": "recipes-23.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Star Rating",
+   "file": "recipes-23.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Emoji Rating",
+   "file": "recipes-23.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Drag & Drop Upload Zone",
+   "file": "recipes-23.js",
+   "reason": "accessibility: label"
+  },
+  {
+   "name": "Styled Range Slider II",
+   "file": "recipes-23.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Dual Range Slider",
+   "file": "recipes-23.js",
+   "reason": "accessibility: label"
+  },
+  {
+   "name": "Code Copy Block",
+   "file": "recipes-23.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Basic Dropdown",
+   "file": "recipes-24.js",
+   "reason": "accessibility: role-not-focusable"
+  },
+  {
+   "name": "Icon Dropdown",
+   "file": "recipes-24.js",
+   "reason": "accessibility: role-not-focusable"
+  },
+  {
+   "name": "Testimonial Carousel",
+   "file": "recipes-24.js",
+   "reason": "accessibility: control-name"
+  },
+  {
+   "name": "Image Carousel II",
+   "file": "recipes-24.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Ring Spinner II",
+   "file": "recipes-24.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Syntax Highlighted Block",
+   "file": "recipes-24.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Floating Label Input II",
+   "file": "recipes-25.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Underline Input",
+   "file": "recipes-25.js",
+   "reason": "accessibility: label-placeholder"
+  },
+  {
+   "name": "Icon Prefix Input",
+   "file": "recipes-25.js",
+   "reason": "accessibility: label-placeholder"
+  },
+  {
+   "name": "Validation Input",
+   "file": "recipes-25.js",
+   "reason": "accessibility: label"
+  },
+  {
+   "name": "Pill Input",
+   "file": "recipes-25.js",
+   "reason": "accessibility: label-placeholder"
+  },
+  {
+   "name": "Character Count Input",
+   "file": "recipes-25.js",
+   "reason": "accessibility: label-placeholder"
+  },
+  {
+   "name": "Auto-Resize Textarea",
+   "file": "recipes-25.js",
+   "reason": "accessibility: label-placeholder"
+  },
+  {
+   "name": "Code Textarea",
+   "file": "recipes-25.js",
+   "reason": "accessibility: label-placeholder"
+  },
+  {
+   "name": "Custom Select",
+   "file": "recipes-25.js",
+   "reason": "accessibility: label"
+  },
+  {
+   "name": "Custom Checkbox II",
+   "file": "recipes-25.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Six-Digit OTP",
+   "file": "recipes-25.js",
+   "reason": "accessibility: color-contrast, label"
+  },
+  {
+   "name": "Password Toggle",
+   "file": "recipes-25.js",
+   "reason": "accessibility: color-contrast, label-placeholder"
+  },
+  {
+   "name": "Password Strength Meter",
+   "file": "recipes-25.js",
+   "reason": "accessibility: label-placeholder"
+  },
+  {
+   "name": "Date Range Selector",
+   "file": "recipes-25.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Minimal Login Card",
+   "file": "recipes-25.js",
+   "reason": "accessibility: color-contrast, label-placeholder"
+  },
+  {
+   "name": "Split Screen Login",
+   "file": "recipes-25.js",
+   "reason": "accessibility: label-placeholder"
+  },
+  {
+   "name": "Thread Comment",
+   "file": "recipes-25.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Comment Input Box",
+   "file": "recipes-25.js",
+   "reason": "accessibility: label-placeholder"
+  },
+  {
+   "name": "Video Background Hero II",
+   "file": "recipes-26.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Icon Feature Grid II",
+   "file": "recipes-26.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Team Member Grid II",
+   "file": "recipes-26.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Blog Post Card",
+   "file": "recipes-26.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Quote Card",
+   "file": "recipes-26.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Newsletter CTA",
+   "file": "recipes-26.js",
+   "reason": "accessibility: label-placeholder"
+  },
+  {
+   "name": "Logo Cloud",
+   "file": "recipes-26.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Avatar Stack II",
+   "file": "recipes-26.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Activity Feed",
+   "file": "recipes-27.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Circular Progress",
+   "file": "recipes-27.js",
+   "reason": "near-duplicate of Donut Chart (similarity 0.74)"
+  },
+  {
+   "name": "Step Progress Bar",
+   "file": "recipes-27.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Reading Progress Bar II",
+   "file": "recipes-27.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Magnetic Button II",
+   "file": "recipes-27.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Glassmorphism Card II",
+   "file": "recipes-27.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Glass Navbar II",
+   "file": "recipes-27.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Image Lightbox II",
+   "file": "recipes-28.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Numbered Pagination II",
+   "file": "recipes-28.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Load More Button II",
+   "file": "recipes-28.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Underline Tabs II",
+   "file": "recipes-28.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Vertical Tabs II",
+   "file": "recipes-28.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Icon Tabs",
+   "file": "recipes-28.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Dropdown Menu",
+   "file": "recipes-28.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Mega Menu II",
+   "file": "recipes-28.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Breadcrumb File Path",
+   "file": "recipes-28.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Search Bar",
+   "file": "recipes-28.js",
+   "reason": "accessibility: color-contrast, label-placeholder"
+  },
+  {
+   "name": "Search Results Dropdown",
+   "file": "recipes-28.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Team Member Card",
+   "file": "recipes-28.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Testimonial Card II",
+   "file": "recipes-28.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Notification List",
+   "file": "recipes-28.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Avatar Stack III",
+   "file": "recipes-28.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Text Divider II",
+   "file": "recipes-28.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Floating Label Input III",
+   "file": "recipes-29.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Input with Icon",
+   "file": "recipes-29.js",
+   "reason": "accessibility: color-contrast, label-placeholder"
+  },
+  {
+   "name": "Input with Validation",
+   "file": "recipes-29.js",
+   "reason": "accessibility: label"
+  },
+  {
+   "name": "Tag Input",
+   "file": "recipes-29.js",
+   "reason": "accessibility: label-placeholder"
+  },
+  {
+   "name": "Pin / OTP Input",
+   "file": "recipes-29.js",
+   "reason": "accessibility: label"
+  },
+  {
+   "name": "Range Slider",
+   "file": "recipes-29.js",
+   "reason": "accessibility: label"
+  },
+  {
+   "name": "Success Toast",
+   "file": "recipes-29.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Dots Spinner II",
+   "file": "recipes-29.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Ring Spinner III",
+   "file": "recipes-29.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Pulse Spinner II",
+   "file": "recipes-29.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Bar Spinner II",
+   "file": "recipes-29.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Toggle Switch II",
+   "file": "recipes-29.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Settings Drawer",
+   "file": "recipes-29.js",
+   "reason": "accessibility: label"
+  },
+  {
+   "name": "Cart Drawer",
+   "file": "recipes-29.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Music Player",
+   "file": "recipes-29.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Cookie Preferences",
+   "file": "recipes-29.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Split Screen",
+   "file": "recipes-30.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Transparent Navbar II",
+   "file": "recipes-30.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Bottom Navigation",
+   "file": "recipes-30.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Gradient Hero II",
+   "file": "recipes-30.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Multi-Column Footer II",
+   "file": "recipes-30.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Minimal Footer II",
+   "file": "recipes-30.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Sidebar with Sections",
+   "file": "recipes-30.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Scroll Snap Cards",
+   "file": "recipes-30.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Video Container",
+   "file": "recipes-30.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Square Container",
+   "file": "recipes-30.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Blockquote",
+   "file": "recipes-30.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Testimonial Quote",
+   "file": "recipes-30.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Profile Header",
+   "file": "recipes-31.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Profile Settings Form",
+   "file": "recipes-31.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Activity Chart",
+   "file": "recipes-31.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Recent Activity",
+   "file": "recipes-31.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Onboarding Checklist",
+   "file": "recipes-31.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "404 Page II",
+   "file": "recipes-31.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Newsletter Signup",
+   "file": "recipes-31.js",
+   "reason": "accessibility: color-contrast, label-placeholder"
+  },
+  {
+   "name": "Icon Feature Grid III",
+   "file": "recipes-31.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Bento Feature Grid II",
+   "file": "recipes-31.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Blog Card",
+   "file": "recipes-31.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Slash Breadcrumbs",
+   "file": "recipes-31.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Arrow Breadcrumbs",
+   "file": "recipes-31.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Mini Calendar",
+   "file": "recipes-32.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Event Calendar Day",
+   "file": "recipes-32.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Kanban Board",
+   "file": "recipes-32.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Chat Input Bar",
+   "file": "recipes-32.js",
+   "reason": "accessibility: color-contrast, label-placeholder"
+  },
+  {
+   "name": "Chat List",
+   "file": "recipes-32.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Comment Thread",
+   "file": "recipes-32.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Notification Panel",
+   "file": "recipes-32.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Video Player Card",
+   "file": "recipes-32.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Audio Waveform",
+   "file": "recipes-32.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Testimonial Carousel II",
+   "file": "recipes-32.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Card Carousel II",
+   "file": "recipes-32.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "User Menu",
+   "file": "recipes-32.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Keyboard Shortcut Dialog",
+   "file": "recipes-32.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Command Palette II",
+   "file": "recipes-32.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Status Page",
+   "file": "recipes-32.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Breadcrumb Steps",
+   "file": "recipes-32.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Gradient Divider II",
+   "file": "recipes-33.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Product Card",
+   "file": "recipes-33.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Coupon Input",
+   "file": "recipes-33.js",
+   "reason": "accessibility: label-placeholder"
+  },
+  {
+   "name": "Social Login Buttons II",
+   "file": "recipes-33.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Signup Form",
+   "file": "recipes-33.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Infinite Marquee",
+   "file": "recipes-33.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "New Badge",
+   "file": "recipes-33.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Drag Handle",
+   "file": "recipes-33.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Sidebar with Search",
+   "file": "recipes-34.js",
+   "reason": "accessibility: label-placeholder"
+  },
+  {
+   "name": "Breadcrumb with Dropdown",
+   "file": "recipes-34.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Multi-Step Form II",
+   "file": "recipes-34.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Checkbox Table",
+   "file": "recipes-34.js",
+   "reason": "accessibility: label"
+  },
+  {
+   "name": "Expandable Row Table II",
+   "file": "recipes-34.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "User Management Row",
+   "file": "recipes-34.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Permission Matrix",
+   "file": "recipes-34.js",
+   "reason": "accessibility: label"
+  },
+  {
+   "name": "Todo Widget",
+   "file": "recipes-34.js",
+   "reason": "accessibility: color-contrast, label"
+  },
+  {
+   "name": "Notification Dot Nav",
+   "file": "recipes-34.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Logo Cloud II",
+   "file": "recipes-34.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Social Proof Bar",
+   "file": "recipes-34.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Magnetic Button III",
+   "file": "recipes-35.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Ripple Effect",
+   "file": "recipes-35.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Masonry Grid II",
+   "file": "recipes-35.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Split Screen II",
+   "file": "recipes-35.js",
+   "reason": "variant of an existing component (kept out of the unique count)"
+  },
+  {
+   "name": "Dark Mode Toggle",
+   "file": "recipes-35.js",
+   "reason": "accessibility: color-contrast"
+  },
+  {
+   "name": "Terms Agreement Checkbox",
+   "file": "recipes-36.js",
+   "reason": "accessibility: color-contrast"
+  }
+ ]
+}
