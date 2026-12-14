@@ -82,7 +82,7 @@
       '<section class="cx-band" aria-labelledby="cx-h-fw"><span class="cx-eyebrow">Framework support</span><h2 id="cx-h-fw">Use it where you build</h2><p class="sub">Only formats with real, valid code are offered. Tailwind appears on components that ship a Tailwind version.</p><div class="cx-fw">' +
       buildSupportCards() + '</div></section>' +
 
-      '<section class="cx-band" aria-labelledby="cx-h-price"><div class="cx-cta"><div><span class="cx-eyebrow">Pricing</span><h2 id="cx-h-price" style="margin:8px 0 6px">Free while Codely grows</h2><p class="cx-muted" style="margin:0">The full library, playground, demo AI and local workspace are free. Pro features are on the way.</p></div><div class="cx-row"><a class="btn" href="#pricing">See plans</a><a class="btn pri" href="#components">Explore Components</a></div></div></section>' +
+      '<section class="cx-band" aria-labelledby="cx-h-price"><div class="cx-cta"><div><span class="cx-eyebrow">Membership</span><h2 id="cx-h-price" style="margin:8px 0 6px">One membership, full access</h2><p class="cx-muted" style="margin:0">Codely is subscription-only. Every member gets the full library, playground, studio tools and AI features.</p></div><div class="cx-row"><a class="btn" href="#pricing">About membership</a><a class="btn pri" href="#components">Explore Components</a></div></div></section>' +
       footer() + '</div>';
 
     var demoFrame = $('.cx-demo iframe', root);
@@ -107,7 +107,7 @@
   };
 
   function footer() {
-    return '<footer class="cx-foot"><div><b style="color:var(--c-text)">codely_</b> UI Library<br>Original components and code by the Codely Team.</div><nav aria-label="Footer"><a href="#components">Components</a><a href="#playground">Playground</a><a href="#ai">AI Studio</a><a href="#learn">Learn</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#settings">Settings</a></nav></footer>';
+    return '<footer class="cx-foot"><div><b style="color:var(--c-text)">codely_</b> UI Library<br>Original components and code by the Codely Team.</div><nav aria-label="Footer"><a href="#components">Components</a><a href="#playground">Playground</a><a href="#ai">AI Studio</a><a href="#learn">Learn</a><a href="#pricing">Membership</a><a href="#about">About</a><a href="#settings">Settings</a></nav></footer>';
   }
   CX.footer = footer;
 
@@ -246,7 +246,7 @@
     var group = CX.reg.groups.filter(function (g) { return g.k === rec.group; })[0] || { n: rec.groupName };
     var fav = CX.store.isFavorite(rec.id);
     root.innerHTML = '<div class="cx-page"><nav class="cx-crumbs" aria-label="Breadcrumb"><a href="#components">Components</a><span aria-hidden="true">/</span><a href="#components/' + rec.group + '">' + esc(group.n) + '</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(rec.name) + '</span></nav>' +
-      '<div class="cx-detail-h"><div><h1>' + esc(rec.name) + '</h1><p>' + esc(rec.description) + '</p><div class="cx-row cx-mt-s"><span class="cx-badge">' + esc(rec.groupName) + '</span><span class="cx-badge">' + esc(rec.difficulty) + '</span><span class="cx-badge pri">Free</span>' + (rec.featured ? '<span class="cx-badge vio">Featured</span>' : '') + rec.tags.slice(0, 5).map(function (t) { return '<a class="cx-badge" href="#components?tag=' + encodeURIComponent(t) + '" style="text-decoration:none">#' + esc(t) + '</a>'; }).join('') + '</div></div>' +
+      '<div class="cx-detail-h"><div><h1>' + esc(rec.name) + '</h1><p>' + esc(rec.description) + '</p><div class="cx-row cx-mt-s"><span class="cx-badge">' + esc(rec.groupName) + '</span><span class="cx-badge">' + esc(rec.difficulty) + '</span>' + (rec.featured ? '<span class="cx-badge vio">Featured</span>' : '') + rec.tags.slice(0, 5).map(function (t) { return '<a class="cx-badge" href="#components?tag=' + encodeURIComponent(t) + '" style="text-decoration:none">#' + esc(t) + '</a>'; }).join('') + '</div></div>' +
       '<div class="cx-row"><button type="button" class="btn" data-fav aria-pressed="' + fav + '">' + icon('star') + '<span>' + (fav ? 'Favorited' : 'Favorite') + '</span></button><button type="button" class="btn" data-col aria-haspopup="menu" aria-expanded="false">' + icon('layers') + 'Save to collection</button><button type="button" class="btn" data-proj aria-haspopup="menu" aria-expanded="false">' + icon('folder') + 'Add to project</button>' +
       '<a class="btn" href="#playground/' + rec.slug + '">' + icon('code') + 'Open in Playground</a><a class="btn" href="#prompts/ui-component-from-brief?component=' + rec.id + '">' + icon('book') + 'Implementation brief</a><a class="btn vio" href="#ai?mode=remix&component=' + rec.id + '">' + icon('spark') + 'Ask Codely to modify</a></div></div>' +
       '<div class="cx-split"><div data-stage></div><aside class="cx-stack"><div class="cx-card"><h2 style="font-size:16px;margin-bottom:10px">Variants</h2><div class="cx-variants" role="group" aria-label="Variants">' + VARIANTS.map(function (v) { return '<button type="button" class="cx-chip" data-var="' + v.k + '" aria-pressed="' + (v.k === variant) + '">' + esc(v.n) + '</button>'; }).join('') + '</div>' + (kit ? '' : '<p class="cx-hint cx-mt-s">Set an active <a href="#brand-kits">brand kit</a> to get a variant in your brand.</p>') + '</div>' +

@@ -8,6 +8,9 @@
   "scripts": {
     "start": "node serve.js . 8080",
     "serve": "node serve.js . 8080",
+    "start:beta": "node serve.js",
+    "beta:invite": "node tools/beta-invite.js",
+    "beta:preflight": "node tools/beta-preflight.js",
     "check": "node --check app.js && node --check lab.js && node --check runtime-loader.js && node tools/component-factory.js validate && node tools/runtime-check.js && node tools/ecosystem-check.js && node tools/server-check.js && node tools/knowledge-sync.js --check",
     "knowledge:sync": "node tools/knowledge-sync.js",
     "knowledge:check": "node tools/knowledge-sync.js --check",

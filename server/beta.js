@@ -1,0 +1,154 @@
+/* Codely seven-day private beta (CODELY_BETA=1).
+   Off unless CODELY_BETA=1. When on, the server is locked into a safe, isolated configuration and
+   refuses to start if anything would connect it to real founder data, payments or paid AI.
+
+   Required environment (see docs/beta/BETA_DEPLOYMENT.md):
+     CODELY_BETA=1
+     CODELY_BETA_START=2026-12-15T00:00:00Z    beta opens (ISO 8601, UTC)
+     CODELY_BETA_END=2026-12-22T00:00:00Z      beta closes; at most 7 days (+1 hour grace) after the start
+     CODELY_BETA_INVITES=tester01=scrypt$...;tester02=scrypt$...   from tools/beta-invite.js (hashes only)
+     CODELY_BETA_FEEDBACK_URL=https://...      external feedback form (optional; a notice shows if missing)
+     CODELY_DATA_DIR=/tmp/codely-beta          temporary storage; the folder name must start with "codely-beta"
+
+   What beta mode enforces on the server:
+   - Invitation-only: the only accounts are synthetic testers seeded from CODELY_BETA_INVITES at every boot
+     (tester01@beta.codely ...). Access requests, admin sign-in and every /api/admin route answer 404.
+   - Accounts expire at CODELY_BETA_END; after it every page answers 410 "beta has ended".
+   - Separate temporary data folder with a synthetic data-environment marker; founder mode is refused.
+   - AI is forced to demo mode: provider keys are refused at startup, so no paid AI calls can happen.
+   - Public client-preview links are disabled, pages are marked noindex, HTTPS gets HSTS. */
+'use strict';
+const fs = require('fs'), path = require('path');
+
+const DAY = 24 * 60 * 60 * 1000, MAX_LENGTH = 7 * DAY + 60 * 60 * 1000;
+const SECRET_NAMES = /(^|_)(API_KEY|SECRET|SECRET_KEY|TOKEN|PASSWORD)$|^(DATABASE_URL|POSTGRES_URL|PG[A-Z]*|SUPABASE_[A-Z_]+|STRIPE_[A-Z_]+|GEMINI_API_KEY|ANTHROPIC_API_KEY|OPENAI_API_KEY|DEEPSEEK_API_KEY|OLLAMA_HOST|CODELY_FOUNDER_DATA_DIR)$/;
+const ALLOWED_SECRET_LIKE = /^(CODELY_BETA_INVITES)$/;
+const TESTER_ID = /^tester[0-9]{2,3}$/;
+const HASH = /^scrypt\$\d+\$\d+\$\d+\$[A-Za-z0-9+/=]+\$[A-Za-z0-9+/=]+$/;
+const BLOCKED_ROUTES = /^\/(api\/admin(\/|$)|api\/auth\/admin(\/|$)|api\/auth\/register$|client-preview(\/|$)|api\/client-preview(\/|$)|admin(\/|$))/;
+/* Internal project files (handoff notes, QA tools, factory drafts) are not part of the product. */
+const INTERNAL_FILES = /^\/(?:[^/]+\.md|(?:docs|tools|qa|factory|scripts|schemas|examples|work)(?:\/.*)?|render\.yaml|vercel\.json|\.github(?:\/.*)?)$/i;
+
+function fail(message) { const e = new Error('Beta configuration refused: ' + message); e.code = 'beta_config'; throw e; }
+function on(env) { return String(env.CODELY_BETA || '') === '1'; }
+
+/* Parses and checks the beta configuration. Returns null when beta mode is off. Throws on any unsafe setting. */
+function configure(env, options) {
+  if (!on(env)) return null;
+  options = options || {};
+  const start = Date.parse(env.CODELY_BETA_START || ''), end = Date.parse(env.CODELY_BETA_END || '');
+  if (!Number.isFinite(start) || !Number.isFinite(end)) fail('set CODELY_BETA_START and CODELY_BETA_END as ISO dates, e.g. 2026-12-15T00:00:00Z.');
+  if (end <= start) fail('CODELY_BETA_END must be after CODELY_BETA_START.');
+  if (end - start > MAX_LENGTH) fail('the beta may last at most seven days.');
+
+  Object.keys(env).forEach(function (k) {
+    if (env[k] && SECRET_NAMES.test(k) && !ALLOWED_SECRET_LIKE.test(k)) fail(k + ' is set. The beta must not hold API keys, database URLs, payment keys or founder paths. Remove it.');
+  });
+  if (env.CODELY_AI_PROVIDER && !/^(none|off)$/i.test(env.CODELY_AI_PROVIDER)) fail('CODELY_AI_PROVIDER must be empty or none in the beta (demo AI only).');
+  if (env.CODELY_DATA_ENVIRONMENT && !/^synthetic$/i.test(env.CODELY_DATA_ENVIRONMENT)) fail('CODELY_DATA_ENVIRONMENT must be empty or synthetic in the beta.');
+  if (env.CODELY_ALLOW_SIGNUP === '1') fail('CODELY_ALLOW_SIGNUP must not be 1 in the beta (invitation only).');
+
+  const dataDir = path.resolve(env.CODELY_DATA_DIR || path.join(require('os').tmpdir(), 'codely-beta'));
+  if (!/^codely-beta/.test(path.basename(dataDir))) fail('CODELY_DATA_DIR must be a temporary folder whose name starts with "codely-beta".');
+  if (options.appRoot && (dataDir === path.resolve(options.appRoot) || dataDir.startsWith(path.resolve(options.appRoot) + path.sep))) fail('CODELY_DATA_DIR must be outside the application folder.');
+
+  const testers = [];
+  String(env.CODELY_BETA_INVITES || '').split(';').map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (entry) {
+    const i = entry.indexOf('='), id = entry.slice(0, i).trim().toLowerCase(), hash = entry.slice(i + 1).trim();
+    if (i < 1 || !TESTER_ID.test(id) || !HASH.test(hash)) fail('CODELY_BETA_INVITES has an invalid entry. Generate it with: node tools/beta-invite.js <count>');
+    if (testers.some(function (t) { return t.id === id; })) fail('CODELY_BETA_INVITES lists ' + id + ' twice.');
+    testers.push({ id: id, hash: hash });
+  });
+  if (!testers.length) fail('CODELY_BETA_INVITES is empty. Generate invites with: node tools/beta-invite.js <count>');
+  if (testers.length > 200) fail('at most 200 beta invitations.');
+
+  let feedbackUrl = String(env.CODELY_BETA_FEEDBACK_URL || '').trim();
+  if (feedbackUrl) {
+    let u; try { u = new URL(feedbackUrl); } catch (e) { fail('CODELY_BETA_FEEDBACK_URL is not a valid URL.'); }
+    if (u.protocol !== 'https:') fail('CODELY_BETA_FEEDBACK_URL must use https.');
+    feedbackUrl = u.toString();
+  }
+
+  /* The environment the rest of the server sees: no keys, demo AI, synthetic data, no sign-up. */
+  const safeEnv = Object.assign({}, env, {
+    CODELY_AI_PROVIDER: 'none',
+    CODELY_DATA_ENVIRONMENT: 'synthetic',
+    CODELY_DATA_DIR: dataDir,
+    CODELY_ALLOW_SIGNUP: '0'
+  });
+  return Object.freeze({
+    start: start, end: end, dataDir: dataDir, testers: testers, feedbackUrl: feedbackUrl, env: safeEnv,
+    publicConfig: { beta: true, start: new Date(start).toISOString(), end: new Date(end).toISOString(), feedbackUrl: feedbackUrl || null }
+  });
+}
+
+/* Creates a fresh temporary data folder: synthetic marker plus one account per invitation.
+   Only ever writes inside a folder named codely-beta*, and replaces only accounts.json there. */
+function seed(config, now) {
+  const dir = config.dataDir, t = new Date(now || Date.now()).toISOString();
+  fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+  fs.writeFileSync(path.join(dir, '.codely-environment.json'), JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'codely-private-beta' }), { mode: 0o600 });
+  const users = config.testers.map(function (tst) {
+    return {
+      id: require('crypto').createHash('sha256').update('codely-beta:' + tst.id).digest('hex').replace(/^(.{8})(.{4}).(.{3}).(.{3})(.{12}).*$/, '$1-$2-4$3-8$4-$5'),
+      email: tst.id + '@beta.codely', name: 'Beta tester ' + tst.id.replace('tester', ''), role: 'user', status: 'active',
+      hash: tst.hash, paymentConfirmed: false, betaInvite: true, accessExpiresAt: new Date(config.end).toISOString(),
+      mustChangePassword: false, sessionVersion: 1, createdAt: t, lastLoginAt: null, disabled: false
+    };
+  });
+  const file = path.join(dir, 'accounts.json'), tmp = file + '.' + process.pid + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify({ version: 1, users: users }, null, 2), { mode: 0o600 });
+  fs.renameSync(tmp, file);
+  return users.length;
+}
+
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function endedPage(config) {
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Codely private beta has ended</title>' +
+    '<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/beta/beta.css"></head><body class="cb-ended"><main class="cb-ended-card">' +
+    '<img src="/favicon.svg" alt="" width="48" height="48"><h1>The Codely private beta has ended</h1>' +
+    '<p>Thank you for testing Codely. The seven-day preview closed on ' + esc(new Date(config.end).toUTCString()) + ' and all test data has been removed from this server.</p>' +
+    (config.feedbackUrl ? '<p><a href="' + esc(config.feedbackUrl) + '" target="_blank" rel="noopener noreferrer">Send any last feedback</a></p>' : '') +
+    '</main></body></html>';
+}
+function notYetPage(config) {
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Codely private beta opens soon</title>' +
+    '<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/beta/beta.css"></head><body class="cb-ended"><main class="cb-ended-card">' +
+    '<img src="/favicon.svg" alt="" width="48" height="48"><h1>The Codely private beta opens soon</h1>' +
+    '<p>Your invitation becomes active on ' + esc(new Date(config.start).toUTCString()) + '. Come back then.</p></main></body></html>';
+}
+
+/* Files served without a session in beta mode (the notice must show on the sign-in page). */
+const PUBLIC = /^\/(beta\/(beta\.js|beta\.css)|healthz)$/;
+const INJECT = '<link rel="stylesheet" href="/beta/beta.css"><script src="/beta/beta.js" defer></script>';
+function injectHtml(html) { return String(html).replace('</head>', INJECT + '</head>'); }
+
+/* Runs first for every request. Returns true when it answered the request. */
+function guard(config, req, res, helpers, now) {
+  const url = req.url.split('?')[0], t = now || Date.now();
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  if (helpers.secure(req)) res.setHeader('Strict-Transport-Security', 'max-age=604800');
+  if (url === '/healthz') { helpers.json(res, 200, { ok: true, beta: true }); return true; }
+  if (url === '/robots.txt') { helpers.send(res, 200, 'User-agent: *\nDisallow: /\n', { 'Content-Type': 'text/plain; charset=utf-8' }); return true; }
+  if (url === '/beta/config.json') { helpers.json(res, 200, config.publicConfig); return true; }
+  const asset = /^\/(beta\/beta\.(css|js)|favicon\.(svg|ico))$/.test(url);
+  if (t >= config.end && !asset) {
+    if (url.indexOf('/api/') === 0) helpers.json(res, 410, { error: 'The Codely private beta has ended.' });
+    else helpers.send(res, 410, endedPage(config), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    return true;
+  }
+  if (t < config.start && !asset) {
+    if (url.indexOf('/api/') === 0) helpers.json(res, 403, { error: 'The Codely private beta has not opened yet.' });
+    else helpers.send(res, 403, notYetPage(config), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    return true;
+  }
+  let decoded = url; try { decoded = decodeURIComponent(url).replace(/\\/g, '/').replace(/\/{2,}/g, '/'); } catch (e) {}
+  if (BLOCKED_ROUTES.test(url) || BLOCKED_ROUTES.test(decoded) || INTERNAL_FILES.test(decoded)) {
+    if (url.indexOf('/api/') === 0) helpers.json(res, 404, { error: 'Not available in the private beta.' });
+    else helpers.send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
+    return true;
+  }
+  return false;
+}
+
+module.exports = { on: on, configure: configure, seed: seed, guard: guard, injectHtml: injectHtml, PUBLIC: PUBLIC, BLOCKED_ROUTES: BLOCKED_ROUTES, INTERNAL_FILES: INTERNAL_FILES, MAX_LENGTH: MAX_LENGTH };

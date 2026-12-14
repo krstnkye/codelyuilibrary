@@ -3,3 +3,5 @@ node_modules/
 *.log
 .data/
 work/agent03/
+*-PRIVATE.csv
+*-PRIVATE.txt

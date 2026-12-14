@@ -1,0 +1,35 @@
+# Codely seven-day private beta on Render (free web service).
+# Optional Render Blueprint. The same settings can be entered by hand: see docs/beta/BETA_DEPLOYMENT.md.
+services:
+  - type: web
+    name: codely-private-beta
+    runtime: node
+    plan: free
+    region: singapore
+    branch: beta/private-preview-7day
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run start:beta
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: CODELY_BETA
+        value: "1"
+      - key: HOST
+        value: 0.0.0.0
+      - key: CODELY_DATA_DIR
+        value: /tmp/codely-beta
+      - key: CODELY_TRUST_PROXY
+        value: "1"
+      - key: CODELY_COOKIE_SECURE
+        value: "1"
+      # Entered in the dashboard, never committed:
+      - key: CODELY_BETA_START
+        sync: false
+      - key: CODELY_BETA_END
+        sync: false
+      - key: CODELY_BETA_INVITES
+        sync: false
+      - key: CODELY_BETA_FEEDBACK_URL
+        sync: false
