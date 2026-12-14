@@ -762,6 +762,18 @@ html[data-motion=reduce] .cf-tab{transition:none}
 .bk-preset-f{font-family:var(--font-code);font-size:12px!important}
 @media (prefers-reduced-motion:reduce){.bk-preset{transition:none}.bk-preset:hover{transform:none}}
 
+/* ---------- Claude Design: accessibility check workspace (preview at least half the width) ---------- */
+.ac-work{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start;margin-top:var(--sp-5)}
+.ac-left{display:flex;flex-direction:column;gap:14px;position:sticky;top:88px}
+.ac-right{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ac-tabs{display:flex;gap:4px;border-bottom:1px solid var(--c-border)}
+.ac-tabs [role=tab]{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px 14px;font:600 13px/1 var(--font-code);color:var(--c-muted);cursor:pointer}
+.ac-tabs [role=tab][aria-selected=true]{color:var(--c-primary);border-bottom-color:var(--c-primary)}
+.ac-tabs [role=tab]:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.ac-code{min-height:420px;width:100%;resize:vertical}
+.ac-prompt-text{margin:0;max-height:260px;overflow:auto;padding:12px;border:1px solid var(--c-border);border-radius:10px;background:#0d0f11;color:#d3dceb;font:12.5px/1.55 var(--font-code);white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:1100px){.ac-work{grid-template-columns:1fr}.ac-left{position:static}.ac-code{min-height:260px}}
+
 /* ---------- Claude Design: About page philosophy, values in practice ---------- */
 .cx-about-lede{max-width:62ch;font-size:clamp(17px,1.8vw,21px);line-height:1.55;color:var(--c-muted);margin:12px 0 0}
 .cx-about-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:clamp(24px,4vw,40px);border-top:1px solid var(--c-border);padding-top:clamp(20px,3vw,28px)}

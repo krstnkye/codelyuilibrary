@@ -643,16 +643,34 @@
     CX.setMeta('Accessibility check', 'Paste HTML, CSS and JavaScript to find missing labels, low contrast, heading problems and ARIA mistakes.');
     var rec = r.q.component ? CX.reg.byId[r.q.component] : null;
     var code = rec ? codeOf(rec.code) : { html: '<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIGZpbGw9IiM0NDQiLz48L3N2Zz4=">\n<div class="btn" onclick="go()">Buy now</div>\n<input placeholder="Email">', css: '.btn { color: #999; background: #aaa; padding: 10px; }', js: '' };
-    root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Tools</span><h1>Accessibility check</h1><p>Paste your code or load a library component. The check runs inside an isolated preview and lists issues by severity, with how to fix each one.</p></div></div>' +
-      '<div class="cx-split"><div class="cx-stack"><div class="cx-field"><label for="ac-comp">Load a library component</label><select class="cx-select" id="ac-comp"><option value="">Choose…</option>' + CX.reg.list.map(function (x) { return '<option value="' + x.id + '"' + (rec && rec.id === x.id ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select></div>' +
-      ['html', 'css', 'js'].map(function (l) { return '<div class="cx-field"><label for="ac-' + l + '">' + l.toUpperCase() + '</label><textarea class="cx-textarea cx-mono" id="ac-' + l + '" rows="' + (l === 'html' ? 9 : 6) + '" spellcheck="false">' + esc(code[l]) + '</textarea></div>'; }).join('') +
-      '</div><div class="cx-stack"><div data-stage></div><div class="cx-card" data-panel></div></div></div></div>';
+    root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Check &amp; fix</span><h1>Accessibility check</h1><p>Paste your code or load a library component. The check runs inside an isolated preview and lists issues by severity, with how to fix each one.</p></div></div>' +
+      '<div class="ac-work"><section class="ac-left cx-card" aria-label="Code under test"><div class="cx-field"><label for="ac-comp">Load a library component</label><select class="cx-select" id="ac-comp"><option value="">Choose…</option>' + CX.reg.list.map(function (x) { return '<option value="' + x.id + '"' + (rec && rec.id === x.id ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="ac-tabs" role="tablist" aria-label="Code language">' + ['html', 'css', 'js'].map(function (l, i) { return '<button type="button" role="tab" id="ac-t-' + l + '" aria-controls="ac-p-' + l + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + l.toUpperCase() + '</button>'; }).join('') + '</div>' +
+      ['html', 'css', 'js'].map(function (l, i) { return '<div class="ac-pane" role="tabpanel" id="ac-p-' + l + '" aria-labelledby="ac-t-' + l + '"' + (i ? ' hidden' : '') + '><label class="cx-sr" for="ac-' + l + '">' + l.toUpperCase() + '</label><textarea class="cx-textarea cx-mono ac-code" id="ac-' + l + '" spellcheck="false">' + esc(code[l]) + '</textarea></div>'; }).join('') +
+      '</section><section class="ac-right" aria-label="Preview and results"><div data-stage></div><div class="cx-card" data-panel></div><div class="cx-card ac-prompt" data-prompt hidden><div class="cx-row" style="justify-content:space-between"><h2 style="font-size:16px;margin:0">Fix prompt</h2><button type="button" class="btn xs" data-copyprompt>' + icon('copy') + 'Copy prompt</button></div><p class="cx-hint" style="margin:6px 0 8px">Paste it into AI Studio or any coding assistant together with your code.</p><pre class="ac-prompt-text" data-prompttext></pre></div></section></div></div>';
     function cur() { return { html: $('#ac-html', root).value, css: $('#ac-css', root).value, js: $('#ac-js', root).value }; }
-    var st = CX.stage({ getCode: function () { return CX.codeFor(null, cur()); }, layout: rec ? rec.layout : 'center', title: 'Code under test', compact: true, height: 300 });
+    var st = CX.stage({ getCode: function () { return CX.codeFor(null, cur()); }, layout: rec ? rec.layout : 'center', title: 'Code under test', compact: true, height: 380 });
     $('[data-stage]', root).appendChild(st); st.refresh();
     $('[data-panel]', root).appendChild(CX.a11yPanel(function () { return CX.codeFor(null, cur()); }, rec ? rec.layout : 'center'));
     var rf = U.debounce(function () { st.refresh(); }, 400);
     $$('textarea', root).forEach(function (t) { t.addEventListener('input', rf); });
+    /* tabs: arrow keys move between HTML, CSS and JS */
+    var tabs = $$('[role=tab]', root);
+    function pick(t, focus) { tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls'), root).hidden = !on; }); if (focus) t.focus(); }
+    tabs.forEach(function (t, i) {
+      t.onclick = function () { pick(t); };
+      t.onkeydown = function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } };
+    });
+    /* fix prompt: built from the findings the panel renders */
+    var out = $('[data-panel] [data-out]', root), promptBox = $('[data-prompt]', root);
+    new MutationObserver(function () {
+      var items = $$('.cx-findings .cx-finding', out);
+      if (!items.length) { promptBox.hidden = true; return; }
+      var lines = items.map(function (n, k) { var imp = $('.cx-imp', n), msg = $('b', n), help = $('p', n), where = $('code', n); return (k + 1) + '. [' + (imp ? imp.textContent : '') + '] ' + (msg ? msg.textContent : '') + (where ? ' At: ' + where.textContent : '') + (help ? ' Fix: ' + help.textContent : ''); });
+      $('[data-prompttext]', root).textContent = 'Fix these accessibility issues in my component. Keep the design and behaviour the same, change only what each fix needs, and return the full corrected HTML, CSS and JavaScript.\n\n' + lines.join('\n');
+      promptBox.hidden = false;
+    }).observe(out, { childList: true, subtree: true });
+    $('[data-copyprompt]', root).onclick = function () { CX.copy($('[data-prompttext]', root).textContent, 'Fix prompt'); };
     $('#ac-comp', root).onchange = function () { if (this.value) location.hash = '#a11y?component=' + this.value; };
   };
 
