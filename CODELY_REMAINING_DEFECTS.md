@@ -22,6 +22,7 @@ This is the honest list of what is not finished on `claude/strict-product-audit`
 | 9 | App-wide standardisation is partial: Mascot Studio, Explore, Finder and Showcase still use the legacy lab header (Back link, breadcrumb, oversized title) | Claude 2 | Move them to the cx-page header |
 | 10 | Mascot states Waiting and Goodbye are not used in the product | Founder | Decide where they belong or retire them |
 | 11 | Founder item 6 (Agent 02 scope) | Agent 02 | See CODELY_FOUNDER_FEEDBACK_MATRIX.md |
+| 12a | The contrast sweep covered page content in its default state. Open menus, dialogs, drawers, toasts and admin pages were not swept | Agent 03 | Extend tools/batch-qa/ui-contrast-sweep.js to interactive states |
 | 12 | Admin console responsive overflow was intermittent in batch 1; not reproduced since the table fix | Agent 03 | Keep in the e2e viewport sweep |
 
 ## Needs the founder

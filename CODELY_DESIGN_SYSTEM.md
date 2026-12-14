@@ -145,6 +145,21 @@ Themes: dark (default), midnight, light; each remaps the semantic tokens only.
 - Every recipe must fit a 390 px viewport without horizontal scrolling; fixes are scoped `@media(max-width:480px)` rules on the recipe's own classes.
 - Every recipe with motion has a selector-scoped `prefers-reduced-motion` fallback. JavaScript animation (auto-advancing slides, count-ups, canvases, cursor easing) checks `matchMedia('(prefers-reduced-motion: reduce)')` and shows the final state instead.
 
+### Text on the signature lime
+- Use `--c-brand-lime` (#B9F36B) for the lime panel and `--c-on-brand-lime` (#151719) for every text, eyebrow and focus ring on it. These do not change with the theme, so the lime panel looks the same in Dark, Midnight and Light (13.8:1).
+- Never put `--c-primary` behind text as "lime": in Midnight it is blue and in Light it is dark green.
+- Buttons on lime are charcoal with off-white text.
+
+### Ruled rows (About ecosystem, timeline)
+- Every row uses the same column template: identity (name with status badge below) | description | action. The action column stays even when a row has no link, so columns never shift.
+- Rows are separated by one border, with 24 px vertical padding. No per-row margins.
+- When the list is narrower than 680 px (container query) the row stacks: identity, description, action.
+
+### Dark surfaces inside Light theme
+- Code windows and terminals stay dark in every theme. Inside them the dark palette is re-declared (text, muted, primary, secondary, borders), so syntax colours stay readable.
+- Panels that are not code must use theme tokens (`--c-bg-2`, `--c-surface`, `--c-elevated`), never hard-coded dark colours.
+- Each theme sets `--c-on-primary` to a colour that passes AA on its primary: charcoal on lime, navy #0B1220 on Midnight blue, white on Light green.
+
 ## Responsive layout
 
 | Breakpoint | Layout changes |

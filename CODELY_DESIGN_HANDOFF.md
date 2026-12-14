@@ -39,7 +39,8 @@
 | `68778a1` | Dashboard continue card and real stats; Playground controls named and grouped |
 | `4e50c88` | Brand Kits: 8 original presets that open the editor prefilled |
 | `c6ed5af` | Accessibility Check workspace and Fix prompt; Mascot Studio states; About philosophy, values, founder story |
-| (this commit) | Two 1–2 px overflow fixes; docs; CODELY_REMAINING_DEFECTS.md |
+| `87eaf95` | Two 1–2 px overflow fixes; docs; CODELY_REMAINING_DEFECTS.md |
+| (next commit) | About Promise contrast, ecosystem grid, app-wide contrast pass in all 3 themes (founder items 32–34) |
 
 ## Changed files
 
@@ -98,6 +99,8 @@ Not touched: `server/`, authentication, `core/project*.js`, schemas, persistence
 - Brand Kits: 8 original AA-passing presets with live previews
 - Accessibility Check: preview and results beside a tabbed editor; copyable Fix prompt
 - Mascot Studio: title and state names match the product; each state says where it is used
+- About: Codely Promise is charcoal on lime in every theme; ecosystem and timeline rows share one 3-column grid and stack on narrow screens
+- App-wide contrast sweep, 26 pages × 3 themes × 2 widths: 0 low-contrast text, 0 horizontal overflow (Midnight button text, Light subtle text, legacy lab panels, code windows, Ask AI button, Creator kit labels)
 - About: brand philosophy with colour meanings, 8 core values with "In practice", 2 more founder-story paragraphs (copy needs founder approval); login mascot, portrait layout and fallback unchanged; portrait gated by `FOUNDER_PORTRAIT_PUBLISHED = false` so no file request is made
 
 ## Outstanding requirements
