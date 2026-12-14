@@ -1440,18 +1440,20 @@ function viewStudio(app){
     goodbye:'Not used in the product yet.'
   };
   function title(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+  function useOf(s){return USES[s]||USES[s.split("-")[0]]||""}
   var h='<div class="xhead"><div><span class="kick">Lab</span><h1>Mascot Studio</h1><p class="studio-sub">Preview every state of the Codely mascot and see where each one appears in the product. With reduced motion turned on, each state shows a still pose.</p></div></div>'
     +'<div class="studio">'
     +'<div class="studio-stage-w">'
     +'<div id="studio-stage" class="studio-stage"></div>'
     +'<p id="studio-label" class="studio-label" aria-live="polite">State: <b>'+title(current)+'</b></p>'
-    +'<p id="studio-use" class="studio-use">'+USES[current]+'</p>'
+    +'<p id="studio-description" class="studio-label">'+descriptions[current]+'</p>'
+    +'<p id="studio-use" class="studio-use">'+useOf(current)+'</p>'
     +'</div>'
     +'<div class="studio-side">'
     +'<h3 id="studio-states-h">States</h3>'
     +'<div class="opts studio-states" role="group" aria-labelledby="studio-states-h">';
   states.forEach(function(s){
-    h+='<button type="button" class="btn sm'+(USES[s].indexOf('Not used')===0?' studio-unused':'')+'" data-st="'+s+'" aria-pressed="'+(s===current)+'">'+title(s)+'</button>';
+    h+='<button type="button" class="btn sm'+(useOf(s).indexOf('Not used')===0?' studio-unused':'')+'" data-st="'+s+'" aria-pressed="'+(s===current)+'">'+title(s)+'</button>';
   });
   h+='</div>'
     +'<p class="studio-key"><span class="studio-dot"></span>Dashed outline: state not used in the product yet.</p>'
@@ -1482,7 +1484,8 @@ function viewStudio(app){
       if(studioBot)studioBot.play(current,{force:true});
       var lbl=document.getElementById('studio-label');
       if(lbl)lbl.innerHTML='State: <b>'+title(current)+'</b>';
-      var use=document.getElementById('studio-use');if(use)use.textContent=USES[current];
+      var desc=document.getElementById('studio-description');if(desc)desc.textContent=descriptions[current];
+      var use=document.getElementById('studio-use');if(use)use.textContent=useOf(current);
     });
   });
 

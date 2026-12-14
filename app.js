@@ -706,12 +706,14 @@ function renderCheckFix(app,tab){
   sec.innerHTML+='<div role="tabpanel" id="cf-panel-fix" aria-labelledby="cf-tab-fix"'+(!isCheck?'':' hidden')+'>'
     +'<p class="tool-scope">Code Doctor runs rule-based repairs on pasted code. It applies safe automatic fixes (smart quotes, missing closing braces, http image links, Dropbox links) and gives tips for the issue you pick. It does not use AI and cannot see your live site. Only want a list of problems? Switch to the <b>Check</b> tab.</p>'
     +'<div class="tool-work"><div class="tool-in">'
-    +'<div class="fld"><label for="dr-issue">What\'s the issue?</label><select id="dr-issue"><option value="">I don\'t know / just check everything</option><option value="nothing">Nothing shows up</option><option value="styles">Styles not applying</option><option value="animation">Animation not playing</option><option value="js">JavaScript not working</option><option value="mobile">Layout broken on mobile</option><option value="image">Image not showing</option></select></div>'
+    +'<div class="fld"><label for="dr-issue">What\'s the issue?</label><select id="dr-issue">'+(window.CodelyCodeDoctor?CodelyCodeDoctor.CATEGORIES:[]).map(function(item){return'<option value="'+item.id+'">'+esc(item.label)+'</option>'}).join('')+'</select></div>'
+    +'<div class="fld" id="dr-other-wrap" hidden><label for="dr-other">Describe the other issue</label><textarea id="dr-other" rows="3" placeholder="What did you expect, what happened, and any error message?"></textarea></div>'
     +'<div class="tool-ed"><label for="dr-code">Your code</label><textarea class="code" id="dr-code" rows="18" spellcheck="false" placeholder="Paste your full code here (HTML, CSS, JS — all together is fine)..."></textarea></div>'
     +'<button type="button" class="btn pri" id="dr-run" style="margin-top:12px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2z"/><path d="M5 10s1 1.5 3 1.5 3-1.5 3-1.5"/></svg>Fix My Code</button>'
     +'</div><div class="tool-out" aria-live="polite"><h2 class="tool-out-h">Report</h2><div id="dr-results"><div class="tool-empty">Pick the issue, paste your code and choose <b>Fix My Code</b>. Applied fixes and tips appear here, followed by the corrected code to copy.</div></div></div></div>'
     +'</div>';
   app.appendChild(sec);
+  var drIssue=$('#dr-issue');if(drIssue)drIssue.onchange=function(){var show=this.value==='other';$('#dr-other-wrap').hidden=!show;$('#dr-other').required=show;if(show)$('#dr-other').focus()};
   /* Tab switching */
   var tabs=sec.querySelectorAll('.cf-tab');
   var panels=[sec.querySelector('#cf-panel-check'),sec.querySelector('#cf-panel-fix')];
@@ -818,8 +820,8 @@ function runDoctor(){
         +result.findings.map(function(f){return'<div class="res '+(f.kind==='fixed'?'fix':'tip')+'">'+esc(f.message)+'</div>'}).join('')
         +'<div class="tool-fixed-h"><label>'+(result.changed?'Corrected':'Reviewed')+' code</label><button type="button" class="btn sm" id="dr-copy">Copy</button></div><pre class="code" style="max-height:420px;overflow:auto">'+hl(efixed)+'</pre>';
       var ecp=$('#dr-copy');if(ecp)ecp.onclick=function(){if(window.CX&&CX.copy)CX.copy(efixed);else if(navigator.clipboard)navigator.clipboard.writeText(efixed)};
-      return;
-    }catch(error){/* fall through to the built-in checks below */}
+    }catch(error){out.innerHTML='<div class="res warn">'+esc(error.message)+'</div>'}
+    return;
   }
   var fixes=[];var fixed=code;
   /* smart quotes */
