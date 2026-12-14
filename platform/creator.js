@@ -62,7 +62,7 @@
     stored.revisions = Array.isArray(stored.revisions) ? stored.revisions : [];
     stored.revisions.unshift({ at: stored.updatedAt, label: 'Before account reload', project: copy(stored.project) });
     if (stored.revisions.length > 30) stored.revisions.length = 30;
-    stored.project = Project.normalize(result.project); stored.sync = Sync.metadata(result.link); if (result.accountId) stored.syncOwnerId = result.accountId; delete stored.syncPending; stored.updatedAt = now;
+    stored.project = Project.normalize(result.project); stored.sync = Sync.metadata(result.link); if (result.accountId) stored.syncOwnerId = result.accountId; delete stored.syncPending; stored.updatedAt = now; stored.syncLocalUpdatedAt = stored.updatedAt;
     write(records); clearRecovery(record.id); delete states[record.id]; return stored;
   }
   function conflictDialog(client, record, state, root) {

@@ -40,7 +40,10 @@
   }
   /* Only in-app routes may be the place to go after signing in. */
   function safeNext(n) { n = String(n || ''); return /^[a-z0-9][a-z0-9\/_-]{0,80}$/i.test(n) && !/^(login|signup|set-password|admin\/login)$/.test(n) ? n : ''; }
-  function enterApp(hash) { location.replace('/#' + (hash || 'components')); location.reload(); }
+  function enterApp(hash) {
+    if (!hash) { try { localStorage.setItem('codely-sb-collapsed', '1'); } catch (e) {} }
+    location.replace('/#' + (hash || 'home')); location.reload();
+  }
 
   /* ---------------- shared pieces ---------------- */
   function field(id, label, type, attrs, hint) {
@@ -119,7 +122,7 @@
       post(admin ? '/api/auth/admin/login' : '/api/auth/login', { email: email, password: pw }).then(function (j) {
         $('#au-pass', form).value = ''; state.user = j.user;
         if (j.user.mustChangePassword) { location.hash = '#set-password' + (next ? '?next=' + encodeURIComponent(next) : ''); return; }
-        enterApp(admin ? 'admin' : next);
+        enterApp(admin ? 'admin' : '');
       }, function (err) {
         busy(form, false); $('#au-pass', form).value = '';
         showError(form, err.message, err.field === 'email' ? 'au-email' : '');

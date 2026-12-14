@@ -1340,6 +1340,10 @@ function setSidebar(collapsed){
   try{localStorage.setItem('codely-sb-collapsed',collapsed?'1':'0')}catch(e){}
   var b=$('#burger');if(b){b.setAttribute('aria-expanded',String(!collapsed));b.setAttribute('aria-label',collapsed?'Show sidebar':'Hide sidebar');b.title=collapsed?'Show sidebar':'Hide sidebar'}
 }
+CX.resetSidebarAfterLogin=function(){
+  setSidebar(true);
+  var sidebar=$('#sb');if(sidebar)sidebar.classList.remove('on');
+};
 try{setSidebar(localStorage.getItem('codely-sb-collapsed')==='1')}catch(e){}
 $('#burger').addEventListener('click',function(){
   if(window.matchMedia('(max-width:900px)').matches){$('#sb').classList.toggle('on')}
