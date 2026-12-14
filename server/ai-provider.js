@@ -145,6 +145,7 @@ function createProvider(opts) {
   function emptyUsage() { return { requests: 0, succeeded: 0, failed: 0, cancelled: 0, inputTokens: 0, outputTokens: 0, instant: 0 }; }
   const dailyCap = positiveInt(env.CODELY_AI_DAILY_REQUESTS, 500);
   const accountCap = positiveInt(env.CODELY_AI_ACCOUNT_DAILY_REQUESTS, 20);
+  const reservationTimeoutMs = Math.max(60000, Math.min(86400000, positiveInt(env.CODELY_AI_RESERVATION_TIMEOUT_MS, 15 * 60000)));
   const enforceLimits = enabled(env.CODELY_AI_ENFORCE_LIMITS);
   const accounts = new Map();
   const usage = Object.assign({ day: '' }, emptyUsage());
@@ -189,7 +190,7 @@ function createProvider(opts) {
     if (!usageRepository) return reserveLocal(accountId);
     if (!accountId) { const e = new Error('An authenticated account is required for hosted AI.'); e.status = 401; throw e; }
     const id = requestId || crypto.randomUUID();
-    const result = await usageRepository.reserve(accountId, { requestId: id, surface: surface, requestUnits: 1, accountDailyLimit: enforceLimits ? accountCap : 1000000, serverDailyLimit: enforceLimits ? dailyCap : 1000000 });
+    const result = await usageRepository.reserve(accountId, { requestId: id, surface: surface, requestUnits: 1, accountDailyLimit: enforceLimits ? accountCap : 1000000, serverDailyLimit: enforceLimits ? dailyCap : 1000000, abandonBefore: new Date(Date.now() - reservationTimeoutMs).toISOString() });
     if (!result.accepted) { const e = new Error(result.reason === 'server_limit' ? 'Codely AI reached the daily server allowance. It resets at midnight UTC.' : 'Your Codely AI daily allowance is reached. It resets at midnight UTC.'); e.status = 429; e.code = result.reason; throw e; }
     if (result.duplicate) { const e = new Error('This AI request was already accepted. Use a new request identifier instead of dispatching it twice.'); e.status = 409; e.code = 'duplicate_ai_request'; throw e; }
     return { durable: true, accountId: accountId, requestId: id, done: false, duplicate: !!result.duplicate };

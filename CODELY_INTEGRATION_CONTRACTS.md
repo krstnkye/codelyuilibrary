@@ -95,4 +95,6 @@ Final consolidation authority: Agent 03 must follow `CODELY_HANDOFF_TO_AGENT03.m
 - Clients may send `X-Codely-Request-Id` as a UUID. The server generates one when absent, rejects malformed values, and rejects a duplicate accepted UUID before provider work. Durable response replay is not yet available.
 - `provider.statusAsync(accountId)` is the durable usage-status boundary. Synchronous `status(accountId)` remains compatible with founder JSON startup and process-local development counters.
 - PostgreSQL HTTP AI activation requires the synthetic test guards plus `CODELY_ENABLE_POSTGRES_AI_ACCEPTANCE=1`. Without it, the routes fail closed with `persistence_route_unavailable`; they never substitute process-local accounting.
-- Abandoned reservation recovery and idempotent result storage remain release blockers.
+- `CODELY_AI_RESERVATION_TIMEOUT_MS` defaults to 15 minutes and is bounded to 1 minute–24 hours. A new reservation releases older `reserved` rows for the same account before evaluating quota. Cross-account/operator cleanup is not implied.
+- `idempotency.claim()` returns `{state:'claimed', recovered:true}` when it atomically replaces an expired claim. Active matching completed claims still replay; active mismatched hashes still return `idempotency_conflict`.
+- Operator-wide abandoned-reservation cleanup and idempotent result storage remain release blockers.

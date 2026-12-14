@@ -159,11 +159,12 @@ liveTest('brand profiles and private asset metadata remain owner scoped', async 
 liveTest('AI usage reservations and idempotency are durable across pools', async () => {
   const admin = new Pool({ connectionString: adminUrl });
   const one = createPostgresPool(config(databaseUrl)), two = createPostgresPool(config(databaseUrl));
-  const requestId = '55555555-5555-4555-8555-555555555555', key = 'qa-idempotency-key-0001', hash = 'f'.repeat(64);
+  const requestId = '55555555-5555-4555-8555-555555555555', staleRequestId = '77777777-7777-4777-8777-777777777777', recoveredRequestId = '88888888-8888-4888-8888-888888888888', key = 'qa-idempotency-key-0001', expiredKey = 'qa-idempotency-key-expired', hash = 'f'.repeat(64);
   try {
     await applyMigration(admin); await seed(admin);
     await admin.query('DELETE FROM codely_ai_usage_ledger WHERE account_id=$1 AND request_id=$2', [ACCOUNTS.alice, requestId]);
-    await admin.query('DELETE FROM codely_idempotency WHERE account_id=$1 AND operation=$2 AND idempotency_key=$3', [ACCOUNTS.alice, 'qa:create', key]);
+    await admin.query('DELETE FROM codely_ai_usage_ledger WHERE account_id=$1 AND request_id=ANY($2::uuid[])', [ACCOUNTS.alice, [staleRequestId, recoveredRequestId]]);
+    await admin.query('DELETE FROM codely_idempotency WHERE account_id=$1 AND operation=$2 AND idempotency_key=ANY($3::text[])', [ACCOUNTS.alice, 'qa:create', [key, expiredKey]]);
     const usageOne = createPostgresUsageRepository(one), usageTwo = createPostgresUsageRepository(two);
     const results = await Promise.all([usageOne.reserve(ACCOUNTS.alice, { requestId: requestId, surface: 'ai-studio', accountDailyLimit: 20, serverDailyLimit: 500 }), usageTwo.reserve(ACCOUNTS.alice, { requestId: requestId, surface: 'ai-studio', accountDailyLimit: 20, serverDailyLimit: 500 })]);
     assert.equal(results.filter(result => result.duplicate === false).length, 1); assert.equal(results.filter(result => result.duplicate === true).length, 1);
@@ -172,6 +173,12 @@ liveTest('AI usage reservations and idempotency are durable across pools', async
     assert.equal((await idemOne.claim(ACCOUNTS.alice, 'qa:create', key, hash, '2099-01-01T00:00:00Z')).state, 'claimed');
     assert.equal(await idemOne.complete(ACCOUNTS.alice, 'qa:create', key, 201, { ok: true }), true);
     assert.equal((await idemTwo.claim(ACCOUNTS.alice, 'qa:create', key, hash, '2099-01-01T00:00:00Z')).state, 'replay');
+    await admin.query("INSERT INTO codely_ai_usage_ledger(account_id,request_id,surface,status,request_units,reserved_at) VALUES($1,$2,'ai-studio','reserved',1,now()-interval '1 hour')", [ACCOUNTS.alice, staleRequestId]);
+    assert.equal((await usageTwo.reserve(ACCOUNTS.alice, { requestId: recoveredRequestId, surface: 'ai-studio', accountDailyLimit: 20, serverDailyLimit: 500, abandonBefore: new Date(Date.now() - 15 * 60000).toISOString() })).accepted, true);
+    assert.equal((await admin.query('SELECT status FROM codely_ai_usage_ledger WHERE account_id=$1 AND request_id=$2', [ACCOUNTS.alice, staleRequestId])).rows[0].status, 'released');
+    await admin.query("INSERT INTO codely_idempotency(account_id,operation,idempotency_key,request_hash,status,expires_at) VALUES($1,'qa:create',$2,$3,'processing',now()-interval '1 minute')", [ACCOUNTS.alice, expiredKey, 'a'.repeat(64)]);
+    const reclaimed = await idemTwo.claim(ACCOUNTS.alice, 'qa:create', expiredKey, hash, '2099-01-01T00:00:00Z');
+    assert.deepEqual(reclaimed, { state: 'claimed', recovered: true });
   } finally { await closePostgresPool(one); await closePostgresPool(two); await admin.end(); }
 });
 

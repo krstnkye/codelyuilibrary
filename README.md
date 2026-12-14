@@ -45,8 +45,9 @@ The key is read only by `serve.js` on your machine. The browser never sees it. W
 | `CODELY_AI_MODEL` | `gemini-3.5-flash-lite` (Gemini) / `claude-opus-5-5` (Claude) | Model id for the chosen provider. |
 | `CODELY_AI_THINKING` | empty | Gemini only: `minimal`, `low`, `medium` or `high` thinking. Empty uses the model default. |
 | `CODELY_AI_RATE_LIMIT` | `20` | AI requests allowed per IP per minute. |
-| `CODELY_AI_ACCOUNT_DAILY_REQUESTS` | `20` | Development hosted-AI allowance per account per UTC day; in-memory, not billing. |
-| `CODELY_AI_DAILY_REQUESTS` | `500` | Development hosted-AI allowance for this server process per UTC day. |
+| `CODELY_AI_ACCOUNT_DAILY_REQUESTS` | `20` | Development allowance per account per UTC day; process-local in JSON mode and durable in gated PostgreSQL acceptance. Not billing. |
+| `CODELY_AI_DAILY_REQUESTS` | `500` | Development server allowance; process-local in JSON mode and database-serialized in gated PostgreSQL acceptance. |
+| `CODELY_AI_RESERVATION_TIMEOUT_MS` | `900000` | Age before the same account may recover a stranded PostgreSQL AI reservation (bounded to 1 minute–24 hours). |
 | `HOST` | `127.0.0.1` | Address the server listens on. Keep it local unless you put HTTPS in front. |
 | `PORT` | `8080` | Port, when not given on the command line. |
 

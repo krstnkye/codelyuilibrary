@@ -151,3 +151,11 @@ Static SQL and mock-client tests prove contract shape and transaction intent. Th
 - Verified with deterministic repository doubles: reserve-before-dispatch, shared Studio/chat limits, commit/release outcomes, duplicate request rejection without provider execution, durable status and unchanged founder JSON behavior.
 - The live Agent 03 test now makes AI calls through two independent Codely servers, observes the shared durable count, rejects a duplicate UUID and enforces the account cap. It remains skipped locally without `DATABASE_URL` and is not represented as passed.
 - Not locally verified: live PostgreSQL quota concurrency through HTTP, restart recovery of abandoned reservations, result replay, live provider execution or server-wide administrative totals.
+
+## Interrupted-operation recovery checkpoint
+
+- `node --test tests/persistence-usage-idempotency.test.js tests/ai-provider.test.js tests/postgres-http-composition.test.js`: 18/18 passed.
+- `npm test`: 178 passed, 9 live-infrastructure skips, 27 explicit TODO gates and 0 failed (214 total). Lint and repository checks also pass with zero registry or Knowledge warnings.
+- Deterministic SQL assertions verify same-account stale-reservation release occurs after both quota locks and before counts, and an expired idempotency row is reclaimed with one conditional update.
+- `qa/postgres/postgres.acceptance.test.js` now inserts synthetic stale/expired records and verifies live recovery. It remains skipped here because no disposable PostgreSQL connection is configured.
+- Global retention cleanup, response replay and injected commit-failure recovery remain open acceptance requirements.

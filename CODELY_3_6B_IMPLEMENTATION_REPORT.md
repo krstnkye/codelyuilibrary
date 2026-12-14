@@ -42,4 +42,11 @@ No real account, project, asset or browser record was modified. No cloud service
 - The HTTP boundary generates or validates `X-Codely-Request-Id`. Reusing an accepted UUID returns `409 duplicate_ai_request` before a second provider call. Response replay is not implemented yet.
 - PostgreSQL AI routes remain off unless the explicitly synthetic HTTP environment also sets `CODELY_ENABLE_POSTGRES_AI_ACCEPTANCE=1`; the founder JSON application is unchanged.
 - Full `npm test`: 177 passed, 9 live-environment checks skipped, 27 explicit acceptance TODOs and 0 failed (213 total). `npm run lint` passed for 353 files/809 recipes. `npm run check` remained clean at 809 components, 57 chunks, 300 reduced-motion recipes and 953 approved Knowledge resources.
-- Remaining durability gaps: recovery of abandoned `reserved` rows, idempotent result replay, transaction-failure injection and server-wide administrative usage summaries.
+- Remaining durability gaps: operator-wide cleanup of abandoned rows, idempotent result replay, transaction-failure injection and server-wide administrative usage summaries.
+
+## Interrupted-operation recovery checkpoint
+
+- A hosted-AI reservation older than the bounded `CODELY_AI_RESERVATION_TIMEOUT_MS` threshold is released transactionally when that account next reserves work. The recovery is marked in provider metadata before quota counts are evaluated.
+- Expired idempotency claims are atomically reclaimed with a new request digest and expiry. Completed unexpired responses retain replay behavior and mismatched active payloads remain conflicts.
+- Focused deterministic recovery tests pass 18/18. The complete suite now passes 178 tests with 9 live skips, 27 preserved TODO gates and 0 failures (214 total). The reusable live PostgreSQL test now verifies stale reservation release and expired-claim reclamation, but remains unexecuted locally without `DATABASE_URL`.
+- Recovery is account-scoped under RLS. A complete operator-wide cleanup/retention job and HTTP result replay remain required; this checkpoint does not mark the proactive release TODO gates complete.

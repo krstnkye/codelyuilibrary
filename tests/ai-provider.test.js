@@ -95,7 +95,10 @@ test('durable usage repositories reserve before dispatch and finalize successful
   const p = createProvider({ env: { CODELY_AI_PROVIDER: 'anthropic', CODELY_AI_ACCOUNT_DAILY_REQUESTS: '7', CODELY_AI_DAILY_REQUESTS: '70' }, client: fakeClient({ stop_reason: 'end_turn', usage: { input_tokens: 12, output_tokens: 8 }, content: [{ type: 'text', text: JSON.stringify(good()) }] }), usageRepository: usageRepository });
   const result = await p.run('generate', { prompt: 'a blue button' }, undefined, accountId, requestId);
   assert.equal(result.title, 'Blue button');
-  assert.deepEqual(calls[0], ['reserve', accountId, { requestId: requestId, surface: 'ai-studio', requestUnits: 1, accountDailyLimit: 7, serverDailyLimit: 70 }]);
+  assert.equal(calls[0][0], 'reserve'); assert.equal(calls[0][1], accountId);
+  assert.equal(calls[0][2].requestId, requestId); assert.equal(calls[0][2].surface, 'ai-studio');
+  assert.equal(calls[0][2].requestUnits, 1); assert.equal(calls[0][2].accountDailyLimit, 7); assert.equal(calls[0][2].serverDailyLimit, 70);
+  assert.ok(Number.isFinite(new Date(calls[0][2].abandonBefore).getTime()));
   assert.equal(calls[1][0], 'commit');
   assert.equal(calls[1][1], accountId);
   assert.equal(calls[1][2], requestId);
