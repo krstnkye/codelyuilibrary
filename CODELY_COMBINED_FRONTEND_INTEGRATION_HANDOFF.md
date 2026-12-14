@@ -9,12 +9,12 @@
 
 ## Agent 03 independent acceptance
 
-Fetch the branch and run `npm ci`, `npm test`, `npm run lint`, `npm run check`, `npm run e2e`, `node --test qa/agent03/contracts.cjs qa/agent03/http.cjs`, and the published held-out search acceptance. Recheck SYNC-001 after account-copy reload and admin controls at 320/360/390/768 widths in dark and light themes.
+Agent 03 published conditional acceptance at `252556733c64867a789b5cff1087c35ec9e04d14`; the original report is preserved as `CODELY_COMBINED_FRONTEND_ACCEPTANCE_REPORT.md`. All founder-facing login/sidebar, SYNC-001, admin 360px, Functional Excellence and search gates passed. Release acceptance remains blocked by six focused reduced-motion failures, 204 unclassified motion-review records and QA portability/lockfile gaps.
 
 ## Agent 01 integration
 
-Do not merge unrelated histories. Review/cherry-pick the contribution commits after base `26168025` in order, or merge the dedicated branch after combined acceptance. Preserve Agent 01's newer database work semantically where `platform/creator.js` overlaps. The essential SYNC-001 change sets `syncLocalUpdatedAt` to the adopted record's new `updatedAt` only after a confirmed account reload.
+Conditional integration is authorized for the tested scope. Do not merge unrelated histories. Review/cherry-pick the contribution commits after base `26168025` through `5ecf54f` in order, or merge the dedicated branch after reviewing Agent 01's newer database overlap. Preserve the acceptance report commit `9c31a26` as QA evidence. The essential SYNC-001 change sets `syncLocalUpdatedAt` to the adopted record's new `updatedAt` only after a confirmed account reload. Do not label the resulting master release-ready until FE-MOTION-001 and the motion-review inventory are resolved.
 
 ## Claude transfer blocker
 
-The reported branch `claude/strict-product-audit`, HEAD `4e606b5`, and `/mnt/project-files/handoff/claude-strict-audit/claude-strict-audit.bundle` are not accessible in this Windows workspace or on the official remote. No Claude file was guessed or reconstructed. Supply the verified bundle/ordered patches, manifest and checksums described in `CODELY_CONTINUOUS_INTEGRATION_PROTOCOL.md`. Keep the founder portrait outside Git until publication is explicitly authorized.
+The reported branch `claude/strict-product-audit`, latest HEAD `d5d9501`, and `/mnt/project-files/handoff/claude-strict-audit/claude-strict-audit.bundle` are not accessible in this Windows workspace or on the official remote. No Claude file was guessed or reconstructed. Supply the verified bundle/ordered patches, manifest and checksums described in `CODELY_CONTINUOUS_INTEGRATION_PROTOCOL.md`. Keep the founder portrait outside Git until publication is explicitly authorized.

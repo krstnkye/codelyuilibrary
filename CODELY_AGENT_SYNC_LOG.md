@@ -18,3 +18,16 @@
 | Validation | 153/153 automated; 29/29 Agent 03 contracts/HTTP; 17/17 focused Search/Fonts/Activity/Doctor/A11y; independent held-out search 12/12; lint 318 files/809 recipes; repository and Knowledge checks 0 errors/0 warnings; maintained browser suite passed. |
 | Unresolved transfer blocker | Need the verified Claude bundle or ordered patch package described in the protocol. Founder portrait remains excluded. |
 | Next continuation | Agent 03 independently retests the published branch; Agent 01 reviews the ordered commits for authoritative integration. Import Claude only after the verified handoff arrives. |
+
+## 2026-12-14 — independent acceptance preservation
+
+| Field | Value |
+|---|---|
+| Source agent | Agent 03 |
+| Source branch | `codex/agent03-combined-frontend-acceptance` |
+| Accepted checkpoint | `5ecf54f45df7936beaf8b0f3b7698bfa20481be1` |
+| QA source commit | `252556733c64867a789b5cff1087c35ec9e04d14` |
+| Verdict | Conditional integration acceptance for Functional Excellence, synchronization, search, authentication and responsive-layout scope |
+| Confirmed gaps | Six motion regressions; 204 motion-review records need evidence; no dependency lockfile; two helper scripts do not consistently honor `CHROME_PATH` |
+| Claude status | Reported `d5d9501` / 2,200 components remains unavailable in this workspace and absent from the official remote |
+| Safe master action | Agent 01 may integrate through `5ecf54f`; preserve the QA report and keep release status conditional until motion and QA portability findings are resolved |
