@@ -44,6 +44,13 @@
 
   /* Only allow in-app routes as the place to return to after signing in. */
   function safeNext(n) { n = String(n || ''); return /^[a-z0-9][a-z0-9\/_-]{0,80}$/i.test(n) && !/^(login|signup|set-password|admin\/login)$/.test(n) ? n : ''; }
+  function resetSidebarAfterLogin() {
+    document.documentElement.classList.add('sb-collapsed');
+    try { localStorage.setItem('codely-sb-collapsed', '1'); } catch (e) {}
+    var sidebar = document.getElementById('sb'), burger = document.getElementById('burger');
+    if (sidebar) sidebar.classList.remove('on');
+    if (burger) { burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Show sidebar'); burger.title = 'Show sidebar'; }
+  }
 
   /* ---------------- shared form pieces ---------------- */
   function field(id, label, type, attrs, hint) {
@@ -180,7 +187,8 @@
           auth.user = j.user; changed();
           if (j.user.mustChangePassword) { location.hash = '#set-password' + (next ? '?next=' + encodeURIComponent(next) : ''); return; }
           CX.notify(admin ? 'Signed in to the admin console.' : 'Welcome back' + (j.user.name ? ', ' + j.user.name : '') + '.');
-          location.hash = '#' + (admin ? 'admin' : (next || 'components'));
+          if (!admin) resetSidebarAfterLogin();
+          location.hash = '#' + (admin ? 'admin' : 'home');
         }, function (err) {
           busy(form, false); $('#au-pass', form).value = '';
           showError(form, err.message, err.field === 'email' ? 'au-email' : '');

@@ -34,9 +34,14 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   for(let i=1;i<=21;i++)await createAccount(accountStore,'paged-'+String(i).padStart(2,'0')+'@example.com','correct horse battery staple','user','Paged Member '+String(i).padStart(2,'0'));
   await p.goto(base+'#components');await p.waitForTimeout(600);
   ok(await p.isVisible('text=Welcome') && !(await p.locator('script[src="recipes-1.js"]').count()),'signed out: only the sign-in page');
+  await p.evaluate(()=>localStorage.setItem('codely-sb-collapsed','0'));
   await p.fill('#au-email','e2e@example.com');await p.fill('#au-pass','correct horse battery staple');await p.click('button[type=submit]');
-  await p.waitForSelector('#cx-acct',{timeout:15000});await p.waitForTimeout(600);
+  await p.waitForURL(/#home$/,{timeout:15000});await p.locator('#cx-acct').filter({hasNotText:'Sign in'}).waitFor({timeout:15000});await p.waitForTimeout(100);
   ok(await p.locator('script[src="recipes-1.js"]').count()===1,'signed in: the app loads');
+  ok(new URL(p.url()).hash==='#home','successful member login opens the homepage');
+  ok(await p.evaluate(()=>document.documentElement.classList.contains('sb-collapsed')&&!document.querySelector('#sb').classList.contains('on')&&parseFloat(getComputedStyle(document.querySelector('.main')).marginLeft)===0),'successful login closes the sidebar and gives the homepage the full viewport width');
+  await p.click('#burger');ok(await p.evaluate(()=>!document.documentElement.classList.contains('sb-collapsed')&&document.querySelector('#burger').getAttribute('aria-expanded')==='true'),'hamburger opens the sidebar with an accurate expanded state');
+  await p.click('#burger');ok(await p.evaluate(()=>document.documentElement.classList.contains('sb-collapsed')&&document.querySelector('#burger').getAttribute('aria-expanded')==='false'),'hamburger closes the sidebar with an accurate expanded state');
   await p.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(base).origin});
   await p.goto(base+'#account');await p.waitForTimeout(500);
   ok(await p.locator('input[type="email"]:visible').count()===0&&await p.isVisible('text=Your sign-in email cannot be changed.'),'account email is read-only');
@@ -102,8 +107,10 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
     ok(await ap.locator('[data-rows] .cx-auth-actionset').first().isVisible(),'admin account actions remain visible in '+theme+' theme');
   }
   await ap.setViewportSize({width:360,height:800});
+  await ap.waitForFunction(()=>parseFloat(getComputedStyle(document.querySelector('.main')).marginLeft)<1,{timeout:1500});
   ok(await ap.locator('[data-rows] .cx-auth-actionset').first().evaluate(el=>el.scrollWidth<=el.clientWidth),'admin account actions stay grouped at 360px');
-  ok(await ap.locator('[data-account-search]').evaluate(el=>el.scrollWidth<=el.clientWidth)&&await ap.locator('[data-account-pager]').evaluate(el=>el.scrollWidth<=el.clientWidth),'admin account search and paging fit at 360px');
+  const adminMobileFit=await ap.evaluate(()=>{const search=document.querySelector('[data-account-search]'),pager=document.querySelector('[data-account-pager]');return{searchClient:search.clientWidth,searchScroll:search.scrollWidth,pagerClient:pager.clientWidth,pagerScroll:pager.scrollWidth}});
+  ok(adminMobileFit.searchScroll<=adminMobileFit.searchClient&&adminMobileFit.pagerScroll<=adminMobileFit.pagerClient,'admin account search and paging fit at 360px '+JSON.stringify(adminMobileFit));
   await ap.setViewportSize({width:1366,height:900});
   await adminContext.close();
   const expired=await createAccount(accountStore,'expired-e2e@example.com','correct horse battery staple','user','Expired E2E');
@@ -181,7 +188,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   creative=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects);
   const projectHasTitle=(record,title)=>record.project.pages.some(page=>page.blocks.some(block=>block.content&&block.content.title===title));
   ok(reloadConflict&&creative[0].sync.revision===2&&projectHasTitle(creative[0],'Account save confirmed')&&(await p.textContent('[data-persistence-status]'))==='Newer account revision found · draft preserved','revision conflict never advances the confirmed link or overwrites the saved local project');
-  if(reloadConflict){await p.getByRole('button',{name:'Reload account copy',exact:true}).click();const reloaded=await p.waitForFunction(()=>{const records=JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects,has=(record,title)=>record.project.pages.some(page=>page.blocks.some(block=>block.content&&block.content.title===title));return records[0].sync.revision===3&&has(records[0],'Remote account heading')&&records.some(r=>!r.sync&&has(r,'Local conflict heading'))},{timeout:5000}).then(()=>true).catch(()=>false);ok(reloaded,'reload keeps the complete local draft as a separate local backup');}
+  if(reloadConflict){await p.getByRole('button',{name:'Reload account copy',exact:true}).click();const reloaded=await p.waitForFunction(()=>{const records=JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects,has=(record,title)=>record.project.pages.some(page=>page.blocks.some(block=>block.content&&block.content.title===title));return records[0].sync.revision===3&&has(records[0],'Remote account heading')&&records.some(r=>!r.sync&&has(r,'Local conflict heading'))},{timeout:5000}).then(()=>true).catch(()=>false);ok(reloaded,'reload keeps the complete local draft as a separate local backup');ok((await p.textContent('[data-persistence-status]'))==='Saved to account · revision 3','reloaded account copy remains confirmed instead of becoming an unsaved local change');}
   creative=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects);
   ok(await remoteSave(creative[0].sync,'Second remote heading')===200,'the account copy can advance again independently');
   await p.fill('[data-content="title"]','Duplicate this local draft');await p.locator('[data-content="title"]').blur();await p.click('[data-account-sync]');await p.locator('.cx-dialog:has-text("Newer account copy found")').waitFor({timeout:5000});await p.getByRole('button',{name:'Duplicate my local draft',exact:true}).click();
