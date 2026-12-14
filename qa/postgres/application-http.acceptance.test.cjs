@@ -1,0 +1,81 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { Pool } = require('pg');
+const { createPostgresTestApplication } = require('../../serve.js');
+const { hashPassword } = require('../../server/auth.js');
+const { ACCOUNTS, project } = require('./fixtures/synthetic.js');
+
+const databaseUrl = process.env.DATABASE_URL || '';
+const required = process.env.POSTGRES_ACCEPTANCE_REQUIRED === '1';
+const liveTest = databaseUrl ? test : (required ? function (name, fn) { return test(name, function () { throw new Error('Application HTTP acceptance requires DATABASE_URL.'); }); } : function (name, fn) { return test(name, { skip: 'No disposable PostgreSQL DATABASE_URL configured.' }, fn); });
+
+function env() {
+  return {
+    CODELY_PERSISTENCE_DRIVER: 'postgres', CODELY_ENVIRONMENT: 'test', CODELY_ALLOW_TEST_DATABASE: 'true', CODELY_ENABLE_POSTGRES_HTTP_ACCEPTANCE: '1',
+    DATABASE_URL: databaseUrl, CODELY_DATABASE_SSL: 'false', CODELY_COOKIE_SECURE: '0', CODELY_AI_PROVIDER: 'none', CODELY_REQUEST_RATE_LIMIT: '50'
+  };
+}
+
+function client(base, initial) {
+  const jar = Object.assign({}, initial || {}); let csrf = '';
+  function keep(response) { response.headers.getSetCookie().forEach(function (value) { const pair = value.split(';')[0], index = pair.indexOf('='), name = pair.slice(0, index); if (/Max-Age=0/.test(value)) delete jar[name]; else jar[name] = pair.slice(index + 1); }); }
+  function cookies() { return Object.keys(jar).map(function (name) { return name + '=' + jar[name]; }).join('; '); }
+  async function result(response) { keep(response); const body = await response.json(); if (body.csrfToken) csrf = body.csrfToken; return { status: response.status, body: body }; }
+  return {
+    jar: jar,
+    clone: function (nextBase) { return client(nextBase, jar); },
+    session: function () { return fetch(base + '/api/auth/session', { headers: { cookie: cookies() } }).then(result); },
+    get: function (path) { return fetch(base + path, { headers: { cookie: cookies() } }).then(result); },
+    write: function (method, path, body) { return fetch(base + path, { method: method, headers: { 'content-type': 'application/json', origin: base, cookie: cookies(), 'x-csrf-token': csrf }, body: JSON.stringify(body || {}) }).then(result); }
+  };
+}
+
+async function listen(application) { await new Promise(function (resolve) { application.server.listen(0, '127.0.0.1', resolve); }); return 'http://127.0.0.1:' + application.server.address().port; }
+
+liveTest('two PostgreSQL-backed Codely HTTP instances share sessions, projects and personalization', async function (t) {
+  const password = 'synthetic acceptance passphrase';
+  const admin = new Pool({ connectionString: databaseUrl });
+  const passwordHash = await hashPassword(password);
+  await admin.query("UPDATE codely_accounts SET password_hash=$1,status='active',disabled=false,must_change_password=false,payment_confirmed=true,access_expires_at='2099-01-01T00:00:00Z',session_version=session_version+1 WHERE id=ANY($2::uuid[])", [passwordHash, [ACCOUNTS.alice, ACCOUNTS.bob]]);
+  await admin.query('DELETE FROM codely_sessions WHERE account_id=ANY($1::uuid[])', [[ACCOUNTS.alice, ACCOUNTS.bob]]);
+
+  const first = await createPostgresTestApplication({ env: env() }), second = await createPostgresTestApplication({ env: env() });
+  let third = null;
+  t.after(async function () { if (third) await third.close(); await first.close(); await second.close(); await admin.end(); });
+  const baseA = await listen(first), baseB = await listen(second);
+  const aliceA = client(baseA); await aliceA.session();
+  assert.equal((await aliceA.write('POST', '/api/auth/login', { email: 'alice@qa.invalid', password: password })).status, 200);
+
+  const aliceB = aliceA.clone(baseB); const shared = await aliceB.session();
+  assert.equal(shared.status, 200); assert.equal(shared.body.user.id, ACCOUNTS.alice, 'instance B resolves the session created by instance A');
+
+  const createdResponse = await aliceA.write('POST', '/api/projects', { project: project('HTTP shared project') });
+  assert.equal(createdResponse.status, 201); const created = createdResponse.body.project;
+  const fromB = await aliceB.get('/api/projects/' + created.id); assert.equal(fromB.status, 200); assert.equal(fromB.body.project.project.name, 'HTTP shared project');
+
+  await aliceA.session(); await aliceB.session();
+  const concurrent = await Promise.all([
+    aliceA.write('POST', '/api/projects/' + created.id + '/save', { baseRevision: 1, project: project('HTTP writer A'), label: 'A' }),
+    aliceB.write('POST', '/api/projects/' + created.id + '/save', { baseRevision: 1, project: project('HTTP writer B'), label: 'B' })
+  ]);
+  assert.equal(concurrent.filter(function (value) { return value.status === 200; }).length, 1);
+  assert.equal(concurrent.filter(function (value) { return value.status === 409 && value.body.code === 'revision_conflict'; }).length, 1);
+
+  const settingsBefore = await aliceA.get('/api/account/settings');
+  const savedSettings = await aliceA.write('PUT', '/api/account/settings', { baseRevision: settingsBefore.body.accountSettings.revision, document: { preferences: { theme: 'dark' }, recentlyUsed: ['component:glass-hero'] } });
+  assert.equal(savedSettings.status, 200); assert.equal((await aliceB.get('/api/account/settings')).body.accountSettings.preferences.theme, 'dark');
+  assert.equal((await aliceA.write('PUT', '/api/account/favorites', { favorites: ['component:glass-hero', 'prompt:launch'] })).status, 200);
+  assert.deepEqual((await aliceB.get('/api/account/favorites')).body.favorites, ['component:glass-hero', 'prompt:launch']);
+  const collection = await aliceB.write('PUT', '/api/account/collections', { collection: { name: 'HTTP Launch', resources: ['component:glass-hero'] } });
+  assert.equal(collection.status, 201); assert.ok((await aliceA.get('/api/account/collections')).body.collections.some(function (value) { return value.id === collection.body.collection.id; }));
+
+  const bob = client(baseB); await bob.session(); assert.equal((await bob.write('POST', '/api/auth/login', { email: 'bob@qa.invalid', password: password })).status, 200);
+  assert.equal((await bob.get('/api/projects/' + created.id)).status, 404); assert.deepEqual((await bob.get('/api/account/favorites')).body.favorites, []);
+
+  await first.close();
+  third = await createPostgresTestApplication({ env: env() }); const baseC = await listen(third); const aliceC = aliceA.clone(baseC);
+  const afterRestart = await aliceC.session(); assert.equal(afterRestart.status, 200); assert.equal(afterRestart.body.user.id, ACCOUNTS.alice);
+  assert.ok((await aliceC.get('/api/projects')).body.projects.some(function (value) { return value.id === created.id; }));
+});

@@ -33,11 +33,14 @@ DATABASE_URL=postgres://codely_app:qa-admin-pass@127.0.0.1:55432/codely_test \
 DATABASE_RUNTIME_URL=postgres://codely_runtime:qa-runtime-pass@127.0.0.1:55432/codely_test \
 POSTGRES_ACCEPTANCE_REQUIRED=1 \
 node --test qa/postgres/postgres.acceptance.test.js qa/postgres/missing-functionality.test.js
+node --test qa/postgres/application-http.acceptance.test.cjs
 bash qa/postgres/backup-restore.sh
 docker compose -f qa/postgres/docker-compose.yml down -v
 ```
 
 Without `POSTGRES_ACCEPTANCE_REQUIRED=1`, missing database URLs produce explicit skipped tests, never false passes. With it set, missing configuration fails the run.
+
+The application HTTP acceptance starts two independently listening Codely servers with separate pools, signs in normally, reuses a durable session across instances, performs project and personalization operations through HTTP, proves one concurrent stale project save fails, checks a second account cannot read the project, closes one instance, and verifies the session/project survive a new instance. All records are synthetic and the test-only activation flags are mandatory.
 
 ## Agent 01 integration
 

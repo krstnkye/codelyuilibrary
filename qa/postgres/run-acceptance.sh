@@ -16,4 +16,5 @@ export DATABASE_URL="$DATABASE_ADMIN_URL"
 export DATABASE_RUNTIME_URL='postgres://codely_runtime:qa-runtime-pass@127.0.0.1:55432/codely_test'
 export POSTGRES_ACCEPTANCE_REQUIRED=1
 node --test qa/postgres/postgres.acceptance.test.js qa/postgres/missing-functionality.test.js
+node --test qa/postgres/application-http.acceptance.test.cjs
 bash qa/postgres/backup-restore.sh

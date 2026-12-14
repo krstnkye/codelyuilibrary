@@ -108,6 +108,12 @@
 - Focused personalization/auth/server tests: 16/16 passed. Full `npm test`: 171 passed, 8 live skips, 11 explicit TODO, 0 failed; lint passed for 344 files and 809 recipes.
 - The live PostgreSQL QA TODO remains intentionally open until Agent 03 executes these actual routes against PostgreSQL from two independent application processes. Favorites currently lack their own compare-and-swap revision and are not represented as conflict-safe.
 
+## Two-instance HTTP acceptance handoff
+
+- Added an executable live acceptance that starts two PostgreSQL-backed HTTP application instances, exercises normal authentication/session sharing, Project Core synchronization and conflict handling, personalization synchronization, account isolation, and restart persistence.
+- Local execution: explicitly skipped because `DATABASE_URL` is not configured; no live success is claimed. The PowerShell host also has no `bash`, so the one-command Docker runner could not be syntax-executed here.
+- Agent 03 command: `bash qa/postgres/run-acceptance.sh`. A valid result must include the new application HTTP test in addition to the repository, RLS, outage and backup/restore gates.
+
 ## Executed validation
 
 Focused Node tests validate explicit driver selection, no silent fallback, test-target authorization, repository shape, UUID rejection, explicit legacy migration sources, transactional project save SQL, stale revision conflict, schema compatibility and required migration/RLS controls.
