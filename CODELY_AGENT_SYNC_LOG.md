@@ -15,6 +15,6 @@
 | Branch link | https://github.com/krstnkye/codelyuilibrary/tree/codex/combined-frontend-integration |
 | Integrated functionality | Search intelligence; 270-family fonts; Playground/Brand Kit parity; Recently Used; Code Doctor; accessibility guidance; sound preferences; mascot synchronization; SYNC-001 correction; post-login home/sidebar behavior; mobile admin controls |
 | Component inventory | 809 registered recipe records. Claude's reported 1,250 cannot be claimed until its source is received and validated. |
-| Validation | 153/153 automated; 29/29 Agent 03 contracts/HTTP; 17/17 focused Search/Fonts/Activity/Doctor/A11y; lint 318 files/809 recipes; repository and Knowledge checks 0 errors/0 warnings; maintained browser suite passed. |
+| Validation | 153/153 automated; 29/29 Agent 03 contracts/HTTP; 17/17 focused Search/Fonts/Activity/Doctor/A11y; independent held-out search 12/12; lint 318 files/809 recipes; repository and Knowledge checks 0 errors/0 warnings; maintained browser suite passed. |
 | Unresolved transfer blocker | Need the verified Claude bundle or ordered patch package described in the protocol. Founder portrait remains excluded. |
 | Next continuation | Agent 03 independently retests the published branch; Agent 01 reviews the ordered commits for authoritative integration. Import Claude only after the verified handoff arrives. |
