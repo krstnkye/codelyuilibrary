@@ -7,7 +7,7 @@ services:
     plan: free
     region: singapore
     branch: beta/private-preview-7day
-    buildCommand: npm ci --omit=dev
+    buildCommand: npm ci --omit=dev --ignore-scripts
     startCommand: npm run start:beta
     healthCheckPath: /healthz
     autoDeploy: false
@@ -24,6 +24,12 @@ services:
         value: "1"
       - key: CODELY_COOKIE_SECURE
         value: "1"
+      - key: CODELY_ALLOW_SIGNUP
+        value: "0"
+      - key: CODELY_AI_PROVIDER
+        value: none
+      - key: CODELY_DATA_ENVIRONMENT
+        value: synthetic
       # Entered in the dashboard, never committed:
       - key: CODELY_BETA_START
         sync: false

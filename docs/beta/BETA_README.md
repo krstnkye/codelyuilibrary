@@ -23,7 +23,7 @@ Codex contributions that are not in `544b6fa` (for example the PostgreSQL work o
 | Accessibility checker, Code Checker / Code Doctor | Work locally in the browser |
 | Projects, collections, favorites, brand kits | Work, but are reset whenever the free server restarts |
 | About page, branding, themes (dark, midnight, light) | Included; founder portrait stays hidden (not approved for publication) |
-| Membership page | States the subscription-only model; no prices, no purchase |
+| Pricing page | Removed (founder rejected Free/Pro/Team). Old `#pricing` links go to My Account. Pricing-table components stay in the library as design resources for users' own sites |
 
 ## Not available or disabled
 
@@ -32,6 +32,19 @@ Codex contributions that are not in `544b6fa` (for example the PostgreSQL work o
 - Public client preview links: disabled.
 - Codely 2050 gallery and standalone Background / Gradient Maker: not routed in this checkpoint, so not shown.
 - Live AI generation, cloud sync between devices, Professional Client Mode, Brand Vault, Agent Pack workspace.
+
+## Agent 03 beta findings: reconciled against this branch
+
+| Finding | Result here |
+|---|---|
+| `npm start` hard-codes port 8080 | Confirmed. Render uses `npm run start:beta` = `node serve.js`, which reads `PORT` |
+| Build `npm ci --omit=dev --ignore-scripts` | Adopted; lockfile is committed and installs cleanly (8 packages) |
+| Node 20+ | `engines` >=20; Render pinned to `NODE_VERSION=22` |
+| `HOST=0.0.0.0` | Set; beta mode also defaults to 0.0.0.0 when HOST is unset |
+| `CODELY_ALLOW_SIGNUP=0`, `CODELY_AI_PROVIDER=none` | Set explicitly and forced by beta mode; any other value refuses startup |
+| HTTPS sessions | Verified: `__Host-` cookies with Secure, HttpOnly, SameSite=Strict; HSTS sent |
+| Expired accounts and live sessions | Verified: a signed-in session got 410 on pages, AI and sign-in right after the cutoff |
+| Preview isolation | Component previews run in `sandbox="allow-scripts"` iframes without same-origin; public client-preview links are closed |
 
 ## Known limitations
 

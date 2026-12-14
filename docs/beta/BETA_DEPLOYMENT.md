@@ -8,15 +8,15 @@ Branch: `beta/private-preview-7day` (built on Claude checkpoint `a021912`, which
 |---|---|---|
 | Branch `codex/integration-claude02-components-2200` | No beta lock: "Request access" and admin sign-in are open, there are no tester accounts, and the Claude interface work is missing. Admin accounts can only be made from a shell, which Render's free tier does not have. | `beta/private-preview-7day` |
 | Start command `npm start` | Runs `node serve.js . 8080`, which listens on 127.0.0.1:8080 only. Render cannot reach it and the deploy fails with "no open ports". | `npm run start:beta` |
-| Build command `npm install` | Works, but also installs the Playwright test tool. | `npm ci --omit=dev` |
+| Build command `npm install` | Works, but also installs the Playwright test tool and runs install scripts. | `npm ci --omit=dev --ignore-scripts` (package-lock.json is committed) |
 
 ## 2. Render settings (free web service, Singapore)
 
 Settings → Build & Deploy:
 
 - Branch: `beta/private-preview-7day`
-- Build command: `npm ci --omit=dev`
-- Start command: `npm run start:beta`
+- Build command: `npm ci --omit=dev --ignore-scripts`
+- Start command: `npm run start:beta` (runs `node serve.js` with no port argument, so the server uses Render's `PORT`; `npm start` hard-codes 8080 and must not be used)
 - Health check path: `/healthz`
 - Auto-deploy: Off
 
@@ -30,6 +30,9 @@ Environment (Settings → Environment). Do not add any other variables. The serv
 | `CODELY_DATA_DIR` | `/tmp/codely-beta` |
 | `CODELY_TRUST_PROXY` | `1` |
 | `CODELY_COOKIE_SECURE` | `1` |
+| `CODELY_ALLOW_SIGNUP` | `0` (beta mode forces this anyway) |
+| `CODELY_AI_PROVIDER` | `none` (beta mode forces this anyway) |
+| `CODELY_DATA_ENVIRONMENT` | `synthetic` (beta mode forces this anyway) |
 | `CODELY_BETA_START` | e.g. `2026-12-15T01:00:00Z` (9:00 AM Philippine time) |
 | `CODELY_BETA_END` | e.g. `2026-12-22T01:00:00Z` (at most 7 days after the start) |
 | `CODELY_BETA_INVITES` | the line from `codely-beta-env-PRIVATE.txt` (step 3), without the `CODELY_BETA_INVITES=` prefix |

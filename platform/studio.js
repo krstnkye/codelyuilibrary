@@ -259,16 +259,9 @@
   function inline(t) { return esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'); }
 
   /* ================= PRICING ================= */
-  V.pricing = function (root) {
-    /* Codely is subscription-only: one membership, equal access to every member feature. No free tier and
-       no Pro/Team tiers. Prices are not published here until the founder sets them. */
-    CX.setMeta('Membership', 'Codely is a subscription-only membership with equal access to every member feature.');
-    var n = CX.reg.list.length;
-    var feats = ['All ' + n + ' components with live previews and copy-ready code', 'Playground with versions and visual controls', 'Website and funnel Creator, templates and the prompt library', 'AI Studio and Ask Codely AI', 'Projects, collections, favorites and brand kits', 'Export to HTML, React, TypeScript, Next.js and Systeme.io', 'Accessibility checker and Code Doctor'];
-    root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Membership</span><h1>One Codely membership</h1><p>Codely is subscription-only. Every member gets the same full access to every member feature. There is no free tier and there are no feature tiers. Pricing will be announced at launch.</p></div></div>' +
-      '<div class="cx-card cx-stack" style="max-width:640px;border-color:var(--c-primary-line);box-shadow:0 0 0 1px var(--c-primary-line)"><div class="cx-row" style="justify-content:space-between"><h2 style="font-size:20px">Codely membership</h2><span class="cx-badge vio">Pricing at launch</span></div><p class="cx-muted" style="margin:0">For creators, designers, developers and freelancers.</p><ul style="margin:0;padding-left:18px;color:var(--c-muted);line-height:1.9">' + feats.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul></div>' +
-      '<section class="cx-section"><h2>Questions</h2><div class="cx-stack cx-mt-s">' + [['Is there a free plan?', 'No. Codely is a paid membership. Temporary access given for testing before launch is not a membership plan.'], ['Can I use the components in client work?', 'Yes. Components in the library are original work by the Codely Team and can be used in personal and commercial projects by members. See the README in each export.'], ['Where is my data stored?', 'Projects are saved to your Codely account on the server you sign in to. Preferences stay in your browser.']].map(function (f) { return '<details class="cx-panel"><summary style="cursor:pointer;font-weight:600">' + f[0] + '</summary><p class="cx-muted" style="margin:8px 0 0">' + f[1] + '</p></details>'; }).join('') + '</div></section>' + CX.footer() + '</div>';
-  };
+  /* Codely has no pricing page: membership is subscription-only with equal access to every member feature,
+     and prices and billing periods await founder approval. The legacy #pricing route goes to My Account. */
+  V.pricing = function () { location.replace('#account'); };
 
   /* ================= ABOUT ================= */
   /* The founder portrait is excluded from the repository until its publication is approved.

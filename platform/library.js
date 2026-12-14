@@ -82,7 +82,6 @@
       '<section class="cx-band" aria-labelledby="cx-h-fw"><span class="cx-eyebrow">Framework support</span><h2 id="cx-h-fw">Use it where you build</h2><p class="sub">Only formats with real, valid code are offered. Tailwind appears on components that ship a Tailwind version.</p><div class="cx-fw">' +
       buildSupportCards() + '</div></section>' +
 
-      '<section class="cx-band" aria-labelledby="cx-h-price"><div class="cx-cta"><div><span class="cx-eyebrow">Membership</span><h2 id="cx-h-price" style="margin:8px 0 6px">One membership, full access</h2><p class="cx-muted" style="margin:0">Codely is subscription-only. Every member gets the full library, playground, studio tools and AI features.</p></div><div class="cx-row"><a class="btn" href="#pricing">About membership</a><a class="btn pri" href="#components">Explore Components</a></div></div></section>' +
       footer() + '</div>';
 
     var demoFrame = $('.cx-demo iframe', root);
@@ -107,7 +106,7 @@
   };
 
   function footer() {
-    return '<footer class="cx-foot"><div><b style="color:var(--c-text)">codely_</b> UI Library<br>Original components and code by the Codely Team.</div><nav aria-label="Footer"><a href="#components">Components</a><a href="#playground">Playground</a><a href="#ai">AI Studio</a><a href="#learn">Learn</a><a href="#pricing">Membership</a><a href="#about">About</a><a href="#settings">Settings</a></nav></footer>';
+    return '<footer class="cx-foot"><div><b style="color:var(--c-text)">codely_</b> UI Library<br>Original components and code by the Codely Team.</div><nav aria-label="Footer"><a href="#components">Components</a><a href="#playground">Playground</a><a href="#ai">AI Studio</a><a href="#learn">Learn</a><a href="#about">About</a><a href="#settings">Settings</a></nav></footer>';
   }
   CX.footer = footer;
 

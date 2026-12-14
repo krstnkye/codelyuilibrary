@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-14T10:35:49.204Z",
+ "syncedAt": "2026-12-14T16:24:35.851Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -10,11 +10,11 @@
   "withJavaScript": 605,
   "lessons": 11,
   "prompts": 42,
-  "resources": 2330,
+  "resources": 2329,
   "resourceTypes": {
    "component": 2186,
    "prompt": 42,
-   "documentation": 35,
+   "documentation": 34,
    "product": 6,
    "smart-block": 4,
    "design-system": 1,
@@ -45963,13 +45963,6 @@
    "title": "Settings",
    "href": "#settings",
    "hash": "d6969e23f3a84324"
-  },
-  {
-   "id": "page:#pricing",
-   "kind": "page",
-   "title": "Pricing",
-   "href": "#pricing",
-   "hash": "2e301cf233bec0be"
   },
   {
    "id": "page:#about",
@@ -117751,26 +117744,6 @@
    "limitations": [],
    "relations": [],
    "hash": "2ab3d698f84fdaa3"
-  },
-  {
-   "key": "documentation:pricing",
-   "id": "pricing",
-   "type": "documentation",
-   "name": "Pricing",
-   "summary": "Codely plans.",
-   "status": "documented",
-   "source": "server/knowledge/pages.js",
-   "href": "#pricing",
-   "tags": [
-    "page"
-   ],
-   "platforms": [],
-   "capabilities": [
-    "approved platform knowledge"
-   ],
-   "limitations": [],
-   "relations": [],
-   "hash": "ceebd23a7311ed2c"
   },
   {
    "key": "documentation:about",
