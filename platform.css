@@ -47,7 +47,7 @@
 :root[data-theme=midnight]{
   color-scheme:dark;
   --c-bg:#0B1220; --c-bg-2:#0F1729; --c-surface:#131C2E; --c-surface-2:#1A2540; --c-elevated:#1F2B48;
-  --c-primary:#3D8BFF; --c-on-primary:#FFFFFF; --c-primary-soft:rgba(61,139,255,.14); --c-primary-line:rgba(61,139,255,.42);
+  --c-primary:#3D8BFF; --c-on-primary:#0B1220; --c-primary-soft:rgba(61,139,255,.14); --c-primary-line:rgba(61,139,255,.42);
   --c-secondary:#A78BFA; --c-secondary-soft:rgba(167,139,250,.12); --c-secondary-line:rgba(167,139,250,.34);
   --c-accent:#5EE7F5;
   --c-text:#F4F1EA; --c-muted:#A7B1C2; --c-subtle:#7C879B;
@@ -60,9 +60,9 @@
   --c-primary:#3F6B0A; --c-on-primary:#FFFFFF; --c-primary-soft:rgba(63,107,10,.09); --c-primary-line:rgba(63,107,10,.35);
   --c-secondary:#6D28D9; --c-secondary-soft:rgba(109,40,217,.08); --c-secondary-line:rgba(109,40,217,.3);
   --c-accent:#0369A1;
-  --c-text:#16181B; --c-muted:#4F5761; --c-subtle:#6B7280;
+  --c-text:#16181B; --c-muted:#4F5761; --c-subtle:#5D6470;
   --c-border:#DEDCD3; --c-border-strong:#C9C6BA;
-  --c-success:#15803D; --c-warning:#A16207; --c-error:#B91C1C; --c-info:#0369A1;
+  --c-success:#15803D; --c-warning:#854D0E; --c-error:#B91C1C; --c-info:#0369A1;
   --c-critical:#B91C1C; --c-serious:#C2410C; --c-moderate:#A16207; --c-minor:#1D4ED8;
   --c-scrim:rgba(20,22,25,.4); --c-grid:rgba(0,0,0,.035);
   --shadow-sm:0 1px 2px rgba(0,0,0,.06); --shadow-md:0 8px 24px rgba(0,0,0,.08); --shadow-lg:0 20px 48px rgba(0,0,0,.14);
@@ -812,3 +812,29 @@ html[data-motion=reduce] .cf-tab{transition:none}
   .cx-about-ecosystem p,.cx-about-ecosystem a{grid-column:1}
 }
 
+/* ---- App-wide consistency pass (founder feedback 34) ----
+   Legacy lab surfaces had hard-coded dark backgrounds while their text followed the theme,
+   so in Light theme dark text sat on near-black panels. Light theme now uses theme tokens. */
+:root[data-theme=light] .lhero,:root[data-theme=light] .fres{background:var(--c-bg-2)}
+:root[data-theme=light] .xbar{background:color-mix(in srgb,var(--c-bg) 94%,transparent)}
+:root[data-theme=light] .fl{background:color-mix(in srgb,var(--c-surface) 94%,transparent)}
+:root[data-theme=light] .xr-panel,:root[data-theme=light] .csel-list{background:var(--c-elevated);color:var(--c-text)}
+:root[data-theme=light] .face{background:linear-gradient(160deg,var(--c-surface),var(--c-surface-2))}
+:root[data-theme=light] .face.back{background:linear-gradient(var(--c-grid) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,var(--c-grid) 1px,transparent 1px) 0 0/20px 20px,var(--c-surface-2)}
+/* code and terminal surfaces stay dark in every theme, so their text is always light */
+:root[data-theme=light] :is(.idc pre,.sc.term,.boot-term,.editor,.pg-ta,.edit,.codewrap,.tri .fld textarea){color:#EDEDE8}
+/* the floating Ask AI button is a dark pill in every theme */
+.fab{color:#F5F5F0}
+/* Creator kit thumbnails: label colour follows the kit surface (set per kit in creator.js) */
+.cr-kit-visual{color:var(--kit-ink,#F5F5F0)}
+.cr-kit-visual b{background:color-mix(in srgb,var(--kit-surface) 82%,transparent);padding:4px 6px;margin:-4px -6px;border-radius:4px}
+:root[data-theme=light] .sc:not(.term){background:var(--c-surface)}
+:root[data-theme=light] .sc.term,:root[data-theme=light] .sc.term *{color:#EDEDE8}
+:root[data-theme=light] .fcta{background:radial-gradient(600px 300px at 50% 110%,var(--c-primary-soft),transparent 70%),var(--c-bg-2)}
+:root[data-theme=light] .portal,:root[data-theme=light] .ed-out{background:linear-gradient(var(--c-grid) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--c-grid) 1px,transparent 1px) 0 0/32px 32px,var(--c-surface)}
+:root[data-theme=light] .sep-block{background:var(--c-surface-2);color:var(--c-text)}
+/* Dark code surfaces inside Light theme get the dark palette, so syntax colours and labels stay readable */
+:root[data-theme=light] :is(.editor,.idc pre,.sc.term,.boot-term,.pg-ta,.edit,.codewrap){
+  --c-text:#F5F5F0;--c-muted:#A9B0B8;--c-subtle:#8C949E;--c-primary:#B9F36B;--c-secondary:#A78BFA;--c-accent:#7DD3FC;--c-border:#2B3136;--c-border-strong:#3A4148;
+  --ink:#F5F5F0;--mute:#A9B0B8;--dim:#8C949E;--acc:#B9F36B;--vio:#A78BFA;--line:#2B3136;--line2:#3A4148;--amber:#FBBF24}
+:root[data-theme=light] .editor .ed-out{background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/16px 16px,#16191C;--acc-ink:#151719;--c-on-primary:#151719}
