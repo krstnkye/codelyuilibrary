@@ -742,3 +742,22 @@ html[data-motion=reduce] .cf-tab{transition:none}
 .cx-ctrl-group{border:0;margin:0;padding:0;min-width:0}
 .cx-ctrl-group+.cx-ctrl-group{margin-top:14px;padding-top:14px;border-top:1px solid var(--c-border)}
 .cx-ctrl-group legend{padding:0;margin:0 0 8px;font:600 11px/1.2 var(--font-mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--c-subtle,var(--c-muted))}
+
+/* ---------- Claude Design: brand kit presets ---------- */
+.bk-presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.bk-preset{display:flex;flex-direction:column;border:1px solid var(--c-border);border-radius:var(--radius-lg);overflow:hidden;background:var(--c-surface);color:inherit;text-decoration:none;transition:border-color var(--dur-fast),transform var(--dur-base) var(--ease-out)}
+.bk-preset:hover{border-color:var(--c-border-strong);transform:translateY(-2px)}
+.bk-preset:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.bk-preset-demo{display:grid;place-items:center;height:120px;background:var(--bg)}
+.bk-preset-card{display:flex;flex-direction:column;gap:6px;width:62%;padding:12px;border-radius:var(--r);background:var(--sf);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.bk-preset-card b{font-size:18px;line-height:1;color:var(--tx)}
+.bk-preset-card i{display:block;height:5px;border-radius:3px;background:var(--mu);opacity:.55}
+.bk-preset-card i.s{width:60%}
+.bk-preset-btn{align-self:flex-start;margin-top:4px;padding:4px 10px;border-radius:calc(var(--r) * .6);background:var(--p);color:var(--bg);font:600 11px/1.2 Inter,system-ui,sans-serif}
+.bk-preset-meta{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px}
+.bk-preset-meta b{font-size:15px}
+.bk-preset-meta small{color:var(--c-muted);font-size:13px;line-height:1.45}
+.bk-preset-sw{display:flex;gap:6px}
+.bk-preset-sw i{width:18px;height:18px;border-radius:50%;border:1px solid var(--c-border)}
+.bk-preset-f{font-family:var(--font-code);font-size:12px!important}
+@media (prefers-reduced-motion:reduce){.bk-preset{transition:none}.bk-preset:hover{transform:none}}
