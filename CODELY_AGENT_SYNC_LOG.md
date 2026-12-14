@@ -60,3 +60,17 @@
 | Open quality findings | 25 serious accessibility recipes, 39 near-duplicate pairs, 40 JS-motion records needing reduced-motion review, and 950 component-factory review warnings. Latest overflow audit reports 0 at 1024px/390px after `21dd929` |
 | Integration state | Source preserved only. It is not merged into the independently accepted combined frontend branch or founder master |
 | Exact continuation | Create a new integration branch from `5f3c5ab`; import conflict-free recipes/generated artifacts in batches, regenerate runtime/Knowledge data, then semantically reconcile shared UI files while preserving accepted Agent 02 corrections |
+
+## 2026-12-14 — Claude component inventory integration batch
+
+| Field | Value |
+|---|---|
+| Integration branch | `codex/integration-claude02-components-2200` |
+| Base | Combined frontend documentation checkpoint `dedb38a` (accepted application remains `5ecf54f`) |
+| Imported source | Claude `recipes-23.js` through `recipes-53.js` from exact recovery HEAD `ec1c424`; existing Agent 02 recipes 1–22 and accepted shared UI files preserved |
+| Generated artifacts | Rebuilt component registry, inventory, 57 runtime chunks, runtime index, Knowledge index and sync report from authoritative recipe sources |
+| Integrated inventory | 2,200 components, 57 categories and 2,344 approved Knowledge resources |
+| Validation | 153/153 combined automated tests; lint passes 353 files/2,200 recipes; repository errors 0; Knowledge errors/warnings 0 |
+| Published checkpoint | `0db789e9bcb05fdfd0bfb813c2a4aff574432394` |
+| Remaining integration | Claude recipes 1–22 motion/accessibility edits, About/mascot, Code Check & Fix, branded navigation/header/sidebar and related shared-file design changes require semantic batches and independent browser acceptance |
+| Quality status | 950 review warnings remain visible; component source is integrated but not declared fully production-ready |
