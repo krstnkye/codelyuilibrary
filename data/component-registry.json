@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "totals": {
-    "components": 2200,
+    "components": 2186,
     "categories": 57
   },
   "sourceFiles": [
@@ -74,7 +74,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Requires alt text. Decorative images use alt=\"\".",
-      "componentCount": 37
+      "componentCount": 36
     },
     {
       "id": "text",
@@ -90,7 +90,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Provide non-animated fallback. Respect prefers-reduced-motion.",
-      "componentCount": 51
+      "componentCount": 50
     },
     {
       "id": "rows",
@@ -114,7 +114,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Labels required for all inputs. Error messages linked with aria-describedby.",
-      "componentCount": 70
+      "componentCount": 69
     },
     {
       "id": "backgrounds",
@@ -122,7 +122,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Decorative only. Ensure text contrast over backgrounds.",
-      "componentCount": 47
+      "componentCount": 46
     },
     {
       "id": "hover",
@@ -130,7 +130,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Provide keyboard equivalent. Never hide content behind hover-only.",
-      "componentCount": 45
+      "componentCount": 44
     },
     {
       "id": "navigation",
@@ -138,7 +138,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Use nav landmark. Indicate current page with aria-current.",
-      "componentCount": 69
+      "componentCount": 68
     },
     {
       "id": "modals",
@@ -146,7 +146,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Focus trap, Escape to close, aria-modal, return focus on close.",
-      "componentCount": 45
+      "componentCount": 44
     },
     {
       "id": "countdown",
@@ -186,7 +186,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Use contentinfo landmark. Links should be descriptive.",
-      "componentCount": 31
+      "componentCount": 30
     },
     {
       "id": "dividers",
@@ -194,7 +194,7 @@
       "label": null,
       "kind": null,
       "accessibilityGuidance": "Decorative, use role=separator or aria-hidden.",
-      "componentCount": 33
+      "componentCount": 31
     },
     {
       "id": "loading",
@@ -330,7 +330,7 @@
       "label": "PAGINATION",
       "kind": "layout",
       "accessibilityGuidance": "Wrap in nav with aria-label. Mark the current page with aria-current=\"page\".",
-      "componentCount": 31
+      "componentCount": 30
     },
     {
       "id": "search",
@@ -386,7 +386,7 @@
       "label": "ENTRANCE FX",
       "kind": "motion",
       "accessibilityGuidance": "Content must be visible without JS and without motion: start hidden only after JS adds a class, and skip the animation for prefers-reduced-motion.",
-      "componentCount": 45
+      "componentCount": 44
     },
     {
       "id": "layouts",
@@ -442,7 +442,7 @@
       "label": "CHAT",
       "kind": "content",
       "accessibilityGuidance": "Put new messages in a role=\"log\" region so screen readers hear them. Label the composer, and make Enter-to-send discoverable.",
-      "componentCount": 31
+      "componentCount": 29
     },
     {
       "id": "calendar",
@@ -2569,9 +2569,9 @@
       "dependencies": [],
       "selector": ".cl-typewriter",
       "source": {
-        "html": "<h2 class=\"cl-typewriter\" data-text=\"Your funnel, finally finished.\"></h2>",
+        "html": "<h2 class=\"cl-typewriter\" data-text=\"Your funnel, finally finished.\" aria-label=\"Your funnel, finally finished.\">Your funnel, finally finished.</h2>",
         "css": ".cl-typewriter{font:800 32px/1.2 system-ui,sans-serif;color:#fff;margin:0;min-height:1.2em}\n.cl-typewriter::after{content:\"|\";color:#B9F36B;animation:cl-caret 1s steps(1) infinite;margin-left:2px}\n@keyframes cl-caret{50%{opacity:0}}\n@media (prefers-reduced-motion: reduce){.cl-typewriter,.cl-typewriter *,.cl-typewriter::before,.cl-typewriter::after,.cl-typewriter *::before,.cl-typewriter *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
-        "javascript": "document.querySelectorAll('.cl-typewriter').forEach(function(el){var t=el.getAttribute('data-text')||el.textContent,i=0;el.textContent='';(function step(){if(i<=t.length){el.textContent=t.slice(0,i++);setTimeout(step,70)}})()});"
+        "javascript": "document.querySelectorAll('.cl-typewriter').forEach(function(el){var t=el.getAttribute('data-text')||el.textContent,i=0;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=t;return}el.textContent='';(function step(){if(i<=t.length){el.textContent=t.slice(0,i++);setTimeout(step,70)}})()});"
       },
       "preview": {
         "layout": "center",
@@ -15871,7 +15871,7 @@
       "selector": ".cl-poc",
       "source": {
         "html": "<div class=\"cl-poc\"><span class=\"cl-poc-k\">Today only</span><h3>The Complete Bundle</h3>\n<div class=\"cl-poc-pr\"><s>$297</s> <b>$97</b></div><ul><li>Full course (42 lessons)</li><li>Templates pack</li><li>Private community</li><li>Bonus: 1:1 audit call</li></ul>\n<a href=\"#\">Get Instant Access</a><small>🔒 Secure checkout &middot; 30-day money-back guarantee</small></div>",
-        "css": ".cl-poc{width:340px;max-width:100%;padding:30px;border-radius:20px;background:#22272B;border:2px dashed #B9F36B;color:#F5F5F0;text-align:center}\n.cl-poc-k{display:inline-block;background:#FF7777;color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}\n.cl-poc h3{margin:14px 0 6px;font-size:22px}\n.cl-poc-pr s{color:#92999F;font-size:22px}.cl-poc-pr b{font-size:48px;color:#B9F36B}\n.cl-poc ul{text-align:left;list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:8px}\n.cl-poc li::before{content:\"✔\";color:#B9F36B;margin-right:10px}\n.cl-poc a{display:block;padding:16px;border-radius:12px;background:#B9F36B;color:#151719;font-weight:800;text-decoration:none;font-size:17px;margin-bottom:12px}\n.cl-poc small{color:#92999F;font-size:12px}\n@media(max-width:480px){.cl-poc{max-width:100%}.cl-poc,.cl-poc *{box-sizing:border-box}}\n/* a11y: contrast and focus */.cl-poc .cl-poc-k{color:#ffffff}",
+        "css": ".cl-poc{width:340px;max-width:100%;padding:30px;border-radius:20px;background:#22272B;border:2px dashed #B9F36B;color:#F5F5F0;text-align:center}\n.cl-poc-k{display:inline-block;background:#FF7777;color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}\n.cl-poc h3{margin:14px 0 6px;font-size:22px}\n.cl-poc-pr s{color:#92999F;font-size:22px}.cl-poc-pr b{font-size:48px;color:#B9F36B}\n.cl-poc ul{text-align:left;list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:8px}\n.cl-poc li::before{content:\"✔\";color:#B9F36B;margin-right:10px}\n.cl-poc a{display:block;padding:16px;border-radius:12px;background:#B9F36B;color:#151719;font-weight:800;text-decoration:none;font-size:17px;margin-bottom:12px}\n.cl-poc small{color:#92999F;font-size:12px}\n@media(max-width:480px){.cl-poc{max-width:100%}.cl-poc,.cl-poc *{box-sizing:border-box}}\n/* a11y: contrast and focus */.cl-poc .cl-poc-k{color:#ffffff}\n/* a11y: contrast and focus */.cl-poc .cl-poc-k{color:#151719}",
         "javascript": ""
       },
       "preview": {
@@ -19305,7 +19305,7 @@
       "selector": ".cl-bell",
       "source": {
         "html": "<div class=\"cl-bell\"><button aria-expanded=\"false\" aria-label=\"Notifications, 3 unread\">🔔<i>3</i></button>\n<div class=\"cl-bell-p\"><h5>Notifications <a href=\"#\">Mark all read</a></h5><ul><li class=\"u\"><b>New sale</b> $97 from Maria<small>2m</small></li><li class=\"u\"><b>New comment</b> on your page<small>1h</small></li><li class=\"u\"><b>Weekly report</b> is ready<small>1d</small></li></ul></div></div>",
-        "css": ".cl-bell{position:relative;color:#F5F5F0;margin-bottom:220px}\n.cl-bell>button{position:relative;width:46px;height:46px;border-radius:12px;border:1px solid #343A3F;background:#22272B;font-size:20px;cursor:pointer}\n.cl-bell>button i{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:999px;background:#FF7777;color:#fff;font:700 11px/20px Inter,sans-serif;font-style:normal}\n.cl-bell-p{position:absolute;top:56px;left:0;width:280px;border-radius:14px;background:#22272B;border:1px solid #343A3F;box-shadow:0 18px 40px rgba(0,0,0,.4);display:none;overflow:hidden}\n.cl-bell>button[aria-expanded=true]+.cl-bell-p{display:block}\n.cl-bell h5{display:flex;justify-content:space-between;margin:0;padding:12px 14px;font-size:14px;border-bottom:1px solid #343A3F}.cl-bell h5 a{color:#B9F36B;font-weight:500;font-size:12px}\n.cl-bell ul{list-style:none;margin:0;padding:0}.cl-bell li{position:relative;padding:12px 14px 12px 28px;font-size:13px;color:#92999F;border-bottom:1px solid #343A3F}\n.cl-bell li b{color:#F5F5F0}.cl-bell li small{float:right}\n.cl-bell li.u::before{content:\"\";position:absolute;left:12px;top:18px;width:7px;height:7px;border-radius:50%;background:#B9F36B}\n/* a11y: contrast and focus */.cl-bell > button{color:#999999}.cl-bell > button > i{color:#ffffff}",
+        "css": ".cl-bell{position:relative;color:#F5F5F0;margin-bottom:220px}\n.cl-bell>button{position:relative;width:46px;height:46px;border-radius:12px;border:1px solid #343A3F;background:#22272B;font-size:20px;cursor:pointer}\n.cl-bell>button i{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:999px;background:#FF7777;color:#fff;font:700 11px/20px Inter,sans-serif;font-style:normal}\n.cl-bell-p{position:absolute;top:56px;left:0;width:280px;border-radius:14px;background:#22272B;border:1px solid #343A3F;box-shadow:0 18px 40px rgba(0,0,0,.4);display:none;overflow:hidden}\n.cl-bell>button[aria-expanded=true]+.cl-bell-p{display:block}\n.cl-bell h5{display:flex;justify-content:space-between;margin:0;padding:12px 14px;font-size:14px;border-bottom:1px solid #343A3F}.cl-bell h5 a{color:#B9F36B;font-weight:500;font-size:12px}\n.cl-bell ul{list-style:none;margin:0;padding:0}.cl-bell li{position:relative;padding:12px 14px 12px 28px;font-size:13px;color:#92999F;border-bottom:1px solid #343A3F}\n.cl-bell li b{color:#F5F5F0}.cl-bell li small{float:right}\n.cl-bell li.u::before{content:\"\";position:absolute;left:12px;top:18px;width:7px;height:7px;border-radius:50%;background:#B9F36B}\n/* a11y: contrast and focus */.cl-bell > button{color:#999999}.cl-bell > button > i{color:#ffffff}\n/* a11y: contrast and focus */.cl-bell > button > i{color:#151719}",
         "javascript": "(function(){document.querySelectorAll('.cl-bell').forEach(function(w){var b=w.querySelector('button');b.onclick=function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')};\nw.querySelector('h5 a').onclick=function(e){e.preventDefault();w.querySelectorAll('li.u').forEach(function(l){l.classList.remove('u')});var i=b.querySelector('i');if(i)i.remove();b.setAttribute('aria-label','Notifications')}});})();"
       },
       "preview": {
@@ -19844,7 +19844,7 @@
       "selector": ".cl-ncb",
       "source": {
         "html": "<button class=\"cl-ncb\" aria-label=\"Cart, 2 items\">🛒<span>2</span></button><button class=\"cl-ncb-add\">Add to cart</button>",
-        "css": ".cl-ncb{position:relative;width:52px;height:52px;border-radius:14px;border:1px solid #343A3F;background:#22272B;font-size:22px;cursor:pointer;margin-right:14px}\n.cl-ncb span{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#FF7777;color:#fff;font:700 12px/22px Inter,sans-serif;border:2px solid #151719}\n.cl-ncb span.pop{animation:cl-ncb .4s}\n@keyframes cl-ncb{40%{transform:scale(1.5)}}\n.cl-ncb-add{padding:12px 18px;border-radius:10px;border:0;background:#B9F36B;color:#151719;font:inherit;font-weight:700;cursor:pointer}\n/* a11y: contrast and focus */.cl-ncb{color:#999999}.cl-ncb > span{color:#ffffff}\n@media (prefers-reduced-motion: reduce){.cl-ncb,.cl-ncb *,.cl-ncb::before,.cl-ncb::after,.cl-ncb *::before,.cl-ncb *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
+        "css": ".cl-ncb{position:relative;width:52px;height:52px;border-radius:14px;border:1px solid #343A3F;background:#22272B;font-size:22px;cursor:pointer;margin-right:14px}\n.cl-ncb span{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#FF7777;color:#fff;font:700 12px/22px Inter,sans-serif;border:2px solid #151719}\n.cl-ncb span.pop{animation:cl-ncb .4s}\n@keyframes cl-ncb{40%{transform:scale(1.5)}}\n.cl-ncb-add{padding:12px 18px;border-radius:10px;border:0;background:#B9F36B;color:#151719;font:inherit;font-weight:700;cursor:pointer}\n/* a11y: contrast and focus */.cl-ncb{color:#999999}.cl-ncb > span{color:#ffffff}\n/* a11y: contrast and focus */.cl-ncb > span{color:#151719}\n@media (prefers-reduced-motion: reduce){.cl-ncb,.cl-ncb *,.cl-ncb::before,.cl-ncb::after,.cl-ncb *::before,.cl-ncb *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){var b=document.querySelector('.cl-ncb'),s=b&&b.querySelector('span'),a=document.querySelector('.cl-ncb-add');if(!a)return;a.onclick=function(){var n=+s.textContent+1;s.textContent=n;b.setAttribute('aria-label','Cart, '+n+' items');s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}})();"
       },
       "preview": {
@@ -25933,9 +25933,9 @@
       "dependencies": [],
       "selector": ".cl-sdr",
       "source": {
-        "html": "<button class=\"cl-sdr-open\">Open cart</button><div class=\"cl-sdr\" aria-hidden=\"true\"><div class=\"bk\"></div><aside role=\"dialog\" aria-modal=\"true\" aria-label=\"Your cart\"><header><h4>Your cart</h4><button class=\"x\" aria-label=\"Close\">×</button></header><p>2 items &middot; $96</p><a href=\"#\">Checkout</a></aside></div>",
+        "html": "<button class=\"cl-sdr-open\">Open cart</button><div class=\"cl-sdr\" aria-hidden=\"true\" inert><div class=\"bk\"></div><aside role=\"dialog\" aria-modal=\"true\" aria-label=\"Your cart\"><header><h4>Your cart</h4><button class=\"x\" aria-label=\"Close\">×</button></header><p>2 items &middot; $96</p><a href=\"#\">Checkout</a></aside></div>",
         "css": ".cl-sdr-open{padding:12px 20px;border-radius:10px;border:0;background:#B9F36B;color:#151719;font:inherit;font-weight:700;cursor:pointer}\n.cl-sdr{position:fixed;inset:0;z-index:9999;pointer-events:none}\n.cl-sdr .bk{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .3s}\n.cl-sdr aside{position:absolute;top:0;right:0;bottom:0;width:320px;max-width:88vw;padding:22px;background:#22272B;border-left:1px solid #343A3F;color:#F5F5F0;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}\n.cl-sdr.on{pointer-events:auto}.cl-sdr.on .bk{opacity:1}.cl-sdr.on aside{transform:none}\n.cl-sdr header{display:flex;justify-content:space-between;align-items:center}.cl-sdr h4{margin:0;font-size:18px}\n.cl-sdr .x{border:0;background:none;color:#92999F;font-size:26px;cursor:pointer}\n.cl-sdr p{color:#92999F}.cl-sdr a{display:block;text-align:center;padding:13px;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;text-decoration:none}\n@media (prefers-reduced-motion:reduce){.cl-sdr,.cl-sdr *,.cl-sdr::before,.cl-sdr::after,.cl-sdr *::before,.cl-sdr *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}",
-        "javascript": "(function(){var d=document.querySelector('.cl-sdr'),o=document.querySelector('.cl-sdr-open');if(!d)return;function set(v){d.classList.toggle('on',v);d.setAttribute('aria-hidden',!v);if(v)d.querySelector('.x').focus();else o.focus()}\no.onclick=function(){set(true)};d.querySelector('.x').onclick=function(){set(false)};d.querySelector('.bk').onclick=function(){set(false)};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))set(false)})})();"
+        "javascript": "(function(){var d=document.querySelector('.cl-sdr'),o=document.querySelector('.cl-sdr-open');if(!d)return;function set(v){d.classList.toggle('on',v);d.setAttribute('aria-hidden',!v);if(v)d.removeAttribute('inert');else d.setAttribute('inert','');if(v)d.querySelector('.x').focus();else o.focus()}\no.onclick=function(){set(true)};d.querySelector('.x').onclick=function(){set(false)};d.querySelector('.bk').onclick=function(){set(false)};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))set(false)})})();"
       },
       "preview": {
         "layout": "center",
@@ -33523,7 +33523,7 @@
       "selector": ".clc-var",
       "source": {
         "html": "<form class=\"clc-var\" data-var>\n  <fieldset><legend>Colour: <b data-out=\"c\">Olive</b></legend>\n    <label style=\"--c:#6B7B4B\"><input type=\"radio\" name=\"clc-c\" value=\"Olive\" checked><span class=\"clc-sr\">Olive</span></label>\n    <label style=\"--c:#2B3136\"><input type=\"radio\" name=\"clc-c\" value=\"Charcoal\"><span class=\"clc-sr\">Charcoal</span></label>\n    <label style=\"--c:#C9B48A\"><input type=\"radio\" name=\"clc-c\" value=\"Sand\"><span class=\"clc-sr\">Sand</span></label>\n    <label style=\"--c:#A78BFA\"><input type=\"radio\" name=\"clc-c\" value=\"Lilac\"><span class=\"clc-sr\">Lilac</span></label>\n  </fieldset>\n  <fieldset class=\"sz\"><legend>Size: <b data-out=\"s\">M</b> <a href=\"#\">Size guide</a></legend>\n    <label><input type=\"radio\" name=\"clc-s\" value=\"XS\" disabled><span>XS</span></label>\n    <label><input type=\"radio\" name=\"clc-s\" value=\"S\"><span>S</span></label>\n    <label><input type=\"radio\" name=\"clc-s\" value=\"M\" checked><span>M</span></label>\n    <label><input type=\"radio\" name=\"clc-s\" value=\"L\"><span>L</span></label>\n    <label><input type=\"radio\" name=\"clc-s\" value=\"XL\"><span>XL</span></label>\n  </fieldset>\n</form>",
-        "css": ".clc-var{box-sizing:border-box;width:min(380px,100%);color:#C9CDD1;font-family:Inter,system-ui,sans-serif}\n.clc-var fieldset{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:0;border:0}\n.clc-var legend{width:100%;margin-bottom:10px;font-size:14px}.clc-var legend b{color:#F5F5F0}\n.clc-var legend a{float:right;color:#B9F36B;font-size:13px}\n.clc-var label{position:relative;cursor:pointer}\n.clc-var input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}\n.clc-var fieldset:not(.sz) label{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #151719,0 0 0 3px #343A3F;transition:box-shadow .2s}\n.clc-var fieldset:not(.sz) label:has(:checked){box-shadow:0 0 0 2px #151719,0 0 0 4px #B9F36B}\n.clc-var .sz span{display:grid;place-items:center;min-width:48px;height:42px;padding:0 10px;border-radius:10px;border:1px solid #343A3F;background:#22272B;color:#F5F5F0;font-weight:600;font-size:14px;transition:border-color .2s,background .2s}\n.clc-var .sz input:checked+span{border-color:#B9F36B;background:rgba(185,243,107,.12);color:#B9F36B}\n.clc-var .sz input:disabled+span{color:#5A6168;text-decoration:line-through;cursor:not-allowed}\n.clc-var label:has(:focus-visible){outline:2px solid #B9F36B;outline-offset:3px;border-radius:12px}\n.clc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}\n@media (prefers-reduced-motion:reduce){.clc-var,.clc-var *,.clc-var::before,.clc-var::after,.clc-var *::before,.clc-var *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}\n/* a11y: contrast and focus */.clc-var .clc-sr{color:#ffffff}.clc-var .sz > label:nth-of-type(1) > span{color:#8c9095}",
+        "css": ".clc-var{box-sizing:border-box;width:min(380px,100%);color:#C9CDD1;font-family:Inter,system-ui,sans-serif}\n.clc-var fieldset{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:0;border:0}\n.clc-var legend{width:100%;margin-bottom:10px;font-size:14px}.clc-var legend b{color:#F5F5F0}\n.clc-var legend a{float:right;color:#B9F36B;font-size:13px}\n.clc-var label{position:relative;cursor:pointer}\n.clc-var input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}\n.clc-var fieldset:not(.sz) label{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #151719,0 0 0 3px #343A3F;transition:box-shadow .2s}\n.clc-var fieldset:not(.sz) label:has(:checked){box-shadow:0 0 0 2px #151719,0 0 0 4px #B9F36B}\n.clc-var .sz span{display:grid;place-items:center;min-width:48px;height:42px;padding:0 10px;border-radius:10px;border:1px solid #343A3F;background:#22272B;color:#F5F5F0;font-weight:600;font-size:14px;transition:border-color .2s,background .2s}\n.clc-var .sz input:checked+span{border-color:#B9F36B;background:rgba(185,243,107,.12);color:#B9F36B}\n.clc-var .sz input:disabled+span{color:#5A6168;text-decoration:line-through;cursor:not-allowed}\n.clc-var label:has(:focus-visible){outline:2px solid #B9F36B;outline-offset:3px;border-radius:12px}\n.clc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}\n@media (prefers-reduced-motion:reduce){.clc-var,.clc-var *,.clc-var::before,.clc-var::after,.clc-var *::before,.clc-var *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}\n/* a11y: contrast and focus */.clc-var .clc-sr{color:#ffffff}.clc-var .sz > label:nth-of-type(1) > span{color:#8c9095}\n/* a11y: contrast and focus */.clc-var .clc-sr{color:#151719}",
         "javascript": "(function(){\nvar f=document.querySelector('[data-var]');if(!f)return;\nf.addEventListener('change',function(e){var o=f.querySelector('[data-out=\"'+(e.target.name==='clc-c'?'c':'s')+'\"]');if(o)o.textContent=e.target.value;});\n})();"
       },
       "preview": {
@@ -45388,7 +45388,7 @@
       "dependencies": [],
       "selector": ".clg-cpc",
       "source": {
-        "html": "<section class=\"clg-cpc\" data-cpc aria-labelledby=\"clg-cpc-h\">\n  <h3 id=\"clg-cpc-h\">Privacy preferences</h3>\n  <p>Choose which cookies we can use. You can change this any time from the footer.</p>\n  <div class=\"cat\"><div><b>Strictly necessary</b><small>Needed for login, security and your cart. Always on.</small></div><input type=\"checkbox\" role=\"switch\" checked disabled aria-label=\"Strictly necessary cookies (always on)\"></div>\n  <div class=\"cat\"><div><b>Analytics</b><small>Helps us understand which pages are useful.</small></div><input type=\"checkbox\" role=\"switch\" data-k=\"analytics\" aria-label=\"Analytics cookies\"></div>\n  <div class=\"cat\"><div><b>Marketing</b><small>Lets us show you relevant ads on other sites.</small></div><input type=\"checkbox\" role=\"switch\" data-k=\"marketing\" aria-label=\"Marketing cookies\"></div>\n  <div class=\"cat\"><div><b>Personalisation</b><small>Remembers your preferences like language.</small></div><input type=\"checkbox\" role=\"switch\" data-k=\"prefs\" aria-label=\"Personalisation cookies\"></div>\n  <div class=\"btns\"><button type=\"button\" data-a=\"reject\">Reject all</button><button type=\"button\" data-a=\"save\">Save choices</button><button type=\"button\" data-a=\"all\" class=\"p\">Accept all</button></div>\n  <p class=\"st\" role=\"status\"></p>\n</section>",
+        "html": "<section class=\"clg-cpc\" data-cpc aria-labelledby=\"clg-cpc-h\">\n  <h3 id=\"clg-cpc-h\">Privacy preferences</h3>\n  <p>Choose which cookies we can use. You can change this any time from the footer.</p>\n  <div class=\"cat\"><div><b>Strictly necessary</b><small>Needed for login, security and your cart. Always on.</small></div><input type=\"checkbox\" checked disabled aria-label=\"Strictly necessary cookies (always on)\"></div>\n  <div class=\"cat\"><div><b>Analytics</b><small>Helps us understand which pages are useful.</small></div><input type=\"checkbox\" role=\"switch\" data-k=\"analytics\" aria-label=\"Analytics cookies\"></div>\n  <div class=\"cat\"><div><b>Marketing</b><small>Lets us show you relevant ads on other sites.</small></div><input type=\"checkbox\" role=\"switch\" data-k=\"marketing\" aria-label=\"Marketing cookies\"></div>\n  <div class=\"cat\"><div><b>Personalisation</b><small>Remembers your preferences like language.</small></div><input type=\"checkbox\" role=\"switch\" data-k=\"prefs\" aria-label=\"Personalisation cookies\"></div>\n  <div class=\"btns\"><button type=\"button\" data-a=\"reject\">Reject all</button><button type=\"button\" data-a=\"save\">Save choices</button><button type=\"button\" data-a=\"all\" class=\"p\">Accept all</button></div>\n  <p class=\"st\" role=\"status\"></p>\n</section>",
         "css": ".clg-cpc{box-sizing:border-box;width:min(460px,100%);padding:22px;border-radius:20px;background:#22272B;border:1px solid #343A3F;font:14px Inter,system-ui,sans-serif;color:#F5F5F0}\n.clg-cpc h3{margin:0 0 4px;font:700 20px \"Space Grotesk\",sans-serif}.clg-cpc>p{margin:0 0 14px;color:#92999F}\n.clg-cpc .cat{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid #343A3F}\n.clg-cpc small{display:block;color:#92999F;font-size:12px;margin-top:2px}\n.clg-cpc input{appearance:none;flex:none;width:44px;height:24px;border-radius:999px;background:#343A3F;position:relative;cursor:pointer;transition:background .2s}\n.clg-cpc input::after{content:\"\";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#F5F5F0;transition:transform .2s}\n.clg-cpc input:checked{background:#B9F36B}.clg-cpc input:checked::after{transform:translateX(20px);background:#151719}\n.clg-cpc input:disabled{opacity:.55;cursor:not-allowed}\n.clg-cpc .btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}\n.clg-cpc .btns button{padding:11px 6px;border-radius:10px;border:1px solid #343A3F;background:none;color:#F5F5F0;font:700 13px Inter,sans-serif;cursor:pointer}\n.clg-cpc .btns .p{background:#B9F36B;border-color:#B9F36B;color:#151719}\n.clg-cpc .st{margin:10px 0 0;color:#B9F36B;font-size:13px;min-height:1em}\n.clg-cpc :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}\n@media (max-width:420px){.clg-cpc .btns{grid-template-columns:1fr}}\n@media (prefers-reduced-motion:reduce){.clg-cpc,.clg-cpc *,.clg-cpc::before,.clg-cpc::after,.clg-cpc *::before,.clg-cpc *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}",
         "javascript": "(function(){\nvar w=document.querySelector('[data-cpc]');if(!w)return;var KEY='clg-consent',boxes=w.querySelectorAll('[data-k]');\ntry{var s=JSON.parse(localStorage.getItem(KEY)||'{}');boxes.forEach(function(b){b.checked=!!s[b.dataset.k]});}catch(e){}\nw.querySelectorAll('[data-a]').forEach(function(btn){btn.addEventListener('click',function(){var a=btn.dataset.a,out={necessary:true};\nboxes.forEach(function(b){if(a==='all')b.checked=true;if(a==='reject')b.checked=false;out[b.dataset.k]=b.checked;});\ntry{localStorage.setItem(KEY,JSON.stringify(out));}catch(e){}\n/* Fire your tags here based on out.analytics / out.marketing / out.prefs */\nw.querySelector('.st').textContent='✓ Preferences saved: '+Object.keys(out).filter(function(k){return out[k]}).join(', ');});});\n})();"
       },
@@ -48063,7 +48063,7 @@
       "dependencies": [],
       "selector": ".clh-bio",
       "source": {
-        "html": "<section class=\"clh-bio\" data-bio>\n  <ul>\n    <li><button type=\"button\" data-n=\"Leo Kim\" data-r=\"Co-founder · Engineering\" data-b=\"Leo writes the code that makes Codely fast and framework-free. Before Codely he built payment systems at a fintech startup.\" data-f=\"Has a 400-day Duolingo streak in Korean.\" style=\"--c:#A78BFA\"><span>LK</span><b>Leo Kim</b><small>Engineering</small></button></li>\n    <li><button type=\"button\" data-n=\"Ana Ortiz\" data-r=\"Product Designer\" data-b=\"Ana designs most of the components you copy every day and obsesses over focus states and spacing.\" data-f=\"Bakes sourdough every Sunday.\" style=\"--c:#F5C76B\"><span>AO</span><b>Ana Ortiz</b><small>Design</small></button></li>\n    <li><button type=\"button\" data-n=\"Jordan Reyes\" data-r=\"Customer Success\" data-b=\"Jordan answers your emails, runs onboarding calls and turns your feedback into our roadmap.\" data-f=\"Ran a marathon in every continent except Antarctica (so far).\" style=\"--c:#5EE7F5\"><span>JR</span><b>Jordan Reyes</b><small>Support</small></button></li>\n  </ul>\n  <dialog aria-labelledby=\"clh-bio-n\"><button type=\"button\" class=\"x\" aria-label=\"Close\">×</button><span class=\"av\" aria-hidden=\"true\"></span><h3 id=\"clh-bio-n\"></h3><p class=\"r\"></p><p class=\"b\"></p><p class=\"f\"></p><a href=\"#\">Connect on LinkedIn →</a></dialog>\n</section>",
+        "html": "<section class=\"clh-bio\" data-bio>\n  <ul>\n    <li><button type=\"button\" data-n=\"Leo Kim\" data-r=\"Co-founder · Engineering\" data-b=\"Leo writes the code that makes Codely fast and framework-free. Before Codely he built payment systems at a fintech startup.\" data-f=\"Has a 400-day Duolingo streak in Korean.\" style=\"--c:#A78BFA\"><span>LK</span><b>Leo Kim</b><small>Engineering</small></button></li>\n    <li><button type=\"button\" data-n=\"Ana Ortiz\" data-r=\"Product Designer\" data-b=\"Ana designs most of the components you copy every day and obsesses over focus states and spacing.\" data-f=\"Bakes sourdough every Sunday.\" style=\"--c:#F5C76B\"><span>AO</span><b>Ana Ortiz</b><small>Design</small></button></li>\n    <li><button type=\"button\" data-n=\"Jordan Reyes\" data-r=\"Customer Success\" data-b=\"Jordan answers your emails, runs onboarding calls and turns your feedback into our roadmap.\" data-f=\"Ran a marathon in every continent except Antarctica (so far).\" style=\"--c:#5EE7F5\"><span>JR</span><b>Jordan Reyes</b><small>Support</small></button></li>\n  </ul>\n  <dialog aria-labelledby=\"clh-bio-n\"><button type=\"button\" class=\"x\" aria-label=\"Close\">×</button><span class=\"av\" aria-hidden=\"true\"></span><h3 id=\"clh-bio-n\">Team member</h3><p class=\"r\"></p><p class=\"b\"></p><p class=\"f\"></p><a href=\"#\">Connect on LinkedIn →</a></dialog>\n</section>",
         "css": ".clh-bio{font:15px Inter,system-ui,sans-serif;color:#F5F5F0}\n.clh-bio ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,150px);gap:14px}\n.clh-bio li button{display:grid;justify-items:center;gap:4px;width:100%;padding:18px 10px;border-radius:18px;border:1px solid #343A3F;background:#22272B;color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}\n.clh-bio li button:hover{border-color:var(--c);transform:translateY(-3px)}\n.clh-bio li span{display:grid;place-items:center;width:64px;height:64px;margin-bottom:6px;border-radius:50%;background:var(--c);color:#151719;font-weight:800}\n.clh-bio small{color:#92999F;font-size:12px}\n.clh-bio dialog{width:min(420px,90vw);padding:28px;border-radius:22px;border:1px solid #343A3F;background:#22272B;color:#F5F5F0;text-align:center}\n.clh-bio dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}\n.clh-bio .x{position:absolute;top:12px;right:12px;width:32px;height:32px;border:0;border-radius:8px;background:#2B3136;color:#F5F5F0;font-size:18px;cursor:pointer}\n.clh-bio .av{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 10px;border-radius:50%;color:#151719;font:800 24px \"Space Grotesk\",sans-serif}\n.clh-bio h3{margin:0;font:700 22px \"Space Grotesk\",sans-serif}.clh-bio .r{margin:2px 0 14px;color:#B9F36B}.clh-bio .b{margin:0 0 12px;color:#C9CED2;line-height:1.6}\n.clh-bio .f{margin:0 0 16px;padding:10px;border-radius:10px;background:#151719;color:#92999F;font-size:14px}.clh-bio .f::before{content:\"Fun fact: \";color:#F5F5F0;font-weight:700}\n.clh-bio dialog a{color:#B9F36B;font-weight:700}\n.clh-bio :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}\n@media (max-width:520px){.clh-bio ul{grid-template-columns:1fr 1fr}}\n@media (prefers-reduced-motion:reduce){.clh-bio li button{transition:none}}",
         "javascript": "(function(){\nvar w=document.querySelector('[data-bio]');if(!w)return;var d=w.querySelector('dialog'),last=null;\nw.querySelectorAll('li button').forEach(function(b){b.addEventListener('click',function(){last=b;var s=b.dataset,av=d.querySelector('.av');av.textContent=b.querySelector('span').textContent;av.style.background=b.style.getPropertyValue('--c');\nd.querySelector('h3').textContent=s.n;d.querySelector('.r').textContent=s.r;d.querySelector('.b').textContent=s.b;d.querySelector('.f').textContent=s.f;d.showModal();});});\nd.querySelector('.x').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){if(last)last.focus()});\n})();"
       },
@@ -48618,7 +48618,7 @@
       "dependencies": [],
       "selector": ".clh-faqgrid",
       "source": {
-        "html": "<section class=\"clh-faqgrid\" data-faqgrid>\n  <h2>Got questions?</h2>\n  <div class=\"grid\">\n    <button type=\"button\" data-a=\"Every plan includes all components, the Brand Kit, and lifetime updates. Team plans add shared workspaces and roles.\"><i aria-hidden=\"true\">📦</i><b>What's included?</b></button>\n    <button type=\"button\" data-a=\"We support WordPress, Webflow, Shopify, Wix, Squarespace, Systeme.io, HighLevel, ClickFunnels, Kartra and any site that accepts custom HTML.\"><i aria-hidden=\"true\">🧩</i><b>Which builders work?</b></button>\n    <button type=\"button\" data-a=\"Yes. Use components on unlimited personal and client projects. You just can't resell the library itself.\"><i aria-hidden=\"true\">📜</i><b>What's the license?</b></button>\n    <button type=\"button\" data-a=\"Email support replies within one business day. Team plans get a shared Slack channel.\"><i aria-hidden=\"true\">💬</i><b>How does support work?</b></button>\n  </div>\n  <dialog aria-labelledby=\"clh-fg-h\"><h3 id=\"clh-fg-h\"></h3><p></p><button type=\"button\">Close</button></dialog>\n</section>",
+        "html": "<section class=\"clh-faqgrid\" data-faqgrid>\n  <h2>Got questions?</h2>\n  <div class=\"grid\">\n    <button type=\"button\" data-a=\"Every plan includes all components, the Brand Kit, and lifetime updates. Team plans add shared workspaces and roles.\"><i aria-hidden=\"true\">📦</i><b>What's included?</b></button>\n    <button type=\"button\" data-a=\"We support WordPress, Webflow, Shopify, Wix, Squarespace, Systeme.io, HighLevel, ClickFunnels, Kartra and any site that accepts custom HTML.\"><i aria-hidden=\"true\">🧩</i><b>Which builders work?</b></button>\n    <button type=\"button\" data-a=\"Yes. Use components on unlimited personal and client projects. You just can't resell the library itself.\"><i aria-hidden=\"true\">📜</i><b>What's the license?</b></button>\n    <button type=\"button\" data-a=\"Email support replies within one business day. Team plans get a shared Slack channel.\"><i aria-hidden=\"true\">💬</i><b>How does support work?</b></button>\n  </div>\n  <dialog aria-labelledby=\"clh-fg-h\"><h3 id=\"clh-fg-h\">Answer</h3><p></p><button type=\"button\">Close</button></dialog>\n</section>",
         "css": ".clh-faqgrid{max-width:900px;margin:0 auto;padding:40px 20px;font:15px Inter,system-ui,sans-serif;color:#F5F5F0}\n.clh-faqgrid h2{margin:0 0 20px;text-align:center;font:700 30px \"Space Grotesk\",sans-serif}\n.clh-faqgrid .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}\n.clh-faqgrid .grid button{display:grid;justify-items:start;gap:10px;padding:22px;border-radius:18px;border:1px solid #343A3F;background:#22272B;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}\n.clh-faqgrid .grid button:hover{border-color:#B9F36B;transform:translateY(-3px)}\n.clh-faqgrid i{font-style:normal;font-size:28px}.clh-faqgrid b{font:700 17px \"Space Grotesk\",sans-serif}\n.clh-faqgrid dialog{width:min(440px,90vw);padding:26px;border-radius:20px;border:1px solid #343A3F;background:#22272B;color:#F5F5F0}\n.clh-faqgrid dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}\n.clh-faqgrid dialog h3{margin:0 0 10px;font:700 22px \"Space Grotesk\",sans-serif}.clh-faqgrid dialog p{margin:0 0 18px;color:#C9CED2;line-height:1.6}\n.clh-faqgrid dialog button{padding:10px 18px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font:700 14px Inter,sans-serif;cursor:pointer}\n.clh-faqgrid :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}\n@media (prefers-reduced-motion:reduce){.clh-faqgrid .grid button{transition:none}}",
         "javascript": "(function(){\nvar w=document.querySelector('[data-faqgrid]');if(!w)return;var d=w.querySelector('dialog'),last=null;\nw.querySelectorAll('.grid button').forEach(function(b){b.addEventListener('click',function(){last=b;d.querySelector('h3').textContent=b.querySelector('b').textContent;d.querySelector('p').textContent=b.dataset.a;d.showModal();});});\nd.querySelector('button').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){if(last)last.focus()});\n})();"
       },
@@ -56549,7 +56549,7 @@
       "selector": ".clj-mile",
       "source": {
         "html": "<div class=\"clj-mile\">\n  <p>You've earned <b>1,350</b> points</p>\n  <div class=\"trk\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"3000\" aria-valuenow=\"1350\" aria-label=\"Reward points\"><i style=\"width:45%\"></i>\n    <span class=\"m on\" style=\"left:16.6%\"><em>500</em><small>Sticker pack</small></span>\n    <span class=\"m on\" style=\"left:33.3%\"><em>1k</em><small>Free month</small></span>\n    <span class=\"m\" style=\"left:66.6%\"><em>2k</em><small>T-shirt</small></span>\n    <span class=\"m\" style=\"left:100%\"><em>3k</em><small>Lifetime</small></span>\n  </div>\n</div>",
-        "css": ".clj-mile{width:min(560px,100%);box-sizing:border-box;padding:20px 30px 50px;font:14px Inter,system-ui,sans-serif;color:#92999F}\n.clj-mile p{margin:0 0 30px}.clj-mile b{color:#B9F36B}\n.clj-mile .trk{position:relative;height:8px;border-radius:8px;background:#343A3F}\n.clj-mile .trk>i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#A78BFA,#B9F36B)}\n.clj-mile .m{position:absolute;top:50%;display:grid;place-items:center;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#22272B;border:2px solid #343A3F;box-sizing:border-box}\n.clj-mile .m.on{background:#B9F36B;border-color:#B9F36B}\n.clj-mile em{font:700 10px Inter,sans-serif;font-style:normal;color:#F5F5F0}.clj-mile .m.on em{color:#151719}\n.clj-mile small{position:absolute;top:34px;white-space:nowrap;font-size:12px}.clj-mile .m.on small{color:#F5F5F0}\n/* a11y: contrast and focus */.clj-mile .m > small{color:#626260}",
+        "css": ".clj-mile{width:min(560px,100%);box-sizing:border-box;padding:20px 30px 50px;font:14px Inter,system-ui,sans-serif;color:#92999F}\n.clj-mile p{margin:0 0 30px}.clj-mile b{color:#B9F36B}\n.clj-mile .trk{position:relative;height:8px;border-radius:8px;background:#343A3F}\n.clj-mile .trk>i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#A78BFA,#B9F36B)}\n.clj-mile .m{position:absolute;top:50%;display:grid;place-items:center;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#22272B;border:2px solid #343A3F;box-sizing:border-box}\n.clj-mile .m.on{background:#B9F36B;border-color:#B9F36B}\n.clj-mile em{font:700 10px Inter,sans-serif;font-style:normal;color:#F5F5F0}.clj-mile .m.on em{color:#151719}\n.clj-mile small{position:absolute;top:34px;white-space:nowrap;font-size:12px}.clj-mile .m.on small{color:#F5F5F0}",
         "javascript": ""
       },
       "preview": {
@@ -86160,7 +86160,7 @@
       "selector": ".cl-steps",
       "source": {
         "html": "<div class=\"cl-steps\"><div class=\"cl-step done\"><span>1</span><label>Details</label></div><div class=\"cl-step active\"><span>2</span><label>Payment</label></div><div class=\"cl-step\"><span>3</span><label>Confirm</label></div></div>",
-        "css": ".cl-steps{display:flex;gap:0;counter-reset:step}\n.cl-step{flex:1;text-align:center;position:relative;padding-top:32px}\n.cl-step::before{content:\"\";position:absolute;top:14px;left:0;right:0;height:2px;background:#343A3F}\n.cl-step:first-child::before{left:50%}.cl-step:last-child::before{right:50%}\n.cl-step span{position:relative;z-index:1;display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:#343A3F;color:#899198;font:600 12px/1 var(--font-ui,Inter,sans-serif)}\n.cl-step.done span{background:#B9F36B;color:#151719}\n.cl-step.active span{background:#A78BFA;color:#F5F5F0}\n.cl-step.done::before,.cl-step.active::before{background:#B9F36B}\n.cl-step label{display:block;margin-top:6px;font:500 12px/1 var(--font-ui,Inter,sans-serif);color:#899198}\n.cl-step.active label{color:#F5F5F0}\n/* a11y: contrast and focus */.cl-steps .cl-step > span{color:#ffffff}",
+        "css": ".cl-steps{display:flex;gap:0;counter-reset:step}\n.cl-step{flex:1;text-align:center;position:relative;padding-top:32px}\n.cl-step::before{content:\"\";position:absolute;top:14px;left:0;right:0;height:2px;background:#343A3F}\n.cl-step:first-child::before{left:50%}.cl-step:last-child::before{right:50%}\n.cl-step span{position:relative;z-index:1;display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:#343A3F;color:#899198;font:600 12px/1 var(--font-ui,Inter,sans-serif)}\n.cl-step.done span{background:#B9F36B;color:#151719}\n.cl-step.active span{background:#A78BFA;color:#151719}\n.cl-step.done::before,.cl-step.active::before{background:#B9F36B}\n.cl-step label{display:block;margin-top:6px;font:500 12px/1 var(--font-ui,Inter,sans-serif);color:#899198}\n.cl-step.active label{color:#F5F5F0}",
         "javascript": ""
       },
       "preview": {
@@ -90560,81 +90560,6 @@
       }
     },
     {
-      "id": "text-centered-section-divider",
-      "slug": "text-centered-section-divider",
-      "name": "Text-Centered Section Divider",
-      "description": "A divider with a centered label text, useful for separating form or content sections.",
-      "category": "dividers",
-      "categoryName": "Dividers",
-      "subcategory": null,
-      "family": "dividers",
-      "designStyles": [
-        "unclassified"
-      ],
-      "tags": [
-        "dividers",
-        "easy",
-        "contained"
-      ],
-      "complexity": "Easy",
-      "frameworks": [
-        "html",
-        "css"
-      ],
-      "dependencies": [],
-      "selector": ".cl-ldiv",
-      "source": {
-        "html": "<div class=\"cl-ldiv\"><span>or continue with</span></div>",
-        "css": ".cl-ldiv{display:flex;align-items:center;gap:12px;margin:24px 0}\n.cl-ldiv::before,.cl-ldiv::after{content:\"\";flex:1;height:1px;background:rgba(245,245,240,.1)}\n.cl-ldiv span{font:13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.35);white-space:nowrap}",
-        "javascript": ""
-      },
-      "preview": {
-        "layout": "center",
-        "sandbox": "allow-scripts"
-      },
-      "customization": {
-        "accentColor": false,
-        "schemaStatus": "not-defined"
-      },
-      "animation": {
-        "present": false,
-        "reducedMotionReviewed": false
-      },
-      "responsive": {
-        "mediaQueriesPresent": false,
-        "status": "needs-review"
-      },
-      "darkMode": {
-        "status": "unspecified"
-      },
-      "accessibility": {
-        "status": "needs-review",
-        "categoryGuidance": "Decorative, use role=separator or aria-hidden."
-      },
-      "quality": {
-        "responsiveReviewed": false,
-        "accessibilityReviewed": false,
-        "reducedMotionReviewed": false,
-        "visualReviewed": false,
-        "duplicateReviewed": false
-      },
-      "installation": {
-        "standalone": true,
-        "notes": [
-          "Paste the HTML and CSS into the target page."
-        ]
-      },
-      "relatedComponents": [],
-      "relatedPrompts": [],
-      "version": "1.0.0",
-      "status": "legacy-import",
-      "provenance": {
-        "sourceFile": "recipes-38.js",
-        "sourceIndex": 32,
-        "licenseStatus": "review-required"
-      }
-    },
-    {
       "id": "welcome-hero-banner",
       "slug": "welcome-hero-banner",
       "name": "Welcome Hero Banner",
@@ -90705,7 +90630,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-38.js",
-        "sourceIndex": 33,
+        "sourceIndex": 32,
         "licenseStatus": "review-required"
       }
     },
@@ -90780,7 +90705,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-38.js",
-        "sourceIndex": 34,
+        "sourceIndex": 33,
         "licenseStatus": "review-required"
       }
     },
@@ -90855,7 +90780,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-38.js",
-        "sourceIndex": 35,
+        "sourceIndex": 34,
         "licenseStatus": "review-required"
       }
     },
@@ -90930,7 +90855,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-38.js",
-        "sourceIndex": 36,
+        "sourceIndex": 35,
         "licenseStatus": "review-required"
       }
     },
@@ -91005,7 +90930,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-38.js",
-        "sourceIndex": 37,
+        "sourceIndex": 36,
         "licenseStatus": "review-required"
       }
     },
@@ -91080,7 +91005,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-38.js",
-        "sourceIndex": 38,
+        "sourceIndex": 37,
         "licenseStatus": "review-required"
       }
     },
@@ -91157,7 +91082,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-38.js",
-        "sourceIndex": 39,
+        "sourceIndex": 38,
         "licenseStatus": "review-required"
       }
     },
@@ -99332,7 +99257,7 @@
       "selector": null,
       "source": {
         "html": "<div class=\"cl-thread\"><div class=\"cl-thread-head\"><div class=\"cl-thread-avatar\">JD</div><div><strong class=\"cl-thread-author\">JaneDoe42</strong><span class=\"cl-thread-time\">2 hours ago</span></div></div><h3 class=\"cl-thread-title\">Best practices for accessible modals in 2027?</h3><p class=\"cl-thread-excerpt\">Looking for advice on managing focus traps and screen reader announcements in complex modal workflows. Any recommended patterns?</p><div class=\"cl-thread-meta\"><span>💬 12 replies</span><span>👁 234 views</span><span class=\"cl-thread-tag\">Accessibility</span></div></div>",
-        "css": ".cl-thread{background:#1e2024;border-radius:14px;padding:24px;max-width:480px;border:1px solid #2a2d32}.cl-thread-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.cl-thread-avatar{width:36px;height:36px;border-radius:50%;background:#A78BFA;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}.cl-thread-author{color:#f5f5f0;font-size:.9rem}.cl-thread-time{color:#888;font-size:.8rem;margin-left:8px}.cl-thread-title{color:#f5f5f0;margin:0 0 8px;font-size:1.05rem}.cl-thread-excerpt{color:#a0a0a0;margin:0 0 16px;font-size:.85rem;line-height:1.5}.cl-thread-meta{display:flex;gap:16px;font-size:.8rem;color:#888}.cl-thread-tag{background:#2a2d32;padding:2px 10px;border-radius:12px;font-size:.75rem}\n/* a11y: contrast and focus */.cl-thread .cl-thread-avatar{color:#ffffff}.cl-thread .cl-thread-tag{color:#9a9a9a}",
+        "css": ".cl-thread{background:#1e2024;border-radius:14px;padding:24px;max-width:480px;border:1px solid #2a2d32}.cl-thread-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.cl-thread-avatar{width:36px;height:36px;border-radius:50%;background:#A78BFA;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}.cl-thread-author{color:#f5f5f0;font-size:.9rem}.cl-thread-time{color:#888;font-size:.8rem;margin-left:8px}.cl-thread-title{color:#f5f5f0;margin:0 0 8px;font-size:1.05rem}.cl-thread-excerpt{color:#a0a0a0;margin:0 0 16px;font-size:.85rem;line-height:1.5}.cl-thread-meta{display:flex;gap:16px;font-size:.8rem;color:#888}.cl-thread-tag{background:#2a2d32;padding:2px 10px;border-radius:12px;font-size:.75rem}\n/* a11y: contrast and focus */.cl-thread .cl-thread-avatar{color:#ffffff}.cl-thread .cl-thread-tag{color:#9a9a9a}\n/* a11y: contrast and focus */.cl-thread .cl-thread-avatar{color:#151719}",
         "javascript": ""
       },
       "preview": {
@@ -100868,8 +100793,8 @@
       "dependencies": [],
       "selector": null,
       "source": {
-        "html": "<div class=\"cl-avgroup\"><div class=\"cl-avgroup-item\" style=\"background:#B9F36B;color:#151719\">KD</div><div class=\"cl-avgroup-item\" style=\"background:#A78BFA;color:#fff\">AC</div><div class=\"cl-avgroup-item\" style=\"background:#3b82f6;color:#fff\">SR</div><div class=\"cl-avgroup-item\" style=\"background:#f59e0b;color:#151719\">PK</div><div class=\"cl-avgroup-item cl-avgroup-more\">+5</div></div>",
-        "css": ".cl-avgroup{display:flex}.cl-avgroup-item{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;border:2px solid #151719;margin-left:-10px;position:relative}.cl-avgroup-item:first-child{margin-left:0}.cl-avgroup-more{background:#2a2d32;color:#ccc;font-size:.75rem}\n/* a11y: contrast and focus */.cl-avgroup .cl-avgroup-item{color:#ffffff}",
+        "html": "<div class=\"cl-avgroup\"><div class=\"cl-avgroup-item\" style=\"background:#B9F36B;color:#151719\">KD</div><div class=\"cl-avgroup-item\" style=\"background:#A78BFA;color:#151719\">AC</div><div class=\"cl-avgroup-item\" style=\"background:#2563eb;color:#fff\">SR</div><div class=\"cl-avgroup-item\" style=\"background:#f59e0b;color:#151719\">PK</div><div class=\"cl-avgroup-item cl-avgroup-more\">+5</div></div>",
+        "css": ".cl-avgroup{display:flex}.cl-avgroup-item{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;border:2px solid #151719;margin-left:-10px;position:relative}.cl-avgroup-item:first-child{margin-left:0}.cl-avgroup-more{background:#2a2d32;color:#ccc;font-size:.75rem}",
         "javascript": ""
       },
       "preview": {
@@ -106458,7 +106383,7 @@
       "selector": null,
       "source": {
         "html": "<div class=\"cl-skillcloud\"><div class=\"cl-sc-head\"><div class=\"cl-sc-av\">JD</div><div><strong>Jane Doe</strong><span>Full-stack developer</span></div></div><div class=\"cl-sc-tags\"><span class=\"cl-sc-tag cl-sc-expert\">React</span><span class=\"cl-sc-tag cl-sc-expert\">TypeScript</span><span class=\"cl-sc-tag cl-sc-mid\">Node.js</span><span class=\"cl-sc-tag cl-sc-mid\">PostgreSQL</span><span class=\"cl-sc-tag\">Docker</span><span class=\"cl-sc-tag\">AWS</span><span class=\"cl-sc-tag\">GraphQL</span></div></div>",
-        "css": ".cl-skillcloud{background:#1e2024;border-radius:14px;padding:24px;max-width:380px}.cl-sc-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}.cl-sc-av{width:44px;height:44px;border-radius:50%;background:#A78BFA;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}.cl-sc-head strong{color:#f5f5f0;display:block;font-size:.9rem}.cl-sc-head span{color:#888;font-size:.8rem}.cl-sc-tags{display:flex;flex-wrap:wrap;gap:6px}.cl-sc-tag{padding:4px 12px;border-radius:16px;font-size:.8rem;background:#2a2d32;color:#a0a0a0}.cl-sc-expert{background:rgba(185,243,107,.12);color:#B9F36B;border:1px solid rgba(185,243,107,.2)}.cl-sc-mid{background:rgba(167,139,250,.1);color:#A78BFA;border:1px solid rgba(167,139,250,.15)}\n/* a11y: contrast and focus */.cl-skillcloud .cl-sc-av{color:#ffffff}",
+        "css": ".cl-skillcloud{background:#1e2024;border-radius:14px;padding:24px;max-width:380px}.cl-sc-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}.cl-sc-av{width:44px;height:44px;border-radius:50%;background:#A78BFA;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}.cl-sc-head strong{color:#f5f5f0;display:block;font-size:.9rem}.cl-sc-head span{color:#888;font-size:.8rem}.cl-sc-tags{display:flex;flex-wrap:wrap;gap:6px}.cl-sc-tag{padding:4px 12px;border-radius:16px;font-size:.8rem;background:#2a2d32;color:#a0a0a0}.cl-sc-expert{background:rgba(185,243,107,.12);color:#B9F36B;border:1px solid rgba(185,243,107,.2)}.cl-sc-mid{background:rgba(167,139,250,.1);color:#A78BFA;border:1px solid rgba(167,139,250,.15)}\n/* a11y: contrast and focus */.cl-skillcloud .cl-sc-av{color:#ffffff}\n/* a11y: contrast and focus */.cl-skillcloud .cl-sc-av{color:#151719}",
         "javascript": ""
       },
       "preview": {
@@ -107221,8 +107146,8 @@
       "dependencies": [],
       "selector": null,
       "source": {
-        "html": "<div class=\"cl-initials-row\"><div class=\"cl-inav\" style=\"background:#B9F36B;color:#151719\">AB</div><div class=\"cl-inav\" style=\"background:#A78BFA;color:#fff\">CD</div><div class=\"cl-inav\" style=\"background:#3b82f6;color:#fff\">EF</div><div class=\"cl-inav\" style=\"background:#f59e0b;color:#151719\">GH</div><div class=\"cl-inav\" style=\"background:#ef4444;color:#fff\">IJ</div></div>",
-        "css": ".cl-initials-row{display:flex;gap:10px}.cl-inav{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0}\n/* a11y: contrast and focus */.cl-initials-row .cl-inav{color:#ffffff}",
+        "html": "<div class=\"cl-initials-row\"><div class=\"cl-inav\" style=\"background:#B9F36B;color:#151719\">AB</div><div class=\"cl-inav\" style=\"background:#A78BFA;color:#151719\">CD</div><div class=\"cl-inav\" style=\"background:#2563eb;color:#fff\">EF</div><div class=\"cl-inav\" style=\"background:#f59e0b;color:#151719\">GH</div><div class=\"cl-inav\" style=\"background:#dc2626;color:#fff\">IJ</div></div>",
+        "css": ".cl-initials-row{display:flex;gap:10px}.cl-inav{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0}",
         "javascript": ""
       },
       "preview": {
@@ -108670,7 +108595,7 @@
       "selector": null,
       "source": {
         "html": "<div class=\"cl-comingsoon\"><span class=\"cl-cs-badge\">Coming soon</span><h3>Codely Motion Director</h3><p>Plan, preview, and export complex animations without code. Sign up to be notified when it launches.</p><form class=\"cl-cs-form\"><input aria-label=\"Email address\" type=\"email\" placeholder=\"Email address\"><button type=\"submit\">Notify me</button></form></div>",
-        "css": ".cl-comingsoon{background:#1e2024;border-radius:16px;padding:32px;max-width:400px;text-align:center;border:1px solid #2a2d32}.cl-cs-badge{display:inline-block;background:rgba(167,139,250,.12);color:#A78BFA;padding:4px 14px;border-radius:20px;font-size:.75rem;font-weight:600;margin-bottom:16px}.cl-comingsoon h3{color:#f5f5f0;margin:0 0 8px;font-size:1.2rem}.cl-comingsoon p{color:#a0a0a0;margin:0 0 20px;font-size:.9rem;line-height:1.5}.cl-cs-form{display:flex;gap:8px}.cl-cs-form input{flex:1;padding:10px 14px;border:1px solid #333;border-radius:8px;background:#151719;color:#f5f5f0;font-size:.85rem}.cl-cs-form input::placeholder{color:#666}.cl-cs-form button{padding:10px 18px;border:none;border-radius:8px;background:#A78BFA;color:#fff;font-weight:600;cursor:pointer;font-size:.85rem}\n/* a11y: contrast and focus */.cl-comingsoon .cl-cs-form > button{color:#ffffff}",
+        "css": ".cl-comingsoon{background:#1e2024;border-radius:16px;padding:32px;max-width:400px;text-align:center;border:1px solid #2a2d32}.cl-cs-badge{display:inline-block;background:rgba(167,139,250,.12);color:#A78BFA;padding:4px 14px;border-radius:20px;font-size:.75rem;font-weight:600;margin-bottom:16px}.cl-comingsoon h3{color:#f5f5f0;margin:0 0 8px;font-size:1.2rem}.cl-comingsoon p{color:#a0a0a0;margin:0 0 20px;font-size:.9rem;line-height:1.5}.cl-cs-form{display:flex;gap:8px}.cl-cs-form input{flex:1;padding:10px 14px;border:1px solid #333;border-radius:8px;background:#151719;color:#f5f5f0;font-size:.85rem}.cl-cs-form input::placeholder{color:#666}.cl-cs-form button{padding:10px 18px;border:none;border-radius:8px;background:#A78BFA;color:#fff;font-weight:600;cursor:pointer;font-size:.85rem}\n/* a11y: contrast and focus */.cl-comingsoon .cl-cs-form > button{color:#ffffff}\n/* a11y: contrast and focus */.cl-comingsoon .cl-cs-form > button{color:#151719}",
         "javascript": ""
       },
       "preview": {
@@ -111647,83 +111572,6 @@
       }
     },
     {
-      "id": "chat-typing-dots",
-      "slug": "chat-typing-dots",
-      "name": "Chat Typing Dots",
-      "description": "Animated dots showing someone is typing",
-      "category": "chat",
-      "categoryName": "Chat & Messaging",
-      "subcategory": null,
-      "family": "chat",
-      "designStyles": [
-        "unclassified"
-      ],
-      "tags": [
-        "chat",
-        "easy",
-        "contained",
-        "motion",
-        "responsive"
-      ],
-      "complexity": "Easy",
-      "frameworks": [
-        "html",
-        "css"
-      ],
-      "dependencies": [],
-      "selector": null,
-      "source": {
-        "html": "<div class=\"cl-typing\"><div class=\"cl-typing-bubble\"><span class=\"cl-typing-dot\"></span><span class=\"cl-typing-dot\"></span><span class=\"cl-typing-dot\"></span></div><span class=\"cl-typing-label\">Alex is typing</span></div>",
-        "css": ".cl-typing{display:flex;align-items:center;gap:10px;padding:8px}.cl-typing-bubble{display:flex;gap:4px;background:#1e2024;padding:10px 16px;border-radius:16px}.cl-typing-dot{width:7px;height:7px;border-radius:50%;background:#888;animation:cl-typebounce .6s ease-in-out infinite}.cl-typing-dot:nth-child(2){animation-delay:.15s}.cl-typing-dot:nth-child(3){animation-delay:.3s}@keyframes cl-typebounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}.cl-typing-label{color:#888;font-size:.8rem}@media(prefers-reduced-motion:reduce){.cl-typing-dot{animation:none}}",
-        "javascript": ""
-      },
-      "preview": {
-        "layout": "center",
-        "sandbox": "allow-scripts"
-      },
-      "customization": {
-        "accentColor": false,
-        "schemaStatus": "not-defined"
-      },
-      "animation": {
-        "present": true,
-        "reducedMotionReviewed": true
-      },
-      "responsive": {
-        "mediaQueriesPresent": true,
-        "status": "needs-review"
-      },
-      "darkMode": {
-        "status": "unspecified"
-      },
-      "accessibility": {
-        "status": "needs-review",
-        "categoryGuidance": "Put new messages in a role=\"log\" region so screen readers hear them. Label the composer, and make Enter-to-send discoverable."
-      },
-      "quality": {
-        "responsiveReviewed": false,
-        "accessibilityReviewed": false,
-        "reducedMotionReviewed": false,
-        "visualReviewed": false,
-        "duplicateReviewed": false
-      },
-      "installation": {
-        "standalone": true,
-        "notes": [
-          "Paste the HTML and CSS into the target page."
-        ]
-      },
-      "relatedComponents": [],
-      "relatedPrompts": [],
-      "version": "1.0.0",
-      "status": "legacy-import",
-      "provenance": {
-        "sourceFile": "recipes-43.js",
-        "sourceIndex": 21,
-        "licenseStatus": "review-required"
-      }
-    },
-    {
       "id": "connection-lost-alert",
       "slug": "connection-lost-alert",
       "name": "Connection Lost Alert",
@@ -111797,7 +111645,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 22,
+        "sourceIndex": 21,
         "licenseStatus": "review-required"
       }
     },
@@ -111872,7 +111720,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 23,
+        "sourceIndex": 22,
         "licenseStatus": "review-required"
       }
     },
@@ -111947,7 +111795,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 24,
+        "sourceIndex": 23,
         "licenseStatus": "review-required"
       }
     },
@@ -112022,7 +111870,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 25,
+        "sourceIndex": 24,
         "licenseStatus": "review-required"
       }
     },
@@ -112099,7 +111947,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 26,
+        "sourceIndex": 25,
         "licenseStatus": "review-required"
       }
     },
@@ -112174,7 +112022,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 27,
+        "sourceIndex": 26,
         "licenseStatus": "review-required"
       }
     },
@@ -112250,7 +112098,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 28,
+        "sourceIndex": 27,
         "licenseStatus": "review-required"
       }
     },
@@ -112326,7 +112174,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 29,
+        "sourceIndex": 28,
         "licenseStatus": "review-required"
       }
     },
@@ -112404,7 +112252,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 30,
+        "sourceIndex": 29,
         "licenseStatus": "review-required"
       }
     },
@@ -112481,7 +112329,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 31,
+        "sourceIndex": 30,
         "licenseStatus": "review-required"
       }
     },
@@ -112557,7 +112405,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 32,
+        "sourceIndex": 31,
         "licenseStatus": "review-required"
       }
     },
@@ -112635,7 +112483,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 33,
+        "sourceIndex": 32,
         "licenseStatus": "review-required"
       }
     },
@@ -112715,7 +112563,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 34,
+        "sourceIndex": 33,
         "licenseStatus": "review-required"
       }
     },
@@ -112790,7 +112638,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 35,
+        "sourceIndex": 34,
         "licenseStatus": "review-required"
       }
     },
@@ -112865,7 +112713,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 36,
+        "sourceIndex": 35,
         "licenseStatus": "review-required"
       }
     },
@@ -112945,7 +112793,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 37,
+        "sourceIndex": 36,
         "licenseStatus": "review-required"
       }
     },
@@ -113023,7 +112871,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 38,
+        "sourceIndex": 37,
         "licenseStatus": "review-required"
       }
     },
@@ -113101,7 +112949,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 39,
+        "sourceIndex": 38,
         "licenseStatus": "review-required"
       }
     },
@@ -113176,7 +113024,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 40,
+        "sourceIndex": 39,
         "licenseStatus": "review-required"
       }
     },
@@ -113251,7 +113099,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 41,
+        "sourceIndex": 40,
         "licenseStatus": "review-required"
       }
     },
@@ -113326,7 +113174,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 42,
+        "sourceIndex": 41,
         "licenseStatus": "review-required"
       }
     },
@@ -113401,7 +113249,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 43,
+        "sourceIndex": 42,
         "licenseStatus": "review-required"
       }
     },
@@ -113480,7 +113328,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 44,
+        "sourceIndex": 43,
         "licenseStatus": "review-required"
       }
     },
@@ -113557,7 +113405,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 45,
+        "sourceIndex": 44,
         "licenseStatus": "review-required"
       }
     },
@@ -113635,7 +113483,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 46,
+        "sourceIndex": 45,
         "licenseStatus": "review-required"
       }
     },
@@ -113710,7 +113558,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 47,
+        "sourceIndex": 46,
         "licenseStatus": "review-required"
       }
     },
@@ -113785,7 +113633,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 48,
+        "sourceIndex": 47,
         "licenseStatus": "review-required"
       }
     },
@@ -113861,7 +113709,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 49,
+        "sourceIndex": 48,
         "licenseStatus": "review-required"
       }
     },
@@ -113937,7 +113785,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 50,
+        "sourceIndex": 49,
         "licenseStatus": "review-required"
       }
     },
@@ -114012,7 +113860,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 51,
+        "sourceIndex": 50,
         "licenseStatus": "review-required"
       }
     },
@@ -114087,7 +113935,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 52,
+        "sourceIndex": 51,
         "licenseStatus": "review-required"
       }
     },
@@ -114163,7 +114011,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 53,
+        "sourceIndex": 52,
         "licenseStatus": "review-required"
       }
     },
@@ -114238,7 +114086,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 54,
+        "sourceIndex": 53,
         "licenseStatus": "review-required"
       }
     },
@@ -114316,7 +114164,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 55,
+        "sourceIndex": 54,
         "licenseStatus": "review-required"
       }
     },
@@ -114391,7 +114239,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 56,
+        "sourceIndex": 55,
         "licenseStatus": "review-required"
       }
     },
@@ -114471,7 +114319,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 57,
+        "sourceIndex": 56,
         "licenseStatus": "review-required"
       }
     },
@@ -114548,7 +114396,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 58,
+        "sourceIndex": 57,
         "licenseStatus": "review-required"
       }
     },
@@ -114582,9 +114430,9 @@
       "dependencies": [],
       "selector": null,
       "source": {
-        "html": "<div class=\"cl-typewriter\"><h2 class=\"cl-typewriter-text\" id=\"cl-tw-text\"></h2><span class=\"cl-typewriter-cursor\">|</span></div>",
+        "html": "<div class=\"cl-typewriter\"><h2 class=\"cl-typewriter-text\" id=\"cl-tw-text\" aria-label=\"Welcome to Codely UI Library\">Welcome to Codely UI Library</h2><span class=\"cl-typewriter-cursor\">|</span></div>",
         "css": ".cl-typewriter{max-width:500px;padding:20px}.cl-typewriter-text{color:#f5f5f0;font-size:1.5rem;margin:0;display:inline}.cl-typewriter-cursor{color:#B9F36B;font-weight:300;animation:cl-twblink .8s infinite}@keyframes cl-twblink{0%,50%{opacity:1}51%,100%{opacity:0}}@media(prefers-reduced-motion:reduce){.cl-typewriter-cursor{animation:none}}",
-        "javascript": "var el=document.getElementById(\"cl-tw-text\");var msg=\"Welcome to Codely UI Library\";var i=0;var mq=window.matchMedia(\"(prefers-reduced-motion:reduce)\");if(mq.matches){el.textContent=msg}else{var iv=setInterval(function(){el.textContent+=msg[i];i++;if(i>=msg.length)clearInterval(iv)},50)}"
+        "javascript": "var el=document.getElementById(\"cl-tw-text\");var msg=\"Welcome to Codely UI Library\";var i=0;var mq=window.matchMedia(\"(prefers-reduced-motion:reduce)\");if(mq.matches){el.textContent=msg}else{el.textContent=\"\";var iv=setInterval(function(){el.textContent+=msg[i];i++;if(i>=msg.length)clearInterval(iv)},50)}"
       },
       "preview": {
         "layout": "center",
@@ -114628,7 +114476,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 59,
+        "sourceIndex": 58,
         "licenseStatus": "review-required"
       }
     },
@@ -114705,7 +114553,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 60,
+        "sourceIndex": 59,
         "licenseStatus": "review-required"
       }
     },
@@ -114783,7 +114631,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 61,
+        "sourceIndex": 60,
         "licenseStatus": "review-required"
       }
     },
@@ -114860,7 +114708,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 62,
+        "sourceIndex": 61,
         "licenseStatus": "review-required"
       }
     },
@@ -114941,7 +114789,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 63,
+        "sourceIndex": 62,
         "licenseStatus": "review-required"
       }
     },
@@ -115021,7 +114869,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 64,
+        "sourceIndex": 63,
         "licenseStatus": "review-required"
       }
     },
@@ -115101,7 +114949,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 65,
+        "sourceIndex": 64,
         "licenseStatus": "review-required"
       }
     },
@@ -115179,7 +115027,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 66,
+        "sourceIndex": 65,
         "licenseStatus": "review-required"
       }
     },
@@ -115254,7 +115102,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 67,
+        "sourceIndex": 66,
         "licenseStatus": "review-required"
       }
     },
@@ -115329,7 +115177,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 68,
+        "sourceIndex": 67,
         "licenseStatus": "review-required"
       }
     },
@@ -115406,7 +115254,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 69,
+        "sourceIndex": 68,
         "licenseStatus": "review-required"
       }
     },
@@ -115482,7 +115330,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 70,
+        "sourceIndex": 69,
         "licenseStatus": "review-required"
       }
     },
@@ -115560,7 +115408,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 71,
+        "sourceIndex": 70,
         "licenseStatus": "review-required"
       }
     },
@@ -115635,7 +115483,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 72,
+        "sourceIndex": 71,
         "licenseStatus": "review-required"
       }
     },
@@ -115715,7 +115563,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 73,
+        "sourceIndex": 72,
         "licenseStatus": "review-required"
       }
     },
@@ -115795,7 +115643,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 74,
+        "sourceIndex": 73,
         "licenseStatus": "review-required"
       }
     },
@@ -115873,7 +115721,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 75,
+        "sourceIndex": 74,
         "licenseStatus": "review-required"
       }
     },
@@ -115948,7 +115796,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 76,
+        "sourceIndex": 75,
         "licenseStatus": "review-required"
       }
     },
@@ -116023,7 +115871,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 77,
+        "sourceIndex": 76,
         "licenseStatus": "review-required"
       }
     },
@@ -116098,7 +115946,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 78,
+        "sourceIndex": 77,
         "licenseStatus": "review-required"
       }
     },
@@ -116175,7 +116023,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 79,
+        "sourceIndex": 78,
         "licenseStatus": "review-required"
       }
     },
@@ -116252,7 +116100,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 80,
+        "sourceIndex": 79,
         "licenseStatus": "review-required"
       }
     },
@@ -116327,7 +116175,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 81,
+        "sourceIndex": 80,
         "licenseStatus": "review-required"
       }
     },
@@ -116402,7 +116250,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 82,
+        "sourceIndex": 81,
         "licenseStatus": "review-required"
       }
     },
@@ -116477,7 +116325,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 83,
+        "sourceIndex": 82,
         "licenseStatus": "review-required"
       }
     },
@@ -116552,7 +116400,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 84,
+        "sourceIndex": 83,
         "licenseStatus": "review-required"
       }
     },
@@ -116627,7 +116475,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 85,
+        "sourceIndex": 84,
         "licenseStatus": "review-required"
       }
     },
@@ -116702,7 +116550,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-43.js",
-        "sourceIndex": 86,
+        "sourceIndex": 85,
         "licenseStatus": "review-required"
       }
     },
@@ -133439,83 +133287,6 @@
       }
     },
     {
-      "id": "typing-indicator-bubbles",
-      "slug": "typing-indicator-bubbles",
-      "name": "Typing Indicator Bubbles",
-      "description": "Animated dots showing someone is typing in chat",
-      "category": "chat",
-      "categoryName": "Chat & Messaging",
-      "subcategory": null,
-      "family": "chat",
-      "designStyles": [
-        "unclassified"
-      ],
-      "tags": [
-        "chat",
-        "easy",
-        "contained",
-        "motion",
-        "responsive"
-      ],
-      "complexity": "Easy",
-      "frameworks": [
-        "html",
-        "css"
-      ],
-      "dependencies": [],
-      "selector": null,
-      "source": {
-        "html": "<div class=\"cl-typingind\"><div class=\"cl-typingind-bubble\"><span class=\"cl-typingind-dot\"></span><span class=\"cl-typingind-dot\"></span><span class=\"cl-typingind-dot\"></span></div><span class=\"cl-typingind-label\">Alex is typing...</span></div>",
-        "css": ".cl-typingind{display:flex;align-items:center;gap:10px;max-width:200px}.cl-typingind-bubble{display:flex;gap:4px;background:#1e2024;border-radius:16px;padding:10px 14px}.cl-typingind-dot{width:6px;height:6px;border-radius:50%;background:#888;animation:cl-typingbounce 1.4s ease-in-out infinite}.cl-typingind-dot:nth-child(2){animation-delay:.2s}.cl-typingind-dot:nth-child(3){animation-delay:.4s}@keyframes cl-typingbounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}.cl-typingind-label{color:#888;font-size:.78rem}@media(prefers-reduced-motion:reduce){.cl-typingind-dot{animation:none}}",
-        "javascript": ""
-      },
-      "preview": {
-        "layout": "center",
-        "sandbox": "allow-scripts"
-      },
-      "customization": {
-        "accentColor": false,
-        "schemaStatus": "not-defined"
-      },
-      "animation": {
-        "present": true,
-        "reducedMotionReviewed": true
-      },
-      "responsive": {
-        "mediaQueriesPresent": true,
-        "status": "needs-review"
-      },
-      "darkMode": {
-        "status": "unspecified"
-      },
-      "accessibility": {
-        "status": "needs-review",
-        "categoryGuidance": "Put new messages in a role=\"log\" region so screen readers hear them. Label the composer, and make Enter-to-send discoverable."
-      },
-      "quality": {
-        "responsiveReviewed": false,
-        "accessibilityReviewed": false,
-        "reducedMotionReviewed": false,
-        "visualReviewed": false,
-        "duplicateReviewed": false
-      },
-      "installation": {
-        "standalone": true,
-        "notes": [
-          "Paste the HTML and CSS into the target page."
-        ]
-      },
-      "relatedComponents": [],
-      "relatedPrompts": [],
-      "version": "1.0.0",
-      "status": "legacy-import",
-      "provenance": {
-        "sourceFile": "recipes-47.js",
-        "sourceIndex": 9,
-        "licenseStatus": "review-required"
-      }
-    },
-    {
       "id": "message-reactions-row",
       "slug": "message-reactions-row",
       "name": "Message Reactions Row",
@@ -133589,7 +133360,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 10,
+        "sourceIndex": 9,
         "licenseStatus": "review-required"
       }
     },
@@ -133664,7 +133435,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 11,
+        "sourceIndex": 10,
         "licenseStatus": "review-required"
       }
     },
@@ -133739,7 +133510,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 12,
+        "sourceIndex": 11,
         "licenseStatus": "review-required"
       }
     },
@@ -133814,7 +133585,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 13,
+        "sourceIndex": 12,
         "licenseStatus": "review-required"
       }
     },
@@ -133889,7 +133660,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 14,
+        "sourceIndex": 13,
         "licenseStatus": "review-required"
       }
     },
@@ -133964,7 +133735,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 15,
+        "sourceIndex": 14,
         "licenseStatus": "review-required"
       }
     },
@@ -134042,7 +133813,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 16,
+        "sourceIndex": 15,
         "licenseStatus": "review-required"
       }
     },
@@ -134120,7 +133891,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 17,
+        "sourceIndex": 16,
         "licenseStatus": "review-required"
       }
     },
@@ -134195,7 +133966,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 18,
+        "sourceIndex": 17,
         "licenseStatus": "review-required"
       }
     },
@@ -134270,7 +134041,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 19,
+        "sourceIndex": 18,
         "licenseStatus": "review-required"
       }
     },
@@ -134346,7 +134117,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 20,
+        "sourceIndex": 19,
         "licenseStatus": "review-required"
       }
     },
@@ -134421,7 +134192,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 21,
+        "sourceIndex": 20,
         "licenseStatus": "review-required"
       }
     },
@@ -134502,7 +134273,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 22,
+        "sourceIndex": 21,
         "licenseStatus": "review-required"
       }
     },
@@ -134580,7 +134351,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 23,
+        "sourceIndex": 22,
         "licenseStatus": "review-required"
       }
     },
@@ -134658,7 +134429,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 24,
+        "sourceIndex": 23,
         "licenseStatus": "review-required"
       }
     },
@@ -134733,7 +134504,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 25,
+        "sourceIndex": 24,
         "licenseStatus": "review-required"
       }
     },
@@ -134811,7 +134582,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 26,
+        "sourceIndex": 25,
         "licenseStatus": "review-required"
       }
     },
@@ -134886,7 +134657,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 27,
+        "sourceIndex": 26,
         "licenseStatus": "review-required"
       }
     },
@@ -134964,7 +134735,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 28,
+        "sourceIndex": 27,
         "licenseStatus": "review-required"
       }
     },
@@ -135044,7 +134815,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 29,
+        "sourceIndex": 28,
         "licenseStatus": "review-required"
       }
     },
@@ -135124,7 +134895,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 30,
+        "sourceIndex": 29,
         "licenseStatus": "review-required"
       }
     },
@@ -135199,7 +134970,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 31,
+        "sourceIndex": 30,
         "licenseStatus": "review-required"
       }
     },
@@ -135277,7 +135048,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 32,
+        "sourceIndex": 31,
         "licenseStatus": "review-required"
       }
     },
@@ -135352,7 +135123,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 33,
+        "sourceIndex": 32,
         "licenseStatus": "review-required"
       }
     },
@@ -135427,7 +135198,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 34,
+        "sourceIndex": 33,
         "licenseStatus": "review-required"
       }
     },
@@ -135507,84 +135278,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 35,
-        "licenseStatus": "review-required"
-      }
-    },
-    {
-      "id": "animated-underline-anchor",
-      "slug": "animated-underline-anchor",
-      "name": "Animated Underline Anchor",
-      "description": "Link with underline that slides in from left on hover",
-      "category": "hover",
-      "categoryName": "Hover Effects",
-      "subcategory": null,
-      "family": "hover",
-      "designStyles": [
-        "unclassified"
-      ],
-      "tags": [
-        "hover",
-        "easy",
-        "contained",
-        "motion",
-        "responsive"
-      ],
-      "complexity": "Easy",
-      "frameworks": [
-        "html",
-        "css"
-      ],
-      "dependencies": [],
-      "selector": null,
-      "source": {
-        "html": "<a href=\"#\" class=\"cl-slideunderline\">Explore Components</a>",
-        "css": ".cl-slideunderline{color:#f5f5f0;text-decoration:none;font-size:1rem;position:relative;display:inline-block;padding-bottom:4px}.cl-slideunderline::after{content:\"\";position:absolute;bottom:0;left:0;width:0;height:2px;background:#B9F36B;transition:width .2s ease}.cl-slideunderline:hover::after{width:100%}@media(prefers-reduced-motion:reduce){.cl-slideunderline::after{transition:none}}",
-        "javascript": ""
-      },
-      "preview": {
-        "layout": "center",
-        "sandbox": "allow-scripts"
-      },
-      "customization": {
-        "accentColor": true,
-        "schemaStatus": "not-defined"
-      },
-      "animation": {
-        "present": true,
-        "reducedMotionReviewed": true
-      },
-      "responsive": {
-        "mediaQueriesPresent": true,
-        "status": "needs-review"
-      },
-      "darkMode": {
-        "status": "unspecified"
-      },
-      "accessibility": {
-        "status": "needs-review",
-        "categoryGuidance": "Provide keyboard equivalent. Never hide content behind hover-only."
-      },
-      "quality": {
-        "responsiveReviewed": false,
-        "accessibilityReviewed": false,
-        "reducedMotionReviewed": false,
-        "visualReviewed": false,
-        "duplicateReviewed": false
-      },
-      "installation": {
-        "standalone": true,
-        "notes": [
-          "Paste the HTML and CSS into the target page."
-        ]
-      },
-      "relatedComponents": [],
-      "relatedPrompts": [],
-      "version": "1.0.0",
-      "status": "legacy-import",
-      "provenance": {
-        "sourceFile": "recipes-47.js",
-        "sourceIndex": 36,
+        "sourceIndex": 34,
         "licenseStatus": "review-required"
       }
     },
@@ -135661,7 +135355,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 37,
+        "sourceIndex": 35,
         "licenseStatus": "review-required"
       }
     },
@@ -135738,7 +135432,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 38,
+        "sourceIndex": 36,
         "licenseStatus": "review-required"
       }
     },
@@ -135815,7 +135509,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 39,
+        "sourceIndex": 37,
         "licenseStatus": "review-required"
       }
     },
@@ -135895,7 +135589,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 40,
+        "sourceIndex": 38,
         "licenseStatus": "review-required"
       }
     },
@@ -135973,7 +135667,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 41,
+        "sourceIndex": 39,
         "licenseStatus": "review-required"
       }
     },
@@ -136048,7 +135742,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 42,
+        "sourceIndex": 40,
         "licenseStatus": "review-required"
       }
     },
@@ -136126,7 +135820,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 43,
+        "sourceIndex": 41,
         "licenseStatus": "review-required"
       }
     },
@@ -136201,7 +135895,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 44,
+        "sourceIndex": 42,
         "licenseStatus": "review-required"
       }
     },
@@ -136276,7 +135970,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 45,
+        "sourceIndex": 43,
         "licenseStatus": "review-required"
       }
     },
@@ -136353,7 +136047,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 46,
+        "sourceIndex": 44,
         "licenseStatus": "review-required"
       }
     },
@@ -136428,7 +136122,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 47,
+        "sourceIndex": 45,
         "licenseStatus": "review-required"
       }
     },
@@ -136506,85 +136200,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 48,
-        "licenseStatus": "review-required"
-      }
-    },
-    {
-      "id": "cursor-pagination-buttons",
-      "slug": "cursor-pagination-buttons",
-      "name": "Cursor Pagination Buttons",
-      "description": "Previous and next buttons for cursor-based pagination",
-      "category": "pagination",
-      "categoryName": "Breadcrumbs & Pagination",
-      "subcategory": null,
-      "family": "button",
-      "designStyles": [
-        "unclassified"
-      ],
-      "tags": [
-        "pagination",
-        "easy",
-        "contained",
-        "motion",
-        "responsive",
-        "hover"
-      ],
-      "complexity": "Easy",
-      "frameworks": [
-        "html",
-        "css"
-      ],
-      "dependencies": [],
-      "selector": null,
-      "source": {
-        "html": "<div class=\"cl-cursorpag\"><button class=\"cl-cursorpag-btn\" disabled>← Previous</button><span class=\"cl-cursorpag-info\">Page 3 of 12</span><button class=\"cl-cursorpag-btn\">Next →</button></div>",
-        "css": ".cl-cursorpag{display:flex;align-items:center;justify-content:space-between;max-width:400px}.cl-cursorpag-btn{padding:8px 18px;border:1px solid #2a2d32;border-radius:8px;background:transparent;color:#ccc;font-size:.85rem;cursor:pointer;transition:border-color .15s}.cl-cursorpag-btn:hover:not(:disabled){border-color:#B9F36B;color:#B9F36B}.cl-cursorpag-btn:disabled{opacity:.4;cursor:default}.cl-cursorpag-info{color:#888;font-size:.82rem}@media(prefers-reduced-motion:reduce){.cl-cursorpag-btn{transition:none}}",
-        "javascript": ""
-      },
-      "preview": {
-        "layout": "center",
-        "sandbox": "allow-scripts"
-      },
-      "customization": {
-        "accentColor": true,
-        "schemaStatus": "not-defined"
-      },
-      "animation": {
-        "present": true,
-        "reducedMotionReviewed": true
-      },
-      "responsive": {
-        "mediaQueriesPresent": true,
-        "status": "needs-review"
-      },
-      "darkMode": {
-        "status": "unspecified"
-      },
-      "accessibility": {
-        "status": "needs-review",
-        "categoryGuidance": "Wrap in nav with aria-label. Mark the current page with aria-current=\"page\"."
-      },
-      "quality": {
-        "responsiveReviewed": false,
-        "accessibilityReviewed": false,
-        "reducedMotionReviewed": false,
-        "visualReviewed": false,
-        "duplicateReviewed": false
-      },
-      "installation": {
-        "standalone": true,
-        "notes": [
-          "Paste the HTML and CSS into the target page."
-        ]
-      },
-      "relatedComponents": [],
-      "relatedPrompts": [],
-      "version": "1.0.0",
-      "status": "legacy-import",
-      "provenance": {
-        "sourceFile": "recipes-47.js",
-        "sourceIndex": 49,
+        "sourceIndex": 46,
         "licenseStatus": "review-required"
       }
     },
@@ -136662,7 +136278,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 50,
+        "sourceIndex": 47,
         "licenseStatus": "review-required"
       }
     },
@@ -136737,7 +136353,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 51,
+        "sourceIndex": 48,
         "licenseStatus": "review-required"
       }
     },
@@ -136818,7 +136434,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 52,
+        "sourceIndex": 49,
         "licenseStatus": "review-required"
       }
     },
@@ -136893,7 +136509,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 53,
+        "sourceIndex": 50,
         "licenseStatus": "review-required"
       }
     },
@@ -136968,7 +136584,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 54,
+        "sourceIndex": 51,
         "licenseStatus": "review-required"
       }
     },
@@ -137046,7 +136662,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 55,
+        "sourceIndex": 52,
         "licenseStatus": "review-required"
       }
     },
@@ -137124,7 +136740,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 56,
+        "sourceIndex": 53,
         "licenseStatus": "review-required"
       }
     },
@@ -137199,7 +136815,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 57,
+        "sourceIndex": 54,
         "licenseStatus": "review-required"
       }
     },
@@ -137274,7 +136890,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 58,
+        "sourceIndex": 55,
         "licenseStatus": "review-required"
       }
     },
@@ -137349,7 +136965,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 59,
+        "sourceIndex": 56,
         "licenseStatus": "review-required"
       }
     },
@@ -137427,7 +137043,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 60,
+        "sourceIndex": 57,
         "licenseStatus": "review-required"
       }
     },
@@ -137508,7 +137124,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 61,
+        "sourceIndex": 58,
         "licenseStatus": "review-required"
       }
     },
@@ -137583,7 +137199,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 62,
+        "sourceIndex": 59,
         "licenseStatus": "review-required"
       }
     },
@@ -137664,7 +137280,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 63,
+        "sourceIndex": 60,
         "licenseStatus": "review-required"
       }
     },
@@ -137739,7 +137355,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 64,
+        "sourceIndex": 61,
         "licenseStatus": "review-required"
       }
     },
@@ -137814,7 +137430,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 65,
+        "sourceIndex": 62,
         "licenseStatus": "review-required"
       }
     },
@@ -137889,7 +137505,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 66,
+        "sourceIndex": 63,
         "licenseStatus": "review-required"
       }
     },
@@ -137964,7 +137580,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 67,
+        "sourceIndex": 64,
         "licenseStatus": "review-required"
       }
     },
@@ -138039,7 +137655,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 68,
+        "sourceIndex": 65,
         "licenseStatus": "review-required"
       }
     },
@@ -138116,7 +137732,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 69,
+        "sourceIndex": 66,
         "licenseStatus": "review-required"
       }
     },
@@ -138191,7 +137807,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 70,
+        "sourceIndex": 67,
         "licenseStatus": "review-required"
       }
     },
@@ -138266,7 +137882,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 71,
+        "sourceIndex": 68,
         "licenseStatus": "review-required"
       }
     },
@@ -138344,7 +137960,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 72,
+        "sourceIndex": 69,
         "licenseStatus": "review-required"
       }
     },
@@ -138420,7 +138036,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 73,
+        "sourceIndex": 70,
         "licenseStatus": "review-required"
       }
     },
@@ -138497,7 +138113,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 74,
+        "sourceIndex": 71,
         "licenseStatus": "review-required"
       }
     },
@@ -138573,7 +138189,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 75,
+        "sourceIndex": 72,
         "licenseStatus": "review-required"
       }
     },
@@ -138648,7 +138264,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 76,
+        "sourceIndex": 73,
         "licenseStatus": "review-required"
       }
     },
@@ -138723,7 +138339,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 77,
+        "sourceIndex": 74,
         "licenseStatus": "review-required"
       }
     },
@@ -138798,7 +138414,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 78,
+        "sourceIndex": 75,
         "licenseStatus": "review-required"
       }
     },
@@ -138873,7 +138489,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 79,
+        "sourceIndex": 76,
         "licenseStatus": "review-required"
       }
     },
@@ -138951,7 +138567,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 80,
+        "sourceIndex": 77,
         "licenseStatus": "review-required"
       }
     },
@@ -139026,7 +138642,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 81,
+        "sourceIndex": 78,
         "licenseStatus": "review-required"
       }
     },
@@ -139101,7 +138717,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 82,
+        "sourceIndex": 79,
         "licenseStatus": "review-required"
       }
     },
@@ -139176,83 +138792,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 83,
-        "licenseStatus": "review-required"
-      }
-    },
-    {
-      "id": "simple-site-footer",
-      "slug": "simple-site-footer",
-      "name": "Simple Site Footer",
-      "description": "Simple centered footer with copyright and links",
-      "category": "footers",
-      "categoryName": "Footers",
-      "subcategory": null,
-      "family": "footer",
-      "designStyles": [
-        "unclassified"
-      ],
-      "tags": [
-        "footers",
-        "easy",
-        "contained",
-        "hover"
-      ],
-      "complexity": "Easy",
-      "frameworks": [
-        "html",
-        "css"
-      ],
-      "dependencies": [],
-      "selector": null,
-      "source": {
-        "html": "<footer class=\"cl-minfooter\"><span>2026 Codely. All rights reserved.</span><div class=\"cl-minfooter-links\"><a href=\"#\">Privacy</a><a href=\"#\">Terms</a><a href=\"#\">Contact</a></div></footer>",
-        "css": ".cl-minfooter{text-align:center;padding:24px;max-width:500px}.cl-minfooter span{color:#555;font-size:.82rem;display:block;margin-bottom:8px}.cl-minfooter-links{display:flex;justify-content:center;gap:20px}.cl-minfooter-links a{color:#888;text-decoration:none;font-size:.82rem}.cl-minfooter-links a:hover{color:#ccc}\n/* a11y: contrast and focus */.cl-minfooter > span{color:#888888}",
-        "javascript": ""
-      },
-      "preview": {
-        "layout": "center",
-        "sandbox": "allow-scripts"
-      },
-      "customization": {
-        "accentColor": false,
-        "schemaStatus": "not-defined"
-      },
-      "animation": {
-        "present": false,
-        "reducedMotionReviewed": false
-      },
-      "responsive": {
-        "mediaQueriesPresent": false,
-        "status": "needs-review"
-      },
-      "darkMode": {
-        "status": "unspecified"
-      },
-      "accessibility": {
-        "status": "needs-review",
-        "categoryGuidance": "Use contentinfo landmark. Links should be descriptive."
-      },
-      "quality": {
-        "responsiveReviewed": false,
-        "accessibilityReviewed": false,
-        "reducedMotionReviewed": false,
-        "visualReviewed": false,
-        "duplicateReviewed": false
-      },
-      "installation": {
-        "standalone": true,
-        "notes": [
-          "Paste the HTML and CSS into the target page."
-        ]
-      },
-      "relatedComponents": [],
-      "relatedPrompts": [],
-      "version": "1.0.0",
-      "status": "legacy-import",
-      "provenance": {
-        "sourceFile": "recipes-47.js",
-        "sourceIndex": 84,
+        "sourceIndex": 80,
         "licenseStatus": "review-required"
       }
     },
@@ -139327,7 +138867,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 85,
+        "sourceIndex": 81,
         "licenseStatus": "review-required"
       }
     },
@@ -139402,7 +138942,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 86,
+        "sourceIndex": 82,
         "licenseStatus": "review-required"
       }
     },
@@ -139477,7 +139017,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 87,
+        "sourceIndex": 83,
         "licenseStatus": "review-required"
       }
     },
@@ -139554,7 +139094,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 88,
+        "sourceIndex": 84,
         "licenseStatus": "review-required"
       }
     },
@@ -139630,7 +139170,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-47.js",
-        "sourceIndex": 89,
+        "sourceIndex": 85,
         "licenseStatus": "review-required"
       }
     },
@@ -140092,81 +139632,6 @@
       }
     },
     {
-      "id": "bottom-tab-bar-navigation",
-      "slug": "bottom-tab-bar-navigation",
-      "name": "Bottom Tab Bar Navigation",
-      "description": "Mobile-style bottom tab bar with icons and labels",
-      "category": "navigation",
-      "categoryName": "Navigation",
-      "subcategory": null,
-      "family": "navigation",
-      "designStyles": [
-        "unclassified"
-      ],
-      "tags": [
-        "navigation",
-        "easy",
-        "contained"
-      ],
-      "complexity": "Easy",
-      "frameworks": [
-        "html",
-        "css"
-      ],
-      "dependencies": [],
-      "selector": null,
-      "source": {
-        "html": "<nav class=\"cl-bottomtab\"><button class=\"cl-bottomtab-item cl-bottomtab-active\"><span>🏠</span><small>Home</small></button><button class=\"cl-bottomtab-item\"><span>🔍</span><small>Search</small></button><button class=\"cl-bottomtab-item\"><span>➕</span><small>Create</small></button><button class=\"cl-bottomtab-item\"><span>🔔</span><small>Alerts</small></button><button class=\"cl-bottomtab-item\"><span>👤</span><small>Profile</small></button></nav>",
-        "css": ".cl-bottomtab{display:flex;background:#1e2024;border-radius:14px;padding:8px 4px;max-width:400px;border-top:1px solid #2a2d32}.cl-bottomtab-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:6px 0;color:#888}.cl-bottomtab-item span{font-size:1.2rem}.cl-bottomtab-item small{font-size:.68rem}.cl-bottomtab-active{color:#B9F36B!important}",
-        "javascript": ""
-      },
-      "preview": {
-        "layout": "center",
-        "sandbox": "allow-scripts"
-      },
-      "customization": {
-        "accentColor": true,
-        "schemaStatus": "not-defined"
-      },
-      "animation": {
-        "present": false,
-        "reducedMotionReviewed": false
-      },
-      "responsive": {
-        "mediaQueriesPresent": false,
-        "status": "needs-review"
-      },
-      "darkMode": {
-        "status": "unspecified"
-      },
-      "accessibility": {
-        "status": "needs-review",
-        "categoryGuidance": "Use nav landmark. Indicate current page with aria-current."
-      },
-      "quality": {
-        "responsiveReviewed": false,
-        "accessibilityReviewed": false,
-        "reducedMotionReviewed": false,
-        "visualReviewed": false,
-        "duplicateReviewed": false
-      },
-      "installation": {
-        "standalone": true,
-        "notes": [
-          "Paste the HTML and CSS into the target page."
-        ]
-      },
-      "relatedComponents": [],
-      "relatedPrompts": [],
-      "version": "1.0.0",
-      "status": "legacy-import",
-      "provenance": {
-        "sourceFile": "recipes-48.js",
-        "sourceIndex": 7,
-        "licenseStatus": "review-required"
-      }
-    },
-    {
       "id": "vertical-icon-sidebar",
       "slug": "vertical-icon-sidebar",
       "name": "Vertical Icon Sidebar",
@@ -140237,7 +139702,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 8,
+        "sourceIndex": 7,
         "licenseStatus": "review-required"
       }
     },
@@ -140312,7 +139777,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 9,
+        "sourceIndex": 8,
         "licenseStatus": "review-required"
       }
     },
@@ -140389,7 +139854,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 10,
+        "sourceIndex": 9,
         "licenseStatus": "review-required"
       }
     },
@@ -140470,7 +139935,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 11,
+        "sourceIndex": 10,
         "licenseStatus": "review-required"
       }
     },
@@ -140548,7 +140013,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 12,
+        "sourceIndex": 11,
         "licenseStatus": "review-required"
       }
     },
@@ -140628,7 +140093,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 13,
+        "sourceIndex": 12,
         "licenseStatus": "review-required"
       }
     },
@@ -140703,7 +140168,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 14,
+        "sourceIndex": 13,
         "licenseStatus": "review-required"
       }
     },
@@ -140781,7 +140246,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 15,
+        "sourceIndex": 14,
         "licenseStatus": "review-required"
       }
     },
@@ -140860,7 +140325,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 16,
+        "sourceIndex": 15,
         "licenseStatus": "review-required"
       }
     },
@@ -140935,7 +140400,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 17,
+        "sourceIndex": 16,
         "licenseStatus": "review-required"
       }
     },
@@ -141012,7 +140477,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 18,
+        "sourceIndex": 17,
         "licenseStatus": "review-required"
       }
     },
@@ -141089,82 +140554,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 19,
-        "licenseStatus": "review-required"
-      }
-    },
-    {
-      "id": "confirmation-alert-dialog",
-      "slug": "confirmation-alert-dialog",
-      "name": "Confirmation Alert Dialog",
-      "description": "Modal confirmation dialog with destructive action warning",
-      "category": "modals",
-      "categoryName": "Modals & Popups",
-      "subcategory": null,
-      "family": "modals",
-      "designStyles": [
-        "unclassified"
-      ],
-      "tags": [
-        "modals",
-        "easy",
-        "contained"
-      ],
-      "complexity": "Easy",
-      "frameworks": [
-        "html",
-        "css"
-      ],
-      "dependencies": [],
-      "selector": null,
-      "source": {
-        "html": "<div class=\"cl-confirmdlg\"><div class=\"cl-confirmdlg-icon\">⚠️</div><h3>Delete project?</h3><p>This action cannot be undone. All files, settings and data will be permanently removed.</p><div class=\"cl-confirmdlg-btns\"><button class=\"cl-confirmdlg-cancel\">Cancel</button><button class=\"cl-confirmdlg-delete\">Delete</button></div></div>",
-        "css": ".cl-confirmdlg{background:#1e2024;border-radius:16px;padding:32px 28px;max-width:380px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}.cl-confirmdlg-icon{font-size:2rem;margin-bottom:12px}.cl-confirmdlg h3{color:#f5f5f0;margin:0 0 8px;font-size:1.1rem}.cl-confirmdlg p{color:#a0a0a0;margin:0 0 24px;font-size:.88rem;line-height:1.5}.cl-confirmdlg-btns{display:flex;gap:12px;justify-content:center}.cl-confirmdlg-cancel{padding:10px 24px;border:1px solid #333;border-radius:10px;background:transparent;color:#ccc;cursor:pointer;font-size:.88rem}.cl-confirmdlg-delete{padding:10px 24px;border:none;border-radius:10px;background:#ff4444;color:#fff;cursor:pointer;font-weight:600;font-size:.88rem}",
-        "javascript": ""
-      },
-      "preview": {
-        "layout": "center",
-        "sandbox": "allow-scripts"
-      },
-      "customization": {
-        "accentColor": false,
-        "schemaStatus": "not-defined"
-      },
-      "animation": {
-        "present": false,
-        "reducedMotionReviewed": false
-      },
-      "responsive": {
-        "mediaQueriesPresent": false,
-        "status": "needs-review"
-      },
-      "darkMode": {
-        "status": "unspecified"
-      },
-      "accessibility": {
-        "status": "needs-review",
-        "categoryGuidance": "Focus trap, Escape to close, aria-modal, return focus on close."
-      },
-      "quality": {
-        "responsiveReviewed": false,
-        "accessibilityReviewed": false,
-        "reducedMotionReviewed": false,
-        "visualReviewed": false,
-        "duplicateReviewed": false
-      },
-      "installation": {
-        "standalone": true,
-        "notes": [
-          "Paste the HTML and CSS into the target page."
-        ]
-      },
-      "relatedComponents": [],
-      "relatedPrompts": [],
-      "version": "1.0.0",
-      "status": "legacy-import",
-      "provenance": {
-        "sourceFile": "recipes-48.js",
-        "sourceIndex": 20,
+        "sourceIndex": 18,
         "licenseStatus": "review-required"
       }
     },
@@ -141240,7 +140630,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 21,
+        "sourceIndex": 19,
         "licenseStatus": "review-required"
       }
     },
@@ -141315,7 +140705,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 22,
+        "sourceIndex": 20,
         "licenseStatus": "review-required"
       }
     },
@@ -141390,7 +140780,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 23,
+        "sourceIndex": 21,
         "licenseStatus": "review-required"
       }
     },
@@ -141465,7 +140855,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 24,
+        "sourceIndex": 22,
         "licenseStatus": "review-required"
       }
     },
@@ -141540,7 +140930,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 25,
+        "sourceIndex": 23,
         "licenseStatus": "review-required"
       }
     },
@@ -141615,7 +141005,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 26,
+        "sourceIndex": 24,
         "licenseStatus": "review-required"
       }
     },
@@ -141690,7 +141080,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 27,
+        "sourceIndex": 25,
         "licenseStatus": "review-required"
       }
     },
@@ -141765,7 +141155,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 28,
+        "sourceIndex": 26,
         "licenseStatus": "review-required"
       }
     },
@@ -141840,7 +141230,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 29,
+        "sourceIndex": 27,
         "licenseStatus": "review-required"
       }
     },
@@ -141916,7 +141306,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 30,
+        "sourceIndex": 28,
         "licenseStatus": "review-required"
       }
     },
@@ -141991,7 +141381,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 31,
+        "sourceIndex": 29,
         "licenseStatus": "review-required"
       }
     },
@@ -142066,7 +141456,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 32,
+        "sourceIndex": 30,
         "licenseStatus": "review-required"
       }
     },
@@ -142143,7 +141533,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 33,
+        "sourceIndex": 31,
         "licenseStatus": "review-required"
       }
     },
@@ -142218,7 +141608,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 34,
+        "sourceIndex": 32,
         "licenseStatus": "review-required"
       }
     },
@@ -142294,7 +141684,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 35,
+        "sourceIndex": 33,
         "licenseStatus": "review-required"
       }
     },
@@ -142369,7 +141759,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 36,
+        "sourceIndex": 34,
         "licenseStatus": "review-required"
       }
     },
@@ -142445,7 +141835,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 37,
+        "sourceIndex": 35,
         "licenseStatus": "review-required"
       }
     },
@@ -142520,7 +141910,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 38,
+        "sourceIndex": 36,
         "licenseStatus": "review-required"
       }
     },
@@ -142595,7 +141985,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 39,
+        "sourceIndex": 37,
         "licenseStatus": "review-required"
       }
     },
@@ -142674,7 +142064,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 40,
+        "sourceIndex": 38,
         "licenseStatus": "review-required"
       }
     },
@@ -142752,7 +142142,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 41,
+        "sourceIndex": 39,
         "licenseStatus": "review-required"
       }
     },
@@ -142827,7 +142217,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 42,
+        "sourceIndex": 40,
         "licenseStatus": "review-required"
       }
     },
@@ -142903,7 +142293,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 43,
+        "sourceIndex": 41,
         "licenseStatus": "review-required"
       }
     },
@@ -142978,7 +142368,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 44,
+        "sourceIndex": 42,
         "licenseStatus": "review-required"
       }
     },
@@ -143053,7 +142443,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 45,
+        "sourceIndex": 43,
         "licenseStatus": "review-required"
       }
     },
@@ -143131,7 +142521,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 46,
+        "sourceIndex": 44,
         "licenseStatus": "review-required"
       }
     },
@@ -143207,7 +142597,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 47,
+        "sourceIndex": 45,
         "licenseStatus": "review-required"
       }
     },
@@ -143285,7 +142675,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 48,
+        "sourceIndex": 46,
         "licenseStatus": "review-required"
       }
     },
@@ -143360,7 +142750,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 49,
+        "sourceIndex": 47,
         "licenseStatus": "review-required"
       }
     },
@@ -143435,7 +142825,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 50,
+        "sourceIndex": 48,
         "licenseStatus": "review-required"
       }
     },
@@ -143513,7 +142903,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 51,
+        "sourceIndex": 49,
         "licenseStatus": "review-required"
       }
     },
@@ -143588,7 +142978,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 52,
+        "sourceIndex": 50,
         "licenseStatus": "review-required"
       }
     },
@@ -143664,7 +143054,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 53,
+        "sourceIndex": 51,
         "licenseStatus": "review-required"
       }
     },
@@ -143739,7 +143129,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 54,
+        "sourceIndex": 52,
         "licenseStatus": "review-required"
       }
     },
@@ -143815,7 +143205,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 55,
+        "sourceIndex": 53,
         "licenseStatus": "review-required"
       }
     },
@@ -143890,7 +143280,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 56,
+        "sourceIndex": 54,
         "licenseStatus": "review-required"
       }
     },
@@ -143965,7 +143355,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 57,
+        "sourceIndex": 55,
         "licenseStatus": "review-required"
       }
     },
@@ -144043,7 +143433,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 58,
+        "sourceIndex": 56,
         "licenseStatus": "review-required"
       }
     },
@@ -144118,7 +143508,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 59,
+        "sourceIndex": 57,
         "licenseStatus": "review-required"
       }
     },
@@ -144194,7 +143584,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 60,
+        "sourceIndex": 58,
         "licenseStatus": "review-required"
       }
     },
@@ -144269,7 +143659,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 61,
+        "sourceIndex": 59,
         "licenseStatus": "review-required"
       }
     },
@@ -144346,7 +143736,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 62,
+        "sourceIndex": 60,
         "licenseStatus": "review-required"
       }
     },
@@ -144422,84 +143812,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 63,
-        "licenseStatus": "review-required"
-      }
-    },
-    {
-      "id": "fade-up-card-entrance",
-      "slug": "fade-up-card-entrance",
-      "name": "Fade Up Card Entrance",
-      "description": "Card that fades in and slides up on page load",
-      "category": "entrance",
-      "categoryName": "Entrance Animations",
-      "subcategory": null,
-      "family": "card",
-      "designStyles": [
-        "unclassified"
-      ],
-      "tags": [
-        "entrance",
-        "easy",
-        "contained",
-        "motion",
-        "responsive"
-      ],
-      "complexity": "Easy",
-      "frameworks": [
-        "html",
-        "css"
-      ],
-      "dependencies": [],
-      "selector": null,
-      "source": {
-        "html": "<div class=\"cl-fadeup\"><h3>Welcome back</h3><p>Your workspace is ready</p></div>",
-        "css": ".cl-fadeup{background:#1e2024;border-radius:14px;padding:32px 24px;max-width:300px;text-align:center;animation:cl-fadeupani .5s ease-out both}.cl-fadeup h3{color:#f5f5f0;margin:0 0 6px;font-size:1rem}.cl-fadeup p{color:#888;margin:0;font-size:.85rem}@keyframes cl-fadeupani{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.cl-fadeup{animation:none}}",
-        "javascript": ""
-      },
-      "preview": {
-        "layout": "center",
-        "sandbox": "allow-scripts"
-      },
-      "customization": {
-        "accentColor": false,
-        "schemaStatus": "not-defined"
-      },
-      "animation": {
-        "present": true,
-        "reducedMotionReviewed": true
-      },
-      "responsive": {
-        "mediaQueriesPresent": true,
-        "status": "needs-review"
-      },
-      "darkMode": {
-        "status": "unspecified"
-      },
-      "accessibility": {
-        "status": "needs-review",
-        "categoryGuidance": "Content must be visible without JS and without motion: start hidden only after JS adds a class, and skip the animation for prefers-reduced-motion."
-      },
-      "quality": {
-        "responsiveReviewed": false,
-        "accessibilityReviewed": false,
-        "reducedMotionReviewed": false,
-        "visualReviewed": false,
-        "duplicateReviewed": false
-      },
-      "installation": {
-        "standalone": true,
-        "notes": [
-          "Paste the HTML and CSS into the target page."
-        ]
-      },
-      "relatedComponents": [],
-      "relatedPrompts": [],
-      "version": "1.0.0",
-      "status": "legacy-import",
-      "provenance": {
-        "sourceFile": "recipes-48.js",
-        "sourceIndex": 64,
+        "sourceIndex": 61,
         "licenseStatus": "review-required"
       }
     },
@@ -144576,7 +143889,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 65,
+        "sourceIndex": 62,
         "licenseStatus": "review-required"
       }
     },
@@ -144651,7 +143964,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 66,
+        "sourceIndex": 63,
         "licenseStatus": "review-required"
       }
     },
@@ -144726,7 +144039,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 67,
+        "sourceIndex": 64,
         "licenseStatus": "review-required"
       }
     },
@@ -144801,7 +144114,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 68,
+        "sourceIndex": 65,
         "licenseStatus": "review-required"
       }
     },
@@ -144876,7 +144189,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 69,
+        "sourceIndex": 66,
         "licenseStatus": "review-required"
       }
     },
@@ -144952,7 +144265,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 70,
+        "sourceIndex": 67,
         "licenseStatus": "review-required"
       }
     },
@@ -145032,7 +144345,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-48.js",
-        "sourceIndex": 71,
+        "sourceIndex": 68,
         "licenseStatus": "review-required"
       }
     },
@@ -145064,7 +144377,7 @@
       "selector": null,
       "source": {
         "html": "<button class=\"cl-ripbtn\">Click Me</button>",
-        "css": ".cl-ripbtn{padding:12px 32px;border:none;border-radius:10px;background:#A78BFA;color:#fff;font-weight:600;font-size:.9rem;cursor:pointer;position:relative;overflow:hidden}.cl-ripbtn:active::after{content:\"\";position:absolute;width:120px;height:120px;background:rgba(255,255,255,.2);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);animation:cl-ripani .4s ease-out}@keyframes cl-ripani{to{transform:translate(-50%,-50%) scale(2);opacity:0}}@media(prefers-reduced-motion:reduce){.cl-ripbtn:active::after{animation:none}}\n/* a11y: contrast and focus */.cl-ripbtn{color:#ffffff}",
+        "css": ".cl-ripbtn{padding:12px 32px;border:none;border-radius:10px;background:#A78BFA;color:#fff;font-weight:600;font-size:.9rem;cursor:pointer;position:relative;overflow:hidden}.cl-ripbtn:active::after{content:\"\";position:absolute;width:120px;height:120px;background:rgba(255,255,255,.2);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);animation:cl-ripani .4s ease-out}@keyframes cl-ripani{to{transform:translate(-50%,-50%) scale(2);opacity:0}}@media(prefers-reduced-motion:reduce){.cl-ripbtn:active::after{animation:none}}\n/* a11y: contrast and focus */.cl-ripbtn{color:#ffffff}\n/* a11y: contrast and focus */.cl-ripbtn{color:#151719}",
         "javascript": ""
       },
       "preview": {
@@ -150287,81 +149600,6 @@
       }
     },
     {
-      "id": "rounded-avatar-stack",
-      "slug": "rounded-avatar-stack",
-      "name": "Rounded Avatar Stack",
-      "description": "Overlapping row of circular avatars",
-      "category": "images",
-      "categoryName": "Images",
-      "subcategory": null,
-      "family": "images",
-      "designStyles": [
-        "unclassified"
-      ],
-      "tags": [
-        "images",
-        "easy",
-        "contained"
-      ],
-      "complexity": "Easy",
-      "frameworks": [
-        "html",
-        "css"
-      ],
-      "dependencies": [],
-      "selector": null,
-      "source": {
-        "html": "<div class=\"cl-avstack\"><div class=\"cl-avstack-item\" style=\"background:#1a2a10;color:#B9F36B\">AB</div><div class=\"cl-avstack-item\" style=\"background:#1a102a;color:#A78BFA\">CD</div><div class=\"cl-avstack-item\" style=\"background:#2a1010;color:#ff6b6b\">EF</div><div class=\"cl-avstack-item cl-avstack-more\">+5</div></div>",
-        "css": ".cl-avstack{display:flex}.cl-avstack-item{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;border:2px solid #151719;margin-left:-8px}.cl-avstack-item:first-child{margin-left:0}.cl-avstack-more{background:#2a2d32;color:#888}",
-        "javascript": ""
-      },
-      "preview": {
-        "layout": "center",
-        "sandbox": "allow-scripts"
-      },
-      "customization": {
-        "accentColor": true,
-        "schemaStatus": "not-defined"
-      },
-      "animation": {
-        "present": false,
-        "reducedMotionReviewed": false
-      },
-      "responsive": {
-        "mediaQueriesPresent": false,
-        "status": "needs-review"
-      },
-      "darkMode": {
-        "status": "unspecified"
-      },
-      "accessibility": {
-        "status": "needs-review",
-        "categoryGuidance": "Requires alt text. Decorative images use alt=\"\"."
-      },
-      "quality": {
-        "responsiveReviewed": false,
-        "accessibilityReviewed": false,
-        "reducedMotionReviewed": false,
-        "visualReviewed": false,
-        "duplicateReviewed": false
-      },
-      "installation": {
-        "standalone": true,
-        "notes": [
-          "Paste the HTML and CSS into the target page."
-        ]
-      },
-      "relatedComponents": [],
-      "relatedPrompts": [],
-      "version": "1.0.0",
-      "status": "legacy-import",
-      "provenance": {
-        "sourceFile": "recipes-50.js",
-        "sourceIndex": 10,
-        "licenseStatus": "review-required"
-      }
-    },
-    {
       "id": "glow-border-hover",
       "slug": "glow-border-hover",
       "name": "Glow Border Hover",
@@ -150434,7 +149672,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 11,
+        "sourceIndex": 10,
         "licenseStatus": "review-required"
       }
     },
@@ -150509,7 +149747,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 12,
+        "sourceIndex": 11,
         "licenseStatus": "review-required"
       }
     },
@@ -150584,7 +149822,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 13,
+        "sourceIndex": 12,
         "licenseStatus": "review-required"
       }
     },
@@ -150660,7 +149898,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 14,
+        "sourceIndex": 13,
         "licenseStatus": "review-required"
       }
     },
@@ -150736,7 +149974,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 15,
+        "sourceIndex": 14,
         "licenseStatus": "review-required"
       }
     },
@@ -150811,7 +150049,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 16,
+        "sourceIndex": 15,
         "licenseStatus": "review-required"
       }
     },
@@ -150888,7 +150126,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 17,
+        "sourceIndex": 16,
         "licenseStatus": "review-required"
       }
     },
@@ -150966,7 +150204,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 18,
+        "sourceIndex": 17,
         "licenseStatus": "review-required"
       }
     },
@@ -151041,7 +150279,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 19,
+        "sourceIndex": 18,
         "licenseStatus": "review-required"
       }
     },
@@ -151116,7 +150354,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 20,
+        "sourceIndex": 19,
         "licenseStatus": "review-required"
       }
     },
@@ -151191,7 +150429,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 21,
+        "sourceIndex": 20,
         "licenseStatus": "review-required"
       }
     },
@@ -151267,7 +150505,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 22,
+        "sourceIndex": 21,
         "licenseStatus": "review-required"
       }
     },
@@ -151342,7 +150580,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 23,
+        "sourceIndex": 22,
         "licenseStatus": "review-required"
       }
     },
@@ -151418,7 +150656,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 24,
+        "sourceIndex": 23,
         "licenseStatus": "review-required"
       }
     },
@@ -151493,7 +150731,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 25,
+        "sourceIndex": 24,
         "licenseStatus": "review-required"
       }
     },
@@ -151568,7 +150806,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 26,
+        "sourceIndex": 25,
         "licenseStatus": "review-required"
       }
     },
@@ -151644,7 +150882,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 27,
+        "sourceIndex": 26,
         "licenseStatus": "review-required"
       }
     },
@@ -151719,7 +150957,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 28,
+        "sourceIndex": 27,
         "licenseStatus": "review-required"
       }
     },
@@ -151794,7 +151032,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 29,
+        "sourceIndex": 28,
         "licenseStatus": "review-required"
       }
     },
@@ -151869,7 +151107,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 30,
+        "sourceIndex": 29,
         "licenseStatus": "review-required"
       }
     },
@@ -151944,7 +151182,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 31,
+        "sourceIndex": 30,
         "licenseStatus": "review-required"
       }
     },
@@ -152019,7 +151257,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 32,
+        "sourceIndex": 31,
         "licenseStatus": "review-required"
       }
     },
@@ -152094,7 +151332,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 33,
+        "sourceIndex": 32,
         "licenseStatus": "review-required"
       }
     },
@@ -152169,7 +151407,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 34,
+        "sourceIndex": 33,
         "licenseStatus": "review-required"
       }
     },
@@ -152199,7 +151437,7 @@
       "selector": null,
       "source": {
         "html": "<div class=\"cl-featannounce\"><div class=\"cl-featannounce-visual\">New Feature Preview</div><div class=\"cl-featannounce-body\"><span class=\"cl-featannounce-new\">New</span><h3>Codely Remix</h3><p>Transform any design into multiple style variations instantly.</p><button class=\"cl-featannounce-cta\">Try it now</button></div></div>",
-        "css": ".cl-featannounce{max-width:340px;border-radius:16px;overflow:hidden;background:#1e2024}.cl-featannounce-visual{height:140px;background:linear-gradient(135deg,rgba(185,243,107,.1),rgba(167,139,250,.1));display:flex;align-items:center;justify-content:center;color:#555;font-size:.85rem}.cl-featannounce-body{padding:20px}.cl-featannounce-new{background:#1a2a10;color:#B9F36B;padding:3px 10px;border-radius:6px;font-size:.72rem;font-weight:600}.cl-featannounce-body h3{color:#f5f5f0;margin:8px 0 6px;font-size:1rem}.cl-featannounce-body p{color:#a0a0a0;margin:0 0 16px;font-size:.82rem;line-height:1.4}.cl-featannounce-cta{padding:10px 24px;border:none;border-radius:10px;background:#A78BFA;color:#fff;font-weight:600;cursor:pointer;font-size:.85rem}\n/* a11y: contrast and focus */.cl-featannounce .cl-featannounce-cta{color:#ffffff}",
+        "css": ".cl-featannounce{max-width:340px;border-radius:16px;overflow:hidden;background:#1e2024}.cl-featannounce-visual{height:140px;background:linear-gradient(135deg,rgba(185,243,107,.1),rgba(167,139,250,.1));display:flex;align-items:center;justify-content:center;color:#555;font-size:.85rem}.cl-featannounce-body{padding:20px}.cl-featannounce-new{background:#1a2a10;color:#B9F36B;padding:3px 10px;border-radius:6px;font-size:.72rem;font-weight:600}.cl-featannounce-body h3{color:#f5f5f0;margin:8px 0 6px;font-size:1rem}.cl-featannounce-body p{color:#a0a0a0;margin:0 0 16px;font-size:.82rem;line-height:1.4}.cl-featannounce-cta{padding:10px 24px;border:none;border-radius:10px;background:#A78BFA;color:#fff;font-weight:600;cursor:pointer;font-size:.85rem}\n/* a11y: contrast and focus */.cl-featannounce .cl-featannounce-cta{color:#ffffff}\n/* a11y: contrast and focus */.cl-featannounce .cl-featannounce-cta{color:#151719}",
         "javascript": ""
       },
       "preview": {
@@ -152244,7 +151482,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 35,
+        "sourceIndex": 34,
         "licenseStatus": "review-required"
       }
     },
@@ -152321,7 +151559,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 36,
+        "sourceIndex": 35,
         "licenseStatus": "review-required"
       }
     },
@@ -152397,7 +151635,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 37,
+        "sourceIndex": 36,
         "licenseStatus": "review-required"
       }
     },
@@ -152474,7 +151712,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 38,
+        "sourceIndex": 37,
         "licenseStatus": "review-required"
       }
     },
@@ -152549,7 +151787,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 39,
+        "sourceIndex": 38,
         "licenseStatus": "review-required"
       }
     },
@@ -152625,7 +151863,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 40,
+        "sourceIndex": 39,
         "licenseStatus": "review-required"
       }
     },
@@ -152700,7 +151938,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 41,
+        "sourceIndex": 40,
         "licenseStatus": "review-required"
       }
     },
@@ -152775,7 +152013,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 42,
+        "sourceIndex": 41,
         "licenseStatus": "review-required"
       }
     },
@@ -152850,7 +152088,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 43,
+        "sourceIndex": 42,
         "licenseStatus": "review-required"
       }
     },
@@ -152926,7 +152164,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 44,
+        "sourceIndex": 43,
         "licenseStatus": "review-required"
       }
     },
@@ -153001,7 +152239,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 45,
+        "sourceIndex": 44,
         "licenseStatus": "review-required"
       }
     },
@@ -153076,7 +152314,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 46,
+        "sourceIndex": 45,
         "licenseStatus": "review-required"
       }
     },
@@ -153152,7 +152390,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 47,
+        "sourceIndex": 46,
         "licenseStatus": "review-required"
       }
     },
@@ -153232,7 +152470,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 48,
+        "sourceIndex": 47,
         "licenseStatus": "review-required"
       }
     },
@@ -153312,7 +152550,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 49,
+        "sourceIndex": 48,
         "licenseStatus": "review-required"
       }
     },
@@ -153393,7 +152631,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 50,
+        "sourceIndex": 49,
         "licenseStatus": "review-required"
       }
     },
@@ -153474,7 +152712,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 51,
+        "sourceIndex": 50,
         "licenseStatus": "review-required"
       }
     },
@@ -153549,7 +152787,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 52,
+        "sourceIndex": 51,
         "licenseStatus": "review-required"
       }
     },
@@ -153624,7 +152862,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 53,
+        "sourceIndex": 52,
         "licenseStatus": "review-required"
       }
     },
@@ -153699,7 +152937,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 54,
+        "sourceIndex": 53,
         "licenseStatus": "review-required"
       }
     },
@@ -153780,7 +153018,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 55,
+        "sourceIndex": 54,
         "licenseStatus": "review-required"
       }
     },
@@ -153857,7 +153095,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 56,
+        "sourceIndex": 55,
         "licenseStatus": "review-required"
       }
     },
@@ -153932,7 +153170,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 57,
+        "sourceIndex": 56,
         "licenseStatus": "review-required"
       }
     },
@@ -154007,7 +153245,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 58,
+        "sourceIndex": 57,
         "licenseStatus": "review-required"
       }
     },
@@ -154085,7 +153323,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 59,
+        "sourceIndex": 58,
         "licenseStatus": "review-required"
       }
     },
@@ -154161,7 +153399,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 60,
+        "sourceIndex": 59,
         "licenseStatus": "review-required"
       }
     },
@@ -154236,7 +153474,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 61,
+        "sourceIndex": 60,
         "licenseStatus": "review-required"
       }
     },
@@ -154311,7 +153549,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 62,
+        "sourceIndex": 61,
         "licenseStatus": "review-required"
       }
     },
@@ -154386,7 +153624,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 63,
+        "sourceIndex": 62,
         "licenseStatus": "review-required"
       }
     },
@@ -154461,7 +153699,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 64,
+        "sourceIndex": 63,
         "licenseStatus": "review-required"
       }
     },
@@ -154536,7 +153774,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 65,
+        "sourceIndex": 64,
         "licenseStatus": "review-required"
       }
     },
@@ -154611,7 +153849,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 66,
+        "sourceIndex": 65,
         "licenseStatus": "review-required"
       }
     },
@@ -154686,7 +153924,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 67,
+        "sourceIndex": 66,
         "licenseStatus": "review-required"
       }
     },
@@ -154762,7 +154000,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 68,
+        "sourceIndex": 67,
         "licenseStatus": "review-required"
       }
     },
@@ -154839,7 +154077,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-50.js",
-        "sourceIndex": 69,
+        "sourceIndex": 68,
         "licenseStatus": "review-required"
       }
     },
@@ -155791,7 +155029,7 @@
       "selector": null,
       "source": {
         "html": "<div class=\"cl-confirmdlg\"><h3>Delete project?</h3><p>This action cannot be undone. All files and history will be permanently removed.</p><div class=\"cl-confirmdlg-btns\"><button class=\"cl-confirmdlg-cancel\">Cancel</button><button class=\"cl-confirmdlg-confirm\">Delete</button></div></div>",
-        "css": ".cl-confirmdlg{background:#1e2024;border-radius:16px;padding:28px;max-width:380px;box-shadow:0 16px 48px rgba(0,0,0,.4)}.cl-confirmdlg h3{color:#f5f5f0;margin:0 0 8px;font-size:1.05rem}.cl-confirmdlg p{color:#a0a0a0;margin:0 0 24px;font-size:.85rem;line-height:1.5}.cl-confirmdlg-btns{display:flex;gap:10px;justify-content:flex-end}.cl-confirmdlg-cancel{padding:10px 22px;border:1px solid #333;border-radius:10px;background:transparent;color:#ccc;cursor:pointer;font-size:.85rem}.cl-confirmdlg-confirm{padding:10px 22px;border:none;border-radius:10px;background:#ff6b6b;color:#fff;font-weight:600;cursor:pointer;font-size:.85rem}\n/* a11y: contrast and focus */.cl-confirmdlg .cl-confirmdlg-confirm{color:#ffffff}",
+        "css": ".cl-confirmdlg{background:#1e2024;border-radius:16px;padding:28px;max-width:380px;box-shadow:0 16px 48px rgba(0,0,0,.4)}.cl-confirmdlg h3{color:#f5f5f0;margin:0 0 8px;font-size:1.05rem}.cl-confirmdlg p{color:#a0a0a0;margin:0 0 24px;font-size:.85rem;line-height:1.5}.cl-confirmdlg-btns{display:flex;gap:10px;justify-content:flex-end}.cl-confirmdlg-cancel{padding:10px 22px;border:1px solid #333;border-radius:10px;background:transparent;color:#ccc;cursor:pointer;font-size:.85rem}.cl-confirmdlg-confirm{padding:10px 22px;border:none;border-radius:10px;background:#ff6b6b;color:#fff;font-weight:600;cursor:pointer;font-size:.85rem}\n/* a11y: contrast and focus */.cl-confirmdlg .cl-confirmdlg-confirm{color:#ffffff}\n/* a11y: contrast and focus */.cl-confirmdlg .cl-confirmdlg-confirm{color:#151719}",
         "javascript": ""
       },
       "preview": {
@@ -159094,83 +158332,6 @@
       }
     },
     {
-      "id": "animated-label-text-field",
-      "slug": "animated-label-text-field",
-      "name": "Animated Label Text Field",
-      "description": "Input field with label that floats up when focused",
-      "category": "forms",
-      "categoryName": "Forms",
-      "subcategory": null,
-      "family": "forms",
-      "designStyles": [
-        "unclassified"
-      ],
-      "tags": [
-        "forms",
-        "easy",
-        "contained",
-        "motion",
-        "responsive"
-      ],
-      "complexity": "Easy",
-      "frameworks": [
-        "html",
-        "css"
-      ],
-      "dependencies": [],
-      "selector": null,
-      "source": {
-        "html": "<div class=\"cl-floatinput\"><input type=\"text\" class=\"cl-floatinput-field\" id=\"cl-floatinput\" placeholder=\" \"><label class=\"cl-floatinput-label\" for=\"cl-floatinput\">Email address</label></div>",
-        "css": ".cl-floatinput{position:relative;max-width:320px}.cl-floatinput-field{width:100%;padding:18px 14px 8px;background:#1e2024;border:1px solid #2a2d32;border-radius:10px;color:#f5f5f0;font-size:.9rem;outline:none;box-sizing:border-box}.cl-floatinput-field:focus{border-color:#B9F36B}.cl-floatinput-label{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#888;font-size:.88rem;pointer-events:none;transition:all .15s}.cl-floatinput-field:focus+.cl-floatinput-label,.cl-floatinput-field:not(:placeholder-shown)+.cl-floatinput-label{top:8px;transform:none;font-size:.7rem;color:#B9F36B}@media(prefers-reduced-motion:reduce){.cl-floatinput-label{transition:none}}",
-        "javascript": ""
-      },
-      "preview": {
-        "layout": "center",
-        "sandbox": "allow-scripts"
-      },
-      "customization": {
-        "accentColor": true,
-        "schemaStatus": "not-defined"
-      },
-      "animation": {
-        "present": true,
-        "reducedMotionReviewed": true
-      },
-      "responsive": {
-        "mediaQueriesPresent": true,
-        "status": "needs-review"
-      },
-      "darkMode": {
-        "status": "unspecified"
-      },
-      "accessibility": {
-        "status": "needs-review",
-        "categoryGuidance": "Labels required for all inputs. Error messages linked with aria-describedby."
-      },
-      "quality": {
-        "responsiveReviewed": false,
-        "accessibilityReviewed": false,
-        "reducedMotionReviewed": false,
-        "visualReviewed": false,
-        "duplicateReviewed": false
-      },
-      "installation": {
-        "standalone": true,
-        "notes": [
-          "Paste the HTML and CSS into the target page."
-        ]
-      },
-      "relatedComponents": [],
-      "relatedPrompts": [],
-      "version": "1.0.0",
-      "status": "legacy-import",
-      "provenance": {
-        "sourceFile": "recipes-52.js",
-        "sourceIndex": 8,
-        "licenseStatus": "review-required"
-      }
-    },
-    {
       "id": "batch-select-checkbox-list",
       "slug": "batch-select-checkbox-list",
       "name": "Batch Select Checkbox List",
@@ -159242,7 +158403,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 9,
+        "sourceIndex": 8,
         "licenseStatus": "review-required"
       }
     },
@@ -159320,7 +158481,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 10,
+        "sourceIndex": 9,
         "licenseStatus": "review-required"
       }
     },
@@ -159395,7 +158556,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 11,
+        "sourceIndex": 10,
         "licenseStatus": "review-required"
       }
     },
@@ -159472,7 +158633,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 12,
+        "sourceIndex": 11,
         "licenseStatus": "review-required"
       }
     },
@@ -159547,7 +158708,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 13,
+        "sourceIndex": 12,
         "licenseStatus": "review-required"
       }
     },
@@ -159577,7 +158738,7 @@
       "selector": null,
       "source": {
         "html": "<div class=\"cl-wizardbar\"><div class=\"cl-wizard-step cl-wizard-done\"><span class=\"cl-wizard-num\">✓</span><small>Account</small></div><div class=\"cl-wizard-step cl-wizard-active\"><span class=\"cl-wizard-num\">2</span><small>Details</small></div><div class=\"cl-wizard-step\"><span class=\"cl-wizard-num\">3</span><small>Confirm</small></div></div>",
-        "css": ".cl-wizardbar{display:flex;gap:0;max-width:400px}.cl-wizard-step{flex:1;text-align:center;position:relative}.cl-wizard-step::before{content:\"\";position:absolute;top:14px;left:0;right:0;height:2px;background:#2a2d32;z-index:0}.cl-wizard-step:first-child::before{left:50%}.cl-wizard-step:last-child::before{right:50%}.cl-wizard-done::before{background:#B9F36B}.cl-wizard-num{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;position:relative;z-index:1;background:#2a2d32;color:#888}.cl-wizard-done .cl-wizard-num{background:#B9F36B;color:#151719}.cl-wizard-active .cl-wizard-num{background:#A78BFA;color:#fff}.cl-wizard-step small{display:block;color:#888;font-size:.72rem;margin-top:4px}\n/* a11y: contrast and focus */.cl-wizardbar .cl-wizard-num{color:#ffffff}",
+        "css": ".cl-wizardbar{display:flex;gap:0;max-width:400px}.cl-wizard-step{flex:1;text-align:center;position:relative}.cl-wizard-step::before{content:\"\";position:absolute;top:14px;left:0;right:0;height:2px;background:#2a2d32;z-index:0}.cl-wizard-step:first-child::before{left:50%}.cl-wizard-step:last-child::before{right:50%}.cl-wizard-done::before{background:#B9F36B}.cl-wizard-num{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;position:relative;z-index:1;background:#2a2d32;color:#888}.cl-wizard-done .cl-wizard-num{background:#B9F36B;color:#151719}.cl-wizard-active .cl-wizard-num{background:#A78BFA;color:#151719}.cl-wizard-step small{display:block;color:#888;font-size:.72rem;margin-top:4px}",
         "javascript": ""
       },
       "preview": {
@@ -159622,7 +158783,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 14,
+        "sourceIndex": 13,
         "licenseStatus": "review-required"
       }
     },
@@ -159697,7 +158858,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 15,
+        "sourceIndex": 14,
         "licenseStatus": "review-required"
       }
     },
@@ -159772,7 +158933,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 16,
+        "sourceIndex": 15,
         "licenseStatus": "review-required"
       }
     },
@@ -159847,7 +159008,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 17,
+        "sourceIndex": 16,
         "licenseStatus": "review-required"
       }
     },
@@ -159922,7 +159083,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 18,
+        "sourceIndex": 17,
         "licenseStatus": "review-required"
       }
     },
@@ -159998,7 +159159,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 19,
+        "sourceIndex": 18,
         "licenseStatus": "review-required"
       }
     },
@@ -160075,7 +159236,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 20,
+        "sourceIndex": 19,
         "licenseStatus": "review-required"
       }
     },
@@ -160150,7 +159311,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 21,
+        "sourceIndex": 20,
         "licenseStatus": "review-required"
       }
     },
@@ -160226,7 +159387,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 22,
+        "sourceIndex": 21,
         "licenseStatus": "review-required"
       }
     },
@@ -160303,7 +159464,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 23,
+        "sourceIndex": 22,
         "licenseStatus": "review-required"
       }
     },
@@ -160378,7 +159539,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 24,
+        "sourceIndex": 23,
         "licenseStatus": "review-required"
       }
     },
@@ -160454,7 +159615,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 25,
+        "sourceIndex": 24,
         "licenseStatus": "review-required"
       }
     },
@@ -160529,7 +159690,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 26,
+        "sourceIndex": 25,
         "licenseStatus": "review-required"
       }
     },
@@ -160605,7 +159766,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 27,
+        "sourceIndex": 26,
         "licenseStatus": "review-required"
       }
     },
@@ -160683,7 +159844,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 28,
+        "sourceIndex": 27,
         "licenseStatus": "review-required"
       }
     },
@@ -160758,7 +159919,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 29,
+        "sourceIndex": 28,
         "licenseStatus": "review-required"
       }
     },
@@ -160836,7 +159997,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 30,
+        "sourceIndex": 29,
         "licenseStatus": "review-required"
       }
     },
@@ -160911,7 +160072,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 31,
+        "sourceIndex": 30,
         "licenseStatus": "review-required"
       }
     },
@@ -160987,7 +160148,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 32,
+        "sourceIndex": 31,
         "licenseStatus": "review-required"
       }
     },
@@ -161063,7 +160224,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 33,
+        "sourceIndex": 32,
         "licenseStatus": "review-required"
       }
     },
@@ -161138,7 +160299,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 34,
+        "sourceIndex": 33,
         "licenseStatus": "review-required"
       }
     },
@@ -161213,7 +160374,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 35,
+        "sourceIndex": 34,
         "licenseStatus": "review-required"
       }
     },
@@ -161291,7 +160452,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 36,
+        "sourceIndex": 35,
         "licenseStatus": "review-required"
       }
     },
@@ -161366,7 +160527,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 37,
+        "sourceIndex": 36,
         "licenseStatus": "review-required"
       }
     },
@@ -161441,7 +160602,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 38,
+        "sourceIndex": 37,
         "licenseStatus": "review-required"
       }
     },
@@ -161516,7 +160677,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 39,
+        "sourceIndex": 38,
         "licenseStatus": "review-required"
       }
     },
@@ -161592,7 +160753,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 40,
+        "sourceIndex": 39,
         "licenseStatus": "review-required"
       }
     },
@@ -161669,7 +160830,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 41,
+        "sourceIndex": 40,
         "licenseStatus": "review-required"
       }
     },
@@ -161744,7 +160905,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 42,
+        "sourceIndex": 41,
         "licenseStatus": "review-required"
       }
     },
@@ -161819,7 +160980,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 43,
+        "sourceIndex": 42,
         "licenseStatus": "review-required"
       }
     },
@@ -161894,7 +161055,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 44,
+        "sourceIndex": 43,
         "licenseStatus": "review-required"
       }
     },
@@ -161970,7 +161131,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 45,
+        "sourceIndex": 44,
         "licenseStatus": "review-required"
       }
     },
@@ -162046,7 +161207,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 46,
+        "sourceIndex": 45,
         "licenseStatus": "review-required"
       }
     },
@@ -162122,7 +161283,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 47,
+        "sourceIndex": 46,
         "licenseStatus": "review-required"
       }
     },
@@ -162197,7 +161358,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 48,
+        "sourceIndex": 47,
         "licenseStatus": "review-required"
       }
     },
@@ -162273,7 +161434,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 49,
+        "sourceIndex": 48,
         "licenseStatus": "review-required"
       }
     },
@@ -162353,7 +161514,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 50,
+        "sourceIndex": 49,
         "licenseStatus": "review-required"
       }
     },
@@ -162429,7 +161590,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 51,
+        "sourceIndex": 50,
         "licenseStatus": "review-required"
       }
     },
@@ -162505,7 +161666,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 52,
+        "sourceIndex": 51,
         "licenseStatus": "review-required"
       }
     },
@@ -162580,7 +161741,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 53,
+        "sourceIndex": 52,
         "licenseStatus": "review-required"
       }
     },
@@ -162655,7 +161816,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 54,
+        "sourceIndex": 53,
         "licenseStatus": "review-required"
       }
     },
@@ -162731,7 +161892,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-52.js",
-        "sourceIndex": 55,
+        "sourceIndex": 54,
         "licenseStatus": "review-required"
       }
     },
@@ -164807,7 +163968,7 @@
       "selector": null,
       "source": {
         "html": "<span class=\"cl-newbadge\">NEW</span>",
-        "css": ".cl-newbadge{display:inline-block;background:#A78BFA;color:#fff;padding:3px 10px;border-radius:4px;font-size:.68rem;font-weight:700;letter-spacing:1px;animation:cl-badgepulse 2s ease infinite}@keyframes cl-badgepulse{0%,100%{opacity:1}50%{opacity:.7}}@media(prefers-reduced-motion:reduce){.cl-newbadge{animation:none}}\n/* a11y: contrast and focus */.cl-newbadge{color:#ffffff}",
+        "css": ".cl-newbadge{display:inline-block;background:#A78BFA;color:#fff;padding:3px 10px;border-radius:4px;font-size:.68rem;font-weight:700;letter-spacing:1px;animation:cl-badgepulse 2s ease infinite}@keyframes cl-badgepulse{0%,100%{opacity:1}50%{opacity:.7}}@media(prefers-reduced-motion:reduce){.cl-newbadge{animation:none}}\n/* a11y: contrast and focus */.cl-newbadge{color:#ffffff}\n/* a11y: contrast and focus */.cl-newbadge{color:#151719}",
         "javascript": ""
       },
       "preview": {
@@ -164957,7 +164118,7 @@
       "selector": null,
       "source": {
         "html": "<div class=\"cl-forgotpw\"><h3>Reset password</h3><p>Enter your email and we will send you a reset link.</p><input aria-label=\"Email address\" type=\"email\" placeholder=\"you@example.com\"><button class=\"cl-forgotpw-btn\">Send Reset Link</button><a class=\"cl-forgotpw-back\" href=\"#\">← Back to sign in</a></div>",
-        "css": ".cl-forgotpw{background:#1e2024;border-radius:16px;padding:28px;max-width:320px;text-align:center}.cl-forgotpw h3{color:#f5f5f0;margin:0 0 6px;font-size:1.05rem}.cl-forgotpw p{color:#888;margin:0 0 16px;font-size:.82rem;line-height:1.4}.cl-forgotpw input{width:100%;padding:10px 14px;background:#151719;border:1px solid #2a2d32;border-radius:8px;color:#f5f5f0;font-size:.88rem;outline:none;box-sizing:border-box;margin-bottom:12px}.cl-forgotpw input:focus{border-color:#B9F36B}.cl-forgotpw-btn{width:100%;padding:12px;border:none;border-radius:10px;background:#A78BFA;color:#fff;font-weight:600;cursor:pointer;font-size:.88rem;margin-bottom:14px}.cl-forgotpw-back{color:#888;font-size:.82rem;text-decoration:none}\n/* a11y: contrast and focus */.cl-forgotpw .cl-forgotpw-btn{color:#ffffff}",
+        "css": ".cl-forgotpw{background:#1e2024;border-radius:16px;padding:28px;max-width:320px;text-align:center}.cl-forgotpw h3{color:#f5f5f0;margin:0 0 6px;font-size:1.05rem}.cl-forgotpw p{color:#888;margin:0 0 16px;font-size:.82rem;line-height:1.4}.cl-forgotpw input{width:100%;padding:10px 14px;background:#151719;border:1px solid #2a2d32;border-radius:8px;color:#f5f5f0;font-size:.88rem;outline:none;box-sizing:border-box;margin-bottom:12px}.cl-forgotpw input:focus{border-color:#B9F36B}.cl-forgotpw-btn{width:100%;padding:12px;border:none;border-radius:10px;background:#A78BFA;color:#fff;font-weight:600;cursor:pointer;font-size:.88rem;margin-bottom:14px}.cl-forgotpw-back{color:#888;font-size:.82rem;text-decoration:none}\n/* a11y: contrast and focus */.cl-forgotpw .cl-forgotpw-btn{color:#ffffff}\n/* a11y: contrast and focus */.cl-forgotpw .cl-forgotpw-btn{color:#151719}",
         "javascript": ""
       },
       "preview": {
@@ -165107,7 +164268,7 @@
       "selector": null,
       "source": {
         "html": "<div class=\"cl-emptydash\"><div class=\"cl-emptydash-icon\">📊</div><h3>Your dashboard is empty</h3><p>Start by adding widgets to track your project metrics and activity.</p><button class=\"cl-emptydash-btn\">Add First Widget</button></div>",
-        "css": ".cl-emptydash{text-align:center;padding:48px 24px;max-width:380px}.cl-emptydash-icon{font-size:2.5rem;margin-bottom:12px;opacity:.4}.cl-emptydash h3{color:#f5f5f0;margin:0 0 6px;font-size:1.05rem}.cl-emptydash p{color:#888;margin:0 0 20px;font-size:.85rem;line-height:1.5}.cl-emptydash-btn{padding:10px 28px;border:none;border-radius:10px;background:#A78BFA;color:#fff;font-weight:600;cursor:pointer;font-size:.88rem}\n/* a11y: contrast and focus */.cl-emptydash .cl-emptydash-btn{color:#ffffff}",
+        "css": ".cl-emptydash{text-align:center;padding:48px 24px;max-width:380px}.cl-emptydash-icon{font-size:2.5rem;margin-bottom:12px;opacity:.4}.cl-emptydash h3{color:#f5f5f0;margin:0 0 6px;font-size:1.05rem}.cl-emptydash p{color:#888;margin:0 0 20px;font-size:.85rem;line-height:1.5}.cl-emptydash-btn{padding:10px 28px;border:none;border-radius:10px;background:#A78BFA;color:#fff;font-weight:600;cursor:pointer;font-size:.88rem}\n/* a11y: contrast and focus */.cl-emptydash .cl-emptydash-btn{color:#ffffff}\n/* a11y: contrast and focus */.cl-emptydash .cl-emptydash-btn{color:#151719}",
         "javascript": ""
       },
       "preview": {
@@ -165182,7 +164343,7 @@
       "selector": null,
       "source": {
         "html": "<div class=\"cl-500\"><div class=\"cl-500-code\">500</div><h2>Something went wrong</h2><p>Our servers are having a moment. Please try again in a few seconds.</p><button class=\"cl-500-btn\">Try Again</button></div>",
-        "css": ".cl-500{text-align:center;padding:48px 24px;max-width:380px}.cl-500-code{font-size:5rem;font-weight:900;color:rgba(167,139,250,.15);line-height:1}.cl-500 h2{color:#f5f5f0;font-size:1.3rem;margin:8px 0}.cl-500 p{color:#888;font-size:.88rem;margin:0 0 24px;line-height:1.5}.cl-500-btn{padding:10px 28px;border:none;border-radius:10px;background:#A78BFA;color:#fff;font-weight:600;cursor:pointer;font-size:.88rem}\n/* a11y: contrast and focus */.cl-500 .cl-500-code{color:#6b6976}.cl-500 .cl-500-btn{color:#ffffff}",
+        "css": ".cl-500{text-align:center;padding:48px 24px;max-width:380px}.cl-500-code{font-size:5rem;font-weight:900;color:rgba(167,139,250,.15);line-height:1}.cl-500 h2{color:#f5f5f0;font-size:1.3rem;margin:8px 0}.cl-500 p{color:#888;font-size:.88rem;margin:0 0 24px;line-height:1.5}.cl-500-btn{padding:10px 28px;border:none;border-radius:10px;background:#A78BFA;color:#fff;font-weight:600;cursor:pointer;font-size:.88rem}\n/* a11y: contrast and focus */.cl-500 .cl-500-code{color:#6b6976}.cl-500 .cl-500-btn{color:#ffffff}\n/* a11y: contrast and focus */.cl-500 .cl-500-btn{color:#151719}",
         "javascript": ""
       },
       "preview": {
@@ -166518,81 +165679,6 @@
       }
     },
     {
-      "id": "text-centered-divider",
-      "slug": "text-centered-divider",
-      "name": "Text Centered Divider",
-      "description": "Horizontal line with centered text label",
-      "category": "dividers",
-      "categoryName": "Dividers",
-      "subcategory": null,
-      "family": "dividers",
-      "designStyles": [
-        "unclassified"
-      ],
-      "tags": [
-        "dividers",
-        "easy",
-        "contained"
-      ],
-      "complexity": "Easy",
-      "frameworks": [
-        "html",
-        "css"
-      ],
-      "dependencies": [],
-      "selector": null,
-      "source": {
-        "html": "<div class=\"cl-textdiv\"><span>or continue with</span></div>",
-        "css": ".cl-textdiv{display:flex;align-items:center;gap:12px;max-width:300px}.cl-textdiv::before,.cl-textdiv::after{content:\"\";flex:1;height:1px;background:#2a2d32}.cl-textdiv span{color:#888;font-size:.78rem;white-space:nowrap}",
-        "javascript": ""
-      },
-      "preview": {
-        "layout": "center",
-        "sandbox": "allow-scripts"
-      },
-      "customization": {
-        "accentColor": false,
-        "schemaStatus": "not-defined"
-      },
-      "animation": {
-        "present": false,
-        "reducedMotionReviewed": false
-      },
-      "responsive": {
-        "mediaQueriesPresent": false,
-        "status": "needs-review"
-      },
-      "darkMode": {
-        "status": "unspecified"
-      },
-      "accessibility": {
-        "status": "needs-review",
-        "categoryGuidance": "Decorative, use role=separator or aria-hidden."
-      },
-      "quality": {
-        "responsiveReviewed": false,
-        "accessibilityReviewed": false,
-        "reducedMotionReviewed": false,
-        "visualReviewed": false,
-        "duplicateReviewed": false
-      },
-      "installation": {
-        "standalone": true,
-        "notes": [
-          "Paste the HTML and CSS into the target page."
-        ]
-      },
-      "relatedComponents": [],
-      "relatedPrompts": [],
-      "version": "1.0.0",
-      "status": "legacy-import",
-      "provenance": {
-        "sourceFile": "recipes-53.js",
-        "sourceIndex": 51,
-        "licenseStatus": "review-required"
-      }
-    },
-    {
       "id": "radial-timer-gauge",
       "slug": "radial-timer-gauge",
       "name": "Radial Timer Gauge",
@@ -166663,7 +165749,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 52,
+        "sourceIndex": 51,
         "licenseStatus": "review-required"
       }
     },
@@ -166740,7 +165826,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 53,
+        "sourceIndex": 52,
         "licenseStatus": "review-required"
       }
     },
@@ -166815,7 +165901,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 54,
+        "sourceIndex": 53,
         "licenseStatus": "review-required"
       }
     },
@@ -166890,7 +165976,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 55,
+        "sourceIndex": 54,
         "licenseStatus": "review-required"
       }
     },
@@ -166971,7 +166057,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 56,
+        "sourceIndex": 55,
         "licenseStatus": "review-required"
       }
     },
@@ -167048,7 +166134,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 57,
+        "sourceIndex": 56,
         "licenseStatus": "review-required"
       }
     },
@@ -167124,7 +166210,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 58,
+        "sourceIndex": 57,
         "licenseStatus": "review-required"
       }
     },
@@ -167199,7 +166285,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 59,
+        "sourceIndex": 58,
         "licenseStatus": "review-required"
       }
     },
@@ -167275,7 +166361,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 60,
+        "sourceIndex": 59,
         "licenseStatus": "review-required"
       }
     },
@@ -167350,7 +166436,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 61,
+        "sourceIndex": 60,
         "licenseStatus": "review-required"
       }
     },
@@ -167427,7 +166513,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 62,
+        "sourceIndex": 61,
         "licenseStatus": "review-required"
       }
     },
@@ -167504,7 +166590,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 63,
+        "sourceIndex": 62,
         "licenseStatus": "review-required"
       }
     },
@@ -167581,7 +166667,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 64,
+        "sourceIndex": 63,
         "licenseStatus": "review-required"
       }
     },
@@ -167656,7 +166742,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 65,
+        "sourceIndex": 64,
         "licenseStatus": "review-required"
       }
     },
@@ -167731,7 +166817,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 66,
+        "sourceIndex": 65,
         "licenseStatus": "review-required"
       }
     },
@@ -167807,7 +166893,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 67,
+        "sourceIndex": 66,
         "licenseStatus": "review-required"
       }
     },
@@ -167882,7 +166968,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 68,
+        "sourceIndex": 67,
         "licenseStatus": "review-required"
       }
     },
@@ -167957,7 +167043,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 69,
+        "sourceIndex": 68,
         "licenseStatus": "review-required"
       }
     },
@@ -168032,7 +167118,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 70,
+        "sourceIndex": 69,
         "licenseStatus": "review-required"
       }
     },
@@ -168108,7 +167194,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 71,
+        "sourceIndex": 70,
         "licenseStatus": "review-required"
       }
     },
@@ -168184,7 +167270,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 72,
+        "sourceIndex": 71,
         "licenseStatus": "review-required"
       }
     },
@@ -168261,7 +167347,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 73,
+        "sourceIndex": 72,
         "licenseStatus": "review-required"
       }
     },
@@ -168336,7 +167422,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 74,
+        "sourceIndex": 73,
         "licenseStatus": "review-required"
       }
     },
@@ -168411,82 +167497,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 75,
-        "licenseStatus": "review-required"
-      }
-    },
-    {
-      "id": "horizontal-snap-carousel",
-      "slug": "horizontal-snap-carousel",
-      "name": "Horizontal Snap Carousel",
-      "description": "Horizontal scrolling carousel with snap points",
-      "category": "scroll",
-      "categoryName": "Scroll Effects",
-      "subcategory": null,
-      "family": "carousel",
-      "designStyles": [
-        "unclassified"
-      ],
-      "tags": [
-        "scroll",
-        "easy",
-        "contained"
-      ],
-      "complexity": "Easy",
-      "frameworks": [
-        "html",
-        "css"
-      ],
-      "dependencies": [],
-      "selector": null,
-      "source": {
-        "html": "<div class=\"cl-snapcar\"><div class=\"cl-snapcar-track\"><div class=\"cl-snapcar-slide\">Slide 1</div><div class=\"cl-snapcar-slide\">Slide 2</div><div class=\"cl-snapcar-slide\">Slide 3</div><div class=\"cl-snapcar-slide\">Slide 4</div></div></div>",
-        "css": ".cl-snapcar{max-width:300px;overflow:hidden}.cl-snapcar-track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 0}.cl-snapcar-slide{min-width:200px;height:120px;background:#1e2024;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#888;font-size:.85rem;scroll-snap-align:start;flex-shrink:0}",
-        "javascript": ""
-      },
-      "preview": {
-        "layout": "center",
-        "sandbox": "allow-scripts"
-      },
-      "customization": {
-        "accentColor": false,
-        "schemaStatus": "not-defined"
-      },
-      "animation": {
-        "present": false,
-        "reducedMotionReviewed": false
-      },
-      "responsive": {
-        "mediaQueriesPresent": false,
-        "status": "needs-review"
-      },
-      "darkMode": {
-        "status": "unspecified"
-      },
-      "accessibility": {
-        "status": "needs-review",
-        "categoryGuidance": "Provide non-animated fallback. Respect prefers-reduced-motion."
-      },
-      "quality": {
-        "responsiveReviewed": false,
-        "accessibilityReviewed": false,
-        "reducedMotionReviewed": false,
-        "visualReviewed": false,
-        "duplicateReviewed": false
-      },
-      "installation": {
-        "standalone": true,
-        "notes": [
-          "Paste the HTML and CSS into the target page."
-        ]
-      },
-      "relatedComponents": [],
-      "relatedPrompts": [],
-      "version": "1.0.0",
-      "status": "legacy-import",
-      "provenance": {
-        "sourceFile": "recipes-53.js",
-        "sourceIndex": 76,
+        "sourceIndex": 74,
         "licenseStatus": "review-required"
       }
     },
@@ -168561,7 +167572,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 77,
+        "sourceIndex": 75,
         "licenseStatus": "review-required"
       }
     },
@@ -168636,7 +167647,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 78,
+        "sourceIndex": 76,
         "licenseStatus": "review-required"
       }
     },
@@ -168711,7 +167722,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 79,
+        "sourceIndex": 77,
         "licenseStatus": "review-required"
       }
     },
@@ -168786,82 +167797,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 80,
-        "licenseStatus": "review-required"
-      }
-    },
-    {
-      "id": "layered-gradient-section",
-      "slug": "layered-gradient-section",
-      "name": "Layered Gradient Section",
-      "description": "Complex mesh gradient background panel",
-      "category": "backgrounds",
-      "categoryName": "Background Effects",
-      "subcategory": null,
-      "family": "backgrounds",
-      "designStyles": [
-        "gradient"
-      ],
-      "tags": [
-        "backgrounds",
-        "easy",
-        "contained"
-      ],
-      "complexity": "Easy",
-      "frameworks": [
-        "html",
-        "css"
-      ],
-      "dependencies": [],
-      "selector": null,
-      "source": {
-        "html": "<div class=\"cl-meshgrad\"><p>Mesh gradient</p></div>",
-        "css": ".cl-meshgrad{min-height:180px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(185,243,107,.06) 0%,rgba(167,139,250,.06) 50%,rgba(185,243,107,.03) 100%),radial-gradient(at 20% 80%,rgba(185,243,107,.08),transparent 60%),radial-gradient(at 80% 20%,rgba(167,139,250,.08),transparent 60%),#0a0a0a}.cl-meshgrad p{color:#888;font-size:.9rem;margin:0}",
-        "javascript": ""
-      },
-      "preview": {
-        "layout": "center",
-        "sandbox": "allow-scripts"
-      },
-      "customization": {
-        "accentColor": true,
-        "schemaStatus": "not-defined"
-      },
-      "animation": {
-        "present": false,
-        "reducedMotionReviewed": false
-      },
-      "responsive": {
-        "mediaQueriesPresent": false,
-        "status": "needs-review"
-      },
-      "darkMode": {
-        "status": "unspecified"
-      },
-      "accessibility": {
-        "status": "needs-review",
-        "categoryGuidance": "Decorative only. Ensure text contrast over backgrounds."
-      },
-      "quality": {
-        "responsiveReviewed": false,
-        "accessibilityReviewed": false,
-        "reducedMotionReviewed": false,
-        "visualReviewed": false,
-        "duplicateReviewed": false
-      },
-      "installation": {
-        "standalone": true,
-        "notes": [
-          "Paste the HTML and CSS into the target page."
-        ]
-      },
-      "relatedComponents": [],
-      "relatedPrompts": [],
-      "version": "1.0.0",
-      "status": "legacy-import",
-      "provenance": {
-        "sourceFile": "recipes-53.js",
-        "sourceIndex": 81,
+        "sourceIndex": 78,
         "licenseStatus": "review-required"
       }
     },
@@ -168937,7 +167873,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 82,
+        "sourceIndex": 79,
         "licenseStatus": "review-required"
       }
     },
@@ -169013,7 +167949,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 83,
+        "sourceIndex": 80,
         "licenseStatus": "review-required"
       }
     },
@@ -169089,7 +168025,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 84,
+        "sourceIndex": 81,
         "licenseStatus": "review-required"
       }
     },
@@ -169164,7 +168100,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 85,
+        "sourceIndex": 82,
         "licenseStatus": "review-required"
       }
     },
@@ -169239,7 +168175,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 86,
+        "sourceIndex": 83,
         "licenseStatus": "review-required"
       }
     },
@@ -169314,7 +168250,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 87,
+        "sourceIndex": 84,
         "licenseStatus": "review-required"
       }
     },
@@ -169389,7 +168325,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 88,
+        "sourceIndex": 85,
         "licenseStatus": "review-required"
       }
     },
@@ -169469,7 +168405,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 89,
+        "sourceIndex": 86,
         "licenseStatus": "review-required"
       }
     },
@@ -169544,7 +168480,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 90,
+        "sourceIndex": 87,
         "licenseStatus": "review-required"
       }
     },
@@ -169619,7 +168555,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 91,
+        "sourceIndex": 88,
         "licenseStatus": "review-required"
       }
     },
@@ -169694,7 +168630,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 92,
+        "sourceIndex": 89,
         "licenseStatus": "review-required"
       }
     },
@@ -169769,7 +168705,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 93,
+        "sourceIndex": 90,
         "licenseStatus": "review-required"
       }
     },
@@ -169844,7 +168780,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 94,
+        "sourceIndex": 91,
         "licenseStatus": "review-required"
       }
     },
@@ -169920,7 +168856,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 95,
+        "sourceIndex": 92,
         "licenseStatus": "review-required"
       }
     },
@@ -169995,7 +168931,7 @@
       "status": "legacy-import",
       "provenance": {
         "sourceFile": "recipes-53.js",
-        "sourceIndex": 96,
+        "sourceIndex": 93,
         "licenseStatus": "review-required"
       }
     }

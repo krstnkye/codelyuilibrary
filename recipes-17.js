@@ -292,7 +292,7 @@ h:`<section class="clh-bio" data-bio>
     <li><button type="button" data-n="Ana Ortiz" data-r="Product Designer" data-b="Ana designs most of the components you copy every day and obsesses over focus states and spacing." data-f="Bakes sourdough every Sunday." style="--c:#F5C76B"><span>AO</span><b>Ana Ortiz</b><small>Design</small></button></li>
     <li><button type="button" data-n="Jordan Reyes" data-r="Customer Success" data-b="Jordan answers your emails, runs onboarding calls and turns your feedback into our roadmap." data-f="Ran a marathon in every continent except Antarctica (so far)." style="--c:#5EE7F5"><span>JR</span><b>Jordan Reyes</b><small>Support</small></button></li>
   </ul>
-  <dialog aria-labelledby="clh-bio-n"><button type="button" class="x" aria-label="Close">×</button><span class="av" aria-hidden="true"></span><h3 id="clh-bio-n"></h3><p class="r"></p><p class="b"></p><p class="f"></p><a href="#">Connect on LinkedIn →</a></dialog>
+  <dialog aria-labelledby="clh-bio-n"><button type="button" class="x" aria-label="Close">×</button><span class="av" aria-hidden="true"></span><h3 id="clh-bio-n">Team member</h3><p class="r"></p><p class="b"></p><p class="f"></p><a href="#">Connect on LinkedIn →</a></dialog>
 </section>`,
 css:`.clh-bio{font:15px Inter,system-ui,sans-serif;color:#F5F5F0}
 .clh-bio ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,150px);gap:14px}
@@ -487,7 +487,7 @@ h:`<section class="clh-faqgrid" data-faqgrid>
     <button type="button" data-a="Yes. Use components on unlimited personal and client projects. You just can't resell the library itself."><i aria-hidden="true">📜</i><b>What's the license?</b></button>
     <button type="button" data-a="Email support replies within one business day. Team plans get a shared Slack channel."><i aria-hidden="true">💬</i><b>How does support work?</b></button>
   </div>
-  <dialog aria-labelledby="clh-fg-h"><h3 id="clh-fg-h"></h3><p></p><button type="button">Close</button></dialog>
+  <dialog aria-labelledby="clh-fg-h"><h3 id="clh-fg-h">Answer</h3><p></p><button type="button">Close</button></dialog>
 </section>`,
 css:`.clh-faqgrid{max-width:900px;margin:0 auto;padding:40px 20px;font:15px Inter,system-ui,sans-serif;color:#F5F5F0}
 .clh-faqgrid h2{margin:0 0 20px;text-align:center;font:700 30px "Space Grotesk",sans-serif}

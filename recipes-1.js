@@ -182,11 +182,11 @@ css:`.cl-headline{font:800 32px/1.25 system-ui,sans-serif;color:#fff;margin:0;te
 @keyframes cl-marker{to{background-size:100% 100%}}`});
 
 R({c:'text',n:'Typewriter Headline',d:'Types out the headline one letter at a time with a blinking caret.',l:'Medium',s:'.cl-typewriter',
-h:`<h2 class="cl-typewriter" data-text="Your funnel, finally finished."></h2>`,
+h:`<h2 class="cl-typewriter" data-text="Your funnel, finally finished." aria-label="Your funnel, finally finished.">Your funnel, finally finished.</h2>`,
 css:`.cl-typewriter{font:800 32px/1.2 system-ui,sans-serif;color:#fff;margin:0;min-height:1.2em}
 .cl-typewriter::after{content:"|";color:#B9F36B;animation:cl-caret 1s steps(1) infinite;margin-left:2px}
 @keyframes cl-caret{50%{opacity:0}}`,
-js:`document.querySelectorAll('.cl-typewriter').forEach(function(el){var t=el.getAttribute('data-text')||el.textContent,i=0;el.textContent='';(function step(){if(i<=t.length){el.textContent=t.slice(0,i++);setTimeout(step,70)}})()});`});
+js:`document.querySelectorAll('.cl-typewriter').forEach(function(el){var t=el.getAttribute('data-text')||el.textContent,i=0;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=t;return}el.textContent='';(function step(){if(i<=t.length){el.textContent=t.slice(0,i++);setTimeout(step,70)}})()});`});
 
 R({c:'text',n:'Rotating Words',d:'Cycles through a list of words inside your headline.',l:'Medium',s:'.cl-rotate',
 h:`<h2 class="cl-rotate-h">Built for <span class="cl-rotate" data-words="coaches,creators,agencies,course sellers">coaches</span></h2>`,

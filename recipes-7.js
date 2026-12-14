@@ -56,7 +56,8 @@ css:`.cl-ncb{position:relative;width:52px;height:52px;border-radius:14px;border:
 .cl-ncb span.pop{animation:cl-ncb .4s}
 @keyframes cl-ncb{40%{transform:scale(1.5)}}
 .cl-ncb-add{padding:12px 18px;border-radius:10px;border:0;background:#B9F36B;color:#151719;font:inherit;font-weight:700;cursor:pointer}
-/* a11y: contrast and focus */.cl-ncb{color:#999999}.cl-ncb > span{color:#ffffff}`,
+/* a11y: contrast and focus */.cl-ncb{color:#999999}.cl-ncb > span{color:#ffffff}
+/* a11y: contrast and focus */.cl-ncb > span{color:#151719}`,
 js:`(function(){var b=document.querySelector('.cl-ncb'),s=b&&b.querySelector('span'),a=document.querySelector('.cl-ncb-add');if(!a)return;a.onclick=function(){var n=+s.textContent+1;s.textContent=n;b.setAttribute('aria-label','Cart, '+n+' items');s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}})();`});
 
 /* ================= AVATARS & PROFILES ================= */

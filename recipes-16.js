@@ -606,7 +606,7 @@ R({c:'consent', n:'Cookie Preferences Center', d:'A full preferences panel with 
 h:`<section class="clg-cpc" data-cpc aria-labelledby="clg-cpc-h">
   <h3 id="clg-cpc-h">Privacy preferences</h3>
   <p>Choose which cookies we can use. You can change this any time from the footer.</p>
-  <div class="cat"><div><b>Strictly necessary</b><small>Needed for login, security and your cart. Always on.</small></div><input type="checkbox" role="switch" checked disabled aria-label="Strictly necessary cookies (always on)"></div>
+  <div class="cat"><div><b>Strictly necessary</b><small>Needed for login, security and your cart. Always on.</small></div><input type="checkbox" checked disabled aria-label="Strictly necessary cookies (always on)"></div>
   <div class="cat"><div><b>Analytics</b><small>Helps us understand which pages are useful.</small></div><input type="checkbox" role="switch" data-k="analytics" aria-label="Analytics cookies"></div>
   <div class="cat"><div><b>Marketing</b><small>Lets us show you relevant ads on other sites.</small></div><input type="checkbox" role="switch" data-k="marketing" aria-label="Marketing cookies"></div>
   <div class="cat"><div><b>Personalisation</b><small>Remembers your preferences like language.</small></div><input type="checkbox" role="switch" data-k="prefs" aria-label="Personalisation cookies"></div>

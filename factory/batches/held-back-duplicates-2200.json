@@ -1,0 +1,89 @@
+{
+ "reason": "Visually and functionally near-identical to an earlier recipe (token Jaccard >= 0.73 and side-by-side screenshot review). Kept here so nothing is lost; not counted as finished resources.",
+ "removed": [
+  {
+   "name": "Text-Centered Section Divider",
+   "file": "recipes-38.js",
+   "duplicateOf": "Labeled Section Divider",
+   "source": "R({c:'dividers',n:'Text-Centered Section Divider',d:'A divider with a centered label text, useful for separating form or content sections.',l:'Easy',s:'.cl-ldiv',\nh:'<div class=\"cl-ldiv\"><span>or continue with</span></div>',\ncss:`.cl-ldiv{display:flex;align-items:center;gap:12px;margin:24px 0}\n.cl-ldiv::before,.cl-ldiv::after{content:\"\";flex:1;height:1px;background:rgba(245,245,240,.1)}\n.cl-ldiv span{font:13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.35);white-space:nowrap}`});\n"
+  },
+  {
+   "name": "Chat Typing Dots",
+   "file": "recipes-43.js",
+   "duplicateOf": "Chat Typing Dots Indicator",
+   "source": "R({c:'chat',n:'Chat Typing Dots',d:'Animated dots showing someone is typing',l:'Easy',h:'<div class=\"cl-typing\"><div class=\"cl-typing-bubble\"><span class=\"cl-typing-dot\"></span><span class=\"cl-typing-dot\"></span><span class=\"cl-typing-dot\"></span></div><span class=\"cl-typing-label\">Alex is typing</span></div>',css:'.cl-typing{display:flex;align-items:center;gap:10px;padding:8px}.cl-typing-bubble{display:flex;gap:4px;background:#1e2024;padding:10px 16px;border-radius:16px}.cl-typing-dot{width:7px;height:7px;border-radius:50%;background:#888;animation:cl-typebounce .6s ease-in-out infinite}.cl-typing-dot:nth-child(2){animation-delay:.15s}.cl-typing-dot:nth-child(3){animation-delay:.3s}@keyframes cl-typebounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}.cl-typing-label{color:#888;font-size:.8rem}@media(prefers-reduced-motion:reduce){.cl-typing-dot{animation:none}}'});\n"
+  },
+  {
+   "name": "Typing Indicator Bubbles",
+   "file": "recipes-47.js",
+   "duplicateOf": "Chat Typing Dots Indicator",
+   "source": "R({c:'chat',n:'Typing Indicator Bubbles',d:'Animated dots showing someone is typing in chat',l:'Easy',h:'<div class=\"cl-typingind\"><div class=\"cl-typingind-bubble\"><span class=\"cl-typingind-dot\"></span><span class=\"cl-typingind-dot\"></span><span class=\"cl-typingind-dot\"></span></div><span class=\"cl-typingind-label\">Alex is typing...</span></div>',css:'.cl-typingind{display:flex;align-items:center;gap:10px;max-width:200px}.cl-typingind-bubble{display:flex;gap:4px;background:#1e2024;border-radius:16px;padding:10px 14px}.cl-typingind-dot{width:6px;height:6px;border-radius:50%;background:#888;animation:cl-typingbounce 1.4s ease-in-out infinite}.cl-typingind-dot:nth-child(2){animation-delay:.2s}.cl-typingind-dot:nth-child(3){animation-delay:.4s}@keyframes cl-typingbounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}.cl-typingind-label{color:#888;font-size:.78rem}@media(prefers-reduced-motion:reduce){.cl-typingind-dot{animation:none}}'});\n"
+  },
+  {
+   "name": "Animated Underline Anchor",
+   "file": "recipes-47.js",
+   "duplicateOf": "Underline Slide Link",
+   "source": "R({c:'hover',n:'Animated Underline Anchor',d:'Link with underline that slides in from left on hover',l:'Easy',h:'<a href=\"#\" class=\"cl-slideunderline\">Explore Components</a>',css:'.cl-slideunderline{color:#f5f5f0;text-decoration:none;font-size:1rem;position:relative;display:inline-block;padding-bottom:4px}.cl-slideunderline::after{content:\"\";position:absolute;bottom:0;left:0;width:0;height:2px;background:#B9F36B;transition:width .2s ease}.cl-slideunderline:hover::after{width:100%}@media(prefers-reduced-motion:reduce){.cl-slideunderline::after{transition:none}}'});\n"
+  },
+  {
+   "name": "Cursor Pagination Buttons",
+   "file": "recipes-47.js",
+   "duplicateOf": "Cursor Pagination Controls",
+   "source": "R({c:'pagination',n:'Cursor Pagination Buttons',d:'Previous and next buttons for cursor-based pagination',l:'Easy',h:'<div class=\"cl-cursorpag\"><button class=\"cl-cursorpag-btn\" disabled>← Previous</button><span class=\"cl-cursorpag-info\">Page 3 of 12</span><button class=\"cl-cursorpag-btn\">Next →</button></div>',css:'.cl-cursorpag{display:flex;align-items:center;justify-content:space-between;max-width:400px}.cl-cursorpag-btn{padding:8px 18px;border:1px solid #2a2d32;border-radius:8px;background:transparent;color:#ccc;font-size:.85rem;cursor:pointer;transition:border-color .15s}.cl-cursorpag-btn:hover:not(:disabled){border-color:#B9F36B;color:#B9F36B}.cl-cursorpag-btn:disabled{opacity:.4;cursor:default}.cl-cursorpag-info{color:#888;font-size:.82rem}@media(prefers-reduced-motion:reduce){.cl-cursorpag-btn{transition:none}}'});\n"
+  },
+  {
+   "name": "Simple Site Footer",
+   "file": "recipes-47.js",
+   "duplicateOf": "Minimal Copyright Footer",
+   "source": "R({c:'footers',n:'Simple Site Footer',d:'Simple centered footer with copyright and links',l:'Easy',h:'<footer class=\"cl-minfooter\"><span>2026 Codely. All rights reserved.</span><div class=\"cl-minfooter-links\"><a href=\"#\">Privacy</a><a href=\"#\">Terms</a><a href=\"#\">Contact</a></div></footer>',css:'.cl-minfooter{text-align:center;padding:24px;max-width:500px}.cl-minfooter span{color:#555;font-size:.82rem;display:block;margin-bottom:8px}.cl-minfooter-links{display:flex;justify-content:center;gap:20px}.cl-minfooter-links a{color:#888;text-decoration:none;font-size:.82rem}.cl-minfooter-links a:hover{color:#ccc}\\n/* a11y: contrast and focus */.cl-minfooter > span{color:#888888}'});\n"
+  },
+  {
+   "name": "Bottom Tab Bar Navigation",
+   "file": "recipes-48.js",
+   "duplicateOf": "Bottom Tab Bar Mobile Nav",
+   "source": "R({c:'navigation',n:'Bottom Tab Bar Navigation',d:'Mobile-style bottom tab bar with icons and labels',l:'Easy',h:'<nav class=\"cl-bottomtab\"><button class=\"cl-bottomtab-item cl-bottomtab-active\"><span>🏠</span><small>Home</small></button><button class=\"cl-bottomtab-item\"><span>🔍</span><small>Search</small></button><button class=\"cl-bottomtab-item\"><span>➕</span><small>Create</small></button><button class=\"cl-bottomtab-item\"><span>🔔</span><small>Alerts</small></button><button class=\"cl-bottomtab-item\"><span>👤</span><small>Profile</small></button></nav>',css:'.cl-bottomtab{display:flex;background:#1e2024;border-radius:14px;padding:8px 4px;max-width:400px;border-top:1px solid #2a2d32}.cl-bottomtab-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:6px 0;color:#888}.cl-bottomtab-item span{font-size:1.2rem}.cl-bottomtab-item small{font-size:.68rem}.cl-bottomtab-active{color:#B9F36B!important}'});\n"
+  },
+  {
+   "name": "Confirmation Alert Dialog",
+   "file": "recipes-48.js",
+   "duplicateOf": "Destructive Action Modal",
+   "source": "R({c:'modals',n:'Confirmation Alert Dialog',d:'Modal confirmation dialog with destructive action warning',l:'Easy',h:'<div class=\"cl-confirmdlg\"><div class=\"cl-confirmdlg-icon\">⚠️</div><h3>Delete project?</h3><p>This action cannot be undone. All files, settings and data will be permanently removed.</p><div class=\"cl-confirmdlg-btns\"><button class=\"cl-confirmdlg-cancel\">Cancel</button><button class=\"cl-confirmdlg-delete\">Delete</button></div></div>',css:'.cl-confirmdlg{background:#1e2024;border-radius:16px;padding:32px 28px;max-width:380px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}.cl-confirmdlg-icon{font-size:2rem;margin-bottom:12px}.cl-confirmdlg h3{color:#f5f5f0;margin:0 0 8px;font-size:1.1rem}.cl-confirmdlg p{color:#a0a0a0;margin:0 0 24px;font-size:.88rem;line-height:1.5}.cl-confirmdlg-btns{display:flex;gap:12px;justify-content:center}.cl-confirmdlg-cancel{padding:10px 24px;border:1px solid #333;border-radius:10px;background:transparent;color:#ccc;cursor:pointer;font-size:.88rem}.cl-confirmdlg-delete{padding:10px 24px;border:none;border-radius:10px;background:#ff4444;color:#fff;cursor:pointer;font-weight:600;font-size:.88rem}'});\n"
+  },
+  {
+   "name": "Fade Up Card Entrance",
+   "file": "recipes-48.js",
+   "duplicateOf": "Slide Up Reveal Card",
+   "source": "R({c:'entrance',n:'Fade Up Card Entrance',d:'Card that fades in and slides up on page load',l:'Easy',h:'<div class=\"cl-fadeup\"><h3>Welcome back</h3><p>Your workspace is ready</p></div>',css:'.cl-fadeup{background:#1e2024;border-radius:14px;padding:32px 24px;max-width:300px;text-align:center;animation:cl-fadeupani .5s ease-out both}.cl-fadeup h3{color:#f5f5f0;margin:0 0 6px;font-size:1rem}.cl-fadeup p{color:#888;margin:0;font-size:.85rem}@keyframes cl-fadeupani{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.cl-fadeup{animation:none}}'});\n"
+  },
+  {
+   "name": "Rounded Avatar Stack",
+   "file": "recipes-50.js",
+   "duplicateOf": "Stacked Avatar Group",
+   "source": "R({c:'images',n:'Rounded Avatar Stack',d:'Overlapping row of circular avatars',l:'Easy',h:'<div class=\"cl-avstack\"><div class=\"cl-avstack-item\" style=\"background:#1a2a10;color:#B9F36B\">AB</div><div class=\"cl-avstack-item\" style=\"background:#1a102a;color:#A78BFA\">CD</div><div class=\"cl-avstack-item\" style=\"background:#2a1010;color:#ff6b6b\">EF</div><div class=\"cl-avstack-item cl-avstack-more\">+5</div></div>',css:'.cl-avstack{display:flex}.cl-avstack-item{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;border:2px solid #151719;margin-left:-8px}.cl-avstack-item:first-child{margin-left:0}.cl-avstack-more{background:#2a2d32;color:#888}'});\n"
+  },
+  {
+   "name": "Animated Label Text Field",
+   "file": "recipes-52.js",
+   "duplicateOf": "Rising Placeholder Field",
+   "source": "R({c:'forms',n:'Animated Label Text Field',d:'Input field with label that floats up when focused',l:'Easy',h:'<div class=\"cl-floatinput\"><input type=\"text\" class=\"cl-floatinput-field\" id=\"cl-floatinput\" placeholder=\" \"><label class=\"cl-floatinput-label\" for=\"cl-floatinput\">Email address</label></div>',css:'.cl-floatinput{position:relative;max-width:320px}.cl-floatinput-field{width:100%;padding:18px 14px 8px;background:#1e2024;border:1px solid #2a2d32;border-radius:10px;color:#f5f5f0;font-size:.9rem;outline:none;box-sizing:border-box}.cl-floatinput-field:focus{border-color:#B9F36B}.cl-floatinput-label{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#888;font-size:.88rem;pointer-events:none;transition:all .15s}.cl-floatinput-field:focus+.cl-floatinput-label,.cl-floatinput-field:not(:placeholder-shown)+.cl-floatinput-label{top:8px;transform:none;font-size:.7rem;color:#B9F36B}@media(prefers-reduced-motion:reduce){.cl-floatinput-label{transition:none}}'});\n"
+  },
+  {
+   "name": "Text Centered Divider",
+   "file": "recipes-53.js",
+   "duplicateOf": "Text Label Divider",
+   "source": "R({c:'dividers',n:'Text Centered Divider',d:'Horizontal line with centered text label',l:'Easy',h:'<div class=\"cl-textdiv\"><span>or continue with</span></div>',css:'.cl-textdiv{display:flex;align-items:center;gap:12px;max-width:300px}.cl-textdiv::before,.cl-textdiv::after{content:\"\";flex:1;height:1px;background:#2a2d32}.cl-textdiv span{color:#888;font-size:.78rem;white-space:nowrap}'});\n"
+  },
+  {
+   "name": "Horizontal Snap Carousel",
+   "file": "recipes-53.js",
+   "duplicateOf": "Snap Scroll Cards",
+   "source": "R({c:'scroll',n:'Horizontal Snap Carousel',d:'Horizontal scrolling carousel with snap points',l:'Easy',h:'<div class=\"cl-snapcar\"><div class=\"cl-snapcar-track\"><div class=\"cl-snapcar-slide\">Slide 1</div><div class=\"cl-snapcar-slide\">Slide 2</div><div class=\"cl-snapcar-slide\">Slide 3</div><div class=\"cl-snapcar-slide\">Slide 4</div></div></div>',css:'.cl-snapcar{max-width:300px;overflow:hidden}.cl-snapcar-track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 0}.cl-snapcar-slide{min-width:200px;height:120px;background:#1e2024;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#888;font-size:.85rem;scroll-snap-align:start;flex-shrink:0}'});\n"
+  },
+  {
+   "name": "Layered Gradient Section",
+   "file": "recipes-53.js",
+   "duplicateOf": "Mesh Gradient Panel",
+   "source": "R({c:'backgrounds',n:'Layered Gradient Section',d:'Complex mesh gradient background panel',l:'Easy',h:'<div class=\"cl-meshgrad\"><p>Mesh gradient</p></div>',css:'.cl-meshgrad{min-height:180px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(185,243,107,.06) 0%,rgba(167,139,250,.06) 50%,rgba(185,243,107,.03) 100%),radial-gradient(at 20% 80%,rgba(185,243,107,.08),transparent 60%),radial-gradient(at 80% 20%,rgba(167,139,250,.08),transparent 60%),#0a0a0a}.cl-meshgrad p{color:#888;font-size:.9rem;margin:0}'});\n"
+  }
+ ]
+}

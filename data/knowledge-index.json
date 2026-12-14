@@ -1,18 +1,18 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-14T06:08:26.863Z",
+ "syncedAt": "2026-12-14T06:13:05.133Z",
  "stats": {
-  "components": 2200,
+  "components": 2186,
   "categories": 57,
-  "animated": 548,
-  "sections": 731,
+  "animated": 542,
+  "sections": 730,
   "withTailwind": 26,
   "withJavaScript": 605,
   "lessons": 11,
   "prompts": 42,
-  "resources": 2344,
+  "resources": 2330,
   "resourceTypes": {
-   "component": 2200,
+   "component": 2186,
    "prompt": 42,
    "documentation": 35,
    "product": 6,
@@ -31,19 +31,19 @@
   "frameworks": [
    {
     "id": "html",
-    "count": 2200
+    "count": 2186
    },
    {
     "id": "react",
-    "count": 2200
+    "count": 2186
    },
    {
     "id": "tsx",
-    "count": 2200
+    "count": 2186
    },
    {
     "id": "next",
-    "count": 2200
+    "count": 2186
    },
    {
     "id": "tailwind",
@@ -51,7 +51,7 @@
    },
    {
     "id": "systeme",
-    "count": 2200
+    "count": 2186
    }
   ]
  },
@@ -65,7 +65,7 @@
   {
    "id": "images",
    "name": "Images",
-   "count": 37,
+   "count": 36,
    "accessibility": "Requires alt text. Decorative images use alt=\"\"."
   },
   {
@@ -77,7 +77,7 @@
   {
    "id": "scroll",
    "name": "Scroll Effects",
-   "count": 51,
+   "count": 50,
    "accessibility": "Provide non-animated fallback. Respect prefers-reduced-motion."
   },
   {
@@ -95,31 +95,31 @@
   {
    "id": "forms",
    "name": "Forms",
-   "count": 70,
+   "count": 69,
    "accessibility": "Labels required for all inputs. Error messages linked with aria-describedby."
   },
   {
    "id": "backgrounds",
    "name": "Background Effects",
-   "count": 47,
+   "count": 46,
    "accessibility": "Decorative only. Ensure text contrast over backgrounds."
   },
   {
    "id": "hover",
    "name": "Hover Effects",
-   "count": 45,
+   "count": 44,
    "accessibility": "Provide keyboard equivalent. Never hide content behind hover-only."
   },
   {
    "id": "navigation",
    "name": "Navigation",
-   "count": 69,
+   "count": 68,
    "accessibility": "Use nav landmark. Indicate current page with aria-current."
   },
   {
    "id": "modals",
    "name": "Modals & Popups",
-   "count": 45,
+   "count": 44,
    "accessibility": "Focus trap, Escape to close, aria-modal, return focus on close."
   },
   {
@@ -149,13 +149,13 @@
   {
    "id": "footers",
    "name": "Footers",
-   "count": 31,
+   "count": 30,
    "accessibility": "Use contentinfo landmark. Links should be descriptive."
   },
   {
    "id": "dividers",
    "name": "Dividers",
-   "count": 33,
+   "count": 31,
    "accessibility": "Decorative, use role=separator or aria-hidden."
   },
   {
@@ -257,7 +257,7 @@
   {
    "id": "pagination",
    "name": "Breadcrumbs & Pagination",
-   "count": 31,
+   "count": 30,
    "accessibility": "Wrap in nav with aria-label. Mark the current page with aria-current=\"page\"."
   },
   {
@@ -299,7 +299,7 @@
   {
    "id": "entrance",
    "name": "Entrance Animations",
-   "count": 45,
+   "count": 44,
    "accessibility": "Content must be visible without JS and without motion: start hidden only after JS adds a class, and skip the animation for prefers-reduced-motion."
   },
   {
@@ -341,7 +341,7 @@
   {
    "id": "chat",
    "name": "Chat & Messaging",
-   "count": 31,
+   "count": 29,
    "accessibility": "Put new messages in a role=\"log\" region so screen readers hear them. Label the composer, and make Enter-to-send discoverable."
   },
   {
@@ -957,7 +957,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "14dd47cfe7eab680",
+   "hash": "2da3443e2e595e79",
    "status": "published"
   },
   {
@@ -4451,7 +4451,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "4cc1c2982519a465",
+   "hash": "3d075292596be751",
    "status": "published"
   },
   {
@@ -5345,7 +5345,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "2ff01258a89b94d6",
+   "hash": "8994c9131d6dd0ec",
    "status": "published"
   },
   {
@@ -5482,7 +5482,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "3ecc2a13417a65dc",
+   "hash": "a6588c372edbc2b0",
    "status": "published"
   },
   {
@@ -7098,7 +7098,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "0895d695fe4801ba",
+   "hash": "7615295260c3b6d2",
    "status": "published"
   },
   {
@@ -9328,7 +9328,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-12.js",
-   "hash": "a819ee601c82d5f0",
+   "hash": "7275d86195a35546",
    "status": "published"
   },
   {
@@ -12929,7 +12929,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-16.js",
-   "hash": "a132b737c742ba07",
+   "hash": "1b6e90c4d54865bb",
    "status": "published"
   },
   {
@@ -13753,7 +13753,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-17.js",
-   "hash": "e1a4b00f1e8e835f",
+   "hash": "7b3fd20fa9ed8a20",
    "status": "published"
   },
   {
@@ -13924,7 +13924,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-17.js",
-   "hash": "ad6c8eab748e9885",
+   "hash": "f9c417ce89b16d16",
    "status": "published"
   },
   {
@@ -16326,7 +16326,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "5a6179f097a47842",
+   "hash": "4d97c9dedbd140d6",
    "status": "published"
   },
   {
@@ -24231,7 +24231,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-37.js",
-   "hash": "0436323aaa974740",
+   "hash": "dfbee43bf462ce6f",
    "status": "published"
   },
   {
@@ -25360,24 +25360,6 @@
    ],
    "sourceFile": "recipes-38.js",
    "hash": "14524101182b708e",
-   "status": "published"
-  },
-  {
-   "id": "text-centered-section-divider",
-   "name": "Text-Centered Section Divider",
-   "category": "dividers",
-   "tags": [
-    "css-only"
-   ],
-   "frameworks": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "sourceFile": "recipes-38.js",
-   "hash": "19306af4fbaf7fdc",
    "status": "published"
   },
   {
@@ -27589,7 +27571,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-41.js",
-   "hash": "82df806ed5b5704c",
+   "hash": "7d777f2348e7aebc",
    "status": "published"
   },
   {
@@ -27979,7 +27961,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-41.js",
-   "hash": "aed72b46a29991aa",
+   "hash": "698f7ecb608209bc",
    "status": "published"
   },
   {
@@ -29393,7 +29375,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-42.js",
-   "hash": "2d4a2bdb43941682",
+   "hash": "15729b4e66c3aa1c",
    "status": "published"
   },
   {
@@ -29589,7 +29571,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-42.js",
-   "hash": "e243679b051056b3",
+   "hash": "364a655326b65d8d",
    "status": "published"
   },
   {
@@ -29957,7 +29939,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-42.js",
-   "hash": "d250caa8f75f4db5",
+   "hash": "92e1b121c6578656",
    "status": "published"
   },
   {
@@ -30702,26 +30684,6 @@
    "status": "published"
   },
   {
-   "id": "chat-typing-dots",
-   "name": "Chat Typing Dots",
-   "category": "chat",
-   "tags": [
-    "animated",
-    "responsive-tuned",
-    "css-only"
-   ],
-   "frameworks": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "sourceFile": "recipes-43.js",
-   "hash": "03af3475778939e1",
-   "status": "published"
-  },
-  {
    "id": "connection-lost-alert",
    "name": "Connection Lost Alert",
    "category": "errors",
@@ -31453,7 +31415,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-43.js",
-   "hash": "e9aa4b9038c3cdea",
+   "hash": "003a6f1122732dbe",
    "status": "published"
   },
   {
@@ -36170,26 +36132,6 @@
    "status": "published"
   },
   {
-   "id": "typing-indicator-bubbles",
-   "name": "Typing Indicator Bubbles",
-   "category": "chat",
-   "tags": [
-    "animated",
-    "responsive-tuned",
-    "css-only"
-   ],
-   "frameworks": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "sourceFile": "recipes-47.js",
-   "hash": "43f2fad2bf72c597",
-   "status": "published"
-  },
-  {
    "id": "message-reactions-row",
    "name": "Message Reactions Row",
    "category": "chat",
@@ -36695,27 +36637,6 @@
    "status": "published"
   },
   {
-   "id": "animated-underline-anchor",
-   "name": "Animated Underline Anchor",
-   "category": "hover",
-   "tags": [
-    "transition",
-    "hover",
-    "responsive-tuned",
-    "css-only"
-   ],
-   "frameworks": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "sourceFile": "recipes-47.js",
-   "hash": "e5e7a2ee1f47ae19",
-   "status": "published"
-  },
-  {
    "id": "slide-in-from-left",
    "name": "Slide In From Left",
    "category": "entrance",
@@ -36950,27 +36871,6 @@
    ],
    "sourceFile": "recipes-47.js",
    "hash": "6bcbd0d121f447a8",
-   "status": "published"
-  },
-  {
-   "id": "cursor-pagination-buttons",
-   "name": "Cursor Pagination Buttons",
-   "category": "pagination",
-   "tags": [
-    "transition",
-    "hover",
-    "responsive-tuned",
-    "css-only"
-   ],
-   "frameworks": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "sourceFile": "recipes-47.js",
-   "hash": "7eb728851d0ef123",
    "status": "published"
   },
   {
@@ -37627,25 +37527,6 @@
    "status": "published"
   },
   {
-   "id": "simple-site-footer",
-   "name": "Simple Site Footer",
-   "category": "footers",
-   "tags": [
-    "hover",
-    "css-only"
-   ],
-   "frameworks": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "sourceFile": "recipes-47.js",
-   "hash": "49312604fb1eada4",
-   "status": "published"
-  },
-  {
    "id": "project-phase-timeline",
    "name": "Project Phase Timeline",
    "category": "timeline",
@@ -37853,24 +37734,6 @@
    ],
    "sourceFile": "recipes-48.js",
    "hash": "3f623ed68c339a01",
-   "status": "published"
-  },
-  {
-   "id": "bottom-tab-bar-navigation",
-   "name": "Bottom Tab Bar Navigation",
-   "category": "navigation",
-   "tags": [
-    "css-only"
-   ],
-   "frameworks": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "sourceFile": "recipes-48.js",
-   "hash": "aaa72583b987cf50",
    "status": "published"
   },
   {
@@ -38105,24 +37968,6 @@
    ],
    "sourceFile": "recipes-48.js",
    "hash": "97dc9e18ae8e5d20",
-   "status": "published"
-  },
-  {
-   "id": "confirmation-alert-dialog",
-   "name": "Confirmation Alert Dialog",
-   "category": "modals",
-   "tags": [
-    "css-only"
-   ],
-   "frameworks": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "sourceFile": "recipes-48.js",
-   "hash": "c0a238e3d437226c",
    "status": "published"
   },
   {
@@ -38937,26 +38782,6 @@
    "status": "published"
   },
   {
-   "id": "fade-up-card-entrance",
-   "name": "Fade Up Card Entrance",
-   "category": "entrance",
-   "tags": [
-    "animated",
-    "responsive-tuned",
-    "css-only"
-   ],
-   "frameworks": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "sourceFile": "recipes-48.js",
-   "hash": "42ac66c1070d2134",
-   "status": "published"
-  },
-  {
    "id": "annual-billing-toggle",
    "name": "Annual Billing Toggle",
    "category": "pricing",
@@ -39106,7 +38931,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-49.js",
-   "hash": "2fcbeae30a505597",
+   "hash": "5a7fa54adacdf94e",
    "status": "published"
   },
   {
@@ -40408,24 +40233,6 @@
    "status": "published"
   },
   {
-   "id": "rounded-avatar-stack",
-   "name": "Rounded Avatar Stack",
-   "category": "images",
-   "tags": [
-    "css-only"
-   ],
-   "frameworks": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "sourceFile": "recipes-50.js",
-   "hash": "8e507708cd364e88",
-   "status": "published"
-  },
-  {
    "id": "glow-border-hover",
    "name": "Glow Border Hover",
    "category": "hover",
@@ -40888,7 +40695,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-50.js",
-   "hash": "9116a6e7ffc50922",
+   "hash": "da32b12b1413d965",
    "status": "published"
   },
   {
@@ -41784,7 +41591,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-51.js",
-   "hash": "c52f57f4c3d17c70",
+   "hash": "ceef769f1d95a094",
    "status": "published"
   },
   {
@@ -42592,27 +42399,6 @@
    "status": "published"
   },
   {
-   "id": "animated-label-text-field",
-   "name": "Animated Label Text Field",
-   "category": "forms",
-   "tags": [
-    "transition",
-    "responsive-tuned",
-    "form",
-    "css-only"
-   ],
-   "frameworks": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "sourceFile": "recipes-52.js",
-   "hash": "a418f8aaf9257ecb",
-   "status": "published"
-  },
-  {
    "id": "batch-select-checkbox-list",
    "name": "Batch Select Checkbox List",
    "category": "forms",
@@ -42726,7 +42512,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-52.js",
-   "hash": "38be904a7ba7b45e",
+   "hash": "73a9816ced1f14f9",
    "status": "published"
   },
   {
@@ -44026,7 +43812,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-53.js",
-   "hash": "7a8cb499dbea6b97",
+   "hash": "35b628fae73b18ec",
    "status": "published"
   },
   {
@@ -44063,7 +43849,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-53.js",
-   "hash": "ff8acce77096f19e",
+   "hash": "411711a854adf97b",
    "status": "published"
   },
   {
@@ -44099,7 +43885,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-53.js",
-   "hash": "9ca567f677e6efec",
+   "hash": "755ce5d2a0b7df5b",
    "status": "published"
   },
   {
@@ -44117,7 +43903,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-53.js",
-   "hash": "e4e5ffd50d8917e5",
+   "hash": "15c26b61577a1315",
    "status": "published"
   },
   {
@@ -44435,24 +44221,6 @@
    ],
    "sourceFile": "recipes-53.js",
    "hash": "916a6974e2fceefe",
-   "status": "published"
-  },
-  {
-   "id": "text-centered-divider",
-   "name": "Text Centered Divider",
-   "category": "dividers",
-   "tags": [
-    "css-only"
-   ],
-   "frameworks": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "sourceFile": "recipes-53.js",
-   "hash": "1c071ec344f90159",
    "status": "published"
   },
   {
@@ -44915,24 +44683,6 @@
    "status": "published"
   },
   {
-   "id": "horizontal-snap-carousel",
-   "name": "Horizontal Snap Carousel",
-   "category": "scroll",
-   "tags": [
-    "css-only"
-   ],
-   "frameworks": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "sourceFile": "recipes-53.js",
-   "hash": "03c3262255a11cdb",
-   "status": "published"
-  },
-  {
    "id": "before-after-comparison",
    "name": "Before After Comparison",
    "category": "images",
@@ -45002,25 +44752,6 @@
    ],
    "sourceFile": "recipes-53.js",
    "hash": "af427d4f8f966b05",
-   "status": "published"
-  },
-  {
-   "id": "layered-gradient-section",
-   "name": "Layered Gradient Section",
-   "category": "backgrounds",
-   "tags": [
-    "gradient",
-    "css-only"
-   ],
-   "frameworks": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "sourceFile": "recipes-53.js",
-   "hash": "f37f4d0595a5565d",
    "status": "published"
   },
   {
@@ -84654,35 +84385,6 @@
    "hash": "160088368f9b0038"
   },
   {
-   "key": "component:text-centered-section-divider",
-   "id": "text-centered-section-divider",
-   "type": "component",
-   "name": "Text-Centered Section Divider",
-   "summary": "A divider with a centered label text, useful for separating form or content sections.",
-   "status": "published",
-   "source": "recipes-38.js",
-   "href": "#component/text-centered-section-divider",
-   "tags": [
-    "css-only"
-   ],
-   "platforms": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "capabilities": [
-    "source implementation",
-    "center layout"
-   ],
-   "limitations": [
-    "No hand-written Tailwind version is published for this component."
-   ],
-   "relations": [],
-   "hash": "9062b8d79339502c"
-  },
-  {
    "key": "component:welcome-hero-banner",
    "id": "welcome-hero-banner",
    "type": "component",
@@ -93134,38 +92836,6 @@
    ],
    "relations": [],
    "hash": "34b42151a5a56e76"
-  },
-  {
-   "key": "component:chat-typing-dots",
-   "id": "chat-typing-dots",
-   "type": "component",
-   "name": "Chat Typing Dots",
-   "summary": "Animated dots showing someone is typing",
-   "status": "published",
-   "source": "recipes-43.js",
-   "href": "#component/chat-typing-dots",
-   "tags": [
-    "animated",
-    "responsive-tuned",
-    "css-only"
-   ],
-   "platforms": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "capabilities": [
-    "source implementation",
-    "center layout",
-    "motion"
-   ],
-   "limitations": [
-    "No hand-written Tailwind version is published for this component."
-   ],
-   "relations": [],
-   "hash": "8f3ea96cdc7f11a1"
   },
   {
    "key": "component:connection-lost-alert",
@@ -101875,38 +101545,6 @@
    "hash": "1ebc51193d236d25"
   },
   {
-   "key": "component:typing-indicator-bubbles",
-   "id": "typing-indicator-bubbles",
-   "type": "component",
-   "name": "Typing Indicator Bubbles",
-   "summary": "Animated dots showing someone is typing in chat",
-   "status": "published",
-   "source": "recipes-47.js",
-   "href": "#component/typing-indicator-bubbles",
-   "tags": [
-    "animated",
-    "responsive-tuned",
-    "css-only"
-   ],
-   "platforms": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "capabilities": [
-    "source implementation",
-    "center layout",
-    "motion"
-   ],
-   "limitations": [
-    "No hand-written Tailwind version is published for this component."
-   ],
-   "relations": [],
-   "hash": "25ef0246b6fb9a3d"
-  },
-  {
    "key": "component:message-reactions-row",
    "id": "message-reactions-row",
    "type": "component",
@@ -102708,39 +102346,6 @@
    "hash": "004e5c72d496406d"
   },
   {
-   "key": "component:animated-underline-anchor",
-   "id": "animated-underline-anchor",
-   "type": "component",
-   "name": "Animated Underline Anchor",
-   "summary": "Link with underline that slides in from left on hover",
-   "status": "published",
-   "source": "recipes-47.js",
-   "href": "#component/animated-underline-anchor",
-   "tags": [
-    "transition",
-    "hover",
-    "responsive-tuned",
-    "css-only"
-   ],
-   "platforms": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "capabilities": [
-    "source implementation",
-    "center layout",
-    "motion"
-   ],
-   "limitations": [
-    "No hand-written Tailwind version is published for this component."
-   ],
-   "relations": [],
-   "hash": "fd132d12d734ade4"
-  },
-  {
    "key": "component:slide-in-from-left",
    "id": "slide-in-from-left",
    "type": "component",
@@ -103114,38 +102719,6 @@
    ],
    "relations": [],
    "hash": "6bd917a99bedb001"
-  },
-  {
-   "key": "component:cursor-pagination-buttons",
-   "id": "cursor-pagination-buttons",
-   "type": "component",
-   "name": "Cursor Pagination Buttons",
-   "summary": "Previous and next buttons for cursor-based pagination",
-   "status": "published",
-   "source": "recipes-47.js",
-   "href": "#component/cursor-pagination-buttons",
-   "tags": [
-    "transition",
-    "hover",
-    "responsive-tuned",
-    "css-only"
-   ],
-   "platforms": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "capabilities": [
-    "source implementation",
-    "center layout"
-   ],
-   "limitations": [
-    "No hand-written Tailwind version is published for this component."
-   ],
-   "relations": [],
-   "hash": "52ceeb5a047d4a77"
   },
   {
    "key": "component:share-count-button-row",
@@ -104189,37 +103762,6 @@
    "hash": "1867d513bd59737a"
   },
   {
-   "key": "component:simple-site-footer",
-   "id": "simple-site-footer",
-   "type": "component",
-   "name": "Simple Site Footer",
-   "summary": "Simple centered footer with copyright and links",
-   "status": "published",
-   "source": "recipes-47.js",
-   "href": "#component/simple-site-footer",
-   "tags": [
-    "hover",
-    "css-only"
-   ],
-   "platforms": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "capabilities": [
-    "source implementation",
-    "center layout",
-    "full-width section"
-   ],
-   "limitations": [
-    "No hand-written Tailwind version is published for this component."
-   ],
-   "relations": [],
-   "hash": "c6ab90a862f54a75"
-  },
-  {
    "key": "component:project-phase-timeline",
    "id": "project-phase-timeline",
    "type": "component",
@@ -104553,35 +104095,6 @@
    ],
    "relations": [],
    "hash": "99283458d9e1226d"
-  },
-  {
-   "key": "component:bottom-tab-bar-navigation",
-   "id": "bottom-tab-bar-navigation",
-   "type": "component",
-   "name": "Bottom Tab Bar Navigation",
-   "summary": "Mobile-style bottom tab bar with icons and labels",
-   "status": "published",
-   "source": "recipes-48.js",
-   "href": "#component/bottom-tab-bar-navigation",
-   "tags": [
-    "css-only"
-   ],
-   "platforms": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "capabilities": [
-    "source implementation",
-    "center layout"
-   ],
-   "limitations": [
-    "No hand-written Tailwind version is published for this component."
-   ],
-   "relations": [],
-   "hash": "05c7a3dc11585e6b"
   },
   {
    "key": "component:vertical-icon-sidebar",
@@ -104954,35 +104467,6 @@
    ],
    "relations": [],
    "hash": "68e09e96a905cdee"
-  },
-  {
-   "key": "component:confirmation-alert-dialog",
-   "id": "confirmation-alert-dialog",
-   "type": "component",
-   "name": "Confirmation Alert Dialog",
-   "summary": "Modal confirmation dialog with destructive action warning",
-   "status": "published",
-   "source": "recipes-48.js",
-   "href": "#component/confirmation-alert-dialog",
-   "tags": [
-    "css-only"
-   ],
-   "platforms": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "capabilities": [
-    "source implementation",
-    "center layout"
-   ],
-   "limitations": [
-    "No hand-written Tailwind version is published for this component."
-   ],
-   "relations": [],
-   "hash": "2dd5c895c3028741"
   },
   {
    "key": "component:sliding-drawer-panel",
@@ -106285,38 +105769,6 @@
    ],
    "relations": [],
    "hash": "a6992f8b9cc4ce25"
-  },
-  {
-   "key": "component:fade-up-card-entrance",
-   "id": "fade-up-card-entrance",
-   "type": "component",
-   "name": "Fade Up Card Entrance",
-   "summary": "Card that fades in and slides up on page load",
-   "status": "published",
-   "source": "recipes-48.js",
-   "href": "#component/fade-up-card-entrance",
-   "tags": [
-    "animated",
-    "responsive-tuned",
-    "css-only"
-   ],
-   "platforms": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "capabilities": [
-    "source implementation",
-    "center layout",
-    "motion"
-   ],
-   "limitations": [
-    "No hand-written Tailwind version is published for this component."
-   ],
-   "relations": [],
-   "hash": "bd703b6f641cafac"
   },
   {
    "key": "component:annual-billing-toggle",
@@ -108638,35 +108090,6 @@
    ],
    "relations": [],
    "hash": "6c49d9886e798f75"
-  },
-  {
-   "key": "component:rounded-avatar-stack",
-   "id": "rounded-avatar-stack",
-   "type": "component",
-   "name": "Rounded Avatar Stack",
-   "summary": "Overlapping row of circular avatars",
-   "status": "published",
-   "source": "recipes-50.js",
-   "href": "#component/rounded-avatar-stack",
-   "tags": [
-    "css-only"
-   ],
-   "platforms": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "capabilities": [
-    "source implementation",
-    "center layout"
-   ],
-   "limitations": [
-    "No hand-written Tailwind version is published for this component."
-   ],
-   "relations": [],
-   "hash": "43914be29bbc9f0a"
   },
   {
    "key": "component:glow-border-hover",
@@ -112152,38 +111575,6 @@
    "hash": "31b302d15347c175"
   },
   {
-   "key": "component:animated-label-text-field",
-   "id": "animated-label-text-field",
-   "type": "component",
-   "name": "Animated Label Text Field",
-   "summary": "Input field with label that floats up when focused",
-   "status": "published",
-   "source": "recipes-52.js",
-   "href": "#component/animated-label-text-field",
-   "tags": [
-    "transition",
-    "responsive-tuned",
-    "form",
-    "css-only"
-   ],
-   "platforms": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "capabilities": [
-    "source implementation",
-    "center layout"
-   ],
-   "limitations": [
-    "No hand-written Tailwind version is published for this component."
-   ],
-   "relations": [],
-   "hash": "747857ecc0ce7059"
-  },
-  {
    "key": "component:batch-select-checkbox-list",
    "id": "batch-select-checkbox-list",
    "type": "component",
@@ -115119,35 +114510,6 @@
    "hash": "60500f1037deaa81"
   },
   {
-   "key": "component:text-centered-divider",
-   "id": "text-centered-divider",
-   "type": "component",
-   "name": "Text Centered Divider",
-   "summary": "Horizontal line with centered text label",
-   "status": "published",
-   "source": "recipes-53.js",
-   "href": "#component/text-centered-divider",
-   "tags": [
-    "css-only"
-   ],
-   "platforms": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "capabilities": [
-    "source implementation",
-    "center layout"
-   ],
-   "limitations": [
-    "No hand-written Tailwind version is published for this component."
-   ],
-   "relations": [],
-   "hash": "76d70516bcc39de0"
-  },
-  {
    "key": "component:radial-timer-gauge",
    "id": "radial-timer-gauge",
    "type": "component",
@@ -115880,36 +115242,6 @@
    "hash": "cf48921c42d16426"
   },
   {
-   "key": "component:horizontal-snap-carousel",
-   "id": "horizontal-snap-carousel",
-   "type": "component",
-   "name": "Horizontal Snap Carousel",
-   "summary": "Horizontal scrolling carousel with snap points",
-   "status": "published",
-   "source": "recipes-53.js",
-   "href": "#component/horizontal-snap-carousel",
-   "tags": [
-    "css-only"
-   ],
-   "platforms": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "capabilities": [
-    "source implementation",
-    "center layout",
-    "motion"
-   ],
-   "limitations": [
-    "No hand-written Tailwind version is published for this component."
-   ],
-   "relations": [],
-   "hash": "2bc8239bef2aa59a"
-  },
-  {
    "key": "component:before-after-comparison",
    "id": "before-after-comparison",
    "type": "component",
@@ -116024,37 +115356,6 @@
    ],
    "relations": [],
    "hash": "89e9b3589d1ee487"
-  },
-  {
-   "key": "component:layered-gradient-section",
-   "id": "layered-gradient-section",
-   "type": "component",
-   "name": "Layered Gradient Section",
-   "summary": "Complex mesh gradient background panel",
-   "status": "published",
-   "source": "recipes-53.js",
-   "href": "#component/layered-gradient-section",
-   "tags": [
-    "gradient",
-    "css-only"
-   ],
-   "platforms": [
-    "html",
-    "react",
-    "tsx",
-    "next",
-    "systeme"
-   ],
-   "capabilities": [
-    "source implementation",
-    "center layout",
-    "motion"
-   ],
-   "limitations": [
-    "No hand-written Tailwind version is published for this component."
-   ],
-   "relations": [],
-   "hash": "c9a0a8a8443cf7f1"
   },
   {
    "key": "component:platform-share-popup",

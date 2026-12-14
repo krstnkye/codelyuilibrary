@@ -827,6 +827,5 @@ css:`.clj-mile{width:min(560px,100%);box-sizing:border-box;padding:20px 30px 50p
 .clj-mile .m{position:absolute;top:50%;display:grid;place-items:center;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#22272B;border:2px solid #343A3F;box-sizing:border-box}
 .clj-mile .m.on{background:#B9F36B;border-color:#B9F36B}
 .clj-mile em{font:700 10px Inter,sans-serif;font-style:normal;color:#F5F5F0}.clj-mile .m.on em{color:#151719}
-.clj-mile small{position:absolute;top:34px;white-space:nowrap;font-size:12px}.clj-mile .m.on small{color:#F5F5F0}
-/* a11y: contrast and focus */.clj-mile .m > small{color:#626260}`,
+.clj-mile small{position:absolute;top:34px;white-space:nowrap;font-size:12px}.clj-mile .m.on small{color:#F5F5F0}`,
 js:``});

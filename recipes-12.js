@@ -99,7 +99,8 @@ css:`.clc-var{box-sizing:border-box;width:min(380px,100%);color:#C9CDD1;font-fam
 .clc-var label:has(:focus-visible){outline:2px solid #B9F36B;outline-offset:3px;border-radius:12px}
 .clc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){.clc-var,.clc-var *,.clc-var::before,.clc-var::after,.clc-var *::before,.clc-var *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-/* a11y: contrast and focus */.clc-var .clc-sr{color:#ffffff}.clc-var .sz > label:nth-of-type(1) > span{color:#8c9095}`,
+/* a11y: contrast and focus */.clc-var .clc-sr{color:#ffffff}.clc-var .sz > label:nth-of-type(1) > span{color:#8c9095}
+/* a11y: contrast and focus */.clc-var .clc-sr{color:#151719}`,
 js:`(function(){
 var f=document.querySelector('[data-var]');if(!f)return;
 f.addEventListener('change',function(e){var o=f.querySelector('[data-out="'+(e.target.name==='clc-c'?'c':'s')+'"]');if(o)o.textContent=e.target.value;});

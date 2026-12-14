@@ -339,7 +339,8 @@ css:`.cl-poc{width:340px;max-width:100%;padding:30px;border-radius:20px;backgrou
 .cl-poc a{display:block;padding:16px;border-radius:12px;background:#B9F36B;color:#151719;font-weight:800;text-decoration:none;font-size:17px;margin-bottom:12px}
 .cl-poc small{color:#92999F;font-size:12px}
 @media(max-width:480px){.cl-poc{max-width:100%}.cl-poc,.cl-poc *{box-sizing:border-box}}
-/* a11y: contrast and focus */.cl-poc .cl-poc-k{color:#ffffff}`});
+/* a11y: contrast and focus */.cl-poc .cl-poc-k{color:#ffffff}
+/* a11y: contrast and focus */.cl-poc .cl-poc-k{color:#151719}`});
 
 R({c:'pricing',n:'Pricing Comparison Table',d:'Feature-by-feature comparison table with check and cross icons. Scrolls on mobile.',l:'Medium',s:'.cl-pcmp',
 h:`<div class="cl-pcmp"><table><thead><tr><th>Feature</th><th>Free</th><th class="hot">Pro</th><th>Team</th></tr></thead>

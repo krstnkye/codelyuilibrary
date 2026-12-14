@@ -386,6 +386,7 @@ css:`.cl-bell{position:relative;color:#F5F5F0;margin-bottom:220px}
 .cl-bell ul{list-style:none;margin:0;padding:0}.cl-bell li{position:relative;padding:12px 14px 12px 28px;font-size:13px;color:#92999F;border-bottom:1px solid #343A3F}
 .cl-bell li b{color:#F5F5F0}.cl-bell li small{float:right}
 .cl-bell li.u::before{content:"";position:absolute;left:12px;top:18px;width:7px;height:7px;border-radius:50%;background:#B9F36B}
-/* a11y: contrast and focus */.cl-bell > button{color:#999999}.cl-bell > button > i{color:#ffffff}`,
+/* a11y: contrast and focus */.cl-bell > button{color:#999999}.cl-bell > button > i{color:#ffffff}
+/* a11y: contrast and focus */.cl-bell > button > i{color:#151719}`,
 js:`(function(){document.querySelectorAll('.cl-bell').forEach(function(w){var b=w.querySelector('button');b.onclick=function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')};
 w.querySelector('h5 a').onclick=function(e){e.preventDefault();w.querySelectorAll('li.u').forEach(function(l){l.classList.remove('u')});var i=b.querySelector('i');if(i)i.remove();b.setAttribute('aria-label','Notifications')}});})();`});

@@ -422,7 +422,7 @@ css:`.cl-gbc{position:relative;width:260px;border-radius:18px;background:#22272B
 @keyframes cl-gbc{to{background-position:200% 200%}}`});
 
 R({c:'modals',n:'Slide-in Side Drawer',d:'Off-canvas drawer that slides in from the right with a backdrop. Escape closes.',l:'Medium',s:'.cl-sdr',
-h:`<button class="cl-sdr-open">Open cart</button><div class="cl-sdr" aria-hidden="true"><div class="bk"></div><aside role="dialog" aria-modal="true" aria-label="Your cart"><header><h4>Your cart</h4><button class="x" aria-label="Close">×</button></header><p>2 items &middot; $96</p><a href="#">Checkout</a></aside></div>`,
+h:`<button class="cl-sdr-open">Open cart</button><div class="cl-sdr" aria-hidden="true" inert><div class="bk"></div><aside role="dialog" aria-modal="true" aria-label="Your cart"><header><h4>Your cart</h4><button class="x" aria-label="Close">×</button></header><p>2 items &middot; $96</p><a href="#">Checkout</a></aside></div>`,
 css:`.cl-sdr-open{padding:12px 20px;border-radius:10px;border:0;background:#B9F36B;color:#151719;font:inherit;font-weight:700;cursor:pointer}
 .cl-sdr{position:fixed;inset:0;z-index:9999;pointer-events:none}
 .cl-sdr .bk{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .3s}
@@ -432,7 +432,7 @@ css:`.cl-sdr-open{padding:12px 20px;border-radius:10px;border:0;background:#B9F3
 .cl-sdr .x{border:0;background:none;color:#92999F;font-size:26px;cursor:pointer}
 .cl-sdr p{color:#92999F}.cl-sdr a{display:block;text-align:center;padding:13px;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.cl-sdr,.cl-sdr *,.cl-sdr::before,.cl-sdr::after,.cl-sdr *::before,.cl-sdr *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
-js:`(function(){var d=document.querySelector('.cl-sdr'),o=document.querySelector('.cl-sdr-open');if(!d)return;function set(v){d.classList.toggle('on',v);d.setAttribute('aria-hidden',!v);if(v)d.querySelector('.x').focus();else o.focus()}
+js:`(function(){var d=document.querySelector('.cl-sdr'),o=document.querySelector('.cl-sdr-open');if(!d)return;function set(v){d.classList.toggle('on',v);d.setAttribute('aria-hidden',!v);if(v)d.removeAttribute('inert');else d.setAttribute('inert','');if(v)d.querySelector('.x').focus();else o.focus()}
 o.onclick=function(){set(true)};d.querySelector('.x').onclick=function(){set(false)};d.querySelector('.bk').onclick=function(){set(false)};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))set(false)})})();`});
 
 R({c:'modals',n:'Exit Intent Discount Popup',d:'Popup that appears when the mouse leaves toward the top of the window, once per visit.',l:'Medium',s:'.cl-exit',
