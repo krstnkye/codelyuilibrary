@@ -32,8 +32,9 @@ const { createProjects } = require('./server/projects.js');
 const projects = createProjects({ dataDir: dataDir, auth: auth, json: json });
 const { createClientWorkspaces } = require('./server/client-workspaces.js');
 const { createPersonalizationRoutes } = require('./server/personalization-routes.js');
+const { createBrandRoutes } = require('./server/brand-routes.js');
 const clientWorkspaces = createClientWorkspaces({ dataDir: dataDir, auth: auth, json: json, send: send, projectStore: projects.store });
-const application = Object.freeze({ auth: auth, projects: projects, personalization: null, clientWorkspaces: clientWorkspaces, provider: provider, persistence: null, aiEnabled: true });
+const application = Object.freeze({ auth: auth, projects: projects, personalization: null, brands: null, assets: null, clientWorkspaces: clientWorkspaces, provider: provider, persistence: null, aiEnabled: true });
 const BODY_LIMIT = 200 * 1024;
 const RATE = { windowMs: 60000, max: +(process.env.CODELY_AI_RATE_LIMIT || 20) };
 const hits = new Map();
@@ -199,8 +200,9 @@ async function handle(req, res, base, app) {
   const member = url.indexOf('/api/') === 0 ? await app.auth.member(req) : null;
   if (url.indexOf('/api/') === 0 && !member) return json(res, 401, { error: 'Sign in first.' });
   if (url.indexOf('/api/account/') === 0) {
-    if (!app.personalization) return json(res, 503, { error: 'Account persistence is not available in this application environment.', code: 'persistence_route_unavailable' });
-    const handled = await app.personalization.handle(req, res, url, member); if (handled !== false) return;
+    if (app.personalization) { const handled = await app.personalization.handle(req, res, url, member); if (handled !== false) return; }
+    if (app.brands) { const handled = await app.brands.handle(req, res, url, member); if (handled !== false) return; }
+    return json(res, 503, { error: 'Account persistence is not available for this route in the current application environment.', code: 'persistence_route_unavailable' });
   }
   if (url === '/api/projects' || url.indexOf('/api/projects/') === 0) { app.projects.handle(req, res, url, member); return; }
   if (url === '/api/client-workspaces' || url.indexOf('/api/client-workspaces/') === 0) { if (!app.clientWorkspaces) return json(res, 503, { error: 'Client workspaces are not available in this persistence test build.', code: 'persistence_route_unavailable' }); app.clientWorkspaces.handle(req, res, url, member); return; }
@@ -237,7 +239,8 @@ async function createPostgresTestApplication(options) {
   const testAuth = createAuth({ dataDir: options.dataDir || dataDir, env: env, json: json, dataEnvironment: testEnvironment, repositories: persistence.repositories });
   const testProjects = createProjects({ dataDir: options.dataDir || dataDir, auth: testAuth, json: json, store: persistence.repositories.projects });
   const testPersonalization = createPersonalizationRoutes({ repository: persistence.repositories.personalization, auth: testAuth, json: json });
-  const testApplication = Object.freeze({ auth: testAuth, projects: testProjects, personalization: testPersonalization, clientWorkspaces: null, provider: options.provider || createProvider({ env: env }), persistence: persistence, aiEnabled: false });
+  const testBrands = createBrandRoutes({ repository: persistence.repositories.brands, auth: testAuth, json: json });
+  const testApplication = Object.freeze({ auth: testAuth, projects: testProjects, personalization: testPersonalization, brands: testBrands, assets: null, clientWorkspaces: null, provider: options.provider || createProvider({ env: env }), persistence: persistence, aiEnabled: false });
   const testServer = createServer(options.root || root, testApplication);
   let closed = false;
   async function close() {

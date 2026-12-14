@@ -70,9 +70,11 @@ liveTest('two PostgreSQL-backed Codely HTTP instances share sessions, projects a
   assert.deepEqual((await aliceB.get('/api/account/favorites')).body.favorites, ['component:glass-hero', 'prompt:launch']);
   const collection = await aliceB.write('PUT', '/api/account/collections', { collection: { name: 'HTTP Launch', resources: ['component:glass-hero'] } });
   assert.equal(collection.status, 201); assert.ok((await aliceA.get('/api/account/collections')).body.collections.some(function (value) { return value.id === collection.body.collection.id; }));
+  const brand = await aliceA.write('PUT', '/api/account/brands', { brandProfile: { profile: { id: 'http-launch', name: 'HTTP Launch', colors: { primary: '#165DFF' }, typography: { heading: 'Inter', body: 'Inter', code: '' }, personality: ['clear'], tone: 'Direct', layoutPreferences: [], motionGuidelines: 'Respect reduced motion', logoAssetIds: [], approvedAssetIds: [], instructions: '' } } });
+  assert.equal(brand.status, 201); assert.ok((await aliceB.get('/api/account/brands')).body.brandProfiles.some(function (value) { return value.id === brand.body.brandProfile.id; }));
 
   const bob = client(baseB); await bob.session(); assert.equal((await bob.write('POST', '/api/auth/login', { email: 'bob@qa.invalid', password: password })).status, 200);
-  assert.equal((await bob.get('/api/projects/' + created.id)).status, 404); assert.deepEqual((await bob.get('/api/account/favorites')).body.favorites, []);
+  assert.equal((await bob.get('/api/projects/' + created.id)).status, 404); assert.deepEqual((await bob.get('/api/account/favorites')).body.favorites, []); assert.equal((await bob.get('/api/account/brands/' + brand.body.brandProfile.id)).status, 404);
 
   await first.close();
   third = await createPostgresTestApplication({ env: env() }); const baseC = await listen(third); const aliceC = aliceA.clone(baseC);

@@ -114,6 +114,12 @@
 - Local execution: explicitly skipped because `DATABASE_URL` is not configured; no live success is claimed. The PowerShell host also has no `bash`, so the one-command Docker runner could not be syntax-executed here.
 - Agent 03 command: `bash qa/postgres/run-acceptance.sh`. A valid result must include the new application HTTP test in addition to the repository, RLS, outage and backup/restore gates.
 
+## Brand Profile HTTP checkpoint
+
+- Brand list/create/detail use authenticated account ownership and the existing optimistic revision repository; a second account receives 404 for another account's identifier.
+- Focused brand/asset metadata and composition tests: 6/6 passed; lint passed for 350 files and 809 recipes. Full `npm test`: 172 passed, 9 skipped (including the new live application check), 27 explicit TODO gates, 0 failed (208 total). The live two-instance test now includes Brand Profile synchronization and remains skipped locally pending Agent 03 execution.
+- Brand Kit frontend synchronization and private binary brand assets are not represented as complete.
+
 ## Executed validation
 
 Focused Node tests validate explicit driver selection, no silent fallback, test-target authorization, repository shape, UUID rejection, explicit legacy migration sources, transactional project save SQL, stale revision conflict, schema compatibility and required migration/RLS controls.
