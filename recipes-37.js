@@ -116,7 +116,8 @@ css:`.cl-steps{display:flex;gap:0;counter-reset:step}
 .cl-step.active span{background:#A78BFA;color:#F5F5F0}
 .cl-step.done::before,.cl-step.active::before{background:#B9F36B}
 .cl-step label{display:block;margin-top:6px;font:500 12px/1 var(--font-ui,Inter,sans-serif);color:#899198}
-.cl-step.active label{color:#F5F5F0}`});
+.cl-step.active label{color:#F5F5F0}
+/* a11y: contrast and focus */.cl-steps .cl-step > span{color:#ffffff}`});
 
 R({c:'forms',n:'Inline Editable Field',d:'A text field that looks like plain text until clicked, then becomes editable.',l:'Medium',s:'.cl-ief',
 h:'<div class="cl-ief"><span class="cl-ief-val" contenteditable="true" role="textbox" aria-label="Project name">My Project</span><svg class="cl-ief-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3l4 4L7 21H3v-4L17 3z"/></svg></div>',

@@ -55,7 +55,8 @@ css:`.cl-ncb{position:relative;width:52px;height:52px;border-radius:14px;border:
 .cl-ncb span{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#FF7777;color:#fff;font:700 12px/22px Inter,sans-serif;border:2px solid #151719}
 .cl-ncb span.pop{animation:cl-ncb .4s}
 @keyframes cl-ncb{40%{transform:scale(1.5)}}
-.cl-ncb-add{padding:12px 18px;border-radius:10px;border:0;background:#B9F36B;color:#151719;font:inherit;font-weight:700;cursor:pointer}`,
+.cl-ncb-add{padding:12px 18px;border-radius:10px;border:0;background:#B9F36B;color:#151719;font:inherit;font-weight:700;cursor:pointer}
+/* a11y: contrast and focus */.cl-ncb{color:#999999}.cl-ncb > span{color:#ffffff}`,
 js:`(function(){var b=document.querySelector('.cl-ncb'),s=b&&b.querySelector('span'),a=document.querySelector('.cl-ncb-add');if(!a)return;a.onclick=function(){var n=+s.textContent+1;s.textContent=n;b.setAttribute('aria-label','Cart, '+n+' items');s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}})();`});
 
 /* ================= AVATARS & PROFILES ================= */
@@ -201,7 +202,8 @@ css:`.cl-dlt-demo{display:grid;justify-items:center;gap:14px;padding:40px 60px;b
 .cl-dlt .k{position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:#B9F36B;transition:transform .4s cubic-bezier(.4,1.4,.6,1);transform:translateX(38px)}
 .cl-dlt[aria-checked=false] .k{transform:none;background:#fff}
 .cl-dlt .i{position:relative;font-size:15px}
-@media (prefers-reduced-motion:reduce){.cl-dlt-demo,.cl-dlt,.cl-dlt *,.cl-dlt::before,.cl-dlt::after,.cl-dlt *::before,.cl-dlt *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+@media (prefers-reduced-motion:reduce){.cl-dlt-demo,.cl-dlt,.cl-dlt *,.cl-dlt::before,.cl-dlt::after,.cl-dlt *::before,.cl-dlt *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+/* a11y: contrast and focus */.cl-dlt .i{color:#a6a6a6}`,
 js:`(function(){document.querySelectorAll('.cl-dlt').forEach(function(t){var w=t.closest('.cl-dlt-demo'),l=w&&w.querySelector('.cl-dlt-l');
 function set(dark){t.setAttribute('aria-checked',dark);document.documentElement.setAttribute('data-theme',dark?'dark':'light');if(w)w.classList.toggle('light',!dark);if(l)l.textContent=dark?'Dark':'Light';try{localStorage.setItem('cl-theme',dark?'dark':'light')}catch(e){}}
 var s;try{s=localStorage.getItem('cl-theme')}catch(e){}set(s?s==='dark':true);t.onclick=function(){set(t.getAttribute('aria-checked')!=='true')}})})();`});
@@ -373,7 +375,7 @@ css:`.cl-hst{display:flex;list-style:none;margin:0;padding:0;width:480px;max-wid
 
 R({c:'timeline',n:'Interactive Step Wizard',d:'Multi-step form wizard with next/back buttons and a progress bar.',l:'Advanced',s:'.cl-wiz',
 h:`<form class="cl-wiz" onsubmit="event.preventDefault()"><div class="pb"><i></i></div><p class="st">Step 1 of 3</p>
-<fieldset class="on"><legend>What's your name?</legend><input placeholder="Your name"></fieldset><fieldset><legend>What do you sell?</legend><input placeholder="e.g. Online course"></fieldset><fieldset><legend>Your email?</legend><input type="email" placeholder="you@email.com"></fieldset>
+<fieldset class="on"><legend>What's your name?</legend><input aria-label="Your name" placeholder="Your name"></fieldset><fieldset><legend>What do you sell?</legend><input aria-label="What are you building?" placeholder="e.g. Online course"></fieldset><fieldset><legend>Your email?</legend><input aria-label="Email address" type="email" placeholder="you@email.com"></fieldset>
 <div class="nav"><button type="button" class="bk">Back</button><button type="button" class="nx">Next</button></div></form>`,
 css:`.cl-wiz{width:380px;max-width:100%;padding:26px;border-radius:18px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0}
 .cl-wiz .pb{height:6px;border-radius:999px;background:#151719;overflow:hidden}.cl-wiz .pb i{display:block;height:100%;width:33%;background:#B9F36B;transition:width .35s}

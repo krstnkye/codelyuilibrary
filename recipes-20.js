@@ -502,7 +502,8 @@ css:`.clk-bigft{overflow:hidden;padding:50px 24px 20px;background:#151719;border
 .clk-bigft .nl p{margin:0}.clk-bigft .sub{color:#B9F36B;font-weight:700}
 .clk-bigft .word{margin:30px 0 -0.18em;text-align:center;font:900 clamp(80px,22vw,300px)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.06em;background:linear-gradient(180deg,#343A3F,#151719);-webkit-background-clip:text;background-clip:text;color:transparent}
 .clk-bigft .cp{position:relative;margin:0;text-align:center;font-size:12px}
-@media (max-width:720px){.clk-bigft .cols{grid-template-columns:1fr 1fr}}`,
+@media (max-width:720px){.clk-bigft .cols{grid-template-columns:1fr 1fr}}
+/* a11y: contrast and focus */.clk-bigft :focus-visible{outline:2px solid #B9F36B;outline-offset:2px}`,
 js:``});
 
 R({c:'footers', n:'Footer with Language and Theme Pickers', d:'A compact footer row with links, a language selector and a light/dark/system theme segmented control.', l:'Medium', s:'.clk-ftpick', p:'full', tags:['language','theme','footer'],

@@ -48,7 +48,7 @@ css:`.cl-gacard{padding:24px 24px 24px 28px;background:#151719;border-left:3px s
 
 /* ============ FORMS ============ */
 R({c:'forms',n:'Password Strength Meter',d:'A password input with a visual strength indicator bar beneath it.',l:'Medium',s:'.cl-pwstr',
-h:'<div class="cl-pwstr"><label class="cl-pwstr-lbl">Password</label><input type="password" class="cl-pwstr-in" placeholder="Enter password"><div class="cl-pwstr-bar"><div class="cl-pwstr-fill cl-pwstr-med" style="width:60%"></div></div><span class="cl-pwstr-txt">Medium strength</span></div>',
+h:'<div class="cl-pwstr"><label class="cl-pwstr-lbl">Password</label><input aria-label="Password" type="password" class="cl-pwstr-in" placeholder="Enter password"><div class="cl-pwstr-bar"><div class="cl-pwstr-fill cl-pwstr-med" style="width:60%"></div></div><span class="cl-pwstr-txt">Medium strength</span></div>',
 css:`.cl-pwstr{max-width:320px}
 .cl-pwstr-lbl{display:block;margin-bottom:6px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
 .cl-pwstr-in{width:100%;padding:10px 14px;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.1);border-radius:8px;outline:none;box-sizing:border-box}
@@ -60,16 +60,18 @@ css:`.cl-pwstr{max-width:320px}
 .cl-pwstr-strong{background:#B9F36B}
 .cl-pwstr-txt{display:block;margin-top:4px;font:12px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.4)}
 @media(prefers-reduced-motion:reduce){.cl-pwstr-fill{transition:none}}
-html[data-motion=reduce] .cl-pwstr-fill{transition:none}`});
+html[data-motion=reduce] .cl-pwstr-fill{transition:none}
+/* a11y: contrast and focus */.cl-pwstr .cl-pwstr-txt{color:#848585}`});
 
 R({c:'forms',n:'Tag Input Field',d:'An input that displays entered values as removable tag chips.',l:'Medium',s:'.cl-tagin',
-h:'<div class="cl-tagin"><span class="cl-tagin-tag">React <button aria-label="Remove">&times;</button></span><span class="cl-tagin-tag">Vue <button aria-label="Remove">&times;</button></span><input type="text" class="cl-tagin-in" placeholder="Add a tag..."></div>',
+h:'<div class="cl-tagin"><span class="cl-tagin-tag">React <button aria-label="Remove">&times;</button></span><span class="cl-tagin-tag">Vue <button aria-label="Remove">&times;</button></span><input aria-label="Add a tag" type="text" class="cl-tagin-in" placeholder="Add a tag..."></div>',
 css:`.cl-tagin{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.1);border-radius:10px;max-width:400px;align-items:center}
 .cl-tagin:focus-within{border-color:#B9F36B}
 .cl-tagin-tag{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;font:13px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.08);border-radius:6px}
 .cl-tagin-tag button{padding:0 2px;font-size:14px;color:rgba(245,245,240,.4);background:transparent;border:none;cursor:pointer;line-height:1}
 .cl-tagin-tag button:hover{color:#F5F5F0}
-.cl-tagin-in{flex:1;min-width:80px;padding:4px 0;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:transparent;border:none;outline:none}`});
+.cl-tagin-in{flex:1;min-width:80px;padding:4px 0;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:transparent;border:none;outline:none}
+/* a11y: contrast and focus */.cl-tagin .cl-tagin-tag > button{color:#9e9f9e}`});
 
 /* ============ NAVIGATION ============ */
 R({c:'navigation',n:'Mobile Bottom Tab Bar',d:'A mobile-style bottom navigation bar with icon and label for each item.',l:'Easy',s:'.cl-botnav',
@@ -89,7 +91,8 @@ css:`.cl-sidcol{max-width:220px}
 .cl-sidcol-link{padding:8px 12px;font:13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.55);text-decoration:none;border-radius:6px;cursor:pointer}
 .cl-sidcol-link:hover{color:#F5F5F0;background:rgba(245,245,240,.04)}
 @media(prefers-reduced-motion:reduce){.cl-sidcol-arr{transition:none}}
-html[data-motion=reduce] .cl-sidcol-arr{transition:none}`});
+html[data-motion=reduce] .cl-sidcol-arr{transition:none}
+/* a11y: contrast and focus */.cl-sidcol .cl-sidcol-arr{color:#828383}`});
 
 /* ============ MODALS ============ */
 R({c:'modals',n:'Confirmation Dialog',d:'A centered confirmation dialog with cancel and confirm buttons.',l:'Easy',s:'.cl-cfdlg',

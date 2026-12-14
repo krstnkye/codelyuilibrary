@@ -122,7 +122,8 @@ css:`.cli-pgroup{position:relative;display:inline-grid;grid-template-columns:rep
 .cli-pgroup button{position:relative;padding:11px 22px;border:0;background:none;color:#92999F;font:600 14px Inter,system-ui,sans-serif;border-radius:999px;cursor:pointer;transition:color .2s}
 .cli-pgroup button[aria-pressed=true]{color:#151719}
 .cli-pgroup button:focus-visible{outline:2px solid #F5F5F0;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.cli-pgroup .hl{transition:none}}`,
+@media (prefers-reduced-motion:reduce){.cli-pgroup .hl{transition:none}}
+/* a11y: contrast and focus */.cli-pgroup > button:nth-of-type(1){color:#969798}`,
 js:`(function(){
   var g=document.querySelector('.cli-pgroup');if(!g)return;var hl=g.querySelector('.hl'),bs=g.querySelectorAll('button');
   Array.prototype.forEach.call(bs,function(b,i){b.addEventListener('click',function(){
@@ -311,7 +312,8 @@ css:`.cli-rlist{position:relative;max-width:900px;margin:0 auto;padding:40px 20p
 .cli-rlist a:hover,.cli-rlist a:focus-visible{color:#B9F36B;padding-left:14px;outline:none}
 .cli-rlist .pv{position:fixed;left:0;top:0;width:240px;height:160px;object-fit:cover;border-radius:12px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.8);transition:opacity .25s,transform .25s;z-index:5}
 .cli-rlist .pv.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-@media (hover:none){.cli-rlist .pv{display:none}}`,
+@media (hover:none){.cli-rlist .pv{display:none}}
+/* a11y: contrast and focus */.cli-rlist :focus-visible{outline:2px solid #B9F36B;outline-offset:2px}`,
 js:`(function(){
   var w=document.querySelector('.cli-rlist');if(!w)return;var pv=w.querySelector('.pv'),x=0,y=0,cx=0,cy=0,raf;
   function loop(){cx+=(x-cx)*.15;cy+=(y-cy)*.15;pv.style.left=cx+'px';pv.style.top=cy+'px';raf=requestAnimationFrame(loop);}
@@ -363,7 +365,8 @@ css:`.cli-ugl{display:grid;gap:4px;width:240px;font:600 16px Inter,system-ui,san
 .cli-ugl a:hover,.cli-ugl a:focus-visible,.cli-ugl a[aria-current]{color:#F5F5F0;padding-left:22px;outline:none}
 .cli-ugl a:hover::before,.cli-ugl a:focus-visible::before,.cli-ugl a[aria-current]::before{transform:scaleY(1)}
 .cli-ugl a:focus-visible{background:#22272B}
-@media (prefers-reduced-motion:reduce){.cli-ugl,.cli-ugl *,.cli-ugl::before,.cli-ugl::after,.cli-ugl *::before,.cli-ugl *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+@media (prefers-reduced-motion:reduce){.cli-ugl,.cli-ugl *,.cli-ugl::before,.cli-ugl::after,.cli-ugl *::before,.cli-ugl *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+/* a11y: contrast and focus */.cli-ugl :focus-visible{outline:2px solid #B9F36B;outline-offset:2px}`,
 js:``});
 
 R({c:'hover', n:'Pixelate Reveal Image', d:'An image that starts pixelated and sharpens into focus on hover, using a canvas mosaic.', l:'Advanced', s:'.cli-pix', p:'center', tags:['pixel','canvas','image'],

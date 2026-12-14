@@ -282,7 +282,8 @@ css:`.cl-dock-bg{padding:90px 30px 30px;border-radius:20px;background:linear-gra
 .cl-dock a{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.1);font-size:24px;text-decoration:none;transition:transform .2s;transform-origin:bottom}
 .cl-dock a:hover,.cl-dock a:focus-visible{transform:scale(1.45);outline:none}
 .cl-dock a:hover+a,.cl-dock a:has(+a:hover){transform:scale(1.2)}
-@media (prefers-reduced-motion:reduce){.cl-dock,.cl-dock *,.cl-dock::before,.cl-dock::after,.cl-dock *::before,.cl-dock *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
+@media (prefers-reduced-motion:reduce){.cl-dock,.cl-dock *,.cl-dock::before,.cl-dock::after,.cl-dock *::before,.cl-dock *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+/* a11y: contrast and focus */.cl-dock :focus-visible{outline:2px solid #B9F36B;outline-offset:2px}`});
 
 /* ================= PRICING ================= */
 R({c:'pricing',n:'Three-Tier Pricing Table',d:'Classic Basic / Pro / Agency pricing with a highlighted “most popular” plan.',l:'Medium',s:'.cl-pt3',p:'full',
@@ -337,7 +338,8 @@ css:`.cl-poc{width:340px;max-width:100%;padding:30px;border-radius:20px;backgrou
 .cl-poc li::before{content:"✔";color:#B9F36B;margin-right:10px}
 .cl-poc a{display:block;padding:16px;border-radius:12px;background:#B9F36B;color:#151719;font-weight:800;text-decoration:none;font-size:17px;margin-bottom:12px}
 .cl-poc small{color:#92999F;font-size:12px}
-@media(max-width:480px){.cl-poc{max-width:100%}.cl-poc,.cl-poc *{box-sizing:border-box}}`});
+@media(max-width:480px){.cl-poc{max-width:100%}.cl-poc,.cl-poc *{box-sizing:border-box}}
+/* a11y: contrast and focus */.cl-poc .cl-poc-k{color:#ffffff}`});
 
 R({c:'pricing',n:'Pricing Comparison Table',d:'Feature-by-feature comparison table with check and cross icons. Scrolls on mobile.',l:'Medium',s:'.cl-pcmp',
 h:`<div class="cl-pcmp"><table><thead><tr><th>Feature</th><th>Free</th><th class="hot">Pro</th><th>Team</th></tr></thead>

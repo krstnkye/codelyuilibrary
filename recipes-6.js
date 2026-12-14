@@ -188,7 +188,8 @@ css:`.cl-ptab{position:relative;display:inline-grid;grid-auto-flow:column;grid-a
 .cl-ptab button{position:relative;z-index:1;padding:10px 22px;border:0;background:none;color:#92999F;font:inherit;font-weight:600;cursor:pointer;transition:color .25s}
 .cl-ptab button[aria-selected=true]{color:#151719}
 .cl-ptab .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:#B9F36B;transition:transform .3s cubic-bezier(.4,1.3,.6,1)}
-@media (prefers-reduced-motion:reduce){.cl-ptab,.cl-ptab *,.cl-ptab::before,.cl-ptab::after,.cl-ptab *::before,.cl-ptab *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+@media (prefers-reduced-motion:reduce){.cl-ptab,.cl-ptab *,.cl-ptab::before,.cl-ptab::after,.cl-ptab *::before,.cl-ptab *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+/* a11y: contrast and focus */.cl-ptab > button:nth-of-type(1){color:#969798}`,
 js:`(function(){document.querySelectorAll('.cl-ptab').forEach(function(w){var bs=w.querySelectorAll('button'),p=w.querySelector('.pill');p.style.width=bs[0].offsetWidth+'px';
 bs.forEach(function(b,i){b.onclick=function(){bs.forEach(function(x){x.setAttribute('aria-selected',x===b)});p.style.transform='translateX('+(i*b.offsetWidth)+'px)'}})});})();`});
 
@@ -384,6 +385,7 @@ css:`.cl-bell{position:relative;color:#F5F5F0;margin-bottom:220px}
 .cl-bell h5{display:flex;justify-content:space-between;margin:0;padding:12px 14px;font-size:14px;border-bottom:1px solid #343A3F}.cl-bell h5 a{color:#B9F36B;font-weight:500;font-size:12px}
 .cl-bell ul{list-style:none;margin:0;padding:0}.cl-bell li{position:relative;padding:12px 14px 12px 28px;font-size:13px;color:#92999F;border-bottom:1px solid #343A3F}
 .cl-bell li b{color:#F5F5F0}.cl-bell li small{float:right}
-.cl-bell li.u::before{content:"";position:absolute;left:12px;top:18px;width:7px;height:7px;border-radius:50%;background:#B9F36B}`,
+.cl-bell li.u::before{content:"";position:absolute;left:12px;top:18px;width:7px;height:7px;border-radius:50%;background:#B9F36B}
+/* a11y: contrast and focus */.cl-bell > button{color:#999999}.cl-bell > button > i{color:#ffffff}`,
 js:`(function(){document.querySelectorAll('.cl-bell').forEach(function(w){var b=w.querySelector('button');b.onclick=function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')};
 w.querySelector('h5 a').onclick=function(e){e.preventDefault();w.querySelectorAll('li.u').forEach(function(l){l.classList.remove('u')});var i=b.querySelector('i');if(i)i.remove();b.setAttribute('aria-label','Notifications')}});})();`});

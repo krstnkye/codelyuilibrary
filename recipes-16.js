@@ -747,7 +747,8 @@ css:`.clg-cfab{position:relative;min-height:300px;background:#151719;font:14px I
 .clg-cfab .sv{padding:9px;border:0;border-radius:9px;background:#B9F36B;color:#151719;font:700 13px Inter,sans-serif;cursor:pointer}
 .clg-cfab :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
 @keyframes clg-cf{from{opacity:0;transform:translateY(6px)}}
-@media (prefers-reduced-motion:reduce){.clg-cfab .pop{animation:none}.clg-cfab .fab{transition:none}}`,
+@media (prefers-reduced-motion:reduce){.clg-cfab .pop{animation:none}.clg-cfab .fab{transition:none}}
+/* a11y: contrast and focus */.clg-cfab .fab{color:#999999}`,
 js:`(function(){
 var w=document.querySelector('[data-cfab]');if(!w)return;var fab=w.querySelector('.fab'),p=w.querySelector('.pop'),KEY='clg-cfab';
 try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');w.querySelectorAll('[data-k]').forEach(function(b){b.checked=!!s[b.dataset.k]});}catch(e){}

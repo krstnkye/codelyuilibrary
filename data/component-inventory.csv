@@ -194,7 +194,7 @@
 "neumorphic-toggle","Neumorphic Toggle","glass","glass","Easy","recipes-5.js","false","true","true","true","true"
 "glass-login-panel","Glass Login Panel","glass","glass","Medium","recipes-5.js","false","false","true","false","true"
 "frosted-stat-tiles","Frosted Stat Tiles","glass","glass","Easy","recipes-5.js","false","false","false","false","true"
-"glass-icon-dock","Glass Icon Dock","glass","glass","Medium","recipes-5.js","false","true","true","true","false"
+"glass-icon-dock","Glass Icon Dock","glass","glass","Medium","recipes-5.js","false","true","true","true","true"
 "three-tier-pricing-table","Three-Tier Pricing Table","pricing","pricing","Medium","recipes-5.js","false","false","true","false","true"
 "monthly-yearly-pricing-toggle","Monthly / Yearly Pricing Toggle","pricing","pricing","Medium","recipes-5.js","true","true","false","false","true"
 "single-offer-price-card","Single Offer Price Card","pricing","card","Easy","recipes-5.js","false","false","true","false","true"

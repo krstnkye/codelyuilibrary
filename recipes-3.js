@@ -59,7 +59,7 @@ css:`.cl-stripebar{width:360px;max-width:100%;height:26px;border-radius:999px;ba
 @keyframes cl-stb{to{background-position:34px 0}}`});
 
 R({c:'progress',n:'Multi-Step Form',d:'Form split into steps with Next/Back buttons and a progress bar.',l:'Advanced',s:'.cl-msform',
-h:`<form class="cl-msform"><i><span></span></i><fieldset><legend>Step 1: Your name</legend><input placeholder="Full name" required></fieldset><fieldset hidden><legend>Step 2: Your email</legend><input type="email" placeholder="you@email.com" required></fieldset><fieldset hidden><legend>Step 3: Your goal</legend><select><option>Get more leads</option><option>Launch a course</option></select></fieldset><div><button type="button" data-back>Back</button><button type="button" data-next>Next</button></div></form>`,
+h:`<form class="cl-msform"><i><span></span></i><fieldset><legend>Step 1: Your name</legend><input aria-label="Full name" placeholder="Full name" required></fieldset><fieldset hidden><legend>Step 2: Your email</legend><input aria-label="Email address" type="email" placeholder="you@email.com" required></fieldset><fieldset hidden><legend>Step 3: Your goal</legend><select aria-label="Your goal"><option>Get more leads</option><option>Launch a course</option></select></fieldset><div><button type="button" data-back>Back</button><button type="button" data-next>Next</button></div></form>`,
 css:`.cl-msform{width:360px;max-width:100%;padding:24px;border-radius:18px;background:#141b28;border:1px solid #232c3d;font-family:system-ui;color:#fff}
 .cl-msform>i{display:block;height:6px;border-radius:6px;background:#232c3d;margin-bottom:18px}
 .cl-msform>i span{display:block;height:100%;width:33%;background:#B9F36B;border-radius:inherit;transition:width .4s}
@@ -218,7 +218,8 @@ h:`<footer class="cl-foot1"><b>YourBrand</b><nav><a href="#">Privacy</a><a href=
 css:`.cl-foot1{padding:40px 20px;text-align:center;background:#151719;border-top:1px solid #1e293b;font-family:system-ui}
 .cl-foot1 b{color:#B9F36B;font-size:20px}
 .cl-foot1 nav{margin:14px 0}.cl-foot1 a{color:#94a3b8;margin:0 12px;text-decoration:none;font-size:14px}.cl-foot1 a:hover{color:#fff}
-.cl-foot1 small{color:#475569}`});
+.cl-foot1 small{color:#475569}
+/* a11y: contrast and focus */.cl-foot1 > small{color:#7e8896}`});
 
 R({c:'footers',n:'Four-Column Footer',d:'Brand blurb plus three link columns, responsive.',l:'Medium',s:'.cl-foot4',p:'full',
 h:`<footer class="cl-foot4"><div><b>YourBrand</b><p>Helping creators launch faster since 2020.</p></div><div><h4>Product</h4><a href="#">Features</a><a href="#">Pricing</a><a href="#">Templates</a></div><div><h4>Company</h4><a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a></div><div><h4>Support</h4><a href="#">Help center</a><a href="#">Contact</a><a href="#">Status</a></div></footer>`,
@@ -234,7 +235,7 @@ css:`.cl-footlegal{display:flex;justify-content:space-between;flex-wrap:wrap;gap
 .cl-footlegal a{color:#94a3b8;text-decoration:none;margin-left:16px}.cl-footlegal a:hover{color:#B9F36B}`});
 
 R({c:'footers',n:'Newsletter Footer',d:'Footer with an email signup and social links.',l:'Medium',s:'.cl-footnews',p:'full',
-h:`<footer class="cl-footnews"><div><h3>Get weekly funnel tips</h3><p>One email. No fluff.</p></div><form onsubmit="return false"><input type="email" placeholder="you@email.com"><button>Subscribe</button></form></footer>`,
+h:`<footer class="cl-footnews"><div><h3>Get weekly funnel tips</h3><p>One email. No fluff.</p></div><form onsubmit="return false"><input aria-label="Email address" type="email" placeholder="you@email.com"><button>Subscribe</button></form></footer>`,
 css:`.cl-footnews{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding:40px 28px;background:#141b28;font-family:system-ui;color:#fff}
 .cl-footnews h3{margin:0}.cl-footnews p{margin:4px 0 0;color:#94a3b8}
 .cl-footnews form{display:flex;gap:8px;flex:1 1 320px;max-width:420px}

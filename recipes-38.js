@@ -206,7 +206,8 @@ css:`.cl-ftstk{padding:48px 24px 0;background:#151719;border-top:1px solid rgba(
 .cl-ftstk-col a{display:block;padding:4px 0;font:14px/1.6 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.5);text-decoration:none}
 .cl-ftstk-col a:hover{color:#B9F36B}
 .cl-ftstk-bar{margin-top:40px;padding:16px 0;border-top:1px solid rgba(245,245,240,.06);font:13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.3);text-align:center}
-@media(max-width:600px){.cl-ftstk-cols{grid-template-columns:1fr}}`});
+@media(max-width:600px){.cl-ftstk-cols{grid-template-columns:1fr}}
+/* a11y: contrast and focus */.cl-ftstk .cl-ftstk-bar{color:#828383}`});
 
 R({c:'footers',n:'Logo and Newsletter Footer',d:'A footer with the brand logo on the left and a newsletter signup on the right.',l:'Medium',s:'.cl-ftnews',
 h:'<footer class="cl-ftnews"><div class="cl-ftnews-brand"><strong>Codely</strong><p>The creative development platform.</p></div><div class="cl-ftnews-sub"><label for="cl-ftnews-em">Stay updated</label><div class="cl-ftnews-row"><input type="email" id="cl-ftnews-em" placeholder="you@example.com" class="cl-ftnews-in"><button class="cl-ftnews-btn">Subscribe</button></div></div></footer>',
@@ -236,7 +237,7 @@ css:`.cl-avltr{display:inline-flex;align-items:center;justify-content:center;wid
 
 /* ============ SEARCH ============ */
 R({c:'search',n:'Command Palette Search',d:'A spotlight-style command palette with keyboard shortcut hint and grouped results.',l:'Medium',s:'.cl-cmdpal',
-h:'<div class="cl-cmdpal"><div class="cl-cmdpal-bar"><span class="cl-cmdpal-icon">&#128269;</span><input type="text" class="cl-cmdpal-in" placeholder="Search components, tools, docs..." value="button"><kbd class="cl-cmdpal-kbd">Esc</kbd></div><div class="cl-cmdpal-grp"><span class="cl-cmdpal-lbl">Components</span><div class="cl-cmdpal-item cl-cmdpal-sel">Gradient Border Button</div><div class="cl-cmdpal-item">Icon FAB Button</div></div></div>',
+h:'<div class="cl-cmdpal"><div class="cl-cmdpal-bar"><span class="cl-cmdpal-icon">&#128269;</span><input aria-label="Search components, tools, docs" type="text" class="cl-cmdpal-in" placeholder="Search components, tools, docs..." value="button"><kbd class="cl-cmdpal-kbd">Esc</kbd></div><div class="cl-cmdpal-grp"><span class="cl-cmdpal-lbl">Components</span><div class="cl-cmdpal-item cl-cmdpal-sel">Gradient Border Button</div><div class="cl-cmdpal-item">Icon FAB Button</div></div></div>',
 css:`.cl-cmdpal{max-width:520px;background:#151719;border:1px solid rgba(245,245,240,.1);border-radius:16px;box-shadow:0 16px 64px rgba(0,0,0,.5);overflow:hidden}
 .cl-cmdpal-bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(245,245,240,.08)}
 .cl-cmdpal-icon{font-size:16px;color:rgba(245,245,240,.4)}
@@ -246,7 +247,8 @@ css:`.cl-cmdpal{max-width:520px;background:#151719;border:1px solid rgba(245,245
 .cl-cmdpal-lbl{display:block;padding:6px 10px;font:600 11px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.35);text-transform:uppercase;letter-spacing:.04em}
 .cl-cmdpal-item{padding:10px 12px;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;border-radius:8px;cursor:pointer}
 .cl-cmdpal-item:hover{background:rgba(245,245,240,.04)}
-.cl-cmdpal-sel{background:rgba(185,243,107,.08);color:#B9F36B}`});
+.cl-cmdpal-sel{background:rgba(185,243,107,.08);color:#B9F36B}
+/* a11y: contrast and focus */.cl-cmdpal .cl-cmdpal-icon{color:#848585}.cl-cmdpal .cl-cmdpal-kbd{color:#929392}.cl-cmdpal .cl-cmdpal-lbl{color:#838483}`});
 
 /* ============ CHAT ============ */
 R({c:'chat',n:'Chat Message with Timestamp',d:'A single chat message bubble with sender name and timestamp.',l:'Easy',s:'.cl-chatts',
@@ -255,16 +257,18 @@ css:`.cl-chatts{max-width:360px}
 .cl-chatts-head{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
 .cl-chatts-head strong{font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
 .cl-chatts-head time{font:11px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.3)}
-.cl-chatts-body{padding:12px 16px;font:14px/1.5 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.06);border-radius:4px 14px 14px 14px}`});
+.cl-chatts-body{padding:12px 16px;font:14px/1.5 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.06);border-radius:4px 14px 14px 14px}
+/* a11y: contrast and focus */.cl-chatts .cl-chatts-head > time{color:#828383}`});
 
 R({c:'chat',n:'Chat Input with Attachments',d:'A chat input bar with attachment button, text field, and send button.',l:'Easy',s:'.cl-chatin',
-h:'<div class="cl-chatin"><button class="cl-chatin-att" aria-label="Attach file">&#128206;</button><input type="text" class="cl-chatin-in" placeholder="Type a message..."><button class="cl-chatin-send" aria-label="Send">&#10148;</button></div>',
+h:'<div class="cl-chatin"><button class="cl-chatin-att" aria-label="Attach file">&#128206;</button><input aria-label="Type a message" type="text" class="cl-chatin-in" placeholder="Type a message..."><button class="cl-chatin-send" aria-label="Send">&#10148;</button></div>',
 css:`.cl-chatin{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#151719;border:1px solid rgba(245,245,240,.1);border-radius:14px;max-width:480px}
 .cl-chatin-att,.cl-chatin-send{padding:8px;font-size:16px;background:transparent;border:none;cursor:pointer}
 .cl-chatin-att{color:rgba(245,245,240,.4)}
 .cl-chatin-send{color:#B9F36B}
 .cl-chatin-in{flex:1;padding:6px 0;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:transparent;border:none;outline:none}
-.cl-chatin-in::placeholder{color:rgba(245,245,240,.3)}`});
+.cl-chatin-in::placeholder{color:rgba(245,245,240,.3)}
+/* a11y: contrast and focus */.cl-chatin .cl-chatin-att{color:#848585}`});
 
 /* ============ CALENDAR ============ */
 R({c:'calendar',n:'Compact Month Calendar Widget',d:'A compact calendar widget showing the current month with today highlighted.',l:'Medium',s:'.cl-mincal',
@@ -276,7 +280,8 @@ css:`.cl-mincal{max-width:280px;padding:16px;background:#151719;border:1px solid
 .cl-mincal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
 .cl-mincal-grid span{padding:6px 0;font:13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.7);border-radius:6px}
 .cl-mincal-dow{font-weight:600;font-size:11px;color:rgba(245,245,240,.3);text-transform:uppercase}
-.cl-mincal-today{background:#B9F36B;color:#151719;font-weight:700}`});
+.cl-mincal-today{background:#B9F36B;color:#151719;font-weight:700}
+/* a11y: contrast and focus */.cl-mincal .cl-mincal-today{color:#5b6250}`});
 
 R({c:'calendar',n:'Event Chip for Calendar',d:'A colored chip showing a calendar event with time and title.',l:'Easy',s:'.cl-evchip',
 h:'<div class="cl-evchip cl-evchip-lime"><span class="cl-evchip-time">10:00</span><span class="cl-evchip-title">Design review</span></div>',

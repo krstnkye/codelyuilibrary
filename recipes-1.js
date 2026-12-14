@@ -466,7 +466,8 @@ R({c:'cards',n:'Numbered Step Card',d:'Step card with a big number, ideal for "H
 h:`<div class="cl-stepcard"><span>01</span><h3>Pick a recipe</h3><p>Browse by category and choose an effect.</p></div>`,
 css:`.cl-stepcard{position:relative;width:260px;padding:28px;border-radius:18px;background:#141b28;border:1px solid #232c3d;color:#fff;font-family:system-ui;overflow:hidden}
 .cl-stepcard span{position:absolute;right:14px;top:4px;font-size:70px;font-weight:900;color:rgba(185,243,107,.12)}
-.cl-stepcard h3{margin:0 0 6px;position:relative}.cl-stepcard p{margin:0;color:#94a3b8;position:relative}`});
+.cl-stepcard h3{margin:0 0 6px;position:relative}.cl-stepcard p{margin:0;color:#94a3b8;position:relative}
+/* a11y: contrast and focus */.cl-stepcard > span{color:#68726e}`});
 
 R({c:'cards',n:'Product Card with Badge',d:'Ecommerce product card with sale badge, price and add-to-cart button.',l:'Easy',s:'.cl-prodcard',
 h:`<div class="cl-prodcard"><span class="cl-prodcard-badge">-30%</span><img src="{{IMG}}" alt="Product"><h3>Starter Bundle</h3><p><s>$99</s> <b>$69</b></p><button>Add to Cart</button></div>`,

@@ -37,7 +37,8 @@ css:`.cl-uact{display:flex;gap:12px;padding:14px;background:#151719;border:1px s
 .cl-uact-av{width:36px;height:36px;border-radius:50%;background:var(--cl-avltr-bg,#A78BFA);display:flex;align-items:center;justify-content:center;font:600 14px/1 var(--font-ui,Inter,sans-serif);color:#151719;flex-shrink:0}
 .cl-uact-info p{margin:0;font:14px/1.4 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
 .cl-uact-info strong{font-weight:600}
-.cl-uact-info time{font:12px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.3);margin-top:4px;display:block}`});
+.cl-uact-info time{font:12px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.3);margin-top:4px;display:block}
+/* a11y: contrast and focus */.cl-uact .cl-uact-info > time{color:#828383}`});
 
 /* ============ FORMS ============ */
 R({c:'forms',n:'Search Filter Chips',d:'A set of toggleable filter chips for refining search results.',l:'Easy',s:'.cl-fchips',
@@ -50,19 +51,20 @@ css:`.cl-fchips{display:flex;gap:6px;flex-wrap:wrap}
 html[data-motion=reduce] .cl-fchip{transition:none}`});
 
 R({c:'forms',n:'Date Picker Input',d:'A date input field styled with Codely brand colors.',l:'Easy',s:'.cl-datein',
-h:'<div class="cl-datein"><label class="cl-datein-lbl">Start date</label><input type="date" class="cl-datein-in" value="2026-12-13"></div>',
+h:'<div class="cl-datein"><label class="cl-datein-lbl">Start date</label><input aria-label="Date" type="date" class="cl-datein-in" value="2026-12-13"></div>',
 css:`.cl-datein{max-width:220px}
 .cl-datein-lbl{display:block;margin-bottom:6px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
 .cl-datein-in{width:100%;padding:10px 14px;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.1);border-radius:8px;outline:none;box-sizing:border-box;color-scheme:dark}
 .cl-datein-in:focus{border-color:#B9F36B}`});
 
 R({c:'forms',n:'Character Count Textarea',d:'A textarea with a live character count indicator.',l:'Easy',s:'.cl-cctxt',
-h:'<div class="cl-cctxt"><label class="cl-cctxt-lbl">Description</label><textarea class="cl-cctxt-in" rows="3" maxlength="200" placeholder="Describe your component..."></textarea><span class="cl-cctxt-ct">0 / 200</span></div>',
+h:'<div class="cl-cctxt"><label class="cl-cctxt-lbl">Description</label><textarea aria-label="Describe your component" class="cl-cctxt-in" rows="3" maxlength="200" placeholder="Describe your component..."></textarea><span class="cl-cctxt-ct">0 / 200</span></div>',
 css:`.cl-cctxt{max-width:400px}
 .cl-cctxt-lbl{display:block;margin-bottom:6px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
 .cl-cctxt-in{width:100%;padding:10px 14px;font:14px/1.5 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.1);border-radius:10px;outline:none;resize:vertical;box-sizing:border-box}
 .cl-cctxt-in:focus{border-color:#B9F36B}
-.cl-cctxt-ct{display:block;text-align:right;margin-top:4px;font:12px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.3)}`});
+.cl-cctxt-ct{display:block;text-align:right;margin-top:4px;font:12px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.3)}
+/* a11y: contrast and focus */.cl-cctxt .cl-cctxt-ct{color:#828383}`});
 
 /* ============ NAVIGATION ============ */
 R({c:'navigation',n:'Mega Menu Dropdown',d:'A wide dropdown menu with categorized link columns.',l:'Medium',s:'.cl-megamenu',
@@ -155,7 +157,7 @@ html[data-motion=reduce] .cl-cspin-ring{animation:none}`});
 
 /* ============ ECOMMERCE ============ */
 R({c:'ecommerce',n:'Quantity Selector',d:'A compact plus/minus quantity selector with an input field.',l:'Easy',s:'.cl-qtysel',
-h:'<div class="cl-qtysel"><button class="cl-qtysel-btn" aria-label="Decrease">&#8722;</button><input type="number" class="cl-qtysel-in" value="1" min="1" max="99"><button class="cl-qtysel-btn" aria-label="Increase">&#43;</button></div>',
+h:'<div class="cl-qtysel"><button class="cl-qtysel-btn" aria-label="Decrease">&#8722;</button><input aria-label="Quantity" type="number" class="cl-qtysel-in" value="1" min="1" max="99"><button class="cl-qtysel-btn" aria-label="Increase">&#43;</button></div>',
 css:`.cl-qtysel{display:inline-flex;align-items:center;border:1px solid rgba(245,245,240,.1);border-radius:10px;overflow:hidden}
 .cl-qtysel-btn{width:36px;height:36px;font:600 18px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.04);border:none;cursor:pointer}
 .cl-qtysel-btn:hover{background:rgba(245,245,240,.08)}
@@ -171,7 +173,8 @@ R({c:'text',n:'Keyboard Shortcut Label',d:'A styled keyboard shortcut display wi
 h:'<span class="cl-kblbl"><kbd>Ctrl</kbd><span>+</span><kbd>K</kbd></span>',
 css:`.cl-kblbl{display:inline-flex;align-items:center;gap:3px}
 .cl-kblbl kbd{padding:3px 7px;font:11px/1 var(--font-mono,JetBrains Mono,monospace);color:rgba(245,245,240,.6);background:rgba(245,245,240,.06);border:1px solid rgba(245,245,240,.1);border-radius:4px;box-shadow:0 1px 0 rgba(245,245,240,.06)}
-.cl-kblbl span{font:11px/1 var(--font-mono,JetBrains Mono,monospace);color:rgba(245,245,240,.3)}`});
+.cl-kblbl span{font:11px/1 var(--font-mono,JetBrains Mono,monospace);color:rgba(245,245,240,.3)}
+/* a11y: contrast and focus */.cl-kblbl > span{color:#828383}`});
 
 /* ============ TESTIMONIALS ============ */
 R({c:'testimonials',n:'Logo Wall Testimonial',d:'A testimonial quote with the company logo placeholder above.',l:'Easy',s:'.cl-logotesti',
@@ -179,19 +182,21 @@ h:'<div class="cl-logotesti"><div class="cl-logotesti-logo">Company</div><p>"The
 css:`.cl-logotesti{max-width:360px;padding:28px;background:#151719;border:1px solid rgba(245,245,240,.06);border-radius:14px;text-align:center}
 .cl-logotesti-logo{margin-bottom:16px;font:700 16px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.25);letter-spacing:.1em;text-transform:uppercase}
 .cl-logotesti p{margin:0 0 12px;font:15px/1.6 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.7);font-style:italic}
-.cl-logotesti strong{font:600 13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.4)}`});
+.cl-logotesti strong{font:600 13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.4)}
+/* a11y: contrast and focus */.cl-logotesti .cl-logotesti-logo{color:#828384}.cl-logotesti > strong{color:#848585}`});
 
 /* ============ FAQ ============ */
 R({c:'faq',n:'Search FAQ Section',d:'A FAQ section with a search input to filter questions.',l:'Easy',s:'.cl-faqsrch',
-h:'<div class="cl-faqsrch"><input type="text" class="cl-faqsrch-in" placeholder="Search frequently asked questions..."><p class="cl-faqsrch-ct">Showing 24 questions</p></div>',
+h:'<div class="cl-faqsrch"><input aria-label="Search frequently asked questions" type="text" class="cl-faqsrch-in" placeholder="Search frequently asked questions..."><p class="cl-faqsrch-ct">Showing 24 questions</p></div>',
 css:`.cl-faqsrch{max-width:480px}
 .cl-faqsrch-in{width:100%;padding:12px 16px;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.1);border-radius:10px;outline:none;box-sizing:border-box}
 .cl-faqsrch-in:focus{border-color:#B9F36B}
-.cl-faqsrch-ct{margin:8px 0 0;font:13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.35)}`});
+.cl-faqsrch-ct{margin:8px 0 0;font:13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.35)}
+/* a11y: contrast and focus */.cl-faqsrch .cl-faqsrch-ct{color:#838483}`});
 
 /* ============ AUTH ============ */
 R({c:'auth',n:'Password Reset Form',d:'A password reset form with email input and submit button.',l:'Easy',s:'.cl-pwreset',
-h:'<div class="cl-pwreset"><h3>Reset password</h3><p>Enter your email to receive a reset link.</p><input type="email" class="cl-pwreset-in" placeholder="you@example.com"><button class="cl-pwreset-btn">Send reset link</button></div>',
+h:'<div class="cl-pwreset"><h3>Reset password</h3><p>Enter your email to receive a reset link.</p><input aria-label="Email address" type="email" class="cl-pwreset-in" placeholder="you@example.com"><button class="cl-pwreset-btn">Send reset link</button></div>',
 css:`.cl-pwreset{max-width:360px;padding:28px;background:#151719;border:1px solid rgba(245,245,240,.08);border-radius:16px}
 .cl-pwreset h3{margin:0 0 6px;font:600 18px/1.2 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
 .cl-pwreset p{margin:0 0 16px;font:14px/1.4 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.5)}
@@ -296,7 +301,7 @@ css:`.cl-rimgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-w
 
 /* ============ MAPS ============ */
 R({c:'maps',n:'Map Pin Search Input',d:'A search input styled for location lookups with a pin icon.',l:'Easy',s:'.cl-locsrch',
-h:'<div class="cl-locsrch"><span class="cl-locsrch-pin">&#128205;</span><input type="text" class="cl-locsrch-in" placeholder="Search for a location..."></div>',
+h:'<div class="cl-locsrch"><span class="cl-locsrch-pin">&#128205;</span><input aria-label="Search for a location" type="text" class="cl-locsrch-in" placeholder="Search for a location..."></div>',
 css:`.cl-locsrch{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.1);border-radius:10px;max-width:360px}
 .cl-locsrch:focus-within{border-color:#B9F36B}
 .cl-locsrch-pin{font-size:18px;flex-shrink:0}
@@ -327,7 +332,8 @@ css:`.cl-vchap{max-width:300px;display:flex;flex-direction:column;gap:2px}
 .cl-vchap-row{display:flex;align-items:center;gap:10px;padding:10px 12px;font:14px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.55);border-radius:8px;cursor:pointer}
 .cl-vchap-row:hover{background:rgba(245,245,240,.04);color:#F5F5F0}
 .cl-vchap-on{color:#B9F36B;font-weight:600;background:rgba(185,243,107,.06)}
-.cl-vchap-time{font:12px/1 var(--font-mono,JetBrains Mono,monospace);color:rgba(245,245,240,.3);min-width:36px}`});
+.cl-vchap-time{font:12px/1 var(--font-mono,JetBrains Mono,monospace);color:rgba(245,245,240,.3);min-width:36px}
+/* a11y: contrast and focus */.cl-vchap .cl-vchap-time{color:#8f928e}`});
 
 /* ============ EXTRA 10 TO HIT 1,250 ============ */
 R({c:'badges',n:'Pro Tier Badge',d:'A small badge indicating a pro-tier feature or resource.',l:'Easy',s:'.cl-probdg',
@@ -338,7 +344,8 @@ R({c:'dividers',n:'Star Accent Divider',d:'A horizontal divider with a centered 
 h:'<div class="cl-icdiv"><span>&#9733;</span></div>',
 css:`.cl-icdiv{display:flex;align-items:center;gap:12px;margin:24px 0}
 .cl-icdiv::before,.cl-icdiv::after{content:"";flex:1;height:1px;background:rgba(245,245,240,.08)}
-.cl-icdiv span{font-size:14px;color:rgba(245,245,240,.25)}`});
+.cl-icdiv span{font-size:14px;color:rgba(245,245,240,.25)}
+/* a11y: contrast and focus */.cl-icdiv > span{color:#828384}`});
 
 R({c:'stats',n:'Stat with Delta Arrow',d:'A metric display with an up or down delta change indicator.',l:'Easy',s:'.cl-statdelta',
 h:'<div class="cl-statdelta"><span class="cl-statdelta-val">1,250</span><span class="cl-statdelta-up">&#9650; 12%</span></div>',
@@ -367,7 +374,8 @@ R({c:'calendar',n:'Date Range Picker Display',d:'A display showing selected star
 h:'<div class="cl-dtrng"><span class="cl-dtrng-dt">Dec 10</span><span class="cl-dtrng-arr">&rarr;</span><span class="cl-dtrng-dt">Dec 20</span></div>',
 css:`.cl-dtrng{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.1);border-radius:8px}
 .cl-dtrng-dt{font:600 14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
-.cl-dtrng-arr{font:14px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.3)}`});
+.cl-dtrng-arr{font:14px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.3)}
+/* a11y: contrast and focus */.cl-dtrng .cl-dtrng-arr{color:#8f908f}`});
 
 R({c:'team',n:'Contributor Activity Chip',d:'A chip showing a contributor name and their recent contribution count.',l:'Easy',s:'.cl-contchip',
 h:'<span class="cl-contchip"><span class="cl-contchip-av" style="--cl-avltr-bg:#A78BFA">K</span>Kristine &middot; 38 contributions</span>',

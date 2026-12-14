@@ -11,7 +11,7 @@ css:`.cl-float-field{position:relative;display:block;width:300px;max-width:100%;
 @media (prefers-reduced-motion:reduce){.cl-float-field,.cl-float-field *,.cl-float-field::before,.cl-float-field::after,.cl-float-field *::before,.cl-float-field *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'forms',n:'Glow Focus Input',d:'Input field gets a soft accent glow ring on focus.',l:'Easy',s:'.cl-glowinput',
-h:`<input class="cl-glowinput" type="text" placeholder="Your first name">`,
+h:`<input aria-label="Your first name" class="cl-glowinput" type="text" placeholder="Your first name">`,
 css:`.cl-glowinput{width:300px;max-width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid #2a3446;border-radius:12px;background:#0f1622;color:#fff;font-size:16px;outline:none;transition:box-shadow .25s,border-color .25s}
 .cl-glowinput:focus{border-color:#B9F36B;box-shadow:0 0 0 4px rgba(185,243,107,.18),0 0 20px rgba(185,243,107,.25)}
 @media (prefers-reduced-motion:reduce){.cl-glowinput,.cl-glowinput *,.cl-glowinput::before,.cl-glowinput::after,.cl-glowinput *::before,.cl-glowinput *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
@@ -47,7 +47,7 @@ css:`.cl-pills{display:inline-flex;gap:6px;padding:6px;background:#141b28;border
 @media (prefers-reduced-motion:reduce){.cl-pills,.cl-pills *,.cl-pills::before,.cl-pills::after,.cl-pills *::before,.cl-pills *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'forms',n:'Submit with Success State',d:'Button shows a spinner, then a green "You\'re in!" confirmation.',l:'Medium',s:'.cl-successform',
-h:`<form class="cl-successform"><input type="email" placeholder="you@email.com" required><button type="submit">Get Access</button></form>`,
+h:`<form class="cl-successform"><input aria-label="Email address" type="email" placeholder="you@email.com" required><button type="submit">Get Access</button></form>`,
 css:`.cl-successform{display:flex;gap:8px;width:420px;max-width:100%;font-family:system-ui}
 .cl-successform input{flex:1;min-width:0;padding:14px;border:1px solid #2a3446;border-radius:10px;background:#0f1622;color:#fff;font-size:16px}
 .cl-successform button{padding:14px 20px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font-weight:800;cursor:pointer;white-space:nowrap;transition:all .3s}
@@ -55,13 +55,13 @@ css:`.cl-successform{display:flex;gap:8px;width:420px;max-width:100%;font-family
 js:`document.querySelectorAll('.cl-successform').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.textContent='Sending...';setTimeout(function(){f.classList.add('is-done');b.textContent='\\u2713 You\\'re in!'},900)})});`});
 
 R({c:'forms',n:'Inline Opt-in Row',d:'Compact name + email + button row that stacks on mobile.',l:'Easy',s:'.cl-optrow',
-h:`<form class="cl-optrow" onsubmit="return false"><input placeholder="First name"><input type="email" placeholder="Email"><button>Send Me the Guide</button></form>`,
+h:`<form class="cl-optrow" onsubmit="return false"><input aria-label="First name" placeholder="First name"><input aria-label="Email address" type="email" placeholder="Email"><button>Send Me the Guide</button></form>`,
 css:`.cl-optrow{display:flex;gap:10px;flex-wrap:wrap;max-width:640px;padding:16px;background:#141b28;border:1px solid #232c3d;border-radius:16px;font-family:system-ui}
 .cl-optrow input{flex:1 1 160px;padding:13px;border:1px solid #2a3446;border-radius:10px;background:#151719;color:#fff;font-size:16px}
 .cl-optrow button{flex:1 1 180px;padding:13px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font-weight:800;cursor:pointer}`});
 
 R({c:'forms',n:'Error Shake Validation',d:'Field shakes and turns red when an invalid email is submitted.',l:'Medium',s:'.cl-validate',
-h:`<form class="cl-validate" novalidate><input type="email" placeholder="Enter a valid email"><button>Join</button><small></small></form>`,
+h:`<form class="cl-validate" novalidate><input aria-label="Email address" type="email" placeholder="Enter a valid email"><button>Join</button><small></small></form>`,
 css:`.cl-validate{display:flex;flex-wrap:wrap;gap:8px;width:380px;max-width:100%;font-family:system-ui}
 .cl-validate input{flex:1;min-width:0;padding:13px;border:1px solid #2a3446;border-radius:10px;background:#0f1622;color:#fff;font-size:16px}
 .cl-validate button{padding:13px 20px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font-weight:800;cursor:pointer}
@@ -367,7 +367,7 @@ css:`.cl-lightbox{display:flex;gap:10px}
 js:`document.querySelectorAll('.cl-lightbox img').forEach(function(img){img.addEventListener('click',function(){var o=document.createElement('div');o.className='cl-lb-overlay';var big=document.createElement('img');big.src=img.src;big.alt=img.alt;o.appendChild(big);o.addEventListener('click',function(){o.remove()});document.body.appendChild(o)})});`});
 
 R({c:'modals',n:'Two-Step Opt-in Popup',d:'Yes/No question first, then the email form. Proven to lift opt-ins.',l:'Advanced',s:'.cl-twostep',p:'full',
-h:`<div style="padding:40px;text-align:center"><button class="cl-twostep-open" style="padding:14px 24px;border:0;border-radius:10px;background:#B9F36B;font-weight:800;cursor:pointer">Get the Free Guide</button></div><div class="cl-twostep" hidden><div class="cl-twostep-box"><div data-step="1"><h3>Want more leads this month?</h3><button data-yes>Yes, show me how</button><button data-no class="is-ghost">No thanks</button></div><form data-step="2" hidden><h3>Where should we send it?</h3><input type="email" placeholder="you@email.com" required><button>Send My Guide</button></form></div></div>`,
+h:`<div style="padding:40px;text-align:center"><button class="cl-twostep-open" style="padding:14px 24px;border:0;border-radius:10px;background:#B9F36B;font-weight:800;cursor:pointer">Get the Free Guide</button></div><div class="cl-twostep" hidden><div class="cl-twostep-box"><div data-step="1"><h3>Want more leads this month?</h3><button data-yes>Yes, show me how</button><button data-no class="is-ghost">No thanks</button></div><form data-step="2" hidden><h3>Where should we send it?</h3><input aria-label="Email address" type="email" placeholder="you@email.com" required><button>Send My Guide</button></form></div></div>`,
 css:`.cl-twostep{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(0,0,0,.65);padding:20px}
 .cl-twostep[hidden],.cl-twostep [hidden]{display:none}
 .cl-twostep-box{width:400px;max-width:100%;padding:30px;border-radius:18px;background:#141b28;color:#fff;font-family:system-ui;text-align:center}

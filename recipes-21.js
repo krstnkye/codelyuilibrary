@@ -278,7 +278,8 @@ css:`.cll-rv{width:min(600px,100%);box-sizing:border-box;font:13px Inter,system-
 .cll-rv li img{width:120px;height:120px;border-radius:12px;object-fit:cover;border:1px solid #343A3F}
 .cll-rv li a:hover img,.cll-rv li a:focus-visible img{border-color:#B9F36B}
 .cll-rv li a:focus-visible{outline:none}
-.cll-rv li small{color:#92999F}`,
+.cll-rv li small{color:#92999F}
+/* a11y: contrast and focus */.cll-rv :focus-visible{outline:2px solid #B9F36B;outline-offset:2px}`,
 js:`(function(){
   var s=document.querySelector('.cll-rv');if(!s)return;var ul=s.querySelector('ul'),empty=s.querySelector('.empty'),K='cll-recently-viewed',img=s.getAttribute('data-img')||'';
   var demo=[{n:'Linen Shirt',p:'$48'},{n:'Canvas Tote',p:'$24'},{n:'Ceramic Mug',p:'$18'},{n:'Wool Beanie',p:'$22'}],list;
@@ -459,7 +460,8 @@ css:`.cll-crate{width:min(320px,100%);box-sizing:border-box;padding:16px;border-
 .cll-crate button[aria-pressed=true]{border-color:#B9F36B;background:rgba(185,243,107,.12)}
 .cll-crate button:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
 .cll-crate .thx{margin-top:8px;color:#B9F36B;font-size:13px}.cll-crate .thx:empty{display:none}
-@media (prefers-reduced-motion:reduce){.cll-crate,.cll-crate *,.cll-crate::before,.cll-crate::after,.cll-crate *::before,.cll-crate *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+@media (prefers-reduced-motion:reduce){.cll-crate,.cll-crate *,.cll-crate::before,.cll-crate::after,.cll-crate *::before,.cll-crate *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+/* a11y: contrast and focus */.cll-crate .btns > button:nth-of-type(1){color:#a6a6a6}.cll-crate .btns > button:nth-of-type(2){color:#a6a6a6}`,
 js:`(function(){
   var w=document.querySelector('.cll-crate');if(!w)return;var bs=w.querySelectorAll('button'),t=w.querySelector('.thx');
   bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});t.textContent=b.getAttribute('data-v')==='up'?'Thanks! Glad we could help.':'Sorry about that. A teammate will follow up by email.';});});

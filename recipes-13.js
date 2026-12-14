@@ -556,7 +556,8 @@ css:`.cld-tri{box-sizing:border-box;--bg:#151719;--card:#22272B;--fg:#F5F5F0;--m
 .cld-tri .prev{margin-top:14px;padding:16px;border-radius:14px;background:var(--card)}
 .cld-tri .prev p{margin:4px 0 0;color:var(--mut)}.cld-tri em{font-style:normal;color:#A78BFA;font-weight:700}
 .cld-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (prefers-reduced-motion:reduce){.cld-tri,.cld-tri .thumb{transition:none}}`,
+@media (prefers-reduced-motion:reduce){.cld-tri,.cld-tri .thumb{transition:none}}
+/* a11y: contrast and focus */.cld-tri .prev > p > em{color:#7561af}`,
 js:`(function(){
 var w=document.querySelector('[data-tri]');if(!w)return;
 var mq=window.matchMedia('(prefers-color-scheme: dark)'),ins=[].slice.call(w.querySelectorAll('input'));
