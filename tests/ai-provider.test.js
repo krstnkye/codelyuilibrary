@@ -131,6 +131,40 @@ test('durable usage releases failed work and refuses duplicate request dispatch'
   assert.equal(providerCalls, 0, 'a duplicate request id cannot dispatch provider work again');
 });
 
+test('durable idempotency stores results before charging and safely replays without provider dispatch', async function () {
+  const accountId = '55555555-5555-4555-8555-555555555555', requestId = '66666666-6666-4666-8666-666666666666', calls = [];
+  let saved = null, providerCalls = 0;
+  const usageRepository = {
+    reserve: async function (owner, input) { calls.push('reserve'); return { accepted: true, duplicate: false, recovered: !!input.recoverDuplicate }; },
+    commit: async function () { calls.push('commit'); return { status: 'committed' }; },
+    release: async function () { calls.push('release'); },
+    summary: async function () { return { day: '2026-12-14', used: 1, reserved: 0, committed: 1 }; }
+  };
+  const idempotencyRepository = {
+    claim: async function () { calls.push('claim'); return saved ? { state: 'replay', responseStatus: 200, responseBody: saved } : { state: 'claimed', recovered: false }; },
+    markDispatched: async function () { calls.push('dispatch'); return true; },
+    complete: async function (owner, operation, key, status, body) { calls.push('store'); saved = body; return true; },
+    fail: async function () { calls.push('fail'); return true; }
+  };
+  const client = { messages: { stream: function () { providerCalls += 1; return fakeClient({ stop_reason: 'end_turn', usage: { input_tokens: 3, output_tokens: 4 }, content: [{ type: 'text', text: JSON.stringify(good()) }] }).messages.stream(); } } };
+  const p = createProvider({ env: { CODELY_AI_PROVIDER: 'anthropic' }, client: client, usageRepository: usageRepository, idempotencyRepository: idempotencyRepository });
+  const first = await p.run('generate', { prompt: 'a blue button' }, undefined, accountId, requestId);
+  const replay = await p.run('generate', { prompt: 'a blue button' }, undefined, accountId, requestId);
+  assert.equal(first.title, 'Blue button'); assert.deepEqual(replay, first); assert.equal(providerCalls, 1);
+  assert.ok(calls.indexOf('store') < calls.indexOf('commit'), 'recoverable result is stored before usage finalization');
+  assert.equal(calls.filter(function (call) { return call === 'reserve'; }).length, 1);
+  assert.equal(calls.filter(function (call) { return call === 'commit'; }).length, 2, 'replay reconciles a stranded reservation safely');
+});
+
+test('ambiguous durable requests are never redispatched', async function () {
+  let providerCalls = 0;
+  const p = createProvider({ env: { CODELY_AI_PROVIDER: 'anthropic' }, client: { messages: { stream: function () { providerCalls += 1; return fakeClient({}).messages.stream(); } } }, usageRepository: {}, idempotencyRepository: {
+    claim: async function () { return { state: 'ambiguous', dispatchedAt: '2026-12-14T00:00:00.000Z' }; }
+  } });
+  await assert.rejects(p.run('generate', { prompt: 'a blue button' }, undefined, '77777777-7777-4777-8777-777777777777', '88888888-8888-4888-8888-888888888888'), function (error) { return error.status === 409 && error.code === 'ai_request_ambiguous'; });
+  assert.equal(providerCalls, 0);
+});
+
 test('selected components are grounded from the approved registry with variant-safe provenance', async function () {
   const seen = [], response = good();
   response.variants = [{ title: 'Alternate', code: { html: '<button type="button">Alternate</button>', css: '', js: '' } }];

@@ -44,7 +44,7 @@ function client(base, initial) {
 async function listen(application) { await new Promise(function (resolve) { application.server.listen(0, '127.0.0.1', resolve); }); return 'http://127.0.0.1:' + application.server.address().port; }
 function providerFactory(environment) {
   const generated = AI.emptyResult('PostgreSQL quota test'); generated.code = { html: '<button type="button" class="qa-ai">Test</button>', css: '.qa-ai{color:#151719}', js: '' };
-  return function (repositories) { return createProvider({ env: environment, usageRepository: repositories.usage, client: { messages: { stream: function () { return { finalMessage: function () { return Promise.resolve({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(generated) }] }); } }; } } } }); };
+  return function (repositories) { return createProvider({ env: environment, usageRepository: repositories.usage, idempotencyRepository: repositories.idempotency, client: { messages: { stream: function () { return { finalMessage: function () { return Promise.resolve({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(generated) }] }); } }; } } } }); };
 }
 
 liveTest('two PostgreSQL-backed Codely HTTP instances share sessions, projects and personalization', async function (t) {

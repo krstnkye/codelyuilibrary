@@ -159,3 +159,12 @@ Static SQL and mock-client tests prove contract shape and transaction intent. Th
 - Deterministic SQL assertions verify same-account stale-reservation release occurs after both quota locks and before counts, and an expired idempotency row is reclaimed with one conditional update.
 - `qa/postgres/postgres.acceptance.test.js` now inserts synthetic stale/expired records and verifies live recovery. It remains skipped here because no disposable PostgreSQL connection is configured.
 - Global retention cleanup, response replay and injected commit-failure recovery remain open acceptance requirements.
+
+## Schema V3 and stored-result replay validation
+
+- `node --test tests/ai-provider.test.js tests/persistence-usage-idempotency.test.js tests/postgres-http-composition.test.js qa/postgres/application-http.acceptance.test.cjs`: 22 passed, 1 skipped because no disposable PostgreSQL URL is configured, 0 failed.
+- `npm test`: 183 passed, 9 skipped live-infrastructure checks, 27 explicit TODO release gates, 0 failed (219 total).
+- `npm run lint`: passed for 354 source files and 809 recipes.
+- `npm run check`: 809 components, 57 chunks, 300 reduced-motion-covered recipes and 953 approved Knowledge resources; zero registry and Knowledge warnings.
+- Deterministic tests verify result storage precedes usage finalization, completed results replay without a second provider call, replay reconciles stranded reservations, and ambiguous dispatched requests return an explicit conflict without dispatch.
+- Agent 03's corrected combined harness and historical live PostgreSQL report are incorporated. Live Schema V3 execution, TLS, outage/restart and backup/restore remain independent acceptance gates; they are not claimed from this local environment.

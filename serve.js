@@ -258,7 +258,7 @@ async function createPostgresTestApplication(options) {
   const testBrands = createBrandRoutes({ repository: persistence.repositories.brands, auth: testAuth, json: json });
   const storage = options.storage || (options.storageRoot ? createLocalPrivateStorage({ root: path.resolve(options.storageRoot) }) : null);
   const testAssets = storage ? createAssetRoutes({ repository: persistence.repositories.assets, storage: storage, auth: testAuth, json: json, send: send }) : null;
-  const testProvider = options.providerFactory ? options.providerFactory(persistence.repositories) : (options.provider || createProvider({ env: env, usageRepository: persistence.repositories.usage }));
+  const testProvider = options.providerFactory ? options.providerFactory(persistence.repositories) : (options.provider || createProvider({ env: env, usageRepository: persistence.repositories.usage, idempotencyRepository: persistence.repositories.idempotency }));
   const testApplication = Object.freeze({ auth: testAuth, projects: testProjects, personalization: testPersonalization, brands: testBrands, assets: testAssets, clientWorkspaces: null, provider: testProvider, persistence: persistence, aiEnabled: env.CODELY_ENABLE_POSTGRES_AI_ACCEPTANCE === '1' });
   const testServer = createServer(options.root || root, testApplication);
   let closed = false;

@@ -50,3 +50,12 @@ No real account, project, asset or browser record was modified. No cloud service
 - Expired idempotency claims are atomically reclaimed with a new request digest and expiry. Completed unexpired responses retain replay behavior and mismatched active payloads remain conflicts.
 - Focused deterministic recovery tests pass 18/18. The complete suite now passes 178 tests with 9 live skips, 27 preserved TODO gates and 0 failures (214 total). The reusable live PostgreSQL test now verifies stale reservation release and expired-claim reclamation, but remains unexecuted locally without `DATABASE_URL`.
 - Recovery is account-scoped under RLS. A complete operator-wide cleanup/retention job and HTTP result replay remain required; this checkpoint does not mark the proactive release TODO gates complete.
+
+## Restart-safe AI result checkpoint
+
+- Schema V3 adds an explicit provider-dispatch marker. An expired claim with no dispatch marker may be reclaimed; a dispatched processing claim is classified as ambiguous and is never automatically sent to the provider again.
+- AI Studio and Ask Codely store a bounded completed result before finalizing the usage reservation. A matching completed request replays the stored result without provider dispatch and reconciles any reservation stranded between result storage and usage finalization.
+- Operator cleanup functions use bounded `FOR UPDATE SKIP LOCKED` batches so independent instances can safely release abandoned reservations and remove only unambiguous expired idempotency records. Dispatched ambiguous rows are retained for investigation.
+- The corrected Agent 03 PostgreSQL runner provisions separate disposable databases for repository and HTTP phases. Production quota enforcement and the HTTP 429 assertion were preserved.
+- Founder JSON mode remains unchanged. Schema V3 and result replay are available only on the experimental PostgreSQL branch; no founder record or asset was migrated.
+- Current local validation: `npm test` reports 183 passed, 9 live-environment skips, 27 preserved TODO release gates and 0 failures (219 total); lint passes for 354 files/809 recipes; repository checks report 809 runtime components and 953 Knowledge resources with zero warnings.

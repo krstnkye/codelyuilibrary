@@ -140,12 +140,14 @@ function createProvider(opts) {
   const adapter = picked.adapter;
   const knowledge = opts.knowledge || createKnowledge(opts.root || path.join(__dirname, '..'));
   const usageRepository = opts.usageRepository || null;
+  const idempotencyRepository = opts.idempotencyRepository || null;
   function positiveInt(value, fallback) { const n = Number(value); return Number.isSafeInteger(n) && n > 0 ? n : fallback; }
   function enabled(value) { return value == null || !/^(0|false|off|no)$/i.test(String(value).trim()); }
   function emptyUsage() { return { requests: 0, succeeded: 0, failed: 0, cancelled: 0, inputTokens: 0, outputTokens: 0, instant: 0 }; }
   const dailyCap = positiveInt(env.CODELY_AI_DAILY_REQUESTS, 500);
   const accountCap = positiveInt(env.CODELY_AI_ACCOUNT_DAILY_REQUESTS, 20);
   const reservationTimeoutMs = Math.max(60000, Math.min(86400000, positiveInt(env.CODELY_AI_RESERVATION_TIMEOUT_MS, 15 * 60000)));
+  const idempotencyTtlMs = Math.max(60000, Math.min(7 * 86400000, positiveInt(env.CODELY_AI_IDEMPOTENCY_TTL_MS, 86400000)));
   const enforceLimits = enabled(env.CODELY_AI_ENFORCE_LIMITS);
   const accounts = new Map();
   const usage = Object.assign({ day: '' }, emptyUsage());
@@ -186,11 +188,36 @@ function createProvider(opts) {
   }
   function cancelled(signal) { if (signal && signal.aborted) { const e = new Error('The AI request was cancelled.'); e.name = 'AbortError'; e.status = 499; throw e; } }
   function notConfigured() { const e = new Error('No AI provider is configured. ' + (picked.reason || '')); e.status = 503; return e; }
-  async function reserveHosted(accountId, surface, requestId) {
+  function requestHash(operation, value) { return crypto.createHash('sha256').update(JSON.stringify({ operation: operation, value: value })).digest('hex'); }
+  function conflict(message, code) { const e = new Error(message); e.status = 409; e.code = code; return e; }
+  async function claimHosted(accountId, operation, requestId, value) {
+    if (!idempotencyRepository) return { state: 'disabled', requestId: requestId || crypto.randomUUID(), recovered: false };
+    if (!accountId) { const e = new Error('An authenticated account is required for hosted AI.'); e.status = 401; throw e; }
+    const id = requestId || crypto.randomUUID();
+    const claim = await idempotencyRepository.claim(accountId, operation, id, requestHash(operation, value), new Date(Date.now() + idempotencyTtlMs).toISOString());
+    if (claim.state === 'processing') throw conflict('This AI request is already being processed.', 'ai_request_in_progress');
+    if (claim.state === 'ambiguous') throw conflict('This AI request may already have reached the provider. Codely will not dispatch it again automatically.', 'ai_request_ambiguous');
+    if (claim.state === 'failed') throw conflict('This AI request previously failed and will not be dispatched again with the same request identifier.', 'ai_request_failed');
+    return Object.assign({ requestId: id }, claim);
+  }
+  async function reconcileReplay(accountId, requestId) {
+    if (usageRepository) await usageRepository.commit(accountId, requestId, { provider: adapter && adapter.id, model: adapter && adapter.model, providerMetadata: { recovery: 'stored-result-replay' } });
+  }
+  async function markDispatched(accountId, operation, requestId) {
+    if (idempotencyRepository && !await idempotencyRepository.markDispatched(accountId, operation, requestId)) { const e = new Error('The AI request dispatch could not be recorded safely.'); e.status = 503; e.code = 'ai_dispatch_not_recorded'; throw e; }
+  }
+  async function storeResult(accountId, operation, requestId, body) {
+    if (idempotencyRepository && !await idempotencyRepository.complete(accountId, operation, requestId, 200, body)) { const e = new Error('The AI result could not be stored safely for recovery.'); e.status = 503; e.code = 'ai_result_not_stored'; throw e; }
+  }
+  async function storeFailure(accountId, operation, requestId, error) {
+    if (!idempotencyRepository) return;
+    await idempotencyRepository.fail(accountId, operation, requestId, Number(error && error.status) || 502, { error: 'AI request did not complete.', code: error && error.code || 'ai_request_failed' });
+  }
+  async function reserveHosted(accountId, surface, requestId, recoverDuplicate) {
     if (!usageRepository) return reserveLocal(accountId);
     if (!accountId) { const e = new Error('An authenticated account is required for hosted AI.'); e.status = 401; throw e; }
     const id = requestId || crypto.randomUUID();
-    const result = await usageRepository.reserve(accountId, { requestId: id, surface: surface, requestUnits: 1, accountDailyLimit: enforceLimits ? accountCap : 1000000, serverDailyLimit: enforceLimits ? dailyCap : 1000000, abandonBefore: new Date(Date.now() - reservationTimeoutMs).toISOString() });
+    const result = await usageRepository.reserve(accountId, { requestId: id, surface: surface, requestUnits: 1, accountDailyLimit: enforceLimits ? accountCap : 1000000, serverDailyLimit: enforceLimits ? dailyCap : 1000000, abandonBefore: new Date(Date.now() - reservationTimeoutMs).toISOString(), recoverDuplicate: recoverDuplicate === true });
     if (!result.accepted) { const e = new Error(result.reason === 'server_limit' ? 'Codely AI reached the daily server allowance. It resets at midnight UTC.' : 'Your Codely AI daily allowance is reached. It resets at midnight UTC.'); e.status = 429; e.code = result.reason; throw e; }
     if (result.duplicate) { const e = new Error('This AI request was already accepted. Use a new request identifier instead of dispatching it twice.'); e.status = 409; e.code = 'duplicate_ai_request'; throw e; }
     return { durable: true, accountId: accountId, requestId: id, done: false, duplicate: !!result.duplicate };
@@ -227,15 +254,20 @@ function createProvider(opts) {
       input = grounding.input;
       const prompt = buildPrompt(mode, input);
       cancelled(signal);
-      const reservation = await reserveHosted(accountId, 'ai-studio', requestId);
-      let out;
+      const operation = 'ai:studio:' + mode;
+      const claim = await claimHosted(accountId, operation, requestId, input);
+      if (claim.state === 'replay') { await reconcileReplay(accountId, claim.requestId); return claim.responseBody && claim.responseBody.result; }
+      let reservation, out, dispatched = false, resultStored = false;
       try {
+        reservation = await reserveHosted(accountId, 'ai-studio', claim.requestId, claim.recovered);
+        await markDispatched(accountId, operation, claim.requestId); dispatched = true;
         out = await adapter.generateJSON({ system: SYSTEM, messages: [{ role: 'user', content: prompt }], schema: CodelyAI.RESULT_SCHEMA, maxTokens: 32000, signal: signal });
         cancelled(signal);
         if (out.refused) {
           const r = CodelyAI.emptyResult('Request declined');
           r.summary = 'The AI model declined this request. Try rephrasing it as a UI component or page.';
           r.warnings = ['needs-input'];
+          await storeResult(accountId, operation, claim.requestId, { result: r }); resultStored = true;
           await finishHosted(reservation, 'succeeded', out.usage);
           return r;
         }
@@ -246,10 +278,12 @@ function createProvider(opts) {
         validateCompatibility(mode, input, grounding, result);
         const v = CodelyAI.validate(result, approved);
         if (!v.ok) { const er = new Error('The AI result failed validation: ' + v.errors.slice(0, 3).join('; ')); er.status = 502; throw er; }
+        await storeResult(accountId, operation, claim.requestId, { result: result }); resultStored = true;
         await finishHosted(reservation, 'succeeded', out.usage);
         return result;
       } catch (e) {
-        await finishHosted(reservation, (signal && signal.aborted) || e.name === 'AbortError' ? 'cancelled' : 'failed', out && out.usage);
+        if (!resultStored && (!dispatched || e.code !== 'ai_result_not_stored')) await storeFailure(accountId, operation, claim.requestId, e);
+        if (!(dispatched && e.code === 'ai_result_not_stored')) await finishHosted(reservation, (signal && signal.aborted) || e.name === 'AbortError' ? 'cancelled' : 'failed', out && out.usage);
         throw e;
       }
     },
@@ -261,15 +295,23 @@ function createProvider(opts) {
       if (Agent.instant(k, last)) { today().instant++; const a = accountUsage(accountId); if (a) a.instant++; return Agent.chat(null, k, body, emit, signal); }
       if (!adapter) throw notConfigured();
       cancelled(signal);
-      const reservation = await reserveHosted(accountId, 'ask-codely', requestId);
-      let out;
+      const operation = 'ai:chat';
+      const claim = await claimHosted(accountId, operation, requestId, input);
+      if (claim.state === 'replay') { await reconcileReplay(accountId, claim.requestId); const saved = claim.responseBody || {}; (saved.events || []).forEach(emit); return saved.result; }
+      let reservation, out, dispatched = false, resultStored = false;
+      const events = [];
+      function capture(event) { if (events.length < 512) events.push(JSON.parse(JSON.stringify(event))); emit(event); }
       try {
-        out = await Agent.chat(adapter, k, body, emit, signal);
+        reservation = await reserveHosted(accountId, 'ask-codely', claim.requestId, claim.recovered);
+        await markDispatched(accountId, operation, claim.requestId); dispatched = true;
+        out = await Agent.chat(adapter, k, body, capture, signal);
         cancelled(signal);
+        await storeResult(accountId, operation, claim.requestId, { result: out, events: events }); resultStored = true;
         await finishHosted(reservation, 'succeeded', out.usage);
         return out;
       } catch (e) {
-        await finishHosted(reservation, (signal && signal.aborted) || e.name === 'AbortError' ? 'cancelled' : 'failed', out && out.usage);
+        if (!resultStored && (!dispatched || e.code !== 'ai_result_not_stored')) await storeFailure(accountId, operation, claim.requestId, e);
+        if (!(dispatched && e.code === 'ai_result_not_stored')) await finishHosted(reservation, (signal && signal.aborted) || e.name === 'AbortError' ? 'cancelled' : 'failed', out && out.usage);
         throw e;
       }
     }
