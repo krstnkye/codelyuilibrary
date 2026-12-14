@@ -134,7 +134,8 @@ R({c:'backgrounds',n:'Scroll Reveal',d:'Element that fades in when scrolled into
 h:`<div style="height:200px;overflow-y:auto;background:#151719;border-radius:12px;padding:20px"><div style="height:300px"><p style="color:#888;font:400 14px Inter,sans-serif">Scroll down…</p></div><div class="cl-reveal"><h3>I appear on scroll!</h3></div></div>`,
 css:`.cl-reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;font:400 14px Inter,sans-serif}
 .cl-reveal.visible{opacity:1;transform:translateY(0)}
-.cl-reveal h3{color:#F5F5F0;font:700 18px "Space Grotesk",sans-serif;margin:0}`,
+.cl-reveal h3{color:#F5F5F0;font:700 18px "Space Grotesk",sans-serif;margin:0}
+@media (prefers-reduced-motion:reduce){.cl-reveal,.cl-reveal *,.cl-reveal::before,.cl-reveal::after,.cl-reveal *::before,.cl-reveal *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var els=document.querySelectorAll('.cl-reveal');if(!els.length)return;var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.2});els.forEach(function(el){obs.observe(el)})})()`});
 
 R({c:'backgrounds',n:'Back to Top',d:'Fixed back-to-top button that appears on scroll.',l:'Easy',s:'.cl-back-top',

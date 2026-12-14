@@ -113,11 +113,10 @@ css:`.cl-steps{display:flex;gap:0;counter-reset:step}
 .cl-step:first-child::before{left:50%}.cl-step:last-child::before{right:50%}
 .cl-step span{position:relative;z-index:1;display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:#343A3F;color:#899198;font:600 12px/1 var(--font-ui,Inter,sans-serif)}
 .cl-step.done span{background:#B9F36B;color:#151719}
-.cl-step.active span{background:#A78BFA;color:#F5F5F0}
+.cl-step.active span{background:#A78BFA;color:#151719}
 .cl-step.done::before,.cl-step.active::before{background:#B9F36B}
 .cl-step label{display:block;margin-top:6px;font:500 12px/1 var(--font-ui,Inter,sans-serif);color:#899198}
-.cl-step.active label{color:#F5F5F0}
-/* a11y: contrast and focus */.cl-steps .cl-step > span{color:#ffffff}`});
+.cl-step.active label{color:#F5F5F0}`});
 
 R({c:'forms',n:'Inline Editable Field',d:'A text field that looks like plain text until clicked, then becomes editable.',l:'Medium',s:'.cl-ief',
 h:'<div class="cl-ief"><span class="cl-ief-val" contenteditable="true" role="textbox" aria-label="Project name">My Project</span><svg class="cl-ief-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3l4 4L7 21H3v-4L17 3z"/></svg></div>',

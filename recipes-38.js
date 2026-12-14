@@ -305,11 +305,6 @@ R({c:'dividers',n:'Gradient Fade Divider',d:'A horizontal divider that fades fro
 h:'<hr class="cl-gdiv">',
 css:`.cl-gdiv{border:none;height:1px;background:linear-gradient(90deg,transparent,#B9F36B,transparent);margin:32px 0}`});
 
-R({c:'dividers',n:'Text-Centered Section Divider',d:'A divider with a centered label text, useful for separating form or content sections.',l:'Easy',s:'.cl-ldiv',
-h:'<div class="cl-ldiv"><span>or continue with</span></div>',
-css:`.cl-ldiv{display:flex;align-items:center;gap:12px;margin:24px 0}
-.cl-ldiv::before,.cl-ldiv::after{content:"";flex:1;height:1px;background:rgba(245,245,240,.1)}
-.cl-ldiv span{font:13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.35);white-space:nowrap}`});
 
 /* ============ ONBOARDING ============ */
 R({c:'onboarding',n:'Welcome Hero Banner',d:'A full-width onboarding hero banner with greeting, subtitle, and a get-started button.',l:'Easy',s:'.cl-welhero',
