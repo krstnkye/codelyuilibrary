@@ -40,7 +40,7 @@ docker compose -f qa/postgres/docker-compose.yml down -v
 
 Without `POSTGRES_ACCEPTANCE_REQUIRED=1`, missing database URLs produce explicit skipped tests, never false passes. With it set, missing configuration fails the run.
 
-The application HTTP acceptance starts two independently listening Codely servers with separate pools, signs in normally, reuses a durable session across instances, performs project and personalization operations through HTTP, proves one concurrent stale project save fails, checks a second account cannot read the project, closes one instance, and verifies the session/project survive a new instance. All records are synthetic and the test-only activation flags are mandatory.
+The application HTTP acceptance starts two independently listening Codely servers with separate pools and one disposable private-storage root, signs in normally, reuses a durable session across instances, performs project/personalization/Brand Profile/private-asset operations through HTTP, proves one concurrent stale project save fails, checks a second account cannot read private records or bytes, closes one instance, and verifies the session/project/asset survive a new instance. All records and bytes are synthetic and the test-only activation flags are mandatory.
 
 ## Agent 01 integration
 

@@ -2,6 +2,9 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const { createPostgresTestApplication } = require('../serve.js');
 const { hashPassword } = require('../server/auth.js');
 
@@ -9,7 +12,7 @@ function jsonResponse(response) { return response.json().then(function (body) { 
 function syntheticEnv() { return { CODELY_PERSISTENCE_DRIVER: 'postgres', CODELY_ENVIRONMENT: 'test', CODELY_ALLOW_TEST_DATABASE: 'true', CODELY_ENABLE_POSTGRES_HTTP_ACCEPTANCE: '1', CODELY_COOKIE_SECURE: '0', CODELY_AI_PROVIDER: 'none' }; }
 
 function fakePersistence(account) {
-  const sessions = new Map(), personal = { settings: { revision: 0, settings: {}, preferences: {}, recentlyUsed: [], updatedAt: null }, favorites: [], collections: [], brands: [] };
+  const sessions = new Map(), personal = { settings: { revision: 0, settings: {}, preferences: {}, recentlyUsed: [], updatedAt: null }, favorites: [], collections: [], brands: [], assets: [] };
   const repositories = {
     accounts: {
       list: async function () { return [account]; }, findById: async function (id) { return id === account.id ? account : null; }, findByEmail: async function (email) { return email === account.email ? account : null; },
@@ -34,6 +37,11 @@ function fakePersistence(account) {
     brands: {
       list: async function () { return personal.brands.slice(); }, get: async function (accountId, id) { return personal.brands.filter(function (value) { return value.id === id; })[0] || null; },
       save: async function (accountId, input) { const value = { id: input.id || '33333333-3333-4333-8333-333333333333', revision: input.id ? input.baseRevision + 1 : 1, profile: input.profile || input }; personal.brands = [value]; return value; }
+    },
+    assets: {
+      list: async function () { return personal.assets.filter(function (value) { return !value.deletedAt; }); }, get: async function (accountId, id) { return personal.assets.filter(function (value) { return value.id === id && !value.deletedAt; })[0] || null; },
+      create: async function (accountId, input) { const value = Object.assign({ id: '44444444-4444-4444-8444-444444444444', createdAt: new Date().toISOString(), deletedAt: null }, input); personal.assets.push(value); return value; },
+      markDeleted: async function (accountId, id) { const value = personal.assets.filter(function (item) { return item.id === id; })[0]; if (!value) return null; value.deletedAt = new Date().toISOString(); return value; }
     }
   };
   return { driver: 'postgres', shared: true, repositories: repositories, closeCount: 0, async close() { this.closeCount++; } };
@@ -47,7 +55,10 @@ function browser(base) {
     async session() { const response = await fetch(base + '/api/auth/session', { headers: { cookie: cookie() } }); keep(response); const result = await jsonResponse(response); csrf = result.body.csrfToken; return result; },
     async login(email, password) { const response = await fetch(base + '/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json', origin: base, cookie: cookie(), 'x-csrf-token': csrf }, body: JSON.stringify({ email: email, password: password }) }); keep(response); const result = await jsonResponse(response); if (result.body.csrfToken) csrf = result.body.csrfToken; return result; },
     async get(path) { return jsonResponse(await fetch(base + path, { headers: { cookie: cookie() } })); },
-    async put(path, body) { return jsonResponse(await fetch(base + path, { method: 'PUT', headers: { 'content-type': 'application/json', origin: base, cookie: cookie(), 'x-csrf-token': csrf }, body: JSON.stringify(body || {}) })); }
+    async put(path, body) { return jsonResponse(await fetch(base + path, { method: 'PUT', headers: { 'content-type': 'application/json', origin: base, cookie: cookie(), 'x-csrf-token': csrf }, body: JSON.stringify(body || {}) })); },
+    async upload(pathname, bytes, headers) { const response = await fetch(base + pathname, { method: 'POST', headers: Object.assign({ origin: base, cookie: cookie(), 'x-csrf-token': csrf }, headers || {}), body: bytes }); keep(response); return jsonResponse(response); },
+    async remove(pathname) { return jsonResponse(await fetch(base + pathname, { method: 'DELETE', headers: { origin: base, cookie: cookie(), 'x-csrf-token': csrf } })); },
+    async bytes(pathname) { const response = await fetch(base + pathname, { headers: { cookie: cookie() } }); return { status: response.status, body: Buffer.from(await response.arrayBuffer()), headers: response.headers }; }
   };
 }
 
@@ -60,8 +71,9 @@ test('PostgreSQL HTTP application requires explicit synthetic authorization', as
 test('synthetic PostgreSQL HTTP composition uses one repository set and fails closed for unwired routes', async function (t) {
   const password = 'correct horse battery staple';
   const account = { id: '11111111-1111-4111-8111-111111111111', email: 'member@example.com', name: 'Member', role: 'user', status: 'active', hash: await hashPassword(password), sessionVersion: 1, disabled: false, mustChangePassword: false, accessExpiresAt: new Date(Date.now() + 86400000).toISOString(), createdAt: new Date().toISOString() };
-  const persistence = fakePersistence(account);
-  const app = await createPostgresTestApplication({ env: syntheticEnv(), initializePersistence: async function () { return persistence; } });
+  const persistence = fakePersistence(account), storageRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-http-assets-'));
+  t.after(function () { fs.rmSync(storageRoot, { recursive: true, force: true }); });
+  const app = await createPostgresTestApplication({ env: syntheticEnv(), initializePersistence: async function () { return persistence; }, storageRoot: storageRoot });
   await new Promise(function (resolve) { app.server.listen(0, '127.0.0.1', resolve); });
   t.after(function () { return app.close(); });
   const client = browser('http://127.0.0.1:' + app.server.address().port);
@@ -74,6 +86,11 @@ test('synthetic PostgreSQL HTTP composition uses one repository set and fails cl
   const collection = await client.put('/api/account/collections', { collection: { name: 'Launch', resources: ['component:hero'] } }); assert.equal(collection.status, 201); assert.equal((await client.get('/api/account/collections')).body.collections[0].name, 'Launch');
   const brand = await client.put('/api/account/brands', { brandProfile: { profile: { id: 'launch-brand', name: 'Launch Brand' } } }); assert.equal(brand.status, 201); assert.equal((await client.get('/api/account/brands')).body.brandProfiles[0].profile.name, 'Launch Brand');
   assert.equal((await client.get('/api/account/brands/' + brand.body.brandProfile.id)).status, 200);
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
+  const uploaded = await client.upload('/api/account/assets', png, { 'content-type': 'image/png', 'x-codely-file-name': 'avatar.png', 'x-codely-asset-kind': 'profile-photo' });
+  assert.equal(uploaded.status, 201); assert.equal(uploaded.body.asset.originalName, 'avatar.png'); assert.equal(uploaded.body.asset.storageKey, undefined);
+  const downloaded = await client.bytes('/api/account/assets/' + uploaded.body.asset.id + '/content'); assert.equal(downloaded.status, 200); assert.deepEqual(downloaded.body, png); assert.match(downloaded.headers.get('cache-control'), /private/);
+  assert.equal((await client.remove('/api/account/assets/' + uploaded.body.asset.id)).status, 200); assert.equal((await client.bytes('/api/account/assets/' + uploaded.body.asset.id + '/content')).status, 404);
   const workspaces = await client.get('/api/client-workspaces'); assert.equal(workspaces.status, 503); assert.equal(workspaces.body.code, 'persistence_route_unavailable');
   const ai = await client.get('/api/ai/status'); assert.equal(ai.status, 503); assert.equal(ai.body.code, 'persistence_route_unavailable');
   await app.close(); assert.equal(persistence.closeCount, 1);

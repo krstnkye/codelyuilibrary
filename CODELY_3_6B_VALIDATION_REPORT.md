@@ -120,6 +120,13 @@
 - Focused brand/asset metadata and composition tests: 6/6 passed; lint passed for 350 files and 809 recipes. Full `npm test`: 172 passed, 9 skipped (including the new live application check), 27 explicit TODO gates, 0 failed (208 total). The live two-instance test now includes Brand Profile synchronization and remains skipped locally pending Agent 03 execution.
 - Brand Kit frontend synchronization and private binary brand assets are not represented as complete.
 
+## Private binary storage checkpoint
+
+- Focused storage/metadata/HTTP/server tests: 16/16 passed. Coverage includes traversal rejection, declared-media signature mismatch, size limits, atomic upload, SHA-256 verification, authenticated content retrieval, storage-key redaction, recoverable deletion and missing-byte/integrity errors.
+- The live two-instance acceptance now uploads a synthetic profile image through instance A, reads it through B, rejects account B, survives a replacement instance, and deletes it recoverably. This remains skipped locally until Agent 03 supplies disposable PostgreSQL.
+- This is a portable local-filesystem adapter for isolated/local environments, not production object storage. Trash cleanup is explicit and no scheduled retention policy is active. Founder assets and source packages are untouched.
+- Full `npm test`: 174 passed, 9 live-environment skips, 27 explicit TODO gates, 0 failed (210 total). The higher TODO count preserves the newly integrated proactive Agent 03 release gates; none were suppressed or presented as passes.
+
 ## Executed validation
 
 Focused Node tests validate explicit driver selection, no silent fallback, test-target authorization, repository shape, UUID rejection, explicit legacy migration sources, transactional project save SQL, stale revision conflict, schema compatibility and required migration/RLS controls.

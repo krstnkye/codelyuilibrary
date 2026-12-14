@@ -33,6 +33,8 @@ const projects = createProjects({ dataDir: dataDir, auth: auth, json: json });
 const { createClientWorkspaces } = require('./server/client-workspaces.js');
 const { createPersonalizationRoutes } = require('./server/personalization-routes.js');
 const { createBrandRoutes } = require('./server/brand-routes.js');
+const { createAssetRoutes } = require('./server/asset-routes.js');
+const { createLocalPrivateStorage } = require('./server/storage/local-private.js');
 const clientWorkspaces = createClientWorkspaces({ dataDir: dataDir, auth: auth, json: json, send: send, projectStore: projects.store });
 const application = Object.freeze({ auth: auth, projects: projects, personalization: null, brands: null, assets: null, clientWorkspaces: clientWorkspaces, provider: provider, persistence: null, aiEnabled: true });
 const BODY_LIMIT = 200 * 1024;
@@ -202,6 +204,7 @@ async function handle(req, res, base, app) {
   if (url.indexOf('/api/account/') === 0) {
     if (app.personalization) { const handled = await app.personalization.handle(req, res, url, member); if (handled !== false) return; }
     if (app.brands) { const handled = await app.brands.handle(req, res, url, member); if (handled !== false) return; }
+    if (app.assets) { const handled = await app.assets.handle(req, res, url, member); if (handled !== false) return; }
     return json(res, 503, { error: 'Account persistence is not available for this route in the current application environment.', code: 'persistence_route_unavailable' });
   }
   if (url === '/api/projects' || url.indexOf('/api/projects/') === 0) { app.projects.handle(req, res, url, member); return; }
@@ -240,7 +243,9 @@ async function createPostgresTestApplication(options) {
   const testProjects = createProjects({ dataDir: options.dataDir || dataDir, auth: testAuth, json: json, store: persistence.repositories.projects });
   const testPersonalization = createPersonalizationRoutes({ repository: persistence.repositories.personalization, auth: testAuth, json: json });
   const testBrands = createBrandRoutes({ repository: persistence.repositories.brands, auth: testAuth, json: json });
-  const testApplication = Object.freeze({ auth: testAuth, projects: testProjects, personalization: testPersonalization, brands: testBrands, assets: null, clientWorkspaces: null, provider: options.provider || createProvider({ env: env }), persistence: persistence, aiEnabled: false });
+  const storage = options.storage || (options.storageRoot ? createLocalPrivateStorage({ root: path.resolve(options.storageRoot) }) : null);
+  const testAssets = storage ? createAssetRoutes({ repository: persistence.repositories.assets, storage: storage, auth: testAuth, json: json, send: send }) : null;
+  const testApplication = Object.freeze({ auth: testAuth, projects: testProjects, personalization: testPersonalization, brands: testBrands, assets: testAssets, clientWorkspaces: null, provider: options.provider || createProvider({ env: env }), persistence: persistence, aiEnabled: false });
   const testServer = createServer(options.root || root, testApplication);
   let closed = false;
   async function close() {

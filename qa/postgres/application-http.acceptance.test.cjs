@@ -2,6 +2,9 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const { Pool } = require('pg');
 const { createPostgresTestApplication } = require('../../serve.js');
 const { hashPassword } = require('../../server/auth.js');
@@ -28,7 +31,10 @@ function client(base, initial) {
     clone: function (nextBase) { return client(nextBase, jar); },
     session: function () { return fetch(base + '/api/auth/session', { headers: { cookie: cookies() } }).then(result); },
     get: function (path) { return fetch(base + path, { headers: { cookie: cookies() } }).then(result); },
-    write: function (method, path, body) { return fetch(base + path, { method: method, headers: { 'content-type': 'application/json', origin: base, cookie: cookies(), 'x-csrf-token': csrf }, body: JSON.stringify(body || {}) }).then(result); }
+    write: function (method, path, body) { return fetch(base + path, { method: method, headers: { 'content-type': 'application/json', origin: base, cookie: cookies(), 'x-csrf-token': csrf }, body: JSON.stringify(body || {}) }).then(result); },
+    upload: function (path, bytes, headers) { return fetch(base + path, { method: 'POST', headers: Object.assign({ origin: base, cookie: cookies(), 'x-csrf-token': csrf }, headers || {}), body: bytes }).then(result); },
+    remove: function (path) { return fetch(base + path, { method: 'DELETE', headers: { origin: base, cookie: cookies(), 'x-csrf-token': csrf } }).then(result); },
+    bytes: async function (path) { const response = await fetch(base + path, { headers: { cookie: cookies() } }); return { status: response.status, body: Buffer.from(await response.arrayBuffer()) }; }
   };
 }
 
@@ -38,12 +44,13 @@ liveTest('two PostgreSQL-backed Codely HTTP instances share sessions, projects a
   const password = 'synthetic acceptance passphrase';
   const admin = new Pool({ connectionString: databaseUrl });
   const passwordHash = await hashPassword(password);
+  const storageRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-postgres-http-assets-'));
   await admin.query("UPDATE codely_accounts SET password_hash=$1,status='active',disabled=false,must_change_password=false,payment_confirmed=true,access_expires_at='2099-01-01T00:00:00Z',session_version=session_version+1 WHERE id=ANY($2::uuid[])", [passwordHash, [ACCOUNTS.alice, ACCOUNTS.bob]]);
   await admin.query('DELETE FROM codely_sessions WHERE account_id=ANY($1::uuid[])', [[ACCOUNTS.alice, ACCOUNTS.bob]]);
 
-  const first = await createPostgresTestApplication({ env: env() }), second = await createPostgresTestApplication({ env: env() });
+  const first = await createPostgresTestApplication({ env: env(), storageRoot: storageRoot }), second = await createPostgresTestApplication({ env: env(), storageRoot: storageRoot });
   let third = null;
-  t.after(async function () { if (third) await third.close(); await first.close(); await second.close(); await admin.end(); });
+  t.after(async function () { if (third) await third.close(); await first.close(); await second.close(); await admin.end(); fs.rmSync(storageRoot, { recursive: true, force: true }); });
   const baseA = await listen(first), baseB = await listen(second);
   const aliceA = client(baseA); await aliceA.session();
   assert.equal((await aliceA.write('POST', '/api/auth/login', { email: 'alice@qa.invalid', password: password })).status, 200);
@@ -72,12 +79,17 @@ liveTest('two PostgreSQL-backed Codely HTTP instances share sessions, projects a
   assert.equal(collection.status, 201); assert.ok((await aliceA.get('/api/account/collections')).body.collections.some(function (value) { return value.id === collection.body.collection.id; }));
   const brand = await aliceA.write('PUT', '/api/account/brands', { brandProfile: { profile: { id: 'http-launch', name: 'HTTP Launch', colors: { primary: '#165DFF' }, typography: { heading: 'Inter', body: 'Inter', code: '' }, personality: ['clear'], tone: 'Direct', layoutPreferences: [], motionGuidelines: 'Respect reduced motion', logoAssetIds: [], approvedAssetIds: [], instructions: '' } } });
   assert.equal(brand.status, 201); assert.ok((await aliceB.get('/api/account/brands')).body.brandProfiles.some(function (value) { return value.id === brand.body.brandProfile.id; }));
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
+  const uploaded = await aliceA.upload('/api/account/assets', png, { 'content-type': 'image/png', 'x-codely-file-name': 'qa-profile.png', 'x-codely-asset-kind': 'profile-photo' });
+  assert.equal(uploaded.status, 201); assert.equal(uploaded.body.asset.storageKey, undefined); assert.deepEqual((await aliceB.bytes('/api/account/assets/' + uploaded.body.asset.id + '/content')).body, png);
 
   const bob = client(baseB); await bob.session(); assert.equal((await bob.write('POST', '/api/auth/login', { email: 'bob@qa.invalid', password: password })).status, 200);
-  assert.equal((await bob.get('/api/projects/' + created.id)).status, 404); assert.deepEqual((await bob.get('/api/account/favorites')).body.favorites, []); assert.equal((await bob.get('/api/account/brands/' + brand.body.brandProfile.id)).status, 404);
+  assert.equal((await bob.get('/api/projects/' + created.id)).status, 404); assert.deepEqual((await bob.get('/api/account/favorites')).body.favorites, []); assert.equal((await bob.get('/api/account/brands/' + brand.body.brandProfile.id)).status, 404); assert.equal((await bob.bytes('/api/account/assets/' + uploaded.body.asset.id + '/content')).status, 404);
 
   await first.close();
-  third = await createPostgresTestApplication({ env: env() }); const baseC = await listen(third); const aliceC = aliceA.clone(baseC);
+  third = await createPostgresTestApplication({ env: env(), storageRoot: storageRoot }); const baseC = await listen(third); const aliceC = aliceA.clone(baseC);
   const afterRestart = await aliceC.session(); assert.equal(afterRestart.status, 200); assert.equal(afterRestart.body.user.id, ACCOUNTS.alice);
   assert.ok((await aliceC.get('/api/projects')).body.projects.some(function (value) { return value.id === created.id; }));
+  assert.deepEqual((await aliceC.bytes('/api/account/assets/' + uploaded.body.asset.id + '/content')).body, png);
+  assert.equal((await aliceC.remove('/api/account/assets/' + uploaded.body.asset.id)).status, 200); assert.equal((await aliceB.bytes('/api/account/assets/' + uploaded.body.asset.id + '/content')).status, 404);
 });
