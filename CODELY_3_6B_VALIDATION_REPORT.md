@@ -102,6 +102,12 @@
 - This local test uses deterministic repository doubles. It does not replace the required live PostgreSQL HTTP, restart, outage or two-process acceptance.
 - Full `npm test`: 171 passed, 8 live-PostgreSQL checks skipped, 11 explicit unfinished checks remain TODO, 0 failed (190 total). `npm run lint` passed for 343 files/809 recipes; `npm run check` remained clean at 809 components, 57 chunks, 300 reduced-motion recipes and 953 Knowledge resources.
 
+## Personalization HTTP checkpoint
+
+- Authenticated HTTP acceptance covers revisioned settings/preferences/Recently Used, favorites replacement, collection creation and subsequent reads through the injected repository.
+- Focused personalization/auth/server tests: 16/16 passed. Full `npm test`: 171 passed, 8 live skips, 11 explicit TODO, 0 failed; lint passed for 344 files and 809 recipes.
+- The live PostgreSQL QA TODO remains intentionally open until Agent 03 executes these actual routes against PostgreSQL from two independent application processes. Favorites currently lack their own compare-and-swap revision and are not represented as conflict-safe.
+
 ## Executed validation
 
 Focused Node tests validate explicit driver selection, no silent fallback, test-target authorization, repository shape, UUID rejection, explicit legacy migration sources, transactional project save SQL, stale revision conflict, schema compatibility and required migration/RLS controls.

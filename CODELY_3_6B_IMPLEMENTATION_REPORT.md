@@ -15,6 +15,7 @@
 - PostgreSQL Project Core now implements route parity for historical revision reads, restore, duplicate, Project Brain update/clear/context and archive state. `server/projects.js` awaits either synchronous JSON stores or asynchronous repositories, preserving existing JSON behavior while preparing one route implementation for shared persistence.
 - Authentication and the server request boundary now await account/session resolution and account mutations. `createAuth()` accepts the centralized account, hashed-session and throttle repositories and uses them for registration, sign-in, session touch/revocation and account lockouts. The existing JSON store and in-memory sessions remain the unchanged founder driver; the PostgreSQL HTTP entry point is still intentionally blocked pending complete route composition and live acceptance.
 - `createPostgresTestApplication()` provides a controlled asynchronous HTTP composition path only when `CODELY_ENVIRONMENT=test`, `CODELY_ALLOW_TEST_DATABASE=true` and `CODELY_ENABLE_POSTGRES_HTTP_ACCEPTANCE=1`. It waits for schema readiness, injects one repository set into authentication and Project Core, exposes an explicit close operation, and returns 503 for client-workspace or AI routes rather than mixing JSON/in-memory persistence. Normal `npm start` and the founder data environment are unchanged.
+- The synthetic PostgreSQL application exposes authenticated `GET/PUT /api/account/settings`, `/api/account/favorites` and `/api/account/collections` through one account-scoped route adapter. Settings include preferences and Recently Used data with optimistic revision checks; collection writes retain their repository revision checks. Favorites replacement is atomic but does not yet have an independent compare-and-swap revision, so that concurrency gap remains explicit.
 - Provider-independent repository method contracts for accounts, sessions, projects, personalization, brands, asset metadata, usage and idempotency.
 - Explicit `json` or `postgres` configuration. PostgreSQL mode requires `DATABASE_URL` and cannot silently fall back.
 - Test-database opt-in guard and environment/schema-version validation.
@@ -24,7 +25,7 @@
 
 ## Deliberately not integrated
 
-The founder application still uses the validated JSON stores. The test-only PostgreSQL application factory wires authentication and projects, but the normal founder launcher does not activate it. Personalization, brand, asset, usage and idempotency public HTTP composition and private binary storage remain incomplete. PostgreSQL is not installed locally, so the new HTTP composition still requires Agent 03's live database and two-instance acceptance.
+The founder application still uses the validated JSON stores. The test-only PostgreSQL application factory wires authentication, projects and personalization, but the normal founder launcher does not activate it. Brand, asset, usage and idempotency public HTTP composition and private binary storage remain incomplete. PostgreSQL is not installed locally, so the new HTTP composition still requires Agent 03's live database and two-instance acceptance.
 
 No real account, project, asset or browser record was modified. No cloud service was provisioned and no site was deployed.
 
