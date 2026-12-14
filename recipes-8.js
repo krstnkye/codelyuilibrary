@@ -339,7 +339,8 @@ css:`.cl-btab{display:flex;width:360px;max-width:100%;padding:8px;border-radius:
 .cl-btab i{font-style:normal;font-size:20px;filter:grayscale(1);transition:.2s}
 .cl-btab a.on{color:#B9F36B}.cl-btab a.on i{filter:none;transform:translateY(-2px)}
 .cl-btab a.on::after{content:"";position:absolute;bottom:-4px;width:5px;height:5px;border-radius:50%;background:#B9F36B}
-@media (prefers-reduced-motion:reduce){.cl-btab,.cl-btab *,.cl-btab::before,.cl-btab::after,.cl-btab *::before,.cl-btab *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+@media (prefers-reduced-motion:reduce){.cl-btab,.cl-btab *,.cl-btab::before,.cl-btab::after,.cl-btab *::before,.cl-btab *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.cl-btab{max-width:100%}.cl-btab,.cl-btab *{box-sizing:border-box}}`,
 js:`(function(){document.querySelectorAll('.cl-btab').forEach(function(n){n.querySelectorAll('a').forEach(function(a){a.onclick=function(e){e.preventDefault();n.querySelectorAll('a').forEach(function(x){x.classList.toggle('on',x===a);x.toggleAttribute('aria-current',x===a)})}})})})();`});
 
 /* ================= BUTTONS / TEXT / HOVER / CARDS / MODALS (new) ================= */

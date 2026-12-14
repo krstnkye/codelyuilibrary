@@ -363,7 +363,8 @@ css:`.cl-cdown{text-align:center;padding:24px}
 .cl-cdown-unit{display:flex;flex-direction:column;align-items:center;gap:4px}
 .cl-cdown-num{font:800 36px/1 var(--font-display,Space Grotesk,sans-serif);color:#F5F5F0;background:#22272B;border:1px solid #343A3F;border-radius:12px;padding:12px 16px;min-width:60px}
 .cl-cdown-txt{font:500 10px/1 var(--font-ui,Inter,sans-serif);color:#899198;text-transform:uppercase;letter-spacing:.06em}
-.cl-cdown-sep{font:300 28px/1 var(--font-display,Space Grotesk,sans-serif);color:#454C53}`});
+.cl-cdown-sep{font:300 28px/1 var(--font-display,Space Grotesk,sans-serif);color:#454C53}
+@media(max-width:480px){.cl-cdown{max-width:100%}.cl-cdown,.cl-cdown *{box-sizing:border-box}.cl-cdown-digits{max-width:100%;min-width:0}.cl-cdown-digits{flex-wrap:wrap}.cl-cdown-unit{max-width:100%;min-width:0}.cl-cdown-unit{width:auto}}`});
 
 /* ============ CALENDAR ============ */
 R({c:'calendar',n:'Mini Date Picker',d:'A compact date picker widget showing a month grid.',l:'Advanced',s:'.cl-dpick',

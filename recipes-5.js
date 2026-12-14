@@ -215,7 +215,8 @@ h:`<div class="cl-glc-bg"><div class="cl-glc"><h3>Pro Plan</h3><p>Everything you
 css:`.cl-glc-bg{padding:50px;border-radius:20px;background:radial-gradient(circle at 20% 20%,#B9F36B 0 70px,transparent 71px),radial-gradient(circle at 85% 80%,#A78BFA 0 90px,transparent 91px),#151719}
 .cl-glc{width:280px;padding:28px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,.3);color:#F5F5F0}
 .cl-glc h3{margin:0 0 8px;font-size:22px}.cl-glc p{margin:0 0 18px;opacity:.8}
-.cl-glc a{display:inline-block;padding:10px 18px;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.25)}`});
+.cl-glc a{display:inline-block;padding:10px 18px;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.25)}
+@media(max-width:480px){.cl-glc{max-width:100%}.cl-glc,.cl-glc *{box-sizing:border-box}}`});
 
 R({c:'glass',n:'Glass Navbar',d:'Sticky translucent navbar that blurs the content scrolling underneath.',l:'Easy',s:'.cl-gnav',p:'full',
 h:`<div class="cl-gnav-wrap"><nav class="cl-gnav"><b>codely<span>_</span></b><div><a href="#">Features</a><a href="#">Pricing</a><a href="#">Docs</a></div><a href="#" class="cl-gnav-cta">Sign up</a></nav>
@@ -264,7 +265,8 @@ css:`.cl-glog-bg{padding:40px;border-radius:20px;background:radial-gradient(circ
 .cl-glog input{padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);color:#fff;font:inherit}
 .cl-glog input:focus{outline:none;border-color:#B9F36B}
 .cl-glog button{padding:12px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;font:inherit;font-weight:700;cursor:pointer}
-.cl-glog small{text-align:center;opacity:.8}.cl-glog a{color:#B9F36B}`});
+.cl-glog small{text-align:center;opacity:.8}.cl-glog a{color:#B9F36B}
+@media(max-width:480px){.cl-glog{max-width:100%}.cl-glog,.cl-glog *{box-sizing:border-box}}`});
 
 R({c:'glass',n:'Frosted Stat Tiles',d:'Row of glass tiles with numbers, great over hero images.',l:'Easy',s:'.cl-gst',
 h:`<div class="cl-gst-bg"><div class="cl-gst"><div><b>12k+</b><span>Customers</span></div><div><b>4.9★</b><span>Rating</span></div><div><b>99.9%</b><span>Uptime</span></div></div></div>`,
@@ -334,7 +336,8 @@ css:`.cl-poc{width:340px;max-width:100%;padding:30px;border-radius:20px;backgrou
 .cl-poc ul{text-align:left;list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:8px}
 .cl-poc li::before{content:"✔";color:#B9F36B;margin-right:10px}
 .cl-poc a{display:block;padding:16px;border-radius:12px;background:#B9F36B;color:#151719;font-weight:800;text-decoration:none;font-size:17px;margin-bottom:12px}
-.cl-poc small{color:#92999F;font-size:12px}`});
+.cl-poc small{color:#92999F;font-size:12px}
+@media(max-width:480px){.cl-poc{max-width:100%}.cl-poc,.cl-poc *{box-sizing:border-box}}`});
 
 R({c:'pricing',n:'Pricing Comparison Table',d:'Feature-by-feature comparison table with check and cross icons. Scrolls on mobile.',l:'Medium',s:'.cl-pcmp',
 h:`<div class="cl-pcmp"><table><thead><tr><th>Feature</th><th>Free</th><th class="hot">Pro</th><th>Team</th></tr></thead>
@@ -365,7 +368,8 @@ h:`<div class="cl-psl"><label for="cl-psl-r">How many contacts?</label><output i
 css:`.cl-psl{width:360px;max-width:100%;padding:28px;border-radius:18px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;display:grid;gap:12px}
 .cl-psl label{color:#92999F;font-size:14px}.cl-psl output{font-size:22px;font-weight:700}
 .cl-psl input{accent-color:#B9F36B;width:100%}
-.cl-psl-pr{color:#92999F}.cl-psl-pr b{font-size:40px;color:#B9F36B}`,
+.cl-psl-pr{color:#92999F}.cl-psl-pr b{font-size:40px;color:#B9F36B}
+@media(max-width:480px){.cl-psl{max-width:100%}.cl-psl,.cl-psl *{box-sizing:border-box}}`,
 js:`(function(){var r=document.getElementById('cl-psl-r'),o=document.getElementById('cl-psl-o'),p=document.getElementById('cl-psl-p');if(!r)return;
 function up(){var v=+r.value;o.textContent=v.toLocaleString()+' contacts';p.textContent='$'+Math.round(9+v*0.0065)}r.addEventListener('input',up);up();})();`});
 

@@ -334,7 +334,8 @@ css:`.cl-goal{width:380px;max-width:100%;padding:22px;border-radius:16px;backgro
 .cl-goal .bar{height:12px;border-radius:999px;background:#151719;margin:12px 0;overflow:hidden}
 .cl-goal .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#B9F36B,#A78BFA);animation:cl-goal 1.4s ease-out}
 @keyframes cl-goal{from{width:0!important}}
-.cl-goal .m{display:flex;justify-content:space-between;font-size:14px}.cl-goal .m b{color:#F5F5F0}`});
+.cl-goal .m{display:flex;justify-content:space-between;font-size:14px}.cl-goal .m b{color:#F5F5F0}
+@media(max-width:480px){.cl-goal{max-width:100%}.cl-goal,.cl-goal *{box-sizing:border-box}}`});
 
 /* ================= TIMELINES & STEPS ================= */
 R({c:'timeline',n:'Vertical Timeline',d:'Classic vertical timeline with dates, dots and content cards.',l:'Easy',s:'.cl-vtl',
@@ -344,7 +345,8 @@ css:`.cl-vtl{list-style:none;margin:0;padding:0 0 0 28px;border-left:2px solid #
 .cl-vtl li::before{content:"";position:absolute;left:-36px;top:3px;width:14px;height:14px;border-radius:50%;background:#151719;border:2px solid #92999F}
 .cl-vtl li.now::before{background:#B9F36B;border-color:#B9F36B;box-shadow:0 0 0 6px rgba(185,243,107,.2)}
 .cl-vtl time{font-size:12px;color:#A78BFA;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
-.cl-vtl h4{margin:4px 0}.cl-vtl p{margin:0;color:#92999F}`});
+.cl-vtl h4{margin:4px 0}.cl-vtl p{margin:0;color:#92999F}
+@media(max-width:480px){.cl-vtl{max-width:100%}.cl-vtl,.cl-vtl *{box-sizing:border-box}}`});
 
 R({c:'timeline',n:'Alternating Center Timeline',d:'Timeline with a centre line and cards alternating left and right. Stacks on mobile.',l:'Medium',s:'.cl-atl',p:'full',
 h:`<ol class="cl-atl"><li><div><time>Step 1</time><h4>Sign up</h4><p>Create your free account.</p></div></li><li><div><time>Step 2</time><h4>Pick recipes</h4><p>Browse and save favourites.</p></div></li><li><div><time>Step 3</time><h4>Paste &amp; publish</h4><p>Go live in minutes.</p></div></li><li><div><time>Step 4</time><h4>Grow</h4><p>Watch conversions climb.</p></div></li></ol>`,
@@ -382,7 +384,8 @@ css:`.cl-wiz{width:380px;max-width:100%;padding:26px;border-radius:18px;backgrou
 .cl-wiz .nav{display:flex;justify-content:space-between;margin-top:20px}
 .cl-wiz button{padding:11px 20px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;border:1px solid #343A3F;background:none;color:#F5F5F0}
 .cl-wiz .nx{background:#B9F36B;border-color:#B9F36B;color:#151719}.cl-wiz .bk[disabled]{opacity:.35;cursor:default}
-@keyframes cl-wiz{from{opacity:0;transform:translateX(16px)}}`,
+@keyframes cl-wiz{from{opacity:0;transform:translateX(16px)}}
+@media(max-width:480px){.cl-wiz{max-width:100%}.cl-wiz,.cl-wiz *{box-sizing:border-box}}`,
 js:`(function(){document.querySelectorAll('.cl-wiz').forEach(function(f){var fs=f.querySelectorAll('fieldset'),i=0,bk=f.querySelector('.bk'),nx=f.querySelector('.nx');
 function show(){fs.forEach(function(x,j){x.classList.toggle('on',j===i)});f.querySelector('.pb i').style.width=((i+1)/fs.length*100)+'%';f.querySelector('.st').textContent='Step '+(i+1)+' of '+fs.length;bk.disabled=i===0;nx.textContent=i===fs.length-1?'Finish':'Next'}
 nx.onclick=function(){if(i<fs.length-1){i++;show()}else{f.innerHTML='<h3 style="margin:0;color:#B9F36B">✓ All done!</h3><p style="color:#92999F">Thanks, we will be in touch.</p>'}};bk.onclick=function(){if(i>0){i--;show()}};show()})})();`});
@@ -399,4 +402,5 @@ h:`<ol class="cl-arrs"><li>Discover</li><li class="on">Design</li><li>Build</li>
 css:`.cl-arrs{display:flex;list-style:none;margin:0;padding:0}
 .cl-arrs li{position:relative;padding:14px 26px 14px 34px;background:#22272B;color:#92999F;font-weight:600;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);margin-left:-8px}
 .cl-arrs li:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);margin-left:0;padding-left:22px}
-.cl-arrs li.on{background:#B9F36B;color:#151719}`});
+.cl-arrs li.on{background:#B9F36B;color:#151719}
+@media(max-width:480px){.cl-arrs{max-width:100%}.cl-arrs,.cl-arrs *{box-sizing:border-box}.cl-arrs{flex-wrap:wrap}.cl-arrs li{max-width:100%;min-width:0}}`});

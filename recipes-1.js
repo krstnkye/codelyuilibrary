@@ -268,7 +268,8 @@ h:CL_SPACER+`<div class="cl-slidein cl-left">Benefit one slides from the left</d
 css:CL_SPACER_CSS+`
 .cl-slidein{max-width:420px;margin:16px auto;padding:22px;border-radius:14px;background:#141b28;color:#fff;font-family:system-ui;opacity:0;transition:all .8s ease}
 .cl-left{transform:translateX(-60px)}.cl-right{transform:translateX(60px)}
-.cl-slidein.is-visible{opacity:1;transform:none}`,
+.cl-slidein.is-visible{opacity:1;transform:none}
+@media(max-width:480px){.cl-left,.cl-right{transform:translateY(24px)}.cl-slidein{max-width:100%;box-sizing:border-box}}`,
 js:`var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.2});document.querySelectorAll('.cl-slidein').forEach(function(el){io.observe(el)});`});
 
 R({c:'scroll',n:'Staggered List Reveal',d:'Child items appear one after another as the group scrolls in.',l:'Medium',s:'.cl-stagger',p:'full',

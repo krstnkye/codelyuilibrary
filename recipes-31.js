@@ -42,7 +42,8 @@ css:`.cl-pricing-table{display:grid;grid-template-columns:repeat(3,1fr);gap:16px
 .cl-pricing-table ul{list-style:none;padding:0;margin:0 0 20px;text-align:left}
 .cl-pricing-table li{padding:8px 0;border-bottom:1px solid #222;color:#ccc;font-size:13px}
 .cl-pricing-table .pri{width:100%;box-sizing:border-box;padding:10px;background:#B9F36B;color:#151719;border:0;border-radius:8px;font:700 13px Inter,sans-serif;cursor:pointer}
-.cl-pricing-table .sec{width:100%;box-sizing:border-box;padding:10px;background:#2a2d31;color:#ccc;border:0;border-radius:8px;font:600 13px Inter,sans-serif;cursor:pointer}`});
+.cl-pricing-table .sec{width:100%;box-sizing:border-box;padding:10px;background:#2a2d31;color:#ccc;border:0;border-radius:8px;font:600 13px Inter,sans-serif;cursor:pointer}
+@media(max-width:480px){.cl-pricing-table{max-width:100%}.cl-pricing-table,.cl-pricing-table *{box-sizing:border-box}.cl-pricing-table{grid-template-columns:1fr}.cl-pricing-table .plan{max-width:100%;min-width:0}}`});
 
 /* ============ FAQ ============ */
 R({c:'faq',n:'Accordion FAQ',d:'Expandable FAQ section with plus/minus toggle.',l:'Medium',s:'.cl-faq',

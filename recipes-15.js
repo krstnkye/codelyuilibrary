@@ -446,7 +446,8 @@ css:`.clf-pay{box-sizing:border-box;width:min(400px,100%);font:14px Inter,system
 .clf-pay .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .clf-pay .cardf input{padding:10px;border-radius:10px;border:1px solid #343A3F;background:#151719;color:#F5F5F0;font:15px "JetBrains Mono",monospace}
 .clf-pay button{width:100%;padding:14px;border:0;border-radius:12px;background:#B9F36B;color:#151719;font:700 15px Inter,sans-serif;cursor:pointer}
-.clf-pay :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}`,
+.clf-pay :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
+@media(max-width:480px){.clf-pay{max-width:100%}.clf-pay,.clf-pay *{box-sizing:border-box}.clf-pay fieldset{max-width:100%;min-width:0}.clf-pay fieldset{grid-template-columns:1fr}.clf-pay .opt{max-width:100%;min-width:0}.clf-pay .opt{width:auto}.clf-pay .cardf{max-width:100%;min-width:0}.clf-pay .cardf{width:auto}.clf-pay .cardf{grid-template-columns:1fr}.clf-pay .cardf label{max-width:100%;min-width:0}.clf-pay .cardf label{width:auto}.clf-pay .cardf label{flex:1 1 auto}.clf-pay .two{max-width:100%;min-width:0}.clf-pay .two{width:auto}.clf-pay .two{flex:1 1 auto}.clf-pay .two label{grid-template-columns:1fr}.clf-pay .two input{max-width:100%;min-width:0}.clf-pay .two input{width:auto}.clf-pay .two input{flex:1 1 auto}}`,
 js:`(function(){
 var f=document.querySelector('[data-pay]');if(!f)return;var cf=f.querySelector('.cardf'),btn=f.querySelector('button');
 f.addEventListener('change',function(){var v=f.querySelector('input[name=clf-pm]:checked').value;cf.hidden=v!=='card';btn.textContent=v==='paypal'?'Continue to PayPal':v==='apple'?'Pay with Apple Pay':'Pay $129.60';});

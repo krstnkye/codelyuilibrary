@@ -61,7 +61,8 @@ css:`.cl-carousel{position:relative;font:400 14px/1.5 Inter,sans-serif;max-width
 .cl-carousel .prev,.cl-carousel .next{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;background:#151719;border:1px solid #333;border-radius:50%;color:#F5F5F0;font-size:20px;cursor:pointer;z-index:2;transition:all .2s}
 .cl-carousel .prev{left:-18px}.cl-carousel .next{right:-18px}
 .cl-carousel .prev:hover,.cl-carousel .next:hover{background:#B9F36B;color:#151719;border-color:#B9F36B}
-@media (prefers-reduced-motion:reduce){.cl-carousel,.cl-carousel *,.cl-carousel::before,.cl-carousel::after,.cl-carousel *::before,.cl-carousel *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+@media (prefers-reduced-motion:reduce){.cl-carousel,.cl-carousel *,.cl-carousel::before,.cl-carousel::after,.cl-carousel *::before,.cl-carousel *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.cl-carousel .prev{left:4px}.cl-carousel .next{right:4px}.cl-carousel .card{flex-basis:78%}}`,
 js:`(function(){var w=document.querySelector('.cl-carousel');if(!w)return;var t=w.querySelector('.track');w.querySelector('.prev').addEventListener('click',function(){t.scrollBy({left:-240,behavior:'smooth'})});w.querySelector('.next').addEventListener('click',function(){t.scrollBy({left:240,behavior:'smooth'})})})()`});
 
 R({c:'loading',n:'Dots Spinner',d:'Three bouncing dots loading animation.',l:'Easy',s:'.cl-spin-dots',

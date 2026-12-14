@@ -77,7 +77,8 @@ h:`<div class="cl-flipcd" data-to="2027-03-01T09:00:00" role="timer" aria-label=
 css:`.cl-flipcd{display:flex;gap:10px;font:500 11px "JetBrains Mono",monospace;color:#8b8f94;text-transform:uppercase;letter-spacing:.1em}
 .cl-flipcd div{display:flex;flex-direction:column;align-items:center;gap:8px}
 .cl-flipcd b{position:relative;display:block;min-width:72px;padding:14px 8px;border-radius:10px;background:linear-gradient(#24272b 50%,#1c1e22 50%);color:#F5F5F0;font:700 40px/1 "Space Grotesk",sans-serif;text-align:center;letter-spacing:0}
-.cl-flipcd b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0006}`,
+.cl-flipcd b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0006}
+@media(max-width:480px){.cl-flipcd{max-width:100%}.cl-flipcd,.cl-flipcd *{box-sizing:border-box}}`,
 js:`(function(){var w=document.querySelector('.cl-flipcd');if(!w)return;var to=new Date(w.getAttribute('data-to')).getTime(),b=w.querySelectorAll('b');function p(n){return(n<10?'0':'')+n}function tick(){var s=Math.max(0,Math.floor((to-Date.now())/1000));b[0].textContent=p(Math.floor(s/86400));b[1].textContent=p(Math.floor(s/3600)%24);b[2].textContent=p(Math.floor(s/60)%60);b[3].textContent=p(s%60)}tick();setInterval(tick,1000)})()`});
 
 R({c:'countdown',n:'Offer Ends Bar',d:'Slim announcement bar with a live hours-left countdown and a dismiss button.',l:'Easy',s:'.cl-offerbar',

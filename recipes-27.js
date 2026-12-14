@@ -34,7 +34,8 @@ css:`.cl-table-action{width:100%;border-collapse:collapse;font:400 14px/1.5 Inte
 .cl-table-action .actions button{padding:5px 12px;background:#1e2024;border:1px solid #333;border-radius:6px;color:#ccc;font:500 12px Inter,sans-serif;cursor:pointer;transition:all .2s}
 .cl-table-action .actions button:hover{border-color:#666}
 .cl-table-action .actions .del:hover{border-color:#ef4444;color:#ef4444}
-@media (prefers-reduced-motion:reduce){.cl-table-action,.cl-table-action *,.cl-table-action::before,.cl-table-action::after,.cl-table-action *::before,.cl-table-action *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
+@media (prefers-reduced-motion:reduce){.cl-table-action,.cl-table-action *,.cl-table-action::before,.cl-table-action::after,.cl-table-action *::before,.cl-table-action *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.cl-table-action{display:block;overflow-x:auto;max-width:100%}}`});
 
 R({c:'tables',n:'Responsive Card Table',d:'Table that transforms into cards on mobile screens.',l:'Medium',s:'.cl-table-resp',
 h:`<table class="cl-table-resp"><thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody><tr><td data-label="Name">Alice Johnson</td><td data-label="Email">alice@example.com</td><td data-label="Role">Designer</td></tr><tr><td data-label="Name">Bob Smith</td><td data-label="Email">bob@example.com</td><td data-label="Role">Developer</td></tr></tbody></table>`,

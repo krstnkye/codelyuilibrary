@@ -843,7 +843,8 @@ css:`.clh-orbit{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:
 .clh-orbit .sys:hover .ring{animation-play-state:paused}
 @keyframes clh-spin{to{transform:rotate(360deg)}}
 @media (max-width:760px){.clh-orbit{grid-template-columns:1fr;text-align:center}}
-@media (prefers-reduced-motion:reduce){.clh-orbit .ring{animation:none}}`,
+@media (prefers-reduced-motion:reduce){.clh-orbit .ring{animation:none}}
+@media(max-width:480px){.clh-orbit{grid-template-columns:1fr}.clh-orbit .sys{width:min(320px,78vw)}.clh-orbit .r2 i{--rad:min(150px,36vw)}.clh-orbit .r1 i{--rad:min(86px,21vw)}}`,
 js:``});
 
 R({c:'features', n:'Three-Step How It Works', d:'Three numbered steps connected by a dashed line that draws in when scrolled into view, each with icon, title and description.', l:'Easy', s:'.clh-how', p:'full', tags:['steps','process','how-it-works'],

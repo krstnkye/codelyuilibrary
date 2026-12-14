@@ -218,7 +218,8 @@ css:`.cl-ftnews{display:flex;justify-content:space-between;align-items:flex-end;
 .cl-ftnews-in{padding:10px 14px;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.1);border-radius:8px;outline:none;min-width:200px}
 .cl-ftnews-in:focus{border-color:#B9F36B}
 .cl-ftnews-btn{padding:10px 18px;font:600 14px/1 var(--font-ui,Inter,sans-serif);color:#151719;background:#B9F36B;border:none;border-radius:8px;cursor:pointer}
-@media(max-width:600px){.cl-ftnews{flex-direction:column;align-items:flex-start}}`});
+@media(max-width:600px){.cl-ftnews{flex-direction:column;align-items:flex-start}}
+@media(max-width:480px){.cl-ftnews{max-width:100%}.cl-ftnews,.cl-ftnews *{box-sizing:border-box}.cl-ftnews{flex-wrap:wrap}.cl-ftnews-sub{max-width:100%;min-width:0}}`});
 
 /* ============ AVATARS ============ */
 R({c:'avatars',n:'Avatar with Online Status Ring',d:'A circular avatar image with an online/offline status indicator dot.',l:'Easy',s:'.cl-avstat',

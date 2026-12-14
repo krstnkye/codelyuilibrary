@@ -126,7 +126,8 @@ css:`.cl-countdown{display:flex;align-items:center;gap:4px;font:400 12px Inter,s
 .cl-countdown .unit{padding:12px 16px;background:#1e2024;border:1px solid #222;border-radius:10px;text-align:center;min-width:60px}
 .cl-countdown strong{display:block;font:800 28px "Space Grotesk",sans-serif;color:#F5F5F0}
 .cl-countdown span{color:#888;text-transform:uppercase;font-size:10px;letter-spacing:.5px}
-.cl-countdown .sep{color:#666;font:800 24px "Space Grotesk",sans-serif}`});
+.cl-countdown .sep{color:#666;font:800 24px "Space Grotesk",sans-serif}
+@media(max-width:480px){.cl-countdown{max-width:100%}.cl-countdown,.cl-countdown *{box-sizing:border-box}}`});
 
 R({c:'cards',n:'Weather Card',d:'Current weather display with temperature and conditions.',l:'Easy',s:'.cl-weather',
 h:`<div class="cl-weather"><div class="main"><span class="icon">☀️</span><div><strong>28°C</strong><span>Sunny</span></div></div><div class="details"><div><span>💧</span> 45%</div><div><span>💨</span> 12 km/h</div><div><span>👁</span> 10 km</div></div></div>`,

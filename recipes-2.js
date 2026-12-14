@@ -386,7 +386,8 @@ h:`<div class="cl-cdbox" data-end="2027-01-01T00:00:00"><div><b data-u="d">00</b
 css:`.cl-cdbox{display:flex;gap:10px;font-family:system-ui}
 .cl-cdbox>div{min-width:74px;padding:14px 8px;border-radius:14px;background:#141b28;border:1px solid #232c3d;text-align:center}
 .cl-cdbox b{display:block;font-size:34px;color:#B9F36B;font-variant-numeric:tabular-nums}
-.cl-cdbox span{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em}`,
+.cl-cdbox span{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:480px){.cl-cdbox{max-width:100%}.cl-cdbox,.cl-cdbox *{box-sizing:border-box}}`,
 js:CL_CD_CORE+`document.querySelectorAll('.cl-cdbox').forEach(function(w){var end=new Date(w.getAttribute('data-end')).getTime();function t(){var p=parts(end-Date.now());w.querySelectorAll('[data-u]').forEach(function(b){b.textContent=pad(p[b.getAttribute('data-u')])})}t();setInterval(t,1000)});`});
 
 R({c:'countdown',n:'Evergreen Visitor Countdown',d:'Each visitor gets their own deadline (e.g. 48 hours from first visit), stored on their device.',l:'Advanced',s:'.cl-evergreen',

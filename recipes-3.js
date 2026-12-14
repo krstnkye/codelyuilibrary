@@ -68,7 +68,8 @@ css:`.cl-msform{width:360px;max-width:100%;padding:24px;border-radius:18px;backg
 .cl-msform>div{display:flex;justify-content:space-between;margin-top:16px}
 .cl-msform button{padding:11px 20px;border-radius:10px;border:0;font-weight:800;cursor:pointer;background:#B9F36B;color:#151719}
 .cl-msform [data-back]{background:#232c3d;color:#cbd5e1}
-@media (prefers-reduced-motion:reduce){.cl-msform,.cl-msform *,.cl-msform::before,.cl-msform::after,.cl-msform *::before,.cl-msform *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+@media (prefers-reduced-motion:reduce){.cl-msform,.cl-msform *,.cl-msform::before,.cl-msform::after,.cl-msform *::before,.cl-msform *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.cl-msform{max-width:100%}.cl-msform,.cl-msform *{box-sizing:border-box}}`,
 js:`document.querySelectorAll('.cl-msform').forEach(function(f){var fs=f.querySelectorAll('fieldset'),i=0,bar=f.querySelector('i span'),nx=f.querySelector('[data-next]'),bk=f.querySelector('[data-back]');function show(){fs.forEach(function(x,k){x.hidden=k!==i});bar.style.width=((i+1)/fs.length*100)+'%';bk.style.visibility=i?'visible':'hidden';nx.textContent=i===fs.length-1?'Submit':'Next'}nx.addEventListener('click',function(){var inp=fs[i].querySelector('input');if(inp&&!inp.reportValidity())return;if(i<fs.length-1){i++;show()}else{f.innerHTML='<h3 style="margin:0">\\u2713 Thanks! We will be in touch.</h3>'}});bk.addEventListener('click',function(){if(i>0){i--;show()}});show()});`});
 
 /* ============ SOCIAL PROOF ============ */
@@ -116,7 +117,8 @@ css:`.cl-ratesum{display:flex;gap:24px;align-items:center;width:420px;max-width:
 .cl-ratesum-big{text-align:center}.cl-ratesum-big b{font-size:44px}.cl-ratesum-big span{display:block;color:#facc15}.cl-ratesum-big small{color:#94a3b8}
 .cl-ratesum ul{flex:1;list-style:none;margin:0;padding:0}
 .cl-ratesum li{display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;margin:5px 0}
-.cl-ratesum li::after{content:"";flex:1;height:8px;border-radius:8px;background:linear-gradient(90deg,#B9F36B var(--w),#232c3d 0)}`});
+.cl-ratesum li::after{content:"";flex:1;height:8px;border-radius:8px;background:linear-gradient(90deg,#B9F36B var(--w),#232c3d 0)}
+@media(max-width:480px){.cl-ratesum{max-width:100%}.cl-ratesum,.cl-ratesum *{box-sizing:border-box}}`});
 
 R({c:'social',n:'Avatar Stack',d:'Overlapping avatars with a "join" line. Swap in your real member count.',l:'Easy',s:'.cl-avatars',
 h:`<div class="cl-avatars"><div><span>JD</span><span>AM</span><span>KL</span><span>RS</span><span>+</span></div><p>Join <b>your member count</b> creators</p></div>`,
@@ -185,7 +187,8 @@ h:`<div class="cl-device"><div class="cl-device-screen"><img src="{{IMG}}" alt="
 css:`.cl-device{width:380px;max-width:100%}
 .cl-device-screen{padding:10px;border-radius:16px 16px 0 0;background:#1e293b;border:1px solid #334155;box-shadow:0 0 40px rgba(185,243,107,.2)}
 .cl-device-screen img,.cl-device-screen iframe,.cl-device-screen video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:0;border-radius:6px}
-.cl-device-base{height:14px;margin:0 -18px;border-radius:0 0 14px 14px;background:linear-gradient(#475569,#1e293b)}`});
+.cl-device-base{height:14px;margin:0 -18px;border-radius:0 0 14px 14px;background:linear-gradient(#475569,#1e293b)}
+@media(max-width:480px){.cl-device{max-width:100%}.cl-device,.cl-device *{box-sizing:border-box}.cl-device-base{max-width:100%;min-width:0}}`});
 
 R({c:'video',n:'"Sound On" VSL Banner',d:'Banner above a sales video reminding visitors to unmute.',l:'Easy',s:'.cl-soundon',
 h:`<div class="cl-soundon">&#128266; Make sure your sound is ON &mdash; the video starts in a moment</div>`,

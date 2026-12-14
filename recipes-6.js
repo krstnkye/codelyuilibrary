@@ -18,7 +18,8 @@ css:`.cl-tsl{width:520px;max-width:100%;padding:30px;border-radius:20px;backgrou
 .cl-tsl-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
 .cl-tsl-nav button{width:36px;height:36px;border-radius:50%;border:1px solid #343A3F;background:#151719;color:#F5F5F0;cursor:pointer}
 .cl-tsl .dots{display:flex;gap:6px}.cl-tsl .dots i{width:8px;height:8px;border-radius:999px;background:#343A3F;transition:.3s;cursor:pointer}
-.cl-tsl .dots i.on{width:22px;background:#B9F36B}`,
+.cl-tsl .dots i.on{width:22px;background:#B9F36B}
+@media(max-width:480px){.cl-tsl{max-width:100%}.cl-tsl,.cl-tsl *{box-sizing:border-box}}`,
 js:`(function(){document.querySelectorAll('.cl-tsl').forEach(function(s){var q=s.querySelectorAll('blockquote'),d=s.querySelector('.dots'),i=0,t;
 q.forEach(function(_,k){var b=document.createElement('i');b.onclick=function(){go(k)};d.appendChild(b)});
 function go(k){i=(k+q.length)%q.length;q.forEach(function(x,j){x.classList.toggle('on',j===i)});d.querySelectorAll('i').forEach(function(x,j){x.classList.toggle('on',j===i)})}
@@ -34,7 +35,8 @@ css:`.cl-trc{width:340px;max-width:100%;margin:0;padding:24px;border-radius:18px
 .cl-trc blockquote{margin:12px 0 18px;font-size:17px;line-height:1.5}
 .cl-trc figcaption{display:flex;gap:12px;align-items:center}
 .cl-trc img{width:44px;height:44px;border-radius:50%;object-fit:cover}
-.cl-trc b{display:block}.cl-trc span{font-size:12px;color:#B9F36B}`});
+.cl-trc b{display:block}.cl-trc span{font-size:12px;color:#B9F36B}
+@media(max-width:480px){.cl-trc{max-width:100%}.cl-trc,.cl-trc *{box-sizing:border-box}}`});
 
 R({c:'testimonials',n:'Masonry Wall of Love',d:'Pinterest-style wall of short testimonials in columns.',l:'Easy',s:'.cl-wol',p:'full',
 h:`<section class="cl-wol"><div>“Absolute game changer for my funnels.” <b>— Kim</b></div><div>“I was skeptical, but the countdown timer alone paid for itself in the first week. Highly recommend to anyone running launches.” <b>— Omar</b></div><div>“Clean code, easy to paste.” <b>— Lena</b></div><div>“Support answered in 5 minutes!” <b>— Raj</b></div><div>“My Systeme.io pages finally look premium. The glass hero is my favourite.” <b>— Sofia</b></div><div>“10/10.” <b>— Ben</b></div><div>“Worth every cent. The AI assistant helped me fix my mobile layout.” <b>— Grace</b></div></section>`,
@@ -243,7 +245,8 @@ R({c:'tabs',n:'3D Coverflow Carousel',d:'Cards rotate in 3D around a centre card
 h:`<div class="cl-cov"><div class="c">1</div><div class="c">2</div><div class="c">3</div><div class="c">4</div><div class="c">5</div></div>`,
 css:`.cl-cov{position:relative;width:480px;max-width:100%;height:220px;perspective:900px}
 .cl-cov .c{position:absolute;left:50%;top:10px;width:160px;height:200px;margin-left:-80px;border-radius:16px;display:grid;place-items:center;font-size:40px;font-weight:800;color:#151719;background:linear-gradient(135deg,#B9F36B,#A78BFA);transition:transform .5s,opacity .5s,filter .5s;cursor:pointer;box-shadow:0 20px 40px rgba(0,0,0,.4)}
-@media (prefers-reduced-motion:reduce){.cl-cov,.cl-cov *,.cl-cov::before,.cl-cov::after,.cl-cov *::before,.cl-cov *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+@media (prefers-reduced-motion:reduce){.cl-cov,.cl-cov *,.cl-cov::before,.cl-cov::after,.cl-cov *::before,.cl-cov *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.cl-cov{max-width:100%}.cl-cov,.cl-cov *{box-sizing:border-box}.cl-cov .c{max-width:100%;min-width:0}.cl-cov .c{width:auto}}`,
 js:`(function(){document.querySelectorAll('.cl-cov').forEach(function(w){var cs=[].slice.call(w.querySelectorAll('.c')),a=2;
 function lay(){cs.forEach(function(c,i){var o=i-a;c.style.transform='translateX('+(o*110)+'px) translateZ('+(-Math.abs(o)*120)+'px) rotateY('+(-o*35)+'deg)';c.style.zIndex=10-Math.abs(o);c.style.filter=o?'brightness(.6)':'none'})}
 cs.forEach(function(c,i){c.onclick=function(){a=i;lay()}});lay()});})();`});
@@ -268,7 +271,8 @@ css:`.cl-tip4-w{display:flex;gap:30px;padding:50px 60px}
 .cl-tip4.b::after{top:calc(100% + 8px);left:50%;transform:translateX(-50%)}
 .cl-tip4.r::after{left:calc(100% + 8px);top:50%;transform:translateY(-50%)}
 .cl-tip4.l::after{right:calc(100% + 8px);top:50%;transform:translateY(-50%)}
-@media (prefers-reduced-motion:reduce){.cl-tip4,.cl-tip4 *,.cl-tip4::before,.cl-tip4::after,.cl-tip4 *::before,.cl-tip4 *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
+@media (prefers-reduced-motion:reduce){.cl-tip4,.cl-tip4 *,.cl-tip4::before,.cl-tip4::after,.cl-tip4 *::before,.cl-tip4 *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.cl-tip4{max-width:100%}.cl-tip4,.cl-tip4 *{box-sizing:border-box}.cl-tip4-w{flex-wrap:wrap}.cl-tip4{max-width:100%;min-width:0}}`});
 
 R({c:'tooltips',n:'Info Icon Popover',d:'Small “i” icon that opens a rich popover on click, closes on outside click or Escape.',l:'Medium',s:'.cl-pop',
 h:`<p class="cl-pop-p">Annual billing <span class="cl-pop"><button aria-expanded="false" aria-label="More info">i</button><span class="cl-pop-b" role="dialog"><b>Save 20%</b>Pay yearly and get two months free. Cancel anytime from your dashboard.</span></span></p>`,

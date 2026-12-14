@@ -89,7 +89,8 @@ R({c:'layouts',n:'Centered Content Container',d:'A responsive max-width containe
 h:'<div class="cl-ctnr"><h2>Centered container</h2><p>Content stays readable at any viewport width with controlled max-width and padding.</p></div>',
 css:`.cl-ctnr{width:100%;max-width:720px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 .cl-ctnr h2{margin:0 0 8px;font:600 20px/1.2 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
-.cl-ctnr p{margin:0;font:14px/1.6 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.55)}`});
+.cl-ctnr p{margin:0;font:14px/1.6 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.55)}
+@media(max-width:480px){.cl-ctnr{max-width:100%}.cl-ctnr,.cl-ctnr *{box-sizing:border-box}}`});
 
 /* ============ MODALS ============ */
 R({c:'modals',n:'Lightbox Image Modal',d:'A modal overlay for viewing an image at full size with a close button.',l:'Easy',s:'.cl-lbmod',
