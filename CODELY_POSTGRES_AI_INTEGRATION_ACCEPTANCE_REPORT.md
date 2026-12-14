@@ -40,16 +40,24 @@ authenticated asset deletion.
 | Crash window after provider dispatch | PARTIAL | Reservation recovery is covered; complete provider-result replay/storage is not demonstrated |
 | Application-wide AI persistence | PARTIAL | Synthetic PostgreSQL test factory is wired; normal founder server remains explicit JSON legacy mode |
 
-## Prescribed harness finding
+## Prescribed harness finding and correction
 
-The combined `qa/postgres/run-acceptance.sh` sequence runs repository tests and
-then the HTTP test against the same database without clearing the usage ledger.
-Those earlier tests consume Alice's daily quota, causing the HTTP test's first
-AI request to return `429` at line 94. This is a QA fixture-isolation defect,
-not an application failure: recreating the disposable database and running the
-HTTP test alone passes 1/1. Recommended fix: reset the synthetic schema or
-truncate account-scoped ledgers between test phases, and set the AI rate-limit
-environment explicitly in the HTTP phase.
+The original combined sequence ran repository tests and then the HTTP test
+against the same database. Those earlier tests consumed Alice's daily quota,
+causing the HTTP test's first AI request to return `429` at line 94. This was a
+QA fixture-isolation defect, not an application failure. The corrected
+`run-acceptance.sh` now recreates the disposable database, migrations and
+synthetic fixtures between phases, and the HTTP fixture sets its rate limit
+explicitly. The production quota and meaningful HTTP 429 assertion are
+unchanged.
+
+Correction verification:
+
+- Repository phase on a fresh database: 9 PASS, 0 FAIL, 11 TODO.
+- HTTP phase on its independently provisioned database: 1 PASS, 0 FAIL.
+- Combined corrected harness: PASS.
+- Repeated combined executions: PASS with identical phase counts.
+- Synthetic account isolation and quota exhaustion: PASS.
 
 ## Application-wide status
 
@@ -69,11 +77,10 @@ workspace composition and frontend gates. TODOs are not acceptance.
 
 ## Severity and remediation
 
-**P2 — QA-001: shared harness quota contamination.** The prescribed combined
-script is order-dependent and reports a false HTTP failure after repository
-tests consume the synthetic account quota. Owner: Agent 03 QA infrastructure.
-Remediation: isolate/reset database state between phases and make rate-limit
-configuration explicit.
+**RESOLVED — QA-001: shared harness quota contamination.** The corrected
+harness provisions separate disposable databases for repository and HTTP
+phases and makes the HTTP rate-limit fixture explicit. Production quota
+enforcement and the HTTP 429 assertion remain unchanged.
 
 **P1 — APP-001: founder application PostgreSQL activation incomplete.** The
 normal `serve.js` application remains deliberately JSON-backed and does not
@@ -85,6 +92,6 @@ acceptance, and founder-environment safeguards before activation.
 
 Repository and synthetic PostgreSQL AI persistence: **PASS** for the tested
 scope. Two-instance synthetic HTTP behavior: **PASS** on a clean database.
-Combined acceptance script: **FAIL (P2 QA isolation defect)** until reset
-between phases. Founder PostgreSQL activation and production readiness:
+Corrected combined acceptance script: **PASS**. Founder PostgreSQL activation
+and production readiness:
 **BLOCKED** pending application-wide wiring and remaining release gates.
