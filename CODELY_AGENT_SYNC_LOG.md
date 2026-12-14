@@ -31,3 +31,16 @@
 | Confirmed gaps | Six motion regressions; 204 motion-review records need evidence; no dependency lockfile; two helper scripts do not consistently honor `CHROME_PATH` |
 | Claude status | Reported `d5d9501` / 2,200 components remains unavailable in this workspace and absent from the official remote |
 | Safe master action | Agent 01 may integrate through `5ecf54f`; preserve the QA report and keep release status conditional until motion and QA portability findings are resolved |
+
+## 2026-12-14 — Claude 2,200-component recovery check
+
+| Field | Value |
+|---|---|
+| Reported source | `claude/strict-product-audit` / `d5d9501`, 2,200 components |
+| Official remote | No Claude/strict-product-audit ref; `d5d9501` is not present in the local Git object database after `git fetch --all --prune` |
+| Authorized local handoff | No bundle, patch or archive in `handoff/claude-strict-audit`, repository handoff paths, Downloads, mapped `/mnt/project-files`, or the known WSL mapping |
+| Checksum/history verification | BLOCKED because no physical artifact is available |
+| Imported Claude source | None; no file was inferred, regenerated or falsely attributed to Claude |
+| Preserved integrated inventory | 809 registry components across 57 categories at accepted checkpoint `5ecf54f` |
+| Published recovery state | `codex/combined-frontend-integration` through `f61e36a`; working implementation, independent QA report and conditional integration instructions are remote |
+| Exact continuation | Obtain the physical Git bundle/ordered patches plus manifest and SHA-256 values; verify `8deae09` ancestry and `d5d9501` before importing batches. Keep the founder portrait excluded. |
