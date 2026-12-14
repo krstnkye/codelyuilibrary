@@ -552,8 +552,8 @@ html[data-motion=reduced] .cxp .cx-marq-track{width:auto}
 .cx-profile-fixed{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;align-items:baseline;font-size:var(--fs-sm)}
 .cx-profile-fixed strong{overflow-wrap:anywhere}
 .cx-profile-fixed small{grid-column:2}
-.cx-auth-tablewrap{overflow-x:auto;margin-top:var(--sp-3)}
-.cx-auth-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.cx-auth-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:var(--sp-3)}
+.cx-auth-table{width:100%;min-width:720px;border-collapse:collapse;font-size:var(--fs-sm)}
 .cx-auth-table th{text-align:left;font-weight:600;color:var(--c-muted);padding:8px 10px;border-bottom:1px solid var(--c-border);white-space:nowrap}
 .cx-auth-table td{padding:10px;border-bottom:1px solid var(--c-border);vertical-align:middle}
 .cx-auth-table tr:last-child td{border-bottom:0}
@@ -652,3 +652,25 @@ html[data-motion=reduce] .cx-auth-wave *,html[data-motion=reduced] .cx-auth-wave
 .cr-history-list>div{background:var(--c-bg-2);padding:12px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .cr-history-list strong,.cr-history-list small{display:block}
 .cr-history-list small{color:var(--c-muted);margin-top:3px}
+/* ---------- Claude Design: global header and sidebar (strict audit batch 1) ---------- */
+/* Search never collapses below a usable width, so the icon and the shortcut hint cannot overlap. */
+@media (min-width:561px){.top .search{flex:1 1 260px;min-width:220px}}
+.top .search input{text-overflow:ellipsis}
+/* The top links duplicate the sidebar. Show them only when the sidebar is hidden on desktop. */
+@media (min-width:1081px){html:not(.sb-collapsed) .cx-topnav{display:none}}
+/* One sidebar toggle on desktop (the header button). The in-sidebar close button stays for the mobile drawer. */
+@media (min-width:901px){.sb-hide{display:none}}
+/* Account chip: truncate long names cleanly. */
+.top .cx-acct{min-width:0;max-width:200px}
+.cx-acct-name{white-space:nowrap;display:inline-block;vertical-align:middle}
+/* Collapsible sidebar groups for secondary destinations. */
+.sb details.sb-more{margin:2px 0}
+.sb details.sb-more>summary{list-style:none;display:flex;align-items:center;gap:8px;margin:12px 0 4px;padding:6px 10px;border-radius:8px;font:600 11px/1 var(--bf);color:var(--dim);text-transform:uppercase;letter-spacing:.02em;cursor:pointer}
+.sb details.sb-more>summary::-webkit-details-marker{display:none}
+.sb details.sb-more>summary::after{content:"";margin-left:auto;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.sb details.sb-more[open]>summary::after{transform:rotate(45deg)}
+.sb details.sb-more>summary:hover{color:var(--c-text);background:var(--c-surface)}
+.sb details.sb-more>summary:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.sb details.sb-more>summary::after{transition:none}}
+html[data-motion=reduce] .sb details.sb-more>summary::after{transition:none}
+
