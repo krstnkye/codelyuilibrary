@@ -1,7 +1,7 @@
 'use strict';
 
 const DRIVERS = Object.freeze({ JSON: 'json', POSTGRES: 'postgres' });
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3;
 
 function persistenceError(message, code, status, details) {
   const error = new Error(message);
@@ -50,8 +50,8 @@ const REQUIRED = Object.freeze({
   personalization: ['getSettings', 'saveSettings', 'listFavorites', 'replaceFavorites', 'listCollections', 'saveCollection'],
   brands: ['list', 'get', 'save'],
   assets: ['list', 'get', 'create', 'markDeleted'],
-  usage: ['reserve', 'commit', 'release', 'summary'],
-  idempotency: ['claim', 'complete', 'fail']
+  usage: ['reserve', 'commit', 'release', 'summary', 'cleanupAbandoned', 'adminSummary'],
+  idempotency: ['claim', 'markDispatched', 'complete', 'fail', 'cleanupExpired']
 });
 
 function validateRepositorySet(repositories) {

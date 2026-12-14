@@ -2,6 +2,7 @@
   "version": 1,
   "migrations": [
     { "version": 1, "name": "codely_foundation", "file": "001_codely_foundation.sql", "sha256": "693c01ff1ed60fcdfe959c37e34c99e3cfcc76aeaedbc92b0ce5af8cd29f2939" },
-    { "version": 2, "name": "auth_compatibility", "file": "002_auth_compatibility.sql", "sha256": "9b30372ebb73624070ddd1933b46113210b9bfc6f4ecdb141dad7b4f9ab82e7c" }
+    { "version": 2, "name": "auth_compatibility", "file": "002_auth_compatibility.sql", "sha256": "9b30372ebb73624070ddd1933b46113210b9bfc6f4ecdb141dad7b4f9ab82e7c" },
+    { "version": 3, "name": "ai_recovery", "file": "003_ai_recovery.sql", "sha256": "b06de9f9f9f96e72597550aada642080da23c79006915881a6cfa5f2e2d3a5eb" }
   ]
 }

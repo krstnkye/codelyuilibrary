@@ -60,8 +60,8 @@ liveTest('schema readiness and migration repeatability', async () => {
     await applyMigration(admin);
     await applyMigration(admin);
     const version = await admin.query('SELECT max(version)::int AS version FROM codely_schema_migrations');
-    assert.equal(version.rows[0].version, 2);
-    assert.deepEqual(await verifyPostgresPool(application, 2), { ready: true, schemaVersion: 2 });
+    assert.equal(version.rows[0].version, 3);
+    assert.deepEqual(await verifyPostgresPool(application, 3), { ready: true, schemaVersion: 3 });
     const tables = await admin.query("SELECT count(*)::int AS count FROM pg_tables WHERE schemaname='public' AND tablename LIKE 'codely_%'");
     assert.equal(tables.rows[0].count, 14);
   } finally { await closePostgresPool(application); await admin.end(); }
@@ -203,6 +203,6 @@ liveTest('bounded query timeout is enforced by the pool', async () => {
 
 test('database outage is explicit and never falls back to JSON', async () => {
   const bad = createPostgresPool(config('postgres://invalid:invalid@127.0.0.1:39999/codely_test', { CODELY_DATABASE_CONNECT_TIMEOUT_MS: '1000' }));
-  try { await assert.rejects(verifyPostgresPool(bad, 2), error => error.code === 'persistence_unavailable' && error.status === 503 && /did not switch to local JSON/.test(error.message)); }
+  try { await assert.rejects(verifyPostgresPool(bad, 3), error => error.code === 'persistence_unavailable' && error.status === 503 && /did not switch to local JSON/.test(error.message)); }
   finally { await closePostgresPool(bad); }
 });

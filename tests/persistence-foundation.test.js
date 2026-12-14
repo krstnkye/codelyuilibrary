@@ -21,7 +21,7 @@ test('shared persistence never silently falls back without PostgreSQL configurat
   assert.throws(function () { loadPersistenceConfig({ CODELY_PERSISTENCE_DRIVER: 'postgres' }); }, function (error) { return error.code === 'database_url_required' && error.status === 503; });
   assert.throws(function () { loadPersistenceConfig({ CODELY_PERSISTENCE_DRIVER: 'postgres', DATABASE_URL: 'postgres://synthetic', CODELY_ENVIRONMENT: 'test' }); }, function (error) { return error.code === 'test_database_not_authorized'; });
   const config = loadPersistenceConfig({ CODELY_PERSISTENCE_DRIVER: 'postgres', DATABASE_URL: 'postgres://synthetic', CODELY_ENVIRONMENT: 'test', CODELY_ALLOW_TEST_DATABASE: 'true', CODELY_DATABASE_SSL: 'false' });
-  assert.equal(config.shared, true); assert.equal(config.ssl, false); assert.equal(config.expectedSchemaVersion, 2);
+  assert.equal(config.shared, true); assert.equal(config.ssl, false); assert.equal(config.expectedSchemaVersion, 3);
 });
 
 test('PostgreSQL pool is bounded, TLS-verifying and never logs credentials', async function () {
@@ -40,8 +40,8 @@ test('PostgreSQL pool is bounded, TLS-verifying and never logs credentials', asy
 test('PostgreSQL readiness is explicit and fails closed', async function () {
   const queries = [];
   const expected = loadExpectedMigrations(path.join(__dirname, '..'));
-  const ready = await verifyPostgresPool({ query: async function (sql) { queries.push(sql); if (/max\(version\)/.test(sql)) return { rows: [{ version: 2 }] }; if (/SELECT version,name,checksum/.test(sql)) return { rows: expected.map(function (item) { return { version: item.version, name: item.name, checksum: item.sha256 }; }) }; return { rows: [{ ready: 1 }] }; } }, 2);
-  assert.deepEqual(ready, { ready: true, schemaVersion: 2 });
+  const ready = await verifyPostgresPool({ query: async function (sql) { queries.push(sql); if (/max\(version\)/.test(sql)) return { rows: [{ version: 3 }] }; if (/SELECT version,name,checksum/.test(sql)) return { rows: expected.map(function (item) { return { version: item.version, name: item.name, checksum: item.sha256 }; }) }; return { rows: [{ ready: 1 }] }; } }, 3);
+  assert.deepEqual(ready, { ready: true, schemaVersion: 3 });
   assert.equal(queries.length, 3);
   await assert.rejects(verifyPostgresPool({ query: async function () { const error = new Error('private connection detail'); error.code = 'ECONNREFUSED'; throw error; } }, 1), function (error) { return error.code === 'persistence_unavailable' && error.status === 503 && error.causeCode === 'ECONNREFUSED' && !/private/.test(error.message); });
 });
@@ -92,8 +92,8 @@ test('PostgreSQL project save returns an explicit stale revision conflict', asyn
 });
 
 test('schema compatibility rejects older and newer databases', async function () {
-  assert.equal(await assertSchemaCompatibility({ query: async function () { return { rows: [{ version: 2 }] }; } }, 2), 2);
-  await assert.rejects(assertSchemaCompatibility({ query: async function () { return { rows: [{ version: 1 }] }; } }, 2), function (error) { return error.code === 'schema_version_mismatch' && error.details.actual === 1; });
+  assert.equal(await assertSchemaCompatibility({ query: async function () { return { rows: [{ version: 3 }] }; } }, 3), 3);
+  await assert.rejects(assertSchemaCompatibility({ query: async function () { return { rows: [{ version: 2 }] }; } }, 3), function (error) { return error.code === 'schema_version_mismatch' && error.details.actual === 2; });
 });
 
 test('foundation migration defines required durable data and isolation controls', function () {
@@ -107,5 +107,12 @@ test('foundation migration defines required durable data and isolation controls'
 test('authentication compatibility migration is additive and repeatable', function () {
   const sql = fs.readFileSync(path.join(__dirname, '..', 'migrations', 'postgres', '002_auth_compatibility.sql'), 'utf8');
   ['DROP NOT NULL', 'payment_confirmed', 'approved_at', 'approved_by', 'temp_expires_at', "VALUES (2, 'auth_compatibility'", 'ON CONFLICT (version) DO NOTHING', 'IF NOT EXISTS'].forEach(function (term) { assert.match(sql, new RegExp(term.replace(/[()]/g, '\\$&'))); });
+  assert.doesNotMatch(sql, /password\s*=|service[_-]?role/i);
+});
+
+test('AI recovery migration preserves ambiguous dispatches and exposes bounded operator cleanup', function () {
+  const sql = fs.readFileSync(path.join(__dirname, '..', 'migrations', 'postgres', '003_ai_recovery.sql'), 'utf8');
+  ['dispatch_started_at', 'FOR UPDATE SKIP LOCKED', 'codely_cleanup_abandoned_ai_reservations', 'codely_cleanup_expired_idempotency', 'codely_ai_usage_admin_summary', "VALUES (3, 'ai_recovery'", 'REVOKE ALL'].forEach(function (term) { assert.match(sql, new RegExp(term.replace(/[()]/g, '\\$&'))); });
+  assert.match(sql, /dispatch_started_at IS NULL/);
   assert.doesNotMatch(sql, /password\s*=|service[_-]?role/i);
 });
