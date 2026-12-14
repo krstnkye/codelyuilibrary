@@ -97,7 +97,7 @@
         : '<button type="button" class="btn sm pri" data-saveto aria-haspopup="menu" aria-expanded="false">' + icon('save') + 'Save to project</button>') +
       '</div></div>' +
       '<div class="cx-pg"><aside class="cx-pg-side" aria-label="Playground options"><div class="cx-card"><h2 style="font-size:16px;margin-bottom:10px">Layout</h2><div class="cx-seg" role="group" aria-label="Preview layout"><button type="button" data-lay="center" aria-pressed="' + (src.layout !== 'full') + '">Centered</button><button type="button" data-lay="full" aria-pressed="' + (src.layout === 'full') + '">Full width</button></div></div>' +
-      '<div class="cx-card"><div class="cx-row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:16px">Visual controls</h2></div><div class="cx-ctrls" data-ctrls></div></div>' +
+      '<div class="cx-card"><div class="cx-row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:16px">Visual controls</h2><span class="cx-hint" style="margin:0">Grouped by what they change</span></div><div class="cx-ctrls" data-ctrls></div></div>' +
       '<div class="cx-card"><h2 style="font-size:16px;margin-bottom:8px">Ask Codely</h2><p class="cx-hint" style="margin:0 0 10px">Send this code to AI Studio to explain it, repair it, or convert it.</p><div class="cx-row"><button type="button" class="btn xs" data-ai="explain">Explain</button><button type="button" class="btn xs" data-ai="repair">Repair</button><button type="button" class="btn xs" data-ai="convert">Convert</button></div></div>' +
       '<div class="cx-card"><h2 style="font-size:16px;margin-bottom:8px">Keyboard</h2><p class="cx-hint" style="margin:0">Tab inserts two spaces. Press <span class="cx-kbd">Esc</span> then <span class="cx-kbd">Tab</span> to leave the editor. <span class="cx-kbd">Ctrl</span>+<span class="cx-kbd">Z</span> undo, <span class="cx-kbd">Ctrl</span>+<span class="cx-kbd">Y</span> redo, <span class="cx-kbd">Ctrl</span>+<span class="cx-kbd">S</span> save.</p></div></aside>' +
       '<div class="cx-pg-main"><div class="cx-pg-work"><div class="cx-editor"><div class="cx-tabs" role="tablist" aria-label="Code language">' + ['html', 'css', 'js'].map(function (l) { return '<button type="button" role="tab" class="cx-tab" id="cx-pgt-' + l + '" aria-controls="cx-pg-ta" data-lang="' + l + '" aria-selected="' + (l === lang) + '">' + l.toUpperCase() + '</button>'; }).join('') + '</div>' +
@@ -166,12 +166,15 @@
     function guessSelector(css) { var m = /^\s*(\.[a-zA-Z][\w-]*)\s*\{/m.exec(css || ''); return m ? m[1] : ''; }
     function renderCtrls() {
       if (!schema.length) { ctrlBox.innerHTML = '<p class="cx-hint" style="margin:0">No visual controls for this code yet. Controls appear for colours, fonts, spacing and motion the CSS actually uses.</p>'; return; }
-      ctrlBox.innerHTML = schema.map(function (c) {
+      var groups = {}, order = [];
+      schema.forEach(function (c) { if (!groups[c.group]) { groups[c.group] = []; order.push(c.group); } groups[c.group].push(c); });
+      ctrlBox.innerHTML = order.map(function (g) { return '<fieldset class="cx-ctrl-group"><legend>' + esc(g) + '</legend>' + groups[g].map(ctrlHtml).join('') + '</fieldset>'; }).join('');
+      function ctrlHtml(c) {
         var id = 'cx-pc-' + c.key.replace(/[^a-z0-9]/gi, '');
         if (c.type === 'color') return '<div class="cx-ctrl"><label for="' + id + '">' + esc(c.label) + '</label><input type="color" id="' + id + '" data-k="' + esc(c.key) + '" value="' + esc(values[c.key]) + '"></div>';
         if (c.type === 'select') return '<div class="cx-field"><label for="' + id + '">' + esc(c.label) + '</label><select class="cx-select" id="' + id + '" data-k="' + esc(c.key) + '">' + c.options.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(values[c.key]) === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>';
         return '<div class="cx-ctrl"><label for="' + id + '">' + esc(c.label) + '</label><output for="' + id + '">' + values[c.key] + c.unit + '</output><input class="cx-range" type="range" id="' + id + '" data-k="' + esc(c.key) + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + values[c.key] + '"></div>';
-      }).join('');
+      }
       $$('[data-k]', ctrlBox).forEach(function (inp) {
         inp.addEventListener('input', function () {
           var k = inp.getAttribute('data-k'), c = schema.filter(function (x) { return x.key === k; })[0];
@@ -236,9 +239,10 @@
     CX.setMeta('Dashboard', 'Your Codely workspace: projects, collections, favorites, brand kits and recent AI work.');
     var s = CX.store, ps = s.projects(), favs = s.favorites().filter(function (id) { return CX.reg.byId[id]; }), hist = s.aiHistory();
     root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Workspace</span><h1>Dashboard</h1><p>Pick up where you left off.</p></div><div class="cx-row"><button type="button" class="btn" data-np>' + icon('plus') + 'New project</button><a class="btn" href="#playground">' + icon('code') + 'Playground</a><a class="btn pri" href="#ai">' + icon('spark') + 'AI Studio</a></div></div>' + localNote() +
-      '<div class="cx-grid cx-mt" style="--min:170px">' + [['folder', 'Projects', ps.length, '#projects'], ['layers', 'Collections', s.collections().length, '#collections'], ['star', 'Favorites', favs.length, '#favorites'], ['palette', 'Brand kits', s.brandKits().length, '#brand-kits'], ['spark', 'AI results', hist.length, '#ai']].map(function (x) {
-        return '<a class="cx-card hoverable" href="' + x[3] + '" style="text-decoration:none;color:inherit"><div class="cx-row" style="justify-content:space-between"><span class="cx-muted">' + x[1] + '</span>' + icon(x[0]) + '</div><div style="font:700 30px/1.1 var(--font-head);margin-top:8px">' + x[2] + '</div></a>';
-      }).join('') + '</div>' +
+      continueCard(ps) +
+      '<h2 class="cx-dash-h">On this device</h2><div class="cx-dash-stats" role="list">' + [['folder', 'Projects', ps.length, '#projects'], ['layers', 'Collections', s.collections().length, '#collections'], ['star', 'Favorites', favs.length, '#favorites'], ['palette', 'Brand kits', s.brandKits().length, '#brand-kits'], ['spark', 'AI results', hist.length, '#ai']].map(function (x) {
+        return '<a class="cx-stat" role="listitem" href="' + x[3] + '"><span class="cx-stat-ic">' + icon(x[0]) + '</span><span class="cx-stat-n">' + x[2] + '</span><span class="cx-stat-l">' + x[1] + '</span></a>';
+      }).join('') + '<a class="cx-stat cx-stat-lib" role="listitem" href="#components"><span class="cx-stat-ic">' + icon('grid') + '</span><span class="cx-stat-n">' + CX.reg.list.length.toLocaleString() + '</span><span class="cx-stat-l">Components in the library</span></a></div>' +
       '<section class="cx-section"><div class="cx-row" style="justify-content:space-between"><h2>Recent projects on this device</h2><a href="#projects">All projects</a></div><div class="cx-grid cx-mt-s" style="--min:260px" data-rp></div></section>' +
       '<section class="cx-section"><div class="cx-row" style="justify-content:space-between"><h2>Favorites</h2><a href="#favorites">All favorites</a></div><div class="cx-results grid cx-mt-s" data-fv></div></section>' +
       '<section class="cx-section"><h2>Recent AI work on this device</h2><div class="cx-hist cx-mt-s" data-ah></div></section>' + CX.footer() + '</div>';
@@ -254,6 +258,13 @@
     ah.innerHTML = hist.length ? hist.slice(0, 6).map(function (h) { return '<button type="button" data-h="' + esc(h.id) + '"><b>' + esc(h.result && h.result.title || h.mode) + '</b><small>' + esc(h.mode) + ' · ' + esc(U.ago(h.at)) + '</small></button>'; }).join('') : '<p class="cx-muted">No AI results saved on this device yet. Results you generate in AI Studio appear here.</p>';
     $$('[data-h]', ah).forEach(function (b) { b.onclick = function () { location.hash = '#ai?history=' + encodeURIComponent(b.getAttribute('data-h')); }; });
   };
+  /* Continue card: the most recently updated device-local project, or a first step when there is none. */
+  function continueCard(ps) {
+    var p = ps.slice().sort(function (a, b) { return String(b.updatedAt).localeCompare(String(a.updatedAt)); })[0];
+    if (!p) return '<div class="cx-continue"><div><span class="cx-eyebrow">Start here</span><h2>Build your first page</h2><p>Pick a component, adjust it in the Playground, then save it to a project.</p></div><div class="cx-row"><a class="btn pri" href="#components">' + icon('grid') + 'Browse components</a><a class="btn" href="#templates">' + icon('layers') + 'Start from a template</a></div></div>';
+    var last = p.items.slice().sort(function (a, b) { return String(b.updatedAt).localeCompare(String(a.updatedAt)); })[0];
+    return '<div class="cx-continue"><div><span class="cx-eyebrow">Continue</span><h2>' + esc(p.name) + '</h2><p>' + p.items.length + ' item' + (p.items.length === 1 ? '' : 's') + ' · updated ' + esc(U.ago(p.updatedAt)) + (last ? ' · last edited ' + esc(last.name) : '') + '</p></div><div class="cx-row">' + (last ? '<a class="btn pri" href="#playground?project=' + p.id + '&item=' + last.id + '">' + icon('code') + 'Resume editing</a>' : '') + '<a class="btn" href="#projects/' + p.id + '">' + icon('folder') + 'Open project</a></div></div>';
+  }
   function projectCard(p) {
     var a = el('a', { class: 'cx-card hoverable', href: '#projects/' + p.id, style: 'text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px' });
     a.innerHTML = '<div class="cx-row" style="justify-content:space-between"><h3 style="margin:0">' + esc(p.name) + '</h3>' + icon('folder') + '</div><p class="cx-muted" style="margin:0;font-size:14px">' + (p.description ? esc(p.description) : p.items.length + ' item' + (p.items.length === 1 ? '' : 's')) + '</p><div class="cx-row"><span class="cx-badge">' + p.items.length + ' items</span><span class="cx-badge">' + (p.visibility === 'link' ? 'Link sharing' : 'Private') + '</span><span class="cx-hint cx-right">Updated ' + esc(U.ago(p.updatedAt)) + '</span></div>';
