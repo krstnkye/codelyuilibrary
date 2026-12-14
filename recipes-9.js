@@ -232,7 +232,8 @@ css:`.cl9-magic{width:min(420px,100%);padding:28px;border-radius:20px;background
 .cl9-mg-err{min-height:18px;margin:8px 0 0!important;color:#FF8A8A!important;font-size:13px!important}
 .cl9-magic-sent{text-align:center;outline:none}
 .cl9-mg-icon{width:56px;height:56px;margin:0 auto 12px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(185,243,107,.12);color:#B9F36B}
-@media(max-width:480px){.cl9-magic{max-width:100%}.cl9-magic,.cl9-magic *{box-sizing:border-box}}`,
+@media(max-width:480px){.cl9-magic{max-width:100%}.cl9-magic,.cl9-magic *{box-sizing:border-box}}
+@media (prefers-reduced-motion:reduce){.cl9-magic,.cl9-magic *,.cl9-magic::before,.cl9-magic::after,.cl9-magic *::before,.cl9-magic *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var w=document.querySelector('[data-magic]');if(!w)return;var form=w.querySelector('[data-step=form]'),sent=w.querySelector('[data-step=sent]'),input=w.querySelector('input'),err=w.querySelector('.cl9-mg-err'),resend=w.querySelector('[data-resend]'),left=w.querySelector('[data-left]'),timer;
 function countdown(){var n=30;resend.disabled=true;left.textContent=n;resend.innerHTML='Resend in <span data-left>'+n+'</span>s';left=resend.querySelector('[data-left]');clearInterval(timer);timer=setInterval(function(){n--;if(n<=0){clearInterval(timer);resend.disabled=false;resend.textContent='Resend link';}else left.textContent=n;},1000);}

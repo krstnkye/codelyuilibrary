@@ -133,7 +133,8 @@ css:`.cl-plx{position:relative;height:440px;overflow:hidden;background:radial-gr
 .cl-plx-l.l3{background:radial-gradient(circle at 85% 40%,#B9F36B 0 8px,transparent 9px),radial-gradient(circle at 15% 55%,#A78BFA 0 10px,transparent 11px),radial-gradient(circle at 55% 85%,#fff 0 5px,transparent 6px)}
 .cl-plx-c{position:relative;text-align:center;color:#F5F5F0}
 .cl-plx-c h1{font-size:clamp(30px,5vw,54px);margin:0 0 8px}
-.cl-plx-c p{color:#92999F;margin:0}`,
+.cl-plx-c p{color:#92999F;margin:0}
+@media (prefers-reduced-motion:reduce){.cl-plx,.cl-plx *,.cl-plx::before,.cl-plx::after,.cl-plx *::before,.cl-plx *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.cl-plx').forEach(function(s){var ls=s.querySelectorAll('.cl-plx-l');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 s.addEventListener('mousemove',function(e){var r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -320,7 +321,8 @@ css:`.cl-ptg{text-align:center;color:#F5F5F0}
 .cl-ptg-sw button.on i{background:#151719}
 .cl-ptg-cards{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .cl-ptg-c{width:180px;padding:22px;border-radius:16px;background:#22272B;border:1px solid #343A3F}
-.cl-ptg-c h4{margin:0 0 6px;color:#92999F}.cl-ptg-c b{display:block;font-size:38px;transition:opacity .2s}.cl-ptg-c small{color:#92999F}`,
+.cl-ptg-c h4{margin:0 0 6px;color:#92999F}.cl-ptg-c b{display:block;font-size:38px;transition:opacity .2s}.cl-ptg-c small{color:#92999F}
+@media (prefers-reduced-motion:reduce){.cl-ptg,.cl-ptg *,.cl-ptg::before,.cl-ptg::after,.cl-ptg *::before,.cl-ptg *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.cl-ptg').forEach(function(w){w.querySelectorAll('.cl-ptg-sw button').forEach(function(btn){btn.addEventListener('click',function(){
 w.querySelectorAll('.cl-ptg-sw button').forEach(function(x){x.classList.toggle('on',x===btn)});var k=btn.dataset.b;
 w.querySelectorAll('[data-m]').forEach(function(p){p.style.opacity=0;setTimeout(function(){p.textContent=p.dataset[k];p.style.opacity=1},150)});

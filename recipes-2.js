@@ -51,7 +51,8 @@ h:`<form class="cl-successform"><input aria-label="Email address" type="email" p
 css:`.cl-successform{display:flex;gap:8px;width:420px;max-width:100%;font-family:system-ui}
 .cl-successform input{flex:1;min-width:0;padding:14px;border:1px solid #2a3446;border-radius:10px;background:#0f1622;color:#fff;font-size:16px}
 .cl-successform button{padding:14px 20px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font-weight:800;cursor:pointer;white-space:nowrap;transition:all .3s}
-.cl-successform.is-done button{background:#22c55e;color:#fff}`,
+.cl-successform.is-done button{background:#22c55e;color:#fff}
+@media (prefers-reduced-motion:reduce){.cl-successform,.cl-successform *,.cl-successform::before,.cl-successform::after,.cl-successform *::before,.cl-successform *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`document.querySelectorAll('.cl-successform').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.textContent='Sending...';setTimeout(function(){f.classList.add('is-done');b.textContent='\\u2713 You\\'re in!'},900)})});`});
 
 R({c:'forms',n:'Inline Opt-in Row',d:'Compact name + email + button row that stacks on mobile.',l:'Easy',s:'.cl-optrow',
@@ -136,8 +137,9 @@ R({c:'backgrounds',n:'Starfield Particles',d:'Lightweight canvas starfield drift
 h:`<section class="cl-stars"><canvas></canvas><h2>Reach for more</h2></section>`,
 css:`.cl-stars{position:relative;min-height:300px;display:grid;place-items:center;background:#05080e;color:#fff;font-family:system-ui;overflow:hidden}
 .cl-stars canvas{position:absolute;inset:0;width:100%;height:100%}
-.cl-stars h2{position:relative;margin:0;font-size:32px}`,
-js:`document.querySelectorAll('.cl-stars').forEach(function(sec){var c=sec.querySelector('canvas'),x=c.getContext('2d'),st=[];function size(){c.width=sec.offsetWidth;c.height=sec.offsetHeight}size();window.addEventListener('resize',size);for(var i=0;i<120;i++)st.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,v:Math.random()*.0006+.0002});(function loop(){x.clearRect(0,0,c.width,c.height);st.forEach(function(s){s.y-=s.v;if(s.y<0)s.y=1;x.beginPath();x.arc(s.x*c.width,s.y*c.height,s.r,0,6.283);x.fillStyle=s.r>1.4?'#B9F36B':'rgba(255,255,255,.8)';x.fill()});requestAnimationFrame(loop)})()});`});
+.cl-stars h2{position:relative;margin:0;font-size:32px}
+@media (prefers-reduced-motion:reduce){.cl-stars,.cl-stars *,.cl-stars::before,.cl-stars::after,.cl-stars *::before,.cl-stars *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`document.querySelectorAll('.cl-stars').forEach(function(sec){var c=sec.querySelector('canvas'),x=c.getContext('2d'),st=[];function size(){c.width=sec.offsetWidth;c.height=sec.offsetHeight}size();window.addEventListener('resize',size);for(var i=0;i<120;i++)st.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,v:Math.random()*.0006+.0002});(function loop(){x.clearRect(0,0,c.width,c.height);st.forEach(function(s){s.y-=s.v;if(s.y<0)s.y=1;x.beginPath();x.arc(s.x*c.width,s.y*c.height,s.r,0,6.283);x.fillStyle=s.r>1.4?'#B9F36B':'rgba(255,255,255,.8)';x.fill()});if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))requestAnimationFrame(loop)})()});`});
 
 R({c:'backgrounds',n:'Diagonal Stripes',d:'Bold diagonal stripe pattern, nice for urgency or sale banners.',l:'Easy',s:'.cl-stripes',p:'full',
 h:`<section class="cl-stripes"><h2>FLASH SALE</h2></section>`,
@@ -387,18 +389,21 @@ css:`.cl-cdbox{display:flex;gap:10px;font-family:system-ui}
 .cl-cdbox>div{min-width:74px;padding:14px 8px;border-radius:14px;background:#141b28;border:1px solid #232c3d;text-align:center}
 .cl-cdbox b{display:block;font-size:34px;color:#B9F36B;font-variant-numeric:tabular-nums}
 .cl-cdbox span{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em}
-@media(max-width:480px){.cl-cdbox{max-width:100%}.cl-cdbox,.cl-cdbox *{box-sizing:border-box}}`,
+@media(max-width:480px){.cl-cdbox{max-width:100%}.cl-cdbox,.cl-cdbox *{box-sizing:border-box}}
+@media (prefers-reduced-motion:reduce){.cl-cdbox,.cl-cdbox *,.cl-cdbox::before,.cl-cdbox::after,.cl-cdbox *::before,.cl-cdbox *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:CL_CD_CORE+`document.querySelectorAll('.cl-cdbox').forEach(function(w){var end=new Date(w.getAttribute('data-end')).getTime();function t(){var p=parts(end-Date.now());w.querySelectorAll('[data-u]').forEach(function(b){b.textContent=pad(p[b.getAttribute('data-u')])})}t();setInterval(t,1000)});`});
 
 R({c:'countdown',n:'Evergreen Visitor Countdown',d:'Each visitor gets their own deadline (e.g. 48 hours from first visit), stored on their device.',l:'Advanced',s:'.cl-evergreen',
 h:`<div class="cl-evergreen" data-hours="48">Your discount expires in <b>--:--:--</b></div>`,
 css:`.cl-evergreen{padding:14px 20px;border-radius:12px;background:#141b28;border:1px solid #B9F36B;color:#e2e8f0;font:600 16px system-ui}
-.cl-evergreen b{color:#B9F36B;font-variant-numeric:tabular-nums;margin-left:6px}`,
+.cl-evergreen b{color:#B9F36B;font-variant-numeric:tabular-nums;margin-left:6px}
+@media (prefers-reduced-motion:reduce){.cl-evergreen,.cl-evergreen *,.cl-evergreen::before,.cl-evergreen::after,.cl-evergreen *::before,.cl-evergreen *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:CL_CD_CORE+`document.querySelectorAll('.cl-evergreen').forEach(function(w){var key='cl-evergreen-'+location.pathname,end;try{end=+localStorage.getItem(key)}catch(e){}if(!end){end=Date.now()+(+w.getAttribute('data-hours')||48)*36e5;try{localStorage.setItem(key,end)}catch(e){}}var b=w.querySelector('b');function t(){var ms=end-Date.now(),p=parts(ms);b.textContent=ms<=0?'Expired':pad(p.d*24+p.h)+':'+pad(p.m)+':'+pad(p.s)}t();setInterval(t,1000)});`});
 
 R({c:'countdown',n:'Inline "Offer Ends In"',d:'Minimal single-line countdown for use inside copy.',l:'Easy',s:'.cl-inlinecd',
 h:`<p class="cl-inlinecd" data-end="2027-01-01T00:00:00">Offer ends in <span>--</span></p>`,
-css:`.cl-inlinecd{color:#e2e8f0;font:500 17px system-ui;margin:0}.cl-inlinecd span{color:#B9F36B;font-weight:800;font-variant-numeric:tabular-nums}`,
+css:`.cl-inlinecd{color:#e2e8f0;font:500 17px system-ui;margin:0}.cl-inlinecd span{color:#B9F36B;font-weight:800;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.cl-inlinecd,.cl-inlinecd *,.cl-inlinecd::before,.cl-inlinecd::after,.cl-inlinecd *::before,.cl-inlinecd *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:CL_CD_CORE+`document.querySelectorAll('.cl-inlinecd').forEach(function(w){var end=new Date(w.getAttribute('data-end')).getTime(),s=w.querySelector('span');function t(){var p=parts(end-Date.now());s.textContent=p.d+'d '+pad(p.h)+'h '+pad(p.m)+'m '+pad(p.s)+'s'}t();setInterval(t,1000)});`});
 
 R({c:'countdown',n:'Circular Ring Countdown',d:'SVG ring that empties as the seconds tick away.',l:'Advanced',s:'.cl-ringcd',
@@ -407,7 +412,8 @@ css:`.cl-ringcd{position:relative;width:140px;height:140px;font-family:system-ui
 .cl-ringcd svg{width:100%;height:100%;transform:rotate(-90deg)}
 .cl-ringcd circle{fill:none;stroke:#232c3d;stroke-width:8}
 .cl-ringcd .cl-ringcd-bar{stroke:#B9F36B;stroke-linecap:round;stroke-dasharray:326.7;transition:stroke-dashoffset 1s linear}
-.cl-ringcd b{position:absolute;inset:0;display:grid;place-items:center;font-size:36px;color:#fff}`,
+.cl-ringcd b{position:absolute;inset:0;display:grid;place-items:center;font-size:36px;color:#fff}
+@media (prefers-reduced-motion:reduce){.cl-ringcd,.cl-ringcd *,.cl-ringcd::before,.cl-ringcd::after,.cl-ringcd *::before,.cl-ringcd *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`document.querySelectorAll('.cl-ringcd').forEach(function(w){var total=+w.getAttribute('data-seconds')||60,left=total,bar=w.querySelector('.cl-ringcd-bar'),b=w.querySelector('b');function t(){b.textContent=left;bar.style.strokeDashoffset=326.7*(1-left/total);if(left>0)left--}t();setInterval(t,1000)});`});
 
 R({c:'countdown',n:'Flip-Style Digits',d:'Dark tiles with a split line and flip animation on change.',l:'Medium',s:'.cl-flipcd',
@@ -424,13 +430,15 @@ R({c:'countdown',n:'Sticky Countdown Bar',d:'Fixed top bar with countdown and CT
 h:`<div class="cl-cdbar" data-end="2027-01-01T00:00:00"><span>Sale ends in <b>--</b></span><a href="#">Get 50% Off</a></div><div style="height:120vh"></div>`,
 css:`.cl-cdbar{position:sticky;top:0;z-index:999;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 16px;background:#B9F36B;color:#151719;font:700 15px system-ui}
 .cl-cdbar b{font-variant-numeric:tabular-nums}
-.cl-cdbar a{background:#151719;color:#B9F36B;padding:8px 14px;border-radius:8px;text-decoration:none}`,
+.cl-cdbar a{background:#151719;color:#B9F36B;padding:8px 14px;border-radius:8px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.cl-cdbar,.cl-cdbar *,.cl-cdbar::before,.cl-cdbar::after,.cl-cdbar *::before,.cl-cdbar *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:CL_CD_CORE+`document.querySelectorAll('.cl-cdbar').forEach(function(w){var end=new Date(w.getAttribute('data-end')).getTime(),b=w.querySelector('b');function t(){var p=parts(end-Date.now());b.textContent=p.d+'d '+pad(p.h)+':'+pad(p.m)+':'+pad(p.s)}t();setInterval(t,1000)});`});
 
 R({c:'countdown',n:'Daily Midnight Countdown',d:'Always counts down to midnight in the visitor\'s time zone. Resets daily.',l:'Easy',s:'.cl-midnight',
 h:`<div class="cl-midnight">Today's price ends in <b>--:--:--</b></div>`,
 css:`.cl-midnight{padding:12px 18px;border-radius:999px;background:rgba(185,243,107,.1);border:1px solid rgba(185,243,107,.4);color:#e2e8f0;font:600 15px system-ui}
-.cl-midnight b{color:#B9F36B;font-variant-numeric:tabular-nums}`,
+.cl-midnight b{color:#B9F36B;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.cl-midnight,.cl-midnight *,.cl-midnight::before,.cl-midnight::after,.cl-midnight *::before,.cl-midnight *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:CL_CD_CORE+`document.querySelectorAll('.cl-midnight').forEach(function(w){var b=w.querySelector('b');function t(){var n=new Date(),m=new Date(n);m.setHours(24,0,0,0);var p=parts(m-n);b.textContent=pad(p.h)+':'+pad(p.m)+':'+pad(p.s)}t();setInterval(t,1000)});`});
 
 R({c:'countdown',n:'Countdown with Expiry Action',d:'When time runs out, hides the offer and shows an expired message (or redirects).',l:'Advanced',s:'.cl-expire',
@@ -438,5 +446,6 @@ h:`<div class="cl-expire" data-seconds="10" data-redirect=""><div class="cl-expi
 css:`.cl-expire{font:600 16px system-ui;color:#e2e8f0;padding:16px 20px;border-radius:14px;background:#141b28;border:1px solid #232c3d}
 .cl-expire b{color:#B9F36B}
 .cl-expire a{margin-left:10px;color:#151719;background:#B9F36B;padding:8px 14px;border-radius:8px;text-decoration:none}
-.cl-expire-done{color:#f87171}`,
+.cl-expire-done{color:#f87171}
+@media (prefers-reduced-motion:reduce){.cl-expire,.cl-expire *,.cl-expire::before,.cl-expire::after,.cl-expire *::before,.cl-expire *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`document.querySelectorAll('.cl-expire').forEach(function(w){var left=+w.getAttribute('data-seconds')||60,url=w.getAttribute('data-redirect'),b=w.querySelector('b');var iv=setInterval(function(){left--;b.textContent=left;if(left<=0){clearInterval(iv);if(url){location.href=url;return}w.querySelector('.cl-expire-live').hidden=true;w.querySelector('.cl-expire-done').hidden=false}},1000)});`});

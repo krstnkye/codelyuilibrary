@@ -25,7 +25,8 @@ h:`<div class="cl-stock" data-total="100" data-left="23"><p><b>23</b> of 100 spo
 css:`.cl-stock{width:340px;max-width:100%;font:600 15px system-ui;color:#e2e8f0}
 .cl-stock p{margin:0 0 8px}.cl-stock b{color:#f87171}
 .cl-stock i{display:block;height:12px;border-radius:999px;background:#232c3d;overflow:hidden}
-.cl-stock span{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#f87171 0 10px,#ef4444 10px 20px);border-radius:inherit;transition:width 1.2s ease}`,
+.cl-stock span{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#f87171 0 10px,#ef4444 10px 20px);border-radius:inherit;transition:width 1.2s ease}
+@media (prefers-reduced-motion:reduce){.cl-stock,.cl-stock *,.cl-stock::before,.cl-stock::after,.cl-stock *::before,.cl-stock *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`document.querySelectorAll('.cl-stock').forEach(function(w){var t=+w.getAttribute('data-total'),l=+w.getAttribute('data-left');setTimeout(function(){w.querySelector('span').style.width=((t-l)/t*100)+'%'},100)});`});
 
 R({c:'progress',n:'Circular Percentage',d:'SVG circle that animates to a percentage.',l:'Medium',s:'.cl-circle',
@@ -34,15 +35,17 @@ css:`.cl-circle{position:relative;width:130px;height:130px;font-family:system-ui
 .cl-circle svg{width:100%;height:100%;transform:rotate(-90deg)}
 .cl-circle circle{fill:none;stroke:#232c3d;stroke-width:9}
 .cl-circle .cl-circle-bar{stroke:#B9F36B;stroke-linecap:round;stroke-dasharray:276.5;stroke-dashoffset:276.5;transition:stroke-dashoffset 1.5s ease}
-.cl-circle b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px}`,
-js:`document.querySelectorAll('.cl-circle').forEach(function(w){var p=+w.getAttribute('data-p'),b=w.querySelector('b');setTimeout(function(){w.querySelector('.cl-circle-bar').style.strokeDashoffset=276.5*(1-p/100)},100);var n=0,iv=setInterval(function(){n++;b.textContent=n+'%';if(n>=p)clearInterval(iv)},1500/p)});`});
+.cl-circle b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px}
+@media (prefers-reduced-motion:reduce){.cl-circle,.cl-circle *,.cl-circle::before,.cl-circle::after,.cl-circle *::before,.cl-circle *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`document.querySelectorAll('.cl-circle').forEach(function(w){var p=+w.getAttribute('data-p'),b=w.querySelector('b');setTimeout(function(){w.querySelector('.cl-circle-bar').style.strokeDashoffset=276.5*(1-p/100)},100);if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){b.textContent=p+'%';return}var n=0,iv=setInterval(function(){n++;b.textContent=n+'%';if(n>=p)clearInterval(iv)},1500/p)});`});
 
 R({c:'progress',n:'Skill Bars on Scroll',d:'Multiple labelled bars that fill when they scroll into view.',l:'Medium',s:'.cl-skills',
 h:`<div class="cl-skills"><div data-p="95"><span>Copywriting</span><i></i></div><div data-p="80"><span>Design</span><i></i></div><div data-p="70"><span>Ads</span><i></i></div></div>`,
 css:`.cl-skills{width:340px;max-width:100%;font:600 14px system-ui;color:#e2e8f0}
 .cl-skills>div{margin-bottom:14px}.cl-skills span{display:block;margin-bottom:6px}
 .cl-skills i{display:block;height:8px;border-radius:8px;background:#232c3d;position:relative;overflow:hidden}
-.cl-skills i::after{content:"";position:absolute;inset:0;width:var(--w,0);background:#B9F36B;border-radius:inherit;transition:width 1.2s ease}`,
+.cl-skills i::after{content:"";position:absolute;inset:0;width:var(--w,0);background:#B9F36B;border-radius:inherit;transition:width 1.2s ease}
+@media (prefers-reduced-motion:reduce){.cl-skills,.cl-skills *,.cl-skills::before,.cl-skills::after,.cl-skills *::before,.cl-skills *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('[data-p]').forEach(function(d){d.querySelector('i').style.setProperty('--w',d.getAttribute('data-p')+'%')});io.unobserve(e.target)}})},{threshold:.3});document.querySelectorAll('.cl-skills').forEach(function(el){io.observe(el)});`});
 
 R({c:'progress',n:'Checkout Progress Breadcrumb',d:'Arrow-shaped checkout steps: Cart, Info, Payment.',l:'Easy',s:'.cl-chevsteps',
@@ -108,8 +111,9 @@ css:`.cl-tslider{width:420px;max-width:100%;overflow:hidden;font-family:system-u
 .cl-tslider cite{display:block;margin-top:12px;color:#B9F36B;font-style:normal;font-weight:700;font-size:14px}
 .cl-tslider-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
 .cl-tslider-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#334155;cursor:pointer}
-.cl-tslider-dots button.is-on{background:#B9F36B;width:22px;border-radius:9px}`,
-js:`document.querySelectorAll('.cl-tslider').forEach(function(w){var tr=w.querySelector('.cl-tslider-track'),n=tr.children.length,i=0,dots=w.querySelector('.cl-tslider-dots');for(var k=0;k<n;k++){var b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));(function(k){b.addEventListener('click',function(){go(k)})})(k);dots.appendChild(b)}function go(k){i=k;tr.style.transform='translateX('+(-100*i)+'%)';[].forEach.call(dots.children,function(d,j){d.classList.toggle('is-on',j===i)})}go(0);setInterval(function(){go((i+1)%n)},5000)});`});
+.cl-tslider-dots button.is-on{background:#B9F36B;width:22px;border-radius:9px}
+@media (prefers-reduced-motion:reduce){.cl-tslider,.cl-tslider *,.cl-tslider::before,.cl-tslider::after,.cl-tslider *::before,.cl-tslider *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`document.querySelectorAll('.cl-tslider').forEach(function(w){var tr=w.querySelector('.cl-tslider-track'),n=tr.children.length,i=0,dots=w.querySelector('.cl-tslider-dots');for(var k=0;k<n;k++){var b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));(function(k){b.addEventListener('click',function(){go(k)})})(k);dots.appendChild(b)}function go(k){i=k;tr.style.transform='translateX('+(-100*i)+'%)';[].forEach.call(dots.children,function(d,j){d.classList.toggle('is-on',j===i)})}go(0);if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(function(){go((i+1)%n)},5000)});`});
 
 R({c:'social',n:'Rating Summary Bars',d:'Average score plus 5-to-1 star distribution bars.',l:'Medium',s:'.cl-ratesum',
 h:`<div class="cl-ratesum"><div class="cl-ratesum-big"><b>4.8</b><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>Your total reviews</small></div><ul><li style="--w:82%">5</li><li style="--w:12%">4</li><li style="--w:4%">3</li><li style="--w:1%">2</li><li style="--w:1%">1</li></ul></div>`,
@@ -335,7 +339,8 @@ css:`body{animation:cl-pagein .8s ease both}
 
 R({c:'loading',n:'Top Loading Bar',d:'Slim progress bar at the top that fills as the page loads.',l:'Medium',s:'.cl-toploader',p:'full',
 h:`<div class="cl-toploader"></div><div style="padding:60px;text-align:center;color:#94a3b8;font:15px system-ui">Watch the top edge.</div>`,
-css:`.cl-toploader{position:fixed;top:0;left:0;height:3px;width:0;background:#B9F36B;box-shadow:0 0 10px #B9F36B;z-index:99999;transition:width .4s ease,opacity .4s .3s}`,
+css:`.cl-toploader{position:fixed;top:0;left:0;height:3px;width:0;background:#B9F36B;box-shadow:0 0 10px #B9F36B;z-index:99999;transition:width .4s ease,opacity .4s .3s}
+@media (prefers-reduced-motion:reduce){.cl-toploader,.cl-toploader *,.cl-toploader::before,.cl-toploader::after,.cl-toploader *::before,.cl-toploader *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`var b=document.querySelector('.cl-toploader'),w=10;b.style.width=w+'%';var iv=setInterval(function(){w=Math.min(w+Math.random()*12,90);b.style.width=w+'%'},250);function done(){clearInterval(iv);b.style.width='100%';setTimeout(function(){b.style.opacity=0},400)}if(document.readyState==='complete')setTimeout(done,1200);else window.addEventListener('load',function(){setTimeout(done,600)});`});
 
 R({c:'loading',n:'Pulse Logo Loader',d:'Your logo or initial pulsing with a glow while loading.',l:'Easy',s:'.cl-logoload',

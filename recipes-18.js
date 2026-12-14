@@ -22,7 +22,8 @@ css:`.cli-hold{position:relative;overflow:hidden;padding:14px 28px;border:1px so
 .cli-hold .t{position:relative}
 .cli-hold.on .t{color:#151719}
 .cli-hold:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
-.cli-hold-msg{min-height:20px;margin:12px 0 0;text-align:center;color:#92999F;font:14px Inter,system-ui,sans-serif}`,
+.cli-hold-msg{min-height:20px;margin:12px 0 0;text-align:center;color:#92999F;font:14px Inter,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){.cli-hold,.cli-hold *,.cli-hold::before,.cli-hold::after,.cli-hold *::before,.cli-hold *::after,.cli-hold-msg,.cli-hold-msg *,.cli-hold-msg::before,.cli-hold-msg::after,.cli-hold-msg *::before,.cli-hold-msg *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var b=document.querySelector('[data-hold]');if(!b)return;
   var f=b.querySelector('.f'),t=b.querySelector('.t'),msg=document.querySelector('.cli-hold-msg'),start=0,raf=0,DUR=1200,done=false;
@@ -49,7 +50,8 @@ css:`.cli-copy{display:inline-flex;align-items:center;gap:10px;padding:8px 8px 8
 .cli-copy svg{position:absolute;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s,opacity .25s}
 .cli-copy .i2{opacity:0;transform:scale(.4);stroke:#B9F36B}
 .cli-copy.ok .i1{opacity:0;transform:scale(.4)}.cli-copy.ok .i2{opacity:1;transform:none}
-.cli-copy .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}`,
+.cli-copy .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.cli-copy,.cli-copy *,.cli-copy::before,.cli-copy::after,.cli-copy *::before,.cli-copy *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var w=document.querySelector('.cli-copy');if(!w)return;var b=w.querySelector('[data-copy]'),sr=w.querySelector('.sr'),tm;
   b.addEventListener('click',function(){
@@ -139,7 +141,8 @@ css:`.cli-dl{position:relative;overflow:hidden;min-width:220px;padding:15px 26px
 .cli-dl .lbl{position:relative;mix-blend-mode:difference;color:#F5F5F0}
 .cli-dl.done{background:#B9F36B}.cli-dl.done .lbl{mix-blend-mode:normal;color:#151719}
 .cli-dl:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
-.cli-dl[aria-busy=true]{cursor:progress}`,
+.cli-dl[aria-busy=true]{cursor:progress}
+@media (prefers-reduced-motion:reduce){.cli-dl,.cli-dl *,.cli-dl::before,.cli-dl::after,.cli-dl *::before,.cli-dl *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var b=document.querySelector('[data-dl]');if(!b)return;var bar=b.querySelector('.bar'),l=b.querySelector('.lbl'),busy=false;
   b.addEventListener('click',function(){
@@ -164,7 +167,8 @@ R({c:'buttons', n:'Confetti Burst Button', d:'A celebratory button that sprays b
 h:`<button type="button" class="cli-confetti">🎉 Celebrate</button>`,
 css:`.cli-confetti{position:relative;padding:15px 30px;border:0;border-radius:10px;background:linear-gradient(135deg,#B9F36B,#A78BFA);color:#151719;font:800 16px "Space Grotesk",Inter,sans-serif;cursor:pointer}
 .cli-confetti:focus-visible{outline:2px solid #F5F5F0;outline-offset:3px}
-.cli-confetti-bit{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:9999}`,
+.cli-confetti-bit{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:9999}
+@media (prefers-reduced-motion:reduce){.cli-confetti,.cli-confetti *,.cli-confetti::before,.cli-confetti::after,.cli-confetti *::before,.cli-confetti *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var b=document.querySelector('.cli-confetti');if(!b)return;var cols=['#B9F36B','#A78BFA','#F5F5F0','#F5C76B'];
   b.addEventListener('click',function(e){
@@ -196,7 +200,8 @@ h:`<section class="cli-sfill">
 </section>`,
 css:`.cli-sfill{padding:30vh 24px;background:#151719}
 .cli-sfill p{max-width:820px;margin:0 auto;font:600 clamp(26px,4vw,44px)/1.3 "Space Grotesk",Inter,sans-serif;color:#343A3F}
-.cli-sfill .w{transition:color .3s}.cli-sfill .w.on{color:#F5F5F0}.cli-sfill .w.on.hi{color:#B9F36B}`,
+.cli-sfill .w{transition:color .3s}.cli-sfill .w.on{color:#F5F5F0}.cli-sfill .w.on.hi{color:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cli-sfill,.cli-sfill *,.cli-sfill::before,.cli-sfill::after,.cli-sfill *::before,.cli-sfill *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var p=document.querySelector('[data-sfill]');if(!p)return;
   var words=p.textContent.trim().split(/\\s+/);p.textContent='';
@@ -313,10 +318,11 @@ css:`.cli-rlist{position:relative;max-width:900px;margin:0 auto;padding:40px 20p
 .cli-rlist .pv{position:fixed;left:0;top:0;width:240px;height:160px;object-fit:cover;border-radius:12px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.8);transition:opacity .25s,transform .25s;z-index:5}
 .cli-rlist .pv.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 @media (hover:none){.cli-rlist .pv{display:none}}
-/* a11y: contrast and focus */.cli-rlist :focus-visible{outline:2px solid #B9F36B;outline-offset:2px}`,
+/* a11y: contrast and focus */.cli-rlist :focus-visible{outline:2px solid #B9F36B;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.cli-rlist,.cli-rlist *,.cli-rlist::before,.cli-rlist::after,.cli-rlist *::before,.cli-rlist *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var w=document.querySelector('.cli-rlist');if(!w)return;var pv=w.querySelector('.pv'),x=0,y=0,cx=0,cy=0,raf;
-  function loop(){cx+=(x-cx)*.15;cy+=(y-cy)*.15;pv.style.left=cx+'px';pv.style.top=cy+'px';raf=requestAnimationFrame(loop);}
+  function loop(){if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){cx=x;cy=y}else{cx+=(x-cx)*.15;cy+=(y-cy)*.15}pv.style.left=cx+'px';pv.style.top=cy+'px';raf=requestAnimationFrame(loop);}
   w.querySelectorAll('a').forEach(function(a){
     a.addEventListener('mouseenter',function(){pv.style.filter='hue-rotate('+a.getAttribute('data-hue')+'deg)';pv.classList.add('on');if(!raf)loop();});
     a.addEventListener('mouseleave',function(){pv.classList.remove('on');});
@@ -473,7 +479,8 @@ R({c:'backgrounds', n:'Interactive Dot Grid', d:'A canvas grid of dots that swel
 h:`<section class="cli-dgrid"><canvas aria-hidden="true"></canvas><h2>Move your cursor</h2></section>`,
 css:`.cli-dgrid{position:relative;display:grid;place-items:center;min-height:380px;background:#151719;overflow:hidden}
 .cli-dgrid canvas{position:absolute;inset:0;width:100%;height:100%}
-.cli-dgrid h2{position:relative;margin:0;color:#F5F5F0;font:700 clamp(26px,5vw,44px) "Space Grotesk",Inter,sans-serif;pointer-events:none}`,
+.cli-dgrid h2{position:relative;margin:0;color:#F5F5F0;font:700 clamp(26px,5vw,44px) "Space Grotesk",Inter,sans-serif;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.cli-dgrid,.cli-dgrid *,.cli-dgrid::before,.cli-dgrid::after,.cli-dgrid *::before,.cli-dgrid *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var s=document.querySelector('.cli-dgrid');if(!s)return;var c=s.querySelector('canvas'),x=c.getContext('2d'),mx=-999,my=-999,dpr=Math.min(2,window.devicePixelRatio||1),W,H;
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -565,12 +572,13 @@ h:`<section class="cli-blendc"><h2>Hover the words.<br>Watch them flip.</h2><spa
 css:`.cli-blendc{position:relative;display:grid;place-items:center;min-height:360px;background:#F5F5F0;cursor:none;overflow:hidden}
 .cli-blendc h2{margin:0;text-align:center;font:800 clamp(30px,6vw,64px)/1.1 "Space Grotesk",Inter,sans-serif;color:#151719}
 .cli-blendc .dot{position:absolute;left:0;top:0;width:90px;height:90px;border-radius:50%;background:#F5F5F0;mix-blend-mode:difference;pointer-events:none;transform:translate(-200px,-200px);transition:width .2s,height .2s}
-@media (hover:none){.cli-blendc{cursor:auto}.cli-blendc .dot{display:none}}`,
+@media (hover:none){.cli-blendc{cursor:auto}.cli-blendc .dot{display:none}}
+@media (prefers-reduced-motion:reduce){.cli-blendc,.cli-blendc *,.cli-blendc::before,.cli-blendc::after,.cli-blendc *::before,.cli-blendc *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
   var s=document.querySelector('.cli-blendc');if(!s)return;var d=s.querySelector('.dot'),x=-200,y=-200,cx=x,cy=y;
   s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;});
   s.addEventListener('pointerleave',function(){x=y=-200;});
-  (function loop(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;d.style.transform='translate('+(cx-45)+'px,'+(cy-45)+'px)';requestAnimationFrame(loop);})();
+  (function loop(){if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){cx=x;cy=y}else{cx+=(x-cx)*.2;cy+=(y-cy)*.2}d.style.transform='translate('+(cx-45)+'px,'+(cy-45)+'px)';requestAnimationFrame(loop);})();
 })();`});
 
 R({c:'cursor', n:'Crosshair Coordinates Cursor', d:'Full-width crosshair lines that follow the pointer with live X/Y coordinates — a design-tool aesthetic.', l:'Medium', s:'.cli-cross', p:'full', tags:['crosshair','coordinates','tool'],

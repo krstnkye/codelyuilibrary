@@ -68,7 +68,8 @@ h:`<button type="button" class="cl-copy-url"><span class="icon">🔗</span><span
 css:`.cl-copy-url{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:#1e2024;border:1px solid #333;border-radius:8px;color:#ccc;font:500 13px Inter,sans-serif;cursor:pointer;transition:all .15s}
 .cl-copy-url:hover{border-color:#B9F36B;color:#B9F36B}
 .cl-copy-url .icon{font-size:16px}
-.cl-copy-url.copied{border-color:#22c55e;color:#22c55e}`,
+.cl-copy-url.copied{border-color:#22c55e;color:#22c55e}
+@media (prefers-reduced-motion:reduce){.cl-copy-url,.cl-copy-url *,.cl-copy-url::before,.cl-copy-url::after,.cl-copy-url *::before,.cl-copy-url *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var b=document.querySelector('.cl-copy-url');if(!b)return;b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(location.href);b.classList.add('copied');b.querySelector('.label').textContent='Copied!';setTimeout(function(){b.classList.remove('copied');b.querySelector('.label').textContent='Copy link'},1500)}})();`});
 
 R({c:'buttons',n:'Scroll to Top',d:'Floating button that scrolls the page back to the top.',l:'Easy',s:'.cl-scroll-top',

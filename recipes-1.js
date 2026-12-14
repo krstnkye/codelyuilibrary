@@ -192,8 +192,9 @@ R({c:'text',n:'Rotating Words',d:'Cycles through a list of words inside your hea
 h:`<h2 class="cl-rotate-h">Built for <span class="cl-rotate" data-words="coaches,creators,agencies,course sellers">coaches</span></h2>`,
 css:`.cl-rotate-h{font:800 32px/1.2 system-ui,sans-serif;color:#fff;margin:0}
 .cl-rotate{color:#B9F36B;display:inline-block;transition:opacity .3s,transform .3s}
-.cl-rotate.is-out{opacity:0;transform:translateY(-10px)}`,
-js:`document.querySelectorAll('.cl-rotate').forEach(function(el){var w=(el.getAttribute('data-words')||'').split(','),i=0;setInterval(function(){el.classList.add('is-out');setTimeout(function(){i=(i+1)%w.length;el.textContent=w[i];el.classList.remove('is-out')},300)},2200)});`});
+.cl-rotate.is-out{opacity:0;transform:translateY(-10px)}
+@media (prefers-reduced-motion:reduce){.cl-rotate,.cl-rotate *,.cl-rotate::before,.cl-rotate::after,.cl-rotate *::before,.cl-rotate *::after,.cl-rotate-h,.cl-rotate-h *,.cl-rotate-h::before,.cl-rotate-h::after,.cl-rotate-h *::before,.cl-rotate-h *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`document.querySelectorAll('.cl-rotate').forEach(function(el){var w=(el.getAttribute('data-words')||'').split(','),i=0;if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;setInterval(function(){el.classList.add('is-out');setTimeout(function(){i=(i+1)%w.length;el.textContent=w[i];el.classList.remove('is-out')},300)},2200)});`});
 
 R({c:'text',n:'Glitch Text',d:'A short techy glitch flicker on a headline.',l:'Medium',s:'.cl-glitch',
 h:`<h2 class="cl-glitch" data-text="SYSTEM UPGRADE">SYSTEM UPGRADE</h2>`,
@@ -237,8 +238,9 @@ css:`.cl-stroke{font:900 56px/1 system-ui,sans-serif;color:transparent;-webkit-t
 R({c:'text',n:'Number Count-Up',d:'Animates a number counting up from zero. Great for stats.',l:'Medium',s:'.cl-count',
 h:`<div class="cl-countwrap"><span class="cl-count" data-to="12500">0</span>+<small>happy students</small></div>`,
 css:`.cl-countwrap{font:800 48px/1 system-ui,sans-serif;color:#B9F36B;text-align:center}
-.cl-countwrap small{display:block;font-size:15px;font-weight:500;color:#cbd5e1;margin-top:8px}`,
-js:`document.querySelectorAll('.cl-count').forEach(function(el){var to=+el.getAttribute('data-to')||0,start=null;function f(t){if(!start)start=t;var p=Math.min((t-start)/1800,1);el.textContent=Math.floor(to*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)});`});
+.cl-countwrap small{display:block;font-size:15px;font-weight:500;color:#cbd5e1;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.cl-count,.cl-count *,.cl-count::before,.cl-count::after,.cl-count *::before,.cl-count *::after,.cl-countwrap,.cl-countwrap *,.cl-countwrap::before,.cl-countwrap::after,.cl-countwrap *::before,.cl-countwrap *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`document.querySelectorAll('.cl-count').forEach(function(el){var to=+el.getAttribute('data-to')||0,start=null;if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){el.textContent=to.toLocaleString();return}function f(t){if(!start)start=t;var p=Math.min((t-start)/1800,1);el.textContent=Math.floor(to*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)});`});
 
 R({c:'text',n:'Shimmer Text',d:'A light sheen moves across the headline.',l:'Easy',s:'.cl-shimmer',
 h:`<h2 class="cl-shimmer">Limited Time Bonus</h2>`,
@@ -269,7 +271,8 @@ css:CL_SPACER_CSS+`
 .cl-slidein{max-width:420px;margin:16px auto;padding:22px;border-radius:14px;background:#141b28;color:#fff;font-family:system-ui;opacity:0;transition:all .8s ease}
 .cl-left{transform:translateX(-60px)}.cl-right{transform:translateX(60px)}
 .cl-slidein.is-visible{opacity:1;transform:none}
-@media(max-width:480px){.cl-left,.cl-right{transform:translateY(24px)}.cl-slidein{max-width:100%;box-sizing:border-box}}`,
+@media(max-width:480px){.cl-left,.cl-right{transform:translateY(24px)}.cl-slidein{max-width:100%;box-sizing:border-box}}
+@media (prefers-reduced-motion:reduce){.cl-slidein,.cl-slidein *,.cl-slidein::before,.cl-slidein::after,.cl-slidein *::before,.cl-slidein *::after,.cl-hint,.cl-hint *,.cl-hint::before,.cl-hint::after,.cl-hint *::before,.cl-hint *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.2});document.querySelectorAll('.cl-slidein').forEach(function(el){io.observe(el)});`});
 
 R({c:'scroll',n:'Staggered List Reveal',d:'Child items appear one after another as the group scrolls in.',l:'Medium',s:'.cl-stagger',p:'full',
@@ -277,7 +280,8 @@ h:CL_SPACER+`<ul class="cl-stagger"><li>&check; Lifetime access</li><li>&check; 
 css:CL_SPACER_CSS+`
 .cl-stagger{list-style:none;max-width:360px;margin:0 auto 60px;padding:0;font:600 17px system-ui;color:#fff}
 .cl-stagger li{padding:14px 18px;margin:8px 0;background:#141b28;border-radius:10px;opacity:0;transform:translateY(16px);transition:all .5s ease}
-.cl-stagger.is-visible li{opacity:1;transform:none}`,
+.cl-stagger.is-visible li{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.cl-stagger,.cl-stagger *,.cl-stagger::before,.cl-stagger::after,.cl-stagger *::before,.cl-stagger *::after,.cl-hint,.cl-hint *,.cl-hint::before,.cl-hint::after,.cl-hint *::before,.cl-hint *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){[].forEach.call(e.target.children,function(li,i){li.style.transitionDelay=(i*0.12)+'s'});e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.2});document.querySelectorAll('.cl-stagger').forEach(function(el){io.observe(el)});`});
 
 R({c:'scroll',n:'Reading Progress Bar',d:'A thin bar at the top of the page fills as the visitor scrolls.',l:'Easy',s:'.cl-progress',p:'full',
@@ -289,7 +293,8 @@ R({c:'scroll',n:'Zoom In on Scroll',d:'Element scales up from 85% as it enters v
 h:CL_SPACER+`<div class="cl-zoomin">Big reveal</div><div style="height:40px"></div>`,
 css:CL_SPACER_CSS+`
 .cl-zoomin{max-width:420px;margin:0 auto;padding:40px;text-align:center;border-radius:18px;background:#B9F36B;color:#151719;font:800 28px system-ui;opacity:0;transform:scale(.85);transition:all .8s cubic-bezier(.2,.8,.2,1)}
-.cl-zoomin.is-visible{opacity:1;transform:none}`,
+.cl-zoomin.is-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.cl-zoomin,.cl-zoomin *,.cl-zoomin::before,.cl-zoomin::after,.cl-zoomin *::before,.cl-zoomin *::after,.cl-hint,.cl-hint *,.cl-hint::before,.cl-hint::after,.cl-hint *::before,.cl-hint *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.3});document.querySelectorAll('.cl-zoomin').forEach(function(el){io.observe(el)});`});
 
 R({c:'scroll',n:'Back to Top Button',d:'Floating button appears after scrolling and smoothly returns to the top.',l:'Easy',s:'.cl-totop',p:'full',
@@ -317,8 +322,9 @@ R({c:'scroll',n:'Count-Up When Visible',d:'Stats count up only when they scroll 
 h:CL_SPACER+`<div class="cl-stats"><div><b class="cl-statcount" data-to="250">0</b><span>Templates</span></div><div><b class="cl-statcount" data-to="9800">0</b><span>Members</span></div><div><b class="cl-statcount" data-to="98">0</b><span>% satisfied</span></div></div>`,
 css:CL_SPACER_CSS+`
 .cl-stats{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;font-family:system-ui;text-align:center;margin-bottom:60px}
-.cl-stats b{display:block;font-size:40px;color:#B9F36B}.cl-stats span{color:#cbd5e1;font-size:14px}`,
-js:`function run(el){var to=+el.getAttribute('data-to'),s=null;function f(t){if(!s)s=t;var p=Math.min((t-s)/1500,1);el.textContent=Math.round(to*p).toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target)}})},{threshold:.5});document.querySelectorAll('.cl-statcount').forEach(function(el){io.observe(el)});`});
+.cl-stats b{display:block;font-size:40px;color:#B9F36B}.cl-stats span{color:#cbd5e1;font-size:14px}
+@media (prefers-reduced-motion:reduce){.cl-statcount,.cl-statcount *,.cl-statcount::before,.cl-statcount::after,.cl-statcount *::before,.cl-statcount *::after,.cl-hint,.cl-hint *,.cl-hint::before,.cl-hint::after,.cl-hint *::before,.cl-hint *::after,.cl-stats,.cl-stats *,.cl-stats::before,.cl-stats::after,.cl-stats *::before,.cl-stats *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`function run(el){var to=+el.getAttribute('data-to'),s=null;if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){el.textContent=to.toLocaleString();return}function f(t){if(!s)s=t;var p=Math.min((t-s)/1500,1);el.textContent=Math.round(to*p).toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target)}})},{threshold:.5});document.querySelectorAll('.cl-statcount').forEach(function(el){io.observe(el)});`});
 
 /* ============ ROWS / SECTIONS ============ */
 R({c:'rows',n:'Wave Bottom Section',d:'Section with a smooth SVG wave along the bottom edge.',l:'Easy',s:'.cl-wave',p:'full',

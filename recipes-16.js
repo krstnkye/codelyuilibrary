@@ -542,7 +542,8 @@ css:`.clg-soon{display:grid;justify-items:center;align-content:center;gap:16px;m
 .clg-soon .st{margin:0;color:#B9F36B;min-height:1em}
 .clg-soon nav{display:flex;gap:10px}.clg-soon nav a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #343A3F;color:#F5F5F0;text-decoration:none}.clg-soon nav a:hover{border-color:#B9F36B}
 .clg-soon :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
-@media (max-width:480px){.clg-soon form{flex-direction:column}.clg-soon button{padding:13px}.clg-soon .cd li{min-width:60px}}`,
+@media (max-width:480px){.clg-soon form{flex-direction:column}.clg-soon button{padding:13px}.clg-soon .cd li{min-width:60px}}
+@media (prefers-reduced-motion:reduce){.clg-soon,.clg-soon *,.clg-soon::before,.clg-soon::after,.clg-soon *::before,.clg-soon *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var w=document.querySelector('[data-soon]');if(!w)return;var end=Date.now()+(+w.dataset.days||14)*864e5,b=w.querySelectorAll('.cd b');
 function p(n){return ('0'+n).slice(-2);}
@@ -1007,7 +1008,8 @@ css:`.clg-long{position:relative;display:grid;grid-template-columns:200px minmax
 .clg-long h1{margin:30px 0 6px;font:700 clamp(30px,4.5vw,42px)/1.15 "Space Grotesk",sans-serif}.clg-long .meta{margin:0 0 20px;color:#92999F;font-size:14px}
 .clg-long h2{margin:36px 0 8px;font:700 24px "Space Grotesk",sans-serif;scroll-margin-top:20px}.clg-long p{margin:0 0 16px;color:#D4D8DB}
 .clg-long a:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
-@media (max-width:760px){.clg-long{grid-template-columns:1fr}.clg-long aside{display:none}}`,
+@media (max-width:760px){.clg-long{grid-template-columns:1fr}.clg-long aside{display:none}}
+@media (prefers-reduced-motion:reduce){.clg-long,.clg-long *,.clg-long::before,.clg-long::after,.clg-long *::before,.clg-long *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var w=document.querySelector('[data-long]');if(!w)return;var bar=w.querySelector('.prog i'),links=w.querySelectorAll('aside a'),hs=w.querySelectorAll('article h2');
 function upd(){var max=w.scrollHeight-w.clientHeight;bar.style.width=(max>0?w.scrollTop/max*100:0)+'%';var cur=hs[0];hs.forEach(function(h){if(h.offsetTop-w.scrollTop<120)cur=h;});

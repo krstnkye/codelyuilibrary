@@ -275,7 +275,8 @@ css:`.clh-miles{display:grid;grid-template-columns:repeat(4,1fr);max-width:1000p
 .clh-miles div{padding:16px}.clh-miles div+div{border-left:1px solid #343A3F}
 .clh-miles b{display:block;font:700 clamp(32px,5vw,52px)/1 "Space Grotesk",sans-serif;background:linear-gradient(135deg,#B9F36B,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
 .clh-miles span{display:block;margin-top:8px;color:#92999F}
-@media (max-width:680px){.clh-miles{grid-template-columns:1fr 1fr}.clh-miles div:nth-child(3){border-left:0}.clh-miles div:nth-child(n+3){border-top:1px solid #343A3F}}`,
+@media (max-width:680px){.clh-miles{grid-template-columns:1fr 1fr}.clh-miles div:nth-child(3){border-left:0}.clh-miles div:nth-child(n+3){border-top:1px solid #343A3F}}
+@media (prefers-reduced-motion:reduce){.clh-miles,.clh-miles *,.clh-miles::before,.clh-miles::after,.clh-miles *::before,.clh-miles *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var w=document.querySelector('[data-miles]');if(!w)return;var bs=w.querySelectorAll('[data-to]'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function fmt(b,v){return (b.dataset.to>9999?Math.round(v).toLocaleString():Math.round(v))+(v>=+b.dataset.to?(b.dataset.suf||''):'');}
@@ -470,7 +471,8 @@ css:`.clh-faqside{display:grid;grid-template-columns:200px 1fr;gap:32px;max-widt
 .clh-faqside h3{margin:0 0 12px;padding-top:8px;font:700 22px "Space Grotesk",sans-serif;scroll-margin-top:10px}
 .clh-faqside dl{margin:0 0 30px}.clh-faqside dt{margin-top:14px;font-weight:700}.clh-faqside dd{margin:6px 0 0;padding-bottom:14px;border-bottom:1px solid #343A3F;color:#C9CED2;line-height:1.6}
 .clh-faqside a:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
-@media (max-width:680px){.clh-faqside{grid-template-columns:1fr}.clh-faqside nav{display:flex;overflow:auto;background:#151719;z-index:1}}`,
+@media (max-width:680px){.clh-faqside{grid-template-columns:1fr}.clh-faqside nav{display:flex;overflow:auto;background:#151719;z-index:1}}
+@media (prefers-reduced-motion:reduce){.clh-faqside,.clh-faqside *,.clh-faqside::before,.clh-faqside::after,.clh-faqside *::before,.clh-faqside *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var w=document.querySelector('[data-faqside]');if(!w)return;var links=w.querySelectorAll('nav a'),hs=w.querySelectorAll('h3');
 function upd(){var cur=hs[0];hs.forEach(function(h){if(h.offsetTop-w.scrollTop-w.offsetTop<140)cur=h;});links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+cur.id)});}

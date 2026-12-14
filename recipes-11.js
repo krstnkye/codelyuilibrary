@@ -958,7 +958,8 @@ css:`.clb-up{box-sizing:border-box;width:min(460px,100%);font-family:Inter,syste
 .clb-up button{width:30px;height:30px;border:0;border-radius:50%;background:#2B3136;color:#F5F5F0;cursor:pointer;font-size:16px;flex:none}
 .clb-up li.ok button{background:#B9F36B;color:#151719}
 .clb-up button:focus-visible{outline:2px solid #B9F36B;outline-offset:2px}
-.clb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}`,
+.clb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.clb-up,.clb-up *,.clb-up::before,.clb-up::after,.clb-up *::before,.clb-up *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var w=document.querySelector('[data-up]');if(!w)return;
 var st=w.querySelector('[role=status]');

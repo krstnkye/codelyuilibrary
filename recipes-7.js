@@ -15,7 +15,8 @@ css:`.cl-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .cl-chips button{width:22px;height:22px;border-radius:50%;border:0;background:#343A3F;color:#F5F5F0;cursor:pointer;line-height:1}
 .cl-chips button:hover{background:#FF7777}
 .cl-chips .clr{color:#B9F36B;font-size:14px}
-.cl-chips span.out{opacity:0;transform:scale(.8)}`,
+.cl-chips span.out{opacity:0;transform:scale(.8)}
+@media (prefers-reduced-motion:reduce){.cl-chips,.cl-chips *,.cl-chips::before,.cl-chips::after,.cl-chips *::before,.cl-chips *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.cl-chips').forEach(function(w){function rm(s){s.classList.add('out');setTimeout(function(){s.remove()},200)}
 w.querySelectorAll('span button').forEach(function(b){b.onclick=function(){rm(b.parentElement)}});w.querySelector('.clr').onclick=function(e){e.preventDefault();w.querySelectorAll('span').forEach(rm)}});})();`});
 
@@ -282,8 +283,9 @@ R({c:'stats',n:'Animated Number Counter',d:'Numbers count up from zero when scro
 h:`<section class="cl-cnt"><div><b data-to="12500">12500</b><span>Happy customers</span></div><div><b data-to="98" data-suffix="%">98%</b><span>Satisfaction</span></div><div><b data-to="300" data-suffix="+">300+</b><span>Recipes</span></div><div><b data-to="24" data-suffix="/7">24/7</b><span>Support</span></div></section>`,
 css:`.cl-cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;padding:40px 5%;background:#151719;text-align:center}
 .cl-cnt b{display:block;font-size:44px;font-weight:800;color:#B9F36B;font-variant-numeric:tabular-nums}
-.cl-cnt span{color:#92999F}`,
-js:`(function(){var els=document.querySelectorAll('.cl-cnt [data-to]');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,to=+el.dataset.to,suf=el.dataset.suffix||'',t0=performance.now(),d=1600;
+.cl-cnt span{color:#92999F}
+@media (prefers-reduced-motion:reduce){.cl-cnt,.cl-cnt *,.cl-cnt::before,.cl-cnt::after,.cl-cnt *::before,.cl-cnt *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`(function(){var els=document.querySelectorAll('.cl-cnt [data-to]');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,to=+el.dataset.to,suf=el.dataset.suffix||'',t0=performance.now(),d=1600;if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){el.textContent=to.toLocaleString()+suf;return}
 (function f(t){var p=Math.min((t-t0)/d,1),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString()+suf;if(p<1)requestAnimationFrame(f)})(t0)})},{threshold:.4});els.forEach(function(el){io.observe(el)})})();`});
 
 R({c:'stats',n:'KPI Dashboard Cards',d:'Metric cards with up/down change indicators and a mini sparkline.',l:'Medium',s:'.cl-kpi',
@@ -307,7 +309,8 @@ css:`.cl-rings{display:flex;gap:28px}
 .cl-rings .v{stroke:#B9F36B;stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.4s ease}
 .cl-rings figure:nth-child(2) .v{stroke:#A78BFA}
 .cl-rings b{position:absolute;top:44px;left:0;right:0;font-size:28px}
-.cl-rings figcaption{color:#92999F;font-size:14px}`,
+.cl-rings figcaption{color:#92999F;font-size:14px}
+@media (prefers-reduced-motion:reduce){.cl-rings,.cl-rings *,.cl-rings::before,.cl-rings::after,.cl-rings *::before,.cl-rings *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=+e.target.dataset.p;e.target.querySelector('.v').style.strokeDashoffset=264-264*p/100;io.unobserve(e.target)}})},{threshold:.4});document.querySelectorAll('.cl-rings figure').forEach(function(f){io.observe(f)})})();`});
 
 R({c:'stats',n:'Big Number Stat Strip',d:'Bold full-width strip of stats separated by dividers.',l:'Easy',s:'.cl-bns',p:'full',
