@@ -674,3 +674,32 @@ html[data-motion=reduce] .cx-auth-wave *,html[data-motion=reduced] .cx-auth-wave
 @media (prefers-reduced-motion:reduce){.sb details.sb-more>summary::after{transition:none}}
 html[data-motion=reduce] .sb details.sb-more>summary::after{transition:none}
 
+/* ---------- Claude Design: Code Check & Fix workspace ---------- */
+.tool-scope{max-width:820px;margin:12px 0 4px;color:var(--c-muted);font-size:14px;line-height:1.55}
+.tool-scope a{color:var(--c-primary)}
+.tool-work{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:20px;align-items:start;margin-top:16px}
+.tool-in{min-width:0}
+.tool-ed{margin-top:14px}
+.tool-ed label{display:block;font-size:12.5px;font-weight:600;color:var(--c-muted);margin-bottom:6px}
+.tool-ed textarea.code{display:block;width:100%;min-height:180px;padding:14px;border:1px solid var(--c-border);border-radius:12px;background:#0d0f11;color:#d3dceb}
+.tool-ed textarea.code:focus{border-color:var(--c-primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-primary) 22%,transparent)}
+#dr-code{min-height:380px}
+.tool-out{position:sticky;top:88px;padding:16px;border:1px solid var(--c-border);border-radius:14px;background:var(--c-surface);max-height:calc(100vh - 110px);overflow:auto}
+.tool-out-h{font-size:15px;margin:0 0 12px}
+.tool-out #ck-results>*+*,.tool-out #dr-results>*+*{margin-top:8px}
+.tool-empty{color:var(--c-muted);font-size:13.5px;line-height:1.55;padding:18px;border:1px dashed var(--c-border);border-radius:12px}
+.tool-fixed-h{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.tool-fixed-h label{font-weight:600;font-size:13px}
+@media (max-width:1080px){.tool-work{grid-template-columns:1fr}.tool-out{position:static;max-height:none}}
+.tool-out .res span{color:var(--c-text);font-size:13.5px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.tool-out .res code{white-space:normal}
+
+/* ---------- Claude Design: Code Check & Fix tabs ---------- */
+.cf-tabs{display:flex;gap:4px;margin:12px 0 0;border-bottom:2px solid var(--c-border);padding-bottom:0}
+.cf-tab{background:none;border:none;padding:8px 20px;font-size:14px;font-weight:600;color:var(--c-muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;border-radius:0;transition:color .15s,border-color .15s}
+.cf-tab.on{color:var(--c-primary);border-bottom-color:var(--c-primary)}
+.cf-tab:hover:not(.on){color:var(--c-text)}
+.cf-tab:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.cf-tab{transition:none}}
+html[data-motion=reduce] .cf-tab{transition:none}
+
