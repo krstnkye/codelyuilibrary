@@ -364,7 +364,8 @@ css:`.cl-atl{position:relative;list-style:none;margin:0;padding:30px 5%;backgrou
 .cl-atl li:nth-child(odd)::after{right:-8px}.cl-atl li:nth-child(even)::after{left:-8px}
 .cl-atl div{display:inline-block;text-align:left;padding:16px 18px;border-radius:14px;background:#22272B;border:1px solid #343A3F;max-width:280px}
 .cl-atl time{font-size:12px;color:#B9F36B;font-weight:700}.cl-atl h4{margin:4px 0}.cl-atl p{margin:0;color:#92999F;font-size:14px}
-@media(max-width:640px){.cl-atl::before{left:20px}.cl-atl li,.cl-atl li:nth-child(even){width:auto;margin-left:0;padding-left:44px;text-align:left}.cl-atl li::after,.cl-atl li:nth-child(odd)::after{left:13px;right:auto}}`});
+@media(max-width:640px){.cl-atl::before{left:20px}.cl-atl li,.cl-atl li:nth-child(even){width:auto;margin-left:0;padding-left:44px;text-align:left}.cl-atl li::after,.cl-atl li:nth-child(odd)::after{left:13px;right:auto}}
+.cl-atl li{box-sizing:border-box}`});
 
 R({c:'timeline',n:'Horizontal Stepper',d:'Checkout-style progress stepper: done, current and upcoming steps.',l:'Easy',s:'.cl-hst',
 h:`<ol class="cl-hst"><li class="done"><i>✓</i><span>Cart</span></li><li class="done"><i>✓</i><span>Details</span></li><li class="cur" aria-current="step"><i>3</i><span>Payment</span></li><li><i>4</i><span>Done</span></li></ol>`,

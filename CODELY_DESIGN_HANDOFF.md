@@ -1,4 +1,4 @@
-# Codely design handoff (Claude 2, strict audit batch 1)
+# Codely design handoff (Claude 2, strict audit, 2,200 closure)
 
 - **Branch:** `claude/strict-product-audit`, from `8deae09` (`codex/milestone-3-6b-database-foundation`, which contains unified master `e55e877`).
 - **Not pushed to GitHub:** this environment has no write access to `krstnkye/codelyuilibrary`. The branch is delivered as a git bundle and screenshots in the project files folder `handoff/claude-strict-audit/`. To apply:
@@ -30,6 +30,16 @@
 | `1b92ef1` | Batch 18: 46 components, reaching 1,250 checkpoint |
 | `990bcb3` | Docs: feedback matrix updated for 1,250 checkpoint |
 | `27f5a61` | Fix: graceful portrait fallback when image is missing |
+| `3ff0362`…`d5d9501` | Batches 19–31: 2,200 components built |
+| `21dd929` | Mobile overflow at 390 px fixed for 56 components; fresh-page render audit tool |
+| `ec1c424` | Accessibility pass on all components (254 → 25 serious findings) |
+| `c4a3eb8` | Last accessibility fixes (25 → 4 audit-tool limits); 14 trivial duplicates held back (2,186 validated) |
+| `104fb2a` | Reduced motion for every remaining motion record, including 13 JavaScript animations |
+| `44fb71e` | App now loads recipes-37..53 (members saw 1,089 of 2,186 before); wiring test |
+| `68778a1` | Dashboard continue card and real stats; Playground controls named and grouped |
+| `4e50c88` | Brand Kits: 8 original presets that open the editor prefilled |
+| `c6ed5af` | Accessibility Check workspace and Fix prompt; Mascot Studio states; About philosophy, values, founder story |
+| (this commit) | Two 1–2 px overflow fixes; docs; CODELY_REMAINING_DEFECTS.md |
 
 ## Changed files
 
@@ -75,30 +85,28 @@ Not touched: `server/`, authentication, `core/project*.js`, schemas, persistence
 
 ## Completed requirements (this branch)
 
-- Header search overlap fix
-- Sidebar "My Account" grouping
+- Header search overlap, sidebar My Account grouping, branded Admin Console and Sign Out icons, admin table overflow
+- Code Checker and Doctor merged into Code Check & Fix
 - Nine featured homepage resources
-- Code Checker/Doctor merge into "Code Check & Fix"
-- Six reduced-motion regression fixes
-- 268 CSS-motion reduced-motion scoped fallbacks
-- Component expansion: 809 → 1,250 recipes (57 categories, all validated)
-- About page: mascot showcase, founder portrait, founder letter, mission/vision, core values, ecosystem, timeline, credits, promise
-- Portrait graceful fallback for missing image
-- Design system docs, component standards, factory docs
+- Components: 2,200 built, **2,186 validated** in 57 categories and all loaded by the app. 14 trivial duplicates held back with full source in `factory/batches/held-back-duplicates-2200.json`
+- Render audit on a fresh page per component: 0 JS errors, 0 horizontal overflow at 390 and 1024 px
+- Accessibility: 254 → 4 serious findings, all four are audit-tool limits (see CODELY_REMAINING_DEFECTS.md)
+- Reduced motion: 0 motion records without a fallback; 83/83 verified in Chrome; the 13 JavaScript animations show their final state under reduce
+- Six reduced-motion regression fixes and 268 scoped fallbacks kept
+- Dashboard: continue card, real device-local counts, live library count
+- Playground: controls grouped by role, colours named by job instead of hex
+- Brand Kits: 8 original AA-passing presets with live previews
+- Accessibility Check: preview and results beside a tabbed editor; copyable Fix prompt
+- Mascot Studio: title and state names match the product; each state says where it is used
+- About: brand philosophy with colour meanings, 8 core values with "In practice", 2 more founder-story paragraphs (copy needs founder approval); login mascot, portrait layout and fallback unchanged; portrait gated by `FOUNDER_PORTRAIT_PUBLISHED = false` so no file request is made
 
 ## Outstanding requirements
 
-- **P1: Component expansion** — continue from 1,250 toward 1,500 → 1,800 → 2,000 → 2,200. Ensure customizable (not hardcoded brand colors). Avoid duplicates/trivial variations.
-- **P2: About page branding** — Current content covers: mission, vision, 4 core values, founder identity/background, founder letter, product positioning (ecosystem section), development timeline, credits. Still needed: complete core values expansion (currently 4, may need more), more personal founder story detail, long-term product ecosystem future plans section, explicit brand philosophy section.
-- **P3: Design defects** — Global header overlap (done), branded admin/sign-out icons (open), sidebar consistency (done first pass), dashboard layout (open), playground/brand kit interfaces (open), code check & fix workspace (done), accessibility check layout (open), mascot studio consistency (open), admin console responsive overflow (intermittent), six reduced-motion failures (done, 2 need Agent 03 assertion correction).
-- **P5: Handoff** — Bundle updated. Codex 2 accessibility of `/mnt/project-files/handoff/` unverified.
-- 40 JS-motion records still open
-- 149 held-back recipes from old branch (repairable)
+See `CODELY_REMAINING_DEFECTS.md` for the full honest list. In short: font catalogue (Agent 02), legacy lab page headers, per-recipe copy/export round trip, founder approval of the new About copy and the portrait, 25 near-duplicate variant pairs kept on purpose, 149 repairable recipes from the old branch.
 
 ## Continue from here
 
-1. **P1**: Component expansion from 1,250 → 1,500 (next checkpoint). Target underrepresented categories, ensure customization support.
-2. **P2**: Expand About page — add brand philosophy section, expand core values, add more personal founder story.
-3. **P3**: Close design defects — branded admin/sign-out icons, dashboard, playground, brand kit, accessibility check, mascot studio.
-4. Agent 03: accept or correct the motion assertion; run gates on the bundle head.
-5. Agent 01/02: integrate the branch into the recovery line after Agent 02's sync work.
+1. Codex 1 or 2: fetch `CODELY_CLAUDE02_HANDOFF_2200.zip`, verify SHA256SUMS, fetch the full bundle, run the gates, integrate onto the recovery line after Agent 02's sync work.
+2. Agent 02: shared font catalogue for Brand Kit and Playground; founder item 6.
+3. Agent 03: run the QA gates on the new HEAD; the motion assertion note from batch 1 still applies.
+4. Claude 2: move the legacy lab views (Mascot Studio, Explore, Finder, Showcase) to the cx-page header; per-recipe copy/export round trip.

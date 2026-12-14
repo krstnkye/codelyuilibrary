@@ -115,6 +115,36 @@ Themes: dark (default), midnight, light; each remaps the semantic tokens only.
 - Member view: account details, subscription status.
 - Admin view: member management, search, pagination, role badges.
 
+### Stat tiles (dashboard)
+- Icon chip 36 px (18 px icon) on a 12 % tint of the primary colour, number in the heading font at 22 px, label in muted 13 px.
+- Tiles sit in an auto-fit grid (min 150 px). Every number is a real count with a scope label above the row ("On this device").
+- Never draw an icon at more than 24 px inside a tile.
+
+### Continue card
+- One card at the top of a workspace page: eyebrow ("Continue" or "Start here"), h2, one line of context, one primary and one secondary action.
+- When there is nothing to continue, it offers the first step instead of an empty card.
+
+### Grouped controls
+- Visual controls are grouped in fieldsets with a mono uppercase legend: Colours, Typography, Layout, Spacing, Shape, Motion.
+- Colour controls are named by their job (Surface, Text, Border, Glow, Icon colour). Brand colours use their names (Violet accent). Never show a raw hex value as a label.
+
+### Presets
+- Preset cards show a live mini preview (surface, heading, two text lines, a button in the primary colour), swatches and the font pairing.
+- Choosing a preset opens the editor prefilled; nothing is saved until the user presses Save. Every preset must pass AA for text, muted text and button labels.
+
+### Tool workspaces (Accessibility Check, Code Check & Fix)
+- Input and output side by side at 1100 px and wider; the output column is at least half the width.
+- Code languages are tabs (role=tab, arrow keys move between them) over one tall editor, not three stacked textareas.
+- Results end with a copyable prompt that a user can paste into an AI assistant.
+
+### Brand colours and what they mean
+- Lime #B9F36B: momentum, the next action. Violet #A78BFA: imagination, AI and creative tools. Charcoal #151719: focus, the calm surface. Off-white #F5F5F0: readable text.
+- Text on lime or violet is charcoal, never white (white on violet is 2.7:1).
+
+### Component responsiveness and motion (library recipes)
+- Every recipe must fit a 390 px viewport without horizontal scrolling; fixes are scoped `@media(max-width:480px)` rules on the recipe's own classes.
+- Every recipe with motion has a selector-scoped `prefers-reduced-motion` fallback. JavaScript animation (auto-advancing slides, count-ups, canvases, cursor easing) checks `matchMedia('(prefers-reduced-motion: reduce)')` and shows the final state instead.
+
 ## Responsive layout
 
 | Breakpoint | Layout changes |
