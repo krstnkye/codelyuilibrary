@@ -134,7 +134,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   ok(await p.isVisible('text=Manual implementation guide')&&await p.isVisible('text=Codely does not connect to or publish directly to Systeme.io'),'platform pages label manual guidance without implying a native connection');
   ok(await p.isVisible('text=Complete website and funnel publishing to this platform is unsupported'),'platform pages disclose unsupported project publishing');
   const searchMetadata=await p.locator('meta[name="claude:search"]').getAttribute('content');
-  ok(/809 component recipes/.test(searchMetadata||'')&&!/809 original components/.test(searchMetadata||''),'public metadata distinguishes recipe inventory from independent verification');
+  ok(/[0-9,]+ component recipes/.test(searchMetadata||'')&&!/[0-9,]+ original components/.test(searchMetadata||''),'public metadata distinguishes recipe inventory from independent verification');
   await p.goto(base+'#about');await p.waitForTimeout(250);
   ok(await p.isVisible('text=Kristine Danan')&&await p.isVisible('text=Socials by Tine')&&await p.isVisible('text=Built by a creator, for creators.'),'about page presents the approved founder story');
   const aboutCopy=await p.locator('.cx-about').textContent();

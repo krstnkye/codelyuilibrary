@@ -21,6 +21,17 @@
   function decl(block, prop) { var m = block.match(new RegExp('(?:^|[;\\s])' + prop + '\\s*:\\s*([^;]+)')); return m ? m[1].trim() : null; }
   function px(v) { var m = v && v.match(/^(-?\d+(?:\.\d+)?)px$/); return m ? +m[1] : null; }
 
+  /* Name a colour by the job it does (founder feedback: no raw hex labels). */
+  var BRAND_NAMES = { '#A78BFA': 'Violet accent', '#F5F5F0': 'Light text', '#FFFFFF': 'White', '#000000': 'Black' };
+  function colourRole(css, hex) {
+    var re = new RegExp('([a-z-]+)\\s*:[^;{}]*' + hex.replace('#', '\\#'), 'i'), m = css.match(re), p = m ? m[1].toLowerCase() : '';
+    var role = /^(background|background-color|background-image)$/.test(p) ? 'Surface' : p === 'color' ? 'Text' : /^border/.test(p) || p === 'outline' ? 'Border' : /shadow/.test(p) ? 'Glow' : /fill|stroke/.test(p) ? 'Icon' : '';
+    var named = BRAND_NAMES[hex.toUpperCase()];
+    if (named && role && named.toLowerCase().indexOf(role.toLowerCase()) < 0) return named + ' (' + role.toLowerCase() + ')';
+    if (named) return named;
+    return (role || 'Extra') + ' colour';
+  }
+
   function analyze(code, selector) {
     var css = code.css || '', all = (code.html || '') + css + (code.js || ''), ctrls = [];
     if (ACCENT.test(all)) ctrls.push({ key: 'accent', label: 'Accent colour', type: 'color', value: '#B9F36B', group: 'Colours' });
@@ -30,7 +41,7 @@
       var u = h.toUpperCase();
       if (seen[u] || /^#(B9F36B|A3FF12|151719|0B0F17)$/.test(u) || n >= 4) return;
       seen[u] = 1; n++;
-      ctrls.push({ key: 'color:' + u, label: 'Colour ' + u, type: 'color', value: u, group: 'Colours' });
+      ctrls.push({ key: 'color:' + u, label: colourRole(css, h), type: 'color', value: u, group: 'Colours', hex: u });
     });
     var block = rulesFor(css, selector), v;
     if (block) {

@@ -299,7 +299,7 @@
     auth.ready().then(function (u) {
       if (!u) { location.hash = '#login?next=account'; return; }
       var since = u.createdAt ? new Date(u.createdAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) : '';
-      root.innerHTML = '<div class="cx-page cx-narrow"><div class="cx-head"><div><span class="cx-eyebrow">Account</span><h1>Your account</h1><p>Signed in as ' + esc(u.email) + '.</p></div><div class="cx-row">' + (u.role === 'admin' ? '<a class="btn sm vio" href="#admin">' + SVG_SHIELD + 'Admin console</a>' : '') + '<button type="button" class="btn sm" data-out>Sign out</button></div></div>' +
+      root.innerHTML = '<div class="cx-page cx-narrow"><div class="cx-head"><div><span class="cx-eyebrow">Account</span><h1>Your account</h1><p>Signed in as ' + esc(u.email) + '.</p></div><div class="cx-row">' + (u.role === 'admin' ? '<a class="btn sm vio" href="#admin">' + SVG_SHIELD + 'Admin console</a>' : '') + '<button type="button" class="btn sm" data-out>' + icon('signout') + 'Sign out</button></div></div>' +
         '<div class="cx-grid" style="--min:280px">' +
         '<section class="cx-card cx-stack cx-profile" aria-labelledby="ac-h1"><h2 id="ac-h1" style="font-size:18px">Profile</h2>' +
         '<div class="cx-profile-photo">' + avatar(u, 'lg') + '<div><input id="ac-photo" type="file" accept="image/jpeg,image/png,image/webp" hidden><button type="button" class="btn sm" data-photo>' + icon('upload') + (u.avatar ? 'Change photo' : 'Add photo') + '</button><small class="cx-auth-hint">JPG, PNG or WebP. Codely crops and resizes it before saving.</small><small class="cx-auth-err" data-photo-error role="alert"></small></div></div>' +
@@ -361,7 +361,7 @@
     root.innerHTML = '<div class="cx-page"><p class="cx-muted">Checking access…</p></div>';
     auth.ready().then(function (u) {
       if (!u || u.role !== 'admin') { location.hash = '#admin/login'; return; }
-      root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><h1>Admin console</h1><p>Signed in as ' + esc(u.email) + '. Admin sessions end after 30 minutes without activity.</p></div><div class="cx-row"><button type="button" class="btn sm" data-reload>' + icon('refresh') + 'Refresh</button><button type="button" class="btn sm" data-out>Sign out</button></div></div>' +
+      root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><h1>' + icon('shield') + ' Admin console</h1><p>Signed in as ' + esc(u.email) + '. Admin sessions end after 30 minutes without activity.</p></div><div class="cx-row"><button type="button" class="btn sm" data-reload>' + icon('refresh') + 'Refresh</button><button type="button" class="btn sm" data-out>' + icon('signout') + 'Sign out</button></div></div>' +
         '<section class="cx-card cx-admin-create" aria-labelledby="ad-create-h"><div><h2 id="ad-create-h" style="font-size:18px">Create paid member</h2><p class="cx-muted">For a customer whose payment you already confirmed. Codely creates a temporary password for you to send privately.</p></div><form data-create-form novalidate><p class="cx-auth-banner err" data-banner role="alert" hidden></p>' +
         field('ad-name', 'Full name', 'text', { autocomplete: 'off', required: 'required', maxlength: '80' }) + field('ad-email', 'Subscription email', 'email', { autocomplete: 'off', required: 'required', maxlength: '254', inputmode: 'email', spellcheck: 'false', autocapitalize: 'off' }) + monthSelect('ad-months', 'Access period', 'Choose from 1 to 12 months. You can extend it later.') + '<button type="submit" class="btn pri">Create member account</button></form></section>' +
         '<section class="cx-card cx-auth-req" aria-labelledby="ad-hp"><div class="cx-row" style="justify-content:space-between"><h2 id="ad-hp" style="font-size:18px">Access requests</h2><span class="cx-badge vio" data-ptotal></span></div><p class="cx-muted" style="margin:4px 0 0;font-size:13px">Check each payment first, then set the paid access period. Approval creates a temporary password for you to send to the member.</p><div class="cx-auth-tablewrap"><table class="cx-auth-table"><thead><tr><th scope="col">Name</th><th scope="col">Subscription email</th><th scope="col">Requested</th><th scope="col">Payment</th><th scope="col">Access period</th><th scope="col"><span class="cx-sr">Actions</span></th></tr></thead><tbody data-pending><tr><td colspan="6" class="cx-muted">Loading…</td></tr></tbody></table></div></section>' +
@@ -499,13 +499,13 @@
       var u = auth.user;
       if (!u) { b.setAttribute('href', '#login'); b.removeAttribute('aria-haspopup'); b.innerHTML = SVG_LOCK + '<span>Sign in</span>'; b.onclick = null; return; }
       b.setAttribute('href', '#account'); b.setAttribute('aria-haspopup', 'menu');
-      b.innerHTML = avatar(u) + '<span class="cx-acct-name">' + esc(u.name || u.email.split('@')[0]) + '</span>';
+      var full = u.name || u.email.split('@')[0]; b.innerHTML = avatar(u) + '<span class="cx-acct-name">' + esc(String(full).split(' ')[0]) + '</span>'; b.title = full;
       b.setAttribute('aria-label', 'Account menu for ' + u.email);
       b.onclick = function (e) {
         e.preventDefault();
         var items = [{ label: 'Your account', icon: 'user', fn: function () { location.hash = '#account'; } }];
-        if (u.role === 'admin') items.push({ label: 'Admin console', icon: 'gear', fn: function () { location.hash = '#admin'; } });
-        items.push({ label: 'Sign out', icon: 'close', fn: auth.signOut });
+        if (u.role === 'admin') items.push({ label: 'Admin console', icon: 'shield', fn: function () { location.hash = '#admin'; } });
+        items.push({ label: 'Sign out', icon: 'signout', fn: auth.signOut });
         CX.menu(b, items);
       };
     }

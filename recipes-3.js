@@ -25,7 +25,8 @@ h:`<div class="cl-stock" data-total="100" data-left="23"><p><b>23</b> of 100 spo
 css:`.cl-stock{width:340px;max-width:100%;font:600 15px system-ui;color:#e2e8f0}
 .cl-stock p{margin:0 0 8px}.cl-stock b{color:#f87171}
 .cl-stock i{display:block;height:12px;border-radius:999px;background:#232c3d;overflow:hidden}
-.cl-stock span{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#f87171 0 10px,#ef4444 10px 20px);border-radius:inherit;transition:width 1.2s ease}`,
+.cl-stock span{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#f87171 0 10px,#ef4444 10px 20px);border-radius:inherit;transition:width 1.2s ease}
+@media (prefers-reduced-motion:reduce){.cl-stock,.cl-stock *,.cl-stock::before,.cl-stock::after,.cl-stock *::before,.cl-stock *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`document.querySelectorAll('.cl-stock').forEach(function(w){var t=+w.getAttribute('data-total'),l=+w.getAttribute('data-left');setTimeout(function(){w.querySelector('span').style.width=((t-l)/t*100)+'%'},100)});`});
 
 R({c:'progress',n:'Circular Percentage',d:'SVG circle that animates to a percentage.',l:'Medium',s:'.cl-circle',
@@ -34,15 +35,17 @@ css:`.cl-circle{position:relative;width:130px;height:130px;font-family:system-ui
 .cl-circle svg{width:100%;height:100%;transform:rotate(-90deg)}
 .cl-circle circle{fill:none;stroke:#232c3d;stroke-width:9}
 .cl-circle .cl-circle-bar{stroke:#B9F36B;stroke-linecap:round;stroke-dasharray:276.5;stroke-dashoffset:276.5;transition:stroke-dashoffset 1.5s ease}
-.cl-circle b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px}`,
-js:`document.querySelectorAll('.cl-circle').forEach(function(w){var p=+w.getAttribute('data-p'),b=w.querySelector('b');setTimeout(function(){w.querySelector('.cl-circle-bar').style.strokeDashoffset=276.5*(1-p/100)},100);var n=0,iv=setInterval(function(){n++;b.textContent=n+'%';if(n>=p)clearInterval(iv)},1500/p)});`});
+.cl-circle b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px}
+@media (prefers-reduced-motion:reduce){.cl-circle,.cl-circle *,.cl-circle::before,.cl-circle::after,.cl-circle *::before,.cl-circle *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`document.querySelectorAll('.cl-circle').forEach(function(w){var p=+w.getAttribute('data-p'),b=w.querySelector('b');setTimeout(function(){w.querySelector('.cl-circle-bar').style.strokeDashoffset=276.5*(1-p/100)},100);if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){b.textContent=p+'%';return}var n=0,iv=setInterval(function(){n++;b.textContent=n+'%';if(n>=p)clearInterval(iv)},1500/p)});`});
 
 R({c:'progress',n:'Skill Bars on Scroll',d:'Multiple labelled bars that fill when they scroll into view.',l:'Medium',s:'.cl-skills',
 h:`<div class="cl-skills"><div data-p="95"><span>Copywriting</span><i></i></div><div data-p="80"><span>Design</span><i></i></div><div data-p="70"><span>Ads</span><i></i></div></div>`,
 css:`.cl-skills{width:340px;max-width:100%;font:600 14px system-ui;color:#e2e8f0}
 .cl-skills>div{margin-bottom:14px}.cl-skills span{display:block;margin-bottom:6px}
 .cl-skills i{display:block;height:8px;border-radius:8px;background:#232c3d;position:relative;overflow:hidden}
-.cl-skills i::after{content:"";position:absolute;inset:0;width:var(--w,0);background:#B9F36B;border-radius:inherit;transition:width 1.2s ease}`,
+.cl-skills i::after{content:"";position:absolute;inset:0;width:var(--w,0);background:#B9F36B;border-radius:inherit;transition:width 1.2s ease}
+@media (prefers-reduced-motion:reduce){.cl-skills,.cl-skills *,.cl-skills::before,.cl-skills::after,.cl-skills *::before,.cl-skills *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('[data-p]').forEach(function(d){d.querySelector('i').style.setProperty('--w',d.getAttribute('data-p')+'%')});io.unobserve(e.target)}})},{threshold:.3});document.querySelectorAll('.cl-skills').forEach(function(el){io.observe(el)});`});
 
 R({c:'progress',n:'Checkout Progress Breadcrumb',d:'Arrow-shaped checkout steps: Cart, Info, Payment.',l:'Easy',s:'.cl-chevsteps',
@@ -59,7 +62,7 @@ css:`.cl-stripebar{width:360px;max-width:100%;height:26px;border-radius:999px;ba
 @keyframes cl-stb{to{background-position:34px 0}}`});
 
 R({c:'progress',n:'Multi-Step Form',d:'Form split into steps with Next/Back buttons and a progress bar.',l:'Advanced',s:'.cl-msform',
-h:`<form class="cl-msform"><i><span></span></i><fieldset><legend>Step 1: Your name</legend><input placeholder="Full name" required></fieldset><fieldset hidden><legend>Step 2: Your email</legend><input type="email" placeholder="you@email.com" required></fieldset><fieldset hidden><legend>Step 3: Your goal</legend><select><option>Get more leads</option><option>Launch a course</option></select></fieldset><div><button type="button" data-back>Back</button><button type="button" data-next>Next</button></div></form>`,
+h:`<form class="cl-msform"><i><span></span></i><fieldset><legend>Step 1: Your name</legend><input aria-label="Full name" placeholder="Full name" required></fieldset><fieldset hidden><legend>Step 2: Your email</legend><input aria-label="Email address" type="email" placeholder="you@email.com" required></fieldset><fieldset hidden><legend>Step 3: Your goal</legend><select aria-label="Your goal"><option>Get more leads</option><option>Launch a course</option></select></fieldset><div><button type="button" data-back>Back</button><button type="button" data-next>Next</button></div></form>`,
 css:`.cl-msform{width:360px;max-width:100%;padding:24px;border-radius:18px;background:#141b28;border:1px solid #232c3d;font-family:system-ui;color:#fff}
 .cl-msform>i{display:block;height:6px;border-radius:6px;background:#232c3d;margin-bottom:18px}
 .cl-msform>i span{display:block;height:100%;width:33%;background:#B9F36B;border-radius:inherit;transition:width .4s}
@@ -67,7 +70,9 @@ css:`.cl-msform{width:360px;max-width:100%;padding:24px;border-radius:18px;backg
 .cl-msform input,.cl-msform select{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid #2a3446;background:#151719;color:#fff;font-size:16px}
 .cl-msform>div{display:flex;justify-content:space-between;margin-top:16px}
 .cl-msform button{padding:11px 20px;border-radius:10px;border:0;font-weight:800;cursor:pointer;background:#B9F36B;color:#151719}
-.cl-msform [data-back]{background:#232c3d;color:#cbd5e1}`,
+.cl-msform [data-back]{background:#232c3d;color:#cbd5e1}
+@media (prefers-reduced-motion:reduce){.cl-msform,.cl-msform *,.cl-msform::before,.cl-msform::after,.cl-msform *::before,.cl-msform *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.cl-msform{max-width:100%}.cl-msform,.cl-msform *{box-sizing:border-box}}`,
 js:`document.querySelectorAll('.cl-msform').forEach(function(f){var fs=f.querySelectorAll('fieldset'),i=0,bar=f.querySelector('i span'),nx=f.querySelector('[data-next]'),bk=f.querySelector('[data-back]');function show(){fs.forEach(function(x,k){x.hidden=k!==i});bar.style.width=((i+1)/fs.length*100)+'%';bk.style.visibility=i?'visible':'hidden';nx.textContent=i===fs.length-1?'Submit':'Next'}nx.addEventListener('click',function(){var inp=fs[i].querySelector('input');if(inp&&!inp.reportValidity())return;if(i<fs.length-1){i++;show()}else{f.innerHTML='<h3 style="margin:0">\\u2713 Thanks! We will be in touch.</h3>'}});bk.addEventListener('click',function(){if(i>0){i--;show()}});show()});`});
 
 /* ============ SOCIAL PROOF ============ */
@@ -106,8 +111,9 @@ css:`.cl-tslider{width:420px;max-width:100%;overflow:hidden;font-family:system-u
 .cl-tslider cite{display:block;margin-top:12px;color:#B9F36B;font-style:normal;font-weight:700;font-size:14px}
 .cl-tslider-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
 .cl-tslider-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#334155;cursor:pointer}
-.cl-tslider-dots button.is-on{background:#B9F36B;width:22px;border-radius:9px}`,
-js:`document.querySelectorAll('.cl-tslider').forEach(function(w){var tr=w.querySelector('.cl-tslider-track'),n=tr.children.length,i=0,dots=w.querySelector('.cl-tslider-dots');for(var k=0;k<n;k++){var b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));(function(k){b.addEventListener('click',function(){go(k)})})(k);dots.appendChild(b)}function go(k){i=k;tr.style.transform='translateX('+(-100*i)+'%)';[].forEach.call(dots.children,function(d,j){d.classList.toggle('is-on',j===i)})}go(0);setInterval(function(){go((i+1)%n)},5000)});`});
+.cl-tslider-dots button.is-on{background:#B9F36B;width:22px;border-radius:9px}
+@media (prefers-reduced-motion:reduce){.cl-tslider,.cl-tslider *,.cl-tslider::before,.cl-tslider::after,.cl-tslider *::before,.cl-tslider *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`document.querySelectorAll('.cl-tslider').forEach(function(w){var tr=w.querySelector('.cl-tslider-track'),n=tr.children.length,i=0,dots=w.querySelector('.cl-tslider-dots');for(var k=0;k<n;k++){var b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));(function(k){b.addEventListener('click',function(){go(k)})})(k);dots.appendChild(b)}function go(k){i=k;tr.style.transform='translateX('+(-100*i)+'%)';[].forEach.call(dots.children,function(d,j){d.classList.toggle('is-on',j===i)})}go(0);if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(function(){go((i+1)%n)},5000)});`});
 
 R({c:'social',n:'Rating Summary Bars',d:'Average score plus 5-to-1 star distribution bars.',l:'Medium',s:'.cl-ratesum',
 h:`<div class="cl-ratesum"><div class="cl-ratesum-big"><b>4.8</b><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>Your total reviews</small></div><ul><li style="--w:82%">5</li><li style="--w:12%">4</li><li style="--w:4%">3</li><li style="--w:1%">2</li><li style="--w:1%">1</li></ul></div>`,
@@ -115,7 +121,8 @@ css:`.cl-ratesum{display:flex;gap:24px;align-items:center;width:420px;max-width:
 .cl-ratesum-big{text-align:center}.cl-ratesum-big b{font-size:44px}.cl-ratesum-big span{display:block;color:#facc15}.cl-ratesum-big small{color:#94a3b8}
 .cl-ratesum ul{flex:1;list-style:none;margin:0;padding:0}
 .cl-ratesum li{display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;margin:5px 0}
-.cl-ratesum li::after{content:"";flex:1;height:8px;border-radius:8px;background:linear-gradient(90deg,#B9F36B var(--w),#232c3d 0)}`});
+.cl-ratesum li::after{content:"";flex:1;height:8px;border-radius:8px;background:linear-gradient(90deg,#B9F36B var(--w),#232c3d 0)}
+@media(max-width:480px){.cl-ratesum{max-width:100%}.cl-ratesum,.cl-ratesum *{box-sizing:border-box}}`});
 
 R({c:'social',n:'Avatar Stack',d:'Overlapping avatars with a "join" line. Swap in your real member count.',l:'Easy',s:'.cl-avatars',
 h:`<div class="cl-avatars"><div><span>JD</span><span>AM</span><span>KL</span><span>RS</span><span>+</span></div><p>Join <b>your member count</b> creators</p></div>`,
@@ -141,7 +148,8 @@ css:`.cl-featured{text-align:center;font-family:system-ui}
 .cl-featured small{color:#64748b;text-transform:uppercase;letter-spacing:.15em;font-size:11px}
 .cl-featured div{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin-top:12px}
 .cl-featured span{color:#94a3b8;font-weight:800;font-size:18px;filter:grayscale(1);opacity:.7;transition:opacity .2s}
-.cl-featured span:hover{opacity:1;color:#fff}`});
+.cl-featured span:hover{opacity:1;color:#fff}
+@media (prefers-reduced-motion:reduce){.cl-featured,.cl-featured *,.cl-featured::before,.cl-featured::after,.cl-featured *::before,.cl-featured *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ VIDEO ELEMENTS ============ */
 R({c:'video',n:'Pulsing Play Button',d:'Round play button with radiating pulse rings.',l:'Easy',s:'.cl-play',
@@ -159,7 +167,8 @@ css:`.cl-vthumb{position:relative;display:block;width:340px;max-width:100%;aspec
 .cl-vthumb::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);transition:background .3s}
 .cl-vthumb:hover img{transform:scale(1.05)}.cl-vthumb:hover::after{background:rgba(0,0,0,.15)}
 .cl-vthumb-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:64px;height:64px;border-radius:50%;background:#B9F36B;color:#151719;display:grid;place-items:center;font-size:24px;padding-left:4px;box-sizing:border-box}
-.cl-vthumb small{position:absolute;right:10px;bottom:10px;z-index:1;background:rgba(0,0,0,.75);color:#fff;font:600 12px system-ui;padding:3px 7px;border-radius:6px}`});
+.cl-vthumb small{position:absolute;right:10px;bottom:10px;z-index:1;background:rgba(0,0,0,.75);color:#fff;font:600 12px system-ui;padding:3px 7px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.cl-vthumb,.cl-vthumb *,.cl-vthumb::before,.cl-vthumb::after,.cl-vthumb *::before,.cl-vthumb *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'video',n:'Responsive 16:9 Embed',d:'Keeps YouTube / Vimeo / Wistia embeds perfectly 16:9 on every screen.',l:'Easy',s:'.cl-embed',
 h:`<div class="cl-embed"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`,
@@ -182,7 +191,8 @@ h:`<div class="cl-device"><div class="cl-device-screen"><img src="{{IMG}}" alt="
 css:`.cl-device{width:380px;max-width:100%}
 .cl-device-screen{padding:10px;border-radius:16px 16px 0 0;background:#1e293b;border:1px solid #334155;box-shadow:0 0 40px rgba(185,243,107,.2)}
 .cl-device-screen img,.cl-device-screen iframe,.cl-device-screen video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:0;border-radius:6px}
-.cl-device-base{height:14px;margin:0 -18px;border-radius:0 0 14px 14px;background:linear-gradient(#475569,#1e293b)}`});
+.cl-device-base{height:14px;margin:0 -18px;border-radius:0 0 14px 14px;background:linear-gradient(#475569,#1e293b)}
+@media(max-width:480px){.cl-device{max-width:100%}.cl-device,.cl-device *{box-sizing:border-box}.cl-device-base{max-width:100%;min-width:0}}`});
 
 R({c:'video',n:'"Sound On" VSL Banner',d:'Banner above a sales video reminding visitors to unmute.',l:'Easy',s:'.cl-soundon',
 h:`<div class="cl-soundon">&#128266; Make sure your sound is ON &mdash; the video starts in a moment</div>`,
@@ -194,7 +204,8 @@ h:`<ol class="cl-chapters"><li data-t="0"><b>00:00</b> Introduction</li><li data
 css:`.cl-chapters{width:320px;max-width:100%;list-style:none;margin:0;padding:8px;border-radius:14px;background:#141b28;font:15px system-ui;color:#e2e8f0}
 .cl-chapters li{padding:12px;border-radius:10px;cursor:pointer;transition:background .2s}
 .cl-chapters li:hover,.cl-chapters li.is-active{background:#1e293b}
-.cl-chapters b{color:#B9F36B;margin-right:10px;font-variant-numeric:tabular-nums}`,
+.cl-chapters b{color:#B9F36B;margin-right:10px;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.cl-chapters,.cl-chapters *,.cl-chapters::before,.cl-chapters::after,.cl-chapters *::before,.cl-chapters *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`document.querySelectorAll('.cl-chapters li').forEach(function(li){li.addEventListener('click',function(){li.parentNode.querySelectorAll('li').forEach(function(x){x.classList.remove('is-active')});li.classList.add('is-active');var v=document.querySelector('video');if(v){v.currentTime=+li.getAttribute('data-t');v.play()}})});`});
 
 R({c:'video',n:'Delayed CTA Reveal',d:'Hides the buy button until a set time into your VSL (default 30s).',l:'Medium',s:'.cl-delaycta',
@@ -211,7 +222,8 @@ h:`<footer class="cl-foot1"><b>YourBrand</b><nav><a href="#">Privacy</a><a href=
 css:`.cl-foot1{padding:40px 20px;text-align:center;background:#151719;border-top:1px solid #1e293b;font-family:system-ui}
 .cl-foot1 b{color:#B9F36B;font-size:20px}
 .cl-foot1 nav{margin:14px 0}.cl-foot1 a{color:#94a3b8;margin:0 12px;text-decoration:none;font-size:14px}.cl-foot1 a:hover{color:#fff}
-.cl-foot1 small{color:#475569}`});
+.cl-foot1 small{color:#475569}
+/* a11y: contrast and focus */.cl-foot1 > small{color:#7e8896}`});
 
 R({c:'footers',n:'Four-Column Footer',d:'Brand blurb plus three link columns, responsive.',l:'Medium',s:'.cl-foot4',p:'full',
 h:`<footer class="cl-foot4"><div><b>YourBrand</b><p>Helping creators launch faster since 2020.</p></div><div><h4>Product</h4><a href="#">Features</a><a href="#">Pricing</a><a href="#">Templates</a></div><div><h4>Company</h4><a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a></div><div><h4>Support</h4><a href="#">Help center</a><a href="#">Contact</a><a href="#">Status</a></div></footer>`,
@@ -227,7 +239,7 @@ css:`.cl-footlegal{display:flex;justify-content:space-between;flex-wrap:wrap;gap
 .cl-footlegal a{color:#94a3b8;text-decoration:none;margin-left:16px}.cl-footlegal a:hover{color:#B9F36B}`});
 
 R({c:'footers',n:'Newsletter Footer',d:'Footer with an email signup and social links.',l:'Medium',s:'.cl-footnews',p:'full',
-h:`<footer class="cl-footnews"><div><h3>Get weekly funnel tips</h3><p>One email. No fluff.</p></div><form onsubmit="return false"><input type="email" placeholder="you@email.com"><button>Subscribe</button></form></footer>`,
+h:`<footer class="cl-footnews"><div><h3>Get weekly funnel tips</h3><p>One email. No fluff.</p></div><form onsubmit="return false"><input aria-label="Email address" type="email" placeholder="you@email.com"><button>Subscribe</button></form></footer>`,
 css:`.cl-footnews{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding:40px 28px;background:#141b28;font-family:system-ui;color:#fff}
 .cl-footnews h3{margin:0}.cl-footnews p{margin:4px 0 0;color:#94a3b8}
 .cl-footnews form{display:flex;gap:8px;flex:1 1 320px;max-width:420px}
@@ -240,7 +252,8 @@ css:`.cl-social{display:flex;gap:12px}
 .cl-social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#141b28;border:1px solid #232c3d;transition:all .25s}
 .cl-social svg{width:20px;height:20px;fill:#cbd5e1;transition:fill .25s}
 .cl-social a:hover{background:#B9F36B;box-shadow:0 0 18px rgba(185,243,107,.5);transform:translateY(-3px)}
-.cl-social a:hover svg{fill:#151719}`});
+.cl-social a:hover svg{fill:#151719}
+@media (prefers-reduced-motion:reduce){.cl-social,.cl-social *,.cl-social::before,.cl-social::after,.cl-social *::before,.cl-social *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'footers',n:'Income Disclaimer Footer',d:'Small-print disclaimer block common on sales funnels. Edit the wording with your legal advisor.',l:'Easy',s:'.cl-disclaim',p:'full',
 h:`<footer class="cl-disclaim"><p><b>Disclaimer:</b> Results vary and depend on many factors including effort and experience. We make no guarantee of earnings. This site is not part of or endorsed by any social media platform.</p><small>&copy; 2026 YourBrand &middot; <a href="#">Privacy</a> &middot; <a href="#">Terms</a></small></footer>`,
@@ -251,7 +264,8 @@ R({c:'footers',n:'Footer with Back-to-Top',d:'Footer row with a circular back-to
 h:`<div style="height:60vh"></div><footer class="cl-foottop"><small>&copy; 2026 YourBrand</small><button aria-label="Back to top">&uarr;</button></footer>`,
 css:`.cl-foottop{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:#151719;border-top:1px solid #1e293b;font:14px system-ui;color:#64748b}
 .cl-foottop button{width:42px;height:42px;border-radius:50%;border:1px solid #B9F36B;background:none;color:#B9F36B;font-size:18px;cursor:pointer;transition:all .2s}
-.cl-foottop button:hover{background:#B9F36B;color:#151719}`,
+.cl-foottop button:hover{background:#B9F36B;color:#151719}
+@media (prefers-reduced-motion:reduce){.cl-foottop,.cl-foottop *,.cl-foottop::before,.cl-foottop::after,.cl-foottop *::before,.cl-foottop *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`document.querySelectorAll('.cl-foottop button').forEach(function(b){b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})});`});
 
 R({c:'footers',n:'Final CTA Footer Band',d:'Last-chance CTA band that sits right above the footer.',l:'Easy',s:'.cl-footcta',p:'full',
@@ -325,7 +339,8 @@ css:`body{animation:cl-pagein .8s ease both}
 
 R({c:'loading',n:'Top Loading Bar',d:'Slim progress bar at the top that fills as the page loads.',l:'Medium',s:'.cl-toploader',p:'full',
 h:`<div class="cl-toploader"></div><div style="padding:60px;text-align:center;color:#94a3b8;font:15px system-ui">Watch the top edge.</div>`,
-css:`.cl-toploader{position:fixed;top:0;left:0;height:3px;width:0;background:#B9F36B;box-shadow:0 0 10px #B9F36B;z-index:99999;transition:width .4s ease,opacity .4s .3s}`,
+css:`.cl-toploader{position:fixed;top:0;left:0;height:3px;width:0;background:#B9F36B;box-shadow:0 0 10px #B9F36B;z-index:99999;transition:width .4s ease,opacity .4s .3s}
+@media (prefers-reduced-motion:reduce){.cl-toploader,.cl-toploader *,.cl-toploader::before,.cl-toploader::after,.cl-toploader *::before,.cl-toploader *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`var b=document.querySelector('.cl-toploader'),w=10;b.style.width=w+'%';var iv=setInterval(function(){w=Math.min(w+Math.random()*12,90);b.style.width=w+'%'},250);function done(){clearInterval(iv);b.style.width='100%';setTimeout(function(){b.style.opacity=0},400)}if(document.readyState==='complete')setTimeout(done,1200);else window.addEventListener('load',function(){setTimeout(done,600)});`});
 
 R({c:'loading',n:'Pulse Logo Loader',d:'Your logo or initial pulsing with a glow while loading.',l:'Easy',s:'.cl-logoload',

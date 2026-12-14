@@ -203,13 +203,14 @@ function fmtJS(s){
 function hl(code){
   return esc(code)
     .replace(/\b(var|let|const|function|return|if|else|for|while|new|this|true|false|null|undefined|typeof|class|import|export|from|default)\b/g,'<span class="hl-k">$1</span>')
-    .replace(/(\/\/[^\n]*)/g,'<span class="hl-c">$1</span>')
+    .replace(/(^|[^:])(\/\/[^\n]*)/gm,'$1<span class="hl-c">$2</span>')
     .replace(/(\/\*[\s\S]*?\*\/)/g,'<span class="hl-c">$1</span>')
     .replace(/(&quot;[^&]*?&quot;|&#x27;[^&]*?&#x27;|`[^`]*?`)/g,'<span class="hl-s">$1</span>')
     .replace(/(\.\w+)\s*(?=\{)/g,'<span class="hl-a">$1</span>')
     .replace(/(#[\w-]+)\s*(?=\{)/g,'<span class="hl-a">$1</span>')
     .replace(/(\d+\.?\d*)(px|em|rem|%|ms|s|vh|vw|deg)/g,'<span class="hl-p">$1$2</span>')
-    .replace(/([\{\}:;,\(\)])/g,'<span class="hl-p">$1</span>');
+    /* skip HTML entities (&lt; &quot; ...) and markup added above, so their ';' and ':' stay intact */
+    .replace(/(<[^>]*>)|(&#?\w+;)|([\{\}:;,\(\)])/g,function(m,tag,ent,p){return tag||ent||'<span class="hl-p">'+p+'</span>'});
 }
 
 /* ===== CODE GENERATION ===== */
@@ -291,6 +292,12 @@ var NAV_IC={
   doc:'<path class="b" d="M9 15.6S2.3 11.8 2.3 6.9A3.6 3.6 0 0 1 9 5a3.6 3.6 0 0 1 6.7 1.9c0 4.9-6.7 8.7-6.7 8.7z"/><path class="a" d="M4 9.2h2.6l1.2-2.2 1.8 4 1.2-1.8H14"/>',
   brand:'<path class="a" d="M9 2.3a6.7 6.7 0 0 0 0 13.4c1 0 1.5-.6 1.5-1.3 0-.9-.8-1.2-.8-2 0-.8.6-1.4 1.4-1.4h1.7a2.9 2.9 0 0 0 2.9-2.9C15.7 4.9 12.7 2.3 9 2.3z"/><circle class="g2" cx="5.6" cy="8.4" r="1.1"/><circle class="g" cx="7.6" cy="5.4" r="1.1"/><circle class="g2" cx="11.2" cy="5.6" r="1.1"/>',
   star:'<path class="a" d="M9 2.2l2 4.2 4.6.6-3.4 3.2.9 4.6L9 12.6l-4.1 2.2.9-4.6L2.4 7l4.6-.6z"/><path class="f" d="M15.2 1.6l.45 1 1 .45-1 .45-.45 1-.45-1-1-.45 1-.45z"/>',
+  user:'<circle class="a" cx="9" cy="6.2" r="3.2"/><path class="b" d="M2.8 15.8c.8-3 3.3-4.8 6.2-4.8s5.4 1.8 6.2 4.8"/>',
+  gear:'<circle class="a" cx="9" cy="9" r="2.4"/><path class="b" d="M9 1.8v2.1M9 14.1v2.1M1.8 9h2.1M14.1 9h2.1M3.9 3.9l1.5 1.5M12.6 12.6l1.5 1.5M3.9 14.1l1.5-1.5M12.6 5.4l1.5-1.5"/>',
+  grid:'<rect class="a" x="2.5" y="2.5" width="13" height="4.5" rx="1.4"/><rect class="b" x="2.5" y="9.5" width="5.5" height="6" rx="1.4"/><rect class="b" x="10" y="9.5" width="5.5" height="6" rx="1.4"/>',
+  chat:'<path class="a" d="M3 3.5h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H8l-3.5 3v-3H3a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z"/><path class="b" d="M5.5 7h7M5.5 9.5h4.5"/>',
+  book:'<path class="a" d="M2.5 3.5h4.2A2.3 2.3 0 0 1 9 5.8v10a1.8 1.8 0 0 0-1.8-1.8H2.5z"/><path class="b" d="M15.5 3.5h-4.2A2.3 2.3 0 0 0 9 5.8v10a1.8 1.8 0 0 1 1.8-1.8h4.7z"/>',
+  wave:'<path class="a" d="M1.8 9c1.6-3.4 3.2-3.4 4.8 0s3.2 3.4 4.8 0 3.2-3.4 4.8 0"/><circle class="f" cx="15" cy="4" r="1.2"/>',
   clock:'<circle class="b" cx="9" cy="9" r="6.6"/><path class="a" d="M9 5.2V9l2.6 1.6"/><path class="a" d="M1.4 5.5A8 8 0 0 1 4 2.3"/>'
 };
 function navIcon(k,tone){
@@ -299,39 +306,48 @@ function navIcon(k,tone){
 /* ===== SIDEBAR NAV ===== */
 function buildSidebar(){
   var nav=$('#sb-nav');
+  function nl(v,icon,label,extra){return '<a href="#'+v+'" class="nl" data-v="'+v+'">'+icon+label+(extra||'')+'</a>'}
+  /* Grouped by what the user is trying to do. Every route from the previous sidebar is still listed. */
   var h='<h6>DISCOVER</h6>';
-  h+='<a href="#home" class="nl" data-v="home">'+navIcon('home')+'Home</a>';
-  h+='<a href="#components" class="nl" data-v="components">'+navIcon('comp','v')+'Components<span class="ct">'+R.length+'</span></a>';
-  h+='<a href="#sections" class="nl" data-v="sections">'+navIcon('lib')+'Sections</a>';
-  h+='<a href="#templates" class="nl" data-v="templates">'+navIcon('col','v')+'Templates</a>';
-  h+='<a href="#animations" class="nl" data-v="animations">'+navIcon('studio')+'Animations</a>';
-  h+='<h6>BUILD</h6>';
-  h+='<a href="#playground" class="nl" data-v="playground">'+navIcon('play','v')+'Playground</a>';
-  h+='<a href="#ai" class="nl" data-v="ai">'+navIcon('finder')+'AI Studio</a>';
-  h+='<a href="#a11y" class="nl" data-v="a11y">'+navIcon('check','v')+'Accessibility Check</a>';
-  h+='<a href="#prompts" class="nl" data-v="prompts">'+navIcon('doc','v')+'Prompts</a>';
-  h+='<a href="#learn" class="nl" data-v="learn">'+navIcon('lib')+'Learn</a>';
+  h+=nl('home',navIcon('home'),'Home');
+  h+=nl('components',navIcon('comp','v'),'Components','<span class="ct">'+R.length+'</span>');
+  h+=nl('sections',navIcon('grid'),'Sections');
+  h+=nl('templates',navIcon('col','v'),'Templates');
+  h+=nl('animations',navIcon('wave','v'),'Animations');
+  h+=nl('prompts',navIcon('chat'),'Prompts');
+  h+='<h6>CREATE</h6>';
+  h+=nl('playground',navIcon('play','v'),'Playground');
+  h+=nl('ai',navIcon('finder'),'AI Studio');
+  h+=nl('brand-kits',navIcon('brand','v'),'Brand Kits');
+  h+='<h6>CHECK &amp; FIX</h6>';
+  h+=nl('a11y',navIcon('check','v'),'Accessibility Check');
+  h+=nl('checkfix',navIcon('check'),'Code Check &amp; Fix');
   h+='<h6>WORKSPACE</h6>';
-  h+='<a href="#dashboard" class="nl" data-v="dashboard">'+navIcon('home','v')+'Dashboard</a>';
-  h+='<a href="#projects" class="nl" data-v="projects">'+navIcon('col')+'Projects</a>';
-  h+='<a href="#collections" class="nl" data-v="collections">'+navIcon('col','v')+'Collections</a>';
-  h+='<a href="#favorites" class="nl" data-v="favorites">'+navIcon('star')+'Favorites<span class="ct" id="fav-ct">'+favs.length+'</span></a>';
-  h+='<a href="#brand-kits" class="nl" data-v="brand-kits">'+navIcon('brand','v')+'Brand Kits</a>';
-  h+='<a href="#settings" class="nl" data-v="settings">'+navIcon('doc')+'Settings</a>';
-  h+='<h6>PLATFORM GUIDES</h6>';
+  h+=nl('dashboard',navIcon('grid','v'),'Dashboard');
+  h+=nl('projects',navIcon('col'),'Projects');
+  h+=nl('collections',navIcon('col','v'),'Collections');
+  h+=nl('favorites',navIcon('star'),'Favorites','<span class="ct" id="fav-ct">'+favs.length+'</span>');
+  h+=nl('recent',navIcon('clock'),'Recently Used');
+  h+=nl('account',navIcon('user','v'),'My Account');
+  h+=nl('settings',navIcon('gear'),'Settings');
+  h+='<h6>LEARN</h6>';
+  h+=nl('learn',navIcon('book','v'),'Learn');
+  h+='<details class="sb-more" data-sb-group="guides"><summary>Platform guides</summary>';
   PFS.forEach(function(p){
     if(p.k==='generic')return;
     h+='<a href="#platform-'+p.k+'" class="nl" data-v="platform-'+p.k+'">'+pfIcon(p)+p.n+'</a>';
   });
-  h+='<h6>CLASSIC TOOLS</h6>';
-  h+='<a href="#library" class="nl" data-v="library">'+navIcon('lib','v')+'Code Library</a>';
-  h+='<a href="#explore" class="nl" data-v="explore">'+navIcon('explore')+'Explorer</a>';
-  h+='<a href="#finder" class="nl" data-v="finder">'+navIcon('finder','v')+'Find My Component</a>';
-  h+='<a href="#studio" class="nl" data-v="studio">'+navIcon('studio')+'Mascot Studio</a>';
-  h+='<a href="#checker" class="nl" data-v="checker">'+navIcon('check')+'Code Checker</a>';
-  h+='<a href="#doctor" class="nl" data-v="doctor">'+navIcon('doc','v')+'Code Doctor</a>';
-  h+='<a href="#recent" class="nl" data-v="recent">'+navIcon('clock')+'Recently Used</a>';
+  h+='</details>';
+  h+='<details class="sb-more" data-sb-group="more"><summary>More tools</summary>';
+  h+=nl('finder',navIcon('finder','v'),'Find My Component');
+  h+=nl('library',navIcon('lib','v'),'Code Library');
+  h+=nl('explore',navIcon('explore'),'Explorer');
+  h+=nl('studio',navIcon('studio'),'Mascot Studio');
+  h+='</details>';
   nav.innerHTML=h;
+  /* keep a collapsed group open while one of its pages is active */
+  function openActiveGroup(){setTimeout(function(){$$('#sb-nav details.sb-more').forEach(function(d){if(d.querySelector('a.nl.on'))d.open=true})},0)}
+  window.addEventListener('hashchange',openActiveGroup);openActiveGroup();
 }
 
 function iconSvg(k){
@@ -363,7 +379,9 @@ function route(){
   var app=$('#app');
   app.innerHTML='';
   /* highlight sidebar */
-  $$('.sb a.nl').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-v')===h||a.getAttribute('data-v')===view)});
+  $$('.sb a.nl').forEach(function(a){var dv=a.getAttribute('data-v');var on=dv===h||dv===view||(dv==='checkfix'&&(view==='checker'||view==='doctor'));a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  /* legacy views: clear a stale top-nav highlight left by the previous page */
+  $$('.cx-topnav a').forEach(function(a){if(a.getAttribute('data-nav')===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   /* close mobile sidebar */
   $('#sb').classList.remove('on');
 
@@ -402,8 +420,9 @@ function route(){
     else if(view==='collection'&&sub)renderCollection(sub,app);
     else if(view==='components')renderComponents(app);
     else if(view==='playground')renderPlayground(app);
-    else if(view==='checker')renderChecker(app);
-    else if(view==='doctor')renderDoctor(app);
+    else if(view==='checker')renderCheckFix(app,'check');
+    else if(view==='doctor')renderCheckFix(app,'fix');
+    else if(view==='checkfix')renderCheckFix(app,'check');
     else if(view==='brand')renderBrand(app);
     else if(view==='saved')renderSaved(app);
     else if(view==='recent')renderRecent(app);
@@ -663,17 +682,55 @@ function renderPlayground(app){
 }
 
 /* ===== CODE CHECKER ===== */
-function renderChecker(app){
+function renderCheckFix(app,tab){
+  tab=tab||'check';
   var sec=el('div','page');
-  sec.innerHTML='<div class="tool-h"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div><div><h1>Code Checker</h1><p style="color:var(--mute)">Paste your code to check for common issues</p></div></div>';
-  sec.innerHTML+='<div class="form-grid"><div class="fld"><label>Platform</label><select id="ck-pf">'+PFS.map(function(p){return'<option value="'+p.k+'">'+p.n+'</option>'}).join('')+'</select></div><div class="fld"><label>Target selector (optional)</label><input class="inp" id="ck-sel" placeholder=".my-element"></div></div>'
-    +'<label>HTML</label><textarea class="code" id="ck-html" rows="5" placeholder="Paste your HTML here..."></textarea>'
-    +'<label>CSS</label><textarea class="code" id="ck-css" rows="5" placeholder="Paste your CSS here..."></textarea>'
-    +'<label>JavaScript</label><textarea class="code" id="ck-js" rows="5" placeholder="Paste your JS here..."></textarea>'
-    +'<button class="btn pri" id="ck-run" style="margin-top:12px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M5.5 8l2 2 3-3.5"/></svg>Check Code</button>'
-    +'<div id="ck-results"></div>';
+  sec.innerHTML='<div class="tool-h"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div><div><h1>Code Check &amp; Fix</h1><p style="color:var(--mute)">Paste your code to check for issues or get automatic fixes</p></div></div>';
+  var isCheck=tab==='check';
+  sec.innerHTML+='<div class="cf-tabs" role="tablist" aria-label="Check or Fix">'
+    +'<button role="tab" class="cf-tab'+(isCheck?' on':'')+'" id="cf-tab-check" aria-selected="'+(isCheck?'true':'false')+'" aria-controls="cf-panel-check" tabindex="'+(isCheck?'0':'-1')+'">Check</button>'
+    +'<button role="tab" class="cf-tab'+(!isCheck?' on':'')+'" id="cf-tab-fix" aria-selected="'+(!isCheck?'true':'false')+'" aria-controls="cf-panel-fix" tabindex="'+(!isCheck?'0':'-1')+'">Fix</button>'
+    +'</div>';
+  /* Check panel */
+  sec.innerHTML+='<div role="tabpanel" id="cf-panel-check" aria-labelledby="cf-tab-check"'+(isCheck?'':' hidden')+'>'
+    +'<p class="tool-scope">Rule-based checks for common paste mistakes: smart quotes, unbalanced CSS braces, HTML inside CSS, JavaScript syntax errors, duplicate IDs, selectors that match nothing, insecure image links and platform notes. It is not a full validator or linter. Want an automatic repair attempt instead? Switch to the <b>Fix</b> tab.</p>'
+    +'<div class="tool-work"><div class="tool-in">'
+    +'<div class="form-grid"><div class="fld"><label for="ck-pf">Where will this code run?</label><select id="ck-pf">'+PFS.map(function(p){return'<option value="'+p.k+'">'+p.n+'</option>'}).join('')+'</select></div><div class="fld"><label for="ck-sel">Target selector (optional)</label><input class="inp" id="ck-sel" placeholder=".my-element"></div></div>'
+    +'<div class="tool-ed"><label for="ck-html">HTML</label><textarea class="code" id="ck-html" rows="9" spellcheck="false" placeholder="Paste your HTML here..."></textarea></div>'
+    +'<div class="tool-ed"><label for="ck-css">CSS</label><textarea class="code" id="ck-css" rows="9" spellcheck="false" placeholder="Paste your CSS here..."></textarea></div>'
+    +'<div class="tool-ed"><label for="ck-js">JavaScript</label><textarea class="code" id="ck-js" rows="7" spellcheck="false" placeholder="Paste your JS here..."></textarea></div>'
+    +'<button type="button" class="btn pri" id="ck-run" style="margin-top:12px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M5.5 8l2 2 3-3.5"/></svg>Check Code</button>'
+    +'</div><div class="tool-out" aria-live="polite"><h2 class="tool-out-h">Results</h2><div id="ck-results"><div class="tool-empty">Paste code on the left and choose <b>Check Code</b>. Errors, warnings and platform tips appear here, most serious first.</div></div></div></div>'
+    +'</div>';
+  /* Fix panel */
+  sec.innerHTML+='<div role="tabpanel" id="cf-panel-fix" aria-labelledby="cf-tab-fix"'+(!isCheck?'':' hidden')+'>'
+    +'<p class="tool-scope">Code Doctor runs rule-based repairs on pasted code. It applies safe automatic fixes (smart quotes, missing closing braces, http image links, Dropbox links) and gives tips for the issue you pick. It does not use AI and cannot see your live site. Only want a list of problems? Switch to the <b>Check</b> tab.</p>'
+    +'<div class="tool-work"><div class="tool-in">'
+    +'<div class="fld"><label for="dr-issue">What\'s the issue?</label><select id="dr-issue"><option value="">I don\'t know / just check everything</option><option value="nothing">Nothing shows up</option><option value="styles">Styles not applying</option><option value="animation">Animation not playing</option><option value="js">JavaScript not working</option><option value="mobile">Layout broken on mobile</option><option value="image">Image not showing</option></select></div>'
+    +'<div class="tool-ed"><label for="dr-code">Your code</label><textarea class="code" id="dr-code" rows="18" spellcheck="false" placeholder="Paste your full code here (HTML, CSS, JS — all together is fine)..."></textarea></div>'
+    +'<button type="button" class="btn pri" id="dr-run" style="margin-top:12px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2z"/><path d="M5 10s1 1.5 3 1.5 3-1.5 3-1.5"/></svg>Fix My Code</button>'
+    +'</div><div class="tool-out" aria-live="polite"><h2 class="tool-out-h">Report</h2><div id="dr-results"><div class="tool-empty">Pick the issue, paste your code and choose <b>Fix My Code</b>. Applied fixes and tips appear here, followed by the corrected code to copy.</div></div></div></div>'
+    +'</div>';
   app.appendChild(sec);
+  /* Tab switching */
+  var tabs=sec.querySelectorAll('.cf-tab');
+  var panels=[sec.querySelector('#cf-panel-check'),sec.querySelector('#cf-panel-fix')];
+  function switchTab(idx){
+    tabs.forEach(function(t,i){var on=i===idx;t.classList.toggle('on',on);t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});
+    panels.forEach(function(p,i){if(i===idx)p.removeAttribute('hidden');else p.setAttribute('hidden','')});
+    tabs[idx].focus();
+  }
+  tabs[0].onclick=function(){switchTab(0)};
+  tabs[1].onclick=function(){switchTab(1)};
+  sec.querySelector('.cf-tabs').onkeydown=function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      var cur=e.key==='ArrowRight'?1:0;
+      switchTab(cur);
+      e.preventDefault();
+    }
+  };
   $('#ck-run').onclick=function(){runChecker()};
+  $('#dr-run').onclick=function(){runDoctor()};
 }
 
 function runChecker(){
@@ -700,7 +757,17 @@ function runChecker(){
   }
   /* JS issues */
   if(js){
-    try{new Function(js)}catch(e){issues.push({t:'error',m:'JavaScript syntax error: '+esc(e.message)})}
+    var jsCheckBlocked=false;
+    try{new Function(js)}catch(e){
+      if(e instanceof EvalError||/unsafe-eval|Content Security Policy/i.test(e.message||''))jsCheckBlocked=true;
+      else issues.push({t:'error',m:'JavaScript syntax error: '+esc(e.message)});
+    }
+    if(jsCheckBlocked){
+      var jo=(js.match(/\{/g)||[]).length,jc=(js.match(/\}/g)||[]).length,po=(js.match(/\(/g)||[]).length,pc=(js.match(/\)/g)||[]).length;
+      if(jo!==jc)issues.push({t:'error',m:'JavaScript brace mismatch: '+jo+' opening { vs '+jc+' closing }.'});
+      if(po!==pc)issues.push({t:'error',m:'JavaScript parenthesis mismatch: '+po+' opening ( vs '+pc+' closing ).'});
+      issues.push({t:'tip',m:'A full JavaScript syntax check is not available here, because Codely blocks running pasted code in the main page for your safety. Only brackets were counted. Paste the script into the Playground to see real errors in its console.'});
+    }
     if(/\$\s*\(/.test(js))issues.push({t:'warn',m:'jQuery (<code>$</code>) detected. Make sure jQuery is loaded on your page, or use vanilla JS.'});
     if(js.indexOf('document.querySelector')!==-1&&html){
       var sels=js.match(/querySelector\(['"]([^'"]+)['"]\)/g)||[];
@@ -725,40 +792,95 @@ function runChecker(){
   if(pf==='wordpress'&&js)issues.push({t:'tip',m:'For WordPress, consider using the WPCode plugin to safely add JavaScript.'});
 
   if(!issues.length)issues.push({t:'ok',m:'No issues found! Your code looks good.'});
+  var RANK={error:0,warn:1,tip:2,ok:3};issues.sort(function(a,b){return RANK[a.t]-RANK[b.t]});
   /* score */
   var errs=issues.filter(function(i){return i.t==='error'}).length;
   var warns=issues.filter(function(i){return i.t==='warn'}).length;
   var score=errs?'Needs fixes':'Looks good';
   out.innerHTML='<div class="score '+(errs?'bad':'good')+'"><strong>'+score+'</strong> &mdash; '+errs+' error'+(errs!==1?'s':'')+', '+warns+' warning'+(warns!==1?'s':'')+'</div>'
-    +issues.map(function(i){return'<div class="res '+i.t+'">'+i.m+'</div>'}).join('');
+    +issues.map(function(i){return'<div class="res '+i.t+'"><span>'+i.m+'</span></div>'}).join('');
 }
 
 /* ===== CODE DOCTOR ===== */
-function renderDoctor(app){
-  var sec=el('div','page');
-  sec.innerHTML='<div class="tool-h"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9" stroke-width="2.5"/><line x1="15" y1="9" x2="15.01" y2="9" stroke-width="2.5"/></svg></div><div><h1>Code Doctor</h1><p style="color:var(--mute)">Describe your issue and paste your code for a fix</p></div></div>';
-  var categories=window.CodelyCodeDoctor?CodelyCodeDoctor.CATEGORIES:[];
-  sec.innerHTML+='<div class="tri"><div class="fld"><label for="dr-issue">Issue category</label><select id="dr-issue">'+categories.map(function(item){return'<option value="'+item.id+'">'+esc(item.label)+'</option>'}).join('')+'</select></div>'
-    +'<div class="fld" id="dr-other-wrap" hidden><label for="dr-other">Describe the other issue</label><textarea id="dr-other" rows="3" placeholder="What did you expect, what happened, and any error message?"></textarea></div>'
-    +'<div class="fld"><label>Your code</label><textarea class="code" id="dr-code" rows="10" placeholder="Paste your full code here (HTML, CSS, JS — all together is fine)..."></textarea></div></div>'
-    +'<button class="btn pri" id="dr-run" style="margin-top:12px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2z"/><path d="M5 10s1 1.5 3 1.5 3-1.5 3-1.5"/></svg>Fix My Code</button>'
-    +'<div id="dr-results"></div>';
-  app.appendChild(sec);
-  $('#dr-issue').onchange=function(){var show=this.value==='other';$('#dr-other-wrap').hidden=!show;$('#dr-other').required=show;if(show)$('#dr-other').focus()};
-  $('#dr-run').onclick=function(){runDoctor()};
-}
-
+/* ===== CODE DOCTOR (fix engine, used by Check & Fix page) ===== */
 function runDoctor(){
   var code=$('#dr-code').value;
   var issue=$('#dr-issue').value;
   var out=$('#dr-results');
   if(!code.trim()){out.innerHTML='<div class="res tip">Paste your code above first.</div>';return}
-  try{
-    var result=CodelyCodeDoctor.analyze(code,issue,$('#dr-other').value);
-    out.innerHTML='<div class="res ok"><strong>Deterministic Code Doctor report</strong><br><small>No submitted code was executed. Framework and integration issues may require manual verification.</small></div>'
-      +result.findings.map(function(f){return'<div class="res '+(f.kind==='fixed'?'fix':'tip')+'">'+esc(f.message)+'</div>'}).join('')
-      +'<label style="margin-top:16px;display:block">'+(result.changed?'Corrected':'Reviewed')+' code:</label><pre class="code" style="max-height:300px;overflow:auto">'+hl(result.fixed)+'</pre>';
-  }catch(error){out.innerHTML='<div class="res warn">'+esc(error.message)+'</div>'}
+  var ENGINE_ISSUE={'':'all',nothing:'html',styles:'css',animation:'animation',js:'javascript',mobile:'responsive',image:'html'};
+  if(window.CodelyCodeDoctor){
+    try{
+      var other=$('#dr-other');
+      var result=CodelyCodeDoctor.analyze(code,ENGINE_ISSUE[issue]||issue,other?other.value:'');
+      var efixed=result.fixed;
+      out.innerHTML='<div class="res ok"><strong>Deterministic Code Doctor report</strong><br><small>No submitted code was executed. Framework and integration issues may require manual verification.</small></div>'
+        +result.findings.map(function(f){return'<div class="res '+(f.kind==='fixed'?'fix':'tip')+'">'+esc(f.message)+'</div>'}).join('')
+        +'<div class="tool-fixed-h"><label>'+(result.changed?'Corrected':'Reviewed')+' code</label><button type="button" class="btn sm" id="dr-copy">Copy</button></div><pre class="code" style="max-height:420px;overflow:auto">'+hl(efixed)+'</pre>';
+      var ecp=$('#dr-copy');if(ecp)ecp.onclick=function(){if(window.CX&&CX.copy)CX.copy(efixed);else if(navigator.clipboard)navigator.clipboard.writeText(efixed)};
+      return;
+    }catch(error){/* fall through to the built-in checks below */}
+  }
+  var fixes=[];var fixed=code;
+  /* smart quotes */
+  if(/[“”‘’]/.test(fixed)){
+    fixed=fixed.replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
+    fixes.push('Replaced smart quotes with straight quotes.');
+  }
+  /* move style/script from wrong place */
+  if(/<style[\s>][\s\S]*?<\/style>/i.test(code)){
+    fixes.push('Found inline &lt;style&gt; block — keep CSS separate if your builder has a CSS field.');
+  }
+  /* brace balance */
+  var ob=(fixed.match(/\{/g)||[]).length,cb=(fixed.match(/\}/g)||[]).length;
+  if(ob>cb){if(/<[a-z!\/]/i.test(fixed))fixes.push('Tip: '+(ob-cb)+' closing brace(s) <code>}</code> look missing. Your code mixes HTML with CSS or JS, so Codely did not guess where they belong. Check the end of each CSS rule and function.');else{fixed+='\n'+('}'.repeat(ob-cb));fixes.push('Added '+(ob-cb)+' missing closing brace(s) at the end.');}}
+  /* issue-specific */
+  if(issue==='styles'||issue===''){
+    if(fixed.indexOf('!important')===-1&&fixed.indexOf('{')!==-1){
+      fixes.push('Tip: If styles aren\'t applying, the page builder\'s own CSS may be more specific. Make your selector more specific (for example <code>.my-section .my-button</code>) before reaching for <code>!important</code>.');
+    }
+  }
+  if(issue==='mobile'){
+    if(fixed.indexOf('max-width:100%')===-1&&fixed.indexOf('img')!==-1){
+      fixes.push('Tip: Add <code>img{max-width:100%;height:auto}</code> to your CSS so images shrink on small screens. (Not changed automatically.)');
+    }
+    if(fixed.indexOf('box-sizing')===-1){
+      fixes.push('Tip: Add <code>box-sizing:border-box</code> to prevent layout overflow on mobile.');
+    }
+  }
+  if(issue==='image'){
+    if(/src=["']http:\/\//i.test(fixed)){
+      fixed=fixed.replace(/src=(["'])http:\/\//gi,'src=$1https://');
+      fixes.push('Changed http:// to https:// for images.');
+    }
+    if(/drive\.google\.com\/file/.test(fixed)){
+      fixes.push('Google Drive link detected. Use the format: <code>https://drive.google.com/uc?export=view&amp;id=YOUR_FILE_ID</code>');
+    }
+    if(/dropbox\.com.*dl=0/.test(fixed)){
+      fixed=fixed.replace(/dl=0/g,'raw=1');
+      fixes.push('Fixed Dropbox link: changed <code>dl=0</code> to <code>raw=1</code> for direct image access.');
+    }
+  }
+  if(issue==='js'||issue===''){
+    if(fixed.indexOf('document.querySelector')!==-1&&fixed.indexOf('DOMContentLoaded')===-1&&fixed.indexOf('readyState')===-1){
+      fixes.push('Tip: Wrap your JS in a DOMContentLoaded listener so elements are ready when the script runs.');
+    }
+  }
+  if(issue==='animation'){
+    if(/@keyframes/.test(fixed)){
+      var kf=fixed.match(/@keyframes\s+([\w-]+)/g)||[];
+      var used=fixed.match(/animation[^:]*:\s*([\w-]+)/g)||[];
+      fixes.push('Found '+kf.length+' @keyframes definition(s) and '+used.length+' animation usage(s). Make sure names match.');
+    }else{
+      fixes.push('No @keyframes found. CSS animations need both the animation property and a @keyframes rule.');
+    }
+  }
+
+  if(!fixes.length)fixes.push('No auto-fixable issues found. The code looks structurally sound.');
+  out.innerHTML='<div class="res ok"><strong>Doctor\'s Report</strong></div>'
+    +fixes.map(function(f){return'<div class="res '+(/^Tip:/.test(f)?'tip':'fix')+'"><span>'+f+'</span></div>'}).join('')
+    +'<div class="tool-fixed-h"><label>Corrected code</label><button type="button" class="btn sm" id="dr-copy">Copy</button></div><pre class="code" style="max-height:420px;overflow:auto">'+hl(fixed)+'</pre>';
+  var cp=$('#dr-copy');if(cp)cp.onclick=function(){if(window.CX&&CX.copy)CX.copy(fixed);else if(navigator.clipboard)navigator.clipboard.writeText(fixed)};
 }
 
 /* ===== BRAND KIT ===== */

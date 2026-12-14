@@ -39,7 +39,11 @@
   /* ================= HOME ================= */
   V.home = function (root) {
     CX.setMeta('', '');
-    var reg = CX.reg, featured = reg.list.filter(function (r) { return r.featured; }).slice(0, 8);
+    var reg = CX.reg;
+    /* Nine hand-picked starting points, one per common page need (founder request: nine, not eight). */
+    var HOME_PICKS = ['glassmorphism-card', 'bento-feature-grid', 'highlighted-pricing-card', 'sign-in-card', 'analytics-stat-dashboard', 'floating-label-input', 'faq-accordion', 'neon-glow-button', 'empty-inbox-state'];
+    var featured = HOME_PICKS.map(function (id) { return reg.byId[id]; }).filter(Boolean);
+    if (featured.length < 9) reg.list.forEach(function (r) { if (featured.length < 9 && r.featured && featured.indexOf(r) === -1) featured.push(r); });
     var demoIds = ['neon-glow-button', 'glassmorphism-card', 'floating-label-input', 'faq-accordion'].filter(function (id) { return reg.byId[id]; });
     root.innerHTML = '<div class="cx-page">' +
       '<section class="cx-hero" aria-labelledby="cx-hero-h"><div>' +
@@ -58,7 +62,7 @@
         return '<div class="cx-marq" aria-label="Browse categories"><div class="cx-marq-track"><ul>' + items + '</ul><ul aria-hidden="true">' + items.replace(/<a /g, '<a tabindex="-1" ') + '</ul></div></div>';
       })() +
 
-      '<section class="cx-band" aria-labelledby="cx-h-feat"><span class="cx-eyebrow">Featured</span><h2 id="cx-h-feat">Start from something good</h2><p class="sub">Hand-made, original components. Every one has a live preview, accessibility notes and code in several formats.</p><div class="cx-results grid" data-featured></div><div class="cx-more"><a class="btn" href="#components">See all ' + reg.list.length + ' components</a></div></section>' +
+      '<section class="cx-band" aria-labelledby="cx-h-feat"><span class="cx-eyebrow">Featured</span><h2 id="cx-h-feat">Start from something good</h2><p class="sub">Hand-made, original components. Every one has a live preview, accessibility notes and code in several formats.</p><div class="cx-results grid cx-feat9" data-featured></div><div class="cx-more"><a class="btn" href="#components">See all ' + reg.list.length + ' components</a></div></section>' +
 
       '<section class="cx-band" aria-labelledby="cx-h-cap"><span class="cx-eyebrow">What Codely does</span><h2 id="cx-h-cap">One workspace from idea to export</h2><p class="sub">' + esc(CX.POSITIONING) + '</p><div class="cx-grid" style="--min:230px">' +
       [['grid', 'Component library', 'Search and filter by category, tag, framework and difficulty. Favorites and collections keep your picks close.', '#components'],

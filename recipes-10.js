@@ -338,7 +338,8 @@ css:`.cla-toc{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:32px
 .cla-toc nav a:focus-visible{outline:2px solid #B9F36B}
 .cla-toc section{min-height:60vh;padding-bottom:20px}
 .cla-toc h2{margin:0 0 12px;color:#F5F5F0;font:700 24px "Space Grotesk",Inter,sans-serif}
-@media (max-width:700px){.cla-toc{grid-template-columns:1fr}.cla-toc nav{position:static}}`,
+@media (max-width:700px){.cla-toc{grid-template-columns:1fr}.cla-toc nav{position:static}}
+@media (prefers-reduced-motion:reduce){.cla-toc,.cla-toc *,.cla-toc::before,.cla-toc::after,.cla-toc *::before,.cla-toc *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){
 var t=document.querySelector('[data-toc]');if(!t)return;
 var links=t.querySelectorAll('nav a');

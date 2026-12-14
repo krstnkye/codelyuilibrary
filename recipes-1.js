@@ -18,7 +18,9 @@ css:`.cl-pulse{display:inline-block;padding:14px 28px;background:#B9F36B;color:#
 R({c:'buttons',n:'Neon Glow Button',d:'A soft neon glow that intensifies on hover. Great on dark sections.',l:'Easy',s:'.cl-glow',
 h:`<a href="#" class="cl-glow">Join Now</a>`,
 css:`.cl-glow{display:inline-block;padding:14px 32px;background:#B9F36B;color:#151719;font-weight:700;border-radius:999px;text-decoration:none;box-shadow:0 0 12px rgba(185,243,107,.45);transition:box-shadow .3s,transform .3s}
-.cl-glow:hover{box-shadow:0 0 28px rgba(185,243,107,.85),0 0 60px rgba(185,243,107,.35);transform:translateY(-2px)}`});
+.cl-glow:hover{box-shadow:0 0 28px rgba(185,243,107,.85),0 0 60px rgba(185,243,107,.35);transform:translateY(-2px)}
+.cl-glow:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.cl-glow{transition:box-shadow .15s}.cl-glow:hover{transform:none}}`});
 
 R({c:'buttons',n:'Shine Sweep Button',d:'A light streak sweeps across the button every few seconds to catch the eye.',l:'Easy',s:'.cl-shine',
 h:`<a href="#" class="cl-shine">Buy Now &ndash; $47</a>`,
@@ -30,12 +32,14 @@ R({c:'buttons',n:'Arrow Slide Button',d:'The arrow glides forward on hover, hint
 h:`<a href="#" class="cl-arrow">Continue <span>&rarr;</span></a>`,
 css:`.cl-arrow{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;background:#B9F36B;color:#151719;font-weight:700;border-radius:10px;text-decoration:none}
 .cl-arrow span{transition:transform .25s ease}
-.cl-arrow:hover span{transform:translateX(6px)}`});
+.cl-arrow:hover span{transform:translateX(6px)}
+@media (prefers-reduced-motion:reduce){.cl-arrow,.cl-arrow *,.cl-arrow::before,.cl-arrow::after,.cl-arrow *::before,.cl-arrow *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'buttons',n:'Gradient Border Button',d:'Transparent button with a crisp gradient outline that fills softly on hover.',l:'Easy',s:'.cl-gborder',
 h:`<a href="#" class="cl-gborder">Watch the Demo</a>`,
 css:`.cl-gborder{display:inline-block;padding:14px 30px;border-radius:12px;color:#fff;font-weight:600;text-decoration:none;border:2px solid transparent;background:linear-gradient(#151719,#151719) padding-box,linear-gradient(90deg,#B9F36B,#22d3ee) border-box;transition:background .3s}
-.cl-gborder:hover{background:linear-gradient(#141b28,#141b28) padding-box,linear-gradient(90deg,#22d3ee,#B9F36B) border-box}`});
+.cl-gborder:hover{background:linear-gradient(#141b28,#141b28) padding-box,linear-gradient(90deg,#22d3ee,#B9F36B) border-box}
+@media (prefers-reduced-motion:reduce){.cl-gborder,.cl-gborder *,.cl-gborder::before,.cl-gborder::after,.cl-gborder *::before,.cl-gborder *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'buttons',n:'Ripple Click Button',d:'Material-style ripple spreads from where the visitor clicks.',l:'Medium',s:'.cl-ripple',
 h:`<button class="cl-ripple">Click Me</button>`,
@@ -54,12 +58,14 @@ R({c:'buttons',n:'Outline Fill Button',d:'Outline button whose colour fills in f
 h:`<a href="#" class="cl-fill">Learn More</a>`,
 css:`.cl-fill{position:relative;display:inline-block;padding:14px 30px;border:2px solid #B9F36B;color:#B9F36B;font-weight:700;border-radius:10px;text-decoration:none;overflow:hidden;z-index:0;transition:color .3s}
 .cl-fill::before{content:"";position:absolute;inset:0;background:#B9F36B;transform:scaleX(0);transform-origin:left;transition:transform .35s ease;z-index:-1}
-.cl-fill:hover{color:#151719}.cl-fill:hover::before{transform:scaleX(1)}`});
+.cl-fill:hover{color:#151719}.cl-fill:hover::before{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.cl-fill,.cl-fill *,.cl-fill::before,.cl-fill::after,.cl-fill *::before,.cl-fill *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'buttons',n:'3D Press Button',d:'Chunky tactile button that presses down when clicked.',l:'Easy',s:'.cl-press',
 h:`<button class="cl-press">Add to Cart</button>`,
 css:`.cl-press{padding:14px 30px;background:#B9F36B;color:#151719;font-weight:800;font-size:16px;border:0;border-radius:12px;cursor:pointer;box-shadow:0 6px 0 #5f9a00,0 10px 20px rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s}
-.cl-press:active{transform:translateY(5px);box-shadow:0 1px 0 #5f9a00,0 4px 10px rgba(0,0,0,.3)}`});
+.cl-press:active{transform:translateY(5px);box-shadow:0 1px 0 #5f9a00,0 4px 10px rgba(0,0,0,.3)}
+@media (prefers-reduced-motion:reduce){.cl-press,.cl-press *,.cl-press::before,.cl-press::after,.cl-press *::before,.cl-press *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'buttons',n:'Radar Ring Button',d:'An expanding ring radiates outward like a radar ping.',l:'Medium',s:'.cl-radar',
 h:`<a href="#" class="cl-radar">Register Free</a>`,
@@ -69,8 +75,12 @@ css:`.cl-radar{position:relative;display:inline-block;padding:14px 30px;backgrou
 
 R({c:'buttons',n:'Magnetic Button',d:'The button leans toward the cursor as it approaches. Desktop only, safe on mobile.',l:'Advanced',s:'.cl-magnet',
 h:`<a href="#" class="cl-magnet">Book a Call</a>`,
-css:`.cl-magnet{display:inline-block;padding:16px 34px;background:#B9F36B;color:#151719;font-weight:700;border-radius:999px;text-decoration:none;transition:transform .2s ease-out}`,
-js:`document.querySelectorAll('.cl-magnet').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;b.style.transform='translate('+x*.25+'px,'+y*.35+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});`});
+css:`.cl-magnet{display:inline-block;padding:16px 34px;background:#B9F36B;color:#151719;font-weight:700;border-radius:999px;text-decoration:none;transition:transform .2s ease-out,box-shadow .2s}
+.cl-magnet:hover{box-shadow:0 0 0 3px rgba(185,243,107,.35)}
+.cl-magnet:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.cl-magnet{transition:box-shadow .15s;transform:none!important}}`,
+js:`var calm=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+document.querySelectorAll('.cl-magnet').forEach(function(b){b.addEventListener('mousemove',function(e){if(calm&&calm.matches)return;var r=b.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;b.style.transform='translate('+x*.25+'px,'+y*.35+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});`});
 
 R({c:'buttons',n:'Loading State Button',d:'Shows a spinner and "Processing..." on click so visitors do not double-submit.',l:'Medium',s:'.cl-loadbtn',
 h:`<button class="cl-loadbtn"><span class="cl-loadbtn-label">Complete Order</span></button>`,
@@ -85,19 +95,23 @@ R({c:'images',n:'Hover Zoom Frame',d:'Image zooms slightly inside a rounded fram
 h:`<div class="cl-zoom"><img src="{{IMG}}" alt="Product"></div>`,
 css:`.cl-zoom{width:280px;max-width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:16px}
 .cl-zoom img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.cl-zoom:hover img{transform:scale(1.08)}`});
+.cl-zoom:hover img{transform:scale(1.08)}
+@media (prefers-reduced-motion:reduce){.cl-zoom img{transition:filter .15s}.cl-zoom:hover img{transform:none;filter:brightness(1.08)}}`});
 
 R({c:'images',n:'3D Tilt Image',d:'The image tilts toward the cursor for a premium product-showcase feel.',l:'Advanced',s:'.cl-tilt',
 h:`<div class="cl-tilt"><img src="{{IMG}}" alt="Product"></div>`,
 css:`.cl-tilt{width:280px;max-width:100%;perspective:800px}
-.cl-tilt img{width:100%;display:block;border-radius:16px;transition:transform .15s ease-out;box-shadow:0 20px 40px rgba(0,0,0,.4)}`,
+.cl-tilt img{width:100%;display:block;border-radius:16px;transition:transform .15s ease-out;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){.cl-tilt,.cl-tilt *,.cl-tilt::before,.cl-tilt::after,.cl-tilt *::before,.cl-tilt *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`document.querySelectorAll('.cl-tilt').forEach(function(w){var i=w.querySelector('img');w.addEventListener('mousemove',function(e){var r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;i.style.transform='rotateY('+x*16+'deg) rotateX('+(-y*16)+'deg)'});w.addEventListener('mouseleave',function(){i.style.transform=''})});`});
 
 R({c:'images',n:'Clip Reveal on Scroll',d:'Image wipes into view from left to right when scrolled into the viewport.',l:'Medium',s:'.cl-clipreveal',
 h:`<img class="cl-clipreveal" src="{{IMG}}" alt="Showcase">`,
 css:`.cl-clipreveal{width:300px;max-width:100%;border-radius:14px;clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
-.cl-clipreveal.is-visible{clip-path:inset(0 0 0 0)}`,
-js:`var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.2});document.querySelectorAll('.cl-clipreveal').forEach(function(el){io.observe(el)});`});
+.cl-clipreveal.is-visible{clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.cl-clipreveal{clip-path:none;transition:none}}`,
+js:`function show(){document.querySelectorAll('.cl-clipreveal').forEach(function(el){el.classList.add('is-visible')})}
+if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window)){show()}else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.2});document.querySelectorAll('.cl-clipreveal').forEach(function(el){io.observe(el)})}`});
 
 R({c:'images',n:'Glow Frame Image',d:'Neon outline glow around a product photo or headshot.',l:'Easy',s:'.cl-glowframe',
 h:`<img class="cl-glowframe" src="{{IMG}}" alt="Product">`,
@@ -120,7 +134,8 @@ css:`.cl-ribbon{position:relative;width:280px;max-width:100%;overflow:hidden;bor
 R({c:'images',n:'Grayscale to Colour',d:'Image starts in black and white and blooms into colour on hover.',l:'Easy',s:'.cl-gray',
 h:`<img class="cl-gray" src="{{IMG}}" alt="Photo">`,
 css:`.cl-gray{width:280px;max-width:100%;border-radius:14px;filter:grayscale(1) brightness(.85);transition:filter .5s ease}
-.cl-gray:hover{filter:grayscale(0) brightness(1)}`});
+.cl-gray:hover{filter:grayscale(0) brightness(1)}
+@media (prefers-reduced-motion:reduce){.cl-gray,.cl-gray *,.cl-gray::before,.cl-gray::after,.cl-gray *::before,.cl-gray *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'images',n:'Before / After Slider',d:'Drag the handle to compare two images. Uses a native range input, so it works on touch.',l:'Advanced',s:'.cl-ba',
 h:`<div class="cl-ba"><img src="{{IMG}}" alt="After"><div class="cl-ba-before"><img src="{{IMG}}" alt="Before"></div><input type="range" min="0" max="100" value="50" aria-label="Compare"></div>`,
@@ -137,7 +152,8 @@ h:`<figure class="cl-polaroid"><img src="{{IMG}}" alt="Memory"><figcaption>Day 1
 css:`.cl-polaroid{margin:0;width:230px;background:#fff;padding:12px 12px 16px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.4);transform:rotate(-4deg);transition:transform .35s}
 .cl-polaroid:hover{transform:rotate(0) scale(1.04)}
 .cl-polaroid img{width:100%;display:block}
-.cl-polaroid figcaption{font:500 15px/1.2 'Comic Sans MS',cursive;color:#333;text-align:center;margin-top:10px}`});
+.cl-polaroid figcaption{font:500 15px/1.2 'Comic Sans MS',cursive;color:#333;text-align:center;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.cl-polaroid,.cl-polaroid *,.cl-polaroid::before,.cl-polaroid::after,.cl-polaroid *::before,.cl-polaroid *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'images',n:'Caption Slide-Up Overlay',d:'A caption panel slides up over the image on hover.',l:'Easy',s:'.cl-caption',
 h:`<div class="cl-caption"><img src="{{IMG}}" alt="Course"><div><strong>Module 1</strong><p>Foundations in 30 minutes</p></div></div>`,
@@ -145,7 +161,8 @@ css:`.cl-caption{position:relative;width:280px;max-width:100%;overflow:hidden;bo
 .cl-caption img{width:100%;display:block}
 .cl-caption div{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(11,15,23,.95));color:#fff;transform:translateY(100%);transition:transform .35s ease}
 .cl-caption p{margin:4px 0 0;font-size:14px;opacity:.8}
-.cl-caption:hover div{transform:none}`});
+.cl-caption:hover div{transform:none}
+@media (prefers-reduced-motion:reduce){.cl-caption,.cl-caption *,.cl-caption::before,.cl-caption::after,.cl-caption *::before,.cl-caption *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'images',n:'Ken Burns Pan',d:'A slow cinematic zoom-and-pan for hero images.',l:'Easy',s:'.cl-kenburns',
 h:`<div class="cl-kenburns"><img src="{{IMG}}" alt="Hero"></div>`,
@@ -165,18 +182,19 @@ css:`.cl-headline{font:800 32px/1.25 system-ui,sans-serif;color:#fff;margin:0;te
 @keyframes cl-marker{to{background-size:100% 100%}}`});
 
 R({c:'text',n:'Typewriter Headline',d:'Types out the headline one letter at a time with a blinking caret.',l:'Medium',s:'.cl-typewriter',
-h:`<h2 class="cl-typewriter" data-text="Your funnel, finally finished."></h2>`,
+h:`<h2 class="cl-typewriter" data-text="Your funnel, finally finished." aria-label="Your funnel, finally finished.">Your funnel, finally finished.</h2>`,
 css:`.cl-typewriter{font:800 32px/1.2 system-ui,sans-serif;color:#fff;margin:0;min-height:1.2em}
 .cl-typewriter::after{content:"|";color:#B9F36B;animation:cl-caret 1s steps(1) infinite;margin-left:2px}
 @keyframes cl-caret{50%{opacity:0}}`,
-js:`document.querySelectorAll('.cl-typewriter').forEach(function(el){var t=el.getAttribute('data-text')||el.textContent,i=0;el.textContent='';(function step(){if(i<=t.length){el.textContent=t.slice(0,i++);setTimeout(step,70)}})()});`});
+js:`document.querySelectorAll('.cl-typewriter').forEach(function(el){var t=el.getAttribute('data-text')||el.textContent,i=0;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=t;return}el.textContent='';(function step(){if(i<=t.length){el.textContent=t.slice(0,i++);setTimeout(step,70)}})()});`});
 
 R({c:'text',n:'Rotating Words',d:'Cycles through a list of words inside your headline.',l:'Medium',s:'.cl-rotate',
 h:`<h2 class="cl-rotate-h">Built for <span class="cl-rotate" data-words="coaches,creators,agencies,course sellers">coaches</span></h2>`,
 css:`.cl-rotate-h{font:800 32px/1.2 system-ui,sans-serif;color:#fff;margin:0}
 .cl-rotate{color:#B9F36B;display:inline-block;transition:opacity .3s,transform .3s}
-.cl-rotate.is-out{opacity:0;transform:translateY(-10px)}`,
-js:`document.querySelectorAll('.cl-rotate').forEach(function(el){var w=(el.getAttribute('data-words')||'').split(','),i=0;setInterval(function(){el.classList.add('is-out');setTimeout(function(){i=(i+1)%w.length;el.textContent=w[i];el.classList.remove('is-out')},300)},2200)});`});
+.cl-rotate.is-out{opacity:0;transform:translateY(-10px)}
+@media (prefers-reduced-motion:reduce){.cl-rotate,.cl-rotate *,.cl-rotate::before,.cl-rotate::after,.cl-rotate *::before,.cl-rotate *::after,.cl-rotate-h,.cl-rotate-h *,.cl-rotate-h::before,.cl-rotate-h::after,.cl-rotate-h *::before,.cl-rotate-h *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`document.querySelectorAll('.cl-rotate').forEach(function(el){var w=(el.getAttribute('data-words')||'').split(','),i=0;if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;setInterval(function(){el.classList.add('is-out');setTimeout(function(){i=(i+1)%w.length;el.textContent=w[i];el.classList.remove('is-out')},300)},2200)});`});
 
 R({c:'text',n:'Glitch Text',d:'A short techy glitch flicker on a headline.',l:'Medium',s:'.cl-glitch',
 h:`<h2 class="cl-glitch" data-text="SYSTEM UPGRADE">SYSTEM UPGRADE</h2>`,
@@ -197,7 +215,8 @@ js:`document.querySelectorAll('.cl-letters').forEach(function(el){var t=el.textC
 R({c:'text',n:'Animated Link Underline',d:'Underline grows from left to right on hover.',l:'Easy',s:'.cl-uline',
 h:`<a href="#" class="cl-uline">Read the full story</a>`,
 css:`.cl-uline{color:#fff;font:600 18px system-ui,sans-serif;text-decoration:none;background:linear-gradient(#B9F36B,#B9F36B) left bottom/0 2px no-repeat;padding-bottom:3px;transition:background-size .3s}
-.cl-uline:hover{background-size:100% 2px}`});
+.cl-uline:hover{background-size:100% 2px}
+@media (prefers-reduced-motion:reduce){.cl-uline,.cl-uline *,.cl-uline::before,.cl-uline::after,.cl-uline *::before,.cl-uline *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'text',n:'Neon Flicker Text',d:'Retro neon sign glow with an occasional flicker.',l:'Easy',s:'.cl-neon',
 h:`<h2 class="cl-neon">OPEN NOW</h2>`,
@@ -219,8 +238,9 @@ css:`.cl-stroke{font:900 56px/1 system-ui,sans-serif;color:transparent;-webkit-t
 R({c:'text',n:'Number Count-Up',d:'Animates a number counting up from zero. Great for stats.',l:'Medium',s:'.cl-count',
 h:`<div class="cl-countwrap"><span class="cl-count" data-to="12500">0</span>+<small>happy students</small></div>`,
 css:`.cl-countwrap{font:800 48px/1 system-ui,sans-serif;color:#B9F36B;text-align:center}
-.cl-countwrap small{display:block;font-size:15px;font-weight:500;color:#cbd5e1;margin-top:8px}`,
-js:`document.querySelectorAll('.cl-count').forEach(function(el){var to=+el.getAttribute('data-to')||0,start=null;function f(t){if(!start)start=t;var p=Math.min((t-start)/1800,1);el.textContent=Math.floor(to*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)});`});
+.cl-countwrap small{display:block;font-size:15px;font-weight:500;color:#cbd5e1;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.cl-count,.cl-count *,.cl-count::before,.cl-count::after,.cl-count *::before,.cl-count *::after,.cl-countwrap,.cl-countwrap *,.cl-countwrap::before,.cl-countwrap::after,.cl-countwrap *::before,.cl-countwrap *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`document.querySelectorAll('.cl-count').forEach(function(el){var to=+el.getAttribute('data-to')||0,start=null;if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){el.textContent=to.toLocaleString();return}function f(t){if(!start)start=t;var p=Math.min((t-start)/1800,1);el.textContent=Math.floor(to*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)});`});
 
 R({c:'text',n:'Shimmer Text',d:'A light sheen moves across the headline.',l:'Easy',s:'.cl-shimmer',
 h:`<h2 class="cl-shimmer">Limited Time Bonus</h2>`,
@@ -250,7 +270,9 @@ h:CL_SPACER+`<div class="cl-slidein cl-left">Benefit one slides from the left</d
 css:CL_SPACER_CSS+`
 .cl-slidein{max-width:420px;margin:16px auto;padding:22px;border-radius:14px;background:#141b28;color:#fff;font-family:system-ui;opacity:0;transition:all .8s ease}
 .cl-left{transform:translateX(-60px)}.cl-right{transform:translateX(60px)}
-.cl-slidein.is-visible{opacity:1;transform:none}`,
+.cl-slidein.is-visible{opacity:1;transform:none}
+@media(max-width:480px){.cl-left,.cl-right{transform:translateY(24px)}.cl-slidein{max-width:100%;box-sizing:border-box}}
+@media (prefers-reduced-motion:reduce){.cl-slidein,.cl-slidein *,.cl-slidein::before,.cl-slidein::after,.cl-slidein *::before,.cl-slidein *::after,.cl-hint,.cl-hint *,.cl-hint::before,.cl-hint::after,.cl-hint *::before,.cl-hint *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.2});document.querySelectorAll('.cl-slidein').forEach(function(el){io.observe(el)});`});
 
 R({c:'scroll',n:'Staggered List Reveal',d:'Child items appear one after another as the group scrolls in.',l:'Medium',s:'.cl-stagger',p:'full',
@@ -258,7 +280,8 @@ h:CL_SPACER+`<ul class="cl-stagger"><li>&check; Lifetime access</li><li>&check; 
 css:CL_SPACER_CSS+`
 .cl-stagger{list-style:none;max-width:360px;margin:0 auto 60px;padding:0;font:600 17px system-ui;color:#fff}
 .cl-stagger li{padding:14px 18px;margin:8px 0;background:#141b28;border-radius:10px;opacity:0;transform:translateY(16px);transition:all .5s ease}
-.cl-stagger.is-visible li{opacity:1;transform:none}`,
+.cl-stagger.is-visible li{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.cl-stagger,.cl-stagger *,.cl-stagger::before,.cl-stagger::after,.cl-stagger *::before,.cl-stagger *::after,.cl-hint,.cl-hint *,.cl-hint::before,.cl-hint::after,.cl-hint *::before,.cl-hint *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){[].forEach.call(e.target.children,function(li,i){li.style.transitionDelay=(i*0.12)+'s'});e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.2});document.querySelectorAll('.cl-stagger').forEach(function(el){io.observe(el)});`});
 
 R({c:'scroll',n:'Reading Progress Bar',d:'A thin bar at the top of the page fills as the visitor scrolls.',l:'Easy',s:'.cl-progress',p:'full',
@@ -270,13 +293,15 @@ R({c:'scroll',n:'Zoom In on Scroll',d:'Element scales up from 85% as it enters v
 h:CL_SPACER+`<div class="cl-zoomin">Big reveal</div><div style="height:40px"></div>`,
 css:CL_SPACER_CSS+`
 .cl-zoomin{max-width:420px;margin:0 auto;padding:40px;text-align:center;border-radius:18px;background:#B9F36B;color:#151719;font:800 28px system-ui;opacity:0;transform:scale(.85);transition:all .8s cubic-bezier(.2,.8,.2,1)}
-.cl-zoomin.is-visible{opacity:1;transform:none}`,
+.cl-zoomin.is-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.cl-zoomin,.cl-zoomin *,.cl-zoomin::before,.cl-zoomin::after,.cl-zoomin *::before,.cl-zoomin *::after,.cl-hint,.cl-hint *,.cl-hint::before,.cl-hint::after,.cl-hint *::before,.cl-hint *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.3});document.querySelectorAll('.cl-zoomin').forEach(function(el){io.observe(el)});`});
 
 R({c:'scroll',n:'Back to Top Button',d:'Floating button appears after scrolling and smoothly returns to the top.',l:'Easy',s:'.cl-totop',p:'full',
 h:`<div style="height:180vh;padding:30px;color:#cbd5e1;font:16px system-ui">Scroll down, the button appears bottom-right.</div><button class="cl-totop" aria-label="Back to top">&uarr;</button>`,
 css:`.cl-totop{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:0;background:#B9F36B;color:#151719;font-size:22px;font-weight:800;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s;box-shadow:0 8px 20px rgba(0,0,0,.35);z-index:999}
-.cl-totop.is-shown{opacity:1;pointer-events:auto;transform:none}`,
+.cl-totop.is-shown{opacity:1;pointer-events:auto;transform:none}
+@media (prefers-reduced-motion:reduce){.cl-totop,.cl-totop *,.cl-totop::before,.cl-totop::after,.cl-totop *::before,.cl-totop *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`var b=document.querySelector('.cl-totop');window.addEventListener('scroll',function(){b.classList.toggle('is-shown',window.scrollY>300)},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});`});
 
 R({c:'scroll',n:'Parallax Layer',d:'Background layer moves slower than the page for depth.',l:'Medium',s:'.cl-parallax',p:'full',
@@ -289,15 +314,17 @@ js:`var secs=document.querySelectorAll('.cl-parallax');function upd(){secs.forEa
 R({c:'scroll',n:'Hide-on-Scroll Header',d:'Header slides away when scrolling down and returns when scrolling up.',l:'Medium',s:'.cl-smarthead',p:'full',
 h:`<header class="cl-smarthead">YourBrand</header><div style="height:200vh;padding:90px 30px;color:#cbd5e1;font:16px system-ui">Scroll down, then up a little.</div>`,
 css:`.cl-smarthead{position:fixed;top:0;left:0;right:0;padding:18px 24px;background:rgba(11,15,23,.9);backdrop-filter:blur(8px);color:#B9F36B;font:800 18px system-ui;transition:transform .3s;z-index:999}
-.cl-smarthead.is-hidden{transform:translateY(-100%)}`,
+.cl-smarthead.is-hidden{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.cl-smarthead,.cl-smarthead *,.cl-smarthead::before,.cl-smarthead::after,.cl-smarthead *::before,.cl-smarthead *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`var h=document.querySelector('.cl-smarthead'),last=0;window.addEventListener('scroll',function(){var y=window.scrollY;h.classList.toggle('is-hidden',y>last&&y>80);last=y},{passive:true});`});
 
 R({c:'scroll',n:'Count-Up When Visible',d:'Stats count up only when they scroll into view.',l:'Medium',s:'.cl-statcount',p:'full',
 h:CL_SPACER+`<div class="cl-stats"><div><b class="cl-statcount" data-to="250">0</b><span>Templates</span></div><div><b class="cl-statcount" data-to="9800">0</b><span>Members</span></div><div><b class="cl-statcount" data-to="98">0</b><span>% satisfied</span></div></div>`,
 css:CL_SPACER_CSS+`
 .cl-stats{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;font-family:system-ui;text-align:center;margin-bottom:60px}
-.cl-stats b{display:block;font-size:40px;color:#B9F36B}.cl-stats span{color:#cbd5e1;font-size:14px}`,
-js:`function run(el){var to=+el.getAttribute('data-to'),s=null;function f(t){if(!s)s=t;var p=Math.min((t-s)/1500,1);el.textContent=Math.round(to*p).toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target)}})},{threshold:.5});document.querySelectorAll('.cl-statcount').forEach(function(el){io.observe(el)});`});
+.cl-stats b{display:block;font-size:40px;color:#B9F36B}.cl-stats span{color:#cbd5e1;font-size:14px}
+@media (prefers-reduced-motion:reduce){.cl-statcount,.cl-statcount *,.cl-statcount::before,.cl-statcount::after,.cl-statcount *::before,.cl-statcount *::after,.cl-hint,.cl-hint *,.cl-hint::before,.cl-hint::after,.cl-hint *::before,.cl-hint *::after,.cl-stats,.cl-stats *,.cl-stats::before,.cl-stats::after,.cl-stats *::before,.cl-stats *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`function run(el){var to=+el.getAttribute('data-to'),s=null;if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){el.textContent=to.toLocaleString();return}function f(t){if(!s)s=t;var p=Math.min((t-s)/1500,1);el.textContent=Math.round(to*p).toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target)}})},{threshold:.5});document.querySelectorAll('.cl-statcount').forEach(function(el){io.observe(el)});`});
 
 /* ============ ROWS / SECTIONS ============ */
 R({c:'rows',n:'Wave Bottom Section',d:'Section with a smooth SVG wave along the bottom edge.',l:'Easy',s:'.cl-wave',p:'full',
@@ -335,7 +362,8 @@ css:`.cl-faq{max-width:640px;margin:30px auto;padding:0 20px;font-family:system-
 .cl-faq summary::-webkit-details-marker{display:none}
 .cl-faq summary::after{content:"+";color:#B9F36B;font-size:22px;line-height:1;transition:transform .25s}
 .cl-faq details[open] summary::after{transform:rotate(45deg)}
-.cl-faq p{color:#94a3b8;margin:0 0 18px}`});
+.cl-faq p{color:#94a3b8;margin:0 0 18px}
+@media (prefers-reduced-motion:reduce){.cl-faq,.cl-faq *,.cl-faq::before,.cl-faq::after,.cl-faq *::before,.cl-faq *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'rows',n:'Logo Marquee Strip',d:'Infinite scrolling strip of client or "as seen on" logos.',l:'Medium',s:'.cl-marquee',p:'full',
 h:`<div class="cl-marquee"><div class="cl-marquee-track"><span>ACME</span><span>NOVA</span><span>PIXEL</span><span>ORBIT</span><span>VERTEX</span><span>ACME</span><span>NOVA</span><span>PIXEL</span><span>ORBIT</span><span>VERTEX</span></div></div>`,
@@ -370,7 +398,8 @@ h:`<div class="cl-liftcard"><div class="cl-liftcard-ic">&#9733;</div><h3>Done-fo
 css:`.cl-liftcard{width:280px;padding:26px;border-radius:18px;background:#141b28;border:1px solid #232c3d;color:#fff;font-family:system-ui;transition:transform .3s,box-shadow .3s,border-color .3s}
 .cl-liftcard:hover{transform:translateY(-8px);border-color:#B9F36B;box-shadow:0 20px 40px rgba(0,0,0,.45)}
 .cl-liftcard-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(185,243,107,.12);color:#B9F36B;font-size:20px}
-.cl-liftcard h3{margin:16px 0 6px}.cl-liftcard p{margin:0;color:#94a3b8}`});
+.cl-liftcard h3{margin:16px 0 6px}.cl-liftcard p{margin:0;color:#94a3b8}
+@media (prefers-reduced-motion:reduce){.cl-liftcard,.cl-liftcard *,.cl-liftcard::before,.cl-liftcard::after,.cl-liftcard *::before,.cl-liftcard *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'cards',n:'Highlighted Pricing Card',d:'Pricing card with a "Most Popular" tag, feature list and CTA.',l:'Medium',s:'.cl-pricecard',
 h:`<div class="cl-pricecard"><span class="cl-pricecard-tag">Most Popular</span><h3>Pro</h3><p class="cl-pricecard-amt">$49<small>/mo</small></p><ul><li>Unlimited funnels</li><li>All templates</li><li>Priority support</li></ul><a href="#">Start Pro</a></div>`,
@@ -405,14 +434,16 @@ css:`.cl-flip{width:260px;height:180px;perspective:1000px;font-family:system-ui;
 .cl-flip-front,.cl-flip-back{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .cl-flip small{font-size:13px;font-weight:500;opacity:.7}
 .cl-flip-front{background:#141b28;color:#fff;border:1px solid #232c3d}
-.cl-flip-back{background:#B9F36B;color:#151719;transform:rotateY(180deg)}`});
+.cl-flip-back{background:#B9F36B;color:#151719;transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.cl-flip,.cl-flip *,.cl-flip::before,.cl-flip::after,.cl-flip *::before,.cl-flip *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'cards',n:'Spotlight Hover Card',d:'A soft light follows the cursor across the card surface.',l:'Advanced',s:'.cl-spot',
 h:`<div class="cl-spot"><h3>Analytics</h3><p>See every click, opt-in and sale in real time.</p></div>`,
 css:`.cl-spot{position:relative;width:300px;padding:28px;border-radius:18px;background:#141b28;border:1px solid #232c3d;color:#fff;font-family:system-ui;overflow:hidden;--x:50%;--y:50%}
 .cl-spot::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--x) var(--y),rgba(185,243,107,.18),transparent 60%);opacity:0;transition:opacity .3s}
 .cl-spot:hover::before{opacity:1}
-.cl-spot h3,.cl-spot p{position:relative;margin:0}.cl-spot p{color:#94a3b8;margin-top:6px}`,
+.cl-spot h3,.cl-spot p{position:relative;margin:0}.cl-spot p{color:#94a3b8;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.cl-spot,.cl-spot *,.cl-spot::before,.cl-spot::after,.cl-spot *::before,.cl-spot *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`document.querySelectorAll('.cl-spot').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')})});`});
 
 R({c:'cards',n:'Animated Border Card',d:'A rotating gradient border runs around the card edge.',l:'Medium',s:'.cl-bordercard',
@@ -441,7 +472,8 @@ R({c:'cards',n:'Numbered Step Card',d:'Step card with a big number, ideal for "H
 h:`<div class="cl-stepcard"><span>01</span><h3>Pick a recipe</h3><p>Browse by category and choose an effect.</p></div>`,
 css:`.cl-stepcard{position:relative;width:260px;padding:28px;border-radius:18px;background:#141b28;border:1px solid #232c3d;color:#fff;font-family:system-ui;overflow:hidden}
 .cl-stepcard span{position:absolute;right:14px;top:4px;font-size:70px;font-weight:900;color:rgba(185,243,107,.12)}
-.cl-stepcard h3{margin:0 0 6px;position:relative}.cl-stepcard p{margin:0;color:#94a3b8;position:relative}`});
+.cl-stepcard h3{margin:0 0 6px;position:relative}.cl-stepcard p{margin:0;color:#94a3b8;position:relative}
+/* a11y: contrast and focus */.cl-stepcard > span{color:#68726e}`});
 
 R({c:'cards',n:'Product Card with Badge',d:'Ecommerce product card with sale badge, price and add-to-cart button.',l:'Easy',s:'.cl-prodcard',
 h:`<div class="cl-prodcard"><span class="cl-prodcard-badge">-30%</span><img src="{{IMG}}" alt="Product"><h3>Starter Bundle</h3><p><s>$99</s> <b>$69</b></p><button>Add to Cart</button></div>`,

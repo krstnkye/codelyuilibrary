@@ -78,7 +78,8 @@ css:`.cl-flipcd{display:flex;gap:10px;font:500 11px "JetBrains Mono",monospace;c
 .cl-flipcd div{display:flex;flex-direction:column;align-items:center;gap:8px}
 .cl-flipcd b{position:relative;display:block;min-width:72px;padding:14px 8px;border-radius:10px;background:linear-gradient(#24272b 50%,#1c1e22 50%);color:#F5F5F0;font:700 40px/1 "Space Grotesk",sans-serif;text-align:center;letter-spacing:0}
 .cl-flipcd b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0006}
-@media(max-width:480px){.cl-flipcd{max-width:100%}.cl-flipcd,.cl-flipcd *{box-sizing:border-box}}`,
+@media(max-width:480px){.cl-flipcd{max-width:100%}.cl-flipcd,.cl-flipcd *{box-sizing:border-box}}
+@media (prefers-reduced-motion:reduce){.cl-flipcd,.cl-flipcd *,.cl-flipcd::before,.cl-flipcd::after,.cl-flipcd *::before,.cl-flipcd *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-flipcd');if(!w)return;var to=new Date(w.getAttribute('data-to')).getTime(),b=w.querySelectorAll('b');function p(n){return(n<10?'0':'')+n}function tick(){var s=Math.max(0,Math.floor((to-Date.now())/1000));b[0].textContent=p(Math.floor(s/86400));b[1].textContent=p(Math.floor(s/3600)%24);b[2].textContent=p(Math.floor(s/60)%60);b[3].textContent=p(s%60)}tick();setInterval(tick,1000)})()`});
 
 R({c:'countdown',n:'Offer Ends Bar',d:'Slim announcement bar with a live hours-left countdown and a dismiss button.',l:'Easy',s:'.cl-offerbar',
@@ -86,7 +87,8 @@ h:`<div class="cl-offerbar" role="region" aria-label="Offer"><p>Early access pri
 css:`.cl-offerbar{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 44px;position:relative;background:#B9F36B;color:#151719;font:500 14px Inter,sans-serif}
 .cl-offerbar p{margin:0}.cl-offerbar time{font:700 14px "JetBrains Mono",monospace}
 .cl-offerbar a{color:#151719;font-weight:700}
-.cl-offerbar button{position:absolute;right:12px;background:none;border:0;font-size:20px;line-height:1;color:#151719;cursor:pointer}`,
+.cl-offerbar button{position:absolute;right:12px;background:none;border:0;font-size:20px;line-height:1;color:#151719;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cl-offerbar,.cl-offerbar *,.cl-offerbar::before,.cl-offerbar::after,.cl-offerbar *::before,.cl-offerbar *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-offerbar');if(!w)return;var t=w.querySelector('time'),end=Date.now()+6*3600e3;function p(n){return(n<10?'0':'')+n}setInterval(function(){var s=Math.max(0,Math.floor((end-Date.now())/1000));t.textContent=p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60)},1000);w.querySelector('button').addEventListener('click',function(){w.remove()})})()`});
 
 /* ============ BENTO ============ */
@@ -348,7 +350,8 @@ css:`.cl-segup{max-width:380px;padding:16px;border-radius:14px;background:#1a1c1
 .cl-segup .top{display:flex;justify-content:space-between;margin-bottom:10px}.cl-segup .top span{color:#8b8f94;font-family:"JetBrains Mono",monospace}
 .cl-segup .segs{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
 .cl-segup .segs i{height:8px;border-radius:2px;background:#24272b;transition:background .2s}.cl-segup .segs i.on{background:#B9F36B}
-.cl-segup button{margin-top:12px;padding:0;border:0;background:none;color:#8b8f94;font:500 12px Inter,sans-serif;cursor:pointer;text-decoration:underline}`,
+.cl-segup button{margin-top:12px;padding:0;border:0;background:none;color:#8b8f94;font:500 12px Inter,sans-serif;cursor:pointer;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.cl-segup,.cl-segup *,.cl-segup::before,.cl-segup::after,.cl-segup *::before,.cl-segup *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-segup');if(!w)return;var s=w.querySelector('.segs'),b=w.querySelector('b'),n=0,t;for(var i=0;i<20;i++)s.appendChild(document.createElement('i'));var segs=s.querySelectorAll('i');t=setInterval(function(){n=Math.min(100,n+Math.ceil(Math.random()*6));b.textContent=n;s.setAttribute('aria-valuenow',n);for(var j=0;j<20;j++)segs[j].classList.toggle('on',j<n/5);if(n>=100)clearInterval(t)},300);w.querySelector('button').addEventListener('click',function(){clearInterval(t);w.querySelector('.top strong').textContent='Upload cancelled'})})()`});
 
 R({c:'progress',n:'Circular Goal Ring',d:'SVG ring showing progress toward a goal with the value in the centre.',l:'Easy',s:'.cl-goalring',

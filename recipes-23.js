@@ -103,7 +103,8 @@ h:`<div class="cl-toast-wrap"><button type="button" class="cl-toast-trigger">Sho
 css:`.cl-toast-wrap{font:400 14px/1.5 Inter,sans-serif}
 .cl-toast-trigger{padding:10px 20px;background:#B9F36B;color:#151719;font-weight:700;border:0;border-radius:8px;cursor:pointer}
 .cl-toast{position:fixed;bottom:24px;right:24px;padding:14px 20px;background:#1e2024;color:#F5F5F0;border-radius:10px;border-left:4px solid #B9F36B;box-shadow:0 8px 32px rgba(0,0,0,.4);transform:translateX(120%);transition:transform .3s ease;z-index:999;font:500 14px Inter,sans-serif}
-.cl-toast.show{transform:translateX(0)}`,
+.cl-toast.show{transform:translateX(0)}
+@media (prefers-reduced-motion:reduce){.cl-toast,.cl-toast *,.cl-toast::before,.cl-toast::after,.cl-toast *::before,.cl-toast *::after,.cl-toast-wrap,.cl-toast-wrap *,.cl-toast-wrap::before,.cl-toast-wrap::after,.cl-toast-wrap *::before,.cl-toast-wrap *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-toast-wrap');if(!w)return;var b=w.querySelector('.cl-toast-trigger');b.addEventListener('click',function(){var t=document.createElement('div');t.className='cl-toast';t.textContent='Changes saved successfully!';document.body.appendChild(t);requestAnimationFrame(function(){t.classList.add('show')});setTimeout(function(){t.classList.remove('show');setTimeout(function(){t.remove()},300)},3000)})})()`});
 
 R({c:'alerts',n:'Banner Notification',d:'Full-width top banner for announcements with dismiss button.',l:'Easy',s:'.cl-banner-notify',
@@ -286,5 +287,6 @@ R({c:'buttons',n:'Click to Copy',d:'Button that copies text to clipboard and sho
 h:`<button type="button" class="cl-copy-btn" data-copy="npm install codely-ui">📋 Copy Command</button>`,
 css:`.cl-copy-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:#1e2024;color:#F5F5F0;border:1px solid #333;border-radius:8px;font:500 14px/1 Inter,sans-serif;cursor:pointer;transition:all .2s}
 .cl-copy-btn:hover{border-color:#B9F36B;color:#B9F36B}
-.cl-copy-btn.copied{border-color:#B9F36B;color:#B9F36B}`,
+.cl-copy-btn.copied{border-color:#B9F36B;color:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-copy-btn,.cl-copy-btn *,.cl-copy-btn::before,.cl-copy-btn::after,.cl-copy-btn *::before,.cl-copy-btn *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var b=document.querySelector('.cl-copy-btn');if(!b)return;b.addEventListener('click',function(){navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='✓ Copied!';b.classList.add('copied');setTimeout(function(){b.textContent='📋 Copy Command';b.classList.remove('copied')},2000)})})})()`});
