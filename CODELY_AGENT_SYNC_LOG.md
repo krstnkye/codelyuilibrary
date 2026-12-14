@@ -44,3 +44,19 @@
 | Preserved integrated inventory | 809 registry components across 57 categories at accepted checkpoint `5ecf54f` |
 | Published recovery state | `codex/combined-frontend-integration` through `f61e36a`; working implementation, independent QA report and conditional integration instructions are remote |
 | Exact continuation | Obtain the physical Git bundle/ordered patches plus manifest and SHA-256 values; verify `8deae09` ancestry and `d5d9501` before importing batches. Keep the founder portrait excluded. |
+
+## 2026-12-14 — Claude 2,200-component source recovered
+
+| Field | Value |
+|---|---|
+| Archive | `CODELY_CLAUDE02_HANDOFF_2200.zip`, 25,301,765 bytes, SHA-256 `0d562666bbca8b9058ce4219fc7cc132e58a4b69608a42b1b199c17209afdf9b` |
+| Internal integrity | 57/57 files match `SHA256SUMS`; full and thin bundles verify |
+| Actual source range | `8deae09de648729bdc1f63e6183f07cb13b742a5`..`ec1c42486ec4e08047c0fed8fb14615946bf930e` (31 commits). Archive is newer than reported `d5d9501` and includes `21dd929` plus `ec1c424` |
+| Patch verification | All 31 ordered patches apply to the exact base and reproduce tree `0ced2d9e3cb72d5605fdba64fb095fb8e3d38648`, identical to the bundle HEAD |
+| Manifest verification | 143/143 changed-file entries exactly match Git diff name/status |
+| Sensitive-data review | Founder portrait absent; no `.env`, account/session data, credentials, private keys or backup payloads found. `.env.example` contains empty templates only |
+| Recovery publication | `codex/recovery-claude02-2200` at exact remote commit `ec1c42486ec4e08047c0fed8fb14615946bf930e` |
+| Source validation | 132/132 tests; lint passes 339 files/2,200 recipes; registry 2,200 components/57 categories; repository errors 0; Knowledge 2,344 resources and 0 errors/warnings |
+| Open quality findings | 25 serious accessibility recipes, 39 near-duplicate pairs, 40 JS-motion records needing reduced-motion review, and 950 component-factory review warnings. Latest overflow audit reports 0 at 1024px/390px after `21dd929` |
+| Integration state | Source preserved only. It is not merged into the independently accepted combined frontend branch or founder master |
+| Exact continuation | Create a new integration branch from `5f3c5ab`; import conflict-free recipes/generated artifacts in batches, regenerate runtime/Knowledge data, then semantically reconcile shared UI files while preserving accepted Agent 02 corrections |
