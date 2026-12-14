@@ -74,3 +74,19 @@
 | Published checkpoint | `0db789e9bcb05fdfd0bfb813c2a4aff574432394` |
 | Remaining integration | Claude recipes 1–22 motion/accessibility edits, About/mascot, Code Check & Fix, branded navigation/header/sidebar and related shared-file design changes require semantic batches and independent browser acceptance |
 | Quality status | 950 review warnings remain visible; component source is integrated but not declared fully production-ready |
+
+## 2026-12-14 — latest Claude 2,186-component handoff preserved and reconciled
+
+| Field | Value |
+|---|---|
+| Superseding archive | `CODELY_CLAUDE02_HANDOFF_2200.zip`, 27,539,221 bytes, SHA-256 `1b6f03b1aab18f22fb79c7f734fd83b8e2739e819be0e26ae427bc6ae3052676` |
+| Internal integrity | 72/72 files match `SHA256SUMS`; full and thin bundles verify; 39 ordered patches present |
+| Verified source | `8deae09de648729bdc1f63e6183f07cb13b742a5`..`1f5f3648ba8a3a92a2b68118bd55ddb418786caa` (39 commits), tree `162b1a0473169863b737558cd2fdf28f8af6837b` |
+| Manifest/privacy | 156/156 changed-file entries match Git; founder portrait, real credentials, account records and backups are absent; `.env.example` contains empty templates |
+| Recovery publication | `codex/recovery-claude02-2186-1f5f364` at exact remote commit `1f5f3648ba8a3a92a2b68118bd55ddb418786caa` |
+| Integrated inventory | 2,186 validated recipes, 57 categories and 2,330 approved Knowledge resources; 14 trivial duplicates removed from the published runtime registry |
+| Integration branch | `codex/integration-claude02-components-2200` at `8f1e35e68b0e1684e649d579dcadbc54ca505134` before this documentation commit |
+| Validation | 153/153 combined automated tests; lint passes 353 files/2,186 recipes; repository and Knowledge checks have 0 errors; six focused reduced-motion checks pass 6/6 |
+| Honest quality status | 937 component-factory review warnings remain. Four serious accessibility findings are documented as audit-tool limitations and still need independent verification. Per-recipe copy/export and screen-reader validation remain incomplete. |
+| Preserved Agent 02 behavior | Search Intelligence, Functional Excellence, synchronization fixes, closed-sidebar login, Admin Console corrections and shared UI files were not replaced in this batch |
+| Next continuation | Independently test `8f1e35e`; then semantically reconcile Claude recipes 1–22 and shared About/mascot, Code Check & Fix, Brand Kit, Playground, dashboard and navigation changes in separate reviewed batches. Do not merge the raw recovery branch into master. |
