@@ -19,7 +19,7 @@
 | 15 | Accessibility Check larger preview, copyable fix prompt | **Done** | Claude 2 | `c6ed5af` | Preview + results take >50 % width beside a tabbed editor; Fix prompt lists every finding and copies |
 | 16 | Prompts library quality and generator | Open | Claude 2 content, Agent 01/02 | | Distinct, tested prompts; generator says whether output is composed or generated |
 | 17 | Learn expansion | Open | Claude 2 | | Pathway + FAQ with real content |
-| 18 | Mascot states and animation | **Done (consistency)**; 2 states unused | Claude 2 | `c6ed5af` | Title matches nav; same state names everywhere; each state shows the product moment that uses it; Waiting/Goodbye marked unused |
+| 18 | Mascot states and animation | **Done (consistency)**; 2 states unused | Claude 2 | `c6ed5af` | Title matches nav; same state names everywhere; each state shows the product moment that uses it; only Goodbye is unused (Waiting was wrongly marked unused before 2026-12-14 integration) |
 | 19 | Templates and curated packs | Open | Claude 2 | | 12 original templates, 6 job-focused packs |
 | 20 | Six reduced-motion failures | **Done**; Agent 03 test 4/6, 2 need an assertion correction | Claude 2, Agent 03 | `9e8fa9a` | Agent 03 re-run after assertion review |
 | 21 | Remaining reduced-motion inventory | **Done** — 0 motion records without a fallback | Claude 2 | `1e8d20b`, `104fb2a` | 83/83 verified in Chrome (no transition/animation > 1 ms under reduce, no content lost); 13 JS animations stop under reduce |
