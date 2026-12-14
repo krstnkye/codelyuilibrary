@@ -74,3 +74,22 @@
 | Published checkpoint | `0db789e9bcb05fdfd0bfb813c2a4aff574432394` |
 | Remaining integration | Claude recipes 1–22 motion/accessibility edits, About/mascot, Code Check & Fix, branded navigation/header/sidebar and related shared-file design changes require semantic batches and independent browser acceptance |
 | Quality status | 950 review warnings remain visible; component source is integrated but not declared fully production-ready |
+
+## 2026-12-14 — Claude 87eaf95 recovery and incremental integration
+
+| Field | Value |
+|---|---|
+| Source | Claude handoff ZIP sha256 `1de0f615706ad778cf8ffb66c2b343c810358ab4b120f6fcbb8739e8036ccdf9` (every SHA256SUMS entry verified); branch `claude/strict-product-audit` HEAD `87eaf957b63867fdc87f8eda0de51d0bc0460040`, tree `20254bfbfcb6efa65c7abdc6761f6876f6483145`, 38 commits on `8deae09`; changed-file manifest (153 entries) matches the git diff exactly |
+| Superseded archives | `d5d9501` and `ec1c424` are ancestors of `87eaf95`; do not import them again |
+| Sensitive-data review | No founder portrait or other photographs, `.env`, credentials, private keys, account records or backup payloads in the tree or history. `.env.example` holds non-secret defaults and empty keys only |
+| Recovery branch | `claude/recovery-87eaf95` = `87eaf957b63867fdc87f8eda0de51d0bc0460040` (exact Claude source, unmodified) |
+| Integration branch | `claude/integration-87eaf95`, based on `codex/integration-claude02-components-2200` (`ab66a3d`) |
+| Integration commit | `145574c5c1901b7ab0c950fb8e277a5c09c05658` |
+| Method | Applied only Claude's delta `8deae09..87eaf95`. `8deae09` itself (database foundation) was not merged into this frontend line. recipes-23..53 on `ab66a3d` were byte-identical to `ec1c424`, and recipes-1..22 were unchanged from `8deae09`, so the 87eaf95 versions were taken whole |
+| Conflict decisions | index.html: Claude's line (removes a stray `+` before recipes-23 and loads 37..53). app.js: Check & Fix page from Claude; the accepted deterministic `CodelyCodeDoctor` engine stays primary (issue values mapped to its categories, copy button), Claude's checks are the fallback. platform/workspace.js: Claude's Brand Kit presets and grouped controls plus the accepted font catalogue/Typography card. lab.js: Claude's Mascot Studio states. Kept integration-branch versions of CODELY_TASK_OWNERSHIP.md and CODELY_FOUNDER_FEEDBACK_MATRIX.md |
+| Inventory | 2,186 validated components, 57 categories; 14 trivial duplicates held back (`factory/batches/held-back-duplicates-2200.json`) |
+| Validation at this commit | lint 377 files/2,186 recipes ok; `npm run check` 0 errors 0 warnings, Knowledge 2,330 approved resources; `node --test` 153/154 in a Linux sandbox. The failing test (`data-environment` founder path) also fails on unchanged `ab66a3d` there because the sandbox path is temporary; re-run on the founder machine |
+| Not verified at this commit | Browser e2e (Claude reported 146/146 at the commit before `87eaf95`, not at `87eaf95` and not at this integration commit); per-component copy/export validation |
+| Known limitations | Four serious accessibility flags for independent verification: Typewriter Headline, Typewriter Heading, Slide-out Drawer (`inert`), Milestone Progress Track. Older lab page headers, font catalogue review and founder approval of About copy and portrait publication are outstanding. Full list: `CODELY_REMAINING_DEFECTS.md` |
+| Status | Not production-accepted. Not merged into founder master or `main` |
+| Continuation for Codex 1 and Codex 3 | `git fetch origin claude/integration-87eaf95 && git checkout claude/integration-87eaf95`; run `npm install && npm run lint && npm test && npm run check && CHROME_PATH=... npm run e2e`; Agent 03 verifies the four a11y flags and the Code Check & Fix, Brand Kit, Mascot Studio and About pages in a browser before any merge toward founder master. Exact Claude source for comparison: `claude/recovery-87eaf95` |
