@@ -68,7 +68,7 @@ Codely has no server-side preferences API (`server/auth.js` exposes only session
 | `npm run lint` | pass (378 files, **2186 recipes**) |
 | `npm run check` | pass (Knowledge Core 2186 components, 0 errors) |
 | `npm test` | 214/215. The 1 failure, the `registry: 2,000-record … performance budget` timing test, fails and passes at random on the unchanged base `607da7f` too (measured 564–981 ms against its budget on this PC). |
-| `npm run e2e` | 171 pass, 1 fail: `legacy previews use the sandbox document (CSP)`. That is not audio code, and I compared it against the base run. |
+| `npm run e2e` | 171 pass, 1 fail: `legacy previews use the sandbox document (CSP)`. It also fails on the unchanged base `607da7f`, so it existed before this branch and is not related to audio. |
 | `npm run e2e:studio` | all pass |
 
 ### Automated tests compared with what a person must confirm
