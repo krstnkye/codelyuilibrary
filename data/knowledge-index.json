@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-15T06:36:38.142Z",
+ "syncedAt": "2026-12-15T07:03:43.003Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -11,11 +11,11 @@
   "lessons": 11,
   "prompts": 42,
   "studioDocs": 70,
-  "resources": 2407,
+  "resources": 2408,
   "resourceTypes": {
    "component": 2186,
    "prompt": 42,
-   "documentation": 111,
+   "documentation": 112,
    "product": 7,
    "smart-block": 4,
    "design-system": 1,
@@ -46167,6 +46167,13 @@
    "title": "Motion Director",
    "href": "#create/director",
    "hash": "74fbcf4fd1e996e9"
+  },
+  {
+   "id": "page:#create/2050",
+   "kind": "page",
+   "title": "Codely 2050",
+   "href": "#create/2050",
+   "hash": "72dc8a4c0e95f869"
   },
   {
    "id": "page:#create/saved",
@@ -119051,6 +119058,26 @@
    "limitations": [],
    "relations": [],
    "hash": "94b8c299ee4e3739"
+  },
+  {
+   "key": "documentation:create-2050",
+   "id": "create-2050",
+   "type": "documentation",
+   "name": "Codely 2050",
+   "summary": "Explore 36 immersive experience blueprints across 10 design universes (Cinematic Realities, Spatial Futures, Synthetic Life, Liquid Dimensions, Cosmic Architecture, Post-Digital Editorial, Machine Intelligence, Beyond Minimalism, Digital Dreamscapes, Future Nostalgia). Customise palettes, frameworks, layouts and export implementation prompts, blueprint JSON, concept SVGs or demo HTML.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/2050",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "89d57ae4658a5ffb"
   },
   {
    "key": "documentation:create-saved",
