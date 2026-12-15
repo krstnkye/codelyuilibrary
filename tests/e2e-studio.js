@@ -100,6 +100,37 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   ok(await p.locator('.cx-st-vitem').count() >= 2, 'vault lists saved gradient and background');
   await p.click('.cx-st-vprev >> nth=0'); await p.waitForTimeout(800); ok(/#create\/(gradient|background)/.test(p.url()), 'vault opens a design in its tool');
 
+  /* Reference Studio */
+  await p.setViewportSize({ width: 1440, height: 900 });
+  await p.evaluate(() => { location.hash = '#create/reference'; }); await p.waitForTimeout(1200);
+  ok(!(await p.evaluate(() => { var e = document.querySelector('.cx-st-wrap'); return e && e.textContent.indexOf('forEach is not a function') !== -1; })), 'Reference Studio renders without crash');
+  ok(await p.locator('.cx-st-ref-card').count() > 0, 'Reference Studio shows component cards');
+  ok(await p.evaluate(() => { var s = document.querySelector('.cx-st-ref-stats'); return s && /\d+ components/.test(s.textContent); }), 'Reference Studio shows component count');
+  const catBtns = await p.locator('.cx-st-preset').count();
+  ok(catBtns > 1, 'Reference Studio has category filter buttons');
+  if (catBtns > 1) {
+    await p.locator('.cx-st-preset').nth(1).click({ force: true }); await p.waitForTimeout(400);
+    ok(await p.locator('.cx-st-ref-card').count() > 0, 'category filter shows filtered results');
+  }
+  /* reset to All categories and test search + inspector */
+  await p.locator('.cx-st-preset').first().click({ force: true }); await p.waitForTimeout(400);
+  await p.evaluate(() => {
+    var i = document.querySelector('.cx-st-ref-search input');
+    if (i) { i.value = 'pricing'; i.dispatchEvent(new Event('input', { bubbles: true })); }
+  });
+  await p.waitForTimeout(600);
+  ok(await p.locator('.cx-st-ref-card').count() > 0, 'Reference search returns results');
+  await p.evaluate(() => {
+    var i = document.querySelector('.cx-st-ref-search input');
+    if (i) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); }
+  });
+  await p.waitForTimeout(400);
+  if (await p.locator('.cx-st-ref-card').count() > 0) {
+    await p.locator('.cx-st-ref-card').first().click({ force: true }); await p.waitForTimeout(800);
+    ok(await p.evaluate(() => { var d = document.querySelector('.cx-st-ref-detail'); return d && d.textContent.length > 10; }), 'inspector shows component detail');
+    ok(await p.locator('button:has-text("Open in Playground")').count() > 0, 'inspector has Open in Playground button');
+  }
+
   /* Responsive */
   await p.setViewportSize({ width: 390, height: 844 }); await p.goto(base + '#create/background'); await p.waitForTimeout(900);
   ok(!(await p.isVisible('.cx-st-left')), 'layers panel is a drawer on phones');

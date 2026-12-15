@@ -14,7 +14,8 @@
   function $$(s, p) { return [].slice.call((p || document).querySelectorAll(s)); }
   function el(tag, attrs, html) {
     var e = document.createElement(tag);
-    if (attrs) Object.keys(attrs).forEach(function (k) { if (attrs[k] === false || attrs[k] == null) return; if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k] === true ? '' : attrs[k]); });
+    if (typeof attrs === 'string') { e.className = attrs; }
+    else if (attrs) Object.keys(attrs).forEach(function (k) { if (attrs[k] === false || attrs[k] == null) return; if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k] === true ? '' : attrs[k]); });
     if (html != null) e.innerHTML = html;
     return e;
   }

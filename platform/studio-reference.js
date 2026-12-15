@@ -1,6 +1,6 @@
 /* Reference Studio — #create/reference
    Visual component reference browser with categorised views, usage
-   patterns and quick-copy integration. Depends: CX.*, R (recipe array). */
+   patterns and quick-copy integration. Depends: CX.* */
 (function () {
   'use strict';
   var V = CX.views, U = CX.util, ST = CX.studio;
@@ -23,6 +23,7 @@
   V['create/reference'] = function (root) {
     root.innerHTML = '';
     root.className = 'cx-st-wrap';
+    var recipes = (CX.reg && CX.reg.list) || (Array.isArray(window.CL_R) ? window.CL_R : []);
 
     var left = el('div', 'cx-st-left cx-st-presets');
     var stage = el('div', 'cx-st-stage');
@@ -54,7 +55,7 @@
 
       /* stats */
       var stats = el('div', 'cx-st-ref-stats');
-      stats.innerHTML = '<span>' + R.length + ' components</span> · <span>' + catList().length + ' categories</span>';
+      stats.innerHTML = '<span>' + recipes.length + ' components</span> · <span>' + catList().length + ' categories</span>';
       left.appendChild(stats);
 
       /* category groups */
@@ -69,7 +70,7 @@
         ghd.textContent = g.name;
         grid.appendChild(ghd);
         g.cats.forEach(function (cat) {
-          var count = R.filter(function (r) { return r.category === cat; }).length;
+          var count = recipes.filter(function (r) { return r.category === cat; }).length;
           if (!count) return;
           var btn = el('button', 'cx-st-preset' + (selectedCat === cat ? ' active' : ''));
           btn.innerHTML = esc(cat) + ' <span class="cx-mute">' + count + '</span>';
@@ -100,7 +101,7 @@
     /* ── helpers ── */
     function catList() {
       var map = {};
-      R.forEach(function (r) {
+      recipes.forEach(function (r) {
         if (!r.category) return;
         if (!map[r.category]) map[r.category] = { name: r.category, count: 0 };
         map[r.category].count++;
@@ -109,7 +110,7 @@
     }
 
     function filtered() {
-      var list = R;
+      var list = recipes;
       if (selectedCat) list = list.filter(function (r) { return r.category === selectedCat; });
       if (searchQuery) {
         var q = searchQuery.toLowerCase();

@@ -736,7 +736,7 @@ function setupCarouselDrag(scroll){
    ================================================================ */
 
 /* ---------- helpers used across views ---------- */
-var R=window.CL_R||{};
+var R=window.CL_R||[];
 var CATS=null,COLS=null; // filled from API in init
 
 function getAllRecipes(){
