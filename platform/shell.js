@@ -51,7 +51,9 @@
 
   /* ---------------- toasts ---------------- */
   var toastBox;
-  function notify(msg, type, action) {
+  function notify(msg, type, action, opts) {
+    /* Sound is an extra cue only: the toast text is always shown. */
+    if (window.CodelyAudio && !(opts && opts.silent)) { var cue = CodelyAudio.notifySound(msg, type); if (cue) CodelyAudio.play(cue); }
     if (!toastBox) { toastBox = el('div', { class: 'cx-toasts', role: 'status', 'aria-live': 'polite' }); document.body.appendChild(toastBox); }
     var t = el('div', { class: 'cx-toast ' + (type || '') }, '<i aria-hidden="true"></i><span>' + esc(msg) + '</span>');
     if (action) { var b = el('button', { class: 'btn xs', type: 'button' }, esc(action.label)); b.onclick = function () { action.fn(); kill(); }; t.appendChild(b); }
@@ -163,7 +165,7 @@
 
   /* ---------------- clipboard + downloads ---------------- */
   function copy(text, label) {
-    function ok() { notify((label || 'Code') + ' copied'); CX.mascotEvent('celebrate'); return true; }
+    function ok() { if (window.CodelyAudio) CodelyAudio.play('copy'); notify((label || 'Code') + ' copied'); CX.mascotEvent('celebrate'); return true; }
     function fallback() {
       var ta = el('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0';
       document.body.appendChild(ta); ta.select();
@@ -176,6 +178,7 @@
     return Promise.resolve(fallback());
   }
   function download(name, data, type) {
+    if (window.CodelyAudio) CodelyAudio.play('download');
     var blob = data instanceof Blob ? data : new Blob([data], { type: type || 'text/plain;charset=utf-8' });
     var url = URL.createObjectURL(blob), a = el('a', { href: url, download: name });
     document.body.appendChild(a); a.click(); a.remove();

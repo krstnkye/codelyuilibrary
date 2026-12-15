@@ -550,6 +550,46 @@
     preview();
   }
 
+  /* ================= SOUND (F30) ================= */
+  /* Settings card for core/audio.js. Sound is an extra cue: every sound also has a visible toast or state change. */
+  function soundPanel() {
+    var A = window.CodelyAudio;
+    if (!A) return '';
+    var st = A.state(), on = st.enabled;
+    return '<section class="cx-card cx-stack" data-sound-panel aria-labelledby="st-snd-h"><h2 id="st-snd-h" style="font-size:18px">Sound</h2>' +
+      (st.supported ? '' : '<p class="cx-hint" style="margin:0" data-sound-unsupported>This browser cannot play Codely sounds. Everything else works the same.</p>') +
+      '<div class="cx-row"><button type="button" class="btn sm" data-sound aria-pressed="' + on + '">Sound effects: ' + (on ? 'on' : 'off') + '</button>' +
+      '<button type="button" class="btn sm" data-sound-preview' + (on && st.supported ? '' : ' disabled') + '>' + icon('play') + 'Preview sound</button></div>' +
+      '<label class="cx-ctrl" for="st-sound-volume">Master volume <output for="st-sound-volume">' + st.volume + '%</output><input class="cx-range" id="st-sound-volume" type="range" min="0" max="100" step="5" value="' + st.volume + '"' + (on ? '' : ' disabled') + '></label>' +
+      '<fieldset class="cx-stack" style="border:0;padding:0;margin:0"' + (on ? '' : ' disabled') + '><legend class="cx-label">Play sounds for</legend>' +
+      A.CATEGORIES.map(function (c) {
+        return '<label class="cx-row" style="gap:10px;align-items:flex-start"><input type="checkbox" data-sound-cat="' + c.k + '"' + (st.prefs[c.k] ? ' checked' : '') + '><span><b style="font-weight:600">' + esc(c.n) + '</b><br><span class="cx-hint">' + esc(c.d) + '</span></span></label>';
+      }).join('') + '</fieldset>' +
+      '<p class="cx-hint" style="margin:0" data-sound-status aria-live="polite">' + (on ? 'Sound is on. Your choices are saved in this browser.' : 'Sound is off by default and starts only after you turn it on. Browser autoplay rules are respected.') + '</p></section>';
+  }
+  function wireSound(root) {
+    var A = window.CodelyAudio, box = $('[data-sound-panel]', root);
+    if (!A || !box) return;
+    function sync() {
+      var st = A.state(), on = st.enabled, b = $('[data-sound]', box);
+      b.setAttribute('aria-pressed', String(on)); b.textContent = 'Sound effects: ' + (on ? 'on' : 'off');
+      $('[data-sound-preview]', box).disabled = !(on && st.supported);
+      $('#st-sound-volume', box).disabled = !on;
+      $('fieldset', box).disabled = !on;
+      $('[data-sound-status]', box).textContent = on ? 'Sound is on. Your choices are saved in this browser.' : 'Sound is off. Codely stays silent until you turn it on.';
+    }
+    $('[data-sound]', box).onclick = function () {
+      var on = !A.isEnabled();
+      A.setEnabled(on).then(function (ok) { if (on && !ok && A.supported()) CX.notify('Your browser has not allowed sound yet. Click Preview sound to try again.', 'info', null, { silent: true }); });
+      sync();
+    };
+    $('[data-sound-preview]', box).onclick = function () { A.preview(); };
+    var vol = $('#st-sound-volume', box);
+    vol.oninput = function () { A.setVolume(vol.value); vol.parentNode.querySelector('output').textContent = A.getVolume() + '%'; };
+    vol.onchange = function () { A.preview(); };
+    $$('[data-sound-cat]', box).forEach(function (cb) { cb.onchange = function () { A.setPref(cb.getAttribute('data-sound-cat'), cb.checked); }; });
+  }
+
   /* ================= SETTINGS ================= */
   V.settings = function (root) {
     CX.setMeta('Settings', 'Theme, motion, data export and AI provider status.');
@@ -557,7 +597,7 @@
     root.innerHTML = '<div class="cx-page cx-narrow"><div class="cx-head"><div><span class="cx-eyebrow">Workspace</span><h1>Settings</h1><p>Preferences are stored in this browser.</p></div></div><div class="cx-stack">' +
       '<section class="cx-card cx-stack"><h2 style="font-size:18px">Appearance</h2><div class="cx-field"><span class="cx-label" id="st-th">Theme</span><div class="cx-seg" role="group" aria-labelledby="st-th">' + CX.THEMES.map(function (t) { return '<button type="button" data-th="' + t.k + '" aria-pressed="' + (t.k === theme) + '">' + esc(t.n) + '</button>'; }).join('') + '</div></div>' +
       '<div class="cx-field"><span class="cx-label" id="st-mo">Motion</span><div class="cx-seg" role="group" aria-labelledby="st-mo"><button type="button" data-mo="system" aria-pressed="' + (motion === 'system') + '">Follow system</button><button type="button" data-mo="reduce" aria-pressed="' + (motion === 'reduce') + '">Reduce</button><button type="button" data-mo="full" aria-pressed="' + (motion === 'full') + '">Full</button></div></div>' +
-      '<div class="cx-row"><button type="button" class="btn sm" data-intro>' + icon('play') + 'Replay intro</button>' + (LAB.setSound ? '<button type="button" class="btn sm" data-sound aria-pressed="' + !!LAB.getSound() + '">Sound effects: ' + (LAB.getSound() ? 'on' : 'off') + '</button>' : '') + '</div>' + (LAB.setSoundVolume ? '<label class="cx-ctrl" for="st-sound-volume">Sound volume <output for="st-sound-volume">' + LAB.getSoundVolume() + '%</output><input class="cx-range" id="st-sound-volume" type="range" min="0" max="100" step="5" value="' + LAB.getSoundVolume() + '"></label>' : '') + '<p class="cx-hint">Sound is off by default and starts only after you opt in. Browser autoplay restrictions are respected.</p></section>' +
+      '<div class="cx-row"><button type="button" class="btn sm" data-intro>' + icon('play') + 'Replay intro</button></div></section>' + soundPanel() +
       '<section class="cx-card cx-stack"><h2 style="font-size:18px">AI provider</h2><div class="cx-provider" data-ai><span class="cx-spin"></span> Checking…</div><p class="cx-hint" style="margin:0">API keys are only ever set on the server in a <code>.env</code> file. Codely never asks for keys in the browser.</p></section>' +
       '<section class="cx-card cx-stack"><h2 style="font-size:18px">Your data</h2>' + localNote() + '<div class="cx-row"><button type="button" class="btn sm" data-exp>' + icon('download') + 'Export workspace (.json)</button><label class="btn sm" style="cursor:pointer">' + icon('upload') + 'Import workspace<input type="file" accept="application/json,.json" data-imp class="cx-sr"></label></div><p class="cx-hint" style="margin:0">Import adds projects, collections, brand kits and favorites. It never overwrites or deletes what you already have.</p>' +
       '<hr style="border:0;border-top:1px solid var(--c-border);width:100%"><div><h3 style="font-size:15px;color:var(--c-error)">Danger zone</h3><p class="cx-hint">Deletes every project, collection, brand kit, favorite and AI result in this browser.</p><button type="button" class="btn sm danger" data-clear>' + icon('trash') + 'Delete all local data</button></div></section>' +
@@ -565,8 +605,7 @@
     $$('[data-th]', root).forEach(function (b) { b.onclick = function () { CX.applyTheme(b.getAttribute('data-th')); $$('[data-th]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }; });
     $$('[data-mo]', root).forEach(function (b) { b.onclick = function () { var v = b.getAttribute('data-mo'); if (LAB.setMotion) LAB.setMotion(v === 'system' ? null : v); $$('[data-mo]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); CX.notify('Motion: ' + b.textContent, 'info'); }; });
     $('[data-intro]', root).onclick = function () { if (LAB.replayBoot) LAB.replayBoot(); else CX.notify('Intro is not available', 'info'); };
-    var sb = $('[data-sound]', root); if (sb) sb.onclick = function () { var on = !LAB.getSound(); LAB.setSound(on); sb.setAttribute('aria-pressed', String(on)); sb.textContent = 'Sound effects: ' + (on ? 'on' : 'off'); };
-    var svl = $('#st-sound-volume', root); if (svl) svl.oninput = function () { LAB.setSoundVolume(svl.value); svl.parentNode.querySelector('output').textContent = LAB.getSoundVolume() + '%'; };
+    wireSound(root);
     var accountBox = $('[data-settings-account]', root);
     CX.auth.ready().then(function (user) {
       if (!accountBox.isConnected) return;

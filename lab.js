@@ -51,10 +51,11 @@ function setXray(v){
   refreshXrayIframes();
 }
 
-function getSound(){return lsg('codely-sound',false)}
-function getSoundVolume(){var v=Number(lsg('codely-sound-volume',35));return isFinite(v)?Math.max(0,Math.min(100,v)):35}
-function setSoundVolume(v){lss('codely-sound-volume',Math.max(0,Math.min(100,Number(v)||0)));syncToggles()}
-function setSound(v){lss('codely-sound',!!v);syncToggles();if(v){var ctx=getAudioCtx();if(ctx&&ctx.state==='suspended'&&ctx.resume)ctx.resume().then(function(){playSound('on')}).catch(function(){})}}
+/* Sound lives in core/audio.js (window.CodelyAudio). These wrappers keep the older LAB API working. */
+function getSound(){return window.CodelyAudio?CodelyAudio.isEnabled():lsg('codely-sound',false)===true}
+function getSoundVolume(){return window.CodelyAudio?CodelyAudio.getVolume():50}
+function setSoundVolume(v){if(window.CodelyAudio)CodelyAudio.setVolume(v);else lss('codely-sound-volume',Math.max(0,Math.min(100,Number(v)||0)));syncToggles()}
+function setSound(v){if(window.CodelyAudio)CodelyAudio.setEnabled(!!v);else lss('codely-sound',!!v);syncToggles()}
 
 function getIntroSeen(){return lsg('codely-intro-seen',false)}
 function setIntroSeen(){lss('codely-intro-seen',true)}
@@ -67,32 +68,14 @@ function setIntroSeen(){lss('codely-intro-seen',true)}
 })();
 
 /* ===== SOUND ===== */
-function getAudioCtx(){
-  if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
-  return audioCtx;
-}
-var SOUNDS={
-  copy:{f:880,d:.08,t:'square'},
-  tick:{f:1200,d:.04,t:'sine'},
-  flip:{f:440,d:.12,t:'triangle'},
-  on:{f:660,d:.06,t:'sine'},
-  off:{f:330,d:.06,t:'sine'}
-};
 function playSound(type){
-  if(!getSound())return;
-  var ctx=getAudioCtx();if(!ctx)return;
-  if(ctx.state==='suspended'&&ctx.resume){ctx.resume().then(function(){playSound(type)}).catch(function(){});return}
-  try{
-    var s=SOUNDS[type]||SOUNDS.tick;
-    var osc=ctx.createOscillator();
-    var gain=ctx.createGain();
-    osc.type=s.t;osc.frequency.value=s.f;
-    gain.gain.setValueAtTime(0.18*(getSoundVolume()/100),ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+s.d);
-    osc.connect(gain);gain.connect(ctx.destination);
-    osc.start();osc.stop(ctx.currentTime+s.d+0.01);
-  }catch(e){}
+  if(!window.CodelyAudio)return {played:false,reason:'unsupported'};
+  return CodelyAudio.play(type);
 }
+/* Event bus -> cues. AI answers chime once when finished (not when stopped); errors use the error cue. */
+Codely.on('ai-done',function(d){if(!d||!d.stopped)playSound('ai')});
+Codely.on('error',function(){playSound('error')});
+Codely.on('achievement',function(){playSound('achievement')});
 
 /* ===== MASCOT IMAGE (3D brand mascot) ===== */
 var MASCOT_SRC='mascot.webp';
@@ -456,8 +439,9 @@ function buildSettingsPopover(){
   pop.innerHTML='<h3>SETTINGS</h3>'
     +'<button class="sw" role="switch" aria-checked="'+isReduced()+'" id="sw-motion"><div><span>Reduce motion</span><small>Simplify animations</small></div><i></i></button>'
     +'<button class="sw" role="switch" aria-checked="'+getXray()+'" id="sw-xray"><div><span>Design X-Ray</span><small>Inspect layout and tokens</small></div><i></i></button>'
-    +'<button class="sw" role="switch" aria-checked="'+getSound()+'" id="sw-sound"><div><span>UI Sounds</span><small>Off by default; starts only after you opt in</small></div><i></i></button>'
+    +'<button class="sw" role="switch" aria-checked="'+getSound()+'" id="sw-sound"><div><span>Sound effects</span><small>Off by default; starts only after you opt in</small></div><i></i></button>'
     +'<label class="sound-volume" for="sound-volume">Sound volume <output id="sound-volume-out">'+getSoundVolume()+'%</output><input id="sound-volume" type="range" min="0" max="100" step="5" value="'+getSoundVolume()+'"></label>'
+    +'<button class="btn sm ghost" id="sw-preview" style="margin-top:8px">Preview sound</button> '
     +'<button class="btn sm ghost" id="sw-replay" style="margin-top:8px">Replay intro</button>';
   document.body.appendChild(pop);
 
@@ -473,11 +457,16 @@ function buildSettingsPopover(){
   };
   pop.querySelector('#sw-sound').onclick=function(){
     var now=getSound();
-    if(now)playSound('off');
     setSound(!now);
     this.setAttribute('aria-checked',String(!now));
   };
-  pop.querySelector('#sound-volume').oninput=function(){setSoundVolume(this.value);pop.querySelector('#sound-volume-out').textContent=getSoundVolume()+'%';if(getSound())playSound('tick')};
+  pop.querySelector('#sound-volume').oninput=function(){setSoundVolume(this.value);pop.querySelector('#sound-volume-out').textContent=getSoundVolume()+'%'};
+  pop.querySelector('#sound-volume').onchange=function(){if(window.CodelyAudio&&getSound())CodelyAudio.preview()};
+  pop.querySelector('#sw-preview').onclick=function(){
+    if(!window.CodelyAudio)return;
+    if(!getSound()){if(window.CX&&CX.notify)CX.notify('Turn on sound effects first to hear a preview.','info');return}
+    CodelyAudio.preview();
+  };
   pop.querySelector('#sw-replay').onclick=function(){
     pop.classList.remove('on');
     replayBoot();
@@ -1466,6 +1455,7 @@ function viewStudio(app){
       app.querySelectorAll('[data-st]').forEach(function(b){b.setAttribute('aria-pressed','false')});
       btn.setAttribute('aria-pressed','true');
       if(studioBot)studioBot.play(current,{force:true});
+      playSound('mascot');
       var lbl=document.getElementById('studio-label');
       if(lbl)lbl.innerHTML='State: <b>'+current+'</b>';
       var desc=document.getElementById('studio-description');
@@ -1476,6 +1466,7 @@ function viewStudio(app){
   var popBtn=document.getElementById('studio-pop');
   if(popBtn)popBtn.addEventListener('click',function(){
     showMascotPop(descriptions[current],3000,current);
+    playSound('mascot');
   });
   wrapHeadings(app);setupReveals(app);
 }
