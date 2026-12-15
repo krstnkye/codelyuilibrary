@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-15T07:03:43.003Z",
+ "syncedAt": "2026-12-15T07:10:01.126Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -11,11 +11,11 @@
   "lessons": 11,
   "prompts": 42,
   "studioDocs": 70,
-  "resources": 2408,
+  "resources": 2409,
   "resourceTypes": {
    "component": 2186,
    "prompt": 42,
-   "documentation": 112,
+   "documentation": 113,
    "product": 7,
    "smart-block": 4,
    "design-system": 1,
@@ -46174,6 +46174,13 @@
    "title": "Codely 2050",
    "href": "#create/2050",
    "hash": "72dc8a4c0e95f869"
+  },
+  {
+   "id": "page:#create/atlas",
+   "kind": "page",
+   "title": "Design Atlas",
+   "href": "#create/atlas",
+   "hash": "ef9477e08a5bff27"
   },
   {
    "id": "page:#create/saved",
@@ -119078,6 +119085,26 @@
    "limitations": [],
    "relations": [],
    "hash": "89d57ae4658a5ffb"
+  },
+  {
+   "key": "documentation:create-atlas",
+   "id": "create-atlas",
+   "type": "documentation",
+   "name": "Design Atlas",
+   "summary": "Visual design-system explorer and token builder. Edit colour palettes with contrast ratings, preview a type scale across 10 sizes, inspect spacing and radius scales, audit shadows and export design tokens as CSS variables, JSON or Tailwind config. Includes a WCAG contrast checker and live component preview.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/atlas",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "4885f594ce8831bb"
   },
   {
    "key": "documentation:create-saved",

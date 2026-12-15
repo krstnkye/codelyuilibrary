@@ -297,7 +297,8 @@ var NAV_IC={
   brand:'<path class="a" d="M9 2.3a6.7 6.7 0 0 0 0 13.4c1 0 1.5-.6 1.5-1.3 0-.9-.8-1.2-.8-2 0-.8.6-1.4 1.4-1.4h1.7a2.9 2.9 0 0 0 2.9-2.9C15.7 4.9 12.7 2.3 9 2.3z"/><circle class="g2" cx="5.6" cy="8.4" r="1.1"/><circle class="g" cx="7.6" cy="5.4" r="1.1"/><circle class="g2" cx="11.2" cy="5.6" r="1.1"/>',
   star:'<path class="a" d="M9 2.2l2 4.2 4.6.6-3.4 3.2.9 4.6L9 12.6l-4.1 2.2.9-4.6L2.4 7l4.6-.6z"/><path class="f" d="M15.2 1.6l.45 1 1 .45-1 .45-.45 1-.45-1-1-.45 1-.45z"/>',
   clock:'<circle class="b" cx="9" cy="9" r="6.6"/><path class="a" d="M9 5.2V9l2.6 1.6"/><path class="a" d="M1.4 5.5A8 8 0 0 1 4 2.3"/>',
-  c2050:'<path class="a" d="M9 2l5.5 3.2v6.4L9 14.8 3.5 11.6V5.2z"/><path class="b" d="M9 8.8L3.5 5.2M9 8.8v6M9 8.8l5.5-3.6"/><circle class="f" cx="9" cy="8.8" r="1.4"/>'
+  c2050:'<path class="a" d="M9 2l5.5 3.2v6.4L9 14.8 3.5 11.6V5.2z"/><path class="b" d="M9 8.8L3.5 5.2M9 8.8v6M9 8.8l5.5-3.6"/><circle class="f" cx="9" cy="8.8" r="1.4"/>',
+  atlas:'<circle class="b" cx="9" cy="9" r="6.6"/><path class="a" d="M4.2 5h9.6M4.2 9h9.6M4.2 13h9.6"/><circle class="f" cx="6" cy="5" r="1.2"/><circle class="f" cx="12" cy="9" r="1.2"/><circle class="f" cx="8" cy="13" r="1.2"/>'
 };
 function navIcon(k,tone){
   return '<span class="ni'+(tone?' ni-'+tone:'')+'" aria-hidden="true"><svg viewBox="0 0 18 18">'+(NAV_IC[k]||'')+'</svg></span>';
@@ -318,6 +319,7 @@ function buildSidebar(){
   h+='<a href="#create/motion" class="nl" data-v="create/motion">'+navIcon('mot')+'Motion Studio</a>';
   h+='<a href="#create/director" class="nl" data-v="create/director">'+navIcon('dir')+'Motion Director</a>';
 h+='<a href="#create/2050" class="nl" data-v="create/2050">'+navIcon('c2050')+'Codely 2050</a>';
+  h+='<a href="#create/atlas" class="nl" data-v="create/atlas">'+navIcon('atlas')+'Design Atlas</a>';
   h+='<h6>BUILD</h6>';
   h+='<a href="#playground" class="nl" data-v="playground">'+navIcon('play','v')+'Playground</a>';
   h+='<a href="#ai" class="nl" data-v="ai">'+navIcon('finder')+'AI Studio</a>';
