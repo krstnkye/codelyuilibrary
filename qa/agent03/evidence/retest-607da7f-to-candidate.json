@@ -1,0 +1,662 @@
+{
+  "from": "607da7fe461352d2216f9bde95e61006f2f93b8c",
+  "to": "e0ccf58a0fd2d40fc3c53ea98f176447f6bcbaaa",
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "id": "arrow-slide-button",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "gradient-border-button",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "outline-fill-button",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "3d-press-button",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "3d-tilt-image",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "grayscale-to-colour",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "polaroid-stack",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "caption-slide-up-overlay",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "typewriter-headline",
+      "parts": [
+        "html",
+        "js"
+      ]
+    },
+    {
+      "id": "rotating-words",
+      "parts": [
+        "css",
+        "js"
+      ]
+    },
+    {
+      "id": "animated-link-underline",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "number-count-up",
+      "parts": [
+        "css",
+        "js"
+      ]
+    },
+    {
+      "id": "slide-in-from-sides",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "staggered-list-reveal",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "zoom-in-on-scroll",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "back-to-top-button",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "hide-on-scroll-header",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "count-up-when-visible",
+      "parts": [
+        "css",
+        "js"
+      ]
+    },
+    {
+      "id": "faq-accordion",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "lift-feature-card",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "flip-card",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "spotlight-hover-card",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "numbered-step-card",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "floating-label-input",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "glow-focus-input",
+      "parts": [
+        "html",
+        "css"
+      ]
+    },
+    {
+      "id": "custom-checkbox",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "toggle-switch",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "pill-radio-selector",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "submit-with-success-state",
+      "parts": [
+        "html",
+        "css"
+      ]
+    },
+    {
+      "id": "inline-opt-in-row",
+      "parts": [
+        "html"
+      ]
+    },
+    {
+      "id": "error-shake-validation",
+      "parts": [
+        "html"
+      ]
+    },
+    {
+      "id": "starfield-particles",
+      "parts": [
+        "css",
+        "js"
+      ]
+    },
+    {
+      "id": "lift-and-shadow",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "center-out-underline",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "border-draw",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "icon-spin",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "fill-from-bottom",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "text-swap-slide",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "focus-dim-siblings",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "hover-tooltip",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "image-tint-overlay",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "mobile-hamburger-menu",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "sliding-underline-nav",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "pill-navigation",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "hover-dropdown-menu",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "mobile-bottom-sheet",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "two-step-opt-in-popup",
+      "parts": [
+        "html"
+      ]
+    },
+    {
+      "id": "boxed-countdown-to-date",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "evergreen-visitor-countdown",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "inline-offer-ends-in",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "circular-ring-countdown",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "sticky-countdown-bar",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "daily-midnight-countdown",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "countdown-with-expiry-action",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "blur-reveal-text",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "fade-up-headline",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "diagonal-image-reveal",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "slide-up-on-scroll",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "slide-right-on-scroll",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "multi-direction-scroll-reveal",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "parallax-layers-hero",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "frosted-glass-plan-card",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "neumorphic-button",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "neumorphic-toggle",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "glass-login-panel",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "glass-icon-dock",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "monthly-yearly-pricing-toggle",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "single-offer-price-card",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "pricing-slider-calculator",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "horizontal-plan-picker",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "icon-feature-grid",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "logo-cloud-grid",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "feature-tabs-with-preview",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "fading-quote-carousel",
+      "parts": [
+        "css",
+        "js"
+      ]
+    },
+    {
+      "id": "testimonial-card-with-stars",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "team-member-grid",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "video-testimonial-card",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "plus-icon-faq",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "single-open-accordion",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "numbered-accordion",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "underline-tabs",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "pill-segmented-tabs",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "image-carousel",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "fade-slideshow",
+      "parts": [
+        "css",
+        "js"
+      ]
+    },
+    {
+      "id": "3d-coverflow-carousel",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "css-tooltip",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "four-direction-tooltips",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "hover-card-preview",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "animated-bounce-tooltip",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "alert-banners-set",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "recent-sale-popup",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "notification-bell-dropdown",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "dots-pagination",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "expanding-search-bar",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "live-filter-grid",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "page-load-progress-bar",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "staggered-reveal-on-scroll",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "mega-menu",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "collapsible-sidebar-layout",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "bottom-mobile-tab-bar",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "glass-button",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "scramble-text-reveal",
+      "parts": [
+        "css",
+        "js"
+      ]
+    },
+    {
+      "id": "outline-fill-on-hover-text",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "image-zoom-with-caption-slide",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "border-draw-on-hover",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "flip-card-3d",
+      "parts": [
+        "css"
+      ]
+    },
+    {
+      "id": "slide-in-side-drawer",
+      "parts": [
+        "html",
+        "css",
+        "js"
+      ]
+    }
+  ]
+}

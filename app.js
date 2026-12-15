@@ -567,11 +567,34 @@ function renderSearch(app){
   var results;
   if(window.CodelyRegistry&&window.CX&&CX.reg)results=CodelyRegistry.query(CX.reg,{q:q}).map(function(rec){return rec.raw});
   else results=R.filter(function(r){return r.n.toLowerCase().indexOf(q)!==-1||r.d.toLowerCase().indexOf(q)!==-1||r.c.indexOf(q)!==-1});
-  sec.innerHTML='<div class="page-h"><h1>Search: "'+esc(q)+'"</h1><p style="color:var(--mute)">'+results.length+' result'+(results.length!==1?'s':'')+'</p></div>';
+  /* Search ranking returns at most 100 matches; say so instead of presenting 100 as the full count. */
+  var capped=results.length>=100;
+  sec.innerHTML='<div class="page-h"><h1>Search: "'+esc(q)+'"</h1><p style="color:var(--mute)" data-search-count>'+(capped?'Top '+results.length+' matches. Add words to narrow the search.':results.length+' result'+(results.length!==1?'s':''))+'</p></div>';
   if(!results.length){sec.innerHTML+='<div class="empty">No approved recipes match the full request. Try fewer words or <a href="#components?q='+encodeURIComponent(q)+'">review related alternatives</a>.</div>';app.appendChild(sec);return}
+  /* Bounded rendering: building every card at once blocked the main thread for over a second.
+     Render a page of cards, in ranked order, and append the next page on request. */
+  var PAGE=24,shown=0;
   var grid=el('div','rgrid');
-  results.forEach(function(r){grid.appendChild(recipeCard(r))});
+  var foot=el('div','search-more');
+  foot.style.cssText='display:flex;flex-direction:column;align-items:center;gap:8px;margin:24px 0';
+  var status=el('p','');status.setAttribute('aria-live','polite');status.style.color='var(--mute)';
+  var moreBtn=el('button','btn');moreBtn.type='button';moreBtn.setAttribute('data-search-more','');
+  function page(focusNew){
+    var next=results.slice(shown,shown+PAGE);
+    next.forEach(function(r){grid.appendChild(recipeCard(r))});
+    var first=grid.children[shown];
+    shown+=next.length;
+    status.textContent='Showing '+shown+' of '+results.length;
+    var left=results.length-shown;
+    moreBtn.hidden=left<=0;
+    moreBtn.textContent='Show '+Math.min(PAGE,left)+' more';
+    if(focusNew&&first){var b=first.querySelector('[data-open]');if(b)b.focus()}
+  }
+  moreBtn.addEventListener('click',function(){page(true);lazyPreviews()});
+  page(false);
+  foot.appendChild(status);foot.appendChild(moreBtn);
   sec.appendChild(grid);
+  sec.appendChild(foot);
   app.appendChild(sec);
 }
 

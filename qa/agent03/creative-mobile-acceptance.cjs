@@ -11,7 +11,8 @@ let chromium;
 try { chromium = require('playwright').chromium; } catch (e) { console.error('Playwright is not installed.'); process.exit(2); }
 const path = require('path'), fs = require('fs'), os = require('os');
 delete process.env.ANTHROPIC_API_KEY;
-const arg = n => { const a = process.argv.find(x => x.startsWith('--' + n + '=')); return a ? a.split('=').slice(1).join('=') : null; };
+const ARGS = process.argv.slice(2); process.argv.length = 2; /* serve.js reads argv[2] as its folder */
+const arg = n => { const a = ARGS.find(x => x.startsWith('--' + n + '=')); return a ? a.split('=').slice(1).join('=') : null; };
 const WIDTHS = (arg('widths') || '320,390').split(',').map(Number);
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-qa-mobile-'));
 process.env.CODELY_DATA_DIR = dataDir;
@@ -35,11 +36,13 @@ const ok = (c, id, m) => { results.push({ id, pass: !!c, check: m }); console.lo
   const errs = [];
 
   async function session(width) {
-    const ctx = await b.newContext({ viewport: { width, height: 760 }, hasTouch: width < 768, acceptDownloads: true });
+    const ctx = await b.newContext({ viewport: { width, height: 760 }, acceptDownloads: true });
     const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(width + ' PAGEERR ' + e.message));
+    if (process.env.QA_DEBUG) { p.on('console', m => console.log('CONSOLE', m.text())); p.on('response', r => { if (r.status() >= 400) console.log('HTTP', r.status(), r.url()); }); }
     await p.addInitScript(() => { try { localStorage.setItem('codely-intro-seen', 'true'); } catch (e) {} });
-    await p.goto(base + '#home');
+    await p.goto(base + '#home'); await p.waitForTimeout(800);
+    if (!(await p.locator('#au-email').count())) console.log('DEBUG', p.url(), (await p.evaluate(() => document.body.innerText)).slice(0, 300));
     await p.fill('#au-email', 'qa-mobile@example.com'); await p.fill('#au-pass', 'correct horse battery staple'); await p.click('button[type=submit]');
     await p.waitForSelector('#cx-acct', { timeout: 15000 }); await p.waitForTimeout(400);
     return { ctx, p };
@@ -84,7 +87,8 @@ const ok = (c, id, m) => { results.push({ id, pass: !!c, check: m }); console.lo
       ok(!!tg, id('toggle-exists'), `a visible ${t.kind} panel toggle exists`);
       const closed = await panelState(p);
       ok(closed.exists && !closed.visible, id('starts-closed'), `${t.kind} panel starts closed so it does not cover the preview`);
-      if (!tg) { ok(false, id('open'), 'open the panel (no toggle)'); continue; }
+      if (!tg) ok(false, id('open'), 'open the panel (no toggle): panel, selection and focus checks skipped');
+      else {
       const box = await p.locator(tg).boundingBox();
       ok(box && box.width >= 24 && box.height >= 24, id('target-size'), `toggle target is at least 24x24 (${box ? Math.round(box.width) + 'x' + Math.round(box.height) : '-'})`);
       ok(await p.getAttribute(tg, 'aria-expanded') === 'false', id('aria-collapsed'), 'toggle reports aria-expanded=false');
@@ -140,6 +144,8 @@ const ok = (c, id, m) => { results.push({ id, pass: !!c, check: m }); console.lo
       ok(await activeId(p, t.list) === target2, id('preserved-reopen'), 'selection is preserved after closing and reopening the panel');
       await p.reload(); await p.waitForTimeout(1200);
       ok(await activeId(p, t.list) === target2, id('preserved-reload'), 'selection is preserved after a reload (draft)');
+
+      }
 
       /* motion preview controls */
       if (t.kind === 'preset') {

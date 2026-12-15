@@ -1,0 +1,24 @@
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+===LINT
+✓ 379 files and 2186 recipes look good
+===MOTION
+      "recommendation": "Reconcile metadata after human review."
+    }
+  ]
+}
+===REG
+    "expanding-search-bar: motion review missing"
+  ],
+  "warningCount": 199
+}
