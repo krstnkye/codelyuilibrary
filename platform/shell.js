@@ -397,7 +397,7 @@
 
   /* ---------------- command palette ---------------- */
   var PAGES = [
-    ['Home', '#home', 'home'], ['Components', '#components', 'grid'], ['Sections', '#sections', 'layers'], ['Templates', '#templates', 'layers'], ['Animations', '#animations', 'spark'],
+    ['Home', '#home', 'home'], ['Codely Studio', '#create/studio', 'spark'], ['Gradient Maker', '#create/gradient', 'palette'], ['Background Maker', '#create/background', 'layers'], ['My Studio designs', '#create/saved', 'folder'], ['Components', '#components', 'grid'], ['Sections', '#sections', 'layers'], ['Templates', '#templates', 'layers'], ['Animations', '#animations', 'spark'],
     ['Create a website or funnel', '#create', 'plus'], ['Playground', '#playground', 'code'], ['AI Studio', '#ai', 'spark'], ['Learn', '#learn', 'book'], ['Accessibility checker', '#a11y', 'a11y'], ['Dashboard', '#dashboard', 'home'],
     ['Projects', '#projects', 'folder'], ['Collections', '#collections', 'layers'], ['Favorites', '#favorites', 'star'], ['Brand kits', '#brand-kits', 'palette'], ['Settings', '#settings', 'gear'],
     ['Pricing', '#pricing', 'bolt'], ['About Codely', '#about', 'user'], ['Code Library (classic)', '#library', 'list'], ['Explorer (lab)', '#explore', 'grid'], ['Find My Component', '#finder', 'search'],
@@ -516,7 +516,8 @@
     if (LAB && LAB.beforeRoute) try { LAB.beforeRoute(r.path); } catch (e) {}
     app.innerHTML = '';
     app.classList.remove('lab-view');
-    $$('.sb a.nl').forEach(function (a) { var v = a.getAttribute('data-v'); a.classList.toggle('on', v === r.path || v === r.view); if (v === r.path || v === r.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var exact = $$('.sb a.nl').some(function (a) { return a.getAttribute('data-v') === r.path; });
+    $$('.sb a.nl').forEach(function (a) { var v = a.getAttribute('data-v'), on = exact ? v === r.path : v === r.view; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $$('.cx-topnav a').forEach(function (a) { if (a.getAttribute('data-nav') === r.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     var sb = $('#sb'); if (sb) sb.classList.remove('on');
     var root = el('div', { class: 'cxp' });

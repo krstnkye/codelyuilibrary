@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-11T06:02:31.571Z",
+ "syncedAt": "2026-12-15T05:47:24.021Z",
  "stats": {
   "components": 809,
   "categories": 57,
@@ -10,12 +10,13 @@
   "withJavaScript": 437,
   "lessons": 11,
   "prompts": 42,
-  "resources": 949,
+  "studioDocs": 49,
+  "resources": 1003,
   "resourceTypes": {
    "component": 809,
    "prompt": 42,
-   "documentation": 35,
-   "product": 6,
+   "documentation": 88,
+   "product": 7,
    "smart-block": 4,
    "design-system": 1,
    "website-kit": 1,
@@ -18664,6 +18665,13 @@
    "hash": "8878f01cbc04b8dc"
   },
   {
+   "id": "product:studio",
+   "kind": "product",
+   "title": "Codely Studio",
+   "href": "#create/studio",
+   "hash": "b7f8976b0506cac7"
+  },
+  {
    "id": "prompt:ui-component-from-brief",
    "kind": "prompt",
    "title": "Build one UI component from a short brief",
@@ -18958,6 +18966,349 @@
    "hash": "450ab3fb31d9e89d"
   },
   {
+   "id": "studio:overview",
+   "kind": "studio",
+   "title": "Codely Studio",
+   "href": "#create",
+   "hash": "639f4b158661d637"
+  },
+  {
+   "id": "studio:gradient-maker",
+   "kind": "studio",
+   "title": "Gradient Maker",
+   "href": "#create/gradient",
+   "hash": "4180c21009ce621f"
+  },
+  {
+   "id": "studio:background-maker",
+   "kind": "studio",
+   "title": "Background Maker",
+   "href": "#create/background",
+   "hash": "352dd48ffdee6adf"
+  },
+  {
+   "id": "studio:generators:minimal",
+   "kind": "studio",
+   "title": "Minimal & professional background generators",
+   "href": "#create/background?tab=add",
+   "hash": "f51eac17aae38429"
+  },
+  {
+   "id": "studio:generators:modern",
+   "kind": "studio",
+   "title": "Modern & creative background generators",
+   "href": "#create/background?tab=add",
+   "hash": "bb9b1076c84024be"
+  },
+  {
+   "id": "studio:generators:tech",
+   "kind": "studio",
+   "title": "Futuristic & techy background generators",
+   "href": "#create/background?tab=add",
+   "hash": "bd1eb4019fafcd27"
+  },
+  {
+   "id": "studio:generators:atmos",
+   "kind": "studio",
+   "title": "Atmospheric & cinematic background generators",
+   "href": "#create/background?tab=add",
+   "hash": "03ac3f5fb1d96e10"
+  },
+  {
+   "id": "studio:generators:retro",
+   "kind": "studio",
+   "title": "Retro & experimental background generators",
+   "href": "#create/background?tab=add",
+   "hash": "de493dc953596193"
+  },
+  {
+   "id": "studio:generators:interactive",
+   "kind": "studio",
+   "title": "Interactive & animated background generators",
+   "href": "#create/background?tab=add",
+   "hash": "13bb247135b990ca"
+  },
+  {
+   "id": "studio:gradient-presets:codely-signature",
+   "kind": "studio",
+   "title": "Codely Signature gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "c881820afad5fa70"
+  },
+  {
+   "id": "studio:gradient-presets:sunset",
+   "kind": "studio",
+   "title": "Sunset gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "6c1b85b1249df516"
+  },
+  {
+   "id": "studio:gradient-presets:ocean",
+   "kind": "studio",
+   "title": "Ocean gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "1065203e3f0a2ec8"
+  },
+  {
+   "id": "studio:gradient-presets:aurora",
+   "kind": "studio",
+   "title": "Aurora gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "52b3060d53ad46b4"
+  },
+  {
+   "id": "studio:gradient-presets:cosmic",
+   "kind": "studio",
+   "title": "Cosmic gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "37488e432d0e7e2d"
+  },
+  {
+   "id": "studio:gradient-presets:pastel",
+   "kind": "studio",
+   "title": "Pastel gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "cb72af5adc41a134"
+  },
+  {
+   "id": "studio:gradient-presets:neon",
+   "kind": "studio",
+   "title": "Neon gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "67d82434b1f598fe"
+  },
+  {
+   "id": "studio:gradient-presets:cyberpunk",
+   "kind": "studio",
+   "title": "Cyberpunk gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "f0700e0cdb20b55f"
+  },
+  {
+   "id": "studio:gradient-presets:nature",
+   "kind": "studio",
+   "title": "Nature gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "0770d9d18e9ed8b6"
+  },
+  {
+   "id": "studio:gradient-presets:tropical",
+   "kind": "studio",
+   "title": "Tropical gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "ab3b15204269de6f"
+  },
+  {
+   "id": "studio:gradient-presets:luxury",
+   "kind": "studio",
+   "title": "Luxury gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "790ae578b520c8bd"
+  },
+  {
+   "id": "studio:gradient-presets:metallic",
+   "kind": "studio",
+   "title": "Metallic gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "f0c565186186beeb"
+  },
+  {
+   "id": "studio:gradient-presets:holographic",
+   "kind": "studio",
+   "title": "Holographic gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "82a28d33ea0dc0ce"
+  },
+  {
+   "id": "studio:gradient-presets:monochrome",
+   "kind": "studio",
+   "title": "Monochrome gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "50046b4789d585f7"
+  },
+  {
+   "id": "studio:gradient-presets:minimalist",
+   "kind": "studio",
+   "title": "Minimalist gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "29c2c968b7c72472"
+  },
+  {
+   "id": "studio:gradient-presets:dark-mode",
+   "kind": "studio",
+   "title": "Dark Mode gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "4e358ba8c1cee5fd"
+  },
+  {
+   "id": "studio:gradient-presets:light-mode",
+   "kind": "studio",
+   "title": "Light Mode gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "55d5f3740c993ef6"
+  },
+  {
+   "id": "studio:gradient-presets:modern-saas",
+   "kind": "studio",
+   "title": "Modern SaaS gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "b413be5971e20cc7"
+  },
+  {
+   "id": "studio:gradient-presets:retro",
+   "kind": "studio",
+   "title": "Retro gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "0a113f7b138df0f1"
+  },
+  {
+   "id": "studio:gradient-presets:vaporwave",
+   "kind": "studio",
+   "title": "Vaporwave gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "f04b6709fc07a247"
+  },
+  {
+   "id": "studio:gradient-presets:candy",
+   "kind": "studio",
+   "title": "Candy gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "b9135f95cab21f14"
+  },
+  {
+   "id": "studio:gradient-presets:iridescent",
+   "kind": "studio",
+   "title": "Iridescent gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "f763c501149243a2"
+  },
+  {
+   "id": "studio:gradient-presets:cinematic",
+   "kind": "studio",
+   "title": "Cinematic gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "721b2ed93bb4bada"
+  },
+  {
+   "id": "studio:gradient-presets:editorial",
+   "kind": "studio",
+   "title": "Editorial gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "ab08878c218f6286"
+  },
+  {
+   "id": "studio:gradient-presets:experimental",
+   "kind": "studio",
+   "title": "Experimental gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "724fa46904c79680"
+  },
+  {
+   "id": "studio:background-presets:codely-signature",
+   "kind": "studio",
+   "title": "Codely Signature background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "aefa7462cfea8bc4"
+  },
+  {
+   "id": "studio:background-presets:minimal-essentials",
+   "kind": "studio",
+   "title": "Minimal Essentials background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "4ba7bf33e9698e91"
+  },
+  {
+   "id": "studio:background-presets:developer-backgrounds",
+   "kind": "studio",
+   "title": "Developer Backgrounds background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "dd233b88b3ef729d"
+  },
+  {
+   "id": "studio:background-presets:premium-saas",
+   "kind": "studio",
+   "title": "Premium SaaS background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "9dcfe838d4b60343"
+  },
+  {
+   "id": "studio:background-presets:cyberpunk-collection",
+   "kind": "studio",
+   "title": "Cyberpunk Collection background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "375fc7a8bd15cd12"
+  },
+  {
+   "id": "studio:background-presets:aurora-dreams",
+   "kind": "studio",
+   "title": "Aurora Dreams background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "ce91767fb441725c"
+  },
+  {
+   "id": "studio:background-presets:creative-portfolio",
+   "kind": "studio",
+   "title": "Creative Portfolio background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "3ba9fc59036c74b6"
+  },
+  {
+   "id": "studio:background-presets:retro-internet",
+   "kind": "studio",
+   "title": "Retro Internet background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "6b792658842dcafb"
+  },
+  {
+   "id": "studio:background-presets:digital-atmospheres",
+   "kind": "studio",
+   "title": "Digital Atmospheres background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "a250d8f5e8275d9f"
+  },
+  {
+   "id": "studio:background-presets:soft-pastels",
+   "kind": "studio",
+   "title": "Soft Pastels background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "7af0646170c6cba6"
+  },
+  {
+   "id": "studio:background-presets:monochrome",
+   "kind": "studio",
+   "title": "Monochrome background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "55d68faf6d5f2a26"
+  },
+  {
+   "id": "studio:background-presets:experimental-motion",
+   "kind": "studio",
+   "title": "Experimental Motion background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "16620dfab89f0e90"
+  },
+  {
+   "id": "studio:background-presets:futuristic-ai",
+   "kind": "studio",
+   "title": "Futuristic AI background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "841da445501dcb86"
+  },
+  {
+   "id": "studio:background-presets:luxury-editorial",
+   "kind": "studio",
+   "title": "Luxury Editorial background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "a28cc2ca1e52d64c"
+  },
+  {
+   "id": "studio:background-presets:interactive-experiences",
+   "kind": "studio",
+   "title": "Interactive Experiences background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "32be44828c33d036"
+  },
+  {
    "id": "page:#home",
    "kind": "page",
    "title": "Home",
@@ -18991,6 +19342,34 @@
    "title": "Animations",
    "href": "#animations",
    "hash": "7e012baedf35fa8f"
+  },
+  {
+   "id": "page:#create/studio",
+   "kind": "page",
+   "title": "Codely Studio",
+   "href": "#create/studio",
+   "hash": "1b324359e73f59e0"
+  },
+  {
+   "id": "page:#create/gradient",
+   "kind": "page",
+   "title": "Gradient Maker",
+   "href": "#create/gradient",
+   "hash": "9ec5f90f6f95b9e6"
+  },
+  {
+   "id": "page:#create/background",
+   "kind": "page",
+   "title": "Background Maker",
+   "href": "#create/background",
+   "hash": "fa564c7a45ae98be"
+  },
+  {
+   "id": "page:#create/saved",
+   "kind": "page",
+   "title": "My Studio designs",
+   "href": "#create/saved",
+   "hash": "62c80c602745c2ec"
   },
   {
    "id": "page:#playground",
@@ -47878,6 +48257,1006 @@
    "hash": "16d38c9a5f0755ba"
   },
   {
+   "key": "product:studio",
+   "id": "studio",
+   "type": "product",
+   "name": "Codely Studio",
+   "summary": "Design gradients and backgrounds visually and export production-ready code or images, without an AI API. Status: functional.",
+   "status": "documented",
+   "source": "data/product-registry.json",
+   "href": "#create/studio",
+   "tags": [
+    "product"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "f66ef3248561db3a"
+  },
+  {
+   "key": "documentation:overview",
+   "id": "overview",
+   "type": "documentation",
+   "name": "Codely Studio",
+   "summary": "Visual tools to design gradients and backgrounds, then export clean code or images. Runs in the browser without an AI API; saved designs stay in the browser (not official components).",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "dc8e7c724e61e7ae"
+  },
+  {
+   "key": "documentation:gradient-maker",
+   "id": "gradient-maker",
+   "type": "documentation",
+   "name": "Gradient Maker",
+   "summary": "Linear, radial, conic and mesh gradients (plus repeating) with a draggable stop editor, angle wheel, advanced colour picker (HEX, RGB, HSL, HSV, OKLCH, OKLAB, alpha, eyedropper), motion, image-to-gradient and 217 presets.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "e629947c2a528106"
+  },
+  {
+   "key": "documentation:background-maker",
+   "id": "background-maker",
+   "type": "documentation",
+   "name": "Background Maker",
+   "summary": "83 generators combined in up to 10 layers (max 3 canvas layers) with opacity, blend modes, locks, randomizer with seeds, content overlays and a contrast checker.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "1e6826dd4f0f9c0b"
+  },
+  {
+   "key": "documentation:generators-minimal",
+   "id": "generators-minimal",
+   "type": "documentation",
+   "name": "Minimal & professional background generators",
+   "summary": "16 Background Maker generators: Solid colour, Subtle gradient, Gradient layer, Minimal dots, Fine grid, Blueprint grid, Diagonal lines, Horizontal stripes, Vertical stripes, Paper texture, Soft grain, Crosshatch, Minimal triangles, Plus marks, Zigzag chevron, Image overlay.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=add",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "a12693f4a3bdd796"
+  },
+  {
+   "key": "documentation:generators-modern",
+   "id": "generators-modern",
+   "type": "documentation",
+   "name": "Modern & creative background generators",
+   "summary": "13 Background Maker generators: Mesh gradient, Aurora, Abstract waves, Floating blobs, Blurred colour orbs, Liquid gradient, Organic shapes, Layered gradient shapes, Geometric composition, Topographic lines, Isometric cubes, Flowing lines, Bento glow grid.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=add",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "d37e08ffffdb6cb8"
+  },
+  {
+   "key": "documentation:generators-tech",
+   "id": "generators-tech",
+   "type": "documentation",
+   "name": "Futuristic & techy background generators",
+   "summary": "15 Background Maker generators: Digital rain, Matrix-inspired rain, Cyberpunk grid, Circuit board, Holographic surface, Neon waves, Digital particles, Particle network, Futuristic HUD, Terminal, Animated binary, Digital noise, Laser grid, Glitch bands, Code confetti.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=add",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "056ac66c2d4d3d1b"
+  },
+  {
+   "key": "documentation:generators-atmos",
+   "id": "generators-atmos",
+   "type": "documentation",
+   "name": "Atmospheric & cinematic background generators",
+   "summary": "12 Background Maker generators: Starfield, Galaxy, Nebula clouds, Moving clouds, Floating particles, Light rays, Spotlight, Atmospheric fog, Soft glowing orbs, Cinematic grain, Light trails, Ripple rings.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=add",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "b1d5bc9e27853f5f"
+  },
+  {
+   "key": "documentation:generators-retro",
+   "id": "generators-retro",
+   "type": "documentation",
+   "name": "Retro & experimental background generators",
+   "summary": "12 Background Maker generators: Retro perspective grid, Vaporwave sunset, Synthwave mountains, Pixel pattern, CRT scanlines, Halftone, Checkerboard, Memphis pattern, Dithered fade, Retro computer windows, Animated pixel stars, Comic burst.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=add",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "162ee0273ce31143"
+  },
+  {
+   "key": "documentation:generators-interactive",
+   "id": "generators-interactive",
+   "type": "documentation",
+   "name": "Interactive & animated background generators",
+   "summary": "15 Background Maker generators: Cursor spotlight, Interactive particle field, Cursor-reactive gradient, Mouse-following blobs, Animated mesh gradient, Interactive grid, Ripple on click, Scroll-reactive gradient, Parallax shapes, Floating geometric shapes, Animated noise, Dynamic wave field, Interactive constellation, Motion-reactive grid, Flow field.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=add",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "c0e656e051129ef4"
+  },
+  {
+   "key": "documentation:gradient-presets-codely-signature",
+   "id": "gradient-presets-codely-signature",
+   "type": "documentation",
+   "name": "Codely Signature gradient presets",
+   "summary": "9 Gradient Maker presets: Lime Protocol, Violet Horizon, Midnight Compiler, Aurora Syntax, Lavender Runtime, Terminal Glow, Cosmic Cache, Codely Mesh, Neon Algorithm.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "e07ce2da34bd79e1"
+  },
+  {
+   "key": "documentation:gradient-presets-sunset",
+   "id": "gradient-presets-sunset",
+   "type": "documentation",
+   "name": "Sunset gradient presets",
+   "summary": "9 Gradient Maker presets: Sunset Stack, Golden Hour, Dusk Boulevard, Tangerine Sky, Coral Reef Evening, Last Light, Desert Mirage, Ember Fade, Rosé Sunset.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "302bd116756ac476"
+  },
+  {
+   "key": "documentation:gradient-presets-ocean",
+   "id": "gradient-presets-ocean",
+   "type": "documentation",
+   "name": "Ocean gradient presets",
+   "summary": "9 Gradient Maker presets: Deep Current, Lagoon, Tidepool, Abyss Light, Sea Glass, Coral Drift, Midnight Tide, Foam Line, Kelp Forest.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "c2039f99fa30fc2f"
+  },
+  {
+   "key": "documentation:gradient-presets-aurora",
+   "id": "gradient-presets-aurora",
+   "type": "documentation",
+   "name": "Aurora gradient presets",
+   "summary": "8 Gradient Maker presets: Northern Veil, Polar Bloom, Solar Wind, Arctic Pulse, Magnetosphere, Ice Song, Green Lantern Sky, Violet Borealis.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "3597867ec3f6c1b5"
+  },
+  {
+   "key": "documentation:gradient-presets-cosmic",
+   "id": "gradient-presets-cosmic",
+   "type": "documentation",
+   "name": "Cosmic gradient presets",
+   "summary": "9 Gradient Maker presets: Event Horizon, Nebula Core, Quasar, Stardust Drift, Dark Matter, Supernova, Orion Belt, Pulsar Ring, Galactic Plane.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "f086c6751d2e3337"
+  },
+  {
+   "key": "documentation:gradient-presets-pastel",
+   "id": "gradient-presets-pastel",
+   "type": "documentation",
+   "name": "Pastel gradient presets",
+   "summary": "9 Gradient Maker presets: Cotton Cloud, Peach Sorbet, Lilac Morning, Mint Macaron, Baby Blush, Lemon Haze, Sugar Glass, Pistachio Cream, Powder Room.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "55c70b4a929675de"
+  },
+  {
+   "key": "documentation:gradient-presets-neon",
+   "id": "gradient-presets-neon",
+   "type": "documentation",
+   "name": "Neon gradient presets",
+   "summary": "9 Gradient Maker presets: Electric Bloom, Acid Rave, Hot Wire, Ultraviolet Rush, Laser Lime, Cyan Shock, Pink Voltage, Night Sign, Glow Stick.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "b4b63d7cdbf03a2f"
+  },
+  {
+   "key": "documentation:gradient-presets-cyberpunk",
+   "id": "gradient-presets-cyberpunk",
+   "type": "documentation",
+   "name": "Cyberpunk gradient presets",
+   "summary": "9 Gradient Maker presets: Neo Tokyo, Chrome District, Glitch City, Synthetic Rain, Overclocked, Data Haven, Holo Billboard, Underground Net, Corpo Tower.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "cbd2177067a5df1d"
+  },
+  {
+   "key": "documentation:gradient-presets-nature",
+   "id": "gradient-presets-nature",
+   "type": "documentation",
+   "name": "Nature gradient presets",
+   "summary": "9 Gradient Maker presets: Forest Floor, Moss & Stone, Fern Light, Wildflower Field, Autumn Leaf, Morning Dew, Canyon Clay, Pine Ridge, Lavender Field.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "c330149e067270fc"
+  },
+  {
+   "key": "documentation:gradient-presets-tropical",
+   "id": "gradient-presets-tropical",
+   "type": "documentation",
+   "name": "Tropical gradient presets",
+   "summary": "8 Gradient Maker presets: Mango Tango, Papaya Punch, Palm Shade, Lagoon Daiquiri, Hibiscus, Coconut Shore, Passionfruit, Island Dusk.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "9c6515f56b8b8280"
+  },
+  {
+   "key": "documentation:gradient-presets-luxury",
+   "id": "gradient-presets-luxury",
+   "type": "documentation",
+   "name": "Luxury gradient presets",
+   "summary": "9 Gradient Maker presets: Champagne Toast, Velvet Noir, Royal Plum, Emerald Vault, Gilded Ink, Pearl Satin, Bordeaux Silk, Midnight Sapphire, Rose Gold Hour.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "5bcb4a603d322e1e"
+  },
+  {
+   "key": "documentation:gradient-presets-metallic",
+   "id": "gradient-presets-metallic",
+   "type": "documentation",
+   "name": "Metallic gradient presets",
+   "summary": "9 Gradient Maker presets: Chrome Mirage, Brushed Steel, Gold Bar, Copper Coil, Titanium, Silver Screen, Bronze Age, Gunmetal, Platinum Sheen.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "52a4f05f85dc4cb1"
+  },
+  {
+   "key": "documentation:gradient-presets-holographic",
+   "id": "gradient-presets-holographic",
+   "type": "documentation",
+   "name": "Holographic gradient presets",
+   "summary": "8 Gradient Maker presets: Dream in RGB, Prism Foil, Opal Shift, Holo Sticker, Mermaid Scale, Unicorn Vapor, Spectral Glass, Laser Disc.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "ee0b00c4669a6bb6"
+  },
+  {
+   "key": "documentation:gradient-presets-monochrome",
+   "id": "gradient-presets-monochrome",
+   "type": "documentation",
+   "name": "Monochrome gradient presets",
+   "summary": "8 Gradient Maker presets: Graphite, Fog Bank, Ink Wash, Concrete, Paper White, Charcoal Studio, Silverline, Smoke Signal.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "9abb6d544b1e5fb7"
+  },
+  {
+   "key": "documentation:gradient-presets-minimalist",
+   "id": "gradient-presets-minimalist",
+   "type": "documentation",
+   "name": "Minimalist gradient presets",
+   "summary": "8 Gradient Maker presets: Quiet Mint, Soft Sand, Blank Canvas, Morning Paper, Clean Slate, Whisper Lilac, Cool Air, Stone Hush.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "d62b5185c0779544"
+  },
+  {
+   "key": "documentation:gradient-presets-dark-mode",
+   "id": "gradient-presets-dark-mode",
+   "type": "documentation",
+   "name": "Dark Mode gradient presets",
+   "summary": "9 Gradient Maker presets: Night Shift, Obsidian, Deep Space Gray, Ink Violet, Carbon Lime, Shadow Teal, Midnight Oil, Void Glow, Blackberry.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "a1d5882fe36c2442"
+  },
+  {
+   "key": "documentation:gradient-presets-light-mode",
+   "id": "gradient-presets-light-mode",
+   "type": "documentation",
+   "name": "Light Mode gradient presets",
+   "summary": "8 Gradient Maker presets: Daybreak, Sky Paper, Petal Light, Spring Linen, Lavender Paper, Seafoam Page, Apricot Air, Glacier Light.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "2ea56df16eac0a26"
+  },
+  {
+   "key": "documentation:gradient-presets-modern-saas",
+   "id": "gradient-presets-modern-saas",
+   "type": "documentation",
+   "name": "Modern SaaS gradient presets",
+   "summary": "9 Gradient Maker presets: Launch Blue, Growth Curve, Signal Purple, Pipeline, Dashboard Dawn, Pricing Glow, Onboarding Mint, Metric Orange, API Indigo.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "7b8f03cf80a90748"
+  },
+  {
+   "key": "documentation:gradient-presets-retro",
+   "id": "gradient-presets-retro",
+   "type": "documentation",
+   "name": "Retro gradient presets",
+   "summary": "9 Gradient Maker presets: Arcade Carpet, Diner Booth, Cassette Sunset, Polaroid Fade, Disco Floor, Seventies Couch, Mint Fridge, Rainbow Stripe, TV Test.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "3c20b987f77b6633"
+  },
+  {
+   "key": "documentation:gradient-presets-vaporwave",
+   "id": "gradient-presets-vaporwave",
+   "type": "documentation",
+   "name": "Vaporwave gradient presets",
+   "summary": "8 Gradient Maker presets: Mall Fountain, Palm Tape, Marble Bust, Windows 95 Dream, Pastel Grid Sun, Aesthetic Static, Neon Lagoon, Chill Mode.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "0d77195bd7128ae3"
+  },
+  {
+   "key": "documentation:gradient-presets-candy",
+   "id": "gradient-presets-candy",
+   "type": "documentation",
+   "name": "Candy gradient presets",
+   "summary": "8 Gradient Maker presets: Bubblegum Pop, Cotton Candy Swirl, Sour Apple, Gummy Bear, Blue Raspberry, Lollipop, Jelly Bean, Sprinkle Shake.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "8ad1165331e5bc53"
+  },
+  {
+   "key": "documentation:gradient-presets-iridescent",
+   "id": "gradient-presets-iridescent",
+   "type": "documentation",
+   "name": "Iridescent gradient presets",
+   "summary": "8 Gradient Maker presets: Pearl Flame, Beetle Shell, Soap Bubble, Oil Slick, Moonstone, Dragonfly Wing, Abalone, Nacre Glow.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "0347262d894706ce"
+  },
+  {
+   "key": "documentation:gradient-presets-cinematic",
+   "id": "gradient-presets-cinematic",
+   "type": "documentation",
+   "name": "Cinematic gradient presets",
+   "summary": "9 Gradient Maker presets: Teal & Orange, Noir Spotlight, Blade Haze, Moonlit Set, Desert Epic, Neon Alley, Golden Projector, Green Room, Final Frame.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "c16a80cb4a3376c8"
+  },
+  {
+   "key": "documentation:gradient-presets-editorial",
+   "id": "gradient-presets-editorial",
+   "type": "documentation",
+   "name": "Editorial gradient presets",
+   "summary": "8 Gradient Maker presets: Magazine Cream, Serif Rose, Broadsheet, Gallery Wall, Olive Column, Ink Masthead, Clay Feature, Sage Spread.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "54b1323f1c9326cf"
+  },
+  {
+   "key": "documentation:gradient-presets-experimental",
+   "id": "gradient-presets-experimental",
+   "type": "documentation",
+   "name": "Experimental gradient presets",
+   "summary": "11 Gradient Maker presets: Quantum Mist, Pixel Paradise, Digital Daydream, Hard Edge, Moire Rings, Spiral Tunnel, Static Bloom, Chromatic Shift, Breathing Lime, Flow State, Mood Ring.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "3818e66c26d0e6a7"
+  },
+  {
+   "key": "documentation:background-presets-codely-signature",
+   "id": "background-presets-codely-signature",
+   "type": "documentation",
+   "name": "Codely Signature background presets",
+   "summary": "4 Background Maker presets: Codely Hero, Lime Terminal, Violet Lab, Code Garden.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "6e37960ce42ecebf"
+  },
+  {
+   "key": "documentation:background-presets-minimal-essentials",
+   "id": "background-presets-minimal-essentials",
+   "type": "documentation",
+   "name": "Minimal Essentials background presets",
+   "summary": "4 Background Maker presets: Clean Dots, Graph Paper, Linen Desk, Charcoal Slate.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "10bb4d39ee4aced2"
+  },
+  {
+   "key": "documentation:background-presets-developer-backgrounds",
+   "id": "background-presets-developer-backgrounds",
+   "type": "documentation",
+   "name": "Developer Backgrounds background presets",
+   "summary": "4 Background Maker presets: Blueprint Docs, PCB Night, Console Rain, API Grid.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "bc6cc0d79ae14ea0"
+  },
+  {
+   "key": "documentation:background-presets-premium-saas",
+   "id": "background-presets-premium-saas",
+   "type": "documentation",
+   "name": "Premium SaaS background presets",
+   "summary": "4 Background Maker presets: Launch Day, Pricing Aura, Dashboard Calm, Glass Hero.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "e1c1020caf306fe6"
+  },
+  {
+   "key": "documentation:background-presets-cyberpunk-collection",
+   "id": "background-presets-cyberpunk-collection",
+   "type": "documentation",
+   "name": "Cyberpunk Collection background presets",
+   "summary": "3 Background Maker presets: Neon District, Night Net, Laser Tag.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "29a5d63cee1797e6"
+  },
+  {
+   "key": "documentation:background-presets-aurora-dreams",
+   "id": "background-presets-aurora-dreams",
+   "type": "documentation",
+   "name": "Aurora Dreams background presets",
+   "summary": "3 Background Maker presets: Aurora Night, Polar Dawn, Aurora Glass.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "e217607060ab5c3d"
+  },
+  {
+   "key": "documentation:background-presets-creative-portfolio",
+   "id": "background-presets-creative-portfolio",
+   "type": "documentation",
+   "name": "Creative Portfolio background presets",
+   "summary": "4 Background Maker presets: Bauhaus Poster, Studio Blobs, Topo Map, Iso Studio.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "9457cddd3b469c67"
+  },
+  {
+   "key": "documentation:background-presets-retro-internet",
+   "id": "background-presets-retro-internet",
+   "type": "documentation",
+   "name": "Retro Internet background presets",
+   "summary": "4 Background Maker presets: Desktop 98, Outrun, CRT Arcade, Zine Burst.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "4502ab3be2a143f3"
+  },
+  {
+   "key": "documentation:background-presets-digital-atmospheres",
+   "id": "background-presets-digital-atmospheres",
+   "type": "documentation",
+   "name": "Digital Atmospheres background presets",
+   "summary": "3 Background Maker presets: Deep Field, Warp Drive, Misty Dawn.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "87cf9d85871a5225"
+  },
+  {
+   "key": "documentation:background-presets-soft-pastels",
+   "id": "background-presets-soft-pastels",
+   "type": "documentation",
+   "name": "Soft Pastels background presets",
+   "summary": "3 Background Maker presets: Cotton Sky, Pastel Grid, Macaron.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "e671509c2b8f0662"
+  },
+  {
+   "key": "documentation:background-presets-monochrome",
+   "id": "background-presets-monochrome",
+   "type": "documentation",
+   "name": "Monochrome background presets",
+   "summary": "3 Background Maker presets: Mono Halftone, Static Room, Checker Mono.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "a8627d21d032e3c2"
+  },
+  {
+   "key": "documentation:background-presets-experimental-motion",
+   "id": "background-presets-experimental-motion",
+   "type": "documentation",
+   "name": "Experimental Motion background presets",
+   "summary": "3 Background Maker presets: Flow Silk, Ripple Pond, Liquid Dream.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "6db0b2ecb6f42a26"
+  },
+  {
+   "key": "documentation:background-presets-futuristic-ai",
+   "id": "background-presets-futuristic-ai",
+   "type": "documentation",
+   "name": "Futuristic AI background presets",
+   "summary": "3 Background Maker presets: Neural Field, HUD Core, Wave Mind.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "363390d529eca21a"
+  },
+  {
+   "key": "documentation:background-presets-luxury-editorial",
+   "id": "background-presets-luxury-editorial",
+   "type": "documentation",
+   "name": "Luxury Editorial background presets",
+   "summary": "3 Background Maker presets: Champagne Silk, Noir & Gold, Marble Editorial.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "a6cbbfe2390250cf"
+  },
+  {
+   "key": "documentation:background-presets-interactive-experiences",
+   "id": "background-presets-interactive-experiences",
+   "type": "documentation",
+   "name": "Interactive Experiences background presets",
+   "summary": "5 Background Maker presets: Swarm, Parallax Space, Living Grid, Chasing Light, Tilt World.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "5094c5a03cbc98df"
+  },
+  {
    "key": "documentation:home",
    "id": "home",
    "type": "documentation",
@@ -47976,6 +49355,86 @@
    "limitations": [],
    "relations": [],
    "hash": "123e7ac0787ed21f"
+  },
+  {
+   "key": "documentation:create-studio",
+   "id": "create-studio",
+   "type": "documentation",
+   "name": "Codely Studio",
+   "summary": "Visual gradient and background makers that export CSS, HTML, JS, React, Tailwind or images. Works without AI; designs save in this browser.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/studio",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "01956593c8c9f55f"
+  },
+  {
+   "key": "documentation:create-gradient",
+   "id": "create-gradient",
+   "type": "documentation",
+   "name": "Gradient Maker",
+   "summary": "Design linear, radial, conic and mesh gradients with a stop editor, colour picker, motion, image-to-gradient and 200+ presets.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "13bd99b771df8b74"
+  },
+  {
+   "key": "documentation:create-background",
+   "id": "create-background",
+   "type": "documentation",
+   "name": "Background Maker",
+   "summary": "Layer 80+ generators (patterns, particles, aurora, grids, retro, interactive) into a background; export code or images up to 4K.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "128e958038814348"
+  },
+  {
+   "key": "documentation:create-saved",
+   "id": "create-saved",
+   "type": "documentation",
+   "name": "My Studio designs",
+   "summary": "Gradients and backgrounds saved in this browser. Import and back up configs.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/saved",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "e4f2f59cb49e2185"
   },
   {
    "key": "documentation:playground",

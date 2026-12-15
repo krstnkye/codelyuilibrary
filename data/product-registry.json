@@ -54,6 +54,15 @@
       "route": null,
       "surfaces": ["internal command-line workflow"],
       "dependsOn": ["component-registry", "validation-pipeline"]
+    },
+    {
+      "id": "studio",
+      "name": "Codely Studio",
+      "purpose": "Design gradients and backgrounds visually and export production-ready code or images, without an AI API.",
+      "status": "functional",
+      "route": "#create/studio",
+      "surfaces": ["Gradient Maker", "Background Maker", "My designs vault"],
+      "dependsOn": ["local-storage", "preview-renderer"]
     }
   ]
 }
