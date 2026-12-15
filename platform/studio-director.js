@@ -12,9 +12,12 @@
     ST.handoff = null;
 
     root.innerHTML = '<div class="cx-st-app cx-st-director">' +
-      '<div class="cx-st-bar"><a href="#create/studio" class="cx-iconbtn" aria-label="Back to Studio">' + icon('arrow-left') + '</a><span class="cx-st-name" data-name></span><div class="cx-row">' +
+      '<div class="cx-st-bar"><a href="#create/studio" class="cx-iconbtn" aria-label="Back to Studio">' + icon('arrow-left') + '</a>' +
+      '<span class="cx-st-tgl"><button type="button" class="cx-iconbtn" data-left aria-label="Show profiles panel" aria-expanded="false">' + icon('grid') + '</button></span>' +
+      '<span class="cx-st-name" data-name></span><div class="cx-row">' +
       '<button type="button" class="btn sm" data-save>' + icon('check') + 'Save</button>' +
       '<button type="button" class="btn sm ghost" data-export>' + icon('download') + 'Export</button>' +
+      '<span class="cx-st-tgl"><button type="button" class="cx-iconbtn" data-right aria-label="Show inspector panel" aria-expanded="false">' + icon('gear') + '</button></span>' +
       '</div></div>' +
       '<div class="cx-st-left">' +
         '<div class="cx-st-profiles" data-profiles></div>' +
@@ -28,7 +31,9 @@
     '</div>';
 
     var stageEl = $('[data-stage]', root), inspEl = $('[data-insp]', root), profilesEl = $('[data-profiles]', root);
-    var sysCtrl = null;
+    var sysCtrl = null, app = root.firstChild, $$ = U.$$;
+    function panelToggle(btnSel, cls) { var b = $(btnSel, root); if (!b) return; b.onclick = function () { var on = !app.classList.contains(cls); app.classList.remove('show-left', 'show-right'); if (on) app.classList.add(cls); $$('[data-left],[data-right]', root).forEach(function (x) { x.setAttribute('aria-expanded', 'false'); }); b.setAttribute('aria-expanded', String(on)); }; }
+    panelToggle('[data-left]', 'show-left'); panelToggle('[data-right]', 'show-right');
 
     /* ---- profiles ---- */
     function drawProfiles() {
@@ -106,7 +111,8 @@
       h += '<div class="cx-st-insp-sec"><span class="cx-eyebrow">Tokens preview</span><pre class="cx-st-tokens">' +
         '--motion-dur: ' + t.duration.primary + 'ms;\n--motion-dur-secondary: ' + t.duration.secondary + 'ms;\n--motion-ease: ' + t.easing + ';\n--motion-distance: ' + t.distance + 'px;\n--motion-stagger: ' + t.stagger + 'ms;</pre></div>';
 
-      h += '<div class="cx-st-insp-sec"><button type="button" class="btn sm" data-hero-open>' + icon('spark') + 'Open hero in Motion Studio</button></div>';
+      h += '<div class="cx-st-insp-sec"><button type="button" class="btn sm" data-hero-open>' + icon('spark') + 'Open hero in Motion Studio</button>' +
+        '<button type="button" class="btn sm ghost" data-send-creator>' + icon('upload') + 'Send to Creator</button></div>';
 
       inspEl.innerHTML = h;
 
@@ -129,6 +135,11 @@
       inspEl.onclick = function (e) {
         if (e.target.closest('[data-hero-open]')) {
           ST.open('motion', M.heroConfig(cfg));
+        }
+        if (e.target.closest('[data-send-creator]')) {
+          ST.creatorBridge.sendMotion(cfg);
+          CX.notify('Motion settings sent to Creator. Open a Creator project to apply.');
+          location.hash = '#create';
         }
       };
     }
