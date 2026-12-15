@@ -90,3 +90,24 @@ They **cannot** prove that a person hears it: headless Chrome has no speakers. *
 ## For Codex 3 (independent regression)
 
 Run `npm run e2e:audio`, and `node --test tests/audio.test.js` (also included in `npm test`). If a later change breaks the mapping, the failing line names the cue and what played instead.
+
+## Update 2026-12-15: listening environment, integration candidate, known failures
+
+**Checkpoints (all on GitHub):**
+- Creative integration checkpoint: `42906f2d07c02b90fe0d5656ad29d0c02b746e01` (`claude/agent01-creative-studio-2186-integration`). Not modified.
+- Audio-only checkpoint: `e38e327dded202022ae5ce17266210323394e6a8` (`claude/f30-audio-system`, based on `607da7f`). Not modified.
+- **Integration candidate:** `claude/f30-audio-system-latest`. This is the three F30 commits cherry-picked onto `42906f2`, so no older file replaced a newer creative file. Git applied them with no conflicts. On it, audio 38/38, unit 10/10, lint (2186 recipes) and check (0 errors) all pass.
+
+**Founder listening environment:** http://127.0.0.1:8084/ serves the integration candidate from the `Director\codely-audio-f30` worktree.
+- Port 8080 (main checkout) and port 8083 (another agent's server) were not touched.
+- 8084 uses its own copy of the account file (`.data/accounts.json`, gitignored), so the founder signs in with their usual email and password, and nothing writes to the 8080 data.
+- Use `127.0.0.1`, not `localhost`. Browsers share cookies across ports on the same host name, so signing in on `localhost:8084` would sign you out of `localhost:8080`.
+
+**Known failures (not caused by audio, and present on the unchanged base too):**
+- e2e `legacy previews use the sandbox document (CSP)`:
+  - **Security is intact.** A standalone probe found 78 legacy preview iframes on `#cat/buttons`. The 8 that had loaded all carried the sandbox Content-Security-Policy, and none lacked it.
+  - It passes when run alone. The full suite reads the first iframe after a fixed 900 ms, so the failure looks like a timing or order issue in the test.
+  - Suggested fix for Codex 3, without weakening the check: wait for `.rprev iframe[srcdoc]`, then assert the CSP.
+- `core.test.js` registry performance budget:
+  - The 50-search part of the test has a budget of 750 ms. On this PC, with about 12 other Codely servers and agents running, it passed 2 of 5 isolated runs (total test time 772–1102 ms).
+  - It fails the same way on the base. I did not change the threshold. It should be re-measured on an idle machine before anyone treats it as a regression.
