@@ -217,7 +217,9 @@
       play: play, preview: preview, unlock: unlock, setEnabled: setEnabled, isEnabled: isEnabled,
       setVolume: setVolume, getVolume: getVolume, setPref: setPref, getPrefs: getPrefs, state: state, onChange: onChange,
       supported: supported, markSignIn: markSignIn, notifySound: notifySound, stats: stats,
-      CATEGORIES: CATEGORIES, SOUNDS: SOUNDS
+      CATEGORIES: CATEGORIES, SOUNDS: SOUNDS,
+      /* For playback tests: render a cue into an OfflineAudioContext exactly as it would play live. */
+      render: function (offlineCtx, name, vol) { return schedule(offlineCtx, offlineCtx.destination, resolve(name), masterGain(vol == null ? getVolume() : vol), 0); }
     };
   }
 

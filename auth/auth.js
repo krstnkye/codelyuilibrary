@@ -42,6 +42,7 @@
   function safeNext(n) { n = String(n || ''); return /^[a-z0-9][a-z0-9\/_-]{0,80}$/i.test(n) && !/^(login|signup|set-password|admin\/login)$/.test(n) ? n : ''; }
   function enterApp(hash) {
     if (!hash) { try { localStorage.setItem('codely-sb-collapsed', '1'); } catch (e) {} }
+    try { sessionStorage.setItem('codely-signin-cue', String(Date.now())); } catch (e2) {}
     location.replace('/#' + (hash || 'home')); location.reload();
   }
 

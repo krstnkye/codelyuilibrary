@@ -211,9 +211,10 @@
         '<button type="button" class="btn sm ghost' + (viewReduced ? ' active' : '') + '" data-rm>Reduced</button>' +
       '</div>';
       pb.onclick = function (e) {
-        if (e.target.closest('[data-play]')) { if (ctrl) { ctrl.play(); playing = true; } }
-        if (e.target.closest('[data-replay]')) { if (ctrl) { ctrl.replay(); playing = true; } }
-        if (e.target.closest('[data-reset]')) { if (ctrl) { ctrl.reset(); playing = false; } }
+        var cue = window.CodelyAudio ? function (n) { CodelyAudio.play(n); } : function () {};
+        if (e.target.closest('[data-play]')) { if (ctrl) { ctrl.play(); playing = true; cue('motion-play'); } }
+        if (e.target.closest('[data-replay]')) { if (ctrl) { ctrl.replay(); playing = true; cue('motion-play'); } }
+        if (e.target.closest('[data-reset]')) { if (ctrl) { ctrl.reset(); playing = false; cue('motion-stop'); } }
         if (e.target.closest('[data-rm]')) { viewReduced = !viewReduced; rebuild(); }
       };
       var scrub = $('[data-scrub]', pb);
