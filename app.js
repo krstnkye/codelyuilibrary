@@ -320,6 +320,7 @@ function buildSidebar(){
   h+='<a href="#create/director" class="nl" data-v="create/director">'+navIcon('dir')+'Motion Director</a>';
 h+='<a href="#create/2050" class="nl" data-v="create/2050">'+navIcon('c2050')+'Codely 2050</a>';
   h+='<a href="#create/atlas" class="nl" data-v="create/atlas">'+navIcon('atlas')+'Design Atlas</a>';
+  h+='<a href="#create/reference" class="nl" data-v="create/reference">'+navIcon('lib')+'Reference Studio</a>';
   h+='<h6>BUILD</h6>';
   h+='<a href="#playground" class="nl" data-v="playground">'+navIcon('play','v')+'Playground</a>';
   h+='<a href="#ai" class="nl" data-v="ai">'+navIcon('finder')+'AI Studio</a>';

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-15T07:10:01.126Z",
+ "syncedAt": "2026-12-15T07:14:28.569Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -11,11 +11,11 @@
   "lessons": 11,
   "prompts": 42,
   "studioDocs": 70,
-  "resources": 2409,
+  "resources": 2410,
   "resourceTypes": {
    "component": 2186,
    "prompt": 42,
-   "documentation": 113,
+   "documentation": 114,
    "product": 7,
    "smart-block": 4,
    "design-system": 1,
@@ -46181,6 +46181,13 @@
    "title": "Design Atlas",
    "href": "#create/atlas",
    "hash": "ef9477e08a5bff27"
+  },
+  {
+   "id": "page:#create/reference",
+   "kind": "page",
+   "title": "Reference Studio",
+   "href": "#create/reference",
+   "hash": "2a01a0d8fe78ce33"
   },
   {
    "id": "page:#create/saved",
@@ -119105,6 +119112,26 @@
    "limitations": [],
    "relations": [],
    "hash": "4885f594ce8831bb"
+  },
+  {
+   "key": "documentation:create-reference",
+   "id": "create-reference",
+   "type": "documentation",
+   "name": "Reference Studio",
+   "summary": "Visual component reference browser. Browse all components by category group (Layout, Navigation, Hero, Data Display, Feedback, Forms, Media, Interactive, Content, Effects), search by name, ID or tags, view details with difficulty and framework info, and open any component in Playground.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/reference",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "731c16791f7acabd"
   },
   {
    "key": "documentation:create-saved",
