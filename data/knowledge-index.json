@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-15T05:47:24.021Z",
+ "syncedAt": "2026-12-15T06:10:34.657Z",
  "stats": {
   "components": 809,
   "categories": 57,
@@ -10,12 +10,12 @@
   "withJavaScript": 437,
   "lessons": 11,
   "prompts": 42,
-  "studioDocs": 49,
-  "resources": 1003,
+  "studioDocs": 70,
+  "resources": 1026,
   "resourceTypes": {
    "component": 809,
    "prompt": 42,
-   "documentation": 88,
+   "documentation": 111,
    "product": 7,
    "smart-block": 4,
    "design-system": 1,
@@ -18970,7 +18970,7 @@
    "kind": "studio",
    "title": "Codely Studio",
    "href": "#create",
-   "hash": "639f4b158661d637"
+   "hash": "8c738054e69b876d"
   },
   {
    "id": "studio:gradient-maker",
@@ -19309,6 +19309,153 @@
    "hash": "32be44828c33d036"
   },
   {
+   "id": "studio:motion-studio",
+   "kind": "studio",
+   "title": "Motion Studio",
+   "href": "#create/motion",
+   "hash": "c821b2c28d2f32e9"
+  },
+  {
+   "id": "studio:motion-director",
+   "kind": "studio",
+   "title": "Motion Director",
+   "href": "#create/director",
+   "hash": "0350b7b83dcf4b94"
+  },
+  {
+   "id": "studio:motion-presets:entrance",
+   "kind": "studio",
+   "title": "Entrance motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "7bd5ab02c890a63b"
+  },
+  {
+   "id": "studio:motion-presets:exit",
+   "kind": "studio",
+   "title": "Exit motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "724ba6f7de6ad11b"
+  },
+  {
+   "id": "studio:motion-presets:hover",
+   "kind": "studio",
+   "title": "Hover motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "4dc388ed96255d4c"
+  },
+  {
+   "id": "studio:motion-presets:focus",
+   "kind": "studio",
+   "title": "Focus motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "a43c6c5d0231f897"
+  },
+  {
+   "id": "studio:motion-presets:button",
+   "kind": "studio",
+   "title": "Button motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "d337c3c00c7c1081"
+  },
+  {
+   "id": "studio:motion-presets:card",
+   "kind": "studio",
+   "title": "Card motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "81d29a37048dc2c2"
+  },
+  {
+   "id": "studio:motion-presets:type",
+   "kind": "studio",
+   "title": "Typography motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "793d7c84ca1ac774"
+  },
+  {
+   "id": "studio:motion-presets:nav",
+   "kind": "studio",
+   "title": "Navigation motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "6206a2d012d8e7b5"
+  },
+  {
+   "id": "studio:motion-presets:loading",
+   "kind": "studio",
+   "title": "Loading motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "2a3334666a52ce89"
+  },
+  {
+   "id": "studio:motion-presets:reveal",
+   "kind": "studio",
+   "title": "Reveal motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "2dfbfb4189bbece4"
+  },
+  {
+   "id": "studio:motion-presets:scroll",
+   "kind": "studio",
+   "title": "Scroll-triggered motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "b13db2071385e2a9"
+  },
+  {
+   "id": "studio:motion-presets:stagger",
+   "kind": "studio",
+   "title": "Stagger motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "cfd2beb6b9dcdc7a"
+  },
+  {
+   "id": "studio:motion-presets:parallax",
+   "kind": "studio",
+   "title": "Parallax motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "82339844c91379a1"
+  },
+  {
+   "id": "studio:motion-presets:float",
+   "kind": "studio",
+   "title": "Floating motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "d79882921d76e082"
+  },
+  {
+   "id": "studio:motion-presets:perspective",
+   "kind": "studio",
+   "title": "Perspective motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "ab6384aabaafaba8"
+  },
+  {
+   "id": "studio:motion-presets:cursor",
+   "kind": "studio",
+   "title": "Cursor motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "426f1a861b36e9cc"
+  },
+  {
+   "id": "studio:motion-presets:page",
+   "kind": "studio",
+   "title": "Page transitions motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "cde3ec9730730618"
+  },
+  {
+   "id": "studio:motion-presets:background",
+   "kind": "studio",
+   "title": "Background motion motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "bedbc61a5ef9266b"
+  },
+  {
+   "id": "studio:motion-presets:layout",
+   "kind": "studio",
+   "title": "Layout transitions motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "e0fbff024634638c"
+  },
+  {
    "id": "page:#home",
    "kind": "page",
    "title": "Home",
@@ -19363,6 +19510,20 @@
    "title": "Background Maker",
    "href": "#create/background",
    "hash": "fa564c7a45ae98be"
+  },
+  {
+   "id": "page:#create/motion",
+   "kind": "page",
+   "title": "Motion Studio",
+   "href": "#create/motion",
+   "hash": "46eb4b0bc18d77ac"
+  },
+  {
+   "id": "page:#create/director",
+   "kind": "page",
+   "title": "Motion Director",
+   "href": "#create/director",
+   "hash": "74fbcf4fd1e996e9"
   },
   {
    "id": "page:#create/saved",
@@ -48281,7 +48442,7 @@
    "id": "overview",
    "type": "documentation",
    "name": "Codely Studio",
-   "summary": "Visual tools to design gradients and backgrounds, then export clean code or images. Runs in the browser without an AI API; saved designs stay in the browser (not official components).",
+   "summary": "Visual tools to design gradients, backgrounds and motion, then export clean code or images. Runs in the browser without an AI API; saved designs stay in the browser (not official components).",
    "status": "documented",
    "source": "server/knowledge/pages.js",
    "href": "#create",
@@ -48294,7 +48455,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "dc8e7c724e61e7ae"
+   "hash": "6082009646ce31b9"
   },
   {
    "key": "documentation:gradient-maker",
@@ -49257,6 +49418,426 @@
    "hash": "5094c5a03cbc98df"
   },
   {
+   "key": "documentation:motion-studio",
+   "id": "motion-studio",
+   "type": "documentation",
+   "name": "Motion Studio",
+   "summary": "52 motion presets with a visual timeline, keyframe editor and live preview. Export CSS animations, CSS transitions, Web Animations API JavaScript, or standalone HTML. Every preset respects prefers-reduced-motion.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "d35417e14b791094"
+  },
+  {
+   "key": "documentation:motion-director",
+   "id": "motion-director",
+   "type": "documentation",
+   "name": "Motion Director",
+   "summary": "7 motion personality profiles that generate a complete motion system: CSS tokens, a reveal and parallax runtime, page transitions via View Transitions, and a Markdown guide.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/director",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "1c8cda7e463c06d8"
+  },
+  {
+   "key": "documentation:motion-presets-entrance",
+   "id": "motion-presets-entrance",
+   "type": "documentation",
+   "name": "Entrance motion presets",
+   "summary": "6 Motion Studio presets: Soft Fade, Rise Up, Side Glide, Focus Zoom, Lens Blur, Pop In.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "e7ddc0e91feaab22"
+  },
+  {
+   "key": "documentation:motion-presets-exit",
+   "id": "motion-presets-exit",
+   "type": "documentation",
+   "name": "Exit motion presets",
+   "summary": "4 Motion Studio presets: Fade Away, Sink Out, Shrink Out, Blur Out.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "ed6da0e295e9cb6c"
+  },
+  {
+   "key": "documentation:motion-presets-hover",
+   "id": "motion-presets-hover",
+   "type": "documentation",
+   "name": "Hover motion presets",
+   "summary": "3 Motion Studio presets: Lift and Shadow, Gentle Grow, Playful Tilt.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "6c21b8b19d147ceb"
+  },
+  {
+   "key": "documentation:motion-presets-focus",
+   "id": "motion-presets-focus",
+   "type": "documentation",
+   "name": "Focus motion presets",
+   "summary": "2 Motion Studio presets: Focus Halo, Focus Nudge.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "3f09f18baa7c383b"
+  },
+  {
+   "key": "documentation:motion-presets-button",
+   "id": "motion-presets-button",
+   "type": "documentation",
+   "name": "Button motion presets",
+   "summary": "3 Motion Studio presets: Soft Press, Arrow Nudge, Neon Glow.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "4681c8ca41884d3e"
+  },
+  {
+   "key": "documentation:motion-presets-card",
+   "id": "motion-presets-card",
+   "type": "documentation",
+   "name": "Card motion presets",
+   "summary": "2 Motion Studio presets: Card Rise, Card Unfold.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "399e351c565dfce6"
+  },
+  {
+   "key": "documentation:motion-presets-type",
+   "id": "motion-presets-type",
+   "type": "documentation",
+   "name": "Typography motion presets",
+   "summary": "3 Motion Studio presets: Word Rise, Word Focus, Word Pop.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "400ace5cad3bb3c6"
+  },
+  {
+   "key": "documentation:motion-presets-nav",
+   "id": "motion-presets-nav",
+   "type": "documentation",
+   "name": "Navigation motion presets",
+   "summary": "2 Motion Studio presets: Links Drop, Links Glide.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "21c46c61bc155232"
+  },
+  {
+   "key": "documentation:motion-presets-loading",
+   "id": "motion-presets-loading",
+   "type": "documentation",
+   "name": "Loading motion presets",
+   "summary": "3 Motion Studio presets: Bouncing Dots, Orbit Spinner, Skeleton Breathe.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "73a38c8cee3599ee"
+  },
+  {
+   "key": "documentation:motion-presets-reveal",
+   "id": "motion-presets-reveal",
+   "type": "documentation",
+   "name": "Reveal motion presets",
+   "summary": "3 Motion Studio presets: Curtain Wipe, Ink Sweep, Mask Rise.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "09b7d613afa8dfce"
+  },
+  {
+   "key": "documentation:motion-presets-scroll",
+   "id": "motion-presets-scroll",
+   "type": "documentation",
+   "name": "Scroll-triggered motion presets",
+   "summary": "2 Motion Studio presets: Cards on Scroll, Section Reveal.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "b4192b135dc5c36d"
+  },
+  {
+   "key": "documentation:motion-presets-stagger",
+   "id": "motion-presets-stagger",
+   "type": "documentation",
+   "name": "Stagger motion presets",
+   "summary": "3 Motion Studio presets: Cascade, Center Burst, Hero Choreography.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "358de9d1a147f40b"
+  },
+  {
+   "key": "documentation:motion-presets-parallax",
+   "id": "motion-presets-parallax",
+   "type": "documentation",
+   "name": "Parallax motion presets",
+   "summary": "2 Motion Studio presets: Depth Layers, Drift and Turn.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "69472c41a373fb23"
+  },
+  {
+   "key": "documentation:motion-presets-float",
+   "id": "motion-presets-float",
+   "type": "documentation",
+   "name": "Floating motion presets",
+   "summary": "2 Motion Studio presets: Gentle Bob, Leaf Sway.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "afc319a39f147871"
+  },
+  {
+   "key": "documentation:motion-presets-perspective",
+   "id": "motion-presets-perspective",
+   "type": "documentation",
+   "name": "Perspective motion presets",
+   "summary": "2 Motion Studio presets: Hinge Up, Door Swing.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "1751d4db93910797"
+  },
+  {
+   "key": "documentation:motion-presets-cursor",
+   "id": "motion-presets-cursor",
+   "type": "documentation",
+   "name": "Cursor motion presets",
+   "summary": "3 Motion Studio presets: 3D Tilt, Magnetic Button, Card Spotlight.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "408a2f6c3bf62d51"
+  },
+  {
+   "key": "documentation:motion-presets-page",
+   "id": "motion-presets-page",
+   "type": "documentation",
+   "name": "Page transitions motion presets",
+   "summary": "4 Motion Studio presets: Crossfade, Slide Through, Curtain, Depth Zoom.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "99ed848a0e950ed3"
+  },
+  {
+   "key": "documentation:motion-presets-background",
+   "id": "motion-presets-background",
+   "type": "documentation",
+   "name": "Background motion motion presets",
+   "summary": "2 Motion Studio presets: Aurora Drift, Glow Pulse.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "6afc9c6ed271d441"
+  },
+  {
+   "key": "documentation:motion-presets-layout",
+   "id": "motion-presets-layout",
+   "type": "documentation",
+   "name": "Layout transitions motion presets",
+   "summary": "1 Motion Studio presets: Smooth Reorder.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "138ab1e6e994227c"
+  },
+  {
    "key": "documentation:home",
    "id": "home",
    "type": "documentation",
@@ -49415,6 +49996,46 @@
    "limitations": [],
    "relations": [],
    "hash": "128e958038814348"
+  },
+  {
+   "key": "documentation:create-motion",
+   "id": "create-motion",
+   "type": "documentation",
+   "name": "Motion Studio",
+   "summary": "Design motion with 52+ presets, a visual timeline, keyframe editor and live preview. Export CSS animations, CSS transitions, Web Animations API JavaScript, or standalone HTML. Every preset respects prefers-reduced-motion.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "d3df8a6fd39f5a29"
+  },
+  {
+   "key": "documentation:create-director",
+   "id": "create-director",
+   "type": "documentation",
+   "name": "Motion Director",
+   "summary": "Choose a motion profile (7 personality presets from Minimal to Experimental) and export a complete motion system: CSS tokens, a reveal and parallax runtime, page transitions via View Transitions, and a Markdown guide. Apply to Creator projects.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/director",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "94b8c299ee4e3739"
   },
   {
    "key": "documentation:create-saved",

@@ -15,7 +15,7 @@ Read `CODELY_MASTER_PLAN.md` for the approved product scope and `CODELY_NEXT_STE
 - Stay vanilla: plain HTML, CSS and ES5-style JavaScript (`var`, `function`), no framework, no bundler, no TypeScript in the app. Node code in `serve.js`, `server/` and `tests/` may use modern syntax.
 - Do not rename or remove existing routes, recipe names, localStorage keys or `window.*` APIs. Other code and users' saved data depend on them:
   - localStorage: `codely-ws-v1` (workspace), `codely-fav` (favorites, shared with app.js), `codely-theme`, `codely-motion`, `codely-sound`, `codely-xray`, `codely-intro-seen`, `codely-pg-draft`, `codely-sb-collapsed`, `codely-studio-v1` (Codely Studio designs, favourites, colours, drafts)
-  - globals: `CL_R`, `CL_CATS`, `R()`, `CX`, `CL_LAB`, `Codely` (event bus), `Codely*` core modules (incl. `CodelyColor`, `CodelyPaint`, `CodelyGradient`, `CodelyBgEngines`, `CodelyBackground`), `CODELY_LESSONS`, `CODELY_GRADIENT_PRESETS`, `CODELY_BG_PRESETS`, `CX.studio`
+  - globals: `CL_R`, `CL_CATS`, `R()`, `CX`, `CL_LAB`, `Codely` (event bus), `Codely*` core modules (incl. `CodelyColor`, `CodelyPaint`, `CodelyGradient`, `CodelyBgEngines`, `CodelyBackground`, `CodelyMotion`), `CODELY_LESSONS`, `CODELY_GRADIENT_PRESETS`, `CODELY_BG_PRESETS`, `CX.studio`
 - Never delete user data without a confirm dialog. Imports must add, never overwrite.
 - Never put API keys or secrets in client files. AI calls go through `/api/ai` and `/api/ai/chat` in `serve.js`.
 - The whole app is members-only. Without a session, `serve.js` sends only the sign-in page (`auth/`) and the files listed in `PUBLIC`; every other file and every `/api/` route answers 401. Never add app code, components or data to `PUBLIC`. Accounts and sessions: `server/auth.js`.

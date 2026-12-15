@@ -7,8 +7,15 @@
       "purpose": "Discover, preview, save, and copy verified components.",
       "status": "functional",
       "route": "#explore",
-      "surfaces": ["explorer", "component drawer", "collections", "finder"],
-      "dependsOn": ["component-registry"]
+      "surfaces": [
+        "explorer",
+        "component drawer",
+        "collections",
+        "finder"
+      ],
+      "dependsOn": [
+        "component-registry"
+      ]
     },
     {
       "id": "ai",
@@ -16,8 +23,13 @@
       "purpose": "Help users find and understand Codely resources using project context.",
       "status": "in-progress",
       "route": null,
-      "surfaces": ["local assistant panel"],
-      "dependsOn": ["component-registry", "server-side-ai-provider"]
+      "surfaces": [
+        "local assistant panel"
+      ],
+      "dependsOn": [
+        "component-registry",
+        "server-side-ai-provider"
+      ]
     },
     {
       "id": "prompts",
@@ -25,8 +37,14 @@
       "purpose": "Discover, adapt, save, and export original creative instructions.",
       "status": "in-progress",
       "route": "#prompts",
-      "surfaces": ["prompt library", "prompt detail with fill-in and copy", "Codely AI prompt tools"],
-      "dependsOn": ["prompt-registry"]
+      "surfaces": [
+        "prompt library",
+        "prompt detail with fill-in and copy",
+        "Codely AI prompt tools"
+      ],
+      "dependsOn": [
+        "prompt-registry"
+      ]
     },
     {
       "id": "remix",
@@ -34,8 +52,14 @@
       "purpose": "Reimagine a component and save a local, exportable variation.",
       "status": "functional",
       "route": "#remix/:componentId",
-      "surfaces": ["component remix workspace"],
-      "dependsOn": ["component-registry", "preview-renderer", "local-storage"]
+      "surfaces": [
+        "component remix workspace"
+      ],
+      "dependsOn": [
+        "component-registry",
+        "preview-renderer",
+        "local-storage"
+      ]
     },
     {
       "id": "playground",
@@ -43,8 +67,13 @@
       "purpose": "Experiment with component or free-form HTML, CSS, and JavaScript in an isolated preview.",
       "status": "functional",
       "route": "#playground/:componentId",
-      "surfaces": ["component configurator", "free-code playground"],
-      "dependsOn": ["preview-renderer"]
+      "surfaces": [
+        "component configurator",
+        "free-code playground"
+      ],
+      "dependsOn": [
+        "preview-renderer"
+      ]
     },
     {
       "id": "factory",
@@ -52,8 +81,13 @@
       "purpose": "Validate, inventory, scaffold, and publish reviewed component data.",
       "status": "functional",
       "route": null,
-      "surfaces": ["internal command-line workflow"],
-      "dependsOn": ["component-registry", "validation-pipeline"]
+      "surfaces": [
+        "internal command-line workflow"
+      ],
+      "dependsOn": [
+        "component-registry",
+        "validation-pipeline"
+      ]
     },
     {
       "id": "studio",
@@ -61,8 +95,15 @@
       "purpose": "Design gradients and backgrounds visually and export production-ready code or images, without an AI API.",
       "status": "functional",
       "route": "#create/studio",
-      "surfaces": ["Gradient Maker", "Background Maker", "My designs vault"],
-      "dependsOn": ["local-storage", "preview-renderer"]
+      "surfaces": [
+        "Gradient Maker",
+        "Background Maker",
+        "My designs vault"
+      ],
+      "dependsOn": [
+        "local-storage",
+        "preview-renderer"
+      ]
     }
   ]
 }

@@ -397,7 +397,7 @@
 
   /* ---------------- command palette ---------------- */
   var PAGES = [
-    ['Home', '#home', 'home'], ['Codely Studio', '#create/studio', 'spark'], ['Gradient Maker', '#create/gradient', 'palette'], ['Background Maker', '#create/background', 'layers'], ['My Studio designs', '#create/saved', 'folder'], ['Components', '#components', 'grid'], ['Sections', '#sections', 'layers'], ['Templates', '#templates', 'layers'], ['Animations', '#animations', 'spark'],
+    ['Home', '#home', 'home'], ['Codely Studio', '#create/studio', 'spark'], ['Gradient Maker', '#create/gradient', 'palette'], ['Background Maker', '#create/background', 'layers'], ['Motion Studio', '#create/motion', 'spark'], ['Motion Director', '#create/director', 'spark'], ['My Studio designs', '#create/saved', 'folder'], ['Components', '#components', 'grid'], ['Sections', '#sections', 'layers'], ['Templates', '#templates', 'layers'], ['Animations', '#animations', 'spark'],
     ['Create a website or funnel', '#create', 'plus'], ['Playground', '#playground', 'code'], ['AI Studio', '#ai', 'spark'], ['Learn', '#learn', 'book'], ['Accessibility checker', '#a11y', 'a11y'], ['Dashboard', '#dashboard', 'home'],
     ['Projects', '#projects', 'folder'], ['Collections', '#collections', 'layers'], ['Favorites', '#favorites', 'star'], ['Brand kits', '#brand-kits', 'palette'], ['Settings', '#settings', 'gear'],
     ['Pricing', '#pricing', 'bolt'], ['About Codely', '#about', 'user'], ['Code Library (classic)', '#library', 'list'], ['Explorer (lab)', '#explore', 'grid'], ['Find My Component', '#finder', 'search'],

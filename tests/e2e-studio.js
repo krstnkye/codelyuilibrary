@@ -91,7 +91,7 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   for (const [f, expectOk] of [[bad, false], [good, true]]) {
     await p.click('[data-more]'); const [fc] = await Promise.all([p.waitForEvent('filechooser'), p.click('.cx-menu button:has-text("Import config")')]); await fc.setFiles(f); await p.waitForTimeout(400);
     if (expectOk) ok(await p.inputValue('[data-name]') === 'Imported bbg/b' || /Imported/.test(await p.inputValue('[data-name]')), 'valid config imports with unknown layers dropped');
-    else ok(await p.isVisible('text=not a Codely gradient or background'), 'invalid config is rejected with a message');
+    else ok(await p.isVisible('text=not a Codely Studio config'), 'invalid config is rejected with a message');
   }
   ok(!(await p.evaluate(() => document.body.innerHTML.indexOf('javascript:alert') !== -1)), 'unsafe image URL never reaches the page');
 
