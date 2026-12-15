@@ -483,4 +483,79 @@
     $('[data-backup]', root).onclick = function () { CX.download('codely-studio-backup.json', JSON.stringify({ codelyStudioBackup: 1, exportedAt: new Date().toISOString(), designs: ST.designs() }, null, 2), 'application/json'); };
     draw();
   };
+
+  /* ---------------- Creative-to-Creator bridge ---------------- */
+  var BRIDGE_KEY = 'codely-studio-creator-bridge';
+  ST.creatorBridge = {
+    prepare: function (patch) {
+      var stored = {};
+      try { stored = JSON.parse(localStorage.getItem(BRIDGE_KEY) || '{}'); } catch (e) {}
+      Object.keys(patch).forEach(function (k) { stored[k] = patch[k]; });
+      stored.ts = Date.now();
+      try { localStorage.setItem(BRIDGE_KEY, JSON.stringify(stored)); } catch (e) {}
+    },
+    consume: function () {
+      var d = null;
+      try { d = JSON.parse(localStorage.getItem(BRIDGE_KEY) || 'null'); localStorage.removeItem(BRIDGE_KEY); } catch (e) {}
+      return d;
+    },
+    sendMotion: function (dirCfg) {
+      var M = window.CodelyMotion; if (!M) return;
+      var t = M.directorTokens(M.normalizeDirector(dirCfg));
+      ST.creatorBridge.prepare({ motion: { profile: dirCfg.profile, reveal: dirCfg.reveal, tokens: t } });
+    },
+    sendGradient: function (cfg) {
+      var stops = cfg && cfg.stops; if (!stops || !stops.length) return;
+      var from = stops[0].color || '#151719', to = stops[stops.length - 1].color || '#A78BFA';
+      ST.creatorBridge.prepare({ gradient: { from: from, to: to, angle: cfg.angle || 135 } });
+    },
+    sendColors: function (tokens) {
+      if (!tokens) return;
+      var colors = {};
+      if (tokens.primary) colors.primary = tokens.primary;
+      if (tokens.background) colors.background = tokens.background;
+      if (tokens.surface) colors.surface = tokens.surface;
+      if (tokens.text) colors.text = tokens.text;
+      if (tokens.secondary) colors.secondary = tokens.secondary;
+      ST.creatorBridge.prepare({ colors: colors });
+    },
+    applyTo: function (project) {
+      var d = ST.creatorBridge.consume();
+      if (!d) return project;
+      var Creator = window.CodelyCreator; if (!Creator) return project;
+      var ds = project.designSystem || {};
+      if (d.colors) {
+        ds.colors = ds.colors || {};
+        Object.keys(d.colors).forEach(function (k) { ds.colors[k] = d.colors[k]; });
+      }
+      if (d.gradient && project.pages) {
+        project.pages.forEach(function (page) {
+          (page.blocks || []).forEach(function (block) {
+            if (block.kind === 'hero') {
+              block.customization = block.customization || {};
+              block.customization.background = { type: 'gradient', from: d.gradient.from, to: d.gradient.to, angle: d.gradient.angle };
+            }
+          });
+        });
+      }
+      if (d.motion && d.motion.tokens) {
+        var t = d.motion.tokens;
+        if (t.duration) ds.motionDuration = t.duration;
+        if (t.easing) ds.motionEasing = t.easing;
+        if (d.motion.reveal) {
+          project.pages.forEach(function (page) {
+            (page.blocks || []).forEach(function (block) {
+              if (block.motion && block.kind !== 'navigation' && block.kind !== 'footer') {
+                block.motion.preset = 'reveal';
+                block.motion.duration = t.duration || 540;
+                block.motion.easing = t.easing || 'cubic-bezier(.2,.8,.2,1)';
+              }
+            });
+          });
+        }
+      }
+      project.designSystem = ds;
+      return project;
+    }
+  };
 })();

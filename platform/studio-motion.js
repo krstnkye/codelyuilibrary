@@ -10,14 +10,19 @@
     CX.setMeta('Motion Studio', 'Design motion with ' + M.PRESETS.length + ' presets, a visual timeline and live preview. Export CSS, JavaScript or standalone HTML. Reduced motion built in.');
     var cfg = (ST.handoff && ST.handoff.kind === 'motion') ? ST.handoff.cfg : (ST.draft('motion') || M.presetToConfig(M.PRESETS[0]));
     ST.handoff = null;
-    var spec, ctrl, playing = false, viewReduced = false, rate = 1;
+    var reducedMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var spec, ctrl, playing = false, viewReduced = !!(reducedMQ && reducedMQ.matches), rate = 1;
 
     /* ---- layout ---- */
     root.innerHTML = '<div class="cx-st-app cx-st-motion">' +
-      '<div class="cx-st-bar"><a href="#create/studio" class="cx-iconbtn" aria-label="Back to Studio">' + icon('arrow-left') + '</a><span class="cx-st-name" data-name></span><div class="cx-row">' +
+      '<div class="cx-st-bar"><a href="#create/studio" class="cx-iconbtn" aria-label="Back to Studio">' + icon('arrow-left') + '</a>' +
+      '<span class="cx-st-tgl"><button type="button" class="cx-iconbtn" data-left aria-label="Show presets panel" aria-expanded="false">' + icon('grid') + '</button></span>' +
+      '<span class="cx-st-name" data-name></span><div class="cx-row">' +
       '<button type="button" class="btn sm" data-save>' + icon('check') + 'Save</button>' +
       '<button type="button" class="btn sm ghost" data-export>' + icon('download') + 'Export</button>' +
-      '<button type="button" class="cx-iconbtn" data-audit aria-label="Accessibility audit">' + icon('a11y') + '</button></div></div>' +
+      '<button type="button" class="cx-iconbtn" data-audit aria-label="Accessibility audit">' + icon('a11y') + '</button>' +
+      '<span class="cx-st-tgl"><button type="button" class="cx-iconbtn" data-right aria-label="Show inspector panel" aria-expanded="false">' + icon('gear') + '</button></span>' +
+      '</div></div>' +
       '<div class="cx-st-left">' +
         '<div class="cx-st-presets" data-presets></div>' +
       '</div>' +
@@ -173,7 +178,7 @@
           ST.saveDraft('motion', cfg);
           rebuild();
         } else if (param) {
-          t.params[param] = param === 'opacity' ? parseFloat(e.target.value) : +e.target.value;
+          t.params[param] = param === 'move' ? e.target.value : param === 'opacity' ? parseFloat(e.target.value) : +e.target.value;
           t.custom = false;
           cfg = M.normalize(cfg);
           ST.saveDraft('motion', cfg);
@@ -202,22 +207,35 @@
     /* ---- playbar ---- */
     function drawPlaybar() {
       var pb = $('[data-playbar]', root);
+      var total = spec ? spec.total : 1000;
       pb.innerHTML = '<div class="cx-row cx-st-pb">' +
         '<button type="button" class="cx-iconbtn" data-play aria-label="Play">' + icon('play') + '</button>' +
+        '<button type="button" class="cx-iconbtn" data-pause aria-label="Pause">' + icon('pause') + '</button>' +
         '<button type="button" class="cx-iconbtn" data-replay aria-label="Replay">' + icon('refresh') + '</button>' +
         '<button type="button" class="cx-iconbtn" data-reset aria-label="Reset">' + icon('x') + '</button>' +
-        '<input type="range" class="cx-st-scrub" data-scrub min="0" max="' + (spec ? spec.total : 1000) + '" value="0" aria-label="Scrub timeline">' +
+        '<input type="range" class="cx-st-scrub" data-scrub min="0" max="' + total + '" value="0" step="1" aria-label="Scrub timeline">' +
+        '<span class="cx-st-pb-time" data-time>0 / ' + total + ' ms</span>' +
         '<select data-rate aria-label="Playback speed"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select>' +
         '<button type="button" class="btn sm ghost' + (viewReduced ? ' active' : '') + '" data-rm>Reduced</button>' +
       '</div>';
+      var scrub = $('[data-scrub]', pb), timeLabel = $('[data-time]', pb);
+      var scrubRaf = 0;
+      function syncScrub() {
+        if (ctrl && playing) {
+          var t = Math.round(ctrl.time());
+          scrub.value = t;
+          timeLabel.textContent = t + ' / ' + total + ' ms';
+          scrubRaf = requestAnimationFrame(syncScrub);
+        }
+      }
       pb.onclick = function (e) {
-        if (e.target.closest('[data-play]')) { if (ctrl) { ctrl.play(); playing = true; } }
-        if (e.target.closest('[data-replay]')) { if (ctrl) { ctrl.replay(); playing = true; } }
-        if (e.target.closest('[data-reset]')) { if (ctrl) { ctrl.reset(); playing = false; } }
+        if (e.target.closest('[data-play]')) { if (ctrl) { ctrl.play(); playing = true; cancelAnimationFrame(scrubRaf); syncScrub(); } }
+        if (e.target.closest('[data-pause]')) { if (ctrl) { ctrl.pause(); playing = false; cancelAnimationFrame(scrubRaf); } }
+        if (e.target.closest('[data-replay]')) { if (ctrl) { ctrl.replay(); playing = true; cancelAnimationFrame(scrubRaf); syncScrub(); } }
+        if (e.target.closest('[data-reset]')) { if (ctrl) { ctrl.reset(); playing = false; cancelAnimationFrame(scrubRaf); scrub.value = 0; timeLabel.textContent = '0 / ' + total + ' ms'; } }
         if (e.target.closest('[data-rm]')) { viewReduced = !viewReduced; rebuild(); }
       };
-      var scrub = $('[data-scrub]', pb);
-      if (scrub) scrub.oninput = function () { if (ctrl) ctrl.seek(+scrub.value); };
+      if (scrub) scrub.oninput = function () { playing = false; cancelAnimationFrame(scrubRaf); if (ctrl) ctrl.seek(+scrub.value); timeLabel.textContent = scrub.value + ' / ' + total + ' ms'; };
       var rateEl = $('[data-rate]', pb);
       if (rateEl) rateEl.onchange = function () { rate = +rateEl.value; if (ctrl) ctrl.setRate(rate); };
     }
@@ -299,12 +317,21 @@
       });
     }
 
+    /* ---- mobile panel toggles ---- */
+    var app = root.firstChild, $$ = U.$$;
+    function panelToggle(btnSel, cls) { var b = $(btnSel, root); if (!b) return; b.onclick = function () { var on = !app.classList.contains(cls); app.classList.remove('show-left', 'show-right'); if (on) app.classList.add(cls); $$('[data-left],[data-right]', root).forEach(function (x) { x.setAttribute('aria-expanded', 'false'); }); b.setAttribute('aria-expanded', String(on)); }; }
+    panelToggle('[data-left]', 'show-left'); panelToggle('[data-right]', 'show-right');
+
     /* ---- init ---- */
     setupBar();
     rebuild();
 
+    /* sync with OS reduced-motion preference */
+    var onReducedChange = function (e) { viewReduced = e.matches; rebuild(); };
+    if (reducedMQ && reducedMQ.addEventListener) reducedMQ.addEventListener('change', onReducedChange);
+
     /* take handoff from vault */
     ST.takeHandoff = function (kind, c) { if (kind === 'motion') { cfg = M.normalize(c); selTrack = 0; ST.saveDraft('motion', cfg); rebuild(); } };
-    ST.own(root, function () { if (ctrl) ctrl.destroy(); ST.takeHandoff = null; });
+    ST.own(root, function () { if (ctrl) ctrl.destroy(); ST.takeHandoff = null; if (reducedMQ && reducedMQ.removeEventListener) reducedMQ.removeEventListener('change', onReducedChange); });
   };
 })();

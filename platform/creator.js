@@ -140,6 +140,7 @@
 
   function renderEditor(root, record) {
     var state = stateFor(record), selected = currentBlock(state);
+    if (CX.studio && CX.studio.creatorBridge) { var bridged = CX.studio.creatorBridge.applyTo(state.draft); if (bridged) state.draft = bridged; }
     CX.setMeta(state.draft.name + ' — Creator', 'Edit a canonical Codely website or funnel project.');
     root.innerHTML = editorShell(state, record, selected);
     var stage = CX.stage({ getCode: function () { return Creator.render(state.draft, state.pageId); }, layout: 'full', title: 'Preview of ' + state.draft.name, height: 620, device: state.device || 'fit' });
