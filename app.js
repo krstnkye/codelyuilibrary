@@ -1026,7 +1026,7 @@ function agentSend(msg,chb){
       finish(text,out);
       if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-done',{});
     },function(e){
-      if(e&&e.name==='AbortError'){finish((latest||'')+'\n\n*(Stopped.)*',null);if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-done',{});return}
+      if(e&&e.name==='AbortError'){finish((latest||'')+'\n\n*(Stopped.)*',null);if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-done',{stopped:true});return}
       bubble.remove();throw e;
     });
 }
