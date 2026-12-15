@@ -23,8 +23,8 @@
   function loadData() {
     var d; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { d = null; }
     var b = blank(); if (!d || typeof d !== 'object') return b;
-    b.designs = Array.isArray(d.designs) ? d.designs.filter(function (x) { return x && x.id && (x.kind === 'gradient' || x.kind === 'background'); }).slice(0, MAX_DESIGNS) : [];
-    ['gradient', 'background'].forEach(function (k) { b.favs[k] = (d.favs && Array.isArray(d.favs[k]) ? d.favs[k] : []).map(String).slice(0, 300); b.recents[k] = (d.recents && Array.isArray(d.recents[k]) ? d.recents[k] : []).map(String).slice(0, MAX_RECENT); });
+    b.designs = Array.isArray(d.designs) ? d.designs.filter(function (x) { return x && x.id && (x.kind === 'gradient' || x.kind === 'background' || x.kind === 'motion' || x.kind === 'director'); }).slice(0, MAX_DESIGNS) : [];
+    ['gradient', 'background', 'motion', 'director'].forEach(function (k) { b.favs[k] = (d.favs && Array.isArray(d.favs[k]) ? d.favs[k] : []).map(String).slice(0, 300); b.recents[k] = (d.recents && Array.isArray(d.recents[k]) ? d.recents[k] : []).map(String).slice(0, MAX_RECENT); });
     if (d.colors) { b.colors.history = (d.colors.history || []).filter(C.valid).slice(0, MAX_COLORS); b.colors.favs = (d.colors.favs || []).filter(C.valid).slice(0, MAX_COLORS); }
     b.drafts = d.drafts && typeof d.drafts === 'object' ? d.drafts : {};
     b.prefs = d.prefs && typeof d.prefs === 'object' ? d.prefs : {};
@@ -39,7 +39,8 @@
   ST.persist = persist;
   ST.pref = function (k, v) { if (arguments.length < 2) return data.prefs[k]; data.prefs[k] = v; persist(); };
   function uid(p) { return p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-  ST.normalizeConfig = function (kind, cfg) { return kind === 'gradient' ? G.normalize(cfg) : B.normalize(cfg); };
+  var MM = typeof CodelyMotion !== 'undefined' ? CodelyMotion : null;
+  ST.normalizeConfig = function (kind, cfg) { return kind === 'gradient' ? G.normalize(cfg) : kind === 'motion' && MM ? MM.normalize(cfg) : kind === 'director' && MM ? MM.normalizeDirector(cfg) : B.normalize(cfg); };
   ST.saveDesign = function (kind, cfg, name, id) {
     cfg = ST.normalizeConfig(kind, cfg); if (name) cfg.name = String(name).replace(/[<>]/g, '').slice(0, 60);
     var now = new Date().toISOString(), d = id && data.designs.filter(function (x) { return x.id === id; })[0];
@@ -67,8 +68,8 @@
     var o; try { o = JSON.parse(text); } catch (e) { throw new Error('This is not valid JSON. Export a config from Codely Studio and import that file.'); }
     if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error('Expected a JSON object.');
     if (o.codelyStudio && o.config) { o = { kind: o.kind, cfg: o.config }; }
-    else o = { kind: Array.isArray(o.layers) ? 'background' : Array.isArray(o.stops) || o.mesh ? 'gradient' : null, cfg: o };
-    if (o.kind !== 'gradient' && o.kind !== 'background') throw new Error('This JSON is not a Codely gradient or background config.');
+    else o = { kind: Array.isArray(o.layers) ? 'background' : Array.isArray(o.stops) || o.mesh ? 'gradient' : Array.isArray(o.tracks) && o.scene ? 'motion' : o.profile ? 'director' : null, cfg: o };
+    if (o.kind !== 'gradient' && o.kind !== 'background' && o.kind !== 'motion' && o.kind !== 'director') throw new Error('This JSON is not a Codely Studio config.');
     if (o.kind === 'background' && !o.cfg.layers.length) throw new Error('This background config has no layers.');
     var cfg = ST.normalizeConfig(o.kind, o.cfg);
     if (o.kind === 'background' && cfg.layers.length < o.cfg.layers.length) CX.notify('Some layers were skipped: unknown layer types or over the limit of ' + B.LIMITS.layers + ' layers / ' + B.LIMITS.canvas + ' canvas layers.', 'error');
@@ -93,7 +94,7 @@
   };
   /* hand a config to a tool (used by remix, vault, cross-tool links) */
   ST.handoff = null;
-  ST.open = function (kind, cfg, opts) { ST.handoff = { kind: kind, cfg: ST.normalizeConfig(kind, cfg), opts: opts || {} }; location.hash = kind === 'gradient' ? '#create/gradient' : '#create/background'; };
+  ST.open = function (kind, cfg, opts) { ST.handoff = { kind: kind, cfg: ST.normalizeConfig(kind, cfg), opts: opts || {} }; location.hash = kind === 'gradient' ? '#create/gradient' : kind === 'motion' ? '#create/motion' : kind === 'director' ? '#create/director' : '#create/background'; };
   ST.takeHandoff = function (kind) { var h = ST.handoff; if (h && h.kind === kind) { ST.handoff = null; return h; } return null; };
 
   /* ---------------- undo / redo ---------------- */
@@ -412,9 +413,13 @@
   /* ---------------- hub: #create ---------------- */
   ST.registerTool({ id: 'gradient', name: 'Gradient Maker', route: '#create/gradient', desc: 'Linear, radial, conic and mesh gradients with a draggable stop editor, advanced colour picker, motion, image-to-gradient and 200+ presets.', icon: 'palette' });
   ST.registerTool({ id: 'background', name: 'Background Maker', route: '#create/background', desc: 'Layer 80+ generators (patterns, particles, aurora, grids, retro, interactive) into backgrounds you can export as code or images.', icon: 'layers' });
+  if (MM) {
+    ST.registerTool({ id: 'motion', name: 'Motion Studio', route: '#create/motion', desc: MM.PRESETS.length + ' presets with a visual timeline, keyframe editor and live preview. Export CSS, JavaScript, or standalone HTML. Reduced motion built in.', icon: 'spark' });
+    ST.registerTool({ id: 'director', name: 'Motion Director', route: '#create/director', desc: MM.PROFILES.length + ' motion profiles that export a full motion system: CSS tokens, runtime, page transitions and a Markdown guide.', icon: 'spark' });
+  }
 
   V['create/studio'] = function (root) {
-    CX.setMeta('Codely Studio', 'Codely Studio: design gradients and backgrounds visually, then export clean code or images. Works in your browser, no account or AI needed.');
+    CX.setMeta('Codely Studio', 'Codely Studio: design gradients, backgrounds and motion visually, then export clean code or images. Works in your browser, no account or AI needed.');
     var gp = window.CODELY_GRADIENT_PRESETS || [], bp = window.CODELY_BG_PRESETS || [];
     var saved = ST.designs();
     root.innerHTML = '<div class="cx-page cx-st-hub">' +
@@ -445,16 +450,17 @@
   /* ---------------- vault: #create/saved ---------------- */
   V['create/saved'] = function (root, r) {
     CX.setMeta('My Studio designs', 'Gradients and backgrounds you saved in Codely Studio. Stored privately in this browser.');
-    var filter = r.q.kind === 'gradient' || r.q.kind === 'background' ? r.q.kind : '';
+    var filter = r.q.kind === 'gradient' || r.q.kind === 'background' || r.q.kind === 'motion' || r.q.kind === 'director' ? r.q.kind : '';
     root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Codely Studio · Vault</span><h1>My designs</h1><p>Saved privately in this browser. Generated designs are your own work: they are not added to the component library.</p></div><div class="cx-row"><button type="button" class="btn" data-imp>' + icon('upload') + 'Import config</button><button type="button" class="btn" data-backup>' + icon('download') + 'Back up all</button></div></div>' +
-      '<div class="cx-seg" role="group" aria-label="Filter"><button type="button" data-f="" aria-pressed="' + !filter + '">All</button><button type="button" data-f="gradient" aria-pressed="' + (filter === 'gradient') + '">Gradients</button><button type="button" data-f="background" aria-pressed="' + (filter === 'background') + '">Backgrounds</button></div><div class="cx-st-vault" data-list></div></div>';
+      '<div class="cx-seg" role="group" aria-label="Filter"><button type="button" data-f="" aria-pressed="' + !filter + '">All</button><button type="button" data-f="gradient" aria-pressed="' + (filter === 'gradient') + '">Gradients</button><button type="button" data-f="background" aria-pressed="' + (filter === 'background') + '">Backgrounds</button>' + (MM ? '<button type="button" data-f="motion" aria-pressed="' + (filter === 'motion') + '">Motion</button><button type="button" data-f="director" aria-pressed="' + (filter === 'director') + '">Director</button>' : '') + '</div><div class="cx-st-vault" data-list></div></div>';
     function draw() {
       var list = ST.designs(filter), box = $('[data-list]', root);
       if (!list.length) { box.innerHTML = '<div class="cx-empty"><div class="cx-mascot-slot"></div><h2>Nothing saved yet</h2><p>Make something in the <a href="#create/gradient">Gradient Maker</a> or <a href="#create/background">Background Maker</a> and press Save.</p></div>'; $('.cx-mascot-slot', box).appendChild(CX.mascot('waiting', 90)); return; }
       box.innerHTML = '';
       list.forEach(function (d) {
         var c = el('article', { class: 'cx-st-vitem' });
-        c.innerHTML = '<button type="button" class="cx-st-vprev" data-open aria-label="Open ' + esc(d.name) + '"><i></i></button><div class="cx-st-vbody"><b>' + esc(d.name) + '</b><small>' + (d.kind === 'gradient' ? 'Gradient' : 'Background') + ' · ' + esc(U.ago(d.updatedAt)) + '</small></div><button type="button" class="cx-iconbtn" data-more aria-label="More actions for ' + esc(d.name) + '" aria-haspopup="menu">' + icon('list') + '</button>';
+        var kindLbl = d.kind === 'gradient' ? 'Gradient' : d.kind === 'motion' ? 'Motion' : d.kind === 'director' ? 'Director' : 'Background';
+        c.innerHTML = '<button type="button" class="cx-st-vprev" data-open aria-label="Open ' + esc(d.name) + '"><i></i></button><div class="cx-st-vbody"><b>' + esc(d.name) + '</b><small>' + kindLbl + ' · ' + esc(U.ago(d.updatedAt)) + '</small></div><button type="button" class="cx-iconbtn" data-more aria-label="More actions for ' + esc(d.name) + '" aria-haspopup="menu">' + icon('list') + '</button>';
         var th = $('i', c);
         if (d.kind === 'gradient') th.style.cssText = ST.gradThumbCSS(d.config); else ST.bgThumb(th, d.config);
         $('[data-open]', c).onclick = function () { ST.open(d.kind, d.config, { designId: d.id }); };
