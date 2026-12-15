@@ -17,6 +17,7 @@
 
   /* ── view ── */
   V['create/2050'] = function (root) {
+    CX.setMeta('Codely 2050', 'Explore, customise and export Codely 2050 experience blueprints across creative universes.');
     if (!exps.length) { root.innerHTML = '<p class="cx-empty">No Codely 2050 experiences loaded.</p>'; return; }
 
     var um = uniMap();
