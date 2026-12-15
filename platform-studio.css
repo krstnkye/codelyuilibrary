@@ -326,6 +326,7 @@
   .cx-st-left{left:0;transform:translateX(-100%)}
   .cx-st-right{right:0;transform:translateX(100%)}
   .cx-st-app.show-left .cx-st-left,.cx-st-app.show-right .cx-st-right{transform:none;visibility:visible}
+  .cx-st-app.show-left .cx-st-bar,.cx-st-app.show-right .cx-st-bar{z-index:calc(var(--z-drawer) + 1)}
 }
 @media (max-width:640px){
   .cx-st-bar .btn span{display:none}

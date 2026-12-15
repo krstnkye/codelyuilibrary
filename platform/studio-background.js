@@ -390,8 +390,7 @@
     $('[data-cw]', root).onchange = $('[data-ch]', root).onchange = function () { view.cw = Math.max(160, Math.min(3840, +$('[data-cw]', root).value || 1200)); view.ch = Math.max(160, Math.min(2160, +$('[data-ch]', root).value || 800)); layout(); preview(); };
     $('[data-zoom]', root).onchange = function () { view.zoom = this.value; layout(); };
     $('[data-ov]', root).onchange = function () { view.overlay = this.value; overlay(); checkContrast(); if (view.overlay !== 'none') ST.react('explain'); };
-    function panelToggle(btnSel, cls) { var b = $(btnSel, root); b.onclick = function () { var on = !app.classList.contains(cls); app.classList.remove('show-left', 'show-right'); if (on) app.classList.add(cls); $$('[data-left],[data-right]', root).forEach(function (x) { x.setAttribute('aria-expanded', 'false'); }); b.setAttribute('aria-expanded', String(on)); }; }
-    panelToggle('[data-left]', 'show-left'); panelToggle('[data-right]', 'show-right');
+    ST.panelToggle(root, app);
 
     /* ---------- go ---------- */
     if (ST.pref('bDrawer')) { $('[data-db]', root).hidden = false; $('[data-dh]', root).setAttribute('aria-expanded', 'true'); app.classList.add('drawer-open'); }

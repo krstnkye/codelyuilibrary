@@ -32,8 +32,7 @@
 
     var stageEl = $('[data-stage]', root), inspEl = $('[data-insp]', root), profilesEl = $('[data-profiles]', root);
     var sysCtrl = null, app = root.firstChild, $$ = U.$$;
-    function panelToggle(btnSel, cls) { var b = $(btnSel, root); if (!b) return; b.onclick = function () { var on = !app.classList.contains(cls); app.classList.remove('show-left', 'show-right'); if (on) app.classList.add(cls); $$('[data-left],[data-right]', root).forEach(function (x) { x.setAttribute('aria-expanded', 'false'); }); b.setAttribute('aria-expanded', String(on)); }; }
-    panelToggle('[data-left]', 'show-left'); panelToggle('[data-right]', 'show-right');
+    ST.panelToggle(root, app);
 
     /* ---- profiles ---- */
     function drawProfiles() {
