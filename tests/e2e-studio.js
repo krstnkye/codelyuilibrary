@@ -135,6 +135,34 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   await p.setViewportSize({ width: 390, height: 844 }); await p.goto(base + '#create/background'); await p.waitForTimeout(900);
   ok(!(await p.isVisible('.cx-st-left')), 'layers panel is a drawer on phones');
   await p.click('[data-left]'); await p.waitForTimeout(300); ok(await p.isVisible('.cx-st-left'), 'drawer opens');
+  ok(await p.evaluate(() => { var l = document.querySelector('.cx-st-left'); return l && l.contains(document.activeElement); }), 'drawer receives focus on open');
+  ok(await p.locator('[data-drawer-backdrop]').count() > 0, 'drawer shows backdrop');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  ok(!(await p.isVisible('.cx-st-left')), 'Escape dismisses drawer');
+  ok(await p.evaluate(() => { var b = document.querySelector('[data-left]'); return b === document.activeElement; }), 'focus returns to toggle after Escape');
+  await p.click('[data-left]'); await p.waitForTimeout(300);
+  await p.evaluate(() => { var bd = document.querySelector('[data-drawer-backdrop]'); if (bd) bd.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); }); await p.waitForTimeout(300);
+  ok(!(await p.isVisible('.cx-st-left')), 'backdrop click closes drawer');
+  await p.click('[data-left]'); await p.waitForTimeout(300);
+  ok(await p.isVisible('.cx-st-left'), 'toggle reopens drawer after close');
+  await p.click('[data-left]', { force: true }); await p.waitForTimeout(300);
+  ok(!(await p.isVisible('.cx-st-left')), 'toggle click closes open drawer');
+
+  /* Motion Studio drawer at 320px */
+  await p.setViewportSize({ width: 320, height: 568 });
+  await p.evaluate(() => { location.hash = '#create/motion'; }); await p.waitForTimeout(1200);
+  await p.click('[data-left]', { force: true }); await p.waitForTimeout(400);
+  ok(await p.evaluate(() => { var l = document.querySelector('.cx-st-left'); return l && window.getComputedStyle(l).visibility === 'visible'; }), 'Motion Studio drawer opens at 320px');
+  ok(await p.evaluate(() => { var l = document.querySelector('.cx-st-left'); return l && l.contains(document.activeElement); }), 'Motion Studio drawer gets focus at 320px');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => { var l = document.querySelector('.cx-st-left'); return !l || window.getComputedStyle(l).visibility !== 'visible'; }), 'Motion Studio Escape closes at 320px');
+
+  /* Motion Director drawer at 320px */
+  await p.evaluate(() => { location.hash = '#create/director'; }); await p.waitForTimeout(1200);
+  await p.click('[data-left]', { force: true }); await p.waitForTimeout(400);
+  ok(await p.evaluate(() => { var l = document.querySelector('.cx-st-left'); return l && window.getComputedStyle(l).visibility === 'visible'; }), 'Motion Director drawer opens at 320px');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => { var l = document.querySelector('.cx-st-left'); return !l || window.getComputedStyle(l).visibility !== 'visible'; }), 'Motion Director Escape closes at 320px');
 
   ok(errs.length === 0, 'no console errors' + (errs.length ? ':\n  ' + errs.join('\n  ') : ''));
   await b.close(); server.close();

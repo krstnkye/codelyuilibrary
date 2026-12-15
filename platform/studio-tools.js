@@ -558,4 +558,47 @@
       return project;
     }
   };
+
+  /* ---------------- shared drawer behaviour for studio panels ---------------- */
+  ST.panelToggle = function (root, app) {
+    var focusBefore = null;
+    function activeClass() { return app.classList.contains('show-left') ? 'show-left' : app.classList.contains('show-right') ? 'show-right' : ''; }
+    function closeDrawer() {
+      var was = activeClass(); if (!was) return;
+      app.classList.remove('show-left', 'show-right');
+      $$('[data-left],[data-right]', root).forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+      if (focusBefore && focusBefore.isConnected) { try { focusBefore.focus(); } catch (e) {} }
+      focusBefore = null;
+      var bd = $('[data-drawer-backdrop]', root); if (bd) bd.remove();
+    }
+    function openDrawer(cls, btn) {
+      var already = activeClass();
+      if (already === cls) { closeDrawer(); return; }
+      if (already) closeDrawer();
+      focusBefore = btn;
+      app.classList.add(cls);
+      btn.setAttribute('aria-expanded', 'true');
+      var panel = cls === 'show-left' ? $('.cx-st-left', root) : $('.cx-st-right', root);
+      if (panel) {
+        var first = panel.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (first) try { first.focus(); } catch (e) {}
+      }
+      var existing = $('[data-drawer-backdrop]', root);
+      if (!existing) {
+        var bd = el('div', { 'data-drawer-backdrop': '', style: 'position:fixed;inset:0;z-index:69;background:rgba(0,0,0,.3)' });
+        bd.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); closeDrawer(); });
+        app.appendChild(bd);
+      }
+    }
+    function wireBtn(btnSel, cls) {
+      var b = $(btnSel, root); if (!b) return;
+      b.onclick = function () { openDrawer(cls, b); };
+    }
+    wireBtn('[data-left]', 'show-left');
+    wireBtn('[data-right]', 'show-right');
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && activeClass()) { e.stopPropagation(); closeDrawer(); }
+    });
+    return closeDrawer;
+  };
 })();

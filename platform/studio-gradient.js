@@ -451,8 +451,7 @@
     ST.keys(root, { 'mod+z': undo, 'mod+shift+z': redo, 'mod+y': redo, 'mod+s': save, r: randomize, e: exportAll, f: fullscreen, a: function () { if (g.type !== 'mesh') addStop(); }, '?': shortcuts, 'shift+?': shortcuts });
     $$('[data-asp]', root).forEach(function (b) { b.onclick = function () { view.aspect = b.getAttribute('data-asp'); ST.pref('gAspect', view.aspect); aspect(); }; });
     $('[data-ov]', root).onchange = function () { view.overlay = this.value; paint(); handles(); checkContrast(); if (view.overlay !== 'none') ST.react('explain'); };
-    function panelToggle(btnSel, cls) { var b = $(btnSel, root); b.onclick = function () { var on = !app.classList.contains(cls); app.classList.remove('show-left', 'show-right'); if (on) app.classList.add(cls); $$('[data-left],[data-right]', root).forEach(function (x) { x.setAttribute('aria-expanded', 'false'); }); b.setAttribute('aria-expanded', String(on)); }; }
-    panelToggle('[data-left]', 'show-left'); panelToggle('[data-right]', 'show-right');
+    ST.panelToggle(root, app);
 
     /* ---------- go ---------- */
     if (ST.pref('gDrawer')) { $('[data-db]', root).hidden = false; $('[data-dh]', root).setAttribute('aria-expanded', 'true'); app.classList.add('drawer-open'); }
