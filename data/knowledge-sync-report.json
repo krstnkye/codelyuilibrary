@@ -1,16 +1,16 @@
 {
-  "syncedAt": "2026-12-15T07:14:28.569Z",
-  "previousSync": "2026-12-15T07:10:01.126Z",
-  "durationMs": 2324,
+  "syncedAt": "2026-12-15T10:56:10.631Z",
+  "previousSync": "2026-12-15T07:14:28.569Z",
+  "durationMs": 2529,
   "totals": {
     "components": 2186,
     "categories": 57,
-    "prompts": 42,
-    "docs": 163,
-    "resources": 2410,
+    "prompts": 49,
+    "docs": 170,
+    "resources": 2417,
     "resourceTypes": {
       "component": 2186,
-      "prompt": 42,
+      "prompt": 49,
       "documentation": 114,
       "product": 7,
       "smart-block": 4,
@@ -32,14 +32,28 @@
     "removed": []
   },
   "promptChanges": {
-    "added": [],
+    "added": [
+      "gradient-hero-system",
+      "background-layer-recipe",
+      "motion-entrance-choreography",
+      "motion-system-profile",
+      "experience-blueprint-brief",
+      "design-token-audit",
+      "scroll-storytelling-plan"
+    ],
     "updated": [],
     "renamed": [],
     "removed": []
   },
   "resourceChanges": {
     "added": [
-      "documentation:create-reference"
+      "prompt:gradient-hero-system",
+      "prompt:background-layer-recipe",
+      "prompt:motion-entrance-choreography",
+      "prompt:motion-system-profile",
+      "prompt:experience-blueprint-brief",
+      "prompt:design-token-audit",
+      "prompt:scroll-storytelling-plan"
     ],
     "updated": [],
     "renamed": [],

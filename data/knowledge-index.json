@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-15T07:14:28.569Z",
+ "syncedAt": "2026-12-15T10:56:10.631Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -9,12 +9,12 @@
   "withTailwind": 26,
   "withJavaScript": 605,
   "lessons": 11,
-  "prompts": 42,
+  "prompts": 49,
   "studioDocs": 70,
-  "resources": 2410,
+  "resources": 2417,
   "resourceTypes": {
    "component": 2186,
-   "prompt": 42,
+   "prompt": 49,
    "documentation": 114,
    "product": 7,
    "smart-block": 4,
@@ -45185,6 +45185,55 @@
    "category": "Images",
    "hash": "1d6e20095380d5fd",
    "status": "published"
+  },
+  {
+   "id": "gradient-hero-system",
+   "title": "Design a gradient system for a hero section",
+   "category": "Creative Studio",
+   "hash": "370a4a576e68e6c4",
+   "status": "published"
+  },
+  {
+   "id": "background-layer-recipe",
+   "title": "Build a layered background composition",
+   "category": "Creative Studio",
+   "hash": "3f5fc97c941947f5",
+   "status": "published"
+  },
+  {
+   "id": "motion-entrance-choreography",
+   "title": "Choreograph entrance animations for a page",
+   "category": "Creative Studio",
+   "hash": "ae58e781c0c8d374",
+   "status": "published"
+  },
+  {
+   "id": "motion-system-profile",
+   "title": "Create a motion design system profile",
+   "category": "Creative Studio",
+   "hash": "14053da228a897e6",
+   "status": "published"
+  },
+  {
+   "id": "experience-blueprint-brief",
+   "title": "Write an immersive web experience brief",
+   "category": "Creative Studio",
+   "hash": "ba16043b88602ab1",
+   "status": "published"
+  },
+  {
+   "id": "design-token-audit",
+   "title": "Audit and improve a design token set",
+   "category": "Creative Studio",
+   "hash": "a4872e35859a0dda",
+   "status": "published"
+  },
+  {
+   "id": "scroll-storytelling-plan",
+   "title": "Plan a scroll-driven storytelling page",
+   "category": "Creative Studio",
+   "hash": "3be6dba17d58213b",
+   "status": "published"
   }
  ],
  "docs": [
@@ -45607,6 +45656,55 @@
    "title": "Create a consistent image variation set",
    "href": "#prompts/image-variation-set",
    "hash": "450ab3fb31d9e89d"
+  },
+  {
+   "id": "prompt:gradient-hero-system",
+   "kind": "prompt",
+   "title": "Design a gradient system for a hero section",
+   "href": "#prompts/gradient-hero-system",
+   "hash": "d93ba463948d498a"
+  },
+  {
+   "id": "prompt:background-layer-recipe",
+   "kind": "prompt",
+   "title": "Build a layered background composition",
+   "href": "#prompts/background-layer-recipe",
+   "hash": "bf9ba242a90a4b61"
+  },
+  {
+   "id": "prompt:motion-entrance-choreography",
+   "kind": "prompt",
+   "title": "Choreograph entrance animations for a page",
+   "href": "#prompts/motion-entrance-choreography",
+   "hash": "e9b3ccec55553174"
+  },
+  {
+   "id": "prompt:motion-system-profile",
+   "kind": "prompt",
+   "title": "Create a motion design system profile",
+   "href": "#prompts/motion-system-profile",
+   "hash": "ed3c23d6ddd37f60"
+  },
+  {
+   "id": "prompt:experience-blueprint-brief",
+   "kind": "prompt",
+   "title": "Write an immersive web experience brief",
+   "href": "#prompts/experience-blueprint-brief",
+   "hash": "e030d3ffac4da23c"
+  },
+  {
+   "id": "prompt:design-token-audit",
+   "kind": "prompt",
+   "title": "Audit and improve a design token set",
+   "href": "#prompts/design-token-audit",
+   "hash": "8e7513d037034708"
+  },
+  {
+   "id": "prompt:scroll-storytelling-plan",
+   "kind": "prompt",
+   "title": "Plan a scroll-driven storytelling page",
+   "href": "#prompts/scroll-storytelling-plan",
+   "hash": "450db0f273b5ac82"
   },
   {
    "id": "studio:overview",
@@ -117108,6 +117206,180 @@
    "limitations": [],
    "relations": [],
    "hash": "e3a77f2c687d9c3f"
+  },
+  {
+   "key": "prompt:gradient-hero-system",
+   "id": "gradient-hero-system",
+   "type": "prompt",
+   "name": "Design a gradient system for a hero section",
+   "summary": "Creates a cohesive set of gradient tokens for a hero section: primary gradient, hover state, text overlay and fallback solid.",
+   "status": "published",
+   "source": "content/prompts.js",
+   "href": "#prompts/gradient-hero-system",
+   "tags": [
+    "gradient",
+    "hero",
+    "design system",
+    "creative studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "reviewed reusable prompt",
+    "variable substitution"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "60eddb2850ce9994"
+  },
+  {
+   "key": "prompt:background-layer-recipe",
+   "id": "background-layer-recipe",
+   "type": "prompt",
+   "name": "Build a layered background composition",
+   "summary": "Creates a multi-layer background recipe combining patterns, particles, gradients and interactive effects.",
+   "status": "published",
+   "source": "content/prompts.js",
+   "href": "#prompts/background-layer-recipe",
+   "tags": [
+    "background",
+    "layers",
+    "particles",
+    "pattern",
+    "creative studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "reviewed reusable prompt",
+    "variable substitution"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "edd5bba33404bf84"
+  },
+  {
+   "key": "prompt:motion-entrance-choreography",
+   "id": "motion-entrance-choreography",
+   "type": "prompt",
+   "name": "Choreograph entrance animations for a page",
+   "summary": "Plans staggered entrance animations for a complete page section with timing, easing and reduced-motion alternatives.",
+   "status": "published",
+   "source": "content/prompts.js",
+   "href": "#prompts/motion-entrance-choreography",
+   "tags": [
+    "motion",
+    "animation",
+    "entrance",
+    "choreography",
+    "creative studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "reviewed reusable prompt",
+    "variable substitution"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "f08ff1d0925deb78"
+  },
+  {
+   "key": "prompt:motion-system-profile",
+   "id": "motion-system-profile",
+   "type": "prompt",
+   "name": "Create a motion design system profile",
+   "summary": "Defines a complete motion language for a project: entrance, exit, hover, scroll, page transitions and tokens.",
+   "status": "published",
+   "source": "content/prompts.js",
+   "href": "#prompts/motion-system-profile",
+   "tags": [
+    "motion system",
+    "design system",
+    "tokens",
+    "transitions",
+    "creative studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "reviewed reusable prompt",
+    "variable substitution"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "b546e9e680ea1ca4"
+  },
+  {
+   "key": "prompt:experience-blueprint-brief",
+   "id": "experience-blueprint-brief",
+   "type": "prompt",
+   "name": "Write an immersive web experience brief",
+   "summary": "Structures a creative brief for an immersive web experience: concept, technology, sections, palette and performance plan.",
+   "status": "published",
+   "source": "content/prompts.js",
+   "href": "#prompts/experience-blueprint-brief",
+   "tags": [
+    "2050",
+    "immersive",
+    "experience",
+    "brief",
+    "creative studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "reviewed reusable prompt",
+    "variable substitution"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "9333c1f3716520d8"
+  },
+  {
+   "key": "prompt:design-token-audit",
+   "id": "design-token-audit",
+   "type": "prompt",
+   "name": "Audit and improve a design token set",
+   "summary": "Reviews an existing design token set for consistency, accessibility, naming and coverage, then suggests improvements.",
+   "status": "published",
+   "source": "content/prompts.js",
+   "href": "#prompts/design-token-audit",
+   "tags": [
+    "design tokens",
+    "audit",
+    "accessibility",
+    "design system",
+    "creative studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "reviewed reusable prompt",
+    "variable substitution"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "a3c1a139e65dd030"
+  },
+  {
+   "key": "prompt:scroll-storytelling-plan",
+   "id": "scroll-storytelling-plan",
+   "type": "prompt",
+   "name": "Plan a scroll-driven storytelling page",
+   "summary": "Maps a narrative to scroll-triggered sections with parallax, reveals, sticky elements and progress indicators.",
+   "status": "published",
+   "source": "content/prompts.js",
+   "href": "#prompts/scroll-storytelling-plan",
+   "tags": [
+    "scroll",
+    "storytelling",
+    "parallax",
+    "narrative",
+    "creative studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "reviewed reusable prompt",
+    "variable substitution"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "2d144afe0441595f"
   },
   {
    "key": "documentation:paste-into-a-page-builder",
