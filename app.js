@@ -279,6 +279,9 @@ function pfIcon(p,cls,style){
 window.CodelyPlatformIcon=pfIcon;
 /* ===== DUOTONE NAV ICONS (lime + violet) ===== */
 var NAV_IC={
+  create:'<rect class="a" x="2.5" y="2.5" width="13" height="13" rx="3"/><path class="b" d="M5.5 12.5l3-3 2 2 2.5-3"/><circle class="f" cx="6.6" cy="6.6" r="1.3"/>',
+  grad:'<rect class="a" x="2.5" y="2.5" width="13" height="13" rx="3"/><path class="b" d="M5.2 12.8l7.6-7.6M5.2 9.2l4-4M8.8 12.8l4-4"/>',
+  bgl:'<path class="a" d="M9 2.5l6.5 3.3L9 9.1 2.5 5.8z"/><path class="b" d="M2.5 9.2L9 12.5l6.5-3.3"/><circle class="f" cx="13.9" cy="13.9" r="1.4"/>',
   home:'<path class="a" d="M2.5 8L9 2.8 15.5 8v6.6a1.4 1.4 0 0 1-1.4 1.4H3.9a1.4 1.4 0 0 1-1.4-1.4z"/><path class="b" d="M7 16v-4.2h4V16"/><circle class="f" cx="13.6" cy="4.4" r="1.3"/>',
   lib:'<rect class="a" x="2.5" y="2.5" width="13" height="13" rx="3"/><path class="b" d="M7.2 7.2L5.4 9l1.8 1.8M10.8 7.2L12.6 9l-1.8 1.8"/>',
   col:'<path class="a" d="M9 2.5l6.5 3.3L9 9.1 2.5 5.8z"/><path class="b" d="M2.5 9.2L9 12.5l6.5-3.3M2.5 12.4L9 15.7l6.5-3.3"/>',
@@ -305,6 +308,10 @@ function buildSidebar(){
   h+='<a href="#sections" class="nl" data-v="sections">'+navIcon('lib')+'Sections</a>';
   h+='<a href="#templates" class="nl" data-v="templates">'+navIcon('col','v')+'Templates</a>';
   h+='<a href="#animations" class="nl" data-v="animations">'+navIcon('studio')+'Animations</a>';
+  h+='<h6>CREATE</h6>';
+  h+='<a href="#create/studio" class="nl" data-v="create/studio">'+navIcon('create')+'Codely Studio</a>';
+  h+='<a href="#create/gradient" class="nl" data-v="create/gradient">'+navIcon('grad','v')+'Gradient Maker</a>';
+  h+='<a href="#create/background" class="nl" data-v="create/background">'+navIcon('bgl')+'Background Maker</a>';
   h+='<h6>BUILD</h6>';
   h+='<a href="#playground" class="nl" data-v="playground">'+navIcon('play','v')+'Playground</a>';
   h+='<a href="#ai" class="nl" data-v="ai">'+navIcon('finder')+'AI Studio</a>';

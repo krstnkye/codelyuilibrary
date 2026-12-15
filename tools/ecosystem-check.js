@@ -6,7 +6,7 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..');
 const registry = JSON.parse(fs.readFileSync(path.join(root, 'data', 'product-registry.json'), 'utf8'));
-const required = ['ui', 'ai', 'prompts', 'remix', 'playground', 'factory'];
+const required = ['ui', 'ai', 'prompts', 'remix', 'playground', 'factory', 'studio'];
 const statuses = new Set(['not-started', 'in-progress', 'functional', 'validated', 'blocked']);
 const errors = [];
 
