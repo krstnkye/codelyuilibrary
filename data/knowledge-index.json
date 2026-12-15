@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-15T10:56:10.631Z",
+ "syncedAt": "2026-12-15T10:59:42.892Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -11,11 +11,11 @@
   "lessons": 11,
   "prompts": 49,
   "studioDocs": 70,
-  "resources": 2417,
+  "resources": 2418,
   "resourceTypes": {
    "component": 2186,
    "prompt": 49,
-   "documentation": 114,
+   "documentation": 115,
    "product": 7,
    "smart-block": 4,
    "design-system": 1,
@@ -46286,6 +46286,13 @@
    "title": "Reference Studio",
    "href": "#create/reference",
    "hash": "2a01a0d8fe78ce33"
+  },
+  {
+   "id": "page:#create/unified",
+   "kind": "page",
+   "title": "Unified Creative Studio",
+   "href": "#create/unified",
+   "hash": "39f08d54e5685517"
   },
   {
    "id": "page:#create/saved",
@@ -119404,6 +119411,26 @@
    "limitations": [],
    "relations": [],
    "hash": "731c16791f7acabd"
+  },
+  {
+   "key": "documentation:create-unified",
+   "id": "create-unified",
+   "type": "documentation",
+   "name": "Unified Creative Studio",
+   "summary": "Cross-tool creative dashboard bringing together all 7 studio tools with 5 guided multi-tool workflows (Brand Identity Kit, Landing Page Design, Immersive Experience, Design System Bootstrap, Animation Pack), recent work from the shared vault, and quick-launch cards for every creative tool.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/unified",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "bb3fef39b679f4d9"
   },
   {
    "key": "documentation:create-saved",

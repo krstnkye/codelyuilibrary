@@ -440,3 +440,27 @@
 .cx-st-ref-more{grid-column:1/-1;text-align:center;padding:16px;color:var(--cx-muted,rgba(255,255,255,.45));font-size:13px}
 .cx-st-ref-detail{padding:0 1rem}
 .cx-st-ref-actions{display:flex;flex-direction:column;gap:8px;padding:1rem}
+/* Unified Studio */
+.cx-st-uni-hero{padding:3rem 2rem;text-align:center}
+.cx-st-uni-hero h1{font-size:32px;margin:0 0 .75rem}
+.cx-st-uni-hero p{color:var(--cx-muted,rgba(255,255,255,.6));max-width:600px;margin:0 auto 1.5rem}
+.cx-st-uni-recent{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.cx-st-uni-rcard{display:flex;align-items:center;gap:10px;background:var(--cx-surface-1,rgba(255,255,255,.04));border-radius:10px;padding:10px;text-decoration:none;color:inherit;transition:border-color .15s;border:1px solid transparent}
+.cx-st-uni-rcard:hover{border-color:var(--cx-lime,#B9F36B)}
+.cx-st-uni-rthumb{width:40px;height:40px;border-radius:8px;background:var(--cx-surface-1,rgba(255,255,255,.08));flex-shrink:0}
+.cx-st-uni-rmeta b{display:block;font-size:13px}
+.cx-st-uni-rmeta small{color:var(--cx-muted,rgba(255,255,255,.5));font-size:11px}
+.cx-st-uni-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.cx-st-uni-tcard{display:flex;flex-direction:column;gap:6px;background:var(--cx-surface-1,rgba(255,255,255,.04));border-radius:12px;padding:16px;text-decoration:none;color:inherit;transition:border-color .15s;border:1px solid transparent}
+.cx-st-uni-tcard:hover{border-color:var(--cx-lime,#B9F36B)}
+.cx-st-uni-ticon{font-size:20px}
+.cx-st-uni-workflows{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.cx-st-uni-wfcard{background:var(--cx-surface-1,rgba(255,255,255,.04));border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.cx-st-uni-wfhead b{font-size:16px}
+.cx-st-uni-steps{display:flex;flex-direction:column;gap:4px}
+.cx-st-uni-step{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;text-decoration:none;color:inherit;font-size:13px;transition:background .15s}
+.cx-st-uni-step:hover{background:rgba(255,255,255,.06)}
+.cx-st-uni-stepnum{width:22px;height:22px;border-radius:50%;background:var(--cx-lime,#B9F36B);color:#151719;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cx-st-uni-prompts{display:flex;flex-wrap:wrap;gap:8px}
+.cx-st-uni-plink{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;background:var(--cx-surface-1,rgba(255,255,255,.04));text-decoration:none;color:inherit;font-size:13px;transition:border-color .15s;border:1px solid transparent}
+.cx-st-uni-plink:hover{border-color:var(--cx-lime,#B9F36B)}
