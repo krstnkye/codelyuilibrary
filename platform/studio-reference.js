@@ -21,6 +21,7 @@
   ];
 
   V['create/reference'] = function (root) {
+    CX.setMeta('Component Reference', 'Browse, search and inspect all ' + ((CX.reg && CX.reg.list) || []).length + ' Codely components with live previews and Open in Playground.');
     root.innerHTML = '';
     root.className = 'cx-st-wrap';
     var recipes = (CX.reg && CX.reg.list) || (Array.isArray(window.CL_R) ? window.CL_R : []);

@@ -38,6 +38,7 @@
 
   /* ── view ── */
   V['create/atlas'] = function (root) {
+    CX.setMeta('Design Atlas', 'Visual design-system explorer: colour, typography, spacing, radius and shadow token builder with live preview and export.');
     root.innerHTML = '';
     root.className = 'cx-st-wrap';
 
