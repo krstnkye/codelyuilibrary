@@ -373,6 +373,8 @@ function route(){
   var h=location.hash.slice(1)||'home';
   /* Platform layer (platform/*.js) handles the new routes and the 404 page; legacy routes continue below. */
   if(window.CX&&window.CX.tryRoute&&window.CX.tryRoute(location.hash,$('#app')))return;
+  /* Client-side auth guard for legacy routes: if the platform auth state shows no user, redirect. */
+  if(window.CX&&window.CX.auth&&window.CX.auth.loaded&&!window.CX.auth.user&&!window.CX.auth.offline&&h!=='login'&&h!=='signup'){location.hash='#login';return}
   var parts=h.split('/');
   var view=parts[0];
   var sub=parts.slice(1).join('/');

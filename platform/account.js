@@ -36,10 +36,31 @@
     }, function () { var e = new Error('Cannot reach the Codely server. Start it with npm start, then reload.'); e.status = 0; throw e; });
   };
   /* The app is only served to signed-in members. When the session ends, reload: the server then sends
-     the sign-in page instead of the app, and nothing from the app stays on screen. */
-  function leave() { auth.user = null; try { location.replace('/#login'); } catch (e) {} location.reload(); }
+     the sign-in page instead of the app, and nothing from the app stays on screen.
+     Guard against a reload loop: if we already tried leaving recently, do not reload again. */
+  var leaveGuard = 0;
+  function leave() {
+    auth.user = null;
+    var now = Date.now();
+    if (now - leaveGuard < 5000) return;
+    leaveGuard = now;
+    var app = document.getElementById('app');
+    if (app) app.innerHTML = '';
+    var sb = document.getElementById('sb');
+    if (sb) sb.style.display = 'none';
+    try { sessionStorage.removeItem('codely-signin-cue'); } catch (e) {}
+    try { localStorage.removeItem('codely-workspace-draft'); } catch (e) {}
+    try { location.replace('/#login'); } catch (e) {}
+    location.reload();
+  }
   auth.signOut = function () {
-    return auth.post('/api/auth/logout', {}).then(leave, function (e) { CX.notify(e.message, 'error'); });
+    return auth.post('/api/auth/logout', {}).then(function () {
+      try { sessionStorage.clear(); } catch (e) {}
+      leave();
+    }, function (e) {
+      CX.notify(e.message, 'error');
+      leave();
+    });
   };
 
   /* Only allow in-app routes as the place to return to after signing in. */
@@ -531,13 +552,19 @@
     auth.onChange(draw); draw();
   }
   var baseInit = CX.init;
+  var watchPending = false;
   function watch() {
-    auth.refresh().then(function (u) { if (!u && !auth.offline) leave(); });
+    if (watchPending) return;
+    watchPending = true;
+    auth.refresh().then(function (u) {
+      watchPending = false;
+      if (!u && !auth.offline) leave();
+    }, function () { watchPending = false; });
   }
   CX.init = function (capi) {
     baseInit(capi); mountTopbar(); mountSidebar(); watch();
     setInterval(watch, 60000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) watch(); });
-    window.addEventListener('pageshow', function (e) { if (e.persisted) watch(); }); // back button after signing out
+    window.addEventListener('pageshow', function (e) { if (e.persisted) watch(); });
   };
 })();

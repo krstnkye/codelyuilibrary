@@ -520,8 +520,13 @@
     var qs = Object.keys(q).filter(function (k) { return q[k] !== '' && q[k] != null && q[k] !== false; }).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(q[k]); }).join('&');
     history.replaceState(null, '', '#' + path + (qs ? '?' + qs : ''));
   };
+  var AUTH_VIEWS = { login: 1, signup: 1, 'set-password': 1, 'admin/login': 1 };
   CX.tryRoute = function (hash, app) {
     var r = parse(hash || location.hash || '#home');
+    if (!AUTH_VIEWS[r.path] && !AUTH_VIEWS[r.view] && CX.auth && CX.auth.loaded && !CX.auth.user && !CX.auth.offline) {
+      location.hash = '#login';
+      return true;
+    }
     var handler = views[r.path] ? r.path : views[r.view] ? r.view : null;
     if (!handler) {
       var legacyView = r.view.split('-')[0];
