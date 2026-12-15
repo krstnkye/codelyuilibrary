@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-15T10:59:42.892Z",
+ "syncedAt": "2026-12-15T11:03:09.509Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -11,11 +11,11 @@
   "lessons": 11,
   "prompts": 49,
   "studioDocs": 70,
-  "resources": 2418,
+  "resources": 2419,
   "resourceTypes": {
    "component": 2186,
    "prompt": 49,
-   "documentation": 115,
+   "documentation": 116,
    "product": 7,
    "smart-block": 4,
    "design-system": 1,
@@ -46293,6 +46293,13 @@
    "title": "Unified Creative Studio",
    "href": "#create/unified",
    "hash": "39f08d54e5685517"
+  },
+  {
+   "id": "page:#create/packs",
+   "kind": "page",
+   "title": "Workflow Packs",
+   "href": "#create/packs",
+   "hash": "df85d893c1472421"
   },
   {
    "id": "page:#create/saved",
@@ -119431,6 +119438,26 @@
    "limitations": [],
    "relations": [],
    "hash": "bb3fef39b679f4d9"
+  },
+  {
+   "key": "documentation:create-packs",
+   "id": "create-packs",
+   "type": "documentation",
+   "name": "Workflow Packs",
+   "summary": "Professional creative starter kits: 8 packs (SaaS Dark Pro, Creative Agency, E-Commerce Warm, Fintech Minimal, Editorial Magazine, Gaming Neon, Wellness Calm, Startup Vibrant) each with design tokens, gradient presets, motion profiles and backgrounds. Import to vault, open in Design Atlas or export as CSS variables.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/packs",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "6955c2036b74fe68"
   },
   {
    "key": "documentation:create-saved",

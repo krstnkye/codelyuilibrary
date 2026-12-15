@@ -322,6 +322,7 @@ h+='<a href="#create/2050" class="nl" data-v="create/2050">'+navIcon('c2050')+'C
   h+='<a href="#create/atlas" class="nl" data-v="create/atlas">'+navIcon('atlas')+'Design Atlas</a>';
   h+='<a href="#create/reference" class="nl" data-v="create/reference">'+navIcon('lib')+'Reference Studio</a>';
   h+='<a href="#create/unified" class="nl" data-v="create/unified">'+navIcon('create')+'Unified Studio</a>';
+  h+='<a href="#create/packs" class="nl" data-v="create/packs">'+navIcon('col','v')+'Workflow Packs</a>';
   h+='<h6>BUILD</h6>';
   h+='<a href="#playground" class="nl" data-v="playground">'+navIcon('play','v')+'Playground</a>';
   h+='<a href="#ai" class="nl" data-v="ai">'+navIcon('finder')+'AI Studio</a>';

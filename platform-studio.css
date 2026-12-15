@@ -464,3 +464,15 @@
 .cx-st-uni-prompts{display:flex;flex-wrap:wrap;gap:8px}
 .cx-st-uni-plink{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;background:var(--cx-surface-1,rgba(255,255,255,.04));text-decoration:none;color:inherit;font-size:13px;transition:border-color .15s;border:1px solid transparent}
 .cx-st-uni-plink:hover{border-color:var(--cx-lime,#B9F36B)}
+/* Workflow Packs */
+.cx-st-packs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:1rem 0}
+.cx-st-pack-card{background:var(--cx-surface-1,rgba(255,255,255,.04));border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.cx-st-pack-preview{height:100px}
+.cx-st-pack-palette{display:flex;padding:0 16px;margin-top:-12px;gap:4px}
+.cx-st-pack-sw{width:24px;height:24px;border-radius:50%;border:2px solid var(--cx-surface-1,rgba(255,255,255,.08));flex-shrink:0}
+.cx-st-pack-info{padding:12px 16px;flex:1}
+.cx-st-pack-info b{font-size:16px;display:block;margin-bottom:4px}
+.cx-st-pack-info .cx-tag{margin-bottom:6px}
+.cx-st-pack-info p{font-size:13px;line-height:1.5;margin:0 0 8px}
+.cx-st-pack-meta{display:flex;gap:12px;font-size:11px;color:var(--cx-muted,rgba(255,255,255,.5))}
+.cx-st-pack-actions{display:flex;gap:8px;padding:12px 16px;flex-wrap:wrap}
