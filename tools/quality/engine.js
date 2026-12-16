@@ -315,7 +315,10 @@ async function browserPhase(w, comp, r, a, evDir) {
       }
       if (z.control && /^(accent|ink|background|color:)/.test(z.control.key) && entries.length) {
         const all = entries.filter((x) => /\/html\//.test(x.path)).map((x) => x.content.toString('utf8').toLowerCase()).join('\n');
-        if (all.indexOf(String(z.control.to).toLowerCase()) === -1) problems.push(label + ': customized value ' + z.control.to + ' (' + z.control.key + ') not found in the html export files');
+        /* A hex color may legitimately land only in rgb()/rgba() form (accent swaps rewrite rgba(185,243,107,a)). */
+        const toForms = [String(z.control.to).toLowerCase()]; const hx = /^#([0-9a-f]{6})$/i.exec(String(z.control.to)); if (hx) { const n = parseInt(hx[1], 16); toForms.push(((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255)); }
+        const allNs = all.replace(/\s+/g, '');
+        if (!toForms.some((t) => allNs.indexOf(t) !== -1)) problems.push(label + ': customized value ' + z.control.to + ' (' + z.control.key + ') not found in the html export files');
       }
       return { status: problems.length ? 'fail' : 'pass', problems, zipSha256: sha256(bytes), entries: entries.length, files, control: z.control || null };
     };
