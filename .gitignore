@@ -3,3 +3,4 @@ node_modules/
 *.log
 .data/
 work/agent03/
+work/quality/
