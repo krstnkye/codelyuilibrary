@@ -287,7 +287,7 @@ function buildReport({ records, attempts, selection, inventory, root, runId, sta
             const st = z.status === 'pass' ? 'PASS' : 'FAIL';
             gates[gate] = { status: st, reason: st === 'PASS' ? 'ZIP html entries equal the ' + label + ' export byte for byte' : 'ZIP does not match the ' + label + ' export', measurements: { zipSha256: z.zipSha256 || null, entries: z.entries || 0, files: z.files || [], ...(z.control ? { control: z.control.key, value: String(z.control.to) } : {}) } };
             if (st === 'FAIL') fail(gate, 'zip-parity', 'ZIP matches the ' + label + ' export', z.problems.join('; '));
-          } else if (zp) { gates.baselineZip = { status: status(zp), reason: zp.reason || 'Not tested' }; gates.customizedZip = { status: status(zp), reason: zp.reason || 'Not tested' }; }
+          } else if (zp) { for (const [gate, label] of [['baselineZip', 'default'], ['customizedZip', 'customized']]) { gates[gate] = { status: status(zp), reason: zp.reason || (zp.problems && zp.problems.length ? zp.problems.join('; ') : 'Not tested') }; if (gates[gate].status === 'FAIL') fail(gate, 'zip-parity', 'ZIP matches the ' + label + ' export', (zp.problems || []).join('; ')); } }
         }
         row.results.push({ profileId: p.id, attempt: attemptNo, gates, failures });
       }
