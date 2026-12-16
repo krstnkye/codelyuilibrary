@@ -167,7 +167,7 @@ function gatesSkeleton(note) {
   return g;
 }
 
-/* classifications: { [componentId]: { [checkId]: 'application'|'harness'|'environment'|'unknown' } } */
+/* classifications: { [componentId]: { [checkId]: class | { class, label, note } } }, class = application|harness|environment|unknown */
 function buildReport({ records, attempts, selection, inventory, root, runId, startedAt, endedAt, complete, viewports, browser, reportDir, classifications }) {
   const facts = runFacts(root, inventory);
   const revision = inventory.git.revision;
@@ -182,7 +182,9 @@ function buildReport({ records, attempts, selection, inventory, root, runId, sta
     if (!artifacts.has(id)) artifacts.set(id, { id, path: rel.replace(/\\/g, '/'), sha256: sha(fs.readFileSync(file)), kind });
     return id;
   };
-  const classOf = (cid, check) => (classifications && classifications[cid] && classifications[cid][check]) || 'application';
+  /* Unreviewed failures are 'unknown' until a person classifies them (docs/quality/classifications.json);
+     entries may be a class string or { class, label, note }. */
+  const classOf = (cid, check) => { const v = classifications && classifications[cid] && classifications[cid][check]; return (v && (typeof v === 'string' ? v : v.class)) || 'unknown'; };
   const status = (c) => (!c ? 'NOT_TESTED' : c.status === 'pass' ? 'PASS' : c.status === 'fail' ? 'FAIL' : c.reason === 'engine-error' ? 'BLOCKED' : c.reason === 'not selected' || c.status === 'untested' ? 'NOT_TESTED' : 'NOT_APPLICABLE');
 
   const components = [];
