@@ -98,13 +98,32 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
       const hasRetryBtn = await p.locator('[data-retry-signout]').count() > 0;
       ok(hasRetryBtn, 'interrupted sign-out: retry button is present');
 
-      /* Verify: force leave button exists */
+      /* Verify: force leave button is REMOVED (security: cannot bypass pending sign-out) */
       const hasForceBtn = await p.locator('[data-force-leave]').count() > 0;
-      ok(hasForceBtn, 'interrupted sign-out: force leave button is present');
+      ok(!hasForceBtn, 'interrupted sign-out: force leave button is removed');
 
-      /* Unblock the endpoint and retry */
+      /* Verify: signout-pending flag is set in sessionStorage */
+      const pendingFlag = await p.evaluate(() => sessionStorage.getItem('codely-signout-pending'));
+      ok(pendingFlag === '1', 'interrupted sign-out: pending flag set in sessionStorage');
+
+      /* Verify: refresh keeps content concealed (pending flag survives reload) */
+      await p.reload({ waitUntil: 'networkidle' });
+      await p.waitForTimeout(2000);
+      const appAfterReload = await p.evaluate(() => {
+        var app = document.getElementById('app');
+        return app ? app.textContent : '';
+      });
+      ok(appAfterReload.indexOf('Sign-out interrupted') !== -1, 'interrupted sign-out: retry screen persists after refresh');
+      const sbAfterReload = await p.evaluate(() => {
+        var sb = document.getElementById('sb');
+        return sb ? sb.style.display !== 'none' : false;
+      });
+      ok(!sbAfterReload, 'interrupted sign-out: sidebar stays hidden after refresh');
+
+      /* Unblock the endpoint and retry (button is on the post-reload retry screen) */
       await p.unroute('**/api/auth/logout');
-      if (hasRetryBtn) {
+      const hasRetryAfterReload = await p.locator('[data-retry-signout]').count() > 0;
+      if (hasRetryAfterReload) {
         await p.click('[data-retry-signout]');
         await p.waitForTimeout(2000);
         const afterRetry = p.url();
