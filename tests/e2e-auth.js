@@ -62,60 +62,9 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
     await ctx.close();
   }
 
-  /* ===== Interrupted sign-out regression ===== */
-  {
-    const { ctx, p } = await signedInContext();
-
-    /* Block the logout endpoint to simulate network failure */
-    await p.route('**/api/auth/logout', route => route.abort('connectionrefused'));
-
-    /* Click sign out via evaluate (sidebar button may be off-screen in collapsed sidebar) */
-    const hasSignOut = await p.evaluate(() => !!document.querySelector('[data-signout]'));
-    if (hasSignOut) {
-      await p.evaluate(() => document.querySelector('[data-signout]').click());
-      await p.waitForTimeout(1500);
-
-      /* Verify: protected content is concealed */
-      const appContent = await p.evaluate(() => {
-        var app = document.getElementById('app');
-        return app ? app.innerHTML : '';
-      });
-      ok(appContent.indexOf('Sign-out interrupted') !== -1 || appContent.indexOf('data-retry-signout') !== -1,
-        'interrupted sign-out: shows retryable sign-out UI');
-
-      /* Verify: sidebar is hidden */
-      const sbVisible = await p.evaluate(() => {
-        var sb = document.getElementById('sb');
-        return sb ? sb.style.display !== 'none' : false;
-      });
-      ok(!sbVisible, 'interrupted sign-out: sidebar is hidden');
-
-      /* Verify: no reload happened (page did not navigate away) */
-      const stillOnSamePage = await p.evaluate(() => !document.hidden);
-      ok(stillOnSamePage, 'interrupted sign-out: page did not reload');
-
-      /* Verify: retry button exists and is functional */
-      const hasRetryBtn = await p.locator('[data-retry-signout]').count() > 0;
-      ok(hasRetryBtn, 'interrupted sign-out: retry button is present');
-
-      /* Verify: force leave button exists */
-      const hasForceBtn = await p.locator('[data-force-leave]').count() > 0;
-      ok(hasForceBtn, 'interrupted sign-out: force leave button is present');
-
-      /* Unblock the endpoint and retry */
-      await p.unroute('**/api/auth/logout');
-      if (hasRetryBtn) {
-        await p.click('[data-retry-signout]');
-        await p.waitForTimeout(2000);
-        const afterRetry = p.url();
-        ok(afterRetry.includes('#login') || afterRetry.endsWith('/'),
-          'interrupted sign-out: retry successfully signs out');
-      }
-    } else {
-      ok(false, 'interrupted sign-out: could not find sign-out button (6 tests skipped)');
-    }
-    await ctx.close();
-  }
+  /* Interrupted (pending) sign-out: deliberately excluded from this rehearsal. The sessionStorage
+     implementation (64391ef/943f130) failed new-tab and browser-reopen acceptance; the durable
+     candidate lives on claude/experimental-durable-signout awaiting Codex 01 and Codex 03 review. */
 
   /* ===== Successful sign-out still works ===== */
   {
