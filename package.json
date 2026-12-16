@@ -26,6 +26,7 @@
     "e2e:audio": "node tests/e2e-audio.js",
     "e2e:auth": "node tests/e2e-auth.js",
     "e2e:quality": "node tests/e2e-quality.js",
+    "e2e:repairs": "node tests/e2e-repairs.js",
     "qa:registry": "node qa/agent03/registry-gates.cjs",
     "qa:motion": "node qa/agent03/reduced-motion-audit.cjs",
     "qa:search": "node qa/agent03/search-benchmark.cjs",

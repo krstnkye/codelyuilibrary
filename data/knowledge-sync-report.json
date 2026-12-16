@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-15T11:03:09.509Z",
-  "previousSync": "2026-12-15T10:59:42.892Z",
-  "durationMs": 5345,
+  "syncedAt": "2026-12-16T11:48:36.799Z",
+  "previousSync": "2026-12-15T11:03:09.509Z",
+  "durationMs": 2774,
   "totals": {
     "components": 2186,
     "categories": 57,
@@ -27,7 +27,11 @@
   },
   "changes": {
     "added": [],
-    "updated": [],
+    "updated": [
+      "center-fade-gradient-rule",
+      "six-digit-verification-entry",
+      "business-card-layout"
+    ],
     "renamed": [],
     "removed": []
   },
@@ -38,9 +42,7 @@
     "removed": []
   },
   "resourceChanges": {
-    "added": [
-      "documentation:create-packs"
-    ],
+    "added": [],
     "updated": [],
     "renamed": [],
     "removed": []
