@@ -11,13 +11,13 @@
   var SVG_EYE_OFF = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l14 14"/><path d="M8.2 5.3A8.6 8.6 0 0 1 10 5c5.5 0 8.5 5 8.5 5a14 14 0 0 1-2.3 2.9M5.6 6.6C3.1 8 1.5 10 1.5 10s3 6 8.5 6a8 8 0 0 0 3.5-.8"/><path d="M8.3 8.4a2.5 2.5 0 0 0 3.3 3.3"/></svg>';
 
   /* ---------------- client for /api/auth ---------------- */
-  var auth = CX.auth = { user: null, csrf: '', loaded: false, offline: false, signup: true, listeners: [] };
+  var auth = CX.auth = { user: null, csrf: '', loaded: false, offline: false, signup: true, dataEnvironment: null, listeners: [] };
   auth.onChange = function (fn) { auth.listeners.push(fn); };
   function changed() { auth.listeners.forEach(function (fn) { try { fn(auth.user); } catch (e) { console.error(e); } }); }
   auth.refresh = function () {
     return fetch('/api/auth/session', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
-      .then(function (j) { auth.user = j.user; auth.csrf = j.csrfToken; auth.signup = j.signup !== false; auth.loaded = true; auth.offline = false; changed(); return auth.user; })
+      .then(function (j) { auth.user = j.user; auth.csrf = j.csrfToken; auth.signup = j.signup !== false; auth.dataEnvironment = j.dataEnvironment || null; auth.loaded = true; auth.offline = false; changed(); return auth.user; })
       .catch(function () { auth.user = null; auth.loaded = true; auth.offline = true; changed(); return null; });
   };
   auth.ready = function () { return auth.loaded ? Promise.resolve(auth.user) : auth.refresh(); };
@@ -44,6 +44,13 @@
 
   /* Only allow in-app routes as the place to return to after signing in. */
   function safeNext(n) { n = String(n || ''); return /^[a-z0-9][a-z0-9\/_-]{0,80}$/i.test(n) && !/^(login|signup|set-password|admin\/login)$/.test(n) ? n : ''; }
+  function resetSidebarAfterLogin() {
+    document.documentElement.classList.add('sb-collapsed');
+    try { localStorage.setItem('codely-sb-collapsed', '1'); } catch (e) {}
+    var sidebar = document.getElementById('sb'), burger = document.getElementById('burger');
+    if (sidebar) sidebar.classList.remove('on');
+    if (burger) { burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Show sidebar'); burger.title = 'Show sidebar'; }
+  }
 
   /* ---------------- shared form pieces ---------------- */
   function field(id, label, type, attrs, hint) {
@@ -180,7 +187,8 @@
           auth.user = j.user; changed();
           if (j.user.mustChangePassword) { location.hash = '#set-password' + (next ? '?next=' + encodeURIComponent(next) : ''); return; }
           CX.notify(admin ? 'Signed in to the admin console.' : 'Welcome back' + (j.user.name ? ', ' + j.user.name : '') + '.');
-          location.hash = '#' + (admin ? 'admin' : (next || 'components'));
+          if (!admin) resetSidebarAfterLogin();
+          location.hash = '#' + (admin ? 'admin' : 'home');
         }, function (err) {
           busy(form, false); $('#au-pass', form).value = '';
           showError(form, err.message, err.field === 'email' ? 'au-email' : '');

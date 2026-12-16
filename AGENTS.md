@@ -70,3 +70,11 @@ npm run e2e     # needs Playwright: npx playwright install chromium (or CHROME_P
 ```
 
 Also open the app (`npm start`) and look at the pages you changed in all three themes (theme button in the top bar) and at 360px width.
+
+## Continuous contribution integration
+
+- Read `CODELY_CONTINUOUS_INTEGRATION_PROTOCOL.md` and `CODELY_AGENT_SYNC_LOG.md` before importing another agent's work.
+- Fetch and inspect the official repository at the start of a session, before a new batch, after each coherent batch, and before handoff. Never assume an unpublished Claude/Codex filesystem is shared.
+- Preserve source attribution by cherry-picking or applying an ordered, verified handoff. Record the source branch, full commit, base, conflicts and validation in the sync log.
+- Publish validated checkpoints to a dedicated `codex/*` contribution branch and verify the remote hash. Do not modify `main` or the authoritative recovery branch without the established integration approval.
+- Never publish secrets, `.env`, private records, private databases, unapproved founder photographs or customer assets. A missing handoff is a documented blocker, not permission to recreate or guess its changes.

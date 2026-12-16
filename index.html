@@ -16,7 +16,7 @@
 <meta name="twitter:description" content="Explore, customize, test, and export production-ready UI components.">
 <link rel="manifest" href="manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Codely UI Library","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","description":"An AI-powered UI library and visual builder that helps creators discover, customize, test, and export production-ready web interfaces.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script>/* apply saved theme before first paint (no flash) */try{var t=localStorage.getItem('codely-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>/* apply saved shell preferences before first paint */try{var t=localStorage.getItem('codely-theme');if(t)document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('codely-sb-collapsed')==='1')document.documentElement.classList.add('sb-collapsed')}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.svg">
 <meta name="theme-color" content="#151719">
@@ -63,8 +63,8 @@
 </div>
 
 <!-- generator drawer -->
-<div class="scrim" id="scrim"></div>
-<div class="drawer" id="drawer" role="dialog" aria-label="Component detail" aria-modal="true">
+<div class="scrim" id="scrim" hidden aria-hidden="true"></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Component detail" aria-modal="true" aria-hidden="true" inert hidden>
   <div class="dh">
     <div>
       <div class="dh-title" id="d-title">Recipe Name</div>
@@ -88,7 +88,8 @@
     </div>
 
     <!-- platform selector -->
-    <label class="lab">Platform</label>
+    <label class="lab">Export target and manual guide</label>
+    <p class="mini-note">Codely exports code and provides manual instructions. Selecting a target does not connect or publish to that platform.</p>
     <div class="pfgrid" id="d-pf"></div>
 
     <!-- mode -->
@@ -133,7 +134,7 @@
 </div>
 
 <!-- chat panel -->
-<div class="chat" id="chat" role="dialog" aria-label="Ask Codely AI">
+<div class="chat" id="chat" role="dialog" aria-label="Ask Codely AI" aria-hidden="true" inert hidden>
   <div class="chh">
     <div style="display:flex;align-items:center;gap:10px">
       <div class="av"><img src="mascot.webp" alt="" width="30" height="42"></div>
@@ -141,7 +142,7 @@
     </div>
     <div class="acts">
       <button class="btn sm ghost" id="chat-new" title="New chat">New</button>
-      <button class="btn sm ghost" id="chat-close" title="Close">&times;</button>
+      <button class="btn sm ghost" id="chat-close" title="Close" aria-label="Close Ask Codely">&times;</button>
     </div>
   </div>
   <div class="chb" id="chb"></div>
@@ -186,14 +187,51 @@
 <script src="recipes-20.js"></script>
 <script src="recipes-21.js"></script>
 <script src="recipes-22.js"></script>
++<script src="recipes-23.js"></script>
+<script src="recipes-24.js"></script>
+<script src="recipes-25.js"></script>
+<script src="recipes-26.js"></script>
+<script src="recipes-27.js"></script>
+<script src="recipes-28.js"></script>
+<script src="recipes-29.js"></script>
+<script src="recipes-30.js"></script>
+<script src="recipes-31.js"></script>
+<script src="recipes-32.js"></script>
+<script src="recipes-33.js"></script>
+<script src="recipes-34.js"></script>
+<script src="recipes-35.js"></script>
+<script src="recipes-36.js"></script>
+<script src="recipes-37.js"></script>
+<script src="recipes-38.js"></script>
+<script src="recipes-39.js"></script>
+<script src="recipes-40.js"></script>
+<script src="recipes-41.js"></script>
+<script src="recipes-42.js"></script>
+<script src="recipes-43.js"></script>
+<script src="recipes-44.js"></script>
+<script src="recipes-45.js"></script>
+<script src="recipes-46.js"></script>
+<script src="recipes-47.js"></script>
+<script src="recipes-48.js"></script>
+<script src="recipes-49.js"></script>
+<script src="recipes-50.js"></script>
+<script src="recipes-51.js"></script>
+<script src="recipes-52.js"></script>
+<script src="recipes-53.js"></script>
+<script src="recipe-accessibility.js"></script>
 <script src="content/tailwind.js"></script>
 <!-- platform core (pure modules, also used by Node tests) -->
+<script src="core/search-intelligence.js"></script>
 <script src="core/registry.js"></script>
 <script src="core/project.js"></script>
 <script src="core/project-sync.js"></script>
+<script src="core/persistence-ui.js"></script>
 <script src="core/convert.js"></script>
 <script src="core/sandbox.js"></script>
 <script src="core/store.js"></script>
+<script src="core/activity.js"></script>
+<script src="core/code-doctor.js"></script>
+<script src="core/fonts.js"></script>
 <script src="core/zip.js"></script>
 <script src="core/a11y.js"></script>
 <script src="core/brand.js"></script>

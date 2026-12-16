@@ -34,13 +34,50 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   for(let i=1;i<=21;i++)await createAccount(accountStore,'paged-'+String(i).padStart(2,'0')+'@example.com','correct horse battery staple','user','Paged Member '+String(i).padStart(2,'0'));
   await p.goto(base+'#components');await p.waitForTimeout(600);
   ok(await p.isVisible('text=Welcome') && !(await p.locator('script[src="recipes-1.js"]').count()),'signed out: only the sign-in page');
+  await p.evaluate(()=>localStorage.setItem('codely-sb-collapsed','0'));
   await p.fill('#au-email','e2e@example.com');await p.fill('#au-pass','correct horse battery staple');await p.click('button[type=submit]');
-  await p.waitForSelector('#cx-acct',{timeout:15000});await p.waitForTimeout(600);
+  await p.waitForURL(/#home$/,{timeout:15000});await p.locator('#cx-acct').filter({hasNotText:'Sign in'}).waitFor({timeout:15000});await p.waitForTimeout(100);
   ok(await p.locator('script[src="recipes-1.js"]').count()===1,'signed in: the app loads');
+  ok(new URL(p.url()).hash==='#home','successful member login opens the homepage');
+  ok(await p.evaluate(()=>document.documentElement.classList.contains('sb-collapsed')&&!document.querySelector('#sb').classList.contains('on')&&parseFloat(getComputedStyle(document.querySelector('.main')).marginLeft)===0),'successful login closes the sidebar and gives the homepage the full viewport width');
+  await p.click('#burger');ok(await p.evaluate(()=>!document.documentElement.classList.contains('sb-collapsed')&&document.querySelector('#burger').getAttribute('aria-expanded')==='true'),'hamburger opens the sidebar with an accurate expanded state');
+  await p.click('#burger');ok(await p.evaluate(()=>document.documentElement.classList.contains('sb-collapsed')&&document.querySelector('#burger').getAttribute('aria-expanded')==='false'),'hamburger closes the sidebar with an accurate expanded state');
+  await p.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(base).origin});
   await p.goto(base+'#account');await p.waitForTimeout(500);
   ok(await p.locator('input[type="email"]:visible').count()===0&&await p.isVisible('text=Your sign-in email cannot be changed.'),'account email is read-only');
   await p.fill('#ac-name','E2E Profile');await p.click('[data-name-form] button[type="submit"]');await p.waitForSelector('text=Your name was set once and is now locked.');
   ok(await p.locator('#ac-name').count()===0&&await p.isVisible('text=E2E Profile'),'profile name can be set only once');
+  await p.goto(base+'#settings');await p.waitForSelector('[data-settings-account]');
+  ok(await p.locator('[data-settings-account]').getByText('e2e@example.com',{exact:true}).isVisible()&&await p.getByRole('link',{name:'Manage account',exact:true}).isVisible(),'settings shows the current authenticated account and a supported account action');
+  ok(await p.locator('[data-settings-account]').getByRole('button',{name:'Sign out',exact:true}).isVisible()&&await p.locator('[data-settings-account]').getByText('Full workspace sync and team sharing are unavailable',{exact:false}).isVisible(),'settings accurately separates authentication from unavailable workspace sync');
+  ok(await p.isVisible('text=On this device')&&await p.isVisible('text=Creator account copies are saved only when you explicitly choose that action'),'settings distinguishes browser-local workspace data from explicit account copies');
+  ok(await p.locator('#drawer[hidden][inert][aria-hidden="true"]').count()===1&&await p.locator('#chat[hidden][inert][aria-hidden="true"]').count()===1,'closed legacy dialogs are hidden from focus and the accessibility tree');
+  await p.goto(base+'#components');await p.waitForTimeout(300);await p.click('#fab');await p.waitForFunction(()=>document.activeElement&&document.activeElement.id==='chin');
+  ok(await p.locator('#chat[aria-hidden="false"]:not([inert])').count()===1&&await p.evaluate(()=>document.activeElement&&document.activeElement.id==='chin'),'Ask Codely opens with dialog semantics and moves focus to its input');
+  await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#chat').hidden);
+  ok(await p.evaluate(()=>document.activeElement&&document.activeElement.id==='fab'),'closing Ask Codely restores focus to its trigger');
+  await p.goto(base+'#cat-buttons');await p.waitForSelector('[data-open]');const legacyTrigger=p.locator('[data-open]').first();await legacyTrigger.focus();await legacyTrigger.click();await p.waitForSelector('#drawer:not([hidden])');
+  ok(await p.locator('#drawer[role="dialog"][aria-modal="true"][aria-hidden="false"]:not([inert])').count()===1&&await p.evaluate(()=>document.activeElement&&document.querySelector('#drawer').contains(document.activeElement)),'component drawer opens as a named modal and moves focus inside');
+  await p.keyboard.press('Escape');await p.waitForFunction(()=>document.querySelector('#drawer').hidden);
+  ok(await legacyTrigger.evaluate(el=>document.activeElement===el),'closing the component drawer restores focus to its trigger');
+  // Recently Used means a confirmed recipe-code copy, not a view or preview.
+  await p.evaluate(()=>localStorage.removeItem('codely-recent'));
+  await p.goto(base+'#component/neon-glow-button');await p.waitForTimeout(700);
+  ok((await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-recent')||'[]'))).length===0,'viewing a component does not add Recently Used');
+  await p.click('.cx-code [data-cp]');await p.waitForTimeout(150);
+  ok((await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-recent')||'[]')))[0]==='neon-glow-button','successful recipe copy adds Recently Used');
+  await p.goto(base+'#recent');await p.waitForTimeout(300);
+  ok(await p.isVisible('text=Recipes whose code you successfully copied'),'Recently Used explains its clipboard-based meaning');
+  // Code Doctor exposes real issue categories and requires context for Other.
+  await p.goto(base+'#doctor');await p.waitForTimeout(250);await p.selectOption('#dr-issue','other');
+  ok(await p.isVisible('#dr-other')&&await p.locator('#dr-issue option').count()===11,'Code Doctor has complete issue categories and Other details');
+  await p.fill('#dr-code','<p>Hello</p>');await p.click('#dr-run');ok(/describe/i.test(await p.textContent('#dr-results')),'Code Doctor validates missing Other description');
+  await p.fill('#dr-other','The card flashes when opened');await p.click('#dr-run');ok(/Manual review requested/.test(await p.textContent('#dr-results')),'Code Doctor preserves the reported Other context');
+  // Mascot Studio state, description and popup stay synchronized.
+  await p.goto(base+'#studio');await p.waitForTimeout(300);await p.click('[data-st="pointing-left"]');
+  ok(/left/.test(await p.textContent('#studio-description'))&&await p.locator('#studio-stage .st-pointing-left').count()===1,'Mascot Studio selection updates pose and description');
+  await p.click('#studio-pop');ok(await p.locator('.bot-pop.on .st-pointing-left').count()===1,'mascot popup uses the currently selected state');
+  await p.goto(base+'#account');await p.waitForSelector('#ac-photo',{state:'attached'});
   const avatar=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64');
   await p.setInputFiles('#ac-photo',{name:'avatar.png',mimeType:'image/png',buffer:avatar});await p.waitForSelector('.cx-acct-av img',{timeout:5000});
   ok(await p.locator('.cx-acct-av img').count()>0,'profile photo appears across account surfaces');
@@ -70,8 +107,10 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
     ok(await ap.locator('[data-rows] .cx-auth-actionset').first().isVisible(),'admin account actions remain visible in '+theme+' theme');
   }
   await ap.setViewportSize({width:360,height:800});
+  await ap.waitForFunction(()=>parseFloat(getComputedStyle(document.querySelector('.main')).marginLeft)<1,{timeout:1500});
   ok(await ap.locator('[data-rows] .cx-auth-actionset').first().evaluate(el=>el.scrollWidth<=el.clientWidth),'admin account actions stay grouped at 360px');
-  ok(await ap.locator('[data-account-search]').evaluate(el=>el.scrollWidth<=el.clientWidth)&&await ap.locator('[data-account-pager]').evaluate(el=>el.scrollWidth<=el.clientWidth),'admin account search and paging fit at 360px');
+  const adminMobileFit=await ap.evaluate(()=>{const search=document.querySelector('[data-account-search]'),pager=document.querySelector('[data-account-pager]');return{searchClient:search.clientWidth,searchScroll:search.scrollWidth,pagerClient:pager.clientWidth,pagerScroll:pager.scrollWidth}});
+  ok(adminMobileFit.searchScroll<=adminMobileFit.searchClient&&adminMobileFit.pagerScroll<=adminMobileFit.pagerClient,'admin account search and paging fit at 360px '+JSON.stringify(adminMobileFit));
   await ap.setViewportSize({width:1366,height:900});
   await adminContext.close();
   const expired=await createAccount(accountStore,'expired-e2e@example.com','correct horse battery staple','user','Expired E2E');
@@ -85,6 +124,15 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);
   }
+  await p.goto(base+'#components?q='+encodeURIComponent('Animated hero for a luxury brand'));await p.waitForTimeout(450);
+  ok(await p.locator('[data-results] .cx-comp').count()>0&&/hero/i.test(await p.locator('[data-results] .cx-comp h3').first().textContent()),'natural-language component search ranks the requested family');
+  await p.goto(base+'#components?q='+encodeURIComponent('quantum teleportation widget'));await p.waitForTimeout(450);
+  ok(await p.isVisible('text=No components match')&&await p.isVisible('text=Related alternatives')&&await p.locator('[data-results] .cx-comp').count()===0,'no-match search stays honest and labels partial alternatives separately');
+  await p.goto(base+'#finder');await p.waitForTimeout(350);
+  ok(await p.locator('.fsteps .fstep').count()===5,'Find My Component includes target implementation compatibility');
+  await p.goto(base+'#platform-systeme');await p.waitForTimeout(250);
+  ok(await p.isVisible('text=Manual implementation guide')&&await p.isVisible('text=Codely does not connect to or publish directly to Systeme.io'),'platform pages label manual guidance without implying a native connection');
+  ok(await p.isVisible('text=Complete website and funnel publishing to this platform is unsupported'),'platform pages disclose unsupported project publishing');
   const searchMetadata=await p.locator('meta[name="claude:search"]').getAttribute('content');
   ok(/809 component recipes/.test(searchMetadata||'')&&!/809 original components/.test(searchMetadata||''),'public metadata distinguishes recipe inventory from independent verification');
   await p.goto(base+'#about');await p.waitForTimeout(250);
@@ -105,9 +153,11 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.click('[data-creative-kit="signal-saas"] [data-choose-kit]');
   await p.fill('#cr-project-name','Northstar launch');await p.fill('#cr-business','Northstar');await p.fill('#cr-objective','Invite product teams to join the private beta');
   await p.click('[data-create-project]');await p.waitForSelector('[data-creative-editor]');
+  ok((await p.textContent('[data-persistence-status]'))==='Saved on this device','new Creator project reports its confirmed device-local state');
   ok(await p.locator('[data-page]').count()===3&&await p.locator('[data-section]').count()>=5,'website kit opens as an editable multi-page project');
   ok(await p.isVisible('text=Gradient controls are available below')&&await p.locator('.cr-inline-tools a[href="#studio"]').count()===0,'creator guidance points to real inline gradient controls');
   await p.fill('[data-content="title"]','Northstar makes product decisions visible');await p.locator('[data-content="title"]').blur();await p.waitForTimeout(200);
+  ok((await p.textContent('[data-persistence-status]'))==='Unsaved changes','Creator exposes unsaved changes without implying account synchronization');
   await p.reload();await p.waitForSelector('[data-recovery-banner]');await p.click('[data-section]:has-text("hero")');
   ok((await p.inputValue('[data-content="title"]'))==='Northstar makes product decisions visible','unsaved creator work recovers after refresh');
   ok((await p.locator('[data-recovery-banner]').evaluate(el=>getComputedStyle(el).backgroundColor))!=='rgba(0, 0, 0, 0)','recovery notice remains visually distinct');
@@ -127,8 +177,8 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.click('[data-account-sync]');await p.waitForTimeout(120);
   const createAccountDialog=await p.locator('.cx-dialog:has-text("Create account copy")').count()>0;
   ok(createAccountDialog&&await p.isVisible('text=Your local project stays on this device'),'account sync requires explicit opt-in and explains local preservation');
-  if(createAccountDialog){await p.click('.cx-dialog-f .btn.pri');await p.waitForFunction(()=>{const r=JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects[0];return r.sync&&r.sync.serverId&&r.sync.revision===1});creative=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects);ok(await p.getByRole('button',{name:'Save account copy',exact:true}).isVisible()&&creative[0].sync.revision===1,'confirmed account creation stores only the versioned sync link');}
-  await p.fill('[data-content="title"]','Account save confirmed');await p.locator('[data-content="title"]').blur();await p.click('[data-account-sync]');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects[0].sync.revision===2);creative=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects);ok(true,'linked account copy saves an explicit confirmed revision');
+  if(createAccountDialog){await p.click('.cx-dialog-f .btn.pri');await p.waitForFunction(()=>{const r=JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects[0];return r.sync&&r.sync.serverId&&r.sync.revision===1});creative=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects);ok(await p.getByRole('button',{name:'Save account copy',exact:true}).isVisible()&&creative[0].sync.revision===1&&(await p.textContent('[data-persistence-status]'))==='Saved to account · revision 1','confirmed account creation stores and displays only the server revision');}
+  await p.fill('[data-content="title"]','Account save confirmed');await p.locator('[data-content="title"]').blur();await p.click('[data-account-sync]');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects[0].sync.revision===2);creative=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects);ok((await p.textContent('[data-persistence-status]'))==='Saved to account · revision 2','linked account copy displays the explicit confirmed revision');
   const syncContext=await b.newContext({viewport:{width:1000,height:760}}),syncPage=await syncContext.newPage();
   await syncPage.goto(base+'#login');await syncPage.fill('#au-email','e2e@example.com');await syncPage.fill('#au-pass','correct horse battery staple');await syncPage.click('button[type=submit]');await syncPage.waitForSelector('#cx-acct',{timeout:15000});
   const remoteSave=async(link,title)=>syncPage.evaluate(async input=>{const session=await fetch('/api/auth/session').then(r=>r.json());const current=await fetch('/api/projects/'+input.serverId).then(r=>r.json());current.project.project.pages[0].blocks[0].content.title=input.title;const response=await fetch('/api/projects/'+input.serverId+'/save',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF-Token':session.csrfToken},body:JSON.stringify({baseRevision:input.revision,project:current.project.project,label:'Second browser save'})});return response.status;},{serverId:link.serverId,revision:link.revision,title:title});
@@ -137,8 +187,8 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   const reloadConflict=await p.locator('.cx-dialog:has-text("Newer account copy found")').count()>0;
   creative=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects);
   const projectHasTitle=(record,title)=>record.project.pages.some(page=>page.blocks.some(block=>block.content&&block.content.title===title));
-  ok(reloadConflict&&creative[0].sync.revision===2&&projectHasTitle(creative[0],'Account save confirmed'),'revision conflict never advances the confirmed link or overwrites the saved local project');
-  if(reloadConflict){await p.getByRole('button',{name:'Reload account copy',exact:true}).click();const reloaded=await p.waitForFunction(()=>{const records=JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects,has=(record,title)=>record.project.pages.some(page=>page.blocks.some(block=>block.content&&block.content.title===title));return records[0].sync.revision===3&&has(records[0],'Remote account heading')&&records.some(r=>!r.sync&&has(r,'Local conflict heading'))},{timeout:5000}).then(()=>true).catch(()=>false);ok(reloaded,'reload keeps the complete local draft as a separate local backup');}
+  ok(reloadConflict&&creative[0].sync.revision===2&&projectHasTitle(creative[0],'Account save confirmed')&&(await p.textContent('[data-persistence-status]'))==='Newer account revision found · draft preserved','revision conflict never advances the confirmed link or overwrites the saved local project');
+  if(reloadConflict){await p.getByRole('button',{name:'Reload account copy',exact:true}).click();const reloaded=await p.waitForFunction(()=>{const records=JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects,has=(record,title)=>record.project.pages.some(page=>page.blocks.some(block=>block.content&&block.content.title===title));return records[0].sync.revision===3&&has(records[0],'Remote account heading')&&records.some(r=>!r.sync&&has(r,'Local conflict heading'))},{timeout:5000}).then(()=>true).catch(()=>false);ok(reloaded,'reload keeps the complete local draft as a separate local backup');ok((await p.textContent('[data-persistence-status]'))==='Saved to account · revision 3','reloaded account copy remains confirmed instead of becoming an unsaved local change');}
   creative=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects);
   ok(await remoteSave(creative[0].sync,'Second remote heading')===200,'the account copy can advance again independently');
   await p.fill('[data-content="title"]','Duplicate this local draft');await p.locator('[data-content="title"]').blur();await p.click('[data-account-sync]');await p.locator('.cx-dialog:has-text("Newer account copy found")').waitFor({timeout:5000});await p.getByRole('button',{name:'Duplicate my local draft',exact:true}).click();
@@ -224,14 +274,29 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   ok(await p.locator('[data-console] .err').count()>0,'console shows runtime error');
   // brand kit
   await p.goto(base+'#brand-kits?new=1');await p.waitForTimeout(500);
+  await p.click('summary:has-text("Browse font catalog")');await p.fill('[data-kit-font-search]','Playfair Display');await p.waitForTimeout(200);await p.selectOption('[data-kit-font-result]','Playfair Display');await p.selectOption('[data-kit-font-target]','heading');await p.click('[data-kit-font-apply]');
+  ok(await p.inputValue('[data-font="heading"]')==='Playfair Display','Brand Kit applies a font from the shared catalog to live configuration');
   await p.click('[data-save]');ok(await p.textContent('#bk-err')!=='','validation message on empty name');
   await p.fill('#bk-name','Acme');await p.fill('#bk-primary','#3B82F6');await p.click('[data-save]');await p.waitForTimeout(400);
   ws=await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-ws-v1')));ok(ws.brandKits.length===1&&ws.activeKit===ws.brandKits[0].id,'brand kit saved and active');
   await p.goto(base+'#component/neon-glow-button');await p.waitForTimeout(600);ok(await p.isVisible('text=Brand: Acme'),'kit variant on detail page');
+  // Shared font catalog updates actual Playground CSS and isolated preview/export source.
+  await p.goto(base+'#playground/neon-glow-button');await p.waitForTimeout(900);await p.fill('[data-font-search]','Space Grotesk');await p.waitForTimeout(200);await p.selectOption('[data-font-family]','Space Grotesk');await p.fill('[data-font-target]','.cl-glow');await p.click('[data-font-apply]');await p.waitForTimeout(500);
+  await p.click('#cx-pgt-css');
+  ok(/codely-font:start/.test(await p.inputValue('#cx-pg-ta'))&&/Space Grotesk/.test(await p.inputValue('#cx-pg-ta')),'Playground font choice updates generated CSS');
+  ok(/Space\+Grotesk/.test(await p.locator('[data-stage] iframe').getAttribute('srcdoc')),'Playground preview uses the same selected font source');
+  ok(/Space Grotesk/.test(await p.locator('[data-stage] iframe').contentFrame().locator('.cl-glow').evaluate(el=>getComputedStyle(el).fontFamily)),'Playground preview applies the selected font to the target');
+  // Accessibility findings provide remediation and a copyable fix prompt.
+  await p.click('#cx-pgt-html');await p.fill('#cx-pg-ta','<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">');await p.click('[data-a11y] [data-run]');await p.waitForSelector('[data-fix-prompt]',{timeout:8000});
+  ok(await p.isVisible('text=Why it matters:')&&await p.isVisible('text=Recommended correction:'),'accessibility findings explain impact and remediation');
+  await p.click('[data-fix-prompt]');ok((await p.evaluate(()=>navigator.clipboard.readText())).includes('Fix the accessibility issue'),'Copy fix prompt writes actionable guidance');
   // share
   await p.goto(base+'#projects/'+pid);await p.waitForTimeout(300);await p.click('[data-vis="link"]');await p.waitForTimeout(200);
   await p.goto(base+'#dashboard');await p.waitForTimeout(400);ok(await p.isVisible('text=Launch site'),'dashboard shows project');
   await p.goto(base+'#settings');await p.waitForTimeout(800);ok(await p.isVisible('text=Demo mode'),'settings shows demo mode');
+  ok(await p.getByText('Sound is off by default',{exact:false}).isVisible(),'sound settings explain opt-in browser behavior');
+  await p.click('[data-sound]');await p.locator('#st-sound-volume').evaluate(el=>{el.value='55';el.dispatchEvent(new Event('input',{bubbles:true}))});
+  ok(await p.evaluate(()=>localStorage.getItem('codely-sound')==='true'&&JSON.parse(localStorage.getItem('codely-sound-volume'))===55),'sound preference and volume persist only after opt-in');
   await p.goto(base+'#collections');await p.waitForTimeout(300);ok(await p.isVisible('text=Auth ideas'),'collections page shows mine');
   await p.goto(base+'#ai');await p.waitForTimeout(800);
   ok(await p.isVisible('text=Demo mode'),'demo mode shown');
@@ -256,7 +321,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.click('[data-mode="generate"]');await p.fill('#ai-prompt','Sign-in form with show password');await p.click('[data-go]');await p.waitForSelector('[data-res] [data-pg]');await p.click('[data-res] [data-pg]');await p.waitForTimeout(800);
   ok(p.url().includes('#playground')&&(await p.inputValue('#cx-pg-ta')).length>20,'AI result opens in playground');
   await p.goto(base+'#home');await p.waitForTimeout(600);await p.fill('#cx-home-q','a glowing blue pricing table with three plans');await p.press('#cx-home-q','Enter');await p.waitForTimeout(1800);
-  ok(await p.isVisible('[data-res] [data-pg]'),'home prompt runs AI directly');
+  ok(p.url().includes('#components?q=')&&await p.locator('[data-results] .cx-comp').count()>0&&await p.getByRole('heading',{name:'Three-Tier Pricing Table',exact:true}).isVisible(),'home search uses ranked approved resources before offering AI generation');
   await p.goto(base+'#learn');await p.waitForTimeout(400);ok(await p.locator('[data-list] a').count()===11,'11 lessons');
   await p.goto(base+'#learn/accessible-forms');await p.waitForTimeout(600);ok(await p.isVisible('text=Try it in the Playground'),'lesson renders with try-it');
   await p.goto(base+'#pricing');await p.waitForTimeout(300);ok(await p.isVisible('text=Free while Codely grows'),'pricing');

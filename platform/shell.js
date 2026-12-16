@@ -61,6 +61,14 @@
   }
   CX.notify = notify;
 
+  function recordRecentCopy(componentId) {
+    if (!componentId || !window.CodelyActivity) return;
+    var current = [];
+    try { current = JSON.parse(localStorage.getItem('codely-recent') || '[]'); } catch (e) {}
+    try { localStorage.setItem('codely-recent', JSON.stringify(CodelyActivity.recordCopy(current, componentId, true, 20))); } catch (e2) {}
+  }
+  CX.recordRecentCopy = recordRecentCopy;
+
   /* ---------------- dialogs (focus-trapped) ---------------- */
   var dialogStack = [];
   function dialog(opts) {
@@ -204,7 +212,7 @@
         '<button type="button" class="btn" data-dl>' + icon('download') + 'File</button><button type="button" class="btn" data-cp>' + icon('copy') + 'Copy</button></div>' +
         '<pre tabindex="0" aria-label="' + esc(f.path) + ' code"><code>' + highlight(f.content) + '</code></pre>';
       $$('[data-i]', wrap).forEach(function (b) { b.onclick = function () { cur = +b.getAttribute('data-i'); render(); $('[data-i="' + cur + '"]', wrap).focus(); }; });
-      $('[data-cp]', wrap).onclick = function () { copy(f.content, f.path); if (opts.onCopy) opts.onCopy(f); };
+      $('[data-cp]', wrap).onclick = function () { copy(f.content, f.path).then(function (done) { if (done && opts.onCopy) opts.onCopy(f); }); };
       $('[data-dl]', wrap).onclick = function () { download(f.path.split('/').pop(), f.content); };
     }
     render();
@@ -322,10 +330,15 @@
     f.forEach(function (x) { counts[x.impact]++; });
     var html = '<div class="cx-sevbar" aria-label="Summary">' + CodelyA11y.IMPACTS.map(function (k) { return '<span class="cx-sev cx-finding" data-impact="' + k + '" style="border-left-width:3px"><span class="cx-imp">' + k + '</span><b>' + counts[k] + '</b></span>'; }).join('') + '</div>';
     if (!f.length) html += '<div class="cx-empty" style="padding:20px;margin-top:10px"><h3>No automatic issues found</h3><p>That does not mean the component is fully accessible. Tab through it, check the focus order and try it with a screen reader.</p></div>';
-    else html += '<div class="cx-findings cx-mt-s">' + f.map(function (x) {
-      return '<div class="cx-finding" data-impact="' + x.impact + '"><span class="cx-imp">' + x.impact + (x.count > 1 ? ' · ' + x.count + ' places' : '') + '</span><b>' + esc(x.message) + '</b><p>' + esc(x.help) + '</p>' + (x.snippet ? '<code>' + esc(x.snippet) + '</code>' : (x.selector ? '<code>' + esc(x.selector) + '</code>' : '')) + '</div>';
+    else html += '<div class="cx-findings cx-mt-s">' + f.map(function (x, i) {
+      var g = CodelyA11y.guidance(x);
+      return '<div class="cx-finding" data-impact="' + x.impact + '"><span class="cx-imp">' + x.impact + (x.count > 1 ? ' · ' + x.count + ' places' : '') + '</span><b>' + esc(x.message) + '</b>' +
+        '<p><strong>Affected:</strong> <code>' + esc(g.affected) + '</code></p><p><strong>Why it matters:</strong> ' + esc(g.why) + '</p><p><strong>Recommended correction:</strong> ' + esc(g.fix) + '</p>' +
+        '<p><strong>Example:</strong></p><code>' + esc(g.example) + '</code><p><strong>Verify:</strong> ' + esc(g.verify) + '</p>' +
+        '<button type="button" class="btn xs" data-fix-prompt="' + i + '">' + icon('copy') + 'Copy fix prompt</button></div>';
     }).join('') + '</div>';
     out.innerHTML = html;
+    $$('[data-fix-prompt]', out).forEach(function (button) { button.onclick = function () { var item = f[+button.getAttribute('data-fix-prompt')]; copy(CodelyA11y.guidance(item).prompt, 'Fix prompt'); }; });
     if (counts.critical || counts.serious) CX.mascotEvent('confused');
   }
   CX.a11yPanel = a11yPanel;
@@ -366,7 +379,7 @@
   }
   function syncLegacyFavs() { var ct = document.getElementById('fav-ct'); if (ct) ct.textContent = CX.store.favorites().length; }
   function quickPreview(rec) {
-    var d = dialog({ title: rec.name, size: 'wide', actions: [{ label: 'Copy HTML/CSS/JS', fn: function () { copy(CodelyConvert.allInOne(CX.codeFor(rec)), 'Code'); CX.store.bump(rec.id, 'copy'); return false; } }, { label: 'Open full page', kind: 'pri', fn: function () { location.hash = '#component/' + rec.slug; } }] });
+    var d = dialog({ title: rec.name, size: 'wide', actions: [{ label: 'Copy HTML/CSS/JS', fn: function () { copy(CodelyConvert.allInOne(CX.codeFor(rec)), 'Code').then(function (done) { if (done) { CX.store.bump(rec.id, 'copy'); recordRecentCopy(rec.id); } }); return false; } }, { label: 'Open full page', kind: 'pri', fn: function () { location.hash = '#component/' + rec.slug; } }] });
     d.body.innerHTML = '<p class="cx-muted" style="margin:0 0 12px">' + esc(rec.description) + '</p>';
     var st = stage({ getCode: function () { return CX.codeFor(rec); }, layout: rec.layout, title: 'Preview of ' + rec.name, noExpand: true, compact: true, height: 380 });
     d.body.appendChild(st); st.refresh();

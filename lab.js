@@ -52,7 +52,9 @@ function setXray(v){
 }
 
 function getSound(){return lsg('codely-sound',false)}
-function setSound(v){lss('codely-sound',v);syncToggles()}
+function getSoundVolume(){var v=Number(lsg('codely-sound-volume',35));return isFinite(v)?Math.max(0,Math.min(100,v)):35}
+function setSoundVolume(v){lss('codely-sound-volume',Math.max(0,Math.min(100,Number(v)||0)));syncToggles()}
+function setSound(v){lss('codely-sound',!!v);syncToggles();if(v){var ctx=getAudioCtx();if(ctx&&ctx.state==='suspended'&&ctx.resume)ctx.resume().then(function(){playSound('on')}).catch(function(){})}}
 
 function getIntroSeen(){return lsg('codely-intro-seen',false)}
 function setIntroSeen(){lss('codely-intro-seen',true)}
@@ -79,12 +81,13 @@ var SOUNDS={
 function playSound(type){
   if(!getSound())return;
   var ctx=getAudioCtx();if(!ctx)return;
+  if(ctx.state==='suspended'&&ctx.resume){ctx.resume().then(function(){playSound(type)}).catch(function(){});return}
   try{
     var s=SOUNDS[type]||SOUNDS.tick;
     var osc=ctx.createOscillator();
     var gain=ctx.createGain();
     osc.type=s.t;osc.frequency.value=s.f;
-    gain.gain.setValueAtTime(0.15,ctx.currentTime);
+    gain.gain.setValueAtTime(0.18*(getSoundVolume()/100),ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+s.d);
     osc.connect(gain);gain.connect(ctx.destination);
     osc.start();osc.stop(ctx.currentTime+s.d+0.01);
@@ -264,6 +267,7 @@ function showBoot(onDone){
   var div=document.createElement('div');
   div.className='boot'+(reduced?' static':' run');
   div.setAttribute('role','dialog');
+  div.setAttribute('aria-modal','true');
   div.setAttribute('aria-label','Codely boot sequence');
   div.innerHTML='<div class="boot-in">'
     +'<div class="boot-term"><div class="boot-bar"><i></i><i></i><i></i><span>terminal</span></div>'
@@ -286,6 +290,8 @@ function showBoot(onDone){
 
   function finish(){
     setIntroSeen();
+    div.setAttribute('aria-hidden','true');
+    div.setAttribute('inert','');
     div.classList.add('out');
     document.body.classList.remove('booting');
     trapClose();
@@ -450,7 +456,8 @@ function buildSettingsPopover(){
   pop.innerHTML='<h3>SETTINGS</h3>'
     +'<button class="sw" role="switch" aria-checked="'+isReduced()+'" id="sw-motion"><div><span>Reduce motion</span><small>Simplify animations</small></div><i></i></button>'
     +'<button class="sw" role="switch" aria-checked="'+getXray()+'" id="sw-xray"><div><span>Design X-Ray</span><small>Inspect layout and tokens</small></div><i></i></button>'
-    +'<button class="sw" role="switch" aria-checked="'+getSound()+'" id="sw-sound"><div><span>UI Sounds</span><small>Subtle audio feedback</small></div><i></i></button>'
+    +'<button class="sw" role="switch" aria-checked="'+getSound()+'" id="sw-sound"><div><span>UI Sounds</span><small>Off by default; starts only after you opt in</small></div><i></i></button>'
+    +'<label class="sound-volume" for="sound-volume">Sound volume <output id="sound-volume-out">'+getSoundVolume()+'%</output><input id="sound-volume" type="range" min="0" max="100" step="5" value="'+getSoundVolume()+'"></label>'
     +'<button class="btn sm ghost" id="sw-replay" style="margin-top:8px">Replay intro</button>';
   document.body.appendChild(pop);
 
@@ -466,10 +473,11 @@ function buildSettingsPopover(){
   };
   pop.querySelector('#sw-sound').onclick=function(){
     var now=getSound();
+    if(now)playSound('off');
     setSound(!now);
     this.setAttribute('aria-checked',String(!now));
-    playSound(now?'off':'on');
   };
+  pop.querySelector('#sound-volume').oninput=function(){setSoundVolume(this.value);pop.querySelector('#sound-volume-out').textContent=getSoundVolume()+'%';if(getSound())playSound('tick')};
   pop.querySelector('#sw-replay').onclick=function(){
     pop.classList.remove('on');
     replayBoot();
@@ -546,6 +554,9 @@ function showMascotPop(msg,dur){
     popEl.innerHTML='<div class="bubble"></div>'+mascotSVG(60,70);
     document.body.appendChild(popEl);
   }
+  var state=arguments.length>2&&arguments[2]?arguments[2]:'idle';
+  var bot=popEl.querySelector('.bot');
+  if(bot){ALL_STATES.forEach(function(s){bot.classList.remove('st-'+s)});bot.classList.add('st-'+state)}
   popEl.querySelector('.bubble').textContent=msg;
   popEl.classList.add('on');
   clearTimeout(popEl._t);
@@ -670,8 +681,8 @@ function buildIDCard(container,r){
       +'/* 1. Paste HTML into your page */\n'
       +'/* 2. Add CSS to your stylesheet */\n'
       +(r.js?'/* 3. Add JS before </body> */\n':'');
-    A.copyText(text);
-    onCopy(this);
+    var btn=this;
+    A.copyText(text,id).then(function(done){if(done)onCopy(btn)});
   };
 
   // drag to flip (mouse)
@@ -1136,6 +1147,13 @@ function viewFinder(app,API){
       {v:'webinar',l:'Webinar page',d:'Registrations'},
       {v:'any',l:'Any page',d:'General website'}
     ]},
+    {q:'Where will you use it?',key:'framework',opts:[
+      {v:'any',l:'Not sure yet',d:'Show portable options'},
+      {v:'html',l:'HTML / CSS / JS',d:'Standalone source'},
+      {v:'react',l:'React or Next.js',d:'Codely conversion available'},
+      {v:'tailwind',l:'Tailwind CSS',d:'Only recipes with reviewed Tailwind source'},
+      {v:'systeme',l:'Systeme.io',d:'Portable source and manual installation guide'}
+    ]},
     {q:'How complex can it be?',key:'complexity',opts:[
       {v:'any',l:'Any level',d:'Show everything'},
       {v:'Simple',l:'Simple',d:'CSS only, quick paste'},
@@ -1169,6 +1187,11 @@ function viewFinder(app,API){
 
   function score(r){
     var s=0,a=answers,why=[];
+    if(a.framework==='tailwind'&&!r.tw)return{s:0,why:[]};
+    if(a.framework&&a.framework!=='any'){
+      s+=1;
+      why.push(a.framework==='tailwind'?'Reviewed Tailwind source':a.framework==='systeme'?'Portable manual install':a.framework==='react'?'React conversion available':'Standalone source');
+    }
     if(a.kind&&KIND_MAP[a.kind]&&KIND_MAP[a.kind].indexOf(r.cat)>-1){s+=4;why.push(CATS[r.cat]||r.cat)}
     if(a.page&&PAGE_MAP[a.page]&&PAGE_MAP[a.page].indexOf(r.cat)>-1){s+=2;why.push('Fits '+a.page+' page')}
     if(a.complexity&&a.complexity!=='any'&&cx(r)===a.complexity){s+=2;why.push(a.complexity)}
@@ -1203,7 +1226,7 @@ function viewFinder(app,API){
     });
     h+='</div></fieldset>';
     if(step>0)h+='<button class="btn" id="f-back">&larr; Back</button>';
-    shell(h,sideGuide('Answer four quick questions and I will pick the best recipes for your page.'));
+    shell(h,sideGuide('Answer five quick questions and I will rank compatible recipes for your page.'));
 
     app.querySelectorAll('input[type=radio]').forEach(function(inp){
       inp.addEventListener('change',function(){
@@ -1366,8 +1389,8 @@ function viewPlayground(app,API,recipeId,workspace){
   document.getElementById('pg-copy').addEventListener('click',function(){
     var c=current();
     var out=(c.css?'<style>\n'+c.css+'\n</style>\n':'')+c.h+(c.js?'\n<script>\n'+c.js+'\n<\/script>':'');
-    if(API.copyText)API.copyText(out);
-    onCopy(this);
+    var btn=this;
+    if(API.copyText)API.copyText(out,rid(labRecipe)).then(function(done){if(done)onCopy(btn)});
   });
   if(isRemix){
     document.getElementById('pg-save').addEventListener('click',function(){
@@ -1398,7 +1421,8 @@ function viewPlayground(app,API,recipeId,workspace){
 
 /* ===== STUDIO VIEW (Mascot Animation Studio) ===== */
 function viewStudio(app){
-  var states=['welcome','thinking','coding','explaining','pointing','celebrating','confused','sleeping','waiting','goodbye'];
+  var states=['welcome','thinking','coding','explaining','pointing-left','pointing-right','pointing-up','pointing-down','celebrating','confused','sleeping','waiting','goodbye'];
+  var descriptions={welcome:'Friendly arrival for onboarding and returning creators.',thinking:'A reflective state for analysis and generation.',coding:'Active implementation and technical work.',explaining:'Guidance, documentation, and contextual help.','pointing-left':'Direct attention to a control on the left.','pointing-right':'Direct attention to a control on the right.','pointing-up':'Direct attention to navigation or content above.','pointing-down':'Direct attention to the next step below.',celebrating:'Acknowledge a real completed action.',confused:'Support an error or blocked state without blame.',sleeping:'Quiet idle state for long inactivity.',waiting:'Communicate a bounded in-progress operation.',goodbye:'A calm sign-off state.'};
   var current='welcome';
   var studioBot=null;
 
@@ -1407,6 +1431,7 @@ function viewStudio(app){
     +'<div class="studio-stage-w">'
     +'<div id="studio-stage" class="studio-stage"></div>'
     +'<p id="studio-label" class="studio-label">State: <b>'+current+'</b></p>'
+    +'<p id="studio-description" class="studio-label">'+descriptions[current]+'</p>'
     +'</div>'
     +'<div class="studio-side">'
     +'<h3>Animation states</h3>'
@@ -1440,15 +1465,17 @@ function viewStudio(app){
       current=btn.getAttribute('data-st');
       app.querySelectorAll('[data-st]').forEach(function(b){b.setAttribute('aria-pressed','false')});
       btn.setAttribute('aria-pressed','true');
-      if(studioBot)studioBot.play(current);
+      if(studioBot)studioBot.play(current,{force:true});
       var lbl=document.getElementById('studio-label');
       if(lbl)lbl.innerHTML='State: <b>'+current+'</b>';
+      var desc=document.getElementById('studio-description');
+      if(desc)desc.textContent=descriptions[current];
     });
   });
 
   var popBtn=document.getElementById('studio-pop');
   if(popBtn)popBtn.addEventListener('click',function(){
-    showMascotPop('Hello from the Mascot Studio!',3000);
+    showMascotPop(descriptions[current],3000,current);
   });
   wrapHeadings(app);setupReveals(app);
 }
@@ -1539,7 +1566,7 @@ var LAB={
   buildIDCard:buildIDCard
 };
 
-LAB.setMotion=setMotion;LAB.getMotion=getMotion;LAB.setSound=setSound;LAB.getSound=getSound;LAB.setXray=setXray;LAB.getXray=getXray;
+LAB.setMotion=setMotion;LAB.getMotion=getMotion;LAB.setSound=setSound;LAB.getSound=getSound;LAB.setSoundVolume=setSoundVolume;LAB.getSoundVolume=getSoundVolume;LAB.setXray=setXray;LAB.getXray=getXray;
 window.CL_LAB=LAB;
 
 })();

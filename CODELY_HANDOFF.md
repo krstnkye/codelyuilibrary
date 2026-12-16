@@ -4,9 +4,13 @@ Updated: 2026-12-12
 
 ## Final master recovery checkpoint
 
-The authorized `codex/codely-master-recovery` branch combines Agent 01 through `08a264d`, Agent 02 through `01ffb33`, selective Agent 03 reconciliation from `b3d2780`, the critical cancellation/provenance fixes at `c40ebf1`, the founder-recovered Agent 03 QA files at `ae74a9a`, and Agent 02's final acceptance commits `f7e7cf0`, `e00be80` and `dc84b86`. Current validation is 123/123 automated tests, 29/29 recovered contracts/HTTP checks, 19/19 adapted Agent 03 browser checks, repository checks with zero errors, and the complete maintained browser suite.
+The authorized `codex/codely-master-recovery` branch combines Agent 01 through `08a264d`, Agent 02 through `01ffb33`, selective Agent 03 reconciliation from `b3d2780`, the critical cancellation/provenance fixes at `c40ebf1`, the founder-recovered Agent 03 QA files at `ae74a9a`, Agent 02's final browser and accessibility contributions through `db89e55`, and Agent 01's complete Knowledge Core correction range through `c689321`. Current validation is 125/125 automated tests, 29/29 recovered contracts/HTTP checks, 21/21 adapted Agent 03 browser checks twice consecutively, repository checks with zero errors and zero registry/Knowledge warnings, and the complete maintained browser suite.
 
-`main` is unchanged. Publish and review only the separate master recovery branch until the founder authorizes a merge.
+`main` is unchanged. Publish and review only the separate master recovery branch until the founder authorizes a merge. The website remains local-only; no hosting or public preview deployment is authorized.
+
+## Knowledge Core correction contribution
+
+Agent 01 completed the four formerly invalid Codely 2050 experiences on `codex/agent01-knowledge-core-corrections` from master commit `2b4a3d6`. Commit `ceef1cc` provides meaningful v2 definitions for Kinetic Type, Depth Map, Sound Garden and Topology, while retaining their truthful `prompt` status. The synchronized Knowledge Core now contains 953 approved resources with zero errors and zero warnings; automated validation passes 124/124. No recipe, platform UI or browser-acceptance file changed. Integrators should cherry-pick the contribution range from `2b4a3d6` through the final branch checkpoint and rerun the master gates.
 
 ## Current Agent 01 stabilization checkpoint
 
@@ -157,3 +161,9 @@ Agent 01 review requests:
 - Update the feature matrix, progress ledger, ownership registry and this handoff with the resulting commit.
 
 No integration into `main` has been performed by Agent 01 under this handoff.
+
+## Milestone 3.6A persistence handoff
+
+The read-only audit at source `36eead418027e473573005b5e1c67e7e112e77a8` confirms that Codely is not yet a centralized cross-device application. Accounts, projects and client records use atomic JSON under `CODELY_DATA_DIR`; most creative workspace data is browser-local; sessions and AI allowances are process-memory. One non-test three-account store was located in the original authorized installation, but the founder identity and browser-local records require private confirmation. A two-account `.test` store is synthetic and must never migrate.
+
+Agent 01's next authorized implementation dependency is founder approval for an isolated PostgreSQL adapter proof. Agent 02 will need truthful connection/synchronization/conflict states and account-scoped cache handling. Agent 03 should own independent migration-repeatability, two-instance, isolation, outage and backup/restore acceptance. No database, migration, deployment or application-code change was made in this batch.

@@ -64,7 +64,7 @@ css:`.cl-ghero{position:relative;min-height:440px;display:grid;place-items:cente
 .cl-ghero-card h1{font-size:clamp(28px,5vw,44px);line-height:1.1;color:#F5F5F0;margin:0 0 14px}
 .cl-ghero-card p{color:rgba(245,245,240,.75);margin:0 0 26px;font-size:17px}
 .cl-ghero-btn{display:inline-block;padding:14px 28px;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;text-decoration:none}
-@media (prefers-reduced-motion:reduce){.cl-ghero-blob{animation:none}}`});
+@media (prefers-reduced-motion:reduce){.cl-ghero-blob{animation:none!important}}`});
 
 R({c:'heroes',n:'Split Hero with Image',d:'Classic two-column hero: headline and CTA on the left, image on the right. Stacks on mobile.',l:'Easy',s:'.cl-shero',p:'full',
 h:`<section class="cl-shero">
