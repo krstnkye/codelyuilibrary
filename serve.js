@@ -221,6 +221,16 @@ if (require.main === module) {
     console.log('Data environment: ' + dataEnvironment.label + ' (' + dataEnvironment.id + ')');
     if (port !== 8080) console.log('Note: Codely normally runs on port 8080. This run uses port ' + port + ' because it was asked for.');
     console.log(s.configured ? 'AI Studio: connected to ' + s.provider + ' (' + s.model + ')' : 'AI Studio: demo mode (' + s.reason + ')');
+    if (process.env.NODE_ENV !== 'production') {
+      let rev = '(unknown)';
+      try { rev = require('child_process').execSync('git rev-parse --short HEAD', { cwd: root, timeout: 3000 }).toString().trim(); } catch (e) {}
+      console.log('--- DEV DIAGNOSTIC ---');
+      console.log('Source directory: ' + root);
+      console.log('Build revision:  ' + rev);
+      console.log('Server PID:      ' + process.pid);
+      console.log('Started at:      ' + new Date().toISOString());
+      console.log('----------------------');
+    }
   });
 }
 module.exports = { server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, projects: projects, clientWorkspaces: clientWorkspaces, dataEnvironment: publicEnvironment(dataEnvironment), handle: handle };
