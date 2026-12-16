@@ -16,8 +16,10 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   let failed = 0;
   const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed++; };
 
-  /* Create test user */
-  await createAccount(createStore(path.join(dataDir, 'accounts.json')), 'auth-e2e@example.com', 'correct horse battery staple', 'user');
+  /* Create test users */
+  const store = createStore(path.join(dataDir, 'accounts.json'));
+  await createAccount(store, 'auth-e2e@example.com', 'correct horse battery staple', 'user');
+  await createAccount(store, 'admin-e2e@example.com', 'correct horse battery staple', 'admin');
 
   /* Helper: sign in and return a fresh context */
   async function signedInContext() {
@@ -132,6 +134,55 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
     } else {
       ok(false, 'successful sign-out: could not find sign-out button (2 tests skipped)');
     }
+    await ctx.close();
+  }
+
+  /* ===== F31: Post-login homepage for all roles ===== */
+  /* Regular member lands on #home with sidebar collapsed */
+  {
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
+    const p = await ctx.newPage();
+    await p.addInitScript(() => { try { localStorage.setItem('codely-intro-seen', 'true'); } catch (e) {} });
+    await p.goto(base);
+    await p.waitForSelector('#au-email', { timeout: 10000 });
+    await p.fill('#au-email', 'auth-e2e@example.com');
+    await p.fill('#au-pass', 'correct horse battery staple');
+    await p.click('button[type=submit]');
+    await p.waitForURL(/#home/, { timeout: 15000 });
+    await p.waitForTimeout(500);
+    const hash = await p.evaluate(() => location.hash);
+    ok(hash === '#home', 'F31 member: lands on #home after sign-in (got ' + hash + ')');
+    const sbCollapsed = await p.evaluate(() => localStorage.getItem('codely-sb-collapsed'));
+    ok(sbCollapsed === '1', 'F31 member: sidebar is collapsed after sign-in');
+    await ctx.close();
+  }
+
+  /* Admin/founder account via admin sign-in form lands on #home */
+  {
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
+    const p = await ctx.newPage();
+    await p.addInitScript(() => { try { localStorage.setItem('codely-intro-seen', 'true'); } catch (e) {} });
+    await p.goto(base + '#admin/login');
+    await p.waitForSelector('#au-email', { timeout: 10000 });
+    await p.fill('#au-email', 'admin-e2e@example.com');
+    await p.fill('#au-pass', 'correct horse battery staple');
+    await p.click('button[type=submit]');
+    await p.waitForURL(/#home/, { timeout: 15000 });
+    await p.waitForTimeout(500);
+    const hash = await p.evaluate(() => location.hash);
+    ok(hash === '#home', 'F31 admin (admin form): lands on #home after sign-in (got ' + hash + ')');
+    const sbCollapsed = await p.evaluate(() => localStorage.getItem('codely-sb-collapsed'));
+    ok(sbCollapsed === '1', 'F31 admin (admin form): sidebar is collapsed after sign-in');
+    await ctx.close();
+  }
+
+  /* Authenticated page refresh stays on current page (does not redirect to #home) */
+  {
+    const { ctx, p } = await signedInContext();
+    await p.goto(base + '#components');
+    await p.waitForTimeout(1500);
+    const hash = await p.evaluate(() => location.hash);
+    ok(hash === '#components', 'F31 refresh: authenticated page refresh preserves current route (got ' + hash + ')');
     await ctx.close();
   }
 
