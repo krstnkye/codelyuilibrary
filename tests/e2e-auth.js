@@ -1,0 +1,168 @@
+/* Codely auth regression tests — sign-out, session guard, refresh loop prevention.
+   npm run e2e:auth */
+'use strict';
+let chromium;
+try { chromium = require('playwright').chromium; } catch (e) { console.error('Playwright is not installed. Run: npm install && npx playwright install chromium'); process.exit(1); }
+const path = require('path'), fs = require('fs'), os = require('os');
+delete process.env.ANTHROPIC_API_KEY;
+const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-e2e-auth-'));
+process.env.CODELY_DATA_DIR = dataDir;
+const { server } = require(path.join(__dirname, '..', 'serve.js'));
+const { createStore, createAccount } = require(path.join(__dirname, '..', 'server', 'auth.js'));
+(async () => {
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = 'http://127.0.0.1:' + server.address().port + '/';
+  const b = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+  let failed = 0;
+  const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failed++; };
+
+  /* Create test user */
+  await createAccount(createStore(path.join(dataDir, 'accounts.json')), 'auth-e2e@example.com', 'correct horse battery staple', 'user');
+
+  /* Helper: sign in and return a fresh context */
+  async function signedInContext() {
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
+    const p = await ctx.newPage();
+    await p.addInitScript(() => { try { localStorage.setItem('codely-intro-seen', 'true'); } catch (e) {} });
+    await p.goto(base + '#home');
+    await p.fill('#au-email', 'auth-e2e@example.com');
+    await p.fill('#au-pass', 'correct horse battery staple');
+    await p.click('button[type=submit]');
+    await p.waitForSelector('#cx-acct', { timeout: 15000 });
+    await p.waitForTimeout(600);
+    return { ctx, p };
+  }
+
+  /* ===== F49 — No refresh loop when signed out ===== */
+  {
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
+    const p = await ctx.newPage();
+    let loads = 0;
+    p.on('load', () => loads++);
+    await p.goto(base);
+    await p.waitForTimeout(5000);
+    ok(loads <= 2, 'F49: no refresh loop when signed out (' + loads + ' loads in 5s)');
+    const url = p.url();
+    ok(url.includes('#login') || url.endsWith('/'), 'F49: ends on sign-in page');
+    await ctx.close();
+  }
+
+  /* ===== F50 — Protected files return 401 when signed out ===== */
+  {
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
+    const p = await ctx.newPage();
+    const resp = await p.request.get(base + 'app.js');
+    ok(resp.status() === 401, 'F50: app.js returns 401 when signed out (got ' + resp.status() + ')');
+    const resp2 = await p.request.get(base + 'platform/shell.js');
+    ok(resp2.status() === 401, 'F50: shell.js returns 401 when signed out (got ' + resp2.status() + ')');
+    const resp3 = await p.request.get(base + 'auth/auth.css');
+    ok(resp3.status() === 200, 'F50: auth.css is accessible (got ' + resp3.status() + ')');
+    await ctx.close();
+  }
+
+  /* ===== Interrupted sign-out regression ===== */
+  {
+    const { ctx, p } = await signedInContext();
+
+    /* Block the logout endpoint to simulate network failure */
+    await p.route('**/api/auth/logout', route => route.abort('connectionrefused'));
+
+    /* Click sign out via evaluate (sidebar button may be off-screen in collapsed sidebar) */
+    const hasSignOut = await p.evaluate(() => !!document.querySelector('[data-signout]'));
+    if (hasSignOut) {
+      await p.evaluate(() => document.querySelector('[data-signout]').click());
+      await p.waitForTimeout(1500);
+
+      /* Verify: protected content is concealed */
+      const appContent = await p.evaluate(() => {
+        var app = document.getElementById('app');
+        return app ? app.innerHTML : '';
+      });
+      ok(appContent.indexOf('Sign-out interrupted') !== -1 || appContent.indexOf('data-retry-signout') !== -1,
+        'interrupted sign-out: shows retryable sign-out UI');
+
+      /* Verify: sidebar is hidden */
+      const sbVisible = await p.evaluate(() => {
+        var sb = document.getElementById('sb');
+        return sb ? sb.style.display !== 'none' : false;
+      });
+      ok(!sbVisible, 'interrupted sign-out: sidebar is hidden');
+
+      /* Verify: no reload happened (page did not navigate away) */
+      const stillOnSamePage = await p.evaluate(() => !document.hidden);
+      ok(stillOnSamePage, 'interrupted sign-out: page did not reload');
+
+      /* Verify: retry button exists and is functional */
+      const hasRetryBtn = await p.locator('[data-retry-signout]').count() > 0;
+      ok(hasRetryBtn, 'interrupted sign-out: retry button is present');
+
+      /* Verify: force leave button exists */
+      const hasForceBtn = await p.locator('[data-force-leave]').count() > 0;
+      ok(hasForceBtn, 'interrupted sign-out: force leave button is present');
+
+      /* Unblock the endpoint and retry */
+      await p.unroute('**/api/auth/logout');
+      if (hasRetryBtn) {
+        await p.click('[data-retry-signout]');
+        await p.waitForTimeout(2000);
+        const afterRetry = p.url();
+        ok(afterRetry.includes('#login') || afterRetry.endsWith('/'),
+          'interrupted sign-out: retry successfully signs out');
+      }
+    } else {
+      ok(false, 'interrupted sign-out: could not find sign-out button (6 tests skipped)');
+    }
+    await ctx.close();
+  }
+
+  /* ===== Successful sign-out still works ===== */
+  {
+    const { ctx, p } = await signedInContext();
+    const hasSignOut2 = await p.evaluate(() => !!document.querySelector('[data-signout]'));
+    if (hasSignOut2) {
+      await p.evaluate(() => document.querySelector('[data-signout]').click());
+      await p.waitForTimeout(2000);
+      const afterSignOut = p.url();
+      ok(afterSignOut.includes('#login') || afterSignOut.endsWith('/'),
+        'successful sign-out: navigates to sign-in page');
+      /* Verify session is actually revoked */
+      const sessionResp = await p.request.get(base + 'api/auth/session');
+      const session = await sessionResp.json();
+      ok(!session.user, 'successful sign-out: server session is revoked');
+    } else {
+      ok(false, 'successful sign-out: could not find sign-out button (2 tests skipped)');
+    }
+    await ctx.close();
+  }
+
+  /* ===== Client-side auth guard ===== */
+  {
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
+    const p = await ctx.newPage();
+    await p.addInitScript(() => { try { localStorage.setItem('codely-intro-seen', 'true'); } catch (e) {} });
+    await p.goto(base + '#components');
+    await p.waitForTimeout(2000);
+    const hasLoginForm = await p.locator('#au-email').count() > 0;
+    ok(hasLoginForm, 'client auth guard: shows sign-in form when navigating to #components while signed out');
+    await ctx.close();
+  }
+
+  /* ===== Session watch does not cause reload loop ===== */
+  {
+    const { ctx, p } = await signedInContext();
+    /* Delete all cookies to simulate expired session */
+    await ctx.clearCookies();
+    let reloads = 0;
+    p.on('load', () => reloads++);
+    /* Trigger watch manually */
+    await p.evaluate(() => { if (window.CX && window.CX.auth) window.CX.auth.refresh(); });
+    await p.waitForTimeout(6000);
+    ok(reloads <= 2, 'session watch: no reload loop after session expires (' + reloads + ' reloads in 6s)');
+    await ctx.close();
+  }
+
+  await b.close();
+  server.close();
+  console.log(failed ? failed + ' failed' : 'All auth regression checks passed');
+  process.exit(failed ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

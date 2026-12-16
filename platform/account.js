@@ -53,13 +53,48 @@
     try { location.replace('/#login'); } catch (e) {}
     location.reload();
   }
+  function concealApp() {
+    var app = document.getElementById('app');
+    if (app) app.innerHTML = '';
+    var sb = document.getElementById('sb');
+    if (sb) sb.style.display = 'none';
+  }
+  function showSignOutRetry(errorMsg) {
+    concealApp();
+    var app = document.getElementById('app');
+    if (!app) return;
+    app.innerHTML = '<div style="max-width:400px;margin:120px auto;padding:24px;text-align:center;font-family:var(--font-body,Inter,sans-serif);color:var(--c-text,#F5F5F0)">' +
+      '<h2 style="margin:0 0 12px">Sign-out interrupted</h2>' +
+      '<p style="color:var(--c-muted,#999);margin:0 0 20px">' + U.esc(errorMsg || 'The server could not be reached. Your session may still be active.') + '</p>' +
+      '<button type="button" class="btn pri" data-retry-signout>Retry sign out</button>' +
+      '<button type="button" class="btn" style="margin-left:8px" data-force-leave>Return to sign-in</button>' +
+      '</div>';
+    var retry = $('[data-retry-signout]', app);
+    var forceBtn = $('[data-force-leave]', app);
+    if (retry) retry.onclick = function () {
+      retry.disabled = true; retry.textContent = 'Signing out…';
+      auth.signOut();
+    };
+    if (forceBtn) forceBtn.onclick = function () {
+      leave();
+    };
+    auth.signOutPending = true;
+    function revalidateOnline() {
+      if (!auth.signOutPending) return;
+      auth.refresh().then(function (u) {
+        if (!u) { auth.signOutPending = false; leave(); }
+      });
+    }
+    window.addEventListener('online', revalidateOnline, { once: true });
+  }
   auth.signOut = function () {
+    concealApp();
     return auth.post('/api/auth/logout', {}).then(function () {
+      auth.signOutPending = false;
       try { sessionStorage.clear(); } catch (e) {}
       leave();
     }, function (e) {
-      CX.notify(e.message, 'error');
-      leave();
+      showSignOutRetry(e.message);
     });
   };
 

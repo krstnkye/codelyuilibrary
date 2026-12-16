@@ -540,14 +540,15 @@
       }
       if (d.motion && d.motion.tokens) {
         var t = d.motion.tokens;
-        if (t.duration) ds.motionDuration = t.duration;
+        var dur = typeof t.duration === 'object' && t.duration ? (t.duration.primary || 540) : (t.duration || 540);
+        if (dur) ds.motionDuration = dur;
         if (t.easing) ds.motionEasing = t.easing;
         if (d.motion.reveal) {
           project.pages.forEach(function (page) {
             (page.blocks || []).forEach(function (block) {
               if (block.motion && block.kind !== 'navigation' && block.kind !== 'footer') {
                 block.motion.preset = 'reveal';
-                block.motion.duration = t.duration || 540;
+                block.motion.duration = dur;
                 block.motion.easing = t.easing || 'cubic-bezier(.2,.8,.2,1)';
               }
             });
