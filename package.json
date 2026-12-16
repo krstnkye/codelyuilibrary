@@ -35,7 +35,12 @@
     "qa:tier-a": "npm test && npm run lint && npm run check && npm run qa:registry",
     "qa:tier-b": "node --test qa/agent03/contracts.cjs qa/agent03/http.cjs",
     "qa:tier-c": "npm run e2e && node qa/agent03/browser.cjs",
-    "qa:tier-d": "node --test tests/persistence-foundation.test.js"
+    "qa:tier-d": "node --test tests/persistence-foundation.test.js",
+    "quality": "node tools/quality/engine.js",
+    "quality:static": "node tools/quality/engine.js --static-only",
+    "quality:pilot": "node tools/quality/engine.js --sample 60 --workers 2",
+    "quality:compare": "node tools/quality/compare.js",
+    "quality:handoffs": "node tools/quality/handoff-verify.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0"
