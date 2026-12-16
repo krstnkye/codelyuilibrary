@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-14T09:35:27.755Z",
+ "syncedAt": "2026-12-15T11:00:02.577Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -10,12 +10,13 @@
   "withJavaScript": 605,
   "lessons": 11,
   "prompts": 42,
-  "resources": 2330,
+  "studioDocs": 70,
+  "resources": 2408,
   "resourceTypes": {
    "component": 2186,
    "prompt": 42,
-   "documentation": 35,
-   "product": 6,
+   "documentation": 112,
+   "product": 7,
    "smart-block": 4,
    "design-system": 1,
    "website-kit": 1,
@@ -490,6 +491,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -500,7 +502,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "f61b5ed8ada27b2b",
+   "hash": "aa062d2a73b8ba3c",
    "status": "published"
   },
   {
@@ -510,6 +512,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -521,7 +524,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "8cc19a0c239c7299",
+   "hash": "7e4edb4c87a89c46",
    "status": "published"
   },
   {
@@ -571,6 +574,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -581,7 +585,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "f18098a525b6d53e",
+   "hash": "85fdfcbaac367a5e",
    "status": "published"
   },
   {
@@ -590,6 +594,7 @@
    "category": "buttons",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -600,7 +605,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "d2b584d46a194196",
+   "hash": "94e040b66685008a",
    "status": "published"
   },
   {
@@ -692,6 +697,7 @@
    "category": "images",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -703,7 +709,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "b5aea62fb4c472c6",
+   "hash": "05262a6a3adf676d",
    "status": "published"
   },
   {
@@ -794,6 +800,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -805,7 +812,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "2c08b9bb9cc23825",
+   "hash": "e599e9a7e337f474",
    "status": "published"
   },
   {
@@ -835,6 +842,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -846,7 +854,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "345277c951d1371f",
+   "hash": "0d7f902d29925f2e",
    "status": "published"
   },
   {
@@ -856,6 +864,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "image",
     "css-only"
@@ -868,7 +877,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "330cacfe17af8ba6",
+   "hash": "06c672182a3bdc24",
    "status": "published"
   },
   {
@@ -949,7 +958,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "14dd47cfe7eab680",
+   "hash": "2da3443e2e595e79",
    "status": "published"
   },
   {
@@ -958,6 +967,7 @@
    "category": "text",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -968,7 +978,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "4d214ce991fdb8cc",
+   "hash": "c44eba1ac72d1a0d",
    "status": "published"
   },
   {
@@ -1018,6 +1028,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -1029,7 +1040,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "b0e7445da84b9a1a",
+   "hash": "4b3342c604d09218",
    "status": "published"
   },
   {
@@ -1093,6 +1104,7 @@
    "name": "Number Count-Up",
    "category": "text",
    "tags": [
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -1103,7 +1115,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "50e04f1beee16d3f",
+   "hash": "00a7630605abaae7",
    "status": "published"
   },
   {
@@ -1173,6 +1185,7 @@
    "category": "scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -1185,7 +1198,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "45b6b1168ca93d08",
+   "hash": "00780c4a399ba51e",
    "status": "published"
   },
   {
@@ -1194,6 +1207,7 @@
    "category": "scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -1206,7 +1220,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "9282f4c85ada3bf7",
+   "hash": "bd719b04c1649d2d",
    "status": "published"
   },
   {
@@ -1235,6 +1249,7 @@
    "category": "scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -1247,7 +1262,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "1950aa9fede506a1",
+   "hash": "022ff53056ea52cc",
    "status": "published"
   },
   {
@@ -1256,6 +1271,7 @@
    "category": "scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -1268,7 +1284,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "50c22ac7058b179f",
+   "hash": "649562ad661ee011",
    "status": "published"
   },
   {
@@ -1298,6 +1314,7 @@
    "category": "scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "glass",
@@ -1311,7 +1328,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "31c352bfd1ac86c5",
+   "hash": "fb675bb8a26f7fbf",
    "status": "published"
   },
   {
@@ -1319,6 +1336,7 @@
    "name": "Count-Up When Visible",
    "category": "scroll",
    "tags": [
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -1331,7 +1349,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "ea1ebb0ef683f526",
+   "hash": "9c0edbe2e009274a",
    "status": "published"
   },
   {
@@ -1420,6 +1438,7 @@
    "category": "rows",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -1431,7 +1450,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "29e2b0e5249e8bed",
+   "hash": "9b695cf5d50098eb",
    "status": "published"
   },
   {
@@ -1523,6 +1542,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -1534,7 +1554,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "67ad8a27b26758a0",
+   "hash": "c3b412e740dfbda3",
    "status": "published"
   },
   {
@@ -1603,6 +1623,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -1613,7 +1634,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "7dedd7792fb53b76",
+   "hash": "08f9a916daf317c3",
    "status": "published"
   },
   {
@@ -1623,6 +1644,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -1634,7 +1656,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "00ee94e576689f51",
+   "hash": "68761b85e5f563a5",
    "status": "published"
   },
   {
@@ -1710,7 +1732,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "56801e178d246382",
+   "hash": "73ed29700e2f2fa6",
    "status": "published"
   },
   {
@@ -1738,6 +1760,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -1749,7 +1772,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "9e5f730906a0622d",
+   "hash": "8148b500f823b5a2",
    "status": "published"
   },
   {
@@ -1758,6 +1781,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -1770,7 +1794,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "5a32b4945a4e5bd7",
+   "hash": "d798925ed70802d2",
    "status": "published"
   },
   {
@@ -1779,6 +1803,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -1790,7 +1815,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "f8f07e8681553df1",
+   "hash": "c43bbfd315b64768",
    "status": "published"
   },
   {
@@ -1799,6 +1824,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -1810,7 +1836,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "0cdbdc44084bd425",
+   "hash": "14fae88fdb454748",
    "status": "published"
   },
   {
@@ -1819,6 +1845,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -1830,7 +1857,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "0ab4f43d6ebdc7b3",
+   "hash": "cf8d9402628da099",
    "status": "published"
   },
   {
@@ -1839,6 +1866,7 @@
    "category": "forms",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -1850,7 +1878,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "796cf6589300f5d5",
+   "hash": "12ab7abf437764ad",
    "status": "published"
   },
   {
@@ -1869,7 +1897,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "74095cd0d3393c0b",
+   "hash": "81ed2d61da8984de",
    "status": "published"
   },
   {
@@ -1890,7 +1918,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "9759cfd8343ff3d5",
+   "hash": "c4fed60ec37fc5d4",
    "status": "published"
   },
   {
@@ -2081,6 +2109,7 @@
    "name": "Starfield Particles",
    "category": "backgrounds",
    "tags": [
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -2092,7 +2121,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "48f879f80270ae74",
+   "hash": "a754c60cdf615a46",
    "status": "published"
   },
   {
@@ -2144,6 +2173,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2154,7 +2184,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "c82f61e1a181d9b9",
+   "hash": "090ea8225ebd7c56",
    "status": "published"
   },
   {
@@ -2164,6 +2194,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2174,7 +2205,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "3f0f6771193b4824",
+   "hash": "2ab7d2d2d30c1c95",
    "status": "published"
   },
   {
@@ -2184,6 +2215,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2194,7 +2226,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "77888358b42b97bf",
+   "hash": "6cbb4f2b80c3c214",
    "status": "published"
   },
   {
@@ -2204,6 +2236,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2214,7 +2247,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "c6765ec7ed448262",
+   "hash": "d30776271d082358",
    "status": "published"
   },
   {
@@ -2224,6 +2257,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -2235,7 +2269,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "db792287d700e789",
+   "hash": "2397bf50cfdd6909",
    "status": "published"
   },
   {
@@ -2245,6 +2279,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2255,7 +2290,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "051f658a0cfe74ec",
+   "hash": "de92ea10e3a6b048",
    "status": "published"
   },
   {
@@ -2265,6 +2300,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2275,7 +2311,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "a5e05a5045ba9800",
+   "hash": "62cb216d3c30f670",
    "status": "published"
   },
   {
@@ -2285,6 +2321,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2295,7 +2332,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "6e13b87453819082",
+   "hash": "93df0f089bf50197",
    "status": "published"
   },
   {
@@ -2305,6 +2342,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -2316,7 +2354,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "365552eb1ab3415d",
+   "hash": "b197adbad147e257",
    "status": "published"
   },
   {
@@ -2345,6 +2383,7 @@
    "category": "navigation",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -2356,7 +2395,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "98541ba93fd42838",
+   "hash": "3a386b0117a93c1b",
    "status": "published"
   },
   {
@@ -2366,6 +2405,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -2376,7 +2416,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "a485f25fc9b6feb3",
+   "hash": "a698db0972d0e720",
    "status": "published"
   },
   {
@@ -2386,6 +2426,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -2396,7 +2437,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "dddfef9e86d361bb",
+   "hash": "c1caf2d0497bf8e0",
    "status": "published"
   },
   {
@@ -2465,6 +2506,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -2476,7 +2518,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "18d86a6e4ec13363",
+   "hash": "55220ce8cd331a78",
    "status": "published"
   },
   {
@@ -2605,6 +2647,7 @@
    "category": "modals",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -2616,7 +2659,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "1e827aab3c0a1d5c",
+   "hash": "cc95b3057eb9672a",
    "status": "published"
   },
   {
@@ -2659,7 +2702,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "b20c6c5ab28c0221",
+   "hash": "c6794f052e8994c7",
    "status": "published"
   },
   {
@@ -2667,6 +2710,7 @@
    "name": "Boxed Countdown to Date",
    "category": "countdown",
    "tags": [
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -2677,7 +2721,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "14c1f157ef6a94e9",
+   "hash": "5b3ef1bcef75af19",
    "status": "published"
   },
   {
@@ -2685,6 +2729,7 @@
    "name": "Evergreen Visitor Countdown",
    "category": "countdown",
    "tags": [
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -2695,7 +2740,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "624e11b5035ed860",
+   "hash": "4b9ba992ae0b309b",
    "status": "published"
   },
   {
@@ -2703,6 +2748,7 @@
    "name": "Inline \"Offer Ends In\"",
    "category": "countdown",
    "tags": [
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -2713,7 +2759,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "de90dd765fdcea69",
+   "hash": "a20a79b648d6fc54",
    "status": "published"
   },
   {
@@ -2722,6 +2768,7 @@
    "category": "countdown",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "svg"
    ],
@@ -2733,7 +2780,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "eb599336f028fa4f",
+   "hash": "32bbe91dee811a68",
    "status": "published"
   },
   {
@@ -2762,6 +2809,7 @@
    "name": "Sticky Countdown Bar",
    "category": "countdown",
    "tags": [
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -2773,7 +2821,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "c575b9fd79d5861e",
+   "hash": "65b53fc478d3e867",
    "status": "published"
   },
   {
@@ -2781,6 +2829,7 @@
    "name": "Daily Midnight Countdown",
    "category": "countdown",
    "tags": [
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -2791,7 +2840,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "dba7d3de203e5006",
+   "hash": "f790684652313f91",
    "status": "published"
   },
   {
@@ -2799,6 +2848,7 @@
    "name": "Countdown with Expiry Action",
    "category": "countdown",
    "tags": [
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -2809,7 +2859,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "dc18c80e008483d3",
+   "hash": "85b645acb39b41a9",
    "status": "published"
   },
   {
@@ -3839,6 +3889,7 @@
    "category": "text",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll"
    ],
@@ -3850,7 +3901,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-4.js",
-   "hash": "a056f0b14e4bfe52",
+   "hash": "fc2f94831cf39ebe",
    "status": "published"
   },
   {
@@ -3859,6 +3910,7 @@
    "category": "text",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll"
    ],
@@ -3870,7 +3922,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-4.js",
-   "hash": "37b1d5072cb44a2d",
+   "hash": "f04832e130a05029",
    "status": "published"
   },
   {
@@ -3899,6 +3951,7 @@
    "category": "images",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "image"
@@ -3911,7 +3964,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-4.js",
-   "hash": "99eb6497a5036af0",
+   "hash": "a41367a279242300",
    "status": "published"
   },
   {
@@ -3920,6 +3973,7 @@
    "category": "scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll"
    ],
@@ -3931,7 +3985,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-4.js",
-   "hash": "ef10ed1175f90fe1",
+   "hash": "0084851013569cd1",
    "status": "published"
   },
   {
@@ -3940,6 +3994,7 @@
    "category": "scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll"
    ],
@@ -3951,7 +4006,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-4.js",
-   "hash": "a6267985aba19c6c",
+   "hash": "e556b6559c65f8f3",
    "status": "published"
   },
   {
@@ -3960,6 +4015,7 @@
    "category": "scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -3972,7 +4028,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-4.js",
-   "hash": "758f04a27601ded4",
+   "hash": "a83d4be33c17a84e",
    "status": "published"
   },
   {
@@ -4067,6 +4123,7 @@
    "category": "heroes",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "full-width"
@@ -4079,7 +4136,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "a3fd8fa5649ec485",
+   "hash": "bb29b756668ef190",
    "status": "published"
   },
   {
@@ -4190,6 +4247,7 @@
    "name": "Frosted Glass Plan Card",
    "category": "glass",
    "tags": [
+    "responsive-tuned",
     "gradient",
     "glass",
     "css-only"
@@ -4202,7 +4260,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "45717b207cc089d3",
+   "hash": "9bece761f97923be",
    "status": "published"
   },
   {
@@ -4233,6 +4291,7 @@
    "category": "glass",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -4243,7 +4302,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "be7ec78e6f04b4a6",
+   "hash": "ffc5e692a8e4b3fc",
    "status": "published"
   },
   {
@@ -4270,6 +4329,7 @@
    "category": "glass",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -4281,7 +4341,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "8e283e0891b0b463",
+   "hash": "4b608ac979dff034",
    "status": "published"
   },
   {
@@ -4289,6 +4349,7 @@
    "name": "Glass Login Panel",
    "category": "glass",
    "tags": [
+    "responsive-tuned",
     "gradient",
     "glass",
     "form",
@@ -4302,7 +4363,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "66881402022dbbb6",
+   "hash": "f706a3547596430b",
    "status": "published"
   },
   {
@@ -4332,6 +4393,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "glass",
     "css-only"
@@ -4344,7 +4406,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "1aaf988eb77002a3",
+   "hash": "a3b6686a9e1bbf86",
    "status": "published"
   },
   {
@@ -4373,6 +4435,7 @@
    "category": "pricing",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -4383,7 +4446,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "c4023fd746861302",
+   "hash": "b2dc9d3296a2067f",
    "status": "published"
   },
   {
@@ -4391,6 +4454,7 @@
    "name": "Single Offer Price Card",
    "category": "pricing",
    "tags": [
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -4401,7 +4465,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "fea6dcccda083a56",
+   "hash": "3d075292596be751",
    "status": "published"
   },
   {
@@ -4447,6 +4511,7 @@
    "name": "Pricing Slider Calculator",
    "category": "pricing",
    "tags": [
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -4458,7 +4523,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "42ed814a5b1981e1",
+   "hash": "e5c119c890516361",
    "status": "published"
   },
   {
@@ -4467,6 +4532,7 @@
    "category": "pricing",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -4478,7 +4544,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "8900908703a45378",
+   "hash": "e65d81b6582a9504",
    "status": "published"
   },
   {
@@ -4488,6 +4554,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -4500,7 +4567,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "d112dafea39c6b75",
+   "hash": "64a96c98654541f1",
    "status": "published"
   },
   {
@@ -4610,6 +4677,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -4620,7 +4688,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "ff929e1beb3a1c69",
+   "hash": "e3b2508a722420de",
    "status": "published"
   },
   {
@@ -4641,7 +4709,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "324f5d0baba0d528",
+   "hash": "d58d15ef4e2b70b5",
    "status": "published"
   },
   {
@@ -4650,6 +4718,7 @@
    "category": "testimonials",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -4660,7 +4729,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "aae464858b98a1c8",
+   "hash": "fa4045f1801f0dd8",
    "status": "published"
   },
   {
@@ -4668,6 +4737,7 @@
    "name": "Testimonial Card with Stars",
    "category": "testimonials",
    "tags": [
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -4679,7 +4749,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "b2208e065c784db5",
+   "hash": "fb05da5748d5445a",
    "status": "published"
   },
   {
@@ -4708,6 +4778,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "image",
     "css-only",
@@ -4721,7 +4792,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "bd5165b2344223ed",
+   "hash": "746c6c3da2ba0d25",
    "status": "published"
   },
   {
@@ -4731,6 +4802,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -4742,7 +4814,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "687fd061f6c99b52",
+   "hash": "8892b9aca1a93af7",
    "status": "published"
   },
   {
@@ -4792,6 +4864,7 @@
    "category": "faq",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -4803,7 +4876,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "f866b977557e40b4",
+   "hash": "fe9594a78af2968b",
    "status": "published"
   },
   {
@@ -4812,6 +4885,7 @@
    "category": "faq",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -4822,7 +4896,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "0a4cd2f6b1227b66",
+   "hash": "d319940e9aa2934b",
    "status": "published"
   },
   {
@@ -4870,6 +4944,7 @@
    "category": "faq",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -4880,7 +4955,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "8b2e2fda649cb4ef",
+   "hash": "98658faef1af4b2e",
    "status": "published"
   },
   {
@@ -4910,6 +4985,7 @@
    "category": "tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -4920,7 +4996,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "c328b656594421a6",
+   "hash": "d8e7213c8734e8ab",
    "status": "published"
   },
   {
@@ -4929,6 +5005,7 @@
    "category": "tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -4939,7 +5016,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "e5f1a050672865c8",
+   "hash": "e0e91a4c988f10ce",
    "status": "published"
   },
   {
@@ -4967,6 +5044,7 @@
    "category": "tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "image"
@@ -4979,7 +5057,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "8e49fd62f18e0699",
+   "hash": "68a0908c3dce89bd",
    "status": "published"
   },
   {
@@ -5010,6 +5088,7 @@
    "category": "tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -5021,7 +5100,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "2ef8047bf42f0e81",
+   "hash": "9f3e0a9cfa191b9e",
    "status": "published"
   },
   {
@@ -5030,6 +5109,7 @@
    "category": "tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -5041,7 +5121,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "071ff2eab9d405dc",
+   "hash": "02ff2bd22e202f9a",
    "status": "published"
   },
   {
@@ -5051,6 +5131,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -5062,7 +5143,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "9a736904ed83871c",
+   "hash": "7d85c67d543d21c0",
    "status": "published"
   },
   {
@@ -5072,6 +5153,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -5082,7 +5164,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "91e81dd27e07f44f",
+   "hash": "c94a52f602633e82",
    "status": "published"
   },
   {
@@ -5110,6 +5192,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -5121,7 +5204,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "77ffa0c1f7c82652",
+   "hash": "e67c6ef46450c154",
    "status": "published"
   },
   {
@@ -5131,6 +5214,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -5141,7 +5225,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "4dd1c6496de2a3bd",
+   "hash": "92248e0248284383",
    "status": "published"
   },
   {
@@ -5150,6 +5234,7 @@
    "category": "alerts",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -5160,7 +5245,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "b55e16b5fd2148d7",
+   "hash": "b2aa9255dad9031a",
    "status": "published"
   },
   {
@@ -5209,6 +5294,7 @@
    "category": "alerts",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -5219,7 +5305,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "16de95fe47c47c27",
+   "hash": "70076948c039d981",
    "status": "published"
   },
   {
@@ -5276,7 +5362,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "2167254cd7326bff",
+   "hash": "8994c9131d6dd0ec",
    "status": "published"
   },
   {
@@ -6124,6 +6210,7 @@
    "category": "pagination",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -6134,7 +6221,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "166e1f289d30bd9c",
+   "hash": "499dee8d5cfe01e3",
    "status": "published"
   },
   {
@@ -6163,6 +6250,7 @@
    "category": "search",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -6174,7 +6262,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "62023a81bb30e4f5",
+   "hash": "104d136330937527",
    "status": "published"
   },
   {
@@ -6204,6 +6292,7 @@
    "category": "search",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -6214,7 +6303,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "aca46d7d1b4111cd",
+   "hash": "080b222d64decc8e",
    "status": "published"
   },
   {
@@ -6511,6 +6600,7 @@
    "category": "loading",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "full-width"
@@ -6523,7 +6613,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "3b106f3f1cc3d510",
+   "hash": "668217ffeaed0fe6",
    "status": "published"
   },
   {
@@ -6597,6 +6687,7 @@
    "category": "scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -6609,7 +6700,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "6a97325f6fa23548",
+   "hash": "490f429b6eb232d9",
    "status": "published"
   },
   {
@@ -6734,7 +6825,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "a180e9d2d507b2b9",
+   "hash": "0ab55c9394558eaa",
    "status": "published"
   },
   {
@@ -6744,6 +6835,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -6755,7 +6847,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "2a33ed1cef316ac1",
+   "hash": "9d62a94403c7a724",
    "status": "published"
   },
   {
@@ -6764,6 +6856,7 @@
    "category": "navigation",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -6774,7 +6867,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "8d518056c1608eaa",
+   "hash": "84a6bf97f3443a71",
    "status": "published"
   },
   {
@@ -6784,6 +6877,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "glass",
     "css-only"
@@ -6796,7 +6890,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "e012545c8f84b7c7",
+   "hash": "af4ac8461480b98d",
    "status": "published"
   },
   {
@@ -6867,6 +6961,7 @@
    "name": "Scramble Text Reveal",
    "category": "text",
    "tags": [
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -6877,7 +6972,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "5ca890d1e7e4e319",
+   "hash": "61aff682ead94778",
    "status": "published"
   },
   {
@@ -6887,6 +6982,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -6897,7 +6993,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "0af64a2e5b20772b",
+   "hash": "524925d0084600c6",
    "status": "published"
   },
   {
@@ -6907,6 +7003,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "image",
     "css-only"
@@ -6919,7 +7016,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "7cc94810e42f3e34",
+   "hash": "0d48d79dbbde09df",
    "status": "published"
   },
   {
@@ -6929,6 +7026,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -6940,7 +7038,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "609d74cfc21adfcb",
+   "hash": "9f67e7e17c8d2c00",
    "status": "published"
   },
   {
@@ -6950,6 +7048,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -6960,7 +7059,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "9231cc026ac09c27",
+   "hash": "57592bf5a54d2cbb",
    "status": "published"
   },
   {
@@ -6993,6 +7092,7 @@
    "category": "modals",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "frameworks": [
@@ -7003,7 +7103,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "3e7dfe4b07793d36",
+   "hash": "7615295260c3b6d2",
    "status": "published"
   },
   {
@@ -45307,6 +45407,13 @@
    "hash": "8878f01cbc04b8dc"
   },
   {
+   "id": "product:studio",
+   "kind": "product",
+   "title": "Codely Studio",
+   "href": "#create/studio",
+   "hash": "b7f8976b0506cac7"
+  },
+  {
    "id": "prompt:ui-component-from-brief",
    "kind": "prompt",
    "title": "Build one UI component from a short brief",
@@ -45601,6 +45708,496 @@
    "hash": "450ab3fb31d9e89d"
   },
   {
+   "id": "studio:overview",
+   "kind": "studio",
+   "title": "Codely Studio",
+   "href": "#create",
+   "hash": "8c738054e69b876d"
+  },
+  {
+   "id": "studio:gradient-maker",
+   "kind": "studio",
+   "title": "Gradient Maker",
+   "href": "#create/gradient",
+   "hash": "4180c21009ce621f"
+  },
+  {
+   "id": "studio:background-maker",
+   "kind": "studio",
+   "title": "Background Maker",
+   "href": "#create/background",
+   "hash": "352dd48ffdee6adf"
+  },
+  {
+   "id": "studio:generators:minimal",
+   "kind": "studio",
+   "title": "Minimal & professional background generators",
+   "href": "#create/background?tab=add",
+   "hash": "f51eac17aae38429"
+  },
+  {
+   "id": "studio:generators:modern",
+   "kind": "studio",
+   "title": "Modern & creative background generators",
+   "href": "#create/background?tab=add",
+   "hash": "bb9b1076c84024be"
+  },
+  {
+   "id": "studio:generators:tech",
+   "kind": "studio",
+   "title": "Futuristic & techy background generators",
+   "href": "#create/background?tab=add",
+   "hash": "bd1eb4019fafcd27"
+  },
+  {
+   "id": "studio:generators:atmos",
+   "kind": "studio",
+   "title": "Atmospheric & cinematic background generators",
+   "href": "#create/background?tab=add",
+   "hash": "03ac3f5fb1d96e10"
+  },
+  {
+   "id": "studio:generators:retro",
+   "kind": "studio",
+   "title": "Retro & experimental background generators",
+   "href": "#create/background?tab=add",
+   "hash": "de493dc953596193"
+  },
+  {
+   "id": "studio:generators:interactive",
+   "kind": "studio",
+   "title": "Interactive & animated background generators",
+   "href": "#create/background?tab=add",
+   "hash": "13bb247135b990ca"
+  },
+  {
+   "id": "studio:gradient-presets:codely-signature",
+   "kind": "studio",
+   "title": "Codely Signature gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "c881820afad5fa70"
+  },
+  {
+   "id": "studio:gradient-presets:sunset",
+   "kind": "studio",
+   "title": "Sunset gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "6c1b85b1249df516"
+  },
+  {
+   "id": "studio:gradient-presets:ocean",
+   "kind": "studio",
+   "title": "Ocean gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "1065203e3f0a2ec8"
+  },
+  {
+   "id": "studio:gradient-presets:aurora",
+   "kind": "studio",
+   "title": "Aurora gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "52b3060d53ad46b4"
+  },
+  {
+   "id": "studio:gradient-presets:cosmic",
+   "kind": "studio",
+   "title": "Cosmic gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "37488e432d0e7e2d"
+  },
+  {
+   "id": "studio:gradient-presets:pastel",
+   "kind": "studio",
+   "title": "Pastel gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "cb72af5adc41a134"
+  },
+  {
+   "id": "studio:gradient-presets:neon",
+   "kind": "studio",
+   "title": "Neon gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "67d82434b1f598fe"
+  },
+  {
+   "id": "studio:gradient-presets:cyberpunk",
+   "kind": "studio",
+   "title": "Cyberpunk gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "f0700e0cdb20b55f"
+  },
+  {
+   "id": "studio:gradient-presets:nature",
+   "kind": "studio",
+   "title": "Nature gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "0770d9d18e9ed8b6"
+  },
+  {
+   "id": "studio:gradient-presets:tropical",
+   "kind": "studio",
+   "title": "Tropical gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "ab3b15204269de6f"
+  },
+  {
+   "id": "studio:gradient-presets:luxury",
+   "kind": "studio",
+   "title": "Luxury gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "790ae578b520c8bd"
+  },
+  {
+   "id": "studio:gradient-presets:metallic",
+   "kind": "studio",
+   "title": "Metallic gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "f0c565186186beeb"
+  },
+  {
+   "id": "studio:gradient-presets:holographic",
+   "kind": "studio",
+   "title": "Holographic gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "82a28d33ea0dc0ce"
+  },
+  {
+   "id": "studio:gradient-presets:monochrome",
+   "kind": "studio",
+   "title": "Monochrome gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "50046b4789d585f7"
+  },
+  {
+   "id": "studio:gradient-presets:minimalist",
+   "kind": "studio",
+   "title": "Minimalist gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "29c2c968b7c72472"
+  },
+  {
+   "id": "studio:gradient-presets:dark-mode",
+   "kind": "studio",
+   "title": "Dark Mode gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "4e358ba8c1cee5fd"
+  },
+  {
+   "id": "studio:gradient-presets:light-mode",
+   "kind": "studio",
+   "title": "Light Mode gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "55d5f3740c993ef6"
+  },
+  {
+   "id": "studio:gradient-presets:modern-saas",
+   "kind": "studio",
+   "title": "Modern SaaS gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "b413be5971e20cc7"
+  },
+  {
+   "id": "studio:gradient-presets:retro",
+   "kind": "studio",
+   "title": "Retro gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "0a113f7b138df0f1"
+  },
+  {
+   "id": "studio:gradient-presets:vaporwave",
+   "kind": "studio",
+   "title": "Vaporwave gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "f04b6709fc07a247"
+  },
+  {
+   "id": "studio:gradient-presets:candy",
+   "kind": "studio",
+   "title": "Candy gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "b9135f95cab21f14"
+  },
+  {
+   "id": "studio:gradient-presets:iridescent",
+   "kind": "studio",
+   "title": "Iridescent gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "f763c501149243a2"
+  },
+  {
+   "id": "studio:gradient-presets:cinematic",
+   "kind": "studio",
+   "title": "Cinematic gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "721b2ed93bb4bada"
+  },
+  {
+   "id": "studio:gradient-presets:editorial",
+   "kind": "studio",
+   "title": "Editorial gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "ab08878c218f6286"
+  },
+  {
+   "id": "studio:gradient-presets:experimental",
+   "kind": "studio",
+   "title": "Experimental gradient presets",
+   "href": "#create/gradient?tab=presets",
+   "hash": "724fa46904c79680"
+  },
+  {
+   "id": "studio:background-presets:codely-signature",
+   "kind": "studio",
+   "title": "Codely Signature background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "aefa7462cfea8bc4"
+  },
+  {
+   "id": "studio:background-presets:minimal-essentials",
+   "kind": "studio",
+   "title": "Minimal Essentials background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "4ba7bf33e9698e91"
+  },
+  {
+   "id": "studio:background-presets:developer-backgrounds",
+   "kind": "studio",
+   "title": "Developer Backgrounds background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "dd233b88b3ef729d"
+  },
+  {
+   "id": "studio:background-presets:premium-saas",
+   "kind": "studio",
+   "title": "Premium SaaS background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "9dcfe838d4b60343"
+  },
+  {
+   "id": "studio:background-presets:cyberpunk-collection",
+   "kind": "studio",
+   "title": "Cyberpunk Collection background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "375fc7a8bd15cd12"
+  },
+  {
+   "id": "studio:background-presets:aurora-dreams",
+   "kind": "studio",
+   "title": "Aurora Dreams background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "ce91767fb441725c"
+  },
+  {
+   "id": "studio:background-presets:creative-portfolio",
+   "kind": "studio",
+   "title": "Creative Portfolio background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "3ba9fc59036c74b6"
+  },
+  {
+   "id": "studio:background-presets:retro-internet",
+   "kind": "studio",
+   "title": "Retro Internet background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "6b792658842dcafb"
+  },
+  {
+   "id": "studio:background-presets:digital-atmospheres",
+   "kind": "studio",
+   "title": "Digital Atmospheres background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "a250d8f5e8275d9f"
+  },
+  {
+   "id": "studio:background-presets:soft-pastels",
+   "kind": "studio",
+   "title": "Soft Pastels background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "7af0646170c6cba6"
+  },
+  {
+   "id": "studio:background-presets:monochrome",
+   "kind": "studio",
+   "title": "Monochrome background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "55d68faf6d5f2a26"
+  },
+  {
+   "id": "studio:background-presets:experimental-motion",
+   "kind": "studio",
+   "title": "Experimental Motion background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "16620dfab89f0e90"
+  },
+  {
+   "id": "studio:background-presets:futuristic-ai",
+   "kind": "studio",
+   "title": "Futuristic AI background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "841da445501dcb86"
+  },
+  {
+   "id": "studio:background-presets:luxury-editorial",
+   "kind": "studio",
+   "title": "Luxury Editorial background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "a28cc2ca1e52d64c"
+  },
+  {
+   "id": "studio:background-presets:interactive-experiences",
+   "kind": "studio",
+   "title": "Interactive Experiences background presets",
+   "href": "#create/background?tab=presets",
+   "hash": "32be44828c33d036"
+  },
+  {
+   "id": "studio:motion-studio",
+   "kind": "studio",
+   "title": "Motion Studio",
+   "href": "#create/motion",
+   "hash": "c821b2c28d2f32e9"
+  },
+  {
+   "id": "studio:motion-director",
+   "kind": "studio",
+   "title": "Motion Director",
+   "href": "#create/director",
+   "hash": "0350b7b83dcf4b94"
+  },
+  {
+   "id": "studio:motion-presets:entrance",
+   "kind": "studio",
+   "title": "Entrance motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "7bd5ab02c890a63b"
+  },
+  {
+   "id": "studio:motion-presets:exit",
+   "kind": "studio",
+   "title": "Exit motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "724ba6f7de6ad11b"
+  },
+  {
+   "id": "studio:motion-presets:hover",
+   "kind": "studio",
+   "title": "Hover motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "4dc388ed96255d4c"
+  },
+  {
+   "id": "studio:motion-presets:focus",
+   "kind": "studio",
+   "title": "Focus motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "a43c6c5d0231f897"
+  },
+  {
+   "id": "studio:motion-presets:button",
+   "kind": "studio",
+   "title": "Button motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "d337c3c00c7c1081"
+  },
+  {
+   "id": "studio:motion-presets:card",
+   "kind": "studio",
+   "title": "Card motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "81d29a37048dc2c2"
+  },
+  {
+   "id": "studio:motion-presets:type",
+   "kind": "studio",
+   "title": "Typography motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "793d7c84ca1ac774"
+  },
+  {
+   "id": "studio:motion-presets:nav",
+   "kind": "studio",
+   "title": "Navigation motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "6206a2d012d8e7b5"
+  },
+  {
+   "id": "studio:motion-presets:loading",
+   "kind": "studio",
+   "title": "Loading motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "2a3334666a52ce89"
+  },
+  {
+   "id": "studio:motion-presets:reveal",
+   "kind": "studio",
+   "title": "Reveal motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "2dfbfb4189bbece4"
+  },
+  {
+   "id": "studio:motion-presets:scroll",
+   "kind": "studio",
+   "title": "Scroll-triggered motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "b13db2071385e2a9"
+  },
+  {
+   "id": "studio:motion-presets:stagger",
+   "kind": "studio",
+   "title": "Stagger motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "cfd2beb6b9dcdc7a"
+  },
+  {
+   "id": "studio:motion-presets:parallax",
+   "kind": "studio",
+   "title": "Parallax motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "82339844c91379a1"
+  },
+  {
+   "id": "studio:motion-presets:float",
+   "kind": "studio",
+   "title": "Floating motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "d79882921d76e082"
+  },
+  {
+   "id": "studio:motion-presets:perspective",
+   "kind": "studio",
+   "title": "Perspective motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "ab6384aabaafaba8"
+  },
+  {
+   "id": "studio:motion-presets:cursor",
+   "kind": "studio",
+   "title": "Cursor motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "426f1a861b36e9cc"
+  },
+  {
+   "id": "studio:motion-presets:page",
+   "kind": "studio",
+   "title": "Page transitions motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "cde3ec9730730618"
+  },
+  {
+   "id": "studio:motion-presets:background",
+   "kind": "studio",
+   "title": "Background motion motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "bedbc61a5ef9266b"
+  },
+  {
+   "id": "studio:motion-presets:layout",
+   "kind": "studio",
+   "title": "Layout transitions motion presets",
+   "href": "#create/motion?tab=presets",
+   "hash": "e0fbff024634638c"
+  },
+  {
    "id": "page:#home",
    "kind": "page",
    "title": "Home",
@@ -45634,6 +46231,55 @@
    "title": "Animations",
    "href": "#animations",
    "hash": "7e012baedf35fa8f"
+  },
+  {
+   "id": "page:#create/studio",
+   "kind": "page",
+   "title": "Codely Studio",
+   "href": "#create/studio",
+   "hash": "1b324359e73f59e0"
+  },
+  {
+   "id": "page:#create/gradient",
+   "kind": "page",
+   "title": "Gradient Maker",
+   "href": "#create/gradient",
+   "hash": "9ec5f90f6f95b9e6"
+  },
+  {
+   "id": "page:#create/background",
+   "kind": "page",
+   "title": "Background Maker",
+   "href": "#create/background",
+   "hash": "fa564c7a45ae98be"
+  },
+  {
+   "id": "page:#create/motion",
+   "kind": "page",
+   "title": "Motion Studio",
+   "href": "#create/motion",
+   "hash": "46eb4b0bc18d77ac"
+  },
+  {
+   "id": "page:#create/director",
+   "kind": "page",
+   "title": "Motion Director",
+   "href": "#create/director",
+   "hash": "74fbcf4fd1e996e9"
+  },
+  {
+   "id": "page:#create/2050",
+   "kind": "page",
+   "title": "Codely 2050",
+   "href": "#create/2050",
+   "hash": "72dc8a4c0e95f869"
+  },
+  {
+   "id": "page:#create/saved",
+   "kind": "page",
+   "title": "My Studio designs",
+   "href": "#create/saved",
+   "hash": "62c80c602745c2ec"
   },
   {
    "id": "page:#playground",
@@ -45910,6 +46556,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -45927,7 +46574,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "cb38c86720f6b7e3"
+   "hash": "e988ad000511df3e"
   },
   {
    "key": "component:gradient-border-button",
@@ -45941,6 +46588,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -45959,7 +46607,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "2afeab1b704fadc2"
+   "hash": "548a45cf7ac60b9b"
   },
   {
    "key": "component:ripple-click-button",
@@ -46037,6 +46685,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -46054,7 +46703,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "cff832d02fe94cad"
+   "hash": "49083431fae604d0"
   },
   {
    "key": "component:3d-press-button",
@@ -46067,6 +46716,7 @@
    "href": "#component/3d-press-button",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -46084,7 +46734,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "0831c7a8b6a86e55"
+   "hash": "b1b35b09fe9bead2"
   },
   {
    "key": "component:radar-ring-button",
@@ -46226,6 +46876,7 @@
    "href": "#component/3d-tilt-image",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -46244,7 +46895,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "da6cf856c4bb4da5"
+   "hash": "ee5aa15d77fb5bf0"
   },
   {
    "key": "component:clip-reveal-on-scroll",
@@ -46384,6 +47035,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -46402,7 +47054,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "14e7fcada09a1ae2"
+   "hash": "20551970e0e8486b"
   },
   {
    "key": "component:before-after-slider",
@@ -46447,6 +47099,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -46465,7 +47118,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9490efd247eb86a0"
+   "hash": "eb803ae49e66f3b9"
   },
   {
    "key": "component:caption-slide-up-overlay",
@@ -46479,6 +47132,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "image",
     "css-only"
@@ -46498,7 +47152,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "70e09a39fa002d11"
+   "hash": "8bd89a43979fcc6d"
   },
   {
    "key": "component:ken-burns-pan",
@@ -46640,6 +47294,7 @@
    "href": "#component/rotating-words",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -46658,7 +47313,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "381b8f3b3fb57c25"
+   "hash": "4dd896e7f491bcaa"
   },
   {
    "key": "component:glitch-text",
@@ -46736,6 +47391,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -46755,7 +47411,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a61b01a692fd1936"
+   "hash": "2153bc75f61fd969"
   },
   {
    "key": "component:neon-flicker-text",
@@ -46859,6 +47515,7 @@
    "source": "recipes-1.js",
    "href": "#component/number-count-up",
    "tags": [
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -46877,7 +47534,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4c3527813c484d32"
+   "hash": "cbd5a60e1bda9c52"
   },
   {
    "key": "component:shimmer-text",
@@ -46988,6 +47645,7 @@
    "href": "#component/slide-in-from-sides",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -47009,7 +47667,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3043e2a5eb406ca2"
+   "hash": "1c6f140214e12804"
   },
   {
    "key": "component:staggered-list-reveal",
@@ -47022,6 +47680,7 @@
    "href": "#component/staggered-list-reveal",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -47043,7 +47702,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "0133dacdcedfef37"
+   "hash": "20658c9f8a4ad3df"
   },
   {
    "key": "component:reading-progress-bar",
@@ -47089,6 +47748,7 @@
    "href": "#component/zoom-in-on-scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -47110,7 +47770,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "7718baad0a15d590"
+   "hash": "7a97155e2a91dda2"
   },
   {
    "key": "component:back-to-top-button",
@@ -47123,6 +47783,7 @@
    "href": "#component/back-to-top-button",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -47144,7 +47805,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "7b843552f9a2a86f"
+   "hash": "dd2b01710747b33c"
   },
   {
    "key": "component:parallax-layer",
@@ -47191,6 +47852,7 @@
    "href": "#component/hide-on-scroll-header",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "glass",
@@ -47213,7 +47875,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d1b8aa36ab525d5f"
+   "hash": "76679095a2aa7d49"
   },
   {
    "key": "component:count-up-when-visible",
@@ -47225,6 +47887,7 @@
    "source": "recipes-1.js",
    "href": "#component/count-up-when-visible",
    "tags": [
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -47246,7 +47909,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "c234b6a69603dcf2"
+   "hash": "0d7d8b603259eba2"
   },
   {
    "key": "component:wave-bottom-section",
@@ -47387,6 +48050,7 @@
    "href": "#component/faq-accordion",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -47406,7 +48070,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "cd3ea7923326f615"
+   "hash": "79725702a06bb5a9"
   },
   {
    "key": "component:logo-marquee-strip",
@@ -47551,6 +48215,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -47567,7 +48232,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "801da0f377072fd7"
+   "hash": "1eede528fb7e4fe7"
   },
   {
    "key": "component:highlighted-pricing-card",
@@ -47667,6 +48332,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -47684,7 +48350,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "fbfae2651ee62355"
+   "hash": "7c1584814e0c3798"
   },
   {
    "key": "component:spotlight-hover-card",
@@ -47698,6 +48364,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -47716,7 +48383,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f2a49297af85a8e7"
+   "hash": "00b39b56bb027b57"
   },
   {
    "key": "component:animated-border-card",
@@ -47880,6 +48547,7 @@
    "href": "#component/floating-label-input",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -47898,7 +48566,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "80dc572e540155bb"
+   "hash": "62c64de0a1cf24f9"
   },
   {
    "key": "component:glow-focus-input",
@@ -47911,6 +48579,7 @@
    "href": "#component/glow-focus-input",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -47928,7 +48597,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "718760b41b7e2d28"
+   "hash": "23bbd91393de6c1a"
   },
   {
    "key": "component:custom-checkbox",
@@ -47941,6 +48610,7 @@
    "href": "#component/custom-checkbox",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -47959,7 +48629,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "5d1f8dbae051798d"
+   "hash": "44cee12c1ebc927f"
   },
   {
    "key": "component:toggle-switch",
@@ -47972,6 +48642,7 @@
    "href": "#component/toggle-switch",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -47990,7 +48661,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "97f77398a46380be"
+   "hash": "7a6308cd9f92bf96"
   },
   {
    "key": "component:pill-radio-selector",
@@ -48003,6 +48674,7 @@
    "href": "#component/pill-radio-selector",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -48021,7 +48693,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f00f1c3bc1f904e7"
+   "hash": "d047d09bb5328d79"
   },
   {
    "key": "component:submit-with-success-state",
@@ -48034,6 +48706,7 @@
    "href": "#component/submit-with-success-state",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -48052,7 +48725,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "79d5885dab294f63"
+   "hash": "756adac5995f69b9"
   },
   {
    "key": "component:inline-opt-in-row",
@@ -48423,6 +49096,7 @@
    "source": "recipes-2.js",
    "href": "#component/starfield-particles",
    "tags": [
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -48443,7 +49117,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3a71261051a10f59"
+   "hash": "3b91ad53e27a750d"
   },
   {
    "key": "component:diagonal-stripes",
@@ -48525,6 +49199,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -48543,7 +49218,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1cd3e066412acb73"
+   "hash": "af56b0b7af004a95"
   },
   {
    "key": "component:center-out-underline",
@@ -48557,6 +49232,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -48575,7 +49251,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9f527aeed35143c5"
+   "hash": "e3c85570e5c99024"
   },
   {
    "key": "component:border-draw",
@@ -48589,6 +49265,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -48607,7 +49284,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ae50f4e5dd8d1e04"
+   "hash": "287c999886d4046e"
   },
   {
    "key": "component:icon-spin",
@@ -48621,6 +49298,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -48639,7 +49317,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ec5dff9fdedd0f7f"
+   "hash": "fdf8cb9eca91096d"
   },
   {
    "key": "component:fill-from-bottom",
@@ -48653,6 +49331,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -48672,7 +49351,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1fb665709f758412"
+   "hash": "65035993771af1d0"
   },
   {
    "key": "component:text-swap-slide",
@@ -48686,6 +49365,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -48704,7 +49384,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "c63723dd5e108694"
+   "hash": "fb913cf328d9c12c"
   },
   {
    "key": "component:focus-dim-siblings",
@@ -48718,6 +49398,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -48736,7 +49417,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e4dbaf2160b1b61a"
+   "hash": "577622c62900df8e"
   },
   {
    "key": "component:hover-tooltip",
@@ -48750,6 +49431,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -48768,7 +49450,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "426f020d849e20ff"
+   "hash": "786171232cf2ec0b"
   },
   {
    "key": "component:image-tint-overlay",
@@ -48782,6 +49464,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -48801,7 +49484,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "16b83666b5bf3ff8"
+   "hash": "ee4999b63b1dde98"
   },
   {
    "key": "component:sticky-blur-navbar",
@@ -48846,6 +49529,7 @@
    "href": "#component/mobile-hamburger-menu",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -48865,7 +49549,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4ce4f3296ffa0c27"
+   "hash": "c35cef085c8ebfd4"
   },
   {
    "key": "component:sliding-underline-nav",
@@ -48879,6 +49563,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -48896,7 +49581,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "25402b4f086b52f9"
+   "hash": "1181749c10e92488"
   },
   {
    "key": "component:pill-navigation",
@@ -48910,6 +49595,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -48927,7 +49613,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "57d680895542575c"
+   "hash": "3be4c4ef373cd6f7"
   },
   {
    "key": "component:dismissible-announcement-bar",
@@ -49033,6 +49719,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -49052,7 +49739,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "93ce9dbf88aa439d"
+   "hash": "01c675ab83cbfeca"
   },
   {
    "key": "component:content-tabs",
@@ -49259,6 +49946,7 @@
    "href": "#component/mobile-bottom-sheet",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -49278,7 +49966,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "990592e8fad3b170"
+   "hash": "e8d940ec3a7d731a"
   },
   {
    "key": "component:image-lightbox",
@@ -49357,6 +50045,7 @@
    "source": "recipes-2.js",
    "href": "#component/boxed-countdown-to-date",
    "tags": [
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -49374,7 +50063,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "35d6a27a74f66f65"
+   "hash": "a9b58726b826ef80"
   },
   {
    "key": "component:evergreen-visitor-countdown",
@@ -49386,6 +50075,7 @@
    "source": "recipes-2.js",
    "href": "#component/evergreen-visitor-countdown",
    "tags": [
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -49403,7 +50093,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "45e9ab8a2671b6a7"
+   "hash": "6c369eb249de591d"
   },
   {
    "key": "component:inline-offer-ends-in",
@@ -49415,6 +50105,7 @@
    "source": "recipes-2.js",
    "href": "#component/inline-offer-ends-in",
    "tags": [
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -49432,7 +50123,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3655a9b72918e8b1"
+   "hash": "2ebb87c56a82f1b5"
   },
   {
    "key": "component:circular-ring-countdown",
@@ -49445,6 +50136,7 @@
    "href": "#component/circular-ring-countdown",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "svg"
    ],
@@ -49463,7 +50155,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b3bdb4d5fccfca70"
+   "hash": "e10a8dad0e41c36d"
   },
   {
    "key": "component:flip-style-digits",
@@ -49508,6 +50200,7 @@
    "source": "recipes-2.js",
    "href": "#component/sticky-countdown-bar",
    "tags": [
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -49527,7 +50220,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ab17143830f5e9f3"
+   "hash": "f2f16d0ff2075c22"
   },
   {
    "key": "component:daily-midnight-countdown",
@@ -49539,6 +50232,7 @@
    "source": "recipes-2.js",
    "href": "#component/daily-midnight-countdown",
    "tags": [
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -49556,7 +50250,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9542495c7b845db3"
+   "hash": "6d4c4b185cf6765b"
   },
   {
    "key": "component:countdown-with-expiry-action",
@@ -49568,6 +50262,7 @@
    "source": "recipes-2.js",
    "href": "#component/countdown-with-expiry-action",
    "tags": [
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -49585,7 +50280,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "24f4ad477bc87d3b"
+   "hash": "82a4e15cf37dd36c"
   },
   {
    "key": "component:animated-progress-bar",
@@ -51212,6 +51907,7 @@
    "href": "#component/blur-reveal-text",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll"
    ],
@@ -51231,7 +51927,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "cb3c650c2c185657"
+   "hash": "aa01264e7564659c"
   },
   {
    "key": "component:fade-up-headline",
@@ -51244,6 +51940,7 @@
    "href": "#component/fade-up-headline",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll"
    ],
@@ -51263,7 +51960,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "7398aabd0d710518"
+   "hash": "2c625199e3aadc35"
   },
   {
    "key": "component:word-accent-pill",
@@ -51308,6 +52005,7 @@
    "href": "#component/diagonal-image-reveal",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "image"
@@ -51327,7 +52025,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4028f2c4aa2814c0"
+   "hash": "6fb3908617f12130"
   },
   {
    "key": "component:slide-up-on-scroll",
@@ -51340,6 +52038,7 @@
    "href": "#component/slide-up-on-scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll"
    ],
@@ -51359,7 +52058,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ad3ae71e83b011fc"
+   "hash": "38132dd4b7fc9dc2"
   },
   {
    "key": "component:slide-right-on-scroll",
@@ -51372,6 +52071,7 @@
    "href": "#component/slide-right-on-scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll"
    ],
@@ -51391,7 +52091,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "eeb5afde65ff8a03"
+   "hash": "7d46a8472150cea0"
   },
   {
    "key": "component:multi-direction-scroll-reveal",
@@ -51404,6 +52104,7 @@
    "href": "#component/multi-direction-scroll-reveal",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -51425,7 +52126,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b13359698add6968"
+   "hash": "25c9ee690072f2f8"
   },
   {
    "key": "component:glass-hero",
@@ -51574,6 +52275,7 @@
    "href": "#component/parallax-layers-hero",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "full-width"
@@ -51594,7 +52296,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "85876c70906e2653"
+   "hash": "d7f49b36a9c8c9b8"
   },
   {
    "key": "component:typewriter-hero",
@@ -51769,6 +52471,7 @@
    "source": "recipes-5.js",
    "href": "#component/frosted-glass-plan-card",
    "tags": [
+    "responsive-tuned",
     "gradient",
     "glass",
     "css-only"
@@ -51788,7 +52491,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "00ab94bdc960eaf4"
+   "hash": "8743c2c545b68d81"
   },
   {
    "key": "component:glass-navbar",
@@ -51835,6 +52538,7 @@
    "href": "#component/neumorphic-button",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -51852,7 +52556,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d267c131734c3dfe"
+   "hash": "cf9d5496f5b1b249"
   },
   {
    "key": "component:neumorphic-card",
@@ -51894,6 +52598,7 @@
    "href": "#component/neumorphic-toggle",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -51912,7 +52617,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3b69ac67012a08ed"
+   "hash": "94b84376fe10326e"
   },
   {
    "key": "component:glass-login-panel",
@@ -51924,6 +52629,7 @@
    "source": "recipes-5.js",
    "href": "#component/glass-login-panel",
    "tags": [
+    "responsive-tuned",
     "gradient",
     "glass",
     "form",
@@ -51944,7 +52650,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e6228cd0a98ae745"
+   "hash": "a7b186aa649d0a21"
   },
   {
    "key": "component:frosted-stat-tiles",
@@ -51989,6 +52695,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "glass",
     "css-only"
@@ -52008,7 +52715,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "aa2b825a4c6209a1"
+   "hash": "5209a55b1b03b631"
   },
   {
    "key": "component:three-tier-pricing-table",
@@ -52053,6 +52760,7 @@
    "href": "#component/monthly-yearly-pricing-toggle",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -52071,7 +52779,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "c1ea6ef5977ad725"
+   "hash": "f65b1355da84e545"
   },
   {
    "key": "component:single-offer-price-card",
@@ -52083,6 +52791,7 @@
    "source": "recipes-5.js",
    "href": "#component/single-offer-price-card",
    "tags": [
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -52101,7 +52810,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4376d2af6a47db08"
+   "hash": "380db4bec3b51c75"
   },
   {
    "key": "component:pricing-comparison-table",
@@ -52175,6 +52884,7 @@
    "source": "recipes-5.js",
    "href": "#component/pricing-slider-calculator",
    "tags": [
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -52194,7 +52904,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d87871fe0e87f381"
+   "hash": "83fbf80696bff1d9"
   },
   {
    "key": "component:horizontal-plan-picker",
@@ -52207,6 +52917,7 @@
    "href": "#component/horizontal-plan-picker",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -52226,7 +52937,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ba9dd6e2521e8efc"
+   "hash": "c1b188e9de65fa22"
   },
   {
    "key": "component:icon-feature-grid",
@@ -52240,6 +52951,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only",
     "full-width"
    ],
@@ -52258,7 +52970,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "35197fb9d9c121fd"
+   "hash": "d84becc246bd5f5e"
   },
   {
    "key": "component:bento-grid",
@@ -52432,6 +53144,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -52450,7 +53163,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e54efe82a492aeec"
+   "hash": "26592a8c7993b9be"
   },
   {
    "key": "component:feature-tabs-with-preview",
@@ -52483,7 +53196,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b84545bcf69e26e9"
+   "hash": "8568d43265b1845e"
   },
   {
    "key": "component:fading-quote-carousel",
@@ -52496,6 +53209,7 @@
    "href": "#component/fading-quote-carousel",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -52514,7 +53228,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d8acd7f1d7ae984b"
+   "hash": "7f174fbc176d01b5"
   },
   {
    "key": "component:testimonial-card-with-stars",
@@ -52526,6 +53240,7 @@
    "source": "recipes-6.js",
    "href": "#component/testimonial-card-with-stars",
    "tags": [
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -52545,7 +53260,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b67b2d2be1aeceef"
+   "hash": "e6661b7c931dcff3"
   },
   {
    "key": "component:masonry-wall-of-love",
@@ -52590,6 +53305,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "image",
     "css-only",
@@ -52611,7 +53327,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "86f20fa82037a869"
+   "hash": "fc84b87ad4f06346"
   },
   {
    "key": "component:video-testimonial-card",
@@ -52625,6 +53341,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -52644,7 +53361,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "8217314960efa306"
+   "hash": "43307c97090f36f1"
   },
   {
    "key": "component:infinite-testimonial-marquee",
@@ -52723,6 +53440,7 @@
    "href": "#component/plus-icon-faq",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -52740,7 +53458,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "07f7794ea14ebd76"
+   "hash": "4fb86f15796324bc"
   },
   {
    "key": "component:single-open-accordion",
@@ -52753,6 +53471,7 @@
    "href": "#component/single-open-accordion",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -52771,7 +53490,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ed7de80dc624d65a"
+   "hash": "023e3e376400ee82"
   },
   {
    "key": "component:two-column-faq-section",
@@ -52847,6 +53566,7 @@
    "href": "#component/numbered-accordion",
    "tags": [
     "transition",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -52865,7 +53585,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "37bca6ef9b68290e"
+   "hash": "fa7c4a8d28424bdb"
   },
   {
    "key": "component:glass-faq-cards",
@@ -52911,6 +53631,7 @@
    "href": "#component/underline-tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -52928,7 +53649,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "77519c0129bc12c9"
+   "hash": "83cfc27f73d6f032"
   },
   {
    "key": "component:pill-segmented-tabs",
@@ -52941,6 +53662,7 @@
    "href": "#component/pill-segmented-tabs",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -52958,7 +53680,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f8471749384e947f"
+   "hash": "f627b2f24a1dafb8"
   },
   {
    "key": "component:vertical-tabs",
@@ -53001,6 +53723,7 @@
    "href": "#component/image-carousel",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "image"
@@ -53020,7 +53743,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b935f11a698bfc64"
+   "hash": "edeb1fbb138fdc9c"
   },
   {
    "key": "component:card-carousel-multi-item",
@@ -53067,6 +53790,7 @@
    "href": "#component/fade-slideshow",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "image"
    ],
@@ -53085,7 +53809,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9ea8bb4cfb79dac6"
+   "hash": "5044d6ab01a60a8b"
   },
   {
    "key": "component:3d-coverflow-carousel",
@@ -53098,6 +53822,7 @@
    "href": "#component/3d-coverflow-carousel",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -53116,7 +53841,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d816c1dd7a400e06"
+   "hash": "b233dd8df3f97ace"
   },
   {
    "key": "component:css-tooltip",
@@ -53130,6 +53855,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -53146,7 +53872,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "93c137963b5d9499"
+   "hash": "5f6fbacac5ad6e3a"
   },
   {
    "key": "component:four-direction-tooltips",
@@ -53160,6 +53886,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -53177,7 +53904,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ab096940f74b7315"
+   "hash": "29494c2d2fbd54c4"
   },
   {
    "key": "component:info-icon-popover",
@@ -53220,6 +53947,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "image",
     "css-only"
    ],
@@ -53238,7 +53966,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "add7aad2249946ef"
+   "hash": "80f0c70c53c050cf"
   },
   {
    "key": "component:animated-bounce-tooltip",
@@ -53252,6 +53980,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -53269,7 +53998,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "cd1d9b7ae3ecf6f6"
+   "hash": "62cc6a5130c4364c"
   },
   {
    "key": "component:alert-banners-set",
@@ -53282,6 +54011,7 @@
    "href": "#component/alert-banners-set",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -53299,7 +54029,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d6034e6a9c94e3f2"
+   "hash": "fb2e915761aacb59"
   },
   {
    "key": "component:toast-notification-stack",
@@ -53376,6 +54106,7 @@
    "href": "#component/recent-sale-popup",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -53393,7 +54124,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d11b0fb091f53a08"
+   "hash": "4a5cf2829f937ed3"
   },
   {
    "key": "component:floating-cookie-bar",
@@ -54813,6 +55544,7 @@
    "href": "#component/dots-pagination",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -54830,7 +55562,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d874ba46a0253f63"
+   "hash": "dc8c07af9c51d64c"
   },
   {
    "key": "component:load-more-button",
@@ -54875,6 +55607,7 @@
    "href": "#component/expanding-search-bar",
    "tags": [
     "transition",
+    "responsive-tuned",
     "form",
     "css-only"
    ],
@@ -54893,7 +55626,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d980a3e9aa671447"
+   "hash": "1cc5096d2ec4291e"
   },
   {
    "key": "component:command-palette",
@@ -54939,6 +55672,7 @@
    "href": "#component/live-filter-grid",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -54956,7 +55690,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9dee92d7872c3291"
+   "hash": "c4cddff2a25ac06f"
   },
   {
    "key": "component:search-with-suggestions",
@@ -55425,6 +56159,7 @@
    "href": "#component/page-load-progress-bar",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "full-width"
@@ -55446,7 +56181,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "c0ebd097b6e20177"
+   "hash": "9425ba33de228963"
   },
   {
    "key": "component:infinite-logo-marquee",
@@ -55563,6 +56298,7 @@
    "href": "#component/staggered-reveal-on-scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -55584,7 +56320,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "c0b53775c66feca0"
+   "hash": "c47f900140c48b43"
   },
   {
    "key": "component:horizontal-scroll-section",
@@ -55786,7 +56522,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "72cda951fc95ff18"
+   "hash": "4be2589f4405cb4d"
   },
   {
    "key": "component:collapsible-sidebar-layout",
@@ -55800,6 +56536,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "full-width"
    ],
@@ -55819,7 +56556,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "109137fb9d5c6042"
+   "hash": "d014eb71f0db8b83"
   },
   {
    "key": "component:bottom-mobile-tab-bar",
@@ -55832,6 +56569,7 @@
    "href": "#component/bottom-mobile-tab-bar",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -55849,7 +56587,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "056474a70b536de8"
+   "hash": "0ce9eaa99cb8c924"
   },
   {
    "key": "component:glass-button",
@@ -55863,6 +56601,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "glass",
     "css-only"
@@ -55882,7 +56621,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "7491a2de99b625d6"
+   "hash": "0135eee72d787c83"
   },
   {
    "key": "component:animated-gradient-border-button",
@@ -55993,6 +56732,7 @@
    "source": "recipes-8.js",
    "href": "#component/scramble-text-reveal",
    "tags": [
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -56011,7 +56751,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "ced7c1d0f5d414d8"
+   "hash": "2c205f4d5992ca68"
   },
   {
    "key": "component:outline-fill-on-hover-text",
@@ -56025,6 +56765,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -56043,7 +56784,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a16be86c897c8a49"
+   "hash": "6eeb72924af22af9"
   },
   {
    "key": "component:image-zoom-with-caption-slide",
@@ -56057,6 +56798,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "image",
     "css-only"
@@ -56077,7 +56819,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1c9fd8d66034cdc2"
+   "hash": "ceccdaf0da00cc1a"
   },
   {
    "key": "component:border-draw-on-hover",
@@ -56091,6 +56833,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "gradient",
     "css-only"
    ],
@@ -56110,7 +56853,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f31eda475ac6c3e2"
+   "hash": "6c3ef182e0ab7f6b"
   },
   {
    "key": "component:flip-card-3d",
@@ -56124,6 +56867,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -56141,7 +56885,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d067373b17d78a23"
+   "hash": "2c705d2b2e78cb04"
   },
   {
    "key": "component:glow-border-product-card",
@@ -56190,6 +56934,7 @@
    "href": "#component/slide-in-side-drawer",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive"
    ],
    "platforms": [
@@ -56207,7 +56952,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "5171200c497a8f39"
+   "hash": "aeb706969cfca52b"
   },
   {
    "key": "component:exit-intent-discount-popup",
@@ -116893,6 +117638,1426 @@
    "hash": "16d38c9a5f0755ba"
   },
   {
+   "key": "product:studio",
+   "id": "studio",
+   "type": "product",
+   "name": "Codely Studio",
+   "summary": "Design gradients and backgrounds visually and export production-ready code or images, without an AI API. Status: functional.",
+   "status": "documented",
+   "source": "data/product-registry.json",
+   "href": "#create/studio",
+   "tags": [
+    "product"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "f66ef3248561db3a"
+  },
+  {
+   "key": "documentation:overview",
+   "id": "overview",
+   "type": "documentation",
+   "name": "Codely Studio",
+   "summary": "Visual tools to design gradients, backgrounds and motion, then export clean code or images. Runs in the browser without an AI API; saved designs stay in the browser (not official components).",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "6082009646ce31b9"
+  },
+  {
+   "key": "documentation:gradient-maker",
+   "id": "gradient-maker",
+   "type": "documentation",
+   "name": "Gradient Maker",
+   "summary": "Linear, radial, conic and mesh gradients (plus repeating) with a draggable stop editor, angle wheel, advanced colour picker (HEX, RGB, HSL, HSV, OKLCH, OKLAB, alpha, eyedropper), motion, image-to-gradient and 217 presets.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "e629947c2a528106"
+  },
+  {
+   "key": "documentation:background-maker",
+   "id": "background-maker",
+   "type": "documentation",
+   "name": "Background Maker",
+   "summary": "83 generators combined in up to 10 layers (max 3 canvas layers) with opacity, blend modes, locks, randomizer with seeds, content overlays and a contrast checker.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "1e6826dd4f0f9c0b"
+  },
+  {
+   "key": "documentation:generators-minimal",
+   "id": "generators-minimal",
+   "type": "documentation",
+   "name": "Minimal & professional background generators",
+   "summary": "16 Background Maker generators: Solid colour, Subtle gradient, Gradient layer, Minimal dots, Fine grid, Blueprint grid, Diagonal lines, Horizontal stripes, Vertical stripes, Paper texture, Soft grain, Crosshatch, Minimal triangles, Plus marks, Zigzag chevron, Image overlay.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=add",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "a12693f4a3bdd796"
+  },
+  {
+   "key": "documentation:generators-modern",
+   "id": "generators-modern",
+   "type": "documentation",
+   "name": "Modern & creative background generators",
+   "summary": "13 Background Maker generators: Mesh gradient, Aurora, Abstract waves, Floating blobs, Blurred colour orbs, Liquid gradient, Organic shapes, Layered gradient shapes, Geometric composition, Topographic lines, Isometric cubes, Flowing lines, Bento glow grid.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=add",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "d37e08ffffdb6cb8"
+  },
+  {
+   "key": "documentation:generators-tech",
+   "id": "generators-tech",
+   "type": "documentation",
+   "name": "Futuristic & techy background generators",
+   "summary": "15 Background Maker generators: Digital rain, Matrix-inspired rain, Cyberpunk grid, Circuit board, Holographic surface, Neon waves, Digital particles, Particle network, Futuristic HUD, Terminal, Animated binary, Digital noise, Laser grid, Glitch bands, Code confetti.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=add",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "056ac66c2d4d3d1b"
+  },
+  {
+   "key": "documentation:generators-atmos",
+   "id": "generators-atmos",
+   "type": "documentation",
+   "name": "Atmospheric & cinematic background generators",
+   "summary": "12 Background Maker generators: Starfield, Galaxy, Nebula clouds, Moving clouds, Floating particles, Light rays, Spotlight, Atmospheric fog, Soft glowing orbs, Cinematic grain, Light trails, Ripple rings.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=add",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "b1d5bc9e27853f5f"
+  },
+  {
+   "key": "documentation:generators-retro",
+   "id": "generators-retro",
+   "type": "documentation",
+   "name": "Retro & experimental background generators",
+   "summary": "12 Background Maker generators: Retro perspective grid, Vaporwave sunset, Synthwave mountains, Pixel pattern, CRT scanlines, Halftone, Checkerboard, Memphis pattern, Dithered fade, Retro computer windows, Animated pixel stars, Comic burst.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=add",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "162ee0273ce31143"
+  },
+  {
+   "key": "documentation:generators-interactive",
+   "id": "generators-interactive",
+   "type": "documentation",
+   "name": "Interactive & animated background generators",
+   "summary": "15 Background Maker generators: Cursor spotlight, Interactive particle field, Cursor-reactive gradient, Mouse-following blobs, Animated mesh gradient, Interactive grid, Ripple on click, Scroll-reactive gradient, Parallax shapes, Floating geometric shapes, Animated noise, Dynamic wave field, Interactive constellation, Motion-reactive grid, Flow field.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=add",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "c0e656e051129ef4"
+  },
+  {
+   "key": "documentation:gradient-presets-codely-signature",
+   "id": "gradient-presets-codely-signature",
+   "type": "documentation",
+   "name": "Codely Signature gradient presets",
+   "summary": "9 Gradient Maker presets: Lime Protocol, Violet Horizon, Midnight Compiler, Aurora Syntax, Lavender Runtime, Terminal Glow, Cosmic Cache, Codely Mesh, Neon Algorithm.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "e07ce2da34bd79e1"
+  },
+  {
+   "key": "documentation:gradient-presets-sunset",
+   "id": "gradient-presets-sunset",
+   "type": "documentation",
+   "name": "Sunset gradient presets",
+   "summary": "9 Gradient Maker presets: Sunset Stack, Golden Hour, Dusk Boulevard, Tangerine Sky, Coral Reef Evening, Last Light, Desert Mirage, Ember Fade, Rosé Sunset.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "302bd116756ac476"
+  },
+  {
+   "key": "documentation:gradient-presets-ocean",
+   "id": "gradient-presets-ocean",
+   "type": "documentation",
+   "name": "Ocean gradient presets",
+   "summary": "9 Gradient Maker presets: Deep Current, Lagoon, Tidepool, Abyss Light, Sea Glass, Coral Drift, Midnight Tide, Foam Line, Kelp Forest.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "c2039f99fa30fc2f"
+  },
+  {
+   "key": "documentation:gradient-presets-aurora",
+   "id": "gradient-presets-aurora",
+   "type": "documentation",
+   "name": "Aurora gradient presets",
+   "summary": "8 Gradient Maker presets: Northern Veil, Polar Bloom, Solar Wind, Arctic Pulse, Magnetosphere, Ice Song, Green Lantern Sky, Violet Borealis.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "3597867ec3f6c1b5"
+  },
+  {
+   "key": "documentation:gradient-presets-cosmic",
+   "id": "gradient-presets-cosmic",
+   "type": "documentation",
+   "name": "Cosmic gradient presets",
+   "summary": "9 Gradient Maker presets: Event Horizon, Nebula Core, Quasar, Stardust Drift, Dark Matter, Supernova, Orion Belt, Pulsar Ring, Galactic Plane.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "f086c6751d2e3337"
+  },
+  {
+   "key": "documentation:gradient-presets-pastel",
+   "id": "gradient-presets-pastel",
+   "type": "documentation",
+   "name": "Pastel gradient presets",
+   "summary": "9 Gradient Maker presets: Cotton Cloud, Peach Sorbet, Lilac Morning, Mint Macaron, Baby Blush, Lemon Haze, Sugar Glass, Pistachio Cream, Powder Room.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "55c70b4a929675de"
+  },
+  {
+   "key": "documentation:gradient-presets-neon",
+   "id": "gradient-presets-neon",
+   "type": "documentation",
+   "name": "Neon gradient presets",
+   "summary": "9 Gradient Maker presets: Electric Bloom, Acid Rave, Hot Wire, Ultraviolet Rush, Laser Lime, Cyan Shock, Pink Voltage, Night Sign, Glow Stick.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "b4b63d7cdbf03a2f"
+  },
+  {
+   "key": "documentation:gradient-presets-cyberpunk",
+   "id": "gradient-presets-cyberpunk",
+   "type": "documentation",
+   "name": "Cyberpunk gradient presets",
+   "summary": "9 Gradient Maker presets: Neo Tokyo, Chrome District, Glitch City, Synthetic Rain, Overclocked, Data Haven, Holo Billboard, Underground Net, Corpo Tower.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "cbd2177067a5df1d"
+  },
+  {
+   "key": "documentation:gradient-presets-nature",
+   "id": "gradient-presets-nature",
+   "type": "documentation",
+   "name": "Nature gradient presets",
+   "summary": "9 Gradient Maker presets: Forest Floor, Moss & Stone, Fern Light, Wildflower Field, Autumn Leaf, Morning Dew, Canyon Clay, Pine Ridge, Lavender Field.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "c330149e067270fc"
+  },
+  {
+   "key": "documentation:gradient-presets-tropical",
+   "id": "gradient-presets-tropical",
+   "type": "documentation",
+   "name": "Tropical gradient presets",
+   "summary": "8 Gradient Maker presets: Mango Tango, Papaya Punch, Palm Shade, Lagoon Daiquiri, Hibiscus, Coconut Shore, Passionfruit, Island Dusk.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "9c6515f56b8b8280"
+  },
+  {
+   "key": "documentation:gradient-presets-luxury",
+   "id": "gradient-presets-luxury",
+   "type": "documentation",
+   "name": "Luxury gradient presets",
+   "summary": "9 Gradient Maker presets: Champagne Toast, Velvet Noir, Royal Plum, Emerald Vault, Gilded Ink, Pearl Satin, Bordeaux Silk, Midnight Sapphire, Rose Gold Hour.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "5bcb4a603d322e1e"
+  },
+  {
+   "key": "documentation:gradient-presets-metallic",
+   "id": "gradient-presets-metallic",
+   "type": "documentation",
+   "name": "Metallic gradient presets",
+   "summary": "9 Gradient Maker presets: Chrome Mirage, Brushed Steel, Gold Bar, Copper Coil, Titanium, Silver Screen, Bronze Age, Gunmetal, Platinum Sheen.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "52a4f05f85dc4cb1"
+  },
+  {
+   "key": "documentation:gradient-presets-holographic",
+   "id": "gradient-presets-holographic",
+   "type": "documentation",
+   "name": "Holographic gradient presets",
+   "summary": "8 Gradient Maker presets: Dream in RGB, Prism Foil, Opal Shift, Holo Sticker, Mermaid Scale, Unicorn Vapor, Spectral Glass, Laser Disc.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "ee0b00c4669a6bb6"
+  },
+  {
+   "key": "documentation:gradient-presets-monochrome",
+   "id": "gradient-presets-monochrome",
+   "type": "documentation",
+   "name": "Monochrome gradient presets",
+   "summary": "8 Gradient Maker presets: Graphite, Fog Bank, Ink Wash, Concrete, Paper White, Charcoal Studio, Silverline, Smoke Signal.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "9abb6d544b1e5fb7"
+  },
+  {
+   "key": "documentation:gradient-presets-minimalist",
+   "id": "gradient-presets-minimalist",
+   "type": "documentation",
+   "name": "Minimalist gradient presets",
+   "summary": "8 Gradient Maker presets: Quiet Mint, Soft Sand, Blank Canvas, Morning Paper, Clean Slate, Whisper Lilac, Cool Air, Stone Hush.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "d62b5185c0779544"
+  },
+  {
+   "key": "documentation:gradient-presets-dark-mode",
+   "id": "gradient-presets-dark-mode",
+   "type": "documentation",
+   "name": "Dark Mode gradient presets",
+   "summary": "9 Gradient Maker presets: Night Shift, Obsidian, Deep Space Gray, Ink Violet, Carbon Lime, Shadow Teal, Midnight Oil, Void Glow, Blackberry.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "a1d5882fe36c2442"
+  },
+  {
+   "key": "documentation:gradient-presets-light-mode",
+   "id": "gradient-presets-light-mode",
+   "type": "documentation",
+   "name": "Light Mode gradient presets",
+   "summary": "8 Gradient Maker presets: Daybreak, Sky Paper, Petal Light, Spring Linen, Lavender Paper, Seafoam Page, Apricot Air, Glacier Light.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "2ea56df16eac0a26"
+  },
+  {
+   "key": "documentation:gradient-presets-modern-saas",
+   "id": "gradient-presets-modern-saas",
+   "type": "documentation",
+   "name": "Modern SaaS gradient presets",
+   "summary": "9 Gradient Maker presets: Launch Blue, Growth Curve, Signal Purple, Pipeline, Dashboard Dawn, Pricing Glow, Onboarding Mint, Metric Orange, API Indigo.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "7b8f03cf80a90748"
+  },
+  {
+   "key": "documentation:gradient-presets-retro",
+   "id": "gradient-presets-retro",
+   "type": "documentation",
+   "name": "Retro gradient presets",
+   "summary": "9 Gradient Maker presets: Arcade Carpet, Diner Booth, Cassette Sunset, Polaroid Fade, Disco Floor, Seventies Couch, Mint Fridge, Rainbow Stripe, TV Test.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "3c20b987f77b6633"
+  },
+  {
+   "key": "documentation:gradient-presets-vaporwave",
+   "id": "gradient-presets-vaporwave",
+   "type": "documentation",
+   "name": "Vaporwave gradient presets",
+   "summary": "8 Gradient Maker presets: Mall Fountain, Palm Tape, Marble Bust, Windows 95 Dream, Pastel Grid Sun, Aesthetic Static, Neon Lagoon, Chill Mode.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "0d77195bd7128ae3"
+  },
+  {
+   "key": "documentation:gradient-presets-candy",
+   "id": "gradient-presets-candy",
+   "type": "documentation",
+   "name": "Candy gradient presets",
+   "summary": "8 Gradient Maker presets: Bubblegum Pop, Cotton Candy Swirl, Sour Apple, Gummy Bear, Blue Raspberry, Lollipop, Jelly Bean, Sprinkle Shake.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "8ad1165331e5bc53"
+  },
+  {
+   "key": "documentation:gradient-presets-iridescent",
+   "id": "gradient-presets-iridescent",
+   "type": "documentation",
+   "name": "Iridescent gradient presets",
+   "summary": "8 Gradient Maker presets: Pearl Flame, Beetle Shell, Soap Bubble, Oil Slick, Moonstone, Dragonfly Wing, Abalone, Nacre Glow.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "0347262d894706ce"
+  },
+  {
+   "key": "documentation:gradient-presets-cinematic",
+   "id": "gradient-presets-cinematic",
+   "type": "documentation",
+   "name": "Cinematic gradient presets",
+   "summary": "9 Gradient Maker presets: Teal & Orange, Noir Spotlight, Blade Haze, Moonlit Set, Desert Epic, Neon Alley, Golden Projector, Green Room, Final Frame.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "c16a80cb4a3376c8"
+  },
+  {
+   "key": "documentation:gradient-presets-editorial",
+   "id": "gradient-presets-editorial",
+   "type": "documentation",
+   "name": "Editorial gradient presets",
+   "summary": "8 Gradient Maker presets: Magazine Cream, Serif Rose, Broadsheet, Gallery Wall, Olive Column, Ink Masthead, Clay Feature, Sage Spread.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "54b1323f1c9326cf"
+  },
+  {
+   "key": "documentation:gradient-presets-experimental",
+   "id": "gradient-presets-experimental",
+   "type": "documentation",
+   "name": "Experimental gradient presets",
+   "summary": "11 Gradient Maker presets: Quantum Mist, Pixel Paradise, Digital Daydream, Hard Edge, Moire Rings, Spiral Tunnel, Static Bloom, Chromatic Shift, Breathing Lime, Flow State, Mood Ring.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "3818e66c26d0e6a7"
+  },
+  {
+   "key": "documentation:background-presets-codely-signature",
+   "id": "background-presets-codely-signature",
+   "type": "documentation",
+   "name": "Codely Signature background presets",
+   "summary": "4 Background Maker presets: Codely Hero, Lime Terminal, Violet Lab, Code Garden.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "6e37960ce42ecebf"
+  },
+  {
+   "key": "documentation:background-presets-minimal-essentials",
+   "id": "background-presets-minimal-essentials",
+   "type": "documentation",
+   "name": "Minimal Essentials background presets",
+   "summary": "4 Background Maker presets: Clean Dots, Graph Paper, Linen Desk, Charcoal Slate.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "10bb4d39ee4aced2"
+  },
+  {
+   "key": "documentation:background-presets-developer-backgrounds",
+   "id": "background-presets-developer-backgrounds",
+   "type": "documentation",
+   "name": "Developer Backgrounds background presets",
+   "summary": "4 Background Maker presets: Blueprint Docs, PCB Night, Console Rain, API Grid.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "bc6cc0d79ae14ea0"
+  },
+  {
+   "key": "documentation:background-presets-premium-saas",
+   "id": "background-presets-premium-saas",
+   "type": "documentation",
+   "name": "Premium SaaS background presets",
+   "summary": "4 Background Maker presets: Launch Day, Pricing Aura, Dashboard Calm, Glass Hero.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "e1c1020caf306fe6"
+  },
+  {
+   "key": "documentation:background-presets-cyberpunk-collection",
+   "id": "background-presets-cyberpunk-collection",
+   "type": "documentation",
+   "name": "Cyberpunk Collection background presets",
+   "summary": "3 Background Maker presets: Neon District, Night Net, Laser Tag.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "29a5d63cee1797e6"
+  },
+  {
+   "key": "documentation:background-presets-aurora-dreams",
+   "id": "background-presets-aurora-dreams",
+   "type": "documentation",
+   "name": "Aurora Dreams background presets",
+   "summary": "3 Background Maker presets: Aurora Night, Polar Dawn, Aurora Glass.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "e217607060ab5c3d"
+  },
+  {
+   "key": "documentation:background-presets-creative-portfolio",
+   "id": "background-presets-creative-portfolio",
+   "type": "documentation",
+   "name": "Creative Portfolio background presets",
+   "summary": "4 Background Maker presets: Bauhaus Poster, Studio Blobs, Topo Map, Iso Studio.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "9457cddd3b469c67"
+  },
+  {
+   "key": "documentation:background-presets-retro-internet",
+   "id": "background-presets-retro-internet",
+   "type": "documentation",
+   "name": "Retro Internet background presets",
+   "summary": "4 Background Maker presets: Desktop 98, Outrun, CRT Arcade, Zine Burst.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "4502ab3be2a143f3"
+  },
+  {
+   "key": "documentation:background-presets-digital-atmospheres",
+   "id": "background-presets-digital-atmospheres",
+   "type": "documentation",
+   "name": "Digital Atmospheres background presets",
+   "summary": "3 Background Maker presets: Deep Field, Warp Drive, Misty Dawn.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "87cf9d85871a5225"
+  },
+  {
+   "key": "documentation:background-presets-soft-pastels",
+   "id": "background-presets-soft-pastels",
+   "type": "documentation",
+   "name": "Soft Pastels background presets",
+   "summary": "3 Background Maker presets: Cotton Sky, Pastel Grid, Macaron.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "e671509c2b8f0662"
+  },
+  {
+   "key": "documentation:background-presets-monochrome",
+   "id": "background-presets-monochrome",
+   "type": "documentation",
+   "name": "Monochrome background presets",
+   "summary": "3 Background Maker presets: Mono Halftone, Static Room, Checker Mono.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "a8627d21d032e3c2"
+  },
+  {
+   "key": "documentation:background-presets-experimental-motion",
+   "id": "background-presets-experimental-motion",
+   "type": "documentation",
+   "name": "Experimental Motion background presets",
+   "summary": "3 Background Maker presets: Flow Silk, Ripple Pond, Liquid Dream.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "6db0b2ecb6f42a26"
+  },
+  {
+   "key": "documentation:background-presets-futuristic-ai",
+   "id": "background-presets-futuristic-ai",
+   "type": "documentation",
+   "name": "Futuristic AI background presets",
+   "summary": "3 Background Maker presets: Neural Field, HUD Core, Wave Mind.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "363390d529eca21a"
+  },
+  {
+   "key": "documentation:background-presets-luxury-editorial",
+   "id": "background-presets-luxury-editorial",
+   "type": "documentation",
+   "name": "Luxury Editorial background presets",
+   "summary": "3 Background Maker presets: Champagne Silk, Noir & Gold, Marble Editorial.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "a6cbbfe2390250cf"
+  },
+  {
+   "key": "documentation:background-presets-interactive-experiences",
+   "id": "background-presets-interactive-experiences",
+   "type": "documentation",
+   "name": "Interactive Experiences background presets",
+   "summary": "5 Background Maker presets: Swarm, Parallax Space, Living Grid, Chasing Light, Tilt World.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "5094c5a03cbc98df"
+  },
+  {
+   "key": "documentation:motion-studio",
+   "id": "motion-studio",
+   "type": "documentation",
+   "name": "Motion Studio",
+   "summary": "52 motion presets with a visual timeline, keyframe editor and live preview. Export CSS animations, CSS transitions, Web Animations API JavaScript, or standalone HTML. Every preset respects prefers-reduced-motion.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "d35417e14b791094"
+  },
+  {
+   "key": "documentation:motion-director",
+   "id": "motion-director",
+   "type": "documentation",
+   "name": "Motion Director",
+   "summary": "7 motion personality profiles that generate a complete motion system: CSS tokens, a reveal and parallax runtime, page transitions via View Transitions, and a Markdown guide.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/director",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "1c8cda7e463c06d8"
+  },
+  {
+   "key": "documentation:motion-presets-entrance",
+   "id": "motion-presets-entrance",
+   "type": "documentation",
+   "name": "Entrance motion presets",
+   "summary": "6 Motion Studio presets: Soft Fade, Rise Up, Side Glide, Focus Zoom, Lens Blur, Pop In.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "e7ddc0e91feaab22"
+  },
+  {
+   "key": "documentation:motion-presets-exit",
+   "id": "motion-presets-exit",
+   "type": "documentation",
+   "name": "Exit motion presets",
+   "summary": "4 Motion Studio presets: Fade Away, Sink Out, Shrink Out, Blur Out.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "ed6da0e295e9cb6c"
+  },
+  {
+   "key": "documentation:motion-presets-hover",
+   "id": "motion-presets-hover",
+   "type": "documentation",
+   "name": "Hover motion presets",
+   "summary": "3 Motion Studio presets: Lift and Shadow, Gentle Grow, Playful Tilt.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "6c21b8b19d147ceb"
+  },
+  {
+   "key": "documentation:motion-presets-focus",
+   "id": "motion-presets-focus",
+   "type": "documentation",
+   "name": "Focus motion presets",
+   "summary": "2 Motion Studio presets: Focus Halo, Focus Nudge.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "3f09f18baa7c383b"
+  },
+  {
+   "key": "documentation:motion-presets-button",
+   "id": "motion-presets-button",
+   "type": "documentation",
+   "name": "Button motion presets",
+   "summary": "3 Motion Studio presets: Soft Press, Arrow Nudge, Neon Glow.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "4681c8ca41884d3e"
+  },
+  {
+   "key": "documentation:motion-presets-card",
+   "id": "motion-presets-card",
+   "type": "documentation",
+   "name": "Card motion presets",
+   "summary": "2 Motion Studio presets: Card Rise, Card Unfold.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "399e351c565dfce6"
+  },
+  {
+   "key": "documentation:motion-presets-type",
+   "id": "motion-presets-type",
+   "type": "documentation",
+   "name": "Typography motion presets",
+   "summary": "3 Motion Studio presets: Word Rise, Word Focus, Word Pop.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "400ace5cad3bb3c6"
+  },
+  {
+   "key": "documentation:motion-presets-nav",
+   "id": "motion-presets-nav",
+   "type": "documentation",
+   "name": "Navigation motion presets",
+   "summary": "2 Motion Studio presets: Links Drop, Links Glide.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "21c46c61bc155232"
+  },
+  {
+   "key": "documentation:motion-presets-loading",
+   "id": "motion-presets-loading",
+   "type": "documentation",
+   "name": "Loading motion presets",
+   "summary": "3 Motion Studio presets: Bouncing Dots, Orbit Spinner, Skeleton Breathe.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "73a38c8cee3599ee"
+  },
+  {
+   "key": "documentation:motion-presets-reveal",
+   "id": "motion-presets-reveal",
+   "type": "documentation",
+   "name": "Reveal motion presets",
+   "summary": "3 Motion Studio presets: Curtain Wipe, Ink Sweep, Mask Rise.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "09b7d613afa8dfce"
+  },
+  {
+   "key": "documentation:motion-presets-scroll",
+   "id": "motion-presets-scroll",
+   "type": "documentation",
+   "name": "Scroll-triggered motion presets",
+   "summary": "2 Motion Studio presets: Cards on Scroll, Section Reveal.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "b4192b135dc5c36d"
+  },
+  {
+   "key": "documentation:motion-presets-stagger",
+   "id": "motion-presets-stagger",
+   "type": "documentation",
+   "name": "Stagger motion presets",
+   "summary": "3 Motion Studio presets: Cascade, Center Burst, Hero Choreography.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "358de9d1a147f40b"
+  },
+  {
+   "key": "documentation:motion-presets-parallax",
+   "id": "motion-presets-parallax",
+   "type": "documentation",
+   "name": "Parallax motion presets",
+   "summary": "2 Motion Studio presets: Depth Layers, Drift and Turn.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "69472c41a373fb23"
+  },
+  {
+   "key": "documentation:motion-presets-float",
+   "id": "motion-presets-float",
+   "type": "documentation",
+   "name": "Floating motion presets",
+   "summary": "2 Motion Studio presets: Gentle Bob, Leaf Sway.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "afc319a39f147871"
+  },
+  {
+   "key": "documentation:motion-presets-perspective",
+   "id": "motion-presets-perspective",
+   "type": "documentation",
+   "name": "Perspective motion presets",
+   "summary": "2 Motion Studio presets: Hinge Up, Door Swing.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "1751d4db93910797"
+  },
+  {
+   "key": "documentation:motion-presets-cursor",
+   "id": "motion-presets-cursor",
+   "type": "documentation",
+   "name": "Cursor motion presets",
+   "summary": "3 Motion Studio presets: 3D Tilt, Magnetic Button, Card Spotlight.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "408a2f6c3bf62d51"
+  },
+  {
+   "key": "documentation:motion-presets-page",
+   "id": "motion-presets-page",
+   "type": "documentation",
+   "name": "Page transitions motion presets",
+   "summary": "4 Motion Studio presets: Crossfade, Slide Through, Curtain, Depth Zoom.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "99ed848a0e950ed3"
+  },
+  {
+   "key": "documentation:motion-presets-background",
+   "id": "motion-presets-background",
+   "type": "documentation",
+   "name": "Background motion motion presets",
+   "summary": "2 Motion Studio presets: Aurora Drift, Glow Pulse.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "6afc9c6ed271d441"
+  },
+  {
+   "key": "documentation:motion-presets-layout",
+   "id": "motion-presets-layout",
+   "type": "documentation",
+   "name": "Layout transitions motion presets",
+   "summary": "1 Motion Studio presets: Smooth Reorder.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion?tab=presets",
+   "tags": [
+    "studio"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "138ab1e6e994227c"
+  },
+  {
    "key": "documentation:home",
    "id": "home",
    "type": "documentation",
@@ -116991,6 +119156,146 @@
    "limitations": [],
    "relations": [],
    "hash": "123e7ac0787ed21f"
+  },
+  {
+   "key": "documentation:create-studio",
+   "id": "create-studio",
+   "type": "documentation",
+   "name": "Codely Studio",
+   "summary": "Visual gradient and background makers that export CSS, HTML, JS, React, Tailwind or images. Works without AI; designs save in this browser.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/studio",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "01956593c8c9f55f"
+  },
+  {
+   "key": "documentation:create-gradient",
+   "id": "create-gradient",
+   "type": "documentation",
+   "name": "Gradient Maker",
+   "summary": "Design linear, radial, conic and mesh gradients with a stop editor, colour picker, motion, image-to-gradient and 200+ presets.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/gradient",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "13bd99b771df8b74"
+  },
+  {
+   "key": "documentation:create-background",
+   "id": "create-background",
+   "type": "documentation",
+   "name": "Background Maker",
+   "summary": "Layer 80+ generators (patterns, particles, aurora, grids, retro, interactive) into a background; export code or images up to 4K.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/background",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "128e958038814348"
+  },
+  {
+   "key": "documentation:create-motion",
+   "id": "create-motion",
+   "type": "documentation",
+   "name": "Motion Studio",
+   "summary": "Design motion with 52+ presets, a visual timeline, keyframe editor and live preview. Export CSS animations, CSS transitions, Web Animations API JavaScript, or standalone HTML. Every preset respects prefers-reduced-motion.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/motion",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "d3df8a6fd39f5a29"
+  },
+  {
+   "key": "documentation:create-director",
+   "id": "create-director",
+   "type": "documentation",
+   "name": "Motion Director",
+   "summary": "Choose a motion profile (7 personality presets from Minimal to Experimental) and export a complete motion system: CSS tokens, a reveal and parallax runtime, page transitions via View Transitions, and a Markdown guide. Apply to Creator projects.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/director",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "94b8c299ee4e3739"
+  },
+  {
+   "key": "documentation:create-2050",
+   "id": "create-2050",
+   "type": "documentation",
+   "name": "Codely 2050",
+   "summary": "Explore 36 immersive experience blueprints across 10 design universes (Cinematic Realities, Spatial Futures, Synthetic Life, Liquid Dimensions, Cosmic Architecture, Post-Digital Editorial, Machine Intelligence, Beyond Minimalism, Digital Dreamscapes, Future Nostalgia). Customise palettes, frameworks, layouts and export implementation prompts, blueprint JSON, concept SVGs or demo HTML.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/2050",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "89d57ae4658a5ffb"
+  },
+  {
+   "key": "documentation:create-saved",
+   "id": "create-saved",
+   "type": "documentation",
+   "name": "My Studio designs",
+   "summary": "Gradients and backgrounds saved in this browser. Import and back up configs.",
+   "status": "documented",
+   "source": "server/knowledge/pages.js",
+   "href": "#create/saved",
+   "tags": [
+    "page"
+   ],
+   "platforms": [],
+   "capabilities": [
+    "approved platform knowledge"
+   ],
+   "limitations": [],
+   "relations": [],
+   "hash": "e4f2f59cb49e2185"
   },
   {
    "key": "documentation:playground",

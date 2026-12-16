@@ -1,0 +1,11 @@
+===CHECK
+Prompts: +0 added, ~0 updated, -0 removed.
+Resources: +0 added, ~0 updated, -0 removed.
+Validation: 0 errors, 0 warnings.
+===LINT
+✓ 385 files and 2186 recipes look good
+===E2E
+FAIL legacy previews use the sandbox document (CSP)
+1 failed
+===E2E-STUDIO
+All Studio browser checks passed

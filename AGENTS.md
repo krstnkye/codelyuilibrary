@@ -14,8 +14,8 @@ Read `CODELY_MASTER_PLAN.md` for the approved product scope and `CODELY_NEXT_STE
 - Commit and push finished work to `main` as you go, not only at the end. The owner continues on other accounts and devices when usage limits are reached, and GitHub is the only shared copy.
 - Stay vanilla: plain HTML, CSS and ES5-style JavaScript (`var`, `function`), no framework, no bundler, no TypeScript in the app. Node code in `serve.js`, `server/` and `tests/` may use modern syntax.
 - Do not rename or remove existing routes, recipe names, localStorage keys or `window.*` APIs. Other code and users' saved data depend on them:
-  - localStorage: `codely-ws-v1` (workspace), `codely-fav` (favorites, shared with app.js), `codely-theme`, `codely-motion`, `codely-sound`, `codely-xray`, `codely-intro-seen`, `codely-pg-draft`, `codely-sb-collapsed`
-  - globals: `CL_R`, `CL_CATS`, `R()`, `CX`, `CL_LAB`, `Codely` (event bus), `Codely*` core modules, `CODELY_LESSONS`
+  - localStorage: `codely-ws-v1` (workspace), `codely-fav` (favorites, shared with app.js), `codely-theme`, `codely-motion`, `codely-sound`, `codely-xray`, `codely-intro-seen`, `codely-pg-draft`, `codely-sb-collapsed`, `codely-studio-v1` (Codely Studio designs, favourites, colours, drafts)
+  - globals: `CL_R`, `CL_CATS`, `R()`, `CX`, `CL_LAB`, `Codely` (event bus), `Codely*` core modules (incl. `CodelyColor`, `CodelyPaint`, `CodelyGradient`, `CodelyBgEngines`, `CodelyBackground`, `CodelyMotion`), `CODELY_LESSONS`, `CODELY_GRADIENT_PRESETS`, `CODELY_BG_PRESETS`, `CX.studio`
 - Never delete user data without a confirm dialog. Imports must add, never overwrite.
 - Never put API keys or secrets in client files. AI calls go through `/api/ai` and `/api/ai/chat` in `serve.js`.
 - The whole app is members-only. Without a session, `serve.js` sends only the sign-in page (`auth/`) and the files listed in `PUBLIC`; every other file and every `/api/` route answers 401. Never add app code, components or data to `PUBLIC`. Accounts and sessions: `server/auth.js`.
@@ -38,6 +38,7 @@ Read `CODELY_MASTER_PLAN.md` for the approved product scope and `CODELY_NEXT_STE
 | AI Studio prompts | `server/ai-provider.js`. Result shape: `RESULT_SCHEMA` in `core/ai.js` (keep both in sync) |
 | AI provider / model | `server/ai/index.js` + `server/ai/providers/*.js` (one adapter interface; keys only from `.env`) |
 | Ask Codely AI chat agent | identity `server/ai/identity.js`, orchestrator `server/ai/agent.js`, read-only tools `server/ai/tools.js`; browser `core/agent-client.js` + `chatSend` in `app.js` |
+| Codely Studio (Gradient Maker, Background Maker, future makers) | read `docs/CODELY_STUDIO.md`. Models in `core/gradient.js`, `core/background.js`, `core/bg-engines.js`; views in `platform/studio-*.js`; styles in `platform-studio.css`. Register a new maker with `CX.studio.registerTool` only once it works |
 | Codely Knowledge Core (what the AI knows) | `server/knowledge/` (built from recipes, lessons, product registry, `pages.js`). After publishing components run `npm run knowledge:sync`. Never ingest .env, .data, drafts |
 
 Script order in `index.html` matters: recipes, then `content/tailwind.js`, then `core/`, then `content/`, then `platform/shell.js` before the other platform files, then `lab.js`, then `app.js` (which calls `CX.init`).
@@ -67,6 +68,7 @@ To use ChatGPT models as Codely AI's brain: in `.env` set `CODELY_AI_PROVIDER=op
 npm run lint
 npm test
 npm run e2e     # needs Playwright: npx playwright install chromium (or CHROME_PATH=/path/to/chrome)
+npm run e2e:studio   # Codely Studio browser checks
 ```
 
 Also open the app (`npm start`) and look at the pages you changed in all three themes (theme button in the top bar) and at 360px width.

@@ -1,0 +1,236 @@
+{
+  "commit": "77c4f90dc5b73678f3798789d7ddd5d3a5489974",
+  "widths": [
+    320,
+    390
+  ],
+  "failed": 8,
+  "total": 45,
+  "results": [
+    {
+      "id": "preset@320:render",
+      "pass": true,
+      "check": "Motion Studio renders at 320px"
+    },
+    {
+      "id": "preset@320:no-overflow",
+      "pass": true,
+      "check": "no horizontal page overflow at 320px (0px)"
+    },
+    {
+      "id": "preset@320:preview-visible",
+      "pass": true,
+      "check": "live preview is visible and inside the viewport (252x142)"
+    },
+    {
+      "id": "preset@320:toggle-exists",
+      "pass": false,
+      "check": "a visible preset panel toggle exists"
+    },
+    {
+      "id": "preset@320:starts-closed",
+      "pass": true,
+      "check": "preset panel starts closed so it does not cover the preview"
+    },
+    {
+      "id": "preset@320:open",
+      "pass": false,
+      "check": "open the panel (no toggle): panel, selection and focus checks skipped"
+    },
+    {
+      "id": "preset@320:preview-play",
+      "pass": true,
+      "check": "Play control is reachable and clickable"
+    },
+    {
+      "id": "preset@320:export-visible",
+      "pass": true,
+      "check": "Export control is visible inside the viewport (109..193)"
+    },
+    {
+      "id": "preset@320:export-dialog-fits",
+      "pass": true,
+      "check": "export dialog opens and fits the width (16..304)"
+    },
+    {
+      "id": "preset@320:export-files",
+      "pass": true,
+      "check": "export dialog lists the generated files (6)"
+    },
+    {
+      "id": "preset@320:export-no-overflow",
+      "pass": true,
+      "check": "no horizontal overflow with the export dialog open"
+    },
+    {
+      "id": "profile@320:render",
+      "pass": true,
+      "check": "Motion Director renders at 320px"
+    },
+    {
+      "id": "profile@320:no-overflow",
+      "pass": true,
+      "check": "no horizontal page overflow at 320px (0px)"
+    },
+    {
+      "id": "profile@320:preview-visible",
+      "pass": true,
+      "check": "live preview is visible and inside the viewport (274x154)"
+    },
+    {
+      "id": "profile@320:toggle-exists",
+      "pass": false,
+      "check": "a visible profile panel toggle exists"
+    },
+    {
+      "id": "profile@320:starts-closed",
+      "pass": true,
+      "check": "profile panel starts closed so it does not cover the preview"
+    },
+    {
+      "id": "profile@320:open",
+      "pass": false,
+      "check": "open the panel (no toggle): panel, selection and focus checks skipped"
+    },
+    {
+      "id": "profile@320:export-visible",
+      "pass": true,
+      "check": "Export control is visible inside the viewport (98..182)"
+    },
+    {
+      "id": "profile@320:export-dialog-fits",
+      "pass": true,
+      "check": "export dialog opens and fits the width (16..304)"
+    },
+    {
+      "id": "profile@320:export-files",
+      "pass": true,
+      "check": "export dialog lists the generated files (7)"
+    },
+    {
+      "id": "profile@320:export-no-overflow",
+      "pass": true,
+      "check": "no horizontal overflow with the export dialog open"
+    },
+    {
+      "id": "preset@390:render",
+      "pass": true,
+      "check": "Motion Studio renders at 390px"
+    },
+    {
+      "id": "preset@390:no-overflow",
+      "pass": true,
+      "check": "no horizontal page overflow at 390px (0px)"
+    },
+    {
+      "id": "preset@390:preview-visible",
+      "pass": true,
+      "check": "live preview is visible and inside the viewport (322x181)"
+    },
+    {
+      "id": "preset@390:toggle-exists",
+      "pass": false,
+      "check": "a visible preset panel toggle exists"
+    },
+    {
+      "id": "preset@390:starts-closed",
+      "pass": true,
+      "check": "preset panel starts closed so it does not cover the preview"
+    },
+    {
+      "id": "preset@390:open",
+      "pass": false,
+      "check": "open the panel (no toggle): panel, selection and focus checks skipped"
+    },
+    {
+      "id": "preset@390:preview-play",
+      "pass": true,
+      "check": "Play control is reachable and clickable"
+    },
+    {
+      "id": "preset@390:export-visible",
+      "pass": true,
+      "check": "Export control is visible inside the viewport (226..311)"
+    },
+    {
+      "id": "preset@390:export-dialog-fits",
+      "pass": true,
+      "check": "export dialog opens and fits the width (16..374)"
+    },
+    {
+      "id": "preset@390:export-files",
+      "pass": true,
+      "check": "export dialog lists the generated files (6)"
+    },
+    {
+      "id": "preset@390:export-no-overflow",
+      "pass": true,
+      "check": "no horizontal overflow with the export dialog open"
+    },
+    {
+      "id": "profile@390:render",
+      "pass": true,
+      "check": "Motion Director renders at 390px"
+    },
+    {
+      "id": "profile@390:no-overflow",
+      "pass": true,
+      "check": "no horizontal page overflow at 390px (0px)"
+    },
+    {
+      "id": "profile@390:preview-visible",
+      "pass": true,
+      "check": "live preview is visible and inside the viewport (344x194)"
+    },
+    {
+      "id": "profile@390:toggle-exists",
+      "pass": false,
+      "check": "a visible profile panel toggle exists"
+    },
+    {
+      "id": "profile@390:starts-closed",
+      "pass": true,
+      "check": "profile panel starts closed so it does not cover the preview"
+    },
+    {
+      "id": "profile@390:open",
+      "pass": false,
+      "check": "open the panel (no toggle): panel, selection and focus checks skipped"
+    },
+    {
+      "id": "profile@390:export-visible",
+      "pass": true,
+      "check": "Export control is visible inside the viewport (98..182)"
+    },
+    {
+      "id": "profile@390:export-dialog-fits",
+      "pass": true,
+      "check": "export dialog opens and fits the width (16..374)"
+    },
+    {
+      "id": "profile@390:export-files",
+      "pass": true,
+      "check": "export dialog lists the generated files (7)"
+    },
+    {
+      "id": "profile@390:export-no-overflow",
+      "pass": true,
+      "check": "no horizontal overflow with the export dialog open"
+    },
+    {
+      "id": "preset@1440:inline-panel",
+      "pass": true,
+      "check": "Motion Studio preset panel is visible inline on desktop"
+    },
+    {
+      "id": "profile@1440:inline-panel",
+      "pass": true,
+      "check": "Motion Director profile panel is visible inline on desktop"
+    },
+    {
+      "id": "page-errors",
+      "pass": true,
+      "check": "no page errors"
+    }
+  ]
+}
