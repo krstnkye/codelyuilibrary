@@ -123,7 +123,7 @@
       post(admin ? '/api/auth/admin/login' : '/api/auth/login', { email: email, password: pw }).then(function (j) {
         $('#au-pass', form).value = ''; state.user = j.user;
         if (j.user.mustChangePassword) { location.hash = '#set-password' + (next ? '?next=' + encodeURIComponent(next) : ''); return; }
-        enterApp(admin ? 'admin' : '');
+        enterApp('');
       }, function (err) {
         busy(form, false); $('#au-pass', form).value = '';
         showError(form, err.message, err.field === 'email' ? 'au-email' : '');
@@ -188,7 +188,7 @@
     var m = /(?:^|&)next=([^&]*)/.exec(qi === -1 ? '' : h.slice(qi + 1)); if (m) try { next = safeNext(decodeURIComponent(m[1])); } catch (e) {}
     if (!next && path && !/^(login|signup|set-password|admin\/login)$/.test(path)) next = safeNext(path); // came here from a link into the app
     if (state.user && state.user.mustChangePassword) return setPassword(next);
-    if (state.user) return enterApp(next || (state.user.role === 'admin' ? 'admin' : ''));
+    if (state.user) return enterApp(next || '');
     if (path === 'signup') return requestAccess();
     if (path === 'admin/login' || path === 'admin') return signIn(true, '');
     return signIn(false, next);
