@@ -130,3 +130,36 @@ test('preview rendering rejects unsafe imported design tokens', function () {
   assert.doesNotMatch(rendered.css, /Inter;display/);
   assert.match(rendered.css, /--heading:Interdisplaynone/);
 });
+
+test('design direction change preserves motion settings across all directions', function () {
+  let project = Creator.createFromKit('atelier-architecture', { businessName: 'Motion Test' });
+  project = Project.normalize(project);
+  project.designSystem.motionDuration = 450;
+  project.designSystem.motionEasing = 'ease-in-out';
+  project = Project.normalize(project);
+  assert.equal(project.designSystem.motionDuration, 450);
+  assert.equal(project.designSystem.motionEasing, 'ease-in-out');
+  const directions = ['luxury-editorial', 'minimalist', 'futurist', 'organic', 'creative-experimental', 'modern-saas'];
+  for (const dir of directions) {
+    const result = Creator.applyDirection(project, dir);
+    assert.equal(result.project.designSystem.motionDuration, 450, dir + ': motionDuration lost');
+    assert.equal(result.project.designSystem.motionEasing, 'ease-in-out', dir + ': motionEasing lost');
+    assert.equal(result.project.designSystem.direction, dir);
+    const exported = Creator.exportFiles(result.project);
+    const json = exported.find(f => f.path === 'project.json');
+    if (json) {
+      const data = JSON.parse(json.content);
+      assert.equal(data.designSystem.motionDuration, 450, dir + ' export: motionDuration lost');
+      assert.equal(data.designSystem.motionEasing, 'ease-in-out', dir + ' export: motionEasing lost');
+    }
+    project = result.project;
+  }
+});
+
+test('design direction change without prior motion settings does not add them', function () {
+  const project = Creator.createFromKit('signal-saas', {});
+  assert.equal(project.designSystem.motionDuration, undefined);
+  const result = Creator.applyDirection(project, 'luxury-editorial');
+  assert.equal(result.project.designSystem.motionDuration, undefined);
+  assert.equal(result.project.designSystem.motionEasing, undefined);
+});

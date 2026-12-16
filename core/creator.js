@@ -65,7 +65,12 @@
   function updateBlock(project, pageId, blockId, changes) { return withProject(project, function (next) { var b = page(next, pageId).blocks.filter(function (item) { return item.id === blockId; })[0]; if (!b) throw new Error('Section not found.'); ['content', 'customization', 'responsive', 'motion'].forEach(function (key) { if (changes && changes[key]) merge(b[key], clone(changes[key])); }); }); }
   function applyDirection(project, directionId) {
     var direction = DIRECTIONS[directionId]; if (!direction) throw new Error('Design direction not found.');
-    var before = clone(project.designSystem), next = withProject(project, function (copy) { copy.designSystem = merge({ direction: directionId }, clone(direction)); });
+    var before = clone(project.designSystem), next = withProject(project, function (copy) {
+      var prev = copy.designSystem || {};
+      copy.designSystem = merge({ direction: directionId }, clone(direction));
+      if (prev.motionDuration != null) copy.designSystem.motionDuration = prev.motionDuration;
+      if (prev.motionEasing != null) copy.designSystem.motionEasing = prev.motionEasing;
+    });
     return { project: next, before: before };
   }
   function restoreDirection(project, designSystem) { return withProject(project, function (next) { next.designSystem = clone(designSystem); }); }
