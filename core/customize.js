@@ -69,11 +69,16 @@
     schema.forEach(function (c) {
       var v = values[c.key];
       if (v === undefined || v === c.value && c.key !== 'accent' && c.key !== 'ink') return;
-      if (c.key === 'accent' && v && v.toUpperCase() !== '#B9F36B') {
-        var rgb = hexToRgb(v);
-        swapAll(/#B9F36B|#a3ff12/gi, v);
-        swapAll(/rgba\((185|163),\s*(243|255),\s*(107|18),\s*([^)]+)\)/gi, function (m, a, b, d, al) { return 'rgba(' + rgb.join(',') + ',' + al + ')'; });
-      } else if (c.key === 'ink' && v && v.toUpperCase() !== '#151719') swapAll(/#151719|#0b0f17/gi, v);
+      /* Accent and ink are colour swaps only. At their default value they must not
+         fall through to the generic branch below, which would emit invalid
+         "accent:" / "ink:" declarations into every exported stylesheet. */
+      if (c.key === 'accent') {
+        if (v && v.toUpperCase() !== '#B9F36B') {
+          var rgb = hexToRgb(v);
+          swapAll(/#B9F36B|#a3ff12/gi, v);
+          swapAll(/rgba\((185|163),\s*(243|255),\s*(107|18),\s*([^)]+)\)/gi, function (m, a, b, d, al) { return 'rgba(' + rgb.join(',') + ',' + al + ')'; });
+        }
+      } else if (c.key === 'ink') { if (v && v.toUpperCase() !== '#151719') swapAll(/#151719|#0b0f17/gi, v); }
       else if (c.key.indexOf('color:') === 0) swapAll(new RegExp(c.value.replace('#', '#'), 'gi'), v);
       else if (c.key === 'anim-speed' && +v !== 1) css = scaleTimes(css, /animation(?:-duration)?\s*:[^;}]*/g, +v);
       else if (c.key === 'trans-speed' && +v !== 1) css = scaleTimes(css, /transition(?:-duration)?\s*:[^;}]*/g, +v);
