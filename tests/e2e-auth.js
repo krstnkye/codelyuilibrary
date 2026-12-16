@@ -231,6 +231,86 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
     await ctx.close();
   }
 
+  /* ===== Durable pending sign-out (candidate) ===== */
+  const concealed = (p) => p.evaluate(() => { const a = document.getElementById('app'), sb = document.getElementById('sb'); return { retry: !!document.querySelector('[data-retry-signout]'), sidebarHidden: !sb || sb.style.display === 'none', text: a ? a.textContent.slice(0, 200) : '' }; });
+  const serverUser = async (ctx) => { const r = await ctx.request.get(base + 'api/auth/session'); const j = await r.json().catch(() => ({})); return j.user || null; };
+  /* 1. Cross-tab: signing out in one tab conceals every other tab. */
+  {
+    const { ctx, p } = await signedInContext();
+    const p2 = await ctx.newPage();
+    await p2.goto(base + '#home'); await p2.waitForSelector('#cx-acct', { timeout: 15000 });
+    await ctx.route('**/api/auth/logout', (route) => route.abort('connectionrefused'));
+    await p.evaluate(() => document.querySelector('[data-signout]').click());
+    await p2.waitForTimeout(1200);
+    const c2 = await concealed(p2);
+    ok(c2.retry && c2.sidebarHidden, 'durable sign-out: other tab conceals protected content while sign-out is pending');
+    ok(!!(await p2.evaluate(() => localStorage.getItem('codely-signout-pending'))), 'durable sign-out: pending marker is shared (localStorage)');
+    const marker = await p2.evaluate(() => localStorage.getItem('codely-signout-pending'));
+    ok(!/csrf|token|password|session|@/i.test(marker), 'durable sign-out: marker holds no credential or account data (' + marker + ')');
+    ok(!!(await serverUser(ctx)), 'durable sign-out: no false claim, the server session is still active while revocation is blocked');
+    const p3 = await ctx.newPage();
+    await p3.goto(base + '#components'); await p3.waitForTimeout(1500);
+    const c3 = await concealed(p3);
+    ok(c3.retry && c3.sidebarHidden && !(await p3.evaluate(() => !!document.querySelector('#cx-acct .cx-sbacct-who'))), 'durable sign-out: a NEW tab opened while pending stays concealed');
+    /* 2. Connection restored: retry revokes, and both tabs leave only after the server confirms. */
+    await ctx.unroute('**/api/auth/logout');
+    await p.click('[data-retry-signout]');
+    await p.waitForTimeout(2500);
+    ok(!(await serverUser(ctx)), 'durable sign-out: retry revokes the server session');
+    ok(/#login/.test(p.url()) || p.url().endsWith('/'), 'durable sign-out: originating tab ends on the sign-in page');
+    const after2 = await p2.evaluate(() => ({ app: !!document.querySelector('#cx-acct'), pending: localStorage.getItem('codely-signout-pending') }));
+    ok(!after2.app && !after2.pending, 'durable sign-out: other tab leaves and the marker is cleared');
+    await ctx.close();
+  }
+  /* 3. Browser restart: sessionStorage is gone, the marker and cookie survive; content stays hidden and revocation completes. */
+  {
+    const { ctx, p } = await signedInContext();
+    await p.route('**/api/auth/logout', (route) => route.abort('connectionrefused'));
+    await p.evaluate(() => document.querySelector('[data-signout]').click());
+    await p.waitForTimeout(1200);
+    const state = await ctx.storageState();
+    await ctx.close();
+    const ctx2 = await b.newContext({ viewport: { width: 1280, height: 800 }, storageState: state });
+    ok(!!(await serverUser(ctx2)), 'durable sign-out: session cookie survived the simulated restart');
+    const q = await ctx2.newPage();
+    await q.route('**/api/auth/logout', (route) => route.abort('connectionrefused'));
+    await q.goto(base + '#home'); await q.waitForTimeout(2000);
+    const c = await concealed(q);
+    ok(c.retry && c.sidebarHidden && !(await q.evaluate(() => !!document.querySelector('.cx-home, [data-home]'))), 'durable sign-out: after restart the app stays concealed (no member content)');
+    await q.unroute('**/api/auth/logout');
+    await q.click('[data-retry-signout]'); await q.waitForTimeout(2500);
+    ok(!(await serverUser(ctx2)), 'durable sign-out: after restart the pending sign-out revokes the session');
+    await ctx2.close();
+  }
+  /* 4. Offline: never claims success when the server cannot be reached. */
+  {
+    const { ctx, p } = await signedInContext();
+    await ctx.route('**/api/auth/**', (route) => route.abort('internetdisconnected'));
+    await p.evaluate(() => document.querySelector('[data-signout]').click());
+    await p.click('[data-retry-signout]'); await p.waitForTimeout(1500);
+    const c = await concealed(p);
+    ok(c.retry && !/#login/.test(p.url()), 'durable sign-out: offline keeps the pending screen and does not report signed out');
+    await ctx.unroute('**/api/auth/**');
+    ok(!!(await serverUser(ctx)), 'durable sign-out: offline attempt left the session (correctly reported as pending)');
+    await ctx.close();
+  }
+  /* 5. A stale marker never signs out a fresh sign-in. */
+  {
+    const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
+    const p = await ctx.newPage();
+    await p.addInitScript(() => { try { localStorage.setItem('codely-intro-seen', 'true'); } catch (e) {} });
+    await p.goto(base + '#home');
+    await p.evaluate(() => localStorage.setItem('codely-signout-pending', JSON.stringify({ at: 1 })));
+    await p.reload(); await p.waitForTimeout(800);
+    ok(!(await p.evaluate(() => localStorage.getItem('codely-signout-pending'))), 'durable sign-out: sign-in page clears a marker once the server confirms no session');
+    await p.evaluate(() => localStorage.setItem('codely-signout-pending', JSON.stringify({ at: 1 })));
+    await p.fill('#au-email', 'auth-e2e@example.com'); await p.fill('#au-pass', 'correct horse battery staple');
+    await p.click('button[type=submit]');
+    await p.waitForSelector('#cx-acct', { timeout: 15000 }); await p.waitForTimeout(1500);
+    ok(!!(await serverUser(ctx)) && !(await concealed(p)).retry, 'durable sign-out: a fresh sign-in supersedes a stale marker');
+    await ctx.close();
+  }
+
   await b.close();
   server.close();
   console.log(failed ? failed + ' failed' : 'All auth regression checks passed');
