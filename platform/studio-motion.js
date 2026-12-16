@@ -229,10 +229,10 @@
         }
       }
       pb.onclick = function (e) {
-        if (e.target.closest('[data-play]')) { if (ctrl) { ctrl.play(); playing = true; cancelAnimationFrame(scrubRaf); syncScrub(); } }
-        if (e.target.closest('[data-pause]')) { if (ctrl) { ctrl.pause(); playing = false; cancelAnimationFrame(scrubRaf); } }
-        if (e.target.closest('[data-replay]')) { if (ctrl) { ctrl.replay(); playing = true; cancelAnimationFrame(scrubRaf); syncScrub(); } }
-        if (e.target.closest('[data-reset]')) { if (ctrl) { ctrl.reset(); playing = false; cancelAnimationFrame(scrubRaf); scrub.value = 0; timeLabel.textContent = '0 / ' + total + ' ms'; } }
+        if (e.target.closest('[data-play]')) { if (ctrl) { ctrl.play(); playing = true; cancelAnimationFrame(scrubRaf); syncScrub(); if (window.CodelyAudio) try { CodelyAudio.play('motion-play'); } catch (x) {} } }
+        if (e.target.closest('[data-pause]')) { if (ctrl) { ctrl.pause(); playing = false; cancelAnimationFrame(scrubRaf); if (window.CodelyAudio) try { CodelyAudio.play('motion-stop'); } catch (x) {} } }
+        if (e.target.closest('[data-replay]')) { if (ctrl) { ctrl.replay(); playing = true; cancelAnimationFrame(scrubRaf); syncScrub(); if (window.CodelyAudio) try { CodelyAudio.play('motion-play'); } catch (x) {} } }
+        if (e.target.closest('[data-reset]')) { if (ctrl) { ctrl.reset(); playing = false; cancelAnimationFrame(scrubRaf); scrub.value = 0; timeLabel.textContent = '0 / ' + total + ' ms'; if (window.CodelyAudio) try { CodelyAudio.play('motion-stop'); } catch (x) {} } }
         if (e.target.closest('[data-rm]')) { viewReduced = !viewReduced; rebuild(); }
       };
       if (scrub) scrub.oninput = function () { playing = false; cancelAnimationFrame(scrubRaf); if (ctrl) ctrl.seek(+scrub.value); timeLabel.textContent = scrub.value + ' / ' + total + ' ms'; };

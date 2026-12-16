@@ -172,7 +172,7 @@
           ],
           note: 'Load motion-system.css in the head and motion-system.js with defer. Mark elements with data-reveal, data-hero="1..5", data-hover, data-parallax="0..1". The guide explains every token and attribute. Page transitions use the View Transitions API (Chrome 126+, Safari 18.2+); other browsers navigate normally.',
           extra: [
-            { label: 'Replay preview', hint: 'Replay the motion preview', icon: 'refresh', fn: function () { if (sysCtrl) sysCtrl.replay(); } }
+            { label: 'Replay preview', hint: 'Replay the motion preview', icon: 'refresh', fn: function () { if (sysCtrl) sysCtrl.replay(); if (window.CodelyAudio) try { CodelyAudio.play('motion-play'); } catch (x) {} } }
           ]
         });
       };
