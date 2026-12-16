@@ -477,6 +477,8 @@ async function main() {
   const runDir = path.resolve(a.resume || a.out || path.join(ROOT, 'work', 'quality', 'run-' + new Date().toISOString().replace(/[:.]/g, '-')));
   fs.mkdirSync(runDir, { recursive: true });
   const ckpt = path.join(runDir, 'results.jsonl');
+  const metaFile = path.join(runDir, 'run-meta.json');
+  if (!fs.existsSync(metaFile)) fs.writeFileSync(metaFile, JSON.stringify({ startedAt: runStartedAt }, null, 1));
   const inv = loadInventory(ROOT);
   if (a.fixtures) { inv.components = loadFixtures(path.resolve(a.fixtures)); }
   const ids = idChecks(inv);
@@ -498,6 +500,27 @@ async function main() {
 
   const idProblemsFor = (c) => ids.perComponent.get(c.id + '@' + c.sourceFile + '#' + c.sourceIndex) || [];
   const append = (rec) => { fs.appendFileSync(ckpt, JSON.stringify(rec) + '\n'); done.set(rec.componentId, rec); (allAttempts.get(rec.componentId) || allAttempts.set(rec.componentId, []).get(rec.componentId)).push(rec); };
+  /* Reports (engine JSON/CSV/summary and contract v1) are rewritten after every
+     25 components as well as at the end, so even a hard kill leaves a valid
+     partial report (run.complete = false) beside the checkpoint. */
+  const emitReports = (quiet) => {
+    const records = selected.map((c) => done.get(c.id)).filter(Boolean);
+    const report = writeReports(runDir, ctx, records, a);
+    /* Component Quality Report v1 (shared contract), validated on every write so an
+       interrupted run still leaves a valid report with run.complete = false. */
+    const meta = JSON.parse(fs.readFileSync(metaFile, 'utf8'));
+    if (ctx.browserVersion && !meta.browser) { meta.browser = 'Chrome ' + ctx.browserVersion; fs.writeFileSync(metaFile, JSON.stringify(meta, null, 1)); }
+    const classFile = path.join(ROOT, 'docs', 'quality', 'classifications.json');
+    const contract = Contract.buildReport({ records, attempts: allAttempts, selection: selected.map((c) => c.id), inventory: inv, root: ROOT, runId: path.basename(runDir), startedAt: [meta.startedAt].concat(records.map((r) => r.startedAt).filter(Boolean)).sort()[0], endedAt: new Date().toISOString(), complete: records.length === selected.length, viewports: a.viewports, browser: meta.browser || 'unknown', reportDir: runDir, classifications: fs.existsSync(classFile) ? JSON.parse(fs.readFileSync(classFile, 'utf8')).components : null });
+    const cpath = path.join(runDir, 'component-quality-report-v1.json');
+    fs.writeFileSync(cpath, JSON.stringify(contract, null, 1));
+    const schemaErrors = Contract.schemaIntact() ? Contract.validateSchema(contract) : ['shared schema missing or altered'];
+    const semanticErrors = Contract.validateSemantics(contract, runDir);
+    fs.writeFileSync(path.join(runDir, 'contract-validation.json'), JSON.stringify({ schemaSha256: Contract.SCHEMA_SHA256, schemaErrors, semanticErrors }, null, 1));
+    if (!quiet || schemaErrors.length || semanticErrors.length) console.log(`contract v1: ${schemaErrors.length} schema error(s), ${semanticErrors.length} semantic error(s) → ${cpath}`);
+    if (schemaErrors.length || semanticErrors.length) process.exitCode = 1;
+    return { records, report };
+  };
   let stopping = false;
   process.on('SIGINT', () => { if (stopping) process.exit(130); stopping = true; console.log('\nStopping after the components in progress. Resume with --resume ' + runDir); });
 
@@ -536,6 +559,7 @@ async function main() {
           if (lastErr) for (const c of BROWSER_CHECKS) if (r[c].status === 'untested') r[c] = { status: 'untested', problems: ['engine error: ' + lastErr], reason: 'engine-error' };
           append(toRecord(comp, r, ctx, attempts, startedAt, history, (done.get(comp.id) && done.get(comp.id).attempt) || 0));
           completed++;
+          if (completed % 25 === 0) emitReports(true);
           if (completed % 25 === 0 || !queue.length) console.log(`  ${completed}/${todo.length} (${Math.round((Date.now() - t0) / 1000)}s, worker ${n})`);
         }
         await w.ctx.close().catch(() => {});
@@ -547,23 +571,7 @@ async function main() {
       fs.rmSync(srv.dataDir, { recursive: true, force: true });
     }
   }
-  const records = selected.map((c) => done.get(c.id)).filter(Boolean);
-  const report = writeReports(runDir, ctx, records, a);
-  /* Component Quality Report v1 (shared contract), validated on every write so an
-     interrupted run still leaves a valid report with run.complete = false. */
-  const metaFile = path.join(runDir, 'run-meta.json');
-  const meta = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')) : { startedAt: runStartedAt };
-  if (ctx.browserVersion) meta.browser = 'Chrome ' + ctx.browserVersion;
-  fs.writeFileSync(metaFile, JSON.stringify(meta, null, 1));
-  const classFile = path.join(ROOT, 'docs', 'quality', 'classifications.json');
-  const contract = Contract.buildReport({ records, attempts: allAttempts, selection: selected.map((c) => c.id), inventory: inv, root: ROOT, runId: path.basename(runDir), startedAt: meta.startedAt, endedAt: new Date().toISOString(), complete: records.length === selected.length, viewports: a.viewports, browser: meta.browser || 'unknown', reportDir: runDir, classifications: fs.existsSync(classFile) ? JSON.parse(fs.readFileSync(classFile, 'utf8')).components : null });
-  const cpath = path.join(runDir, 'component-quality-report-v1.json');
-  fs.writeFileSync(cpath, JSON.stringify(contract, null, 1));
-  const schemaErrors = Contract.schemaIntact() ? Contract.validateSchema(contract) : ['shared schema missing or altered'];
-  const semanticErrors = Contract.validateSemantics(contract, runDir);
-  fs.writeFileSync(path.join(runDir, 'contract-validation.json'), JSON.stringify({ schemaSha256: Contract.SCHEMA_SHA256, schemaErrors, semanticErrors }, null, 1));
-  console.log(`contract v1: ${schemaErrors.length} schema error(s), ${semanticErrors.length} semantic error(s) → ${cpath}`);
-  if (schemaErrors.length || semanticErrors.length) process.exitCode = 1;
+  const { records, report } = emitReports(false);
   console.log(`quality-engine: ${records.length}/${selected.length} complete. ${report.overall.pass} pass, ${report.overall.fail} fail, ${report.overall.skipped} skipped, ${report.overall.untested} untested. Summary: ${path.join(runDir, 'summary.md')}`);
   if (records.length < selected.length) console.log('Interrupted: resume with  node tools/quality/engine.js --resume ' + runDir);
   process.exit(process.exitCode || 0);
