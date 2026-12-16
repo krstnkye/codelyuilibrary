@@ -26,6 +26,9 @@
  *   --resume DIR         continue an interrupted run in DIR
  *   --baseline FILE      fingerprint manifest to diff against (ours or Codex 03's)
  *   --static-only        skip the browser
+ *   --rerun-failed      with --resume: run failing/untested components again as a new
+ *                        attempt; earlier attempts stay in results.jsonl and the report
+ *   --fixtures FILE      run only the recipes in FILE (engine self-test fixtures)
  *   --headed             show the browser
  *
  * Output (in the run folder): results.jsonl (checkpoint), report.json,
@@ -38,10 +41,11 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const { loadInventory, idChecks, fingerprintManifest, fingerprintDiff } = require('./lib/inventory');
+const { loadInventory, loadFixtures, idChecks, fingerprintManifest, fingerprintDiff } = require('./lib/inventory');
 const { htmlLint, cssStatic, assetRefs } = require('./lib/static-checks');
 const { readZip } = require('./lib/zip-read');
 const { prepareInApp, measureRender } = require('./lib/page-probe');
+const Contract = require('./contract');
 
 const SCHEMA = 'codely-quality-engine/1';
 const CHECKS = [
@@ -64,12 +68,14 @@ const CHECKS = [
 ];
 const CHECK_IDS = CHECKS.map((c) => c[0]);
 const BROWSER_CHECKS = new Set(['preview-render', 'nonzero-size', 'no-h-overflow', 'js-runtime', 'accessible-names', 'contrast', 'reduced-motion', 'clipboard', 'standalone-export', 'zip-parity', 'controls', 'css-valid']);
+const APP_VIEWPORT = { width: 1280, height: 800 }; /* the signed-in app page used for clipboard, download and ZIP checks */
+const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const CONTRAST_MIN = 3; /* "obvious" violations only: below the WCAG large-text minimum */
 const INTERACTIVE_ROLES = new Set(['button', 'link', 'textbox', 'searchbox', 'checkbox', 'radio', 'switch', 'combobox', 'listbox', 'slider', 'spinbutton', 'tab', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'treeitem']);
 const INTERNAL_RUNTIME = /\b(CX\.|CodelySandbox|CodelyConvert|CodelyCustomize|CodelyZip|CL_R\b|CL_LAB|CL_CATS|window\.Codely|\/api\/(ai|projects|auth))/;
 
 function parseArgs(argv) {
-  const a = { ids: null, category: null, offset: 0, batch: 0, sample: 0, checks: CHECK_IDS.slice(), viewports: [320, 360, 390, 768, 1024, 1440], workers: 2, timeout: 30000, retries: 1, out: null, resume: null, baseline: null, staticOnly: false, headed: false };
+  const a = { ids: null, category: null, offset: 0, batch: 0, sample: 0, checks: CHECK_IDS.slice(), viewports: [320, 360, 390, 768, 1024, 1440], workers: 2, timeout: 30000, retries: 1, out: null, resume: null, baseline: null, staticOnly: false, headed: false, fixtures: null, rerunFailed: false };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i], v = () => argv[++i];
     if (k === '--ids') a.ids = v().split(',').map((s) => s.trim()).filter(Boolean);
@@ -86,6 +92,8 @@ function parseArgs(argv) {
     else if (k === '--resume') a.resume = v();
     else if (k === '--baseline') a.baseline = v();
     else if (k === '--static-only') a.staticOnly = true;
+    else if (k === '--fixtures') a.fixtures = v();
+    else if (k === '--rerun-failed') a.rerunFailed = true;
     else if (k === '--headed') a.headed = true;
     else if (k === '--help' || k === '-h') { console.log(fs.readFileSync(__filename, 'utf8').split('*/')[0]); process.exit(0); }
     else throw new Error('Unknown option ' + k);
@@ -177,13 +185,14 @@ async function signIn(browser, srv) {
   return state;
 }
 
-async function newWorker(browser, srv, state) {
-  const ctx = await browser.newContext({ storageState: state });
+async function newWorker(browser, srv, state, fixtures) {
+  const ctx = await browser.newContext({ storageState: state, viewport: APP_VIEWPORT, acceptDownloads: true });
   await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(srv.base).origin });
   const app = await ctx.newPage();
   await app.addInitScript(() => { try { localStorage.setItem('codely-intro-seen', 'true'); } catch (e) {} });
   await app.goto(srv.base + '#home');
   await app.waitForFunction(() => window.CX && CX.reg && CX.reg.byId && window.CodelyCustomize && window.CodelyZip, null, { timeout: 30000 });
+  if (fixtures) await app.evaluate((src) => { var list = []; var R0 = window.R; window.R = function (r) { list.push(r); }; try { (0, eval)(src); } finally { window.R = R0; } var built = CodelyRegistry.build(list, {}); built.list.forEach(function (rec) { CX.reg.byId[rec.id] = rec; CX.reg.list.push(rec); }); }, fs.readFileSync(fixtures, 'utf8'));
   const render = await ctx.newPage();
   const errs = [];
   render.on('pageerror', (e) => errs.push('pageerror: ' + String(e.message || e).slice(0, 300)));
@@ -199,6 +208,8 @@ function withClipboard(fn) { const run = clipboardLock.then(fn, fn); clipboardLo
 /* ---------- per-component browser checks ---------- */
 async function browserPhase(w, comp, r, a, evDir) {
   const want = (c) => a.checks.includes(c);
+  /* Start from a blank page so relative URLs never resolve against a previous export. */
+  await w.render.goto('about:blank').catch(() => {});
   const [prep] = await w.app.evaluate(prepareInApp, [comp.id]);
   if (!prep || !prep.found) { for (const c of BROWSER_CHECKS) if (want(c)) set(r, c, 'fail', ['component not found in CX.reg (app registry)']); return; }
   if (prep.prepareError) { for (const c of BROWSER_CHECKS) if (want(c) && r[c].status === 'untested') set(r, c, 'fail', ['app pipeline threw: ' + prep.prepareError]); return; }
@@ -225,6 +236,8 @@ async function browserPhase(w, comp, r, a, evDir) {
       const bad = loadErr || per[vw].errs.length || (m && (m.overflowX && m.offenders.length || m.maxVisibleArea === 0 || (m.contrast && m.contrast.lowCount)));
       if (bad) per[vw].shot = await saveEv('preview-' + vw + '.png', w.render);
     }
+    r.__viewports = {};
+    for (const v of Object.keys(per)) { const p = per[v], m = p.m || {}; r.__viewports[v] = { loadError: p.loadErr || null, errors: p.errs, overflowCssPx: m.scrollWidth != null ? Math.max(0, m.scrollWidth - m.vw) : null, overflowOffenders: m.offenders || [], visibleAreaPx: m.maxVisibleArea != null ? m.maxVisibleArea : null, root: m.root || null, unnamed: p.unnamed || null, contrast: m.contrast || null, motion: m.motion || null, screenshot: p.shot ? path.relative(path.dirname(path.dirname(evDir)), p.shot).replace(/\\/g, '/') : null }; }
     const vws = Object.keys(per).map(Number);
     const loadFails = vws.filter((v) => per[v].loadErr);
     set(r, 'preview-render', loadFails.length ? 'fail' : 'pass', loadFails.map((v) => v + 'px: ' + per[v].loadErr), { viewports: vws });
@@ -246,9 +259,16 @@ async function browserPhase(w, comp, r, a, evDir) {
     let reduced = null;
     try { await w.render.setContent(prep.previewDoc, { waitUntil: 'load', timeout: 15000 }); await w.render.waitForTimeout(300); reduced = (await w.render.evaluate(measureRender, { selector: prep.selector, motion: true })).motion; } catch (e) { /* recorded below */ }
     await w.render.emulateMedia({ reducedMotion: 'no-preference' });
+    r.__reduce = { normal: normal || null, reduced: reduced || null };
     if (!normal || !reduced) set(r, 'reduced-motion', 'untested', ['could not measure']);
-    else if (!normal.running && !reduced.running) set(r, 'reduced-motion', 'skipped', [], { reason: 'no running CSS/WAAPI animation detected (JS-driven motion is not measured)' });
-    else if (reduced.longOrInfinite > 0) { await saveEv('reduced-motion-390.png', w.render); set(r, 'reduced-motion', 'fail', [reduced.longOrInfinite + ' long or infinite animation(s) still running with reduce (normal: ' + normal.longOrInfinite + ')']); }
+    else if (!normal.running && !reduced.running) {
+      const css = String(comp.recipe.css || ''), js = typeof comp.recipe.js === 'string' ? comp.recipe.js : '';
+      const notes = [];
+      if (/transition\s*:|transition-duration/.test(css) && !/prefers-reduced-motion/.test(css)) notes.push('CSS transitions without a prefers-reduced-motion block (interaction motion is not exercised)');
+      if (/requestAnimationFrame|setInterval|\.animate\(/.test(js) && !/prefers-reduced-motion|matchMedia/.test(js)) notes.push('JS motion without a matchMedia(prefers-reduced-motion) guard');
+      set(r, 'reduced-motion', 'skipped', notes, { reason: 'no running animation at load; needs manual review' + (notes.length ? ': ' + notes.join('; ') : '') });
+    }
+    else if (reduced.longOrInfinite > 0) { r.__reduce.screenshot = path.relative(path.dirname(path.dirname(evDir)), await saveEv('reduced-motion-390.png', w.render)).replace(/\\/g, '/'); set(r, 'reduced-motion', 'fail', [reduced.longOrInfinite + ' long or infinite animation(s) still running with reduce (normal: ' + normal.longOrInfinite + ')']); }
     else set(r, 'reduced-motion', 'pass', [], { normal, reduced });
   }
 
@@ -270,33 +290,43 @@ async function browserPhase(w, comp, r, a, evDir) {
     }
   }
 
-  /* 13: ZIP parity */
+  /* 13: ZIP parity, for the baseline (default) export and a customized export */
   if (want('zip-parity')) {
-    if (!prep.zip) set(r, 'zip-parity', 'fail', ['CX.exportZip produced no archive']);
-    else {
+    const checkZip = (z, label) => {
+      if (!z) return { status: 'fail', problems: [label + ': CX.exportZip produced no archive'] };
       const problems = [];
       let entries = [];
-      try { entries = readZip(Buffer.from(prep.zip.base64, 'base64')); } catch (e) { problems.push('unreadable zip: ' + e.message); }
-      const bad = entries.filter((e) => !e.crcOk); if (bad.length) problems.push('CRC mismatch: ' + bad.map((e) => e.path).join(', '));
+      const bytes = Buffer.from(z.base64, 'base64');
+      try { entries = readZip(bytes); } catch (e) { problems.push(label + ': unreadable zip: ' + e.message); }
+      const bad = entries.filter((e) => !e.crcOk); if (bad.length) problems.push(label + ': CRC mismatch: ' + bad.map((e) => e.path).join(', '));
       const top = [...new Set(entries.map((e) => e.path.split('/')[0]))];
-      if (entries.length && top.length !== 1) problems.push('zip has ' + top.length + ' top-level folders');
-      if (entries.length && !entries.some((e) => /\/README\.md$/.test(e.path))) problems.push('README.md missing');
-      for (const f of prep.zip.formats) if (entries.length && !entries.some((e) => e.path.split('/')[1] === f)) problems.push('format folder missing: ' + f);
-      for (const f of prep.zip.expectedHtmlFiles) {
+      if (entries.length && top.length !== 1) problems.push(label + ': zip has ' + top.length + ' top-level folders');
+      if (entries.length && !entries.some((e) => /\/README\.md$/.test(e.path))) problems.push(label + ': README.md missing');
+      for (const f of z.formats) if (entries.length && !entries.some((e) => e.path.split('/')[1] === f)) problems.push(label + ': format folder missing: ' + f);
+      const files = [];
+      for (const f of z.expectedHtmlFiles) {
         const e = entries.find((x) => x.path.endsWith('/html/' + f.path));
-        if (!e) problems.push('html/' + f.path + ' missing');
-        else if (e.content.toString('utf8') !== f.content) problems.push('html/' + f.path + ' differs from the customized code');
+        const exp = sha256(Buffer.from(f.content, 'utf8')), obs = e ? sha256(e.content) : null;
+        files.push({ path: e ? e.path : 'html/' + f.path, expectedSha256: exp, observedSha256: obs });
+        if (!e) problems.push(label + ': html/' + f.path + ' missing');
+        else if (exp !== obs) problems.push(label + ': html/' + f.path + ' differs from the ' + (label === 'baseline' ? 'default' : 'customized') + ' code');
       }
-      const css = entries.find((x) => x.path.endsWith('/html/style.css'));
-      if (prep.zip.control && /^(accent|ink|background|color:)/.test(prep.zip.control.key) && css && css.content.toString('utf8').toLowerCase().indexOf(String(prep.zip.control.to).toLowerCase()) === -1) problems.push('customized value ' + prep.zip.control.to + ' (' + prep.zip.control.key + ') not found in html/style.css');
-      set(r, 'zip-parity', problems.length ? 'fail' : 'pass', problems, { control: prep.zip.control, entries: entries.length });
-    }
+      if (z.control && /^(accent|ink|background|color:)/.test(z.control.key) && entries.length) {
+        const all = entries.filter((x) => /\/html\//.test(x.path)).map((x) => x.content.toString('utf8').toLowerCase()).join('\n');
+        if (all.indexOf(String(z.control.to).toLowerCase()) === -1) problems.push(label + ': customized value ' + z.control.to + ' (' + z.control.key + ') not found in the html export files');
+      }
+      return { status: problems.length ? 'fail' : 'pass', problems, zipSha256: sha256(bytes), entries: entries.length, files, control: z.control || null };
+    };
+    const baseline = checkZip(prep.baselineZip, 'baseline');
+    const customized = checkZip(prep.zip, 'customized');
+    set(r, 'zip-parity', baseline.status === 'fail' || customized.status === 'fail' ? 'fail' : 'pass', baseline.problems.concat(customized.problems), { baseline, customized });
   }
 
   /* 12: standalone export opened from disk, outside the app */
   if (want('standalone-export')) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-export-'));
     const problems = [];
+    r.__export = {};
     try {
       for (const f of prep.exportFiles) fs.writeFileSync(path.join(dir, f.path), f.content);
       const idx = prep.exportFiles.find((f) => f.path === 'index.html');
@@ -319,7 +349,15 @@ async function browserPhase(w, comp, r, a, evDir) {
         const errs = w.errs.filter((e) => !/ERR_NAME_NOT_RESOLVED|ERR_INTERNET_DISCONNECTED|net::/.test(e));
         if (errs.length) problems.push(vw + 'px: ' + errs.slice(0, 2).join(' | '));
         if (m.maxVisibleArea === 0) problems.push(vw + 'px: nothing visible');
-        if (errs.length || m.maxVisibleArea === 0) await saveEv('standalone-' + vw + '.png', w.render);
+        r.__export[vw] = { errors: errs, visibleAreaPx: m.maxVisibleArea, overflowCssPx: Math.max(0, m.scrollWidth - m.vw), overflowOffenders: m.offenders, root: m.root || null, screenshot: null };
+        /* The preview centres components in a flex body, which can hide overflow that a
+           normal page shows; the exported page uses normal flow, so measure it too. */
+        if (m.overflowX && m.offenders.length && r['no-h-overflow'] && a.checks.includes('no-h-overflow')) {
+          const prev = r['no-h-overflow'];
+          set(r, 'no-h-overflow', 'fail', (prev.status === 'fail' ? prev.problems : []).concat('standalone export ' + vw + 'px: scrollWidth ' + m.scrollWidth + ' > ' + m.vw + ' (' + m.offenders.map((o) => o.el + '→' + o.right).join(', ') + ')'), { failingViewports: (prev.failingViewports || []).concat('export-' + vw) });
+          r.__export[vw].screenshot = path.relative(path.dirname(path.dirname(evDir)), await saveEv('standalone-overflow-' + vw + '.png', w.render)).replace(/\\/g, '/');
+        }
+        if (errs.length || m.maxVisibleArea === 0) r.__export[vw].screenshot = path.relative(path.dirname(path.dirname(evDir)), await saveEv('standalone-' + vw + '.png', w.render)).replace(/\\/g, '/');
       }
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
     set(r, 'standalone-export', problems.length ? 'fail' : 'pass', problems);
@@ -345,15 +383,35 @@ async function browserPhase(w, comp, r, a, evDir) {
       if (clip === '__codely_quality_sentinel__') problems.push('Copy did not write to the clipboard');
       else if (clip !== nl(shown)) { const i = firstDiff(clip, nl(shown)); problems.push('clipboard differs from the code shown at char ' + i + ': ' + JSON.stringify((clip || '').slice(i, i + 40)) + ' vs ' + JSON.stringify((nl(shown) || '').slice(i, i + 40))); }
       if (clip !== '__codely_quality_sentinel__' && expected != null && clip !== expected) problems.push('clipboard differs from the html export file ' + prep.exportFiles[0].path);
-      set(r, 'clipboard', problems.length ? 'fail' : 'pass', problems);
+      set(r, 'clipboard', problems.length ? 'fail' : 'pass', problems, { expectedSha256: expected != null ? sha256(expected) : null, observedSha256: clip != null ? sha256(clip) : null, shownSha256: shown != null ? sha256(nl(shown)) : null });
+      /* Real downloads from the code viewer (File button), one per file tab of the
+         default HTML export: index.html, style.css and script.js when present. */
+      if (want('standalone-export')) {
+        const downloads = [];
+        for (let i = 0; i < prep.exportFiles.length; i++) {
+          const f = prep.exportFiles[i];
+          await app.click('[data-code] [data-i="' + i + '"]').catch(() => {});
+          const dl = await Promise.all([app.waitForEvent('download', { timeout: 8000 }), app.click('[data-code] [data-dl]')]).then(([d]) => d, () => null);
+          let body = null;
+          if (dl) { const p = await dl.path().catch(() => null); if (p) body = fs.readFileSync(p); }
+          const exp = sha256(Buffer.from(f.content, 'utf8')), obs = body ? sha256(body) : null;
+          downloads.push({ path: f.path, suggestedName: dl ? dl.suggestedFilename() : null, expectedSha256: exp, observedSha256: obs, ok: exp === obs });
+        }
+        const prev = r['standalone-export'];
+        const bad = downloads.filter((d) => !d.ok).map((d) => 'download ' + d.path + (d.observedSha256 ? ' differs from the export file' : ' did not complete'));
+        set(r, 'standalone-export', prev.status === 'fail' || bad.length ? 'fail' : prev.status, (prev.problems || []).concat(bad), { downloads });
+      }
     }
   });
   r.__evidence = evidence;
 }
 
 /* ---------- reporting ---------- */
-function toRecord(comp, r, ctx, attempts, startedAt) {
+function toRecord(comp, r, ctx, attempts, startedAt, history, attemptBase) {
   const evidence = r.__evidence || []; delete r.__evidence;
+  const viewportMeasurements = r.__viewports || null; delete r.__viewports;
+  const reducedMotion = r.__reduce || null; delete r.__reduce;
+  const exportMeasurements = r.__export || null; delete r.__export;
   const statuses = Object.values(r).map((x) => x.status);
   return {
     schema: SCHEMA,
@@ -368,12 +426,20 @@ function toRecord(comp, r, ctx, attempts, startedAt) {
     viewports: ctx.viewports,
     media: { colorScheme: 'dark', reducedMotionProfiles: ['no-preference', 'reduce'] },
     attempts,
+    /* Attempt number across runs: a rerun of a failed component appends attempt N+1
+       and keeps the earlier record in results.jsonl. */
+    attempt: (attemptBase || 0) + attempts,
+    failedAttempts: history || [],
+    viewportMeasurements,
+    exportMeasurements,
+    reducedMotion,
     startedAt,
     finishedAt: new Date().toISOString(),
     overall: statuses.includes('fail') ? 'fail' : statuses.every((s) => s === 'skipped') ? 'skipped' : statuses.includes('untested') ? 'untested' : 'pass',
     checks: r,
     evidence,
-    reproduce: `node tools/quality/engine.js --ids ${comp.id} --viewports ${ctx.viewports.join(',')}`,
+    ...(comp.fixture ? { fixture: true, expect: comp.expect } : {}),
+    reproduce: `node tools/quality/engine.js${ctx.fixtures ? ' --fixtures ' + ctx.fixtures : ''} --ids ${comp.id} --viewports ${ctx.viewports.join(',')}`,
   };
 }
 
@@ -406,27 +472,32 @@ function writeReports(dir, ctx, records, a) {
 }
 
 async function main() {
+  const runStartedAt = new Date().toISOString();
   const a = parseArgs(process.argv.slice(2));
   const runDir = path.resolve(a.resume || a.out || path.join(ROOT, 'work', 'quality', 'run-' + new Date().toISOString().replace(/[:.]/g, '-')));
   fs.mkdirSync(runDir, { recursive: true });
   const ckpt = path.join(runDir, 'results.jsonl');
   const inv = loadInventory(ROOT);
+  if (a.fixtures) { inv.components = loadFixtures(path.resolve(a.fixtures)); }
   const ids = idChecks(inv);
   const manifest = fingerprintManifest(inv);
   fs.writeFileSync(path.join(runDir, 'fingerprints.json'), JSON.stringify(manifest, null, 1));
   const diff = a.baseline ? fingerprintDiff(JSON.parse(fs.readFileSync(a.baseline, 'utf8')), manifest) : null;
-  if (a.resume && fs.existsSync(path.join(runDir, 'options.json'))) Object.assign(a, JSON.parse(fs.readFileSync(path.join(runDir, 'options.json'), 'utf8')), { resume: a.resume });
+  if (a.resume && fs.existsSync(path.join(runDir, 'options.json'))) Object.assign(a, JSON.parse(fs.readFileSync(path.join(runDir, 'options.json'), 'utf8')), { resume: a.resume, rerunFailed: a.rerunFailed });
   else fs.writeFileSync(path.join(runDir, 'options.json'), JSON.stringify(a, null, 1));
   const selected = selectComponents(inv, a);
   const done = new Map();
-  if (fs.existsSync(ckpt)) for (const line of fs.readFileSync(ckpt, 'utf8').split('\n')) { if (!line.trim()) continue; try { const rec = JSON.parse(line); done.set(rec.componentId, rec); } catch (e) { /* torn last line after a crash */ } }
+  const allAttempts = new Map(); /* componentId -> every record, oldest first */
+  let torn = 0;
+  if (fs.existsSync(ckpt)) for (const line of fs.readFileSync(ckpt, 'utf8').split('\n')) { if (!line.trim()) continue; try { const rec = JSON.parse(line); done.set(rec.componentId, rec); (allAttempts.get(rec.componentId) || allAttempts.set(rec.componentId, []).get(rec.componentId)).push(rec); } catch (e) { torn++; /* torn last line after a crash: that component is simply run again */ } }
+  if (torn) console.log(`quality-engine: ignored ${torn} incomplete checkpoint line(s)`);
   /* A checkpointed result is reused only if the component and revision are unchanged. */
-  const todo = selected.filter((c) => { const d = done.get(c.id); return !(d && d.fingerprint.sha256 === c.fingerprint.sha256 && d.sourceRevision === inv.git.revision); });
-  const ctx = { git: inv.git, viewports: a.viewports, inventoryTotal: inv.components.length, selected: selected.length, orphans: ids.orphans };
+  const todo = selected.filter((c) => { const d = done.get(c.id); if (a.rerunFailed && d && (d.overall === 'fail' || d.overall === 'untested')) return true; return !(d && d.fingerprint.sha256 === c.fingerprint.sha256 && d.sourceRevision === inv.git.revision); });
+  const ctx = { fixtures: a.fixtures ? path.relative(ROOT, path.resolve(a.fixtures)).replace(/\\/g, '/') : null, git: inv.git, viewports: a.viewports, inventoryTotal: inv.components.length, selected: selected.length, orphans: ids.orphans };
   console.log(`quality-engine: ${selected.length} selected, ${selected.length - todo.length} already checkpointed, ${todo.length} to run → ${runDir}`);
 
   const idProblemsFor = (c) => ids.perComponent.get(c.id + '@' + c.sourceFile + '#' + c.sourceIndex) || [];
-  const append = (rec) => { fs.appendFileSync(ckpt, JSON.stringify(rec) + '\n'); done.set(rec.componentId, rec); };
+  const append = (rec) => { fs.appendFileSync(ckpt, JSON.stringify(rec) + '\n'); done.set(rec.componentId, rec); (allAttempts.get(rec.componentId) || allAttempts.set(rec.componentId, []).get(rec.componentId)).push(rec); };
   let stopping = false;
   process.on('SIGINT', () => { if (stopping) process.exit(130); stopping = true; console.log('\nStopping after the components in progress. Resume with --resume ' + runDir); });
 
@@ -443,11 +514,12 @@ async function main() {
       let completed = 0;
       const t0 = Date.now();
       const worker = async (n) => {
-        let w = await newWorker(browser, srv, state);
+        let w = await newWorker(browser, srv, state, a.fixtures && path.resolve(a.fixtures));
         while (queue.length && !stopping) {
           const comp = queue.shift();
           const startedAt = new Date().toISOString();
           let r, attempts = 0, lastErr = null;
+          const history = [];
           while (attempts <= a.retries) {
             attempts++;
             r = staticPhase(comp, idProblemsFor(comp), diff, a);
@@ -456,12 +528,13 @@ async function main() {
               lastErr = null; break;
             } catch (e) {
               lastErr = String(e.message || e).split('\n')[0];
+              history.push({ attempt: attempts, error: lastErr, at: new Date().toISOString(), partialChecks: Object.fromEntries(Object.entries(r).filter(([k]) => !k.startsWith('__')).map(([k, v]) => [k, v.status])) });
               await w.ctx.close().catch(() => {});
-              w = await newWorker(browser, srv, state);
+              w = await newWorker(browser, srv, state, a.fixtures && path.resolve(a.fixtures));
             }
           }
           if (lastErr) for (const c of BROWSER_CHECKS) if (r[c].status === 'untested') r[c] = { status: 'untested', problems: ['engine error: ' + lastErr], reason: 'engine-error' };
-          append(toRecord(comp, r, ctx, attempts, startedAt));
+          append(toRecord(comp, r, ctx, attempts, startedAt, history, (done.get(comp.id) && done.get(comp.id).attempt) || 0));
           completed++;
           if (completed % 25 === 0 || !queue.length) console.log(`  ${completed}/${todo.length} (${Math.round((Date.now() - t0) / 1000)}s, worker ${n})`);
         }
@@ -476,9 +549,24 @@ async function main() {
   }
   const records = selected.map((c) => done.get(c.id)).filter(Boolean);
   const report = writeReports(runDir, ctx, records, a);
+  /* Component Quality Report v1 (shared contract), validated on every write so an
+     interrupted run still leaves a valid report with run.complete = false. */
+  const metaFile = path.join(runDir, 'run-meta.json');
+  const meta = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')) : { startedAt: runStartedAt };
+  if (ctx.browserVersion) meta.browser = 'Chrome ' + ctx.browserVersion;
+  fs.writeFileSync(metaFile, JSON.stringify(meta, null, 1));
+  const classFile = path.join(ROOT, 'docs', 'quality', 'classifications.json');
+  const contract = Contract.buildReport({ records, attempts: allAttempts, selection: selected.map((c) => c.id), inventory: inv, root: ROOT, runId: path.basename(runDir), startedAt: meta.startedAt, endedAt: new Date().toISOString(), complete: records.length === selected.length, viewports: a.viewports, browser: meta.browser || 'unknown', reportDir: runDir, classifications: fs.existsSync(classFile) ? JSON.parse(fs.readFileSync(classFile, 'utf8')).components : null });
+  const cpath = path.join(runDir, 'component-quality-report-v1.json');
+  fs.writeFileSync(cpath, JSON.stringify(contract, null, 1));
+  const schemaErrors = Contract.schemaIntact() ? Contract.validateSchema(contract) : ['shared schema missing or altered'];
+  const semanticErrors = Contract.validateSemantics(contract, runDir);
+  fs.writeFileSync(path.join(runDir, 'contract-validation.json'), JSON.stringify({ schemaSha256: Contract.SCHEMA_SHA256, schemaErrors, semanticErrors }, null, 1));
+  console.log(`contract v1: ${schemaErrors.length} schema error(s), ${semanticErrors.length} semantic error(s) → ${cpath}`);
+  if (schemaErrors.length || semanticErrors.length) process.exitCode = 1;
   console.log(`quality-engine: ${records.length}/${selected.length} complete. ${report.overall.pass} pass, ${report.overall.fail} fail, ${report.overall.skipped} skipped, ${report.overall.untested} untested. Summary: ${path.join(runDir, 'summary.md')}`);
   if (records.length < selected.length) console.log('Interrupted: resume with  node tools/quality/engine.js --resume ' + runDir);
-  process.exit(0);
+  process.exit(process.exitCode || 0);
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });

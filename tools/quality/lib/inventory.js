@@ -114,4 +114,15 @@ function fingerprintDiff(baseline, current) {
   return out;
 }
 
-module.exports = { loadInventory, idChecks, fingerprint, fingerprintManifest, fingerprintDiff, slug, appRid, sha };
+/* Test fixtures: a recipes-style file (R({...}) calls) appended to the inventory
+   as loaded components, used to prove each check passes and fails correctly. */
+function loadFixtures(file) {
+  const vm = require('vm');
+  const recipes = []; let i = 0;
+  const ctx = { R: (rec) => { i++; Object.defineProperties(rec, { __sourceFile: { value: path.basename(file), enumerable: false }, __sourceIndex: { value: i, enumerable: false } }); recipes.push(rec); } };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
+  return recipes.map((rec) => ({ id: rec.id || slug(rec.n), appId: appRid(rec.n), name: rec.n, category: rec.c, sourceFile: rec.__sourceFile, sourceIndex: rec.__sourceIndex, loaded: true, selector: rec.s || '', layout: rec.p === 'full' ? 'full' : 'center', hasJs: !!rec.js, fingerprint: fingerprint(rec), inRegistryJson: true, duplicateOf: null, fixture: true, expect: rec.expect || null, recipe: rec }));
+}
+
+module.exports = { loadFixtures, loadInventory, idChecks, fingerprint, fingerprintManifest, fingerprintDiff, slug, appRid, sha };
