@@ -1,0 +1,1050 @@
+{
+  "generatedAt": "2026-12-16T10:03:11.044Z",
+  "roots": [
+    "~\\OneDrive\\CODELY_HANDOFFS",
+    "~\\OneDrive\\Documents\\CODELY_HANDOFFS",
+    "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS"
+  ],
+  "want": [
+    "005a4ba65f3c8c3281c7e8e39c804aa1f565691f",
+    "14b277b3a118756f70c07e7438c659e2836dad18",
+    "b7402ce15b3a2dc0e6bba078c25c6f9dd5462cae",
+    "f42384222eb8a431d0ad1638ffd524f123278492"
+  ],
+  "manifests": [
+    {
+      "manifest": "~\\OneDrive\\CODELY_HANDOFFS\\CODEX_03\\agent03-continued-7f98f67\\SHA256SUMS.txt",
+      "entries": [
+        {
+          "file": "agent03-continued-7f98f67.bundle",
+          "expected": "ee65078ee097b7c76002bd500f0cd81afc0ff742564734a1258506304f8b1a86",
+          "actual": "ee65078ee097b7c76002bd500f0cd81afc0ff742564734a1258506304f8b1a86",
+          "status": "match"
+        },
+        {
+          "file": "patches/0001-qa-agent03-mobile-panel-acceptance-tests-and-recipe-.patch",
+          "expected": "a8cc4b4a8cbeb1f3681786f210c3520361fe30d0d61397a0b6f109df9b15a5c6",
+          "actual": "a8cc4b4a8cbeb1f3681786f210c3520361fe30d0d61397a0b6f109df9b15a5c6",
+          "status": "match"
+        },
+        {
+          "file": "patches/0002-qa-agent03-component-level-reconciliation-of-recipes.patch",
+          "expected": "70c8b5de6d3bcdfee21785101bd2ca7792d2cf272e27744d986bedb9e2f9289a",
+          "actual": "70c8b5de6d3bcdfee21785101bd2ca7792d2cf272e27744d986bedb9e2f9289a",
+          "status": "match"
+        },
+        {
+          "file": "CONTINUED_ACCEPTANCE_REPORT.md",
+          "expected": "7bce6e44b42be19ac51eb2e395c4829effab80d56b44433749a438ed03404faf",
+          "actual": "7bce6e44b42be19ac51eb2e395c4829effab80d56b44433749a438ed03404faf",
+          "status": "match"
+        },
+        {
+          "file": "TRANSFER.md",
+          "expected": "91105191ce84482c3716a5ffcd3cbec8c75e981b3fa9da8e68d92f08915d0130",
+          "actual": "91105191ce84482c3716a5ffcd3cbec8c75e981b3fa9da8e68d92f08915d0130",
+          "status": "match"
+        }
+      ]
+    }
+  ],
+  "verifiedArchives": [
+    {
+      "record": "~\\OneDrive\\CODELY_HANDOFFS\\VERIFIED_ARCHIVES\\1b6f03b1aab18f22fb79c7f734fd83b8e2739e819be0e26ae427bc6ae3052676.txt",
+      "file": "CLAUDE_02\\CODELY_CLAUDE02_HANDOFF_2186_1f5f364.zip",
+      "expected": "1b6f03b1aab18f22fb79c7f734fd83b8e2739e819be0e26ae427bc6ae3052676",
+      "actual": "1b6f03b1aab18f22fb79c7f734fd83b8e2739e819be0e26ae427bc6ae3052676",
+      "status": "match"
+    },
+    {
+      "record": "~\\OneDrive\\Documents\\CODELY_HANDOFFS\\VERIFIED_ARCHIVES\\1b6f03b1aab18f22fb79c7f734fd83b8e2739e819be0e26ae427bc6ae3052676.txt",
+      "file": "CLAUDE_02\\CODELY_CLAUDE02_HANDOFF_2186_1f5f364.zip",
+      "expected": "1b6f03b1aab18f22fb79c7f734fd83b8e2739e819be0e26ae427bc6ae3052676",
+      "actual": "1b6f03b1aab18f22fb79c7f734fd83b8e2739e819be0e26ae427bc6ae3052676",
+      "status": "match"
+    },
+    {
+      "record": "~\\OneDrive\\Documents\\CODELY_HANDOFFS\\VERIFIED_ARCHIVES\\551cf3c834547af0960dfe4bba2f6fc27ef5c0421f2a7751b223958301c65d85.txt",
+      "file": "BRAND_ASSETS\\Codely_Brand_Board.png",
+      "expected": "551cf3c834547af0960dfe4bba2f6fc27ef5c0421f2a7751b223958301c65d85",
+      "actual": "551cf3c834547af0960dfe4bba2f6fc27ef5c0421f2a7751b223958301c65d85",
+      "status": "match"
+    },
+    {
+      "record": "~\\OneDrive\\Documents\\CODELY_HANDOFFS\\VERIFIED_ARCHIVES\\d2604572e5c682c22cc28adbd24e6fc26fc01be80e02738725951102bd97d5ab.txt",
+      "file": "BRAND_ASSETS\\Codely_Brand_Board.pdf",
+      "expected": "d2604572e5c682c22cc28adbd24e6fc26fc01be80e02738725951102bd97d5ab",
+      "actual": "d2604572e5c682c22cc28adbd24e6fc26fc01be80e02738725951102bd97d5ab",
+      "status": "match"
+    }
+  ],
+  "bundles": [
+    {
+      "bundle": "~\\OneDrive\\CODELY_HANDOFFS\\CODEX_02\\Codely_Agent02_Combined_544b6fa.bundle",
+      "sha256": "c222f2dc5bb676558e32acc00a2bf5afe0d065e40aa9caeeba241fad0da60edc",
+      "size": 5020615,
+      "format": "2",
+      "prerequisites": [],
+      "heads": [
+        {
+          "sha": "544b6fa98cf4e2d2eee00a4c539b6021ab1db5fd",
+          "ref": "refs/heads/codex/handoff-agent03-544b6fa"
+        }
+      ],
+      "rehearsal": {
+        "status": "pass",
+        "thin": false,
+        "commits": 183,
+        "fsck": "ok",
+        "bundleVerify": "ok"
+      },
+      "wanted": {
+        "005a4ba65f3c8c3281c7e8e39c804aa1f565691f": "absent",
+        "14b277b3a118756f70c07e7438c659e2836dad18": "absent",
+        "b7402ce15b3a2dc0e6bba078c25c6f9dd5462cae": "absent",
+        "f42384222eb8a431d0ad1638ffd524f123278492": "absent"
+      },
+      "headTrees": [
+        {
+          "ref": "refs/heads/codex/handoff-agent03-544b6fa",
+          "sha": "544b6fa98cf4e2d2eee00a4c539b6021ab1db5fd",
+          "tree": "19e35204182b0e88bf4abc990b982ad1b068de2c"
+        }
+      ]
+    },
+    {
+      "bundle": "~\\OneDrive\\CODELY_HANDOFFS\\CODEX_03\\agent03-continued-7f98f67\\agent03-continued-7f98f67.bundle",
+      "sha256": "ee65078ee097b7c76002bd500f0cd81afc0ff742564734a1258506304f8b1a86",
+      "size": 284461,
+      "format": "2",
+      "prerequisites": [
+        "607da7fe461352d2216f9bde95e61006f2f93b8c"
+      ],
+      "heads": [
+        {
+          "sha": "7f98f67ab769e7bb9957ce79caf6a6e8140a4cb2",
+          "ref": "refs/heads/qa/agent03-continued-acceptance"
+        }
+      ],
+      "prerequisiteCheck": {
+        "status": "present-in-host",
+        "host": "~\\OneDrive\\Documents\\Director\\codely-phase11"
+      },
+      "rehearsal": {
+        "status": "pass",
+        "thin": true,
+        "commits": 278,
+        "fsck": "ok",
+        "bundleVerify": "ok"
+      },
+      "wanted": {
+        "005a4ba65f3c8c3281c7e8e39c804aa1f565691f": "absent",
+        "14b277b3a118756f70c07e7438c659e2836dad18": "absent",
+        "b7402ce15b3a2dc0e6bba078c25c6f9dd5462cae": "absent",
+        "f42384222eb8a431d0ad1638ffd524f123278492": "absent"
+      },
+      "headTrees": [
+        {
+          "ref": "refs/heads/qa/agent03-continued-acceptance",
+          "sha": "7f98f67ab769e7bb9957ce79caf6a6e8140a4cb2",
+          "tree": "f54f70bc4ebdfe5dafdae109274b977a4c55297d"
+        }
+      ]
+    },
+    {
+      "bundle": "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS\\CLAUDE_01\\codely-agent01-branch.bundle",
+      "sha256": "c25b2ea79e629f97e8851344fecab22654c24de2bfd22bbd3f4e2e9a886fa71b",
+      "size": 5425516,
+      "format": "2",
+      "prerequisites": [],
+      "heads": [
+        {
+          "sha": "f42384222eb8a431d0ad1638ffd524f123278492",
+          "ref": "refs/heads/claude/agent01-creative-studio-2186-integration"
+        }
+      ],
+      "rehearsal": {
+        "status": "pass",
+        "thin": false,
+        "commits": 204,
+        "fsck": "ok",
+        "bundleVerify": "ok"
+      },
+      "wanted": {
+        "005a4ba65f3c8c3281c7e8e39c804aa1f565691f": "absent",
+        "14b277b3a118756f70c07e7438c659e2836dad18": "absent",
+        "b7402ce15b3a2dc0e6bba078c25c6f9dd5462cae": "absent",
+        "f42384222eb8a431d0ad1638ffd524f123278492": "present"
+      },
+      "headTrees": [
+        {
+          "ref": "refs/heads/claude/agent01-creative-studio-2186-integration",
+          "sha": "f42384222eb8a431d0ad1638ffd524f123278492",
+          "tree": "0fab2a534080760971647826ea75aa165d7e134e"
+        }
+      ]
+    },
+    {
+      "bundle": "~\\OneDrive\\CODELY_HANDOFFS\\CLAUDE_02\\CODELY_CLAUDE02_HANDOFF_2186_1f5f364.zip!CODELY_CLAUDE02_HANDOFF_2200\\bundle\\codely-claude-2200-full.bundle",
+      "sha256": "8926a71a9d332308cfe108029918df12c4c1b728d5ed383ab3dee3106ee7de79",
+      "size": 5361926,
+      "format": "2",
+      "prerequisites": [],
+      "heads": [
+        {
+          "sha": "1f5f3648ba8a3a92a2b68118bd55ddb418786caa",
+          "ref": "refs/heads/claude/strict-product-audit"
+        }
+      ],
+      "rehearsal": {
+        "status": "pass",
+        "thin": false,
+        "commits": 195,
+        "fsck": "ok",
+        "bundleVerify": "ok"
+      },
+      "wanted": {
+        "005a4ba65f3c8c3281c7e8e39c804aa1f565691f": "absent",
+        "14b277b3a118756f70c07e7438c659e2836dad18": "absent",
+        "b7402ce15b3a2dc0e6bba078c25c6f9dd5462cae": "absent",
+        "f42384222eb8a431d0ad1638ffd524f123278492": "absent"
+      },
+      "headTrees": [
+        {
+          "ref": "refs/heads/claude/strict-product-audit",
+          "sha": "1f5f3648ba8a3a92a2b68118bd55ddb418786caa",
+          "tree": "162b1a0473169863b737558cd2fdf28f8af6837b"
+        }
+      ]
+    },
+    {
+      "bundle": "~\\OneDrive\\CODELY_HANDOFFS\\CLAUDE_02\\CODELY_CLAUDE02_HANDOFF_2186_1f5f364.zip!CODELY_CLAUDE02_HANDOFF_2200\\bundle\\codely-claude-2200.bundle",
+      "sha256": "c53c9abbecf2a5d19579224a1aa1522438c2074295a4458a188bef79f7f2df16",
+      "size": 2536167,
+      "format": "2",
+      "prerequisites": [
+        "8deae09de648729bdc1f63e6183f07cb13b742a5"
+      ],
+      "heads": [
+        {
+          "sha": "1f5f3648ba8a3a92a2b68118bd55ddb418786caa",
+          "ref": "refs/heads/claude/strict-product-audit"
+        }
+      ],
+      "prerequisiteCheck": {
+        "status": "present-in-host",
+        "host": "~\\OneDrive\\Documents\\Director\\codely-phase11"
+      },
+      "rehearsal": {
+        "status": "pass",
+        "thin": true,
+        "commits": 317,
+        "fsck": "ok",
+        "bundleVerify": "ok"
+      },
+      "wanted": {
+        "005a4ba65f3c8c3281c7e8e39c804aa1f565691f": "absent",
+        "14b277b3a118756f70c07e7438c659e2836dad18": "absent",
+        "b7402ce15b3a2dc0e6bba078c25c6f9dd5462cae": "absent",
+        "f42384222eb8a431d0ad1638ffd524f123278492": "absent"
+      },
+      "headTrees": [
+        {
+          "ref": "refs/heads/claude/strict-product-audit",
+          "sha": "1f5f3648ba8a3a92a2b68118bd55ddb418786caa",
+          "tree": "162b1a0473169863b737558cd2fdf28f8af6837b"
+        }
+      ]
+    }
+  ],
+  "patchSeries": [
+    {
+      "dir": "~\\OneDrive\\CODELY_HANDOFFS\\CODEX_03\\agent03-continued-7f98f67\\patches",
+      "patches": [
+        {
+          "file": "0001-qa-agent03-mobile-panel-acceptance-tests-and-recipe-.patch",
+          "sha256": "a8cc4b4a8cbeb1f3681786f210c3520361fe30d0d61397a0b6f109df9b15a5c6",
+          "from": "e0ccf58a0fd2d40fc3c53ea98f176447f6bcbaaa",
+          "subject": "qa(agent03): mobile panel acceptance tests and recipe"
+        },
+        {
+          "file": "0002-qa-agent03-component-level-reconciliation-of-recipes.patch",
+          "sha256": "70c8b5de6d3bcdfee21785101bd2ca7792d2cf272e27744d986bedb9e2f9289a",
+          "from": "7f98f67ab769e7bb9957ce79caf6a6e8140a4cb2",
+          "subject": "qa(agent03): component-level reconciliation of recipes"
+        }
+      ],
+      "replay": {
+        "status": "pass",
+        "base": "607da7fe461352d2216f9bde95e61006f2f93b8c",
+        "bundle": "~\\OneDrive\\CODELY_HANDOFFS\\CODEX_03\\agent03-continued-7f98f67\\agent03-continued-7f98f67.bundle",
+        "results": [
+          {
+            "file": "0001-qa-agent03-mobile-panel-acceptance-tests-and-recipe-.patch",
+            "status": "tree-match",
+            "tree": "985430a7acf7d4386c7ccc4ab3f9389edc37b449",
+            "expectedTree": "985430a7acf7d4386c7ccc4ab3f9389edc37b449"
+          },
+          {
+            "file": "0002-qa-agent03-component-level-reconciliation-of-recipes.patch",
+            "status": "tree-match",
+            "tree": "f54f70bc4ebdfe5dafdae109274b977a4c55297d",
+            "expectedTree": "f54f70bc4ebdfe5dafdae109274b977a4c55297d"
+          }
+        ]
+      }
+    },
+    {
+      "dir": "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS\\CLAUDE_01\\patches",
+      "patches": [
+        {
+          "file": "0001-Fix-F49-continuous-refresh-loop-and-F50-unauthorized.patch",
+          "sha256": "9d19179064ca01fbc0f52221200cac1d1d232716921e27f237b6cc6af217050a",
+          "from": "8568e6b4056cd8d2337e3abd7dc52651037a75da",
+          "subject": "Fix F49 continuous refresh loop and F50 unauthorized"
+        },
+        {
+          "file": "0002-fix-studio-drawer-focus-management-Escape-dismissal-.patch",
+          "sha256": "3a0ecaed86fcccd34cbdc8774b5d87afb317fb37f010e3c94d6cf37692d6b057",
+          "from": "e7954f92d21ecb60dc364c80e3645ff0c1ce8e15",
+          "subject": "fix(studio): drawer focus management, Escape dismissal"
+        },
+        {
+          "file": "0003-fix-auth-interrupted-sign-out-regression-dev-startup.patch",
+          "sha256": "837e92bb70356b9209db6c61b71c62bd0923dda3453ac479fb6060d457578143",
+          "from": "64391effd9c9b7b8d9d4e01a307a658302a4817e",
+          "subject": "fix(auth): interrupted sign-out regression + dev startup"
+        },
+        {
+          "file": "0004-fix-audio-wire-motion-play-motion-stop-cues-to-Motio.patch",
+          "sha256": "5bd63436360597e409a2262e02c8a12db8ac0a7c1a41c2a8fb055c68a3161f75",
+          "from": "35d2b7cb9ef0ac8b26650437079d6274af76195a",
+          "subject": "fix(audio): wire motion-play/motion-stop cues to Motion"
+        },
+        {
+          "file": "0005-fix-auth-F31-all-roles-land-on-homepage-after-sign-i.patch",
+          "sha256": "dc4cfa90c23ddaae2e1a545f20ef5f258aff2f9aabcff00867740d4a2425c32b",
+          "from": "13318ad81f05411bb516f5eb27bf5b5c83afd0cd",
+          "subject": "fix(auth): F31 all roles land on homepage after sign-in"
+        },
+        {
+          "file": "0006-fix-auth-remove-Force-Leave-security-regression.patch",
+          "sha256": "7d15a2893fb9cb99b86db8133c9443fb3cbf8fb2119dd5193792c6fae2bd4177",
+          "from": "943f130a4eb12439888d69cab78523974c66212a",
+          "subject": "fix(auth): remove Force Leave security regression"
+        },
+        {
+          "file": "0007-fix-creator-preserve-motion-settings-when-changing-d.patch",
+          "sha256": "fba03566e506a36118f8a2a0eaaed324d0c799beb003d5d5345f4950ce97f7cc",
+          "from": "f42384222eb8a431d0ad1638ffd524f123278492",
+          "subject": "fix(creator): preserve motion settings when changing"
+        }
+      ],
+      "replay": {
+        "status": "pass",
+        "base": "b51869e4a3980e1b2ec51fd48edf94f600e4a2e7",
+        "bundle": "~\\OneDrive\\CODELY_HANDOFFS\\CODEX_03\\agent03-continued-7f98f67\\agent03-continued-7f98f67.bundle",
+        "results": [
+          {
+            "file": "0001-Fix-F49-continuous-refresh-loop-and-F50-unauthorized.patch",
+            "status": "tree-match",
+            "tree": "677985392d5c5d4227b6bcb522d69b643303d01b",
+            "expectedTree": "677985392d5c5d4227b6bcb522d69b643303d01b"
+          },
+          {
+            "file": "0002-fix-studio-drawer-focus-management-Escape-dismissal-.patch",
+            "status": "tree-match",
+            "tree": "7ebbefeded943840e87993a4dbc8eefab6b229e2",
+            "expectedTree": "7ebbefeded943840e87993a4dbc8eefab6b229e2"
+          },
+          {
+            "file": "0003-fix-auth-interrupted-sign-out-regression-dev-startup.patch",
+            "status": "tree-match",
+            "tree": "da101026161e3920c7b9d04d54f3fb9135087b19",
+            "expectedTree": "da101026161e3920c7b9d04d54f3fb9135087b19"
+          },
+          {
+            "file": "0004-fix-audio-wire-motion-play-motion-stop-cues-to-Motio.patch",
+            "status": "tree-match",
+            "tree": "8ca46db1d5ede36ac043621f401c28bb54227afc",
+            "expectedTree": "8ca46db1d5ede36ac043621f401c28bb54227afc"
+          },
+          {
+            "file": "0005-fix-auth-F31-all-roles-land-on-homepage-after-sign-i.patch",
+            "status": "tree-match",
+            "tree": "15038050d3513b2ef2a632cf7379efe9f3d309a6",
+            "expectedTree": "15038050d3513b2ef2a632cf7379efe9f3d309a6"
+          },
+          {
+            "file": "0006-fix-auth-remove-Force-Leave-security-regression.patch",
+            "status": "tree-match",
+            "tree": "7b653bf95ae43eb172535255e868c064bf02710c",
+            "expectedTree": "7b653bf95ae43eb172535255e868c064bf02710c"
+          },
+          {
+            "file": "0007-fix-creator-preserve-motion-settings-when-changing-d.patch",
+            "status": "tree-match",
+            "tree": "0fab2a534080760971647826ea75aa165d7e134e",
+            "expectedTree": "0fab2a534080760971647826ea75aa165d7e134e"
+          }
+        ]
+      }
+    },
+    {
+      "dir": "~\\OneDrive\\CODELY_HANDOFFS\\CLAUDE_02\\CODELY_CLAUDE02_HANDOFF_2186_1f5f364.zip!CODELY_CLAUDE02_HANDOFF_2200\\patches",
+      "patches": [
+        {
+          "file": "0001-fix-header-search-overlap-grouped-sidebar-with-My-Ac.patch",
+          "sha256": "6641eb06cc319e453c688c26990ee8bb33a8b541a08fb622d4d48108406764f8",
+          "from": "002c28d0f8948d9e5af78d1e697bf9af0110b115",
+          "subject": "fix: header search overlap, grouped sidebar with My"
+        },
+        {
+          "file": "0002-fix-reduced-motion-behaviour-for-six-flagged-compone.patch",
+          "sha256": "81c015aa6a0a7cea228aab9f79a1d7ce87a8e9739493429870d43030b75ed202",
+          "from": "9e8fa9aa8eef1a37f28f9deafff393dadf6e07a7",
+          "subject": "fix: reduced-motion behaviour for six flagged"
+        },
+        {
+          "file": "0003-feat-nine-hand-picked-featured-resources-on-the-home.patch",
+          "sha256": "b0a7288360e21ca2208e3ed60d5403eb6c722caabe359cbb6c5844f2a498e7b6",
+          "from": "33ae00e92982d274cdabe9c54489caf2021a03c5",
+          "subject": "feat: nine hand-picked featured resources on the"
+        },
+        {
+          "file": "0004-feat-add-280-validated-components-recovered-from-the.patch",
+          "sha256": "29fa001dfba9d73505622a3a3f4e87162b2d05eb4a444c9cadbdc07493519e17",
+          "from": "f28aaf02242cd9f4f302e7bf29394e8b3cdcbf44",
+          "subject": "feat: add 280 validated components recovered from the"
+        },
+        {
+          "file": "0005-fix-scoped-reduced-motion-fallbacks-for-268-CSS-moti.patch",
+          "sha256": "1ececf2b599ec952e76367b093af3b6927112925aca45f00992b2a689cdb5857",
+          "from": "1e8d20bf332cd0ac2190f05021b852d561011372",
+          "subject": "fix: scoped reduced-motion fallbacks for 268 CSS-motion"
+        },
+        {
+          "file": "0006-docs-strict-product-audit-IA-review-panel-score-reme.patch",
+          "sha256": "4c3674ad5df416f22ac3b249ce2d83212d9ba0f9ffb54d54238b21dcbd90d352",
+          "from": "d5214bbd3563348035009dcabb4fd2584ad24f5e",
+          "subject": "docs: strict product audit, IA review, panel score,"
+        },
+        {
+          "file": "0007-feat-merge-Code-Checker-and-Code-Doctor-into-one-tab.patch",
+          "sha256": "78d399677eb8d78c43d10494beb393137ddcbf353afb2288eb1afc104ebf9bfa",
+          "from": "62b532af1052af809593b0690b6f3e699bc696ee",
+          "subject": "feat: merge Code Checker and Code Doctor into one"
+        },
+        {
+          "file": "0008-docs-update-IA-review-remediation-plan-and-founder-m.patch",
+          "sha256": "c50920a80858cd13857a1a6894044f4e3277ac59091255327b28768237e2ac1a",
+          "from": "51c9b6bf2971c6290c7aaf1121c4fec13dc7fdf9",
+          "subject": "docs: update IA review, remediation plan and founder"
+        },
+        {
+          "file": "0009-feat-complete-About-page-brand-identity-tagline-cred.patch",
+          "sha256": "ceb91478e1ae50e2ffa321bfbe07b375da55b96530035a7858a41f591083dfe2",
+          "from": "7ff3a958c5914f24f014aa38f8906f772f587582",
+          "subject": "=?UTF-8?q?feat:=20complete=20About=20page=20brand?="
+        },
+        {
+          "file": "0010-docs-expand-design-system-with-complete-component-st.patch",
+          "sha256": "0c9c0f2c21d2ddba9d87f3725da6485457993aafaec6e0e9e802db7e17fd6326",
+          "from": "c50eb75dcb11ada9b9d51ff4d8c4bed12103f8a8",
+          "subject": "docs: expand design system with complete component"
+        },
+        {
+          "file": "0011-feat-integrate-official-mascot-showcase-and-founder-.patch",
+          "sha256": "ab5b66b1e02f603d775ae0c7a6a7b7e4cc9a48f93ebeacbb6cca6138b51a79c3",
+          "from": "23bc9e9054ababd05bb9f47f24beb996f6ba6c46",
+          "subject": "feat: integrate official mascot showcase and founder"
+        },
+        {
+          "file": "0012-docs-record-About-page-portrait-mascot-commit-in-fee.patch",
+          "sha256": "87baaa26bd9b0af0d1a36ec8ae0380edc6cfd4b0a385f267a9e3c4875564e0ba",
+          "from": "d7380920e526d30b0cc25f8514a75047ad6b2ede",
+          "subject": "docs: record About page portrait/mascot commit in"
+        },
+        {
+          "file": "0013-feat-add-38-new-components-across-19-categories-batc.patch",
+          "sha256": "02a45f1968abd086b0999e1d1d44e60ad59e969248cc0aaf3b3b4470e9846cbb",
+          "from": "b531b5e05c599841ff2f95b75652f54000a6d110",
+          "subject": "feat: add 38 new components across 19 categories (batch"
+        },
+        {
+          "file": "0014-feat-add-39-components-across-20-categories-batch-16.patch",
+          "sha256": "89c7ccbc3c384f172d1446ce908177850a6a69fbc319607c7c2f3fc3f210ade6",
+          "from": "6302b27b333c00e035d7be722b18e0dda9f11339",
+          "subject": "feat: add 39 components across 20 categories (batch 16,"
+        },
+        {
+          "file": "0015-feat-add-38-components-across-28-categories-batch-17.patch",
+          "sha256": "afd03d8fa0fec42c3bf7a81d59732d30ef6cf9b1ca90f2b3e7e2ae3e74986e2f",
+          "from": "56e478c0d0f6acaae37e73230171dcd595178e66",
+          "subject": "feat: add 38 components across 28 categories (batch 17,"
+        },
+        {
+          "file": "0016-feat-add-46-components-reaching-1-250-checkpoint-bat.patch",
+          "sha256": "ce6ca5a668028069f2f8dc41171094a60d346c3d94ccf43037157decdb4ed1bb",
+          "from": "1b92ef16a7a9550aea7cb519668ae01f283b9ac4",
+          "subject": "feat: add 46 components, reaching 1,250 checkpoint"
+        },
+        {
+          "file": "0017-docs-update-feedback-matrix-1-250-component-checkpoi.patch",
+          "sha256": "96254a3d90cb046a1f94d2bcd5c5603f5b56f1a165ef40f078d72bfa3c44948f",
+          "from": "990bcb30293d6429682ed16c12404b4a42dd7543",
+          "subject": "=?UTF-8?q?docs:=20update=20feedback=20matrix=20?="
+        },
+        {
+          "file": "0018-fix-graceful-fallback-when-founder-portrait-image-is.patch",
+          "sha256": "c8b2c4d030f593602b9fe604cb100ad2546d17d4e4446ebe8892efbc9c4460ae",
+          "from": "27f5a619538dcf72f4d1c70c292e52d038121035",
+          "subject": "fix: graceful fallback when founder portrait image is"
+        },
+        {
+          "file": "0019-docs-pre-limit-checkpoint-update-handoff-and-feedbac.patch",
+          "sha256": "c07a8ed732d834e17b0b654c4d216cb355f7674a51e070e9683e1395ed8c00f0",
+          "from": "4e606b51c3afd991b97d03109ba0fcb7d61b02a7",
+          "subject": "=?UTF-8?q?docs:=20pre-limit=20checkpoint=20?="
+        },
+        {
+          "file": "0020-fix-branded-Admin-Console-and-Sign-Out-icons-admin-t.patch",
+          "sha256": "cd286007b7e57a985c954d8ce11c9e9f36fc43ff2e27f5ccd6cd9d00066eca1a",
+          "from": "f0dcfe511d4880dcec5c489c9342d4d63ecf34aa",
+          "subject": "fix: branded Admin Console and Sign Out icons, admin"
+        },
+        {
+          "file": "0021-feat-add-88-components-across-33-categories-batch-19.patch",
+          "sha256": "44effd8589afc5aba4677a3514fccf3d39ac33713e25b6aff416d67ef9728a45",
+          "from": "73f731a127f9f80901c7923fa9fd3a135c1be855",
+          "subject": "feat: add 88 components across 33 categories (batch 19,"
+        },
+        {
+          "file": "0022-feat-add-76-components-across-44-categories-batch-20.patch",
+          "sha256": "0c304488a105ee97c05fdceacb41d9cd35c687753bd35ba9fcf77a96c8db11df",
+          "from": "c32c8615e25e77dce3529eb64e169b9cc7d0394a",
+          "subject": "feat: add 76 components across 44 categories (batch 20,"
+        },
+        {
+          "file": "0023-feat-add-80-components-across-30-categories-batch-21.patch",
+          "sha256": "751adc31fbfae622f588db8fb13608e721caf82997d84926574af422507aedc0",
+          "from": "1d3c75e9fd7191af907cc571008f7a9b742e2e11",
+          "subject": "feat: add 80 components across 30 categories (batch 21,"
+        },
+        {
+          "file": "0024-feat-add-58-components-across-40-categories-batch-22.patch",
+          "sha256": "99bd51a996677c7ca25a7d504b9e2a17d0f134d7147bd1cbdc830b6200e040b0",
+          "from": "bc9f0729c55d0e51f99b6c61a408fa3a3fe500b0",
+          "subject": "feat: add 58 components across 40 categories (batch 22,"
+        },
+        {
+          "file": "0025-feat-add-90-components-across-42-categories-batch-23.patch",
+          "sha256": "ccf488d78a3e16a57de3cbc09bff2124c01c9014216e198184acd738366562ad",
+          "from": "6bdba603a0aca660704bb21f6df6b8d821a0cdd7",
+          "subject": "feat: add 90 components across 42 categories (batch 23,"
+        },
+        {
+          "file": "0026-feat-add-63-components-across-30-categories-batch-24.patch",
+          "sha256": "81d2c72aef74fc9ee51d9e60ddca006f6e7a779a8b40b88d7728134519eed98a",
+          "from": "d76982b2bca2c8c0e3763d4fa5b485816c6fd4f6",
+          "subject": "feat: add 63 components across 30+ categories (batch"
+        },
+        {
+          "file": "0027-feat-add-89-components-batch-25-1800-total.patch",
+          "sha256": "025c7cd2aac1398b64d8b2dcb417a6c5fdcde477da96269521e872e22eb93d82",
+          "from": "f78b7b9fbdd83434e581643f725d19b90488fcd4",
+          "subject": "feat: add 89 components (batch 25, 1800 total)"
+        },
+        {
+          "file": "0028-feat-add-200-components-reaching-2-000-total-batches.patch",
+          "sha256": "8d0d49d2c0f3c54a80add47d16f011ddf6a8b0faf66e5877ec58a4da79092cdf",
+          "from": "3ff036244bb7b021d074243f10b7bc6e289afd86",
+          "subject": "feat: add 200 components reaching 2,000 total (batches"
+        },
+        {
+          "file": "0029-feat-add-200-components-reaching-2-200-total-batches.patch",
+          "sha256": "c3e9402cacc31a20b9c2ea36ca79d25b1e0efd4d93afd2e77e2af3a89313f852",
+          "from": "d5d9501ac57d2896e646648561e087bc0359cc85",
+          "subject": "feat: add 200 components reaching 2,200 total (batches"
+        },
+        {
+          "file": "0030-fix-mobile-overflow-at-390px-for-56-components-fresh.patch",
+          "sha256": "49999eb47adefdc2f7d299c873cfaa6735597fb8efb6bb3cd67a697ee30a468a",
+          "from": "21dd929f5a84b3688f2fbbd6d8e4b3ca198083bf",
+          "subject": "fix: mobile overflow at 390px for 56 components;"
+        },
+        {
+          "file": "0031-fix-accessibility-pass-on-all-2-200-components-254-2.patch",
+          "sha256": "5572875f378adfbf29950f7285df155e754c2c23cfd6f6e45b9306a1c6b8b9fd",
+          "from": "ec1c42486ec4e08047c0fed8fb14615946bf930e",
+          "subject": "fix: accessibility pass on all 2,200 components (254 ->"
+        },
+        {
+          "file": "0032-fix-last-accessibility-findings-hold-back-14-trivial.patch",
+          "sha256": "dadeb56c45339b3ddd8c162c0861055122d7c69968df80ced5697b0589c156af",
+          "from": "c4a3eb86c30016ca5273ad56bc160b4d01a2a3b0",
+          "subject": "fix: last accessibility findings; hold back 14 trivial"
+        },
+        {
+          "file": "0033-fix-reduced-motion-for-the-remaining-motion-records-.patch",
+          "sha256": "7678582beba1196db601d3e44c223584ea7541d28c7ed97b49de0a7da68bf4b9",
+          "from": "104fb2a5b7a5ecf47071f25232710cec2b6a6001",
+          "subject": "fix: reduced motion for the remaining motion records"
+        },
+        {
+          "file": "0034-fix-load-recipes-37.53-in-the-app-members-saw-1-089-.patch",
+          "sha256": "e740f6ab107126dde2b25b2b9199cd6fe7c0abfa24ab937c24bf68e2443fedf0",
+          "from": "44fb71e52c81d69da77d786d39bc17328cc83dd5",
+          "subject": "fix: load recipes-37..53 in the app (members saw 1,089"
+        },
+        {
+          "file": "0035-feat-dashboard-continue-card-and-compact-stats-playg.patch",
+          "sha256": "a29474ebfe4f1f9ee7d36b8b4ddfa1e2dbc44f998db11a7877f1d46299c235d8",
+          "from": "68778a196aa759360dc77a28414d78ef8cd2937d",
+          "subject": "feat: dashboard continue card and compact stats;"
+        },
+        {
+          "file": "0036-feat-Brand-Kits-get-eight-original-presets-that-open.patch",
+          "sha256": "7c24e87cec9face2890c06c67d759f5820f1e094e89efab33486e002ae01dd3f",
+          "from": "4e50c88f53a5fce706db98c0a08e85a8cef13c3a",
+          "subject": "feat: Brand Kits get eight original presets that open"
+        },
+        {
+          "file": "0037-feat-accessibility-check-workspace-Mascot-Studio-sta.patch",
+          "sha256": "9abbf6c104cb403b5d22e976368650435134334e1558d51084eb8f31e57567b7",
+          "from": "c6ed5af6a62b5781b3ab6896f34ad14592c012c1",
+          "subject": "feat: accessibility check workspace, Mascot Studio"
+        },
+        {
+          "file": "0038-fix-two-small-overflow-fixes-handoff-design-system-f.patch",
+          "sha256": "c8fda9be099ab04534d2924669f74a8cddc3a0ec6c66616bc2c213472241e19b",
+          "from": "87eaf957b63867fdc87f8eda0de51d0bc0460040",
+          "subject": "fix: two small overflow fixes; handoff, design system,"
+        },
+        {
+          "file": "0039-fix-About-Promise-contrast-ecosystem-grid-app-wide-c.patch",
+          "sha256": "d16c244fc29f3093577a46c3777ef732d71ee18066811ba5eeb50937efb35b7c",
+          "from": "1f5f3648ba8a3a92a2b68118bd55ddb418786caa",
+          "subject": "fix: About Promise contrast, ecosystem grid, app-wide"
+        }
+      ],
+      "replay": {
+        "status": "pass",
+        "base": "8deae09de648729bdc1f63e6183f07cb13b742a5",
+        "bundle": "~\\OneDrive\\CODELY_HANDOFFS\\CODEX_03\\agent03-continued-7f98f67\\agent03-continued-7f98f67.bundle",
+        "results": [
+          {
+            "file": "0001-fix-header-search-overlap-grouped-sidebar-with-My-Ac.patch",
+            "status": "tree-match",
+            "tree": "171efdfdb9134dc13b5434a6829b4ffdd88de660",
+            "expectedTree": "171efdfdb9134dc13b5434a6829b4ffdd88de660"
+          },
+          {
+            "file": "0002-fix-reduced-motion-behaviour-for-six-flagged-compone.patch",
+            "status": "tree-match",
+            "tree": "5151a7eff0c878fc1ab6ac49f0be2cc2a5264240",
+            "expectedTree": "5151a7eff0c878fc1ab6ac49f0be2cc2a5264240"
+          },
+          {
+            "file": "0003-feat-nine-hand-picked-featured-resources-on-the-home.patch",
+            "status": "tree-match",
+            "tree": "7dbfadd05efc02a46240c8f0548cceb8cddc1b73",
+            "expectedTree": "7dbfadd05efc02a46240c8f0548cceb8cddc1b73"
+          },
+          {
+            "file": "0004-feat-add-280-validated-components-recovered-from-the.patch",
+            "status": "tree-match",
+            "tree": "e86eacbdf7403c0ae52de3059439202e0789177e",
+            "expectedTree": "e86eacbdf7403c0ae52de3059439202e0789177e"
+          },
+          {
+            "file": "0005-fix-scoped-reduced-motion-fallbacks-for-268-CSS-moti.patch",
+            "status": "tree-match",
+            "tree": "0adfe9f2c1121dcd5494e884eed8ea0c5a140de1",
+            "expectedTree": "0adfe9f2c1121dcd5494e884eed8ea0c5a140de1"
+          },
+          {
+            "file": "0006-docs-strict-product-audit-IA-review-panel-score-reme.patch",
+            "status": "tree-match",
+            "tree": "7eaa2c6cee68c68dcd49a4c06493cbafcbfb6ca1",
+            "expectedTree": "7eaa2c6cee68c68dcd49a4c06493cbafcbfb6ca1"
+          },
+          {
+            "file": "0007-feat-merge-Code-Checker-and-Code-Doctor-into-one-tab.patch",
+            "status": "tree-match",
+            "tree": "7600af2b173456692f2a0e871f9424b77e208d68",
+            "expectedTree": "7600af2b173456692f2a0e871f9424b77e208d68"
+          },
+          {
+            "file": "0008-docs-update-IA-review-remediation-plan-and-founder-m.patch",
+            "status": "tree-match",
+            "tree": "5fe8165c4d5f0061950b4d4d9b2a209a10e6890d",
+            "expectedTree": "5fe8165c4d5f0061950b4d4d9b2a209a10e6890d"
+          },
+          {
+            "file": "0009-feat-complete-About-page-brand-identity-tagline-cred.patch",
+            "status": "tree-match",
+            "tree": "1d1b9c957871a3420c33e459ff40fb8b57f30c3b",
+            "expectedTree": "1d1b9c957871a3420c33e459ff40fb8b57f30c3b"
+          },
+          {
+            "file": "0010-docs-expand-design-system-with-complete-component-st.patch",
+            "status": "tree-match",
+            "tree": "d37fa5e06b0faa9efeacc789702a445778387477",
+            "expectedTree": "d37fa5e06b0faa9efeacc789702a445778387477"
+          },
+          {
+            "file": "0011-feat-integrate-official-mascot-showcase-and-founder-.patch",
+            "status": "tree-match",
+            "tree": "a8da97ee338289b480c4c82ffa1270adbc264ecd",
+            "expectedTree": "a8da97ee338289b480c4c82ffa1270adbc264ecd"
+          },
+          {
+            "file": "0012-docs-record-About-page-portrait-mascot-commit-in-fee.patch",
+            "status": "tree-match",
+            "tree": "dceda16571b31477784d90e432726bc757bdc3db",
+            "expectedTree": "dceda16571b31477784d90e432726bc757bdc3db"
+          },
+          {
+            "file": "0013-feat-add-38-new-components-across-19-categories-batc.patch",
+            "status": "tree-match",
+            "tree": "75cf854ce779541c6233bdee98855120b3603df3",
+            "expectedTree": "75cf854ce779541c6233bdee98855120b3603df3"
+          },
+          {
+            "file": "0014-feat-add-39-components-across-20-categories-batch-16.patch",
+            "status": "tree-match",
+            "tree": "f4fa52874d996b016733151f99970c42c59ba9ce",
+            "expectedTree": "f4fa52874d996b016733151f99970c42c59ba9ce"
+          },
+          {
+            "file": "0015-feat-add-38-components-across-28-categories-batch-17.patch",
+            "status": "tree-match",
+            "tree": "6b3f6520dc3fc0af9da1bb1ad444d5f87a763677",
+            "expectedTree": "6b3f6520dc3fc0af9da1bb1ad444d5f87a763677"
+          },
+          {
+            "file": "0016-feat-add-46-components-reaching-1-250-checkpoint-bat.patch",
+            "status": "tree-match",
+            "tree": "2a51fadd85920901ed70be4197dcfb3a03323511",
+            "expectedTree": "2a51fadd85920901ed70be4197dcfb3a03323511"
+          },
+          {
+            "file": "0017-docs-update-feedback-matrix-1-250-component-checkpoi.patch",
+            "status": "tree-match",
+            "tree": "f6065028ef87c8e3ba22c56d425abe810180e71d",
+            "expectedTree": "f6065028ef87c8e3ba22c56d425abe810180e71d"
+          },
+          {
+            "file": "0018-fix-graceful-fallback-when-founder-portrait-image-is.patch",
+            "status": "tree-match",
+            "tree": "43280d0220db5f37d28b37405510b52e0f253717",
+            "expectedTree": "43280d0220db5f37d28b37405510b52e0f253717"
+          },
+          {
+            "file": "0019-docs-pre-limit-checkpoint-update-handoff-and-feedbac.patch",
+            "status": "tree-match",
+            "tree": "74959170c0b9dc8dff20b1ae4adcf7d8a35ffb84",
+            "expectedTree": "74959170c0b9dc8dff20b1ae4adcf7d8a35ffb84"
+          },
+          {
+            "file": "0020-fix-branded-Admin-Console-and-Sign-Out-icons-admin-t.patch",
+            "status": "tree-match",
+            "tree": "bf2699b9fb9555078a92a9125ae3c783df068677",
+            "expectedTree": "bf2699b9fb9555078a92a9125ae3c783df068677"
+          },
+          {
+            "file": "0021-feat-add-88-components-across-33-categories-batch-19.patch",
+            "status": "tree-match",
+            "tree": "7ac97ad114b7c4fdcffa5b6a144b7ca38e2b7582",
+            "expectedTree": "7ac97ad114b7c4fdcffa5b6a144b7ca38e2b7582"
+          },
+          {
+            "file": "0022-feat-add-76-components-across-44-categories-batch-20.patch",
+            "status": "tree-match",
+            "tree": "da30045cdf53b54b56951283a9ff1b8ebc45dda2",
+            "expectedTree": "da30045cdf53b54b56951283a9ff1b8ebc45dda2"
+          },
+          {
+            "file": "0023-feat-add-80-components-across-30-categories-batch-21.patch",
+            "status": "tree-match",
+            "tree": "79eb3ce76c5a22ffd9a6bdedfb0c5f2274b05a72",
+            "expectedTree": "79eb3ce76c5a22ffd9a6bdedfb0c5f2274b05a72"
+          },
+          {
+            "file": "0024-feat-add-58-components-across-40-categories-batch-22.patch",
+            "status": "tree-match",
+            "tree": "0a3e4e45defc942d1744e3d80fd4b25fd4ac2175",
+            "expectedTree": "0a3e4e45defc942d1744e3d80fd4b25fd4ac2175"
+          },
+          {
+            "file": "0025-feat-add-90-components-across-42-categories-batch-23.patch",
+            "status": "tree-match",
+            "tree": "673f5ef74ef5c26d3ab4f90af03922a36abec49a",
+            "expectedTree": "673f5ef74ef5c26d3ab4f90af03922a36abec49a"
+          },
+          {
+            "file": "0026-feat-add-63-components-across-30-categories-batch-24.patch",
+            "status": "tree-match",
+            "tree": "c9e60f92a355a78e5a0f4c48f5cc627dc06b8e48",
+            "expectedTree": "c9e60f92a355a78e5a0f4c48f5cc627dc06b8e48"
+          },
+          {
+            "file": "0027-feat-add-89-components-batch-25-1800-total.patch",
+            "status": "tree-match",
+            "tree": "389d73b49918a105586f5f71bb754c2502a06a5f",
+            "expectedTree": "389d73b49918a105586f5f71bb754c2502a06a5f"
+          },
+          {
+            "file": "0028-feat-add-200-components-reaching-2-000-total-batches.patch",
+            "status": "tree-match",
+            "tree": "f3d79abc6f27f1c6264ff4c401514fc06f24f8e0",
+            "expectedTree": "f3d79abc6f27f1c6264ff4c401514fc06f24f8e0"
+          },
+          {
+            "file": "0029-feat-add-200-components-reaching-2-200-total-batches.patch",
+            "status": "tree-match",
+            "tree": "e946271a3d3512f8a2007e330d661057ebb20d6e",
+            "expectedTree": "e946271a3d3512f8a2007e330d661057ebb20d6e"
+          },
+          {
+            "file": "0030-fix-mobile-overflow-at-390px-for-56-components-fresh.patch",
+            "status": "tree-match",
+            "tree": "f1cf65ef68f6cec4fd70c4406561438749b91796",
+            "expectedTree": "f1cf65ef68f6cec4fd70c4406561438749b91796"
+          },
+          {
+            "file": "0031-fix-accessibility-pass-on-all-2-200-components-254-2.patch",
+            "status": "tree-match",
+            "tree": "0ced2d9e3cb72d5605fdba64fb095fb8e3d38648",
+            "expectedTree": "0ced2d9e3cb72d5605fdba64fb095fb8e3d38648"
+          },
+          {
+            "file": "0032-fix-last-accessibility-findings-hold-back-14-trivial.patch",
+            "status": "tree-match",
+            "tree": "131b7a9534982b24cb10e1cd6b92d2a956c51731",
+            "expectedTree": "131b7a9534982b24cb10e1cd6b92d2a956c51731"
+          },
+          {
+            "file": "0033-fix-reduced-motion-for-the-remaining-motion-records-.patch",
+            "status": "tree-match",
+            "tree": "73c6e1e9740051ab1569e64b8054fa37f2c235b7",
+            "expectedTree": "73c6e1e9740051ab1569e64b8054fa37f2c235b7"
+          },
+          {
+            "file": "0034-fix-load-recipes-37.53-in-the-app-members-saw-1-089-.patch",
+            "status": "tree-match",
+            "tree": "89db4156ed88bb2a851f6b160b23e48167709d6d",
+            "expectedTree": "89db4156ed88bb2a851f6b160b23e48167709d6d"
+          },
+          {
+            "file": "0035-feat-dashboard-continue-card-and-compact-stats-playg.patch",
+            "status": "tree-match",
+            "tree": "7432923f7467bde9fd044b3af5485690d30c8fc3",
+            "expectedTree": "7432923f7467bde9fd044b3af5485690d30c8fc3"
+          },
+          {
+            "file": "0036-feat-Brand-Kits-get-eight-original-presets-that-open.patch",
+            "status": "tree-match",
+            "tree": "4e168f56eae9cf83517cefd4a6898e57c439d4d0",
+            "expectedTree": "4e168f56eae9cf83517cefd4a6898e57c439d4d0"
+          },
+          {
+            "file": "0037-feat-accessibility-check-workspace-Mascot-Studio-sta.patch",
+            "status": "tree-match",
+            "tree": "128c52d6b4edf7aa5a6a9b76310335c280c84558",
+            "expectedTree": "128c52d6b4edf7aa5a6a9b76310335c280c84558"
+          },
+          {
+            "file": "0038-fix-two-small-overflow-fixes-handoff-design-system-f.patch",
+            "status": "tree-match",
+            "tree": "20254bfbfcb6efa65c7abdc6761f6876f6483145",
+            "expectedTree": "20254bfbfcb6efa65c7abdc6761f6876f6483145"
+          },
+          {
+            "file": "0039-fix-About-Promise-contrast-ecosystem-grid-app-wide-c.patch",
+            "status": "tree-match",
+            "tree": "162b1a0473169863b737558cd2fdf28f8af6837b",
+            "expectedTree": "162b1a0473169863b737558cd2fdf28f8af6837b"
+          }
+        ]
+      }
+    }
+  ],
+  "zips": [
+    {
+      "zip": "~\\OneDrive\\CODELY_HANDOFFS\\CLAUDE_02\\CODELY_CLAUDE02_HANDOFF_2186_1f5f364.zip",
+      "sha256": "1b6f03b1aab18f22fb79c7f734fd83b8e2739e819be0e26ae427bc6ae3052676",
+      "status": "readable",
+      "entries": 79,
+      "top": {
+        "CODELY_CLAUDE02_HANDOFF_2200": 79
+      },
+      "bundles": [
+        "CODELY_CLAUDE02_HANDOFF_2200/bundle/codely-claude-2200-full.bundle",
+        "CODELY_CLAUDE02_HANDOFF_2200/bundle/codely-claude-2200.bundle"
+      ],
+      "patches": 39,
+      "extracted": true
+    },
+    {
+      "zip": "~\\OneDrive\\Documents\\CODELY_HANDOFFS\\CLAUDE_02\\CODELY_CLAUDE02_HANDOFF_2186_1f5f364.zip",
+      "sha256": "1b6f03b1aab18f22fb79c7f734fd83b8e2739e819be0e26ae427bc6ae3052676",
+      "status": "readable",
+      "entries": 79,
+      "top": {
+        "CODELY_CLAUDE02_HANDOFF_2200": 79
+      },
+      "bundles": [
+        "CODELY_CLAUDE02_HANDOFF_2200/bundle/codely-claude-2200-full.bundle",
+        "CODELY_CLAUDE02_HANDOFF_2200/bundle/codely-claude-2200.bundle"
+      ],
+      "patches": 39
+    }
+  ],
+  "files": [
+    {
+      "file": "~\\OneDrive\\CODELY_HANDOFFS\\CLAUDE_02\\CODELY_CLAUDE02_HANDOFF_2186_1f5f364.zip",
+      "size": 27539221
+    },
+    {
+      "file": "~\\OneDrive\\CODELY_HANDOFFS\\CODEX_02\\Codely_Agent02_Combined_544b6fa.bundle",
+      "size": 5020615
+    },
+    {
+      "file": "~\\OneDrive\\CODELY_HANDOFFS\\CODEX_03\\agent03-continued-7f98f67\\agent03-continued-7f98f67.bundle",
+      "size": 284461
+    },
+    {
+      "file": "~\\OneDrive\\CODELY_HANDOFFS\\CODEX_03\\agent03-continued-7f98f67\\CONTINUED_ACCEPTANCE_REPORT.md",
+      "size": 6633
+    },
+    {
+      "file": "~\\OneDrive\\CODELY_HANDOFFS\\CODEX_03\\agent03-continued-7f98f67\\patches\\0001-qa-agent03-mobile-panel-acceptance-tests-and-recipe-.patch",
+      "size": 15952
+    },
+    {
+      "file": "~\\OneDrive\\CODELY_HANDOFFS\\CODEX_03\\agent03-continued-7f98f67\\patches\\0002-qa-agent03-component-level-reconciliation-of-recipes.patch",
+      "size": 1862295
+    },
+    {
+      "file": "~\\OneDrive\\CODELY_HANDOFFS\\CODEX_03\\agent03-continued-7f98f67\\SHA256SUMS.txt",
+      "size": 550
+    },
+    {
+      "file": "~\\OneDrive\\CODELY_HANDOFFS\\CODEX_03\\agent03-continued-7f98f67\\TRANSFER.md",
+      "size": 959
+    },
+    {
+      "file": "~\\OneDrive\\CODELY_HANDOFFS\\SYNC_TEST.txt",
+      "size": 29
+    },
+    {
+      "file": "~\\OneDrive\\CODELY_HANDOFFS\\VERIFIED_ARCHIVES\\1b6f03b1aab18f22fb79c7f734fd83b8e2739e819be0e26ae427bc6ae3052676.txt",
+      "size": 217
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\CODELY_HANDOFFS\\BRAND_ASSETS\\Codely_Brand_Board.pdf",
+      "size": 835231
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\CODELY_HANDOFFS\\BRAND_ASSETS\\Codely_Brand_Board.png",
+      "size": 499638
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\CODELY_HANDOFFS\\CLAUDE_02\\CODELY_CLAUDE02_HANDOFF_2186_1f5f364.zip",
+      "size": 27539221
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\CODELY_HANDOFFS\\SYNC_TEST.txt",
+      "size": 29
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\CODELY_HANDOFFS\\VERIFIED_ARCHIVES\\1b6f03b1aab18f22fb79c7f734fd83b8e2739e819be0e26ae427bc6ae3052676.txt",
+      "size": 217
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\CODELY_HANDOFFS\\VERIFIED_ARCHIVES\\551cf3c834547af0960dfe4bba2f6fc27ef5c0421f2a7751b223958301c65d85.txt",
+      "size": 202
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\CODELY_HANDOFFS\\VERIFIED_ARCHIVES\\d2604572e5c682c22cc28adbd24e6fc26fc01be80e02738725951102bd97d5ab.txt",
+      "size": 202
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS\\CLAUDE_01\\codely-agent01-branch.bundle",
+      "size": 5425516
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS\\CLAUDE_01\\CODELY_CLAUDE01_CONTINUITY.md",
+      "size": 19155
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS\\CLAUDE_01\\CODELY_CREATIVE_MASTER_INTEGRATION.md",
+      "size": 20338
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS\\CLAUDE_01\\CODELY_IMPLEMENTATION_INVENTORY.md",
+      "size": 11062
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS\\CLAUDE_01\\CODELY_SECURITY_EDGE_CASE_REVIEW.md",
+      "size": 8015
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS\\CLAUDE_01\\patches\\0001-Fix-F49-continuous-refresh-loop-and-F50-unauthorized.patch",
+      "size": 6130
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS\\CLAUDE_01\\patches\\0002-fix-studio-drawer-focus-management-Escape-dismissal-.patch",
+      "size": 12713
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS\\CLAUDE_01\\patches\\0003-fix-auth-interrupted-sign-out-regression-dev-startup.patch",
+      "size": 16435
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS\\CLAUDE_01\\patches\\0004-fix-audio-wire-motion-play-motion-stop-cues-to-Motio.patch",
+      "size": 4039
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS\\CLAUDE_01\\patches\\0005-fix-auth-F31-all-roles-land-on-homepage-after-sign-i.patch",
+      "size": 6488
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS\\CLAUDE_01\\patches\\0006-fix-auth-remove-Force-Leave-security-regression.patch",
+      "size": 7016
+    },
+    {
+      "file": "~\\OneDrive\\Documents\\Director\\CODELY_HANDOFFS\\CLAUDE_01\\patches\\0007-fix-creator-preserve-motion-settings-when-changing-d.patch",
+      "size": 4584
+    }
+  ],
+  "findings": [
+    "expected file 01-tooltip-organic.patch (6b6b393c0a27) not found",
+    "requested commit 005a4ba65f3c8c3281c7e8e39c804aa1f565691f is not in any local handoff bundle",
+    "requested commit 14b277b3a118756f70c07e7438c659e2836dad18 is not in any local handoff bundle",
+    "requested commit b7402ce15b3a2dc0e6bba078c25c6f9dd5462cae is not in any local handoff bundle"
+  ],
+  "expected": [
+    {
+      "name": "01-tooltip-organic.patch",
+      "sha256": "6b6b393c0a271ad06372a05dca02c6bb1b28ca5e5ef287b623d1284880189545",
+      "found": [],
+      "status": "not-found"
+    }
+  ],
+  "duplicates": [
+    {
+      "sha256": "1b6f03b1aab18f22fb79c7f734fd83b8e2739e819be0e26ae427bc6ae3052676",
+      "files": [
+        "~\\OneDrive\\CODELY_HANDOFFS\\CLAUDE_02\\CODELY_CLAUDE02_HANDOFF_2186_1f5f364.zip",
+        "~\\OneDrive\\Documents\\CODELY_HANDOFFS\\CLAUDE_02\\CODELY_CLAUDE02_HANDOFF_2186_1f5f364.zip"
+      ]
+    }
+  ],
+  "want_005a4ba": "absent",
+  "want_14b277b": "absent",
+  "want_b7402ce": "absent",
+  "want_f423842": "present"
+}
