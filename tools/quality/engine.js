@@ -203,7 +203,9 @@ async function newWorker(browser, srv, state, fixtures) {
 
 /* The system clipboard is shared by every worker: serialise clipboard checks. */
 let clipboardLock = Promise.resolve();
-function withClipboard(fn) { const run = clipboardLock.then(fn, fn); clipboardLock = run.catch(() => {}); return run; }
+/* Time spent queuing for the shared clipboard is added to the attempt's budget so it
+   never counts against the per-component timeout. */
+function withClipboard(fn, budget) { const t0 = Date.now(); const go = () => { if (budget) budget.extra += Date.now() - t0; return fn(); }; const run = clipboardLock.then(go, go); clipboardLock = run.catch(() => {}); return run; }
 
 /* ---------- per-component browser checks ---------- */
 async function browserPhase(w, comp, r, a, evDir) {
@@ -364,6 +366,8 @@ async function browserPhase(w, comp, r, a, evDir) {
   }
 
   /* 11: clipboard through the real component page */
+  /* Downloads need the component page but not the clipboard, so they run after the lock. */
+  let clipboardReady = false;
   if (want('clipboard')) await withClipboard(async () => {
     const app = w.app;
     await app.evaluate(() => navigator.clipboard.writeText('__codely_quality_sentinel__')).catch(() => {});
@@ -384,25 +388,35 @@ async function browserPhase(w, comp, r, a, evDir) {
       else if (clip !== nl(shown)) { const i = firstDiff(clip, nl(shown)); problems.push('clipboard differs from the code shown at char ' + i + ': ' + JSON.stringify((clip || '').slice(i, i + 40)) + ' vs ' + JSON.stringify((nl(shown) || '').slice(i, i + 40))); }
       if (clip !== '__codely_quality_sentinel__' && expected != null && clip !== expected) problems.push('clipboard differs from the html export file ' + prep.exportFiles[0].path);
       set(r, 'clipboard', problems.length ? 'fail' : 'pass', problems, { expectedSha256: expected != null ? sha256(expected) : null, observedSha256: clip != null ? sha256(clip) : null, shownSha256: shown != null ? sha256(nl(shown)) : null });
-      /* Real downloads from the code viewer (File button), one per file tab of the
-         default HTML export: index.html, style.css and script.js when present. */
-      if (want('standalone-export')) {
-        const downloads = [];
-        for (let i = 0; i < prep.exportFiles.length; i++) {
-          const f = prep.exportFiles[i];
-          await app.click('[data-code] [data-i="' + i + '"]').catch(() => {});
-          const dl = await Promise.all([app.waitForEvent('download', { timeout: 8000 }), app.click('[data-code] [data-dl]')]).then(([d]) => d, () => null);
-          let body = null;
-          if (dl) { const p = await dl.path().catch(() => null); if (p) body = fs.readFileSync(p); }
-          const exp = sha256(Buffer.from(f.content, 'utf8')), obs = body ? sha256(body) : null;
-          downloads.push({ path: f.path, suggestedName: dl ? dl.suggestedFilename() : null, expectedSha256: exp, observedSha256: obs, ok: exp === obs });
-        }
-        const prev = r['standalone-export'];
-        const bad = downloads.filter((d) => !d.ok).map((d) => 'download ' + d.path + (d.observedSha256 ? ' differs from the export file' : ' did not complete'));
-        set(r, 'standalone-export', prev.status === 'fail' || bad.length ? 'fail' : prev.status, (prev.problems || []).concat(bad), { downloads });
-      }
+      clipboardReady = true;
     }
-  });
+  }, r.__budget);
+    /* Real downloads from the code viewer (File button), one per file tab of the
+       default HTML export: index.html, style.css and script.js when present. */
+    if (clipboardReady && want('standalone-export')) {
+      const app = w.app;
+      const downloads = [];
+      for (let i = 0; i < prep.exportFiles.length; i++) {
+        const f = prep.exportFiles[i];
+        /* Under parallel workers a download event is occasionally lost; one retry is
+           recorded (attempts) so a harness hiccup is never mistaken for an app defect. */
+        let dl = null, tries = 0;
+        while (!dl && tries < 2) {
+          tries++;
+          await app.click('[data-code] [data-i="' + i + '"]').catch(() => {});
+          dl = await Promise.all([app.waitForEvent('download', { timeout: 15000 }), app.click('[data-code] [data-dl]')]).then(([d]) => d, () => null);
+        }
+        let diag = null;
+        if (!dl) diag = await app.evaluate(() => { const b = document.querySelector('[data-code] [data-dl]'); if (!b) return { button: false }; const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, top = document.elementFromPoint(x, y); return { button: true, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], onTop: !!top && (top === b || b.contains(top)), topEl: top ? top.tagName.toLowerCase() + (top.className && typeof top.className === 'string' ? '.' + top.className.split(' ')[0] : '') : null, focused: document.hasFocus(), vis: document.visibilityState }; }).catch((e) => ({ error: String(e.message || e).slice(0, 120) }));
+        let body = null;
+        if (dl) { const p = await dl.path().catch(() => null); if (p) body = fs.readFileSync(p); }
+        const exp = sha256(Buffer.from(f.content, 'utf8')), obs = body ? sha256(body) : null;
+        downloads.push({ path: f.path, attempts: tries, diag, suggestedName: dl ? dl.suggestedFilename() : null, expectedSha256: exp, observedSha256: obs, ok: exp === obs });
+      }
+      const prev = r['standalone-export'];
+      const bad = downloads.filter((d) => !d.ok).map((d) => 'download ' + d.path + (d.observedSha256 ? ' differs from the export file' : ' did not complete'));
+      set(r, 'standalone-export', prev.status === 'fail' || bad.length ? 'fail' : prev.status, (prev.problems || []).concat(bad), { downloads });
+    }
   r.__evidence = evidence;
 }
 
@@ -411,7 +425,7 @@ function toRecord(comp, r, ctx, attempts, startedAt, history, attemptBase) {
   const evidence = r.__evidence || []; delete r.__evidence;
   const viewportMeasurements = r.__viewports || null; delete r.__viewports;
   const reducedMotion = r.__reduce || null; delete r.__reduce;
-  const exportMeasurements = r.__export || null; delete r.__export;
+  const exportMeasurements = r.__export || null; delete r.__export; const queueMs = r.__budget ? r.__budget.extra : 0; for (const k of Object.keys(r)) if (k.startsWith("__")) delete r[k];
   const statuses = Object.values(r).map((x) => x.status);
   return {
     schema: SCHEMA,
@@ -431,7 +445,7 @@ function toRecord(comp, r, ctx, attempts, startedAt, history, attemptBase) {
     attempt: (attemptBase || 0) + attempts,
     failedAttempts: history || [],
     viewportMeasurements,
-    exportMeasurements,
+    exportMeasurements, clipboardQueueMs: queueMs,
     reducedMotion,
     startedAt,
     finishedAt: new Date().toISOString(),
@@ -547,7 +561,10 @@ async function main() {
             attempts++;
             r = staticPhase(comp, idProblemsFor(comp), diff, a);
             try {
-              await Promise.race([browserPhase(w, comp, r, a, path.join(runDir, 'evidence', comp.id)), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout after ' + a.timeout + 'ms')), a.timeout))]);
+              r.__budget = { extra: 0 };
+              const t0 = Date.now(); let tick;
+              const deadline = new Promise((_, rej) => { tick = setInterval(() => { if (Date.now() - t0 > a.timeout + r.__budget.extra) rej(new Error('timeout after ' + a.timeout + 'ms (+' + r.__budget.extra + 'ms clipboard queue)')); }, 250); });
+              try { await Promise.race([browserPhase(w, comp, r, a, path.join(runDir, 'evidence', comp.id)), deadline]); } finally { clearInterval(tick); }
               lastErr = null; break;
             } catch (e) {
               lastErr = String(e.message || e).split('\n')[0];
