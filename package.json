@@ -24,6 +24,7 @@
     "e2e": "node tests/e2e.js",
     "e2e:studio": "node tests/e2e-studio.js",
     "e2e:auth": "node tests/e2e-auth.js",
+    "e2e:quality": "node tests/e2e-quality.js",
     "qa:registry": "node qa/agent03/registry-gates.cjs",
     "qa:motion": "node qa/agent03/reduced-motion-audit.cjs",
     "qa:search": "node qa/agent03/search-benchmark.cjs",

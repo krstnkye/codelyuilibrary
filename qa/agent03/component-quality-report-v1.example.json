@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "run": {
+    "kind": "legacy-import",
+    "runId": "agent03-14b277b-example",
+    "producer": "qa/agent03/creative-combined.cjs",
+    "producerVersion": "legacy-v2",
+    "revision": "14b277b3a118756f70c07e7438c659e2836dad18",
+    "dirty": false,
+    "sourceDiffSha256": null,
+    "registryCount": 2186,
+    "registrySha256": null,
+    "sharedRuntimeSha256": null,
+    "policyRevision": "legacy-v2",
+    "environment": {
+      "os": null,
+      "node": null,
+      "network": "loopback-only"
+    },
+    "complete": true,
+    "startedAt": null,
+    "endedAt": null
+  },
+  "selection": [
+    "expandable-detail-card"
+  ],
+  "profiles": [
+    {
+      "id": "legacy-screen-390",
+      "width": 390,
+      "height": 844,
+      "dpr": null,
+      "browser": "Chromium 156.0.8078.79",
+      "theme": null,
+      "motion": null,
+      "media": "screen",
+      "fixtureId": "legacy-v2",
+      "fixtureRevision": null
+    }
+  ],
+  "components": [
+    {
+      "id": "expandable-detail-card",
+      "sourcePath": "recipes-39.js",
+      "fingerprint": {
+        "algorithm": "codely-loaded-recipe-v1",
+        "sha256": "a3657317efa71cf2737a6c487080a5c2c3cf4f2b87e3ff4451f4fab1cd63499e"
+      },
+      "attempted": true,
+      "results": [
+        {
+          "profileId": "legacy-screen-390",
+          "attempt": 1,
+          "gates": {
+            "preview": {
+              "status": "PASS",
+              "reason": "A visible preview was recorded"
+            },
+            "responsive": {
+              "status": "PASS",
+              "reason": "The recorded screen profile had no document overflow",
+              "measurements": {
+                "overflowCssPx": 0
+              }
+            },
+            "customization": {
+              "status": "PASS",
+              "reason": "Applied CSS change matched the preview",
+              "measurements": {
+                "control": "ink"
+              }
+            },
+            "clipboard": {
+              "status": "PASS",
+              "reason": "Clipboard comparison succeeded in the legacy harness"
+            },
+            "download": {
+              "status": "PASS",
+              "reason": "Standalone file byte comparison succeeded in the legacy harness"
+            },
+            "baselineZip": {
+              "status": "NOT_TESTED",
+              "reason": "The legacy attempt customized before exporting"
+            },
+            "customizedZip": {
+              "status": "PARTIAL",
+              "reason": "Legacy byte comparison passed; expected and observed SHA-256 values and entry path were not retained"
+            },
+            "keyboard": {
+              "status": "MANUAL_REVIEW",
+              "reason": "No scoped keyboard interaction check"
+            },
+            "pointer": {
+              "status": "MANUAL_REVIEW",
+              "reason": "No scoped pointer interaction check"
+            },
+            "automatedAccessibility": {
+              "status": "PARTIAL",
+              "reason": "Legacy signals cover only image alt and button names",
+              "measurements": {
+                "imagesMissingAlt": 0,
+                "buttonsWithNoTextOrLabel": 0
+              }
+            },
+            "manualAccessibility": {
+              "status": "MANUAL_REVIEW",
+              "reason": "No manual accessibility check"
+            },
+            "print": {
+              "status": "NOT_TESTED",
+              "reason": "This was a screen-only attempt"
+            }
+          },
+          "failures": []
+        }
+      ]
+    }
+  ],
+  "artifacts": []
+}

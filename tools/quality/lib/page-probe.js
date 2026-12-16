@@ -57,9 +57,13 @@ function prepareInApp(ids) {
       var pick = schema.filter(function (c) { return c.key === 'accent'; })[0] || schema.filter(function (c, i) { return r.controls[i].changed; })[0];
       var cvals = Object.assign({}, values); if (pick) cvals[pick.key] = alt(pick);
       var custom = CodelyCustomize.apply(base0, schema, cvals, rec.selector); custom.tailwind = rec.code.tailwind;
-      var captured = null, realDl = CX.downloadZip;
+      var captured = null, baseline = null, realDl = CX.downloadZip;
       CX.downloadZip = function (name, files) { captured = { name: name, files: files }; };
-      try { CX.exportZip(CX.exportCode(rec, custom), CodelyConvert.formats(rec), rec.accessibility); } finally { CX.downloadZip = realDl; }
+      try {
+        CX.exportZip(CX.exportCode(rec, base), CodelyConvert.formats(rec), rec.accessibility); baseline = captured; captured = null;
+        CX.exportZip(CX.exportCode(rec, custom), CodelyConvert.formats(rec), rec.accessibility);
+      } finally { CX.downloadZip = realDl; }
+      r.baselineZip = baseline ? { name: baseline.name, base64: b64(CodelyZip.create(baseline.files)), expectedHtmlFiles: exp.files, formats: CodelyConvert.formats(rec) } : null;
       var expected = CodelyConvert.build('html', CX.fmt(CX.exportCode(rec, custom))).files;
       r.zip = captured ? { name: captured.name, base64: b64(CodelyZip.create(captured.files)), control: pick ? { key: pick.key, to: cvals[pick.key] } : null, expectedHtmlFiles: expected, formats: CodelyConvert.formats(rec) } : null;
     } catch (e) { r.prepareError = String(e && e.stack || e).slice(0, 600); }
