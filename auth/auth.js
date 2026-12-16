@@ -20,11 +20,18 @@
     check: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>'
   };
 
+  /* The server confirmed there is no session (or a new sign-in succeeded): a pending
+     sign-out marker left by the app (platform/account.js) is now satisfied. */
+  function clearSignOutPending() {
+    try { localStorage.removeItem('codely-signout-pending'); } catch (e) {}
+    try { sessionStorage.removeItem('codely-signout-pending'); } catch (e) {}
+  }
+
   /* ---------------- server calls ---------------- */
   function refresh() {
     return fetch('/api/auth/session', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(function (j) { state.user = j.user; state.csrf = j.csrfToken; state.signup = j.signup !== false; state.offline = false; })
+      .then(function (j) { state.user = j.user; state.csrf = j.csrfToken; state.signup = j.signup !== false; state.offline = false; if (!j.user) clearSignOutPending(); })
       .catch(function () { state.offline = true; });
   }
   function post(url, body, retried) {
@@ -120,7 +127,7 @@
       if (!pw) return showError(form, 'Enter your password.', 'au-pass');
       busy(form, true, 'Signing in…');
       post(admin ? '/api/auth/admin/login' : '/api/auth/login', { email: email, password: pw }).then(function (j) {
-        $('#au-pass', form).value = ''; state.user = j.user;
+        $('#au-pass', form).value = ''; state.user = j.user; clearSignOutPending();
         if (j.user.mustChangePassword) { location.hash = '#set-password' + (next ? '?next=' + encodeURIComponent(next) : ''); return; }
         enterApp('');
       }, function (err) {
