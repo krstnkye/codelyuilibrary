@@ -23,10 +23,19 @@ function prepareInApp(ids) {
   }
   function topLevelBlocks(css) {
     var s = String(css || '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
-    var depth = 0, n = 0;
-    for (var i = 0; i < s.length; i++) { if (s[i] === '{') { if (depth === 0) n++; depth++; } else if (s[i] === '}') depth = Math.max(0, depth - 1); }
-    /* @charset/@import/@layer statements without blocks */
-    return n + (s.match(/@(import|charset|layer|namespace)[^;{]*;/g) || []).length;
+    var depth = 0, n = 0, start = 0;
+    /* A top-level rule whose selector targets another engine's vendor pseudo (::-moz-range-thumb,
+       :-ms-input-placeholder) is valid cross-browser CSS that Chromium drops by design; it is not
+       counted, so only genuinely invalid rules make css-valid fail. */
+    var vendor = /::?-(moz|ms)-/;
+    for (var i = 0; i < s.length; i++) {
+      if (s[i] === '{') { if (depth === 0 && !vendor.test(s.slice(start, i))) n++; depth++; }
+      else if (s[i] === '}') { depth = Math.max(0, depth - 1); if (depth === 0) start = i + 1; }
+      else if (s[i] === ';' && depth === 0) start = i + 1;
+    }
+    /* @charset/@layer/@namespace statements without blocks. @import is not counted: countRules()
+       strips @import before parsing, so counting it here reported every @import as a dropped rule. */
+    return n + (s.match(/@(charset|layer|namespace)[^;{]*;/g) || []).length;
   }
   function b64(u8) { var s = ''; for (var i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
 
