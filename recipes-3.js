@@ -180,7 +180,7 @@ js:`document.querySelectorAll('.cl-vlight').forEach(function(b){b.addEventListen
 R({c:'video',n:'Device Frame Video',d:'Wraps your video or screenshot in a glowing laptop-style frame.',l:'Easy',s:'.cl-device',
 h:`<div class="cl-device"><div class="cl-device-screen"><img src="{{IMG}}" alt="Screen"></div><div class="cl-device-base"></div></div>`,
 css:`.cl-device,.cl-device *,.cl-device *::before,.cl-device *::after{box-sizing:border-box}
-.cl-device{width:380px;max-width:100%}
+.cl-device{width:416px;max-width:100%;padding-inline:18px}
 .cl-device-screen{padding:10px;border-radius:16px 16px 0 0;background:#1e293b;border:1px solid #334155;box-shadow:0 0 40px rgba(185,243,107,.2)}
 .cl-device-screen img,.cl-device-screen iframe,.cl-device-screen video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:0;border-radius:6px}
 .cl-device-base{height:14px;margin:0 -18px;border-radius:0 0 14px 14px;background:linear-gradient(#475569,#1e293b)}`});
@@ -229,9 +229,9 @@ css:`.cl-footlegal{display:flex;justify-content:space-between;flex-wrap:wrap;gap
 
 R({c:'footers',n:'Newsletter Footer',d:'Footer with an email signup and social links.',l:'Medium',s:'.cl-footnews',p:'full',
 h:`<footer class="cl-footnews"><div><h3>Get weekly funnel tips</h3><p>One email. No fluff.</p></div><form onsubmit="return false"><input type="email" placeholder="you@email.com"><button>Subscribe</button></form></footer>`,
-css:`.cl-footnews{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding:40px 28px;background:#141b28;font-family:system-ui;color:#fff}
+css:`.cl-footnews{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding:40px clamp(16px,6vw,28px);background:#141b28;font-family:system-ui;color:#fff}
 .cl-footnews h3{margin:0}.cl-footnews p{margin:4px 0 0;color:#94a3b8}
-.cl-footnews form{display:flex;gap:8px;flex:1 1 320px;max-width:420px}
+.cl-footnews form{display:flex;gap:8px;flex:1 1 min(320px,100%);min-width:0;max-width:420px}
 .cl-footnews input{flex:1;min-width:0;padding:13px;border-radius:10px;border:1px solid #2a3446;background:#151719;color:#fff;font-size:16px}
 .cl-footnews button{padding:13px 18px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font-weight:800;cursor:pointer}`});
 

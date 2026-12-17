@@ -632,7 +632,7 @@ js:``});
 R({c:'compare', n:'Show Differences Only Toggle', d:'A spec comparison table with a "Show differences only" switch that hides rows where every column has the same value.', l:'Medium', s:'.clh-diff', p:'full', tags:['compare','toggle','specs'],
 h:`<section class="clh-diff" data-diff>
   <header><h2>Compare models</h2><label><input type="checkbox" role="switch"> Show differences only</label></header>
-  <table>
+  <div class="tw" role="region" aria-label="Model comparison" tabindex="0"><table>
     <thead><tr><th scope="col">Spec</th><th scope="col">Air</th><th scope="col">Pro</th><th scope="col">Max</th></tr></thead>
     <tbody>
       <tr><th scope="row">Screen</th><td>13"</td><td>14"</td><td>16"</td></tr>
@@ -643,7 +643,7 @@ h:`<section class="clh-diff" data-diff>
       <tr><th scope="row">Warranty</th><td>1 year</td><td>1 year</td><td>1 year</td></tr>
       <tr><th scope="row">Price</th><td>$999</td><td>$1,599</td><td>$2,499</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p class="st" role="status"></p>
 </section>`,
 css:`.clh-diff{max-width:760px;margin:0 auto;padding:36px 20px;font:15px Inter,system-ui,sans-serif;color:#F5F5F0}
@@ -653,7 +653,7 @@ css:`.clh-diff{max-width:760px;margin:0 auto;padding:36px 20px;font:15px Inter,s
 .clh-diff input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#F5F5F0;transition:transform .2s}
 .clh-diff input:checked{background:#B9F36B}.clh-diff input:checked::after{transform:translateX(20px);background:#151719}
 .clh-diff input:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
-.clh-diff table{width:100%;border-collapse:collapse;border-radius:16px;overflow:hidden;background:#22272B}
+.clh-diff .tw{overflow-x:auto;border-radius:16px}.clh-diff .tw:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}\n.clh-diff table{width:100%;border-collapse:collapse;border-radius:16px;overflow:hidden;background:#22272B}
 .clh-diff th,.clh-diff td{padding:13px 16px;text-align:center;border-bottom:1px solid #343A3F}
 .clh-diff thead th{background:#2B3136;font:700 15px "Space Grotesk",sans-serif}.clh-diff th[scope=row]{text-align:left;color:#92999F;font-weight:600}
 .clh-diff tr.diff td{color:#F5F5F0}.clh-diff tr.diff th[scope=row]::after{content:" •";color:#B9F36B}

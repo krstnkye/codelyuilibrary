@@ -259,7 +259,7 @@ h:CL_SPACER+`<div class="cl-slidein cl-left">Benefit one slides from the left</d
 css:CL_SPACER_CSS+`
 .cl-slidein{max-width:420px;margin:16px auto;padding:22px;border-radius:14px;background:#141b28;color:#fff;font-family:system-ui;opacity:0;transition:all .8s ease}
 .cl-left{transform:translateX(-60px)}.cl-right{transform:translateX(60px)}
-.cl-slidein.is-visible{opacity:1;transform:none}`,
+@media (max-width:480px){.cl-left,.cl-right{transform:translateY(24px)}}\n.cl-slidein.is-visible{opacity:1;transform:none}`,
 js:`var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}})},{threshold:.2});document.querySelectorAll('.cl-slidein').forEach(function(el){io.observe(el)});`});
 
 R({c:'scroll',n:'Staggered List Reveal',d:'Child items appear one after another as the group scrolls in.',l:'Medium',s:'.cl-stagger',p:'full',
@@ -402,8 +402,8 @@ css:`.cl-testi{margin:0;width:320px;padding:24px;border-radius:18px;background:#
 
 R({c:'cards',n:'Glassmorphism Card',d:'Frosted glass card that sits beautifully on colourful backgrounds.',l:'Easy',s:'.cl-glass',
 h:`<div class="cl-glassbg"><div class="cl-glass"><h3>Members Area</h3><p>Everything in one beautiful place.</p></div></div>`,
-css:`.cl-glassbg{padding:40px;border-radius:20px;background:radial-gradient(circle at 20% 30%,#B9F36B,transparent 40%),radial-gradient(circle at 80% 70%,#22d3ee,transparent 40%),#151719}
-.cl-glass{width:260px;padding:26px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font-family:system-ui}
+css:`.cl-glassbg{padding:clamp(16px,6vw,40px);max-width:100%;box-sizing:border-box;border-radius:20px;background:radial-gradient(circle at 20% 30%,#B9F36B,transparent 40%),radial-gradient(circle at 80% 70%,#22d3ee,transparent 40%),#151719}
+.cl-glass{width:260px;max-width:calc(100% - 54px);padding:26px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font-family:system-ui}
 .cl-glass h3{margin:0 0 6px}.cl-glass p{margin:0;opacity:.85}`});
 
 R({c:'cards',n:'Flip Card',d:'Card flips on hover (or tap on mobile) to reveal the back side.',l:'Medium',s:'.cl-flip',

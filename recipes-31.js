@@ -69,15 +69,15 @@ css:`.cl-blog-list{font:400 14px/1.5 Inter,sans-serif;max-width:600px}
 /* ============ CTA SECTIONS ============ */
 R({c:'rows',n:'CTA Banner',d:'Full-width call-to-action banner with gradient background.',l:'Easy',s:'.cl-cta-banner',
 h:`<div class="cl-cta-banner"><div class="content"><h2>Ready to build something great?</h2><p>Start for free and upgrade when you need more.</p></div><button type="button">Get Started Free →</button></div>`,
-css:`.cl-cta-banner{display:flex;align-items:center;justify-content:space-between;padding:32px;background:linear-gradient(135deg,rgba(185,243,107,.08),rgba(167,139,250,.08));border:1px solid rgba(185,243,107,.15);border-radius:16px;font:400 14px/1.5 Inter,sans-serif}
+css:`.cl-cta-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:clamp(20px,6vw,32px);background:linear-gradient(135deg,rgba(185,243,107,.08),rgba(167,139,250,.08));border:1px solid rgba(185,243,107,.15);border-radius:16px;font:400 14px/1.5 Inter,sans-serif}
 .cl-cta-banner h2{margin:0 0 4px;color:#F5F5F0;font:700 22px "Space Grotesk",sans-serif}
 .cl-cta-banner p{color:#888;margin:0}
 .cl-cta-banner button{padding:12px 28px;background:#B9F36B;color:#151719;border:0;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer;flex-shrink:0;white-space:nowrap}`});
 
 R({c:'rows',n:'CTA with Stats',d:'CTA section backed by impressive statistics.',l:'Medium',s:'.cl-cta-stats',
 h:`<div class="cl-cta-stats"><div class="stats"><div><strong>10k+</strong><span>Developers</span></div><div><strong>1M+</strong><span>Downloads</span></div><div><strong>4.9</strong><span>Rating</span></div></div><h2>Join thousands of developers</h2><p>Build beautiful interfaces faster with our component library.</p><button type="button">Start Building →</button></div>`,
-css:`.cl-cta-stats{text-align:center;padding:48px 24px;background:#1e2024;border-radius:16px;font:400 14px/1.5 Inter,sans-serif}
-.cl-cta-stats .stats{display:flex;gap:32px;justify-content:center;margin-bottom:24px}
+css:`.cl-cta-stats{text-align:center;padding:48px clamp(16px,5vw,24px);background:#1e2024;border-radius:16px;font:400 14px/1.5 Inter,sans-serif}
+.cl-cta-stats .stats{display:flex;flex-wrap:wrap;gap:16px clamp(16px,6vw,32px);justify-content:center;margin-bottom:24px}
 .cl-cta-stats strong{display:block;font:800 28px "Space Grotesk",sans-serif;color:#B9F36B}
 .cl-cta-stats .stats span{color:#888;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
 .cl-cta-stats h2{margin:0 0 8px;color:#F5F5F0;font:700 24px "Space Grotesk",sans-serif}

@@ -227,8 +227,8 @@ js:`document.querySelectorAll('.cl-burger').forEach(function(n){var b=n.querySel
 
 R({c:'navigation',n:'Sliding Underline Nav',d:'An indicator slides under the hovered menu item.',l:'Medium',s:'.cl-slidenav',
 h:`<nav class="cl-slidenav"><a href="#">Home</a><a href="#">About</a><a href="#">Programs</a><a href="#">Contact</a><i></i></nav>`,
-css:`.cl-slidenav{position:relative;display:flex;gap:4px;font:600 15px system-ui}
-.cl-slidenav a{padding:12px 16px;color:#cbd5e1;text-decoration:none}
+css:`.cl-slidenav{position:relative;display:flex;max-width:100%;gap:4px;font:600 15px system-ui}
+.cl-slidenav a{padding:12px clamp(8px,3vw,16px);color:#cbd5e1;text-decoration:none}
 .cl-slidenav a:hover{color:#fff}
 .cl-slidenav i{position:absolute;bottom:0;height:3px;border-radius:3px;background:#B9F36B;transition:all .3s;width:0}`,
 js:`document.querySelectorAll('.cl-slidenav').forEach(function(n){var i=n.querySelector('i');function go(a){i.style.left=a.offsetLeft+'px';i.style.width=a.offsetWidth+'px'}var links=n.querySelectorAll('a');go(links[0]);links.forEach(function(a){a.addEventListener('mouseenter',function(){go(a)})});n.addEventListener('mouseleave',function(){go(links[0])})});`});
@@ -364,8 +364,8 @@ var CL_CD_CORE=`function pad(n){return String(n).padStart(2,'0')}function parts(
 
 R({c:'countdown',n:'Boxed Countdown to Date',d:'Days / Hours / Minutes / Seconds boxes counting down to a fixed date.',l:'Medium',s:'.cl-cdbox',
 h:`<div class="cl-cdbox" data-end="2027-01-01T00:00:00"><div><b data-u="d">00</b><span>Days</span></div><div><b data-u="h">00</b><span>Hours</span></div><div><b data-u="m">00</b><span>Mins</span></div><div><b data-u="s">00</b><span>Secs</span></div></div>`,
-css:`.cl-cdbox{display:flex;gap:10px;font-family:system-ui}
-.cl-cdbox>div{min-width:74px;padding:14px 8px;border-radius:14px;background:#141b28;border:1px solid #232c3d;text-align:center}
+css:`.cl-cdbox{display:flex;gap:10px;max-width:100%;font-family:system-ui}
+.cl-cdbox>div{flex:0 1 74px;min-width:0;box-sizing:border-box;padding:14px 8px;border-radius:14px;background:#141b28;border:1px solid #232c3d;text-align:center}
 .cl-cdbox b{display:block;font-size:34px;color:#B9F36B;font-variant-numeric:tabular-nums}
 .cl-cdbox span{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em}`,
 js:CL_CD_CORE+`document.querySelectorAll('.cl-cdbox').forEach(function(w){var end=new Date(w.getAttribute('data-end')).getTime();function t(){var p=parts(end-Date.now());w.querySelectorAll('[data-u]').forEach(function(b){b.textContent=pad(p[b.getAttribute('data-u')])})}t();setInterval(t,1000)});`});

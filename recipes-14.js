@@ -922,13 +922,13 @@ h:`<section class="cle-agenda" aria-label="Upcoming agenda">
     <li style="--c:#FF9FD2"><time>18:30</time><div><b>Team dinner</b><small>Taberna do Mar</small></div></li></ul></div>
 </section>`,
 css:`.cle-agenda{box-sizing:border-box;width:min(460px,100%);padding:8px 18px;border-radius:18px;background:#22272B;border:1px solid #343A3F;font:14px Inter,system-ui,sans-serif;color:#F5F5F0}
-.cle-agenda .day{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px 0}.cle-agenda .day+.day{border-top:1px solid #343A3F}
+.cle-agenda .day{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px 0}.cle-agenda .day+.day{border-top:1px solid #343A3F}
 .cle-agenda h4{margin:0;display:grid;align-content:start}.cle-agenda h4 b{font:700 28px/1 "Space Grotesk",sans-serif}.cle-agenda h4 span{color:#92999F;font-size:11px;font-weight:600}
 .cle-agenda .day:first-child h4 b{color:#B9F36B}
 .cle-agenda ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .cle-agenda li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#2B3136;border-left:3px solid var(--c)}
 .cle-agenda time{width:52px;color:#92999F;font:12px "JetBrains Mono",monospace}
-.cle-agenda li div{flex:1}.cle-agenda small{display:block;color:#92999F;font-size:12px}
+.cle-agenda li div{flex:1;min-width:0;overflow-wrap:anywhere}.cle-agenda time{flex:none}.cle-agenda small{display:block;color:#92999F;font-size:12px}
 .cle-agenda a{padding:6px 12px;border-radius:8px;background:#B9F36B;color:#151719;font-weight:700;font-size:12px;text-decoration:none}
 .cle-agenda a:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}`,
 js:``});

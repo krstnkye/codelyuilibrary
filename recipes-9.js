@@ -269,14 +269,14 @@ h:`<form class="cl9-otp" data-otp novalidate>
   <button type="submit" disabled>Verify</button>
   <p class="cl9-otp-msg" role="status"></p>
 </form>`,
-css:`.cl9-otp{width:min(420px,100%);padding:28px;border-radius:20px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;font-family:Inter,system-ui,sans-serif;text-align:center}
+css:`.cl9-otp,.cl9-otp *,.cl9-otp *::before,.cl9-otp *::after{box-sizing:border-box}\n.cl9-otp{width:min(420px,100%);padding:clamp(16px,5vw,28px);border-radius:20px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;font-family:Inter,system-ui,sans-serif;text-align:center}
 .cl9-otp h2{margin:0 0 6px;font:700 22px/1.2 "Space Grotesk",Inter,sans-serif}
 .cl9-otp p{margin:0 0 18px;color:#A3AAB0;font-size:14px}
-.cl9-otp fieldset{border:0;margin:0;padding:0}
+.cl9-otp fieldset{border:0;margin:0;padding:0;min-width:0}
 .cl9-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cl9-otp-boxes{display:flex;justify-content:center;align-items:center;gap:8px}
 .cl9-otp-boxes span{color:#7A828A}
-.cl9-otp-boxes input{width:46px;height:56px;border-radius:12px;border:1px solid #454C53;background:#151719;color:#F5F5F0;text-align:center;font:700 22px/1 "JetBrains Mono",ui-monospace,monospace}
+.cl9-otp-boxes input{width:46px;flex:0 1 46px;min-width:0;height:56px;border-radius:12px;border:1px solid #454C53;background:#151719;color:#F5F5F0;text-align:center;font:700 22px/1 "JetBrains Mono",ui-monospace,monospace}
 .cl9-otp-boxes input:focus{outline:none;border-color:#B9F36B;box-shadow:0 0 0 3px rgba(185,243,107,.25)}
 .cl9-otp button{margin-top:20px;width:100%;height:46px;border:0;border-radius:11px;background:#B9F36B;color:#151719;font:700 15px Inter,sans-serif;cursor:pointer}
 .cl9-otp button:disabled{background:#2B3136;color:#7A828A;cursor:not-allowed}

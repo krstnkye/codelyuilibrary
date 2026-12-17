@@ -17,9 +17,9 @@ R({c:'tables',n:'Sortable Table Header',d:'Table with clickable column headers s
 h:`<table class="cl-table-sort"><thead><tr><th data-col="name" class="asc">Name ↑</th><th data-col="email">Email</th><th data-col="plan">Plan</th></tr></thead><tbody><tr><td>Alice</td><td>alice@example.com</td><td>Pro</td></tr><tr><td>Bob</td><td>bob@example.com</td><td>Free</td></tr><tr><td>Carol</td><td>carol@example.com</td><td>Enterprise</td></tr></tbody></table>`,
 css:`.cl-table-sort{width:100%;border-collapse:collapse;font:400 14px/1.5 Inter,sans-serif;color:#ccc}
 .cl-table-sort th{text-align:left;padding:12px 16px;background:#151719;color:#888;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #333;cursor:pointer;user-select:none;transition:color .2s}
-.cl-table-sort th:hover{color:#F5F5F0}
+.cl-table-sort th:hover{color:#F5F5F0}\n@media (max-width:480px){.cl-table-sort th,.cl-table-sort td{padding:10px 8px}}
 .cl-table-sort th.asc,.cl-table-sort th.desc{color:#B9F36B}
-.cl-table-sort td{padding:12px 16px;border-bottom:1px solid #1e2024}
+.cl-table-sort td{overflow-wrap:anywhere;padding:12px 16px;border-bottom:1px solid #1e2024}
 .cl-table-sort tbody tr:hover{background:#1e2024}
 @media (prefers-reduced-motion:reduce){.cl-table-sort,.cl-table-sort *,.cl-table-sort::before,.cl-table-sort::after,.cl-table-sort *::before,.cl-table-sort *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 

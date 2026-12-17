@@ -130,9 +130,9 @@ w.querySelectorAll('li').forEach(function(l){l.onclick=function(){w.querySelecto
 /* ================= CSS ART & DECOR ================= */
 R({c:'decor',n:'Morphing Blob Duo',d:'Soft morphing blobs for decorating empty corners of sections.',l:'Easy',s:'.cl-blobs',
 h:`<div class="cl-blobs" aria-hidden="true"><i></i><i></i></div>`,
-css:`.cl-blobs{position:relative;width:300px;height:240px}
-.cl-blobs i{position:absolute;width:180px;height:180px;background:#B9F36B;opacity:.8;animation:cl-blob 8s ease-in-out infinite}
-.cl-blobs i+i{left:100px;top:50px;background:#A78BFA;animation-delay:-4s;mix-blend-mode:screen}
+css:`.cl-blobs{position:relative;width:min(300px,100%);aspect-ratio:5/4}
+.cl-blobs i{position:absolute;width:60%;height:75%;background:#B9F36B;opacity:.8;animation:cl-blob 8s ease-in-out infinite}
+.cl-blobs i+i{left:33.3%;top:20.8%;background:#A78BFA;animation-delay:-4s;mix-blend-mode:screen}
 @keyframes cl-blob{0%,100%{border-radius:42% 58% 63% 37%/45% 38% 62% 55%;transform:rotate(0)}50%{border-radius:63% 37% 38% 62%/58% 63% 37% 42%;transform:rotate(30deg)}}
 @media (prefers-reduced-motion:reduce){.cl-blobs i{animation:none;border-radius:50%}}`});
 
@@ -237,7 +237,7 @@ css:`.cl-imq{overflow:hidden;padding:30px 0;background:#151719;-webkit-mask:line
 
 R({c:'scroll',n:'Big Text Ticker',d:'Huge outlined words scrolling across the screen nonstop. Bold section break.',l:'Easy',s:'.cl-btt',p:'full',
 h:`<div class="cl-btt" aria-hidden="true"><div class="tr">DESIGN ✦ BUILD ✦ LAUNCH ✦ GROW ✦ DESIGN ✦ BUILD ✦ LAUNCH ✦ GROW ✦ </div></div>`,
-css:`.cl-btt{overflow:hidden;padding:24px 0;background:#B9F36B;transform:rotate(-2deg);margin:30px 0}
+css:`.cl-btt{overflow:hidden;padding:24px 0;background:#B9F36B;transform:skewY(-2deg);margin:30px 0}
 .cl-btt .tr{white-space:nowrap;width:max-content;font-size:64px;font-weight:900;color:#151719;animation:cl-btt 18s linear infinite}
 @keyframes cl-btt{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.cl-btt .tr{animation:none}}`});
@@ -298,9 +298,9 @@ R({c:'navigation',n:'Mega Menu',d:'Wide dropdown menu with columns, icons and a 
 h:`<nav class="cl-mega"><b>codely<span>_</span></b><ul><li class="has"><button aria-expanded="false">Products ▾</button>
 <div class="pn"><div class="col"><h6>Build</h6><a href="#">🧱 Page builder</a><a href="#">🧩 Components</a><a href="#">🎨 Themes</a></div><div class="col"><h6>Grow</h6><a href="#">📈 Analytics</a><a href="#">✉️ Email</a><a href="#">🤝 Affiliates</a></div><a href="#" class="promo"><small>NEW</small><b>AI Page Builder</b><span>Describe it, get a page.</span></a></div></li>
 <li><a href="#">Pricing</a></li><li><a href="#">Docs</a></li></ul></nav><div class="cl-mega-sp"></div>`,
-css:`.cl-mega{position:relative;display:flex;align-items:center;gap:30px;padding:14px 24px;background:#22272B;border-bottom:1px solid #343A3F;color:#F5F5F0}
+css:`.cl-mega{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px clamp(12px,4vw,30px);padding:14px clamp(12px,4vw,24px);background:#22272B;border-bottom:1px solid #343A3F;color:#F5F5F0}
 .cl-mega b span{color:#B9F36B}
-.cl-mega ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.cl-mega ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 .cl-mega ul>li>a,.cl-mega ul>li>button{display:block;padding:8px 12px;border-radius:8px;border:0;background:none;color:#F5F5F0;font:inherit;text-decoration:none;cursor:pointer}
 .cl-mega ul>li>a:hover,.cl-mega ul>li>button:hover{background:#2B3136}
 .cl-mega .pn{position:absolute;left:24px;right:24px;top:calc(100% + 8px);display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:20px;padding:22px;border-radius:16px;background:#22272B;border:1px solid #343A3F;box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.2s;z-index:10}

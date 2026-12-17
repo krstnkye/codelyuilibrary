@@ -3,11 +3,11 @@
 
 /* ============ DROPDOWN MENUS ============ */
 R({c:'navigation',n:'Searchable Dropdown',d:'Dropdown with built-in search filter for long lists.',l:'Advanced',s:'.cl-dropdown-search',
-h:`<div class="cl-dropdown-search"><button type="button" class="trigger">Select Country ▾</button><div class="panel"><input type="text" placeholder="Search…" aria-label="Filter"><ul class="list" role="listbox"></ul></div></div>`,
+h:`<div class="cl-dropdown-search"><button type="button" class="trigger">Select Country ▾</button><div class="panel"><input type="text" placeholder="Search…" aria-label="Filter"><ul class="list" role="listbox" aria-label="Countries"></ul></div></div>`,
 css:`.cl-dropdown-search{position:relative;display:inline-block;font:400 14px/1.5 Inter,sans-serif}
 .cl-dropdown-search .trigger{padding:8px 16px;background:#1e2024;color:#F5F5F0;border:1px solid #333;border-radius:8px;cursor:pointer;font:500 14px Inter,sans-serif}
-.cl-dropdown-search .panel{position:absolute;top:calc(100% + 6px);left:0;width:240px;background:#1a1c1e;border:1px solid #333;border-radius:10px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .2s;z-index:100}
-.cl-dropdown-search.open .panel{opacity:1;pointer-events:auto}
+.cl-dropdown-search .panel{position:absolute;top:calc(100% + 6px);left:0;width:240px;max-width:calc(100vw - 32px);box-sizing:border-box;background:#1a1c1e;border:1px solid #333;border-radius:10px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .2s;z-index:100}
+.cl-dropdown-search.open .panel{opacity:1;pointer-events:auto}\n@media (max-width:480px){.cl-dropdown-search .panel{left:50%;translate:-50% 0}}
 .cl-dropdown-search input{width:100%;box-sizing:border-box;padding:10px 12px;background:none;border:0;border-bottom:1px solid #222;color:#F5F5F0;font:inherit;outline:none}
 .cl-dropdown-search .list{max-height:200px;overflow-y:auto;list-style:none;margin:0;padding:4px}
 .cl-dropdown-search .list li{padding:8px 12px;color:#ccc;border-radius:6px;cursor:pointer;transition:background .15s}
@@ -43,7 +43,7 @@ h:`<div class="cl-popover-click"><button type="button" class="trigger">Show Deta
 css:`.cl-popover-click{position:relative;display:inline-block;font:400 14px/1.5 Inter,sans-serif}
 .cl-popover-click .trigger{padding:8px 16px;background:#1e2024;color:#F5F5F0;border:1px solid #333;border-radius:8px;cursor:pointer;font:500 14px Inter,sans-serif}
 .cl-popover-click .pop{position:absolute;bottom:calc(100% + 10px);left:0;width:260px;padding:16px;background:#1a1c1e;border:1px solid #333;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .2s;z-index:100}
-.cl-popover-click.open .pop{opacity:1;pointer-events:auto}
+.cl-popover-click.open .pop{opacity:1;pointer-events:auto}\n@media (max-width:480px){.cl-popover-click .pop{left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(260px,calc(100vw - 32px))}}
 .cl-popover-click .close{position:absolute;top:8px;right:8px;background:none;border:0;color:#888;font-size:18px;cursor:pointer}
 .cl-popover-click h4{margin:0 0 8px;color:#F5F5F0}.cl-popover-click p{color:#aaa;margin:0 0 10px;font-size:13px}
 .cl-popover-click a{color:#B9F36B;font-size:13px;text-decoration:none}
@@ -53,10 +53,10 @@ js:`(function(){var w=document.querySelector('.cl-popover-click');if(!w)return;v
 /* ============ CAROUSELS ============ */
 R({c:'tabs',n:'Card Carousel',d:'Horizontal scrolling card carousel with snap points and navigation arrows.',l:'Medium',s:'.cl-carousel',
 h:`<div class="cl-carousel"><button type="button" class="prev" aria-label="Previous">‹</button><div class="track"><div class="card"><h3>Card One</h3><p>First item in the carousel.</p></div><div class="card"><h3>Card Two</h3><p>Second item in the carousel.</p></div><div class="card"><h3>Card Three</h3><p>Third item in the carousel.</p></div><div class="card"><h3>Card Four</h3><p>Fourth item in the carousel.</p></div><div class="card"><h3>Card Five</h3><p>Fifth item in the carousel.</p></div></div><button type="button" class="next" aria-label="Next">›</button></div>`,
-css:`.cl-carousel{position:relative;font:400 14px/1.5 Inter,sans-serif;max-width:600px}
+css:`.cl-carousel{position:relative;font:400 14px/1.5 Inter,sans-serif;width:100%;max-width:600px}
 .cl-carousel .track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px;-ms-overflow-style:none;scrollbar-width:none}
 .cl-carousel .track::-webkit-scrollbar{display:none}
-.cl-carousel .card{flex:0 0 220px;scroll-snap-align:start;padding:20px;background:#1e2024;border-radius:12px;border:1px solid #222}
+.cl-carousel .card{flex:0 0 min(220px,80%);box-sizing:border-box;scroll-snap-align:start;padding:20px;background:#1e2024;border-radius:12px;border:1px solid #222}
 .cl-carousel .card h3{margin:0 0 8px;color:#F5F5F0;font-size:16px}.cl-carousel .card p{color:#aaa;margin:0;font-size:13px}
 .cl-carousel .prev,.cl-carousel .next{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;background:#151719;border:1px solid #333;border-radius:50%;color:#F5F5F0;font-size:20px;cursor:pointer;z-index:2;transition:all .2s}
 .cl-carousel .prev{left:-18px}.cl-carousel .next{right:-18px}

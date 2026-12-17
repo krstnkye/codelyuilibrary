@@ -212,8 +212,8 @@ css:`.cl-ehero{text-align:center;padding:64px 20px;background:linear-gradient(18
 /* ================= GLASS & NEUMORPHISM ================= */
 R({c:'glass',n:'Frosted Glass Plan Card',d:'Frosted translucent card with blur, subtle border and soft shadow.',l:'Easy',s:'.cl-glc',
 h:`<div class="cl-glc-bg"><div class="cl-glc"><h3>Pro Plan</h3><p>Everything you need to grow, in one place.</p><a href="#">Upgrade</a></div></div>`,
-css:`.cl-glc-bg{padding:50px;border-radius:20px;background:radial-gradient(circle at 20% 20%,#B9F36B 0 70px,transparent 71px),radial-gradient(circle at 85% 80%,#A78BFA 0 90px,transparent 91px),#151719}
-.cl-glc{width:280px;padding:28px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,.3);color:#F5F5F0}
+css:`.cl-glc-bg{padding:clamp(20px,8vw,50px);max-width:100%;box-sizing:border-box;border-radius:20px;background:radial-gradient(circle at 20% 20%,#B9F36B 0 70px,transparent 71px),radial-gradient(circle at 85% 80%,#A78BFA 0 90px,transparent 91px),#151719}
+.cl-glc{width:280px;max-width:calc(100% - 58px);padding:28px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,.3);color:#F5F5F0}
 .cl-glc h3{margin:0 0 8px;font-size:22px}.cl-glc p{margin:0 0 18px;opacity:.8}
 .cl-glc a{display:inline-block;padding:10px 18px;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.25)}`});
 
@@ -236,8 +236,8 @@ css:`.cl-neu-bg{padding:50px;background:#22272B;border-radius:20px}
 
 R({c:'glass',n:'Neumorphic Card',d:'Soft UI stat card with raised edges and an inset progress track.',l:'Medium',s:'.cl-neuc',
 h:`<div class="cl-neu-bg2"><div class="cl-neuc"><small>Weekly goal</small><b>72%</b><div class="cl-neuc-t"><i style="width:72%"></i></div></div></div>`,
-css:`.cl-neu-bg2{padding:50px;background:#22272B;border-radius:20px}
-.cl-neuc{width:240px;padding:26px;border-radius:20px;background:#22272B;color:#F5F5F0;box-shadow:9px 9px 18px #16191c,-9px -9px 18px #2e353a}
+css:`.cl-neu-bg2{padding:clamp(20px,8vw,50px);max-width:100%;box-sizing:border-box;background:#22272B;border-radius:20px}
+.cl-neuc{width:240px;max-width:calc(100% - 52px);padding:26px;border-radius:20px;background:#22272B;color:#F5F5F0;box-shadow:9px 9px 18px #16191c,-9px -9px 18px #2e353a}
 .cl-neuc small{color:#92999F}.cl-neuc b{display:block;font-size:40px;margin:6px 0 16px}
 .cl-neuc-t{height:12px;border-radius:999px;box-shadow:inset 3px 3px 6px #16191c,inset -3px -3px 6px #2e353a;overflow:hidden}
 .cl-neuc-t i{display:block;height:100%;border-radius:999px;background:#B9F36B}`});
@@ -255,11 +255,11 @@ R({c:'glass',n:'Glass Login Panel',d:'Frosted sign-in form over a colourful back
 h:`<div class="cl-glog-bg"><form class="cl-glog" onsubmit="event.preventDefault()"><h3>Welcome back</h3>
 <label>Email<input type="email" placeholder="you@email.com"></label><label>Password<input type="password" placeholder="••••••••"></label>
 <button>Sign in</button><small>No account? <a href="#">Create one</a></small></form></div>`,
-css:`.cl-glog-bg{padding:40px;border-radius:20px;background:radial-gradient(circle at 10% 10%,#A78BFA,transparent 45%),radial-gradient(circle at 90% 90%,#B9F36B,transparent 45%),#151719}
-.cl-glog{width:300px;display:grid;gap:14px;padding:30px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff}
+css:`.cl-glog-bg{padding:clamp(16px,6vw,40px);max-width:100%;box-sizing:border-box;border-radius:20px;background:radial-gradient(circle at 10% 10%,#A78BFA,transparent 45%),radial-gradient(circle at 90% 90%,#B9F36B,transparent 45%),#151719}
+.cl-glog{width:300px;max-width:calc(100% - 62px);display:grid;gap:14px;padding:30px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff}
 .cl-glog h3{margin:0 0 4px;font-size:22px}
 .cl-glog label{display:grid;gap:6px;font-size:13px;opacity:.9}
-.cl-glog input{padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);color:#fff;font:inherit}
+.cl-glog input{min-width:0;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);color:#fff;font:inherit}
 .cl-glog input:focus{outline:none;border-color:#B9F36B}
 .cl-glog button{padding:12px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;font:inherit;font-weight:700;cursor:pointer}
 .cl-glog small{text-align:center;opacity:.8}.cl-glog a{color:#B9F36B}`});
@@ -273,9 +273,9 @@ css:`.cl-gst-bg{padding:40px 24px;border-radius:20px;background:linear-gradient(
 
 R({c:'glass',n:'Glass Icon Dock',d:'macOS-style frosted dock where icons magnify on hover.',l:'Medium',s:'.cl-dock',
 h:`<div class="cl-dock-bg"><nav class="cl-dock" aria-label="Quick links"><a href="#" aria-label="Home">🏠</a><a href="#" aria-label="Search">🔍</a><a href="#" aria-label="Messages">💬</a><a href="#" aria-label="Music">🎵</a><a href="#" aria-label="Settings">⚙️</a></nav></div>`,
-css:`.cl-dock-bg{padding:90px 30px 30px;border-radius:20px;background:linear-gradient(135deg,#2B3136,#151719);display:flex;justify-content:center}
-.cl-dock{display:flex;align-items:flex-end;gap:10px;padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.cl-dock a{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.1);font-size:24px;text-decoration:none;transition:transform .2s;transform-origin:bottom}
+css:`.cl-dock-bg{padding:90px clamp(12px,4vw,30px) 30px;border-radius:20px;background:linear-gradient(135deg,#2B3136,#151719);display:flex;justify-content:center}
+.cl-dock{display:flex;align-items:flex-end;gap:clamp(4px,1.6vw,10px);padding:10px clamp(8px,2.5vw,14px);border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.cl-dock a{display:grid;place-items:center;width:clamp(36px,11vw,48px);height:clamp(36px,11vw,48px);border-radius:12px;background:rgba(255,255,255,.1);font-size:24px;text-decoration:none;transition:transform .2s;transform-origin:bottom}
 .cl-dock a:hover,.cl-dock a:focus-visible{transform:scale(1.45);outline:none}
 .cl-dock a:hover+a,.cl-dock a:has(+a:hover){transform:scale(1.2)}`});
 
@@ -325,7 +325,7 @@ h:`<div class="cl-poc"><span class="cl-poc-k">Today only</span><h3>The Complete 
 <div class="cl-poc-pr"><s>$297</s> <b>$97</b></div><ul><li>Full course (42 lessons)</li><li>Templates pack</li><li>Private community</li><li>Bonus: 1:1 audit call</li></ul>
 <a href="#">Get Instant Access</a><small>🔒 Secure checkout &middot; 30-day money-back guarantee</small></div>`,
 css:`.cl-poc,.cl-poc *,.cl-poc *::before,.cl-poc *::after{box-sizing:border-box}\n.cl-poc{width:340px;max-width:100%;padding:30px;border-radius:20px;background:#22272B;border:2px dashed #B9F36B;color:#F5F5F0;text-align:center}
-.cl-poc-k{display:inline-block;background:#FF7777;color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+.cl-poc-k{display:inline-block;background:#FF7777;color:#151719;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
 .cl-poc h3{margin:14px 0 6px;font-size:22px}
 .cl-poc-pr s{color:#92999F;font-size:22px}.cl-poc-pr b{font-size:48px;color:#B9F36B}
 .cl-poc ul{text-align:left;list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:8px}
@@ -349,8 +349,8 @@ css:`.cl-pcmp{max-width:100%;overflow-x:auto;border-radius:16px;border:1px solid
 
 R({c:'pricing',n:'Glass Pricing Card',d:'Frosted pricing card with gradient border glow.',l:'Medium',s:'.cl-gpc',
 h:`<div class="cl-gpc-bg"><div class="cl-gpc"><h4>Creator</h4><b>$29<small>/mo</small></b><p>For solo creators who want to look like an agency.</p><a href="#">Start 7-day trial</a></div></div>`,
-css:`.cl-gpc-bg{padding:40px;border-radius:20px;background:radial-gradient(circle at 30% 20%,rgba(167,139,250,.6),transparent 50%),radial-gradient(circle at 70% 90%,rgba(185,243,107,.5),transparent 50%),#151719}
-.cl-gpc{position:relative;width:270px;padding:28px;border-radius:20px;background:rgba(21,23,25,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#F5F5F0}
+css:`.cl-gpc-bg{padding:clamp(16px,6vw,40px);max-width:100%;box-sizing:border-box;border-radius:20px;background:radial-gradient(circle at 30% 20%,rgba(167,139,250,.6),transparent 50%),radial-gradient(circle at 70% 90%,rgba(185,243,107,.5),transparent 50%),#151719}
+.cl-gpc{position:relative;width:270px;max-width:calc(100% - 56px);padding:28px;border-radius:20px;background:rgba(21,23,25,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#F5F5F0}
 .cl-gpc::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;background:linear-gradient(135deg,#B9F36B,transparent 40%,#A78BFA);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .cl-gpc h4{margin:0;color:#B9F36B}.cl-gpc b{display:block;font-size:44px;margin:8px 0}.cl-gpc small{font-size:15px;color:#92999F}
 .cl-gpc p{color:#92999F;margin:0 0 20px}
@@ -450,7 +450,7 @@ h:`<div class="cl-logos"><p>Trusted by teams at</p><div><span>ACME</span><span>G
 css:`.cl-logos{text-align:center;color:#92999F}.cl-logos p{font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 18px}
 .cl-logos div{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#343A3F;border:1px solid #343A3F;border-radius:14px;overflow:hidden;max-width:520px}
 .cl-logos span{padding:22px;background:#22272B;font-weight:800;font-size:18px;letter-spacing:.04em;filter:grayscale(1);opacity:.6;transition:.25s}
-.cl-logos span:hover{opacity:1;color:#B9F36B}`});
+.cl-logos span:hover{opacity:1;color:#B9F36B}\n@media (max-width:480px){.cl-logos div{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-logos span{padding:16px 10px;font-size:16px}}`});
 
 R({c:'features',n:'Feature Tabs with Preview',d:'Clickable feature list on the left swaps the preview panel on the right.',l:'Medium',s:'.cl-ftp',
 h:`<div class="cl-ftp"><div class="cl-ftp-l" role="tablist"><button role="tab" aria-selected="true" data-i="0"><b>Design</b><span>Drag and drop sections.</span></button><button role="tab" aria-selected="false" data-i="1"><b>Automate</b><span>Emails send themselves.</span></button><button role="tab" aria-selected="false" data-i="2"><b>Analyze</b><span>See every conversion.</span></button></div>

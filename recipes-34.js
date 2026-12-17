@@ -5,8 +5,8 @@
 /* ============ NAVIGATION ============ */
 R({c:'navigation',n:'Tab Navigation with Badge',d:'Tab nav items with notification count badges.',l:'Easy',s:'.cl-tabs-badge',
 h:`<div class="cl-tabs-badge"><button type="button" class="active">Inbox <span class="badge">12</span></button><button type="button">Sent</button><button type="button">Drafts <span class="badge">3</span></button><button type="button">Spam</button></div>`,
-css:`.cl-tabs-badge{display:flex;border-bottom:1px solid #222;font:500 14px Inter,sans-serif}
-.cl-tabs-badge button{display:flex;align-items:center;gap:6px;padding:12px 18px;background:0;border:0;border-bottom:2px solid transparent;color:#888;cursor:pointer;transition:all .15s}
+css:`.cl-tabs-badge{display:flex;max-width:100%;border-bottom:1px solid #222;font:500 14px Inter,sans-serif}
+.cl-tabs-badge button{display:flex;align-items:center;gap:6px;padding:12px clamp(8px,3vw,18px);background:0;border:0;border-bottom:2px solid transparent;color:#888;cursor:pointer;transition:all .15s}
 .cl-tabs-badge .active{color:#B9F36B;border-bottom-color:#B9F36B}
 .cl-tabs-badge .badge{padding:1px 7px;background:rgba(239,68,68,.2);color:#ef4444;border-radius:999px;font-size:11px;font-weight:700}
 @media (prefers-reduced-motion:reduce){.cl-tabs-badge,.cl-tabs-badge *,.cl-tabs-badge::before,.cl-tabs-badge::after,.cl-tabs-badge *::before,.cl-tabs-badge *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
@@ -62,7 +62,7 @@ css:`.cl-feature-hl{text-align:center;max-width:280px;font:400 14px/1.6 Inter,sa
 
 R({c:'stats',n:'Stats Counter',d:'Animated counter showing key numbers.',l:'Easy',s:'.cl-counter',
 h:`<div class="cl-counter"><div class="item"><strong>50+</strong><span>Components</span></div><div class="item"><strong>1200+</strong><span>Recipes</span></div><div class="item"><strong>99%</strong><span>Satisfaction</span></div></div>`,
-css:`.cl-counter{display:flex;gap:32px;justify-content:center;font:400 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+css:`.cl-counter{display:flex;flex-wrap:wrap;gap:16px clamp(16px,6vw,32px);justify-content:center;font:400 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px}
 .cl-counter .item{text-align:center}
 .cl-counter strong{display:block;font:800 36px "Space Grotesk",sans-serif;color:#B9F36B;margin-bottom:4px}
 .cl-counter span{color:#888}`});

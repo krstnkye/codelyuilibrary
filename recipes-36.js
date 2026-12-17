@@ -78,7 +78,7 @@ css:`.cl-flipcd{display:flex;gap:10px;font:500 11px "JetBrains Mono",monospace;c
 .cl-flipcd div{display:flex;flex-direction:column;align-items:center;gap:8px}
 .cl-flipcd b{position:relative;display:block;min-width:72px;padding:14px 8px;border-radius:10px;background:linear-gradient(#24272b 50%,#1c1e22 50%);color:#F5F5F0;font:700 40px/1 "Space Grotesk",sans-serif;text-align:center;letter-spacing:0}
 .cl-flipcd b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0006}
-@media(max-width:480px){.cl-flipcd{max-width:100%}.cl-flipcd,.cl-flipcd *{box-sizing:border-box}}
+@media(max-width:480px){.cl-flipcd{max-width:100%;gap:6px}.cl-flipcd div{flex:1 1 0;min-width:0}.cl-flipcd b{min-width:0;width:100%;padding:12px 4px;font-size:clamp(24px,8vw,40px)}.cl-flipcd,.cl-flipcd *{box-sizing:border-box}}
 @media (prefers-reduced-motion:reduce){.cl-flipcd,.cl-flipcd *,.cl-flipcd::before,.cl-flipcd::after,.cl-flipcd *::before,.cl-flipcd *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-flipcd');if(!w)return;var to=new Date(w.getAttribute('data-to')).getTime(),b=w.querySelectorAll('b');function p(n){return(n<10?'0':'')+n}function tick(){var s=Math.max(0,Math.floor((to-Date.now())/1000));b[0].textContent=p(Math.floor(s/86400));b[1].textContent=p(Math.floor(s/3600)%24);b[2].textContent=p(Math.floor(s/60)%60);b[3].textContent=p(s%60)}tick();setInterval(tick,1000)})()`});
 
@@ -274,7 +274,7 @@ h:`<p class="cl-defn">Every colour is stored as a <button type="button" aria-des
 css:`.cl-defn{max-width:460px;font:400 15px/1.6 Inter,sans-serif;color:#d6d7d9}
 .cl-defn button{position:relative;padding:0;border:0;background:none;font:inherit;color:#F5F5F0;text-decoration:underline dotted #B9F36B;text-underline-offset:4px;cursor:help}
 .cl-defn [role=tooltip]{position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 4px;width:220px;padding:10px 12px;border-radius:10px;background:#F5F5F0;color:#151719;font:400 13px/1.4 Inter,sans-serif;text-align:left;opacity:0;pointer-events:none;transition:.18s}
-.cl-defn button:hover [role=tooltip],.cl-defn button:focus-visible [role=tooltip]{opacity:1;translate:-50% 0}
+@media (max-width:480px){.cl-defn{position:relative}.cl-defn button{position:static}.cl-defn [role=tooltip]{width:min(220px,100%);box-sizing:border-box}}\n.cl-defn button:hover [role=tooltip],.cl-defn button:focus-visible [role=tooltip]{opacity:1;translate:-50% 0}
 @media (prefers-reduced-motion:reduce){.cl-defn,.cl-defn *,.cl-defn::before,.cl-defn::after,.cl-defn *::before,.cl-defn *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'tooltips',n:'Keyboard Hint Tooltip',d:'Icon button whose tooltip shows the action and its keyboard shortcut.',l:'Easy',s:'.cl-kbtip',

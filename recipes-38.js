@@ -211,12 +211,12 @@ css:`.cl-ftstk{padding:48px 24px 0;background:#151719;border-top:1px solid rgba(
 
 R({c:'footers',n:'Logo and Newsletter Footer',d:'A footer with the brand logo on the left and a newsletter signup on the right.',l:'Medium',s:'.cl-ftnews',
 h:'<footer class="cl-ftnews"><div class="cl-ftnews-brand"><strong>Codely</strong><p>The creative development platform.</p></div><div class="cl-ftnews-sub"><label for="cl-ftnews-em">Stay updated</label><div class="cl-ftnews-row"><input type="email" id="cl-ftnews-em" placeholder="you@example.com" class="cl-ftnews-in"><button class="cl-ftnews-btn">Subscribe</button></div></div></footer>',
-css:`.cl-ftnews{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:40px 24px;background:#151719;border-top:1px solid rgba(245,245,240,.06)}
+css:`.cl-ftnews{display:flex;justify-content:space-between;align-items:flex-end;gap:clamp(20px,6vw,40px);padding:40px clamp(16px,5vw,24px);background:#151719;border-top:1px solid rgba(245,245,240,.06)}
 .cl-ftnews-brand strong{font:700 20px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
 .cl-ftnews-brand p{margin:6px 0 0;font:14px/1.4 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.4)}
 .cl-ftnews-sub label{display:block;margin-bottom:8px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
 .cl-ftnews-row{display:flex;gap:6px}
-.cl-ftnews-in{padding:10px 14px;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.1);border-radius:8px;outline:none;min-width:200px}
+.cl-ftnews-in{padding:10px 14px;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.1);border-radius:8px;outline:none;min-width:0;flex:1 1 200px}
 .cl-ftnews-in:focus{border-color:#B9F36B}
 .cl-ftnews-btn{padding:10px 18px;font:600 14px/1 var(--font-ui,Inter,sans-serif);color:#151719;background:#B9F36B;border:none;border-radius:8px;cursor:pointer}
 @media(max-width:600px){.cl-ftnews{flex-direction:column;align-items:flex-start}}

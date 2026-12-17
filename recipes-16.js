@@ -776,9 +776,9 @@ R({c:'print', n:'Printable Invoice', d:'A clean invoice that looks good on scree
 h:`<article class="clg-inv" data-inv>
   <header><div><b class="logo">◆ Studio Co</b><p>221 Harbour Street<br>Brighton BN1 2AB<br>hello@studio.co</p></div><div class="meta"><h1>Invoice</h1><dl><dt>Invoice #</dt><dd>INV-2026-041</dd><dt>Issued</dt><dd>Dec 9, 2026</dd><dt>Due</dt><dd>Dec 23, 2026</dd></dl></div></header>
   <section class="to"><small>Bill to</small><b>Brightloop Ltd</b><p>12 King Road, London E1 6AA</p></section>
-  <table><thead><tr><th scope="col">Description</th><th scope="col">Qty</th><th scope="col">Rate</th><th scope="col">Amount</th></tr></thead>
+  <div class="tw" role="region" aria-label="Invoice line items" tabindex="0"><table><thead><tr><th scope="col">Description</th><th scope="col">Qty</th><th scope="col">Rate</th><th scope="col">Amount</th></tr></thead>
   <tbody><tr><td>Landing page design</td><td>1</td><td>$1,800.00</td><td>$1,800.00</td></tr><tr><td>Funnel build (3 pages)</td><td>3</td><td>$450.00</td><td>$1,350.00</td></tr><tr><td>Copy editing (hours)</td><td>6</td><td>$60.00</td><td>$360.00</td></tr></tbody>
-  <tfoot><tr><td colspan="3">Subtotal</td><td>$3,510.00</td></tr><tr><td colspan="3">Tax (10%)</td><td>$351.00</td></tr><tr class="tot"><td colspan="3">Total due</td><td>$3,861.00</td></tr></tfoot></table>
+  <tfoot><tr><td colspan="3">Subtotal</td><td>$3,510.00</td></tr><tr><td colspan="3">Tax (10%)</td><td>$351.00</td></tr><tr class="tot"><td colspan="3">Total due</td><td>$3,861.00</td></tr></tfoot></table></div>
   <footer><p><b>Payment:</b> Bank transfer to 12-34-56 / 87654321 · Reference INV-2026-041</p><p>Thank you for your business!</p></footer>
   <button type="button" class="pr">🖨 Print / Save as PDF</button>
 </article>`,
@@ -788,7 +788,7 @@ css:`.clg-inv{max-width:760px;margin:24px auto;padding:44px;box-sizing:border-bo
 .clg-inv h1{margin:0 0 8px;font:700 30px "Space Grotesk",sans-serif;text-align:right}
 .clg-inv dl{display:grid;grid-template-columns:auto auto;gap:2px 14px;margin:0}.clg-inv dt{color:#5A6168}.clg-inv dd{margin:0;text-align:right;font-weight:600}
 .clg-inv .to{margin:24px 0}.clg-inv .to small{display:block;color:#5A6168;text-transform:uppercase;font-size:11px;letter-spacing:.08em;font-weight:700}.clg-inv .to p{margin:0;color:#5A6168}
-.clg-inv table{width:100%;border-collapse:collapse}.clg-inv th{text-align:left;padding:10px 8px;border-bottom:1px solid #151719;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.clg-inv .tw{overflow-x:auto}.clg-inv .tw:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}\n.clg-inv table{width:100%;border-collapse:collapse}.clg-inv th{text-align:left;padding:10px 8px;border-bottom:1px solid #151719;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
 .clg-inv td{padding:10px 8px;border-bottom:1px solid #E4E6E2}.clg-inv th:not(:first-child),.clg-inv td:not(:first-child){text-align:right}
 .clg-inv tfoot td{border:0;padding:6px 8px}.clg-inv tfoot td:first-child{text-align:right;color:#5A6168}
 .clg-inv .tot td{padding-top:12px;font:700 18px "Space Grotesk",sans-serif;color:#151719!important;border-top:2px solid #151719}
@@ -843,7 +843,7 @@ h:`<div class="clg-cert" data-cert>
   </article>
   <button type="button">🖨 Print certificate</button>
 </div>`,
-css:`.clg-cert{display:grid;justify-items:center;gap:16px;padding:24px 12px;font-family:Inter,system-ui,sans-serif}
+css:`.clg-cert{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:16px;padding:24px 12px;font-family:Inter,system-ui,sans-serif}
 .clg-cert article{position:relative;box-sizing:border-box;width:min(820px,100%);aspect-ratio:1.414;padding:6% 8%;background:#FFFDF7;color:#151719;text-align:center;display:grid;align-content:center;gap:2%;border:12px solid #151719;outline:2px solid #B9A46B;outline-offset:-24px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .clg-cert .org{margin:0;color:#8A7A4A;font-weight:800;letter-spacing:.3em;font-size:clamp(9px,1.4vw,13px)}
 .clg-cert h1{margin:0;font:700 clamp(22px,4.4vw,44px) Georgia,"Times New Roman",serif}

@@ -433,15 +433,15 @@ h:`<form class="clf-pay" data-pay>
   <button type="submit">Pay $129.60</button>
 </form>`,
 css:`.clf-pay{box-sizing:border-box;width:min(400px,100%);font:14px Inter,system-ui,sans-serif;color:#F5F5F0}
-.clf-pay fieldset{border:0;padding:0;margin:0 0 14px;display:grid;gap:8px}.clf-pay legend{margin-bottom:10px;font:700 18px "Space Grotesk",sans-serif}
+.clf-pay fieldset{border:0;padding:0;margin:0 0 14px;min-width:0;display:grid;gap:8px}.clf-pay legend{margin-bottom:10px;font:700 18px "Space Grotesk",sans-serif}
 .clf-pay .opt{position:relative}.clf-pay .opt input{position:absolute;left:16px;top:50%;transform:translateY(-50%);accent-color:#B9F36B}
 .clf-pay .opt span{display:block;padding:14px 14px 14px 44px;border-radius:12px;border:1px solid #343A3F;background:#22272B;font-weight:600;cursor:pointer}
 .clf-pay .opt:has(input:checked) span{border-color:#B9F36B;background:rgba(185,243,107,.06)}
 .clf-pay .cardf{display:grid;gap:10px;padding:14px;border-radius:12px;background:#22272B;border:1px solid #343A3F}
 .clf-pay .cardf[hidden]{display:none}
 .clf-pay .cardf label{display:grid;gap:6px;color:#92999F;font-size:12px;font-weight:600}
-.clf-pay .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.clf-pay .cardf input{padding:10px;border-radius:10px;border:1px solid #343A3F;background:#151719;color:#F5F5F0;font:15px "JetBrains Mono",monospace}
+.clf-pay .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.clf-pay .cardf input{min-width:0;width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #343A3F;background:#151719;color:#F5F5F0;font:15px "JetBrains Mono",monospace}
 .clf-pay button{width:100%;padding:14px;border:0;border-radius:12px;background:#B9F36B;color:#151719;font:700 15px Inter,sans-serif;cursor:pointer}
 .clf-pay :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}`,
 js:`(function(){
@@ -822,8 +822,8 @@ css:`.clf-keys{box-sizing:border-box;width:min(540px,100%);padding:18px;border-r
 .clf-keys header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.clf-keys h3{margin:0;font:700 18px "Space Grotesk",sans-serif}
 .clf-keys .new{padding:8px 12px;border:0;border-radius:9px;background:#B9F36B;color:#151719;font:700 13px Inter,sans-serif;cursor:pointer}
 .clf-keys ul{list-style:none;margin:0;padding:0}
-.clf-keys li{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:12px 0;border-top:1px solid #343A3F;animation:clf-k .3s ease}
-.clf-keys li b{font-weight:600}.clf-keys li small{color:#92999F;font-size:12px}
+.clf-keys li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 0;border-top:1px solid #343A3F;animation:clf-k .3s ease}
+.clf-keys li b{font-weight:600;overflow-wrap:anywhere}.clf-keys li small{color:#92999F;font-size:12px}
 .clf-keys code{grid-column:1/-1;display:block;padding:8px 10px;border-radius:8px;background:#151719;color:#B9F36B;font:13px "JetBrains Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .clf-keys .a{grid-row:1;grid-column:2;display:flex;gap:4px}
 .clf-keys .a button{padding:5px 9px;border-radius:7px;border:1px solid #343A3F;background:none;color:#F5F5F0;font:600 12px Inter,sans-serif;cursor:pointer}.clf-keys .a .rv{color:#FF7777}
@@ -1001,14 +1001,14 @@ h:`<div class="clf-phone" data-phone>
 </div>`,
 css:`.clf-phone{box-sizing:border-box;width:min(380px,100%);padding:24px;border-radius:20px;background:#22272B;border:1px solid #343A3F;font:14px Inter,system-ui,sans-serif;color:#F5F5F0;text-align:center}
 .clf-phone .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.clf-phone form{display:grid;gap:12px}.clf-phone h3{margin:0;font:700 20px "Space Grotesk",sans-serif}.clf-phone p{margin:0;color:#92999F}.clf-phone .to{color:#F5F5F0}
-.clf-phone .row{display:flex;gap:6px}
+.clf-phone form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.clf-phone h3{margin:0;font:700 20px "Space Grotesk",sans-serif}.clf-phone p{margin:0;color:#92999F}.clf-phone .to{color:#F5F5F0}
+.clf-phone .row{display:flex;gap:6px;min-width:0}.clf-phone select{min-width:0;max-width:50%}
 .clf-phone select,.clf-phone input[type=tel]{padding:12px;border-radius:10px;border:1px solid #343A3F;background:#151719;color:inherit;font:inherit}
 .clf-phone input[type=tel]{flex:1;min-width:0}
 .clf-phone button{padding:12px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font:700 14px Inter,sans-serif;cursor:pointer}
 .clf-phone .chg{padding:0;background:none;color:#B9F36B;font:600 14px Inter,sans-serif;text-decoration:underline}
 .clf-phone .otp{display:flex;justify-content:center;gap:6px}
-.clf-phone .otp input{width:44px;height:52px;border-radius:10px;border:1px solid #343A3F;background:#151719;color:#F5F5F0;font:700 22px "JetBrains Mono",monospace;text-align:center}
+.clf-phone .otp input{width:44px;flex:0 1 44px;min-width:0;height:52px;border-radius:10px;border:1px solid #343A3F;background:#151719;color:#F5F5F0;font:700 22px "JetBrains Mono",monospace;text-align:center}
 .clf-phone .otp input:focus{border-color:#B9F36B;outline:none;box-shadow:0 0 0 3px rgba(185,243,107,.2)}
 .clf-phone .otp.ok input{border-color:#B9F36B;color:#B9F36B}
 .clf-phone .re{background:#2B3136;color:#F5F5F0}.clf-phone button:disabled{opacity:.5;cursor:not-allowed}

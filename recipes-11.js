@@ -47,8 +47,8 @@ h:`<nav class="clb-dock" aria-label="Sections" data-dock>
   <span class="clb-dock-ind" aria-hidden="true"></span>
   <a href="#" aria-current="page">Home</a><a href="#">Work</a><a href="#">About</a><a href="#">Contact</a>
 </nav>`,
-css:`.clb-dock{position:relative;display:inline-flex;gap:4px;padding:6px;border-radius:999px;background:rgba(34,39,43,.85);border:1px solid #343A3F;backdrop-filter:blur(12px);box-shadow:0 20px 40px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif}
-.clb-dock a{position:relative;z-index:1;padding:10px 18px;border-radius:999px;color:#C9CDD1;text-decoration:none;font-size:14px;font-weight:600;transition:color .2s}
+css:`.clb-dock{position:relative;display:inline-flex;max-width:100%;gap:4px;padding:6px;border-radius:999px;background:rgba(34,39,43,.85);border:1px solid #343A3F;backdrop-filter:blur(12px);box-shadow:0 20px 40px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif}
+.clb-dock a{position:relative;z-index:1;padding:10px clamp(9px,3vw,18px);border-radius:999px;color:#C9CDD1;text-decoration:none;font-size:14px;font-weight:600;transition:color .2s}
 .clb-dock a[aria-current=page]{color:#151719}
 .clb-dock a:focus-visible{outline:2px solid #B9F36B;outline-offset:2px}
 .clb-dock-ind{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:#B9F36B;transition:transform .35s cubic-bezier(.3,1.3,.6,1),width .35s}

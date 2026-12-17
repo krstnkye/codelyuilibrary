@@ -15,8 +15,8 @@ css:`.cl-nav-glass{display:flex;align-items:center;justify-content:space-between
 
 R({c:'navigation',n:'Centered Logo Navbar',d:'Navbar with centered logo and links split on both sides.',l:'Easy',s:'.cl-nav-center',
 h:`<nav class="cl-nav-center"><div class="left"><a href="#">Products</a><a href="#">Resources</a></div><a href="#" class="logo">CL</a><div class="right"><a href="#">Blog</a><a href="#">Contact</a></div></nav>`,
-css:`.cl-nav-center{display:flex;align-items:center;justify-content:center;gap:32px;padding:14px 24px;background:#151719;border-bottom:1px solid #222;font:500 14px/1 Inter,sans-serif}
-.cl-nav-center .left,.cl-nav-center .right{display:flex;gap:20px}
+css:`.cl-nav-center{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(12px,4vw,32px);padding:14px clamp(12px,4vw,24px);background:#151719;border-bottom:1px solid #222;font:500 14px/1 Inter,sans-serif}
+.cl-nav-center .left,.cl-nav-center .right{display:flex;gap:clamp(12px,3vw,20px)}
 .cl-nav-center a{color:#888;text-decoration:none;transition:color .2s}.cl-nav-center a:hover{color:#F5F5F0}
 .cl-nav-center .logo{width:40px;height:40px;display:grid;place-items:center;background:#B9F36B;color:#151719;font:800 16px "Space Grotesk",sans-serif;border-radius:10px;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.cl-nav-center,.cl-nav-center *,.cl-nav-center::before,.cl-nav-center::after,.cl-nav-center *::before,.cl-nav-center *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});

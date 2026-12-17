@@ -234,10 +234,10 @@ b.onclick=function(){on=!on;if(on){t=setInterval(nx,3500);b.textContent='❚❚'
 R({c:'tabs',n:'3D Coverflow Carousel',d:'Cards rotate in 3D around a centre card. Click a side card to bring it forward.',l:'Advanced',s:'.cl-cov',
 h:`<div class="cl-cov"><div class="c">1</div><div class="c">2</div><div class="c">3</div><div class="c">4</div><div class="c">5</div></div>`,
 css:`.cl-cov{position:relative;width:480px;max-width:100%;height:220px;perspective:900px}
-.cl-cov .c{position:absolute;left:50%;top:10px;width:160px;height:200px;margin-left:-80px;border-radius:16px;display:grid;place-items:center;font-size:40px;font-weight:800;color:#151719;background:linear-gradient(135deg,#B9F36B,#A78BFA);transition:transform .5s,opacity .5s,filter .5s;cursor:pointer;box-shadow:0 20px 40px rgba(0,0,0,.4)}`,
+.cl-cov .c{position:absolute;left:50%;top:10px;width:min(160px,40vw);height:200px;margin-left:max(-80px,-20vw);border-radius:16px;display:grid;place-items:center;font-size:40px;font-weight:800;color:#151719;background:linear-gradient(135deg,#B9F36B,#A78BFA);transition:transform .5s,opacity .5s,filter .5s;cursor:pointer;box-shadow:0 20px 40px rgba(0,0,0,.4)}`,
 js:`(function(){document.querySelectorAll('.cl-cov').forEach(function(w){var cs=[].slice.call(w.querySelectorAll('.c')),a=2;
-function lay(){cs.forEach(function(c,i){var o=i-a;c.style.transform='translateX('+(o*110)+'px) translateZ('+(-Math.abs(o)*120)+'px) rotateY('+(-o*35)+'deg)';c.style.zIndex=10-Math.abs(o);c.style.filter=o?'brightness(.6)':'none'})}
-cs.forEach(function(c,i){c.onclick=function(){a=i;lay()}});lay()});})();`});
+function lay(){var k=Math.min(1,w.clientWidth/480);cs.forEach(function(c,i){var o=i-a;c.style.transform='translateX('+(o*110*k)+'px) translateZ('+(-Math.abs(o)*120)+'px) rotateY('+(-o*35)+'deg)';c.style.zIndex=10-Math.abs(o);c.style.filter=o?'brightness(.6)':'none'})}
+cs.forEach(function(c,i){c.onclick=function(){a=i;lay()}});lay();addEventListener(\'resize\',lay)});})();`});
 
 /* ================= TOOLTIPS & POPOVERS ================= */
 R({c:'tooltips',n:'CSS Tooltip',d:'Pure-CSS tooltip using a data attribute. Shows on hover and keyboard focus.',l:'Easy',s:'.cl-tip',
@@ -250,7 +250,7 @@ css:`.cl-tip{position:relative;padding:12px 20px;border-radius:10px;border:1px s
 
 R({c:'tooltips',n:'Four-Direction Tooltips',d:'Tooltip variants for top, right, bottom and left placement.',l:'Easy',s:'.cl-tip4',
 h:`<div class="cl-tip4-w"><span class="cl-tip4 t" tabindex="0" data-tip="Top">Top</span><span class="cl-tip4 r" tabindex="0" data-tip="Right">Right</span><span class="cl-tip4 b" tabindex="0" data-tip="Bottom">Bottom</span><span class="cl-tip4 l" tabindex="0" data-tip="Left">Left</span></div>`,
-css:`.cl-tip4-w{display:flex;gap:30px;padding:50px 60px}
+css:`.cl-tip4-w{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(16px,5vw,30px);padding:50px clamp(16px,10vw,60px);box-sizing:border-box;max-width:100%}
 .cl-tip4{position:relative;padding:10px 16px;border-radius:10px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;cursor:default}
 .cl-tip4::after{content:attr(data-tip);position:absolute;padding:6px 10px;border-radius:6px;background:#A78BFA;color:#151719;font-size:12px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
 .cl-tip4:hover::after,.cl-tip4:focus::after{opacity:1}

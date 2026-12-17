@@ -383,7 +383,7 @@ css:`.cl-road{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1f
 
 R({c:'timeline',n:'Process Arrow Steps',d:'Chevron-shaped arrow steps showing a linear process.',l:'Easy',s:'.cl-arrs',
 h:`<ol class="cl-arrs"><li>Discover</li><li class="on">Design</li><li>Build</li><li>Launch</li></ol>`,
-css:`.cl-arrs{display:flex;list-style:none;margin:0;padding:0}
+css:`.cl-arrs{display:flex;flex-wrap:wrap;row-gap:6px;max-width:100%;list-style:none;margin:0;padding:0}
 .cl-arrs li{position:relative;padding:14px 26px 14px 34px;background:#22272B;color:#92999F;font-weight:600;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);margin-left:-8px}
 .cl-arrs li:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);margin-left:0;padding-left:22px}
-.cl-arrs li.on{background:#B9F36B;color:#151719}`});
+.cl-arrs li.on{background:#B9F36B;color:#151719}\n@media (max-width:480px){.cl-arrs li{padding:12px 16px 12px 24px}.cl-arrs li:first-child{padding-left:14px}}`});
