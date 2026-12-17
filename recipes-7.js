@@ -108,7 +108,7 @@ h:`<div class="cl-umenu"><button aria-expanded="false" aria-haspopup="true"><img
 css:`.cl-umenu{position:relative;color:#F5F5F0;margin-bottom:180px}
 .cl-umenu>button{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid #343A3F;background:#22272B;color:inherit;font:inherit;cursor:pointer}
 .cl-umenu img{width:32px;height:32px;border-radius:50%;object-fit:cover}
-.cl-umenu ul{position:absolute;top:calc(100% + 8px);left:0;min-width:190px;list-style:none;margin:0;padding:6px;border-radius:14px;background:#22272B;border:1px solid #343A3F;box-shadow:0 18px 40px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s}
+.cl-umenu ul{position:absolute;top:calc(100% + 8px);left:0;min-width:min(190px,calc(50vw + 50% - 24px));list-style:none;margin:0;padding:6px;border-radius:14px;background:#22272B;border:1px solid #343A3F;box-shadow:0 18px 40px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s}
 .cl-umenu>button[aria-expanded=true]+ul{opacity:1;visibility:visible;transform:none}
 .cl-umenu a{display:block;padding:9px 12px;border-radius:8px;color:#F5F5F0;text-decoration:none;font-size:14px}
 .cl-umenu a:hover,.cl-umenu a:focus{background:#2B3136;outline:none}
@@ -146,7 +146,7 @@ s.style.background=c[Math.random()*3|0];s.style.setProperty('--dx',(Math.random(
 
 R({c:'cursor',n:'Magnetic Buttons',d:'Buttons are pulled toward the cursor when it gets close.',l:'Medium',s:'.cl-mag',
 h:`<div class="cl-mag-w"><a href="#" class="cl-mag">Get Started</a><a href="#" class="cl-mag ghost">Learn more</a></div>`,
-css:`.cl-mag-w{display:flex;gap:24px;padding:40px}
+css:`.cl-mag-w{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;padding:clamp(12px,6vw,40px)}
 .cl-mag{display:inline-block;padding:16px 30px;border-radius:999px;background:#B9F36B;color:#151719;font-weight:700;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.3,1)}
 .cl-mag.ghost{background:none;color:#F5F5F0;border:1px solid #343A3F}`,
 js:`(function(){document.querySelectorAll('.cl-mag').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;b.style.transform='translate('+x*.35+'px,'+y*.35+'px)'});
@@ -285,7 +285,7 @@ css:`.cl-kpi{display:grid;grid-template-columns:repeat(3,180px);gap:12px;color:#
 R({c:'stats',n:'Circular Stat Rings',d:'Percentage rings drawn with SVG that animate when in view.',l:'Medium',s:'.cl-rings',
 h:`<div class="cl-rings"><figure data-p="86"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>86%</b><figcaption>Completion</figcaption></figure>
 <figure data-p="64"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42"/></svg><b>64%</b><figcaption>Open rate</figcaption></figure></div>`,
-css:`.cl-rings{display:flex;gap:28px}
+css:`.cl-rings{display:flex;flex-wrap:wrap;justify-content:center;gap:28px}
 .cl-rings figure{position:relative;margin:0;width:130px;text-align:center;color:#F5F5F0}
 .cl-rings svg{width:130px;height:130px;transform:rotate(-90deg)}
 .cl-rings circle{fill:none;stroke:#343A3F;stroke-width:9}

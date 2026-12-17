@@ -1,0 +1,13 @@
+{
+ "hasRecipeJs": false,
+ "closedBefore": true,
+ "pdfBytes": 858,
+ "beforeprint": 1,
+ "afterprint": 1,
+ "openDuringPrint": [
+  false
+ ],
+ "openAfter": false,
+ "printMediaBodyHeight": 18,
+ "onScreenOpenAfterPrint": false
+}

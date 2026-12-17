@@ -219,3 +219,31 @@ See `DEFECT_LEDGER.md` (class `manual-review`) for the reason per ID: logotype p
 | `video-speed-control-bar` | B-preview | c13f7b1 | — |
 | `wavy-section-divider-animated` | D-motion | 6e47e09 | — |
 | `welcome-screen` | D-contrast | 6e47e09 | — |
+
+---
+
+# Update — checkpoint 2 (your findings on `bfb6ede`)
+
+Three commits follow the checkpoint you tested. Nothing earlier was rewritten.
+- **Regression evidence** `ede9221`: the full 2,186 rerun (2,083 pass / 103 fail, 0 regressions, contract 0/0 in all 5 stages). No component changes.
+- **Checkpoint 2**: 10 recipe IDs repaired from your findings. See `CHECKPOINT2_CODEX03_FINDINGS.md` for the per-finding reconciliation and before/after evidence. The SHA is in `REPAIR_COMMIT_MANIFEST.md` and in my report.
+- A docs commit after it (register, manifest).
+
+Your result on Notification Settings (resolved) is recorded as yours. I have not marked anything as accepted.
+
+## Step-by-step acceptance for checkpoint 2
+
+Run in an isolated checkout. Never use port 8080 or the rehearsal worktree.
+
+1. `git fetch origin && git worktree add ../codely-acc2 origin/claude/phase11-stabilization && cd ../codely-acc2`, then link or install `node_modules`.
+2. IDs are intact: `node -e "const i=require('./tools/quality/lib/inventory.js').loadInventory('.');console.log(i.components.length,new Set(i.components.map(c=>c.id)).size)"` → `2186 2186`.
+3. Only the 10 IDs changed against the regression checkpoint: `git diff --stat ede9221 HEAD -- 'recipes-*.js'` (7 files). Compare fingerprints with `commit-fingerprints.json` if you wish.
+4. Six widths + export + contract for the 10 IDs:
+   `node tools/quality/engine.js --ids user-menu-dropdown,magnetic-buttons,circular-stat-rings,inline-date-picker,collapsible-print-preview,blurred-circle-accents,cinematic-overlay-hero,embed-video-frame,floating-orbs-animation,social-share-row --workers 3 --out work/quality/acc2`
+   Expected: 8 pass. 2 fail on checks outside this checkpoint: `inline-date-picker` contrast (manual review) and `floating-orbs-animation` controls (SYS-03, Codex 02). Contract 0/0.
+5. In-app frames, the gap your harness found: `node tools/quality/probes/inapp-frames.js . work/quality/acc2/inapp.json --ids <same 10> --appw 320,360,390,1440 --drawer 266,270,306,310,336,340` → 0 overflow everywhere (before: magnetic-buttons up to 25px, circular-stat-rings 11px, user-menu-dropdown 2px).
+6. Keyboard: `node tools/quality/probes/datepicker-keyboard.js recipes-14.js work/quality/acc2/kb.json` → `focusLost:false`. Also try it by hand: Tab into the grid, then use the arrow keys across past dates and press Enter.
+7. Print: `node tools/quality/probes/print-check.js . work/quality/acc2/print` → `openDuringPrint:[true]`, `onScreenOpenAfterPrint:false`, and the PDF contains the section text. Also try the browser's own Print → Save as PDF with the section closed.
+8. Your own harness: re-run your 168 targeted checks and the 14 previews at all six widths. The 4 clipped previews now have a real root width (272–600px).
+9. Regression for everything I touched: `npm run e2e:stabilization` (168 IDs; `knownOpen` lists only the open controls/contrast items), plus `npm run check`, `npm run lint`, `npm test` and `npm run e2e:repairs`.
+10. Record your verdict per ID in **your** ledger. I don't write to it.

@@ -1,13 +1,13 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-17T05:43:34.105Z",
+ "syncedAt": "2026-12-17T14:24:33.920Z",
  "stats": {
   "components": 2186,
   "categories": 57,
   "animated": 542,
   "sections": 730,
   "withTailwind": 26,
-  "withJavaScript": 605,
+  "withJavaScript": 606,
   "lessons": 11,
   "prompts": 49,
   "studioDocs": 70,
@@ -5538,7 +5538,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "53c95f159cf01b05",
+   "hash": "c076c7a43d38da75",
    "status": "published"
   },
   {
@@ -5599,7 +5599,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "de23286843ca0b2e",
+   "hash": "34d434c16100805c",
    "status": "published"
   },
   {
@@ -5885,7 +5885,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "171c3f27b5ead51c",
+   "hash": "6e1540eb6118e4ca",
    "status": "published"
   },
   {
@@ -10964,7 +10964,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "a03f1e96692d75bc",
+   "hash": "d6aa223698bf1908",
    "status": "published"
   },
   {
@@ -24638,7 +24638,7 @@
    "category": "print",
    "tags": [
     "responsive-tuned",
-    "css-only"
+    "interactive"
    ],
    "frameworks": [
     "html",
@@ -24648,7 +24648,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-38.js",
-   "hash": "ca690ab185abcd94",
+   "hash": "2e4d6cb4dd8a0ec8",
    "status": "published"
   },
   {
@@ -32144,7 +32144,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-44.js",
-   "hash": "00f23b43800e00a6",
+   "hash": "5cbdbf32514d81b7",
    "status": "published"
   },
   {
@@ -32686,7 +32686,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-44.js",
-   "hash": "adeb86735c765337",
+   "hash": "679edc5498ff3296",
    "status": "published"
   },
   {
@@ -33833,7 +33833,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-45.js",
-   "hash": "78b8db4c755a9efe",
+   "hash": "0dc3456033bc4535",
    "status": "published"
   },
   {
@@ -37960,7 +37960,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-48.js",
-   "hash": "af54987daab2af75",
+   "hash": "d3cb0970834d6ba2",
    "status": "published"
   },
   {
@@ -39140,7 +39140,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-49.js",
-   "hash": "51e508b382ebf4d6",
+   "hash": "d499cebe03b13862",
    "status": "published"
   },
   {
@@ -39786,7 +39786,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-49.js",
-   "hash": "ca5d3ff18068d6ac",
+   "hash": "20734fe932f5bfeb",
    "status": "published"
   },
   {
@@ -83866,7 +83866,7 @@
    "href": "#component/collapsible-print-preview",
    "tags": [
     "responsive-tuned",
-    "css-only"
+    "interactive"
    ],
    "platforms": [
     "html",
@@ -83883,7 +83883,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "065c845b95f000f8"
+   "hash": "bb42969effb67e31"
   },
   {
    "key": "component:print-page-header",

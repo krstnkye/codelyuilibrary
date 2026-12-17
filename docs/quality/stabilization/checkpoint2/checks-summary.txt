@@ -1,0 +1,10 @@
+work/quality/stab/cp2-checks/lint.log:✓ 601 files and 2186 recipes look good
+work/quality/stab/cp2-checks/check.log:Development server: 6 security and behavior checks passed.
+work/quality/stab/cp2-checks/check.log:Validation: 0 errors, 0 warnings.
+work/quality/stab/cp2-checks/e2e-repairs.log:All repair regression checks passed
+ℹ tests 241
+ℹ pass 239
+ℹ fail 2
+All stabilization regression checks passed
+exit 0
+Timing test 'registry: 2,000-record build' failed under parallel load (pre-existing, also fails on c6e493a); passed 3/3 when run alone (506/561/545 ms < 1500 ms budget).

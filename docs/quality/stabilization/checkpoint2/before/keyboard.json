@@ -1,0 +1,12 @@
+{
+ "file": "recipes-14.js",
+ "steps": [
+  "ArrowLeft → LOST: BODY",
+  "ArrowLeft → LOST: BODY",
+  "ArrowUp → LOST: BODY",
+  "ArrowUp → LOST: BODY",
+  "ArrowRight → LOST: BODY"
+ ],
+ "focusLost": true,
+ "selectedAfterEnterOnPast": "No date selected"
+}

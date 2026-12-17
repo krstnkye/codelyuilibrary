@@ -481,6 +481,25 @@
    "evidenceAfter": "work/quality/stab/full/s3-0500-1000/evidence/blog-list-row"
   },
   {
+   "id": "blurred-circle-accents",
+   "stage": "codex03-independent",
+   "checksFailed": "codex03 finding (engine gap B)",
+   "checksCount": 1,
+   "viewports": "",
+   "measurement": "",
+   "fingerprintBefore": "",
+   "class": "component-defect (engine gap B)",
+   "owner": "Claude 01 candidate; Codex 03 acceptance",
+   "status": "repaired in checkpoint 2 (awaiting Codex 03)",
+   "workstreams": "CP2-codex03",
+   "repairCommit": "",
+   "fingerprintAfter": "",
+   "checksFailedAfter": "",
+   "note": "Not in the 259; found by Codex 03 on bfb6ede. checkpoint 2 (see CHECKPOINT2_CODEX03_FINDINGS.md)",
+   "evidenceBefore": "",
+   "evidenceAfter": ""
+  },
+  {
    "id": "bottom-loader-scroll",
    "stage": "s5-1500-2186",
    "checksFailed": "controls",
@@ -723,7 +742,7 @@
    "repairCommit": "0e1f100",
    "fingerprintAfter": "ea018852ba9ec24b",
    "checksFailedAfter": "",
-   "note": "",
+   "note": "Codex 03 reported it too (duplicate)",
    "evidenceBefore": "../codely-phase11/work/quality/coverage/s4-1000-1500/evidence/center-glow-divider",
    "evidenceAfter": "work/quality/stab/full/s4-1000-1500/evidence/center-glow-divider"
   },
@@ -861,6 +880,25 @@
    "evidenceAfter": "work/quality/stab/full/s4-1000-1500/evidence/chat-typing-dots-indicator"
   },
   {
+   "id": "cinematic-overlay-hero",
+   "stage": "codex03-independent",
+   "checksFailed": "codex03 finding (engine gap B)",
+   "checksCount": 1,
+   "viewports": "",
+   "measurement": "",
+   "fingerprintBefore": "",
+   "class": "component-defect (engine gap B)",
+   "owner": "Claude 01 candidate; Codex 03 acceptance",
+   "status": "repaired in checkpoint 2 (awaiting Codex 03)",
+   "workstreams": "CP2-codex03",
+   "repairCommit": "",
+   "fingerprintAfter": "",
+   "checksFailedAfter": "",
+   "note": "Not in the 259; found by Codex 03 on bfb6ede. checkpoint 2 (see CHECKPOINT2_CODEX03_FINDINGS.md)",
+   "evidenceBefore": "",
+   "evidenceAfter": ""
+  },
+  {
    "id": "circular-spinner-with-label",
    "stage": "s4-1000-1500",
    "checksFailed": "controls",
@@ -878,6 +916,25 @@
    "note": "",
    "evidenceBefore": "../codely-phase11/work/quality/coverage/s4-1000-1500/evidence/circular-spinner-with-label",
    "evidenceAfter": "work/quality/stab/full/s4-1000-1500/evidence/circular-spinner-with-label"
+  },
+  {
+   "id": "circular-stat-rings",
+   "stage": "codex03-independent",
+   "checksFailed": "codex03 finding (engine gap A)",
+   "checksCount": 1,
+   "viewports": "",
+   "measurement": "",
+   "fingerprintBefore": "",
+   "class": "component-defect (engine gap A)",
+   "owner": "Claude 01 candidate; Codex 03 acceptance",
+   "status": "repaired in checkpoint 2 (awaiting Codex 03)",
+   "workstreams": "CP2-codex03",
+   "repairCommit": "",
+   "fingerprintAfter": "",
+   "checksFailedAfter": "",
+   "note": "Not in the 259; found by Codex 03 on bfb6ede. checkpoint 2 (see CHECKPOINT2_CODEX03_FINDINGS.md)",
+   "evidenceBefore": "",
+   "evidenceAfter": ""
   },
   {
    "id": "click-popover",
@@ -916,6 +973,25 @@
    "note": "",
    "evidenceBefore": "../codely-phase11/work/quality/coverage/s1-0000-0250/evidence/click-to-open-modal",
    "evidenceAfter": "work/quality/stab/full/s1-0000-0250/evidence/click-to-open-modal"
+  },
+  {
+   "id": "collapsible-print-preview",
+   "stage": "codex03-independent",
+   "checksFailed": "codex03 finding (engine gap D)",
+   "checksCount": 1,
+   "viewports": "",
+   "measurement": "",
+   "fingerprintBefore": "",
+   "class": "component-defect (engine gap D)",
+   "owner": "Claude 01 candidate; Codex 03 acceptance",
+   "status": "repaired in checkpoint 2 (awaiting Codex 03)",
+   "workstreams": "CP2-codex03",
+   "repairCommit": "",
+   "fingerprintAfter": "",
+   "checksFailedAfter": "",
+   "note": "Not in the 259; found by Codex 03 on bfb6ede. checkpoint 2 (see CHECKPOINT2_CODEX03_FINDINGS.md)",
+   "evidenceBefore": "",
+   "evidenceAfter": ""
   },
   {
    "id": "color-swatch",
@@ -1336,6 +1412,25 @@
    "evidenceAfter": "work/quality/stab/full/s5-1500-2186/evidence/email-subscription-footer"
   },
   {
+   "id": "embed-video-frame",
+   "stage": "codex03-independent",
+   "checksFailed": "codex03 finding (engine gap B)",
+   "checksCount": 1,
+   "viewports": "",
+   "measurement": "",
+   "fingerprintBefore": "",
+   "class": "component-defect (engine gap B)",
+   "owner": "Claude 01 candidate; Codex 03 acceptance",
+   "status": "repaired in checkpoint 2 (awaiting Codex 03)",
+   "workstreams": "CP2-codex03",
+   "repairCommit": "",
+   "fingerprintAfter": "",
+   "checksFailedAfter": "",
+   "note": "Not in the 259; found by Codex 03 on bfb6ede. checkpoint 2 (see CHECKPOINT2_CODEX03_FINDINGS.md)",
+   "evidenceBefore": "",
+   "evidenceAfter": ""
+  },
+  {
    "id": "empty-inbox-state",
    "stage": "s2-0250-0500",
    "checksFailed": "no-h-overflow",
@@ -1578,7 +1673,7 @@
    "repairCommit": "",
    "fingerprintAfter": "98ea6e239f74db8d",
    "checksFailedAfter": "controls",
-   "note": "",
+   "note": "Codex 03: preview clipped (root 0px) -> repaired checkpoint 2 (see CHECKPOINT2_CODEX03_FINDINGS.md); controls stay SYS-03",
    "evidenceBefore": "../codely-phase11/work/quality/coverage/s5-1500-2186/evidence/floating-orbs-animation",
    "evidenceAfter": "work/quality/stab/full/s5-1500-2186/evidence/floating-orbs-animation"
   },
@@ -2110,7 +2205,7 @@
    "repairCommit": "",
    "fingerprintAfter": "f79ba7c10de3112f",
    "checksFailedAfter": "contrast",
-   "note": "Measured days are disabled buttons (inactive UI components are exempt from 1.4.3)",
+   "note": "Measured days are disabled buttons (inactive UI components are exempt from 1.4.3); Codex 03: keyboard focus lost on past dates -> repaired checkpoint 2 (see CHECKPOINT2_CODEX03_FINDINGS.md)",
    "evidenceBefore": "../codely-phase11/work/quality/coverage/s2-0250-0500/evidence/inline-date-picker",
    "evidenceAfter": "work/quality/stab/full/s2-0250-0500/evidence/inline-date-picker"
   },
@@ -2379,6 +2474,25 @@
    "note": "",
    "evidenceBefore": "../codely-phase11/work/quality/coverage/s2-0250-0500/evidence/magic-link-login",
    "evidenceAfter": "work/quality/stab/full/s2-0250-0500/evidence/magic-link-login"
+  },
+  {
+   "id": "magnetic-buttons",
+   "stage": "codex03-independent",
+   "checksFailed": "codex03 finding (engine gap A)",
+   "checksCount": 1,
+   "viewports": "",
+   "measurement": "",
+   "fingerprintBefore": "",
+   "class": "component-defect (engine gap A)",
+   "owner": "Claude 01 candidate; Codex 03 acceptance",
+   "status": "repaired in checkpoint 2 (awaiting Codex 03)",
+   "workstreams": "CP2-codex03",
+   "repairCommit": "",
+   "fingerprintAfter": "",
+   "checksFailedAfter": "",
+   "note": "Not in the 259; found by Codex 03 on bfb6ede. checkpoint 2 (see CHECKPOINT2_CODEX03_FINDINGS.md)",
+   "evidenceBefore": "",
+   "evidenceAfter": ""
   },
   {
    "id": "mega-menu",
@@ -2775,7 +2889,7 @@
    "repairCommit": "c13f7b1",
    "fingerprintAfter": "7944d741cd16d37c",
    "checksFailedAfter": "",
-   "note": "",
+   "note": "Codex 03 reported it too (duplicate)",
    "evidenceBefore": "../codely-phase11/work/quality/coverage/s4-1000-1500/evidence/newsletter-signup-strip",
    "evidenceAfter": "work/quality/stab/full/s4-1000-1500/evidence/newsletter-signup-strip"
   },
@@ -2870,7 +2984,7 @@
    "repairCommit": "6e47e09",
    "fingerprintAfter": "55c71af1bb1c47f7",
    "checksFailedAfter": "",
-   "note": "",
+   "note": "Codex 03 reported it too (duplicate); independently confirmed resolved",
    "evidenceBefore": "../codely-phase11/work/quality/coverage/s4-1000-1500/evidence/notification-settings-row",
    "evidenceAfter": "work/quality/stab/full/s4-1000-1500/evidence/notification-settings-row"
   },
@@ -4029,7 +4143,7 @@
    "repairCommit": "6e47e09",
    "fingerprintAfter": "8684053580bdbe35",
    "checksFailedAfter": "",
-   "note": "",
+   "note": "Codex 03: glyph-only button names -> repaired checkpoint 2 (see CHECKPOINT2_CODEX03_FINDINGS.md)",
    "evidenceBefore": "../codely-phase11/work/quality/coverage/s5-1500-2186/evidence/social-share-row",
    "evidenceAfter": "work/quality/stab/full/s5-1500-2186/evidence/social-share-row"
   },
@@ -4775,6 +4889,25 @@
    "evidenceAfter": "work/quality/stab/full/s5-1500-2186/evidence/unread-message-indicator"
   },
   {
+   "id": "user-menu-dropdown",
+   "stage": "codex03-independent",
+   "checksFailed": "codex03 finding (engine gap A)",
+   "checksCount": 1,
+   "viewports": "",
+   "measurement": "",
+   "fingerprintBefore": "",
+   "class": "component-defect (engine gap A)",
+   "owner": "Claude 01 candidate; Codex 03 acceptance",
+   "status": "repaired in checkpoint 2 (awaiting Codex 03)",
+   "workstreams": "CP2-codex03",
+   "repairCommit": "",
+   "fingerprintAfter": "",
+   "checksFailedAfter": "",
+   "note": "Not in the 259; found by Codex 03 on bfb6ede. checkpoint 2 (see CHECKPOINT2_CODEX03_FINDINGS.md)",
+   "evidenceBefore": "",
+   "evidenceAfter": ""
+  },
+  {
    "id": "user-profile-card",
    "stage": "s3-0500-1000",
    "checksFailed": "contrast",
@@ -4945,5 +5078,6 @@
    "evidenceBefore": "../codely-phase11/work/quality/coverage/s5-1500-2186/evidence/zoom-in-bounce-effect",
    "evidenceAfter": "work/quality/stab/full/s5-1500-2186/evidence/zoom-in-bounce-effect"
   }
- ]
+ ],
+ "total": 266
 }

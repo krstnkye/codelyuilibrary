@@ -1,0 +1,799 @@
+{
+ "cardWidthAt1280": 284,
+ "frames": {
+  "320": {
+   "card": [
+    278,
+    189
+   ],
+   "drawer": null,
+   "docW": 320
+  },
+  "360": {
+   "card": [
+    318,
+    189
+   ],
+   "drawer": null,
+   "docW": 360
+  },
+  "390": {
+   "card": [
+    348,
+    189
+   ],
+   "drawer": null,
+   "docW": 390
+  },
+  "1440": {
+   "card": [
+    302,
+    189
+   ],
+   "drawer": null,
+   "docW": 1440
+  }
+ },
+ "results": [
+  {
+   "id": "user-menu-dropdown",
+   "name": "User Menu Dropdown",
+   "card320": {
+    "vw": 278,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 6700
+   },
+   "card360": {
+    "vw": 318,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 6700
+   },
+   "card390": {
+    "vw": 348,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 6700
+   },
+   "card1440": {
+    "vw": 302,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 6700
+   },
+   "w266": {
+    "vw": 266,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 6700
+   },
+   "w270": {
+    "vw": 270,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 6700
+   },
+   "w306": {
+    "vw": 306,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 6700
+   },
+   "w310": {
+    "vw": 310,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 6700
+   },
+   "w336": {
+    "vw": 336,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 6700
+   },
+   "w340": {
+    "vw": 340,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 6700
+   }
+  },
+  {
+   "id": "magnetic-buttons",
+   "name": "Magnetic Buttons",
+   "card320": {
+    "vw": 278,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 15670
+   },
+   "card360": {
+    "vw": 318,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 15670
+   },
+   "card390": {
+    "vw": 348,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 15670
+   },
+   "card1440": {
+    "vw": 302,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 15670
+   },
+   "w266": {
+    "vw": 266,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 15670
+   },
+   "w270": {
+    "vw": 270,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 15670
+   },
+   "w306": {
+    "vw": 306,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 15670
+   },
+   "w310": {
+    "vw": 310,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 15670
+   },
+   "w336": {
+    "vw": 336,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 15670
+   },
+   "w340": {
+    "vw": 340,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 15670
+   }
+  },
+  {
+   "id": "circular-stat-rings",
+   "name": "Circular Stat Rings",
+   "card320": {
+    "vw": 278,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 25090
+   },
+   "card360": {
+    "vw": 318,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 25090
+   },
+   "card390": {
+    "vw": 348,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 50180
+   },
+   "card1440": {
+    "vw": 302,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 25090
+   },
+   "w266": {
+    "vw": 266,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 50180
+   },
+   "w270": {
+    "vw": 270,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 50180
+   },
+   "w306": {
+    "vw": 306,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 50180
+   },
+   "w310": {
+    "vw": 310,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 50180
+   },
+   "w336": {
+    "vw": 336,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 50180
+   },
+   "w340": {
+    "vw": 340,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 50180
+   }
+  },
+  {
+   "id": "inline-date-picker",
+   "name": "Inline Date Picker",
+   "card320": {
+    "vw": 278,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 60280
+   },
+   "card360": {
+    "vw": 318,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 70536
+   },
+   "card390": {
+    "vw": 348,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 78258
+   },
+   "card1440": {
+    "vw": 302,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 66406
+   },
+   "w266": {
+    "vw": 266,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 91463
+   },
+   "w270": {
+    "vw": 270,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 92696
+   },
+   "w306": {
+    "vw": 306,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 115471
+   },
+   "w310": {
+    "vw": 310,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 118585
+   },
+   "w336": {
+    "vw": 336,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 140071
+   },
+   "w340": {
+    "vw": 340,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 143503
+   }
+  },
+  {
+   "id": "collapsible-print-preview",
+   "name": "Collapsible Print Preview",
+   "card320": {
+    "vw": 278,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 32946
+   },
+   "card360": {
+    "vw": 318,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 32946
+   },
+   "card390": {
+    "vw": 348,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 32946
+   },
+   "card1440": {
+    "vw": 302,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 32946
+   },
+   "w266": {
+    "vw": 266,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 33206
+   },
+   "w270": {
+    "vw": 270,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 33206
+   },
+   "w306": {
+    "vw": 306,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 33206
+   },
+   "w310": {
+    "vw": 310,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 33206
+   },
+   "w336": {
+    "vw": 336,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 33206
+   },
+   "w340": {
+    "vw": 340,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 33206
+   }
+  },
+  {
+   "id": "cinematic-overlay-hero",
+   "name": "Cinematic Overlay Hero",
+   "card320": {
+    "vw": 278,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 98706
+   },
+   "card360": {
+    "vw": 318,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 112615
+   },
+   "card390": {
+    "vw": 348,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 126228
+   },
+   "card1440": {
+    "vw": 302,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 105355
+   },
+   "w266": {
+    "vw": 266,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 165442
+   },
+   "w270": {
+    "vw": 270,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 168447
+   },
+   "w306": {
+    "vw": 306,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 188803
+   },
+   "w310": {
+    "vw": 310,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 191822
+   },
+   "w336": {
+    "vw": 336,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 211446
+   },
+   "w340": {
+    "vw": 340,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 214465
+   }
+  },
+  {
+   "id": "floating-orbs-animation",
+   "name": "Floating Orbs Animation",
+   "card320": {
+    "vw": 278,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 68168
+   },
+   "card360": {
+    "vw": 318,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 74739
+   },
+   "card390": {
+    "vw": 348,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 79718
+   },
+   "card1440": {
+    "vw": 302,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 72114
+   },
+   "w266": {
+    "vw": 266,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 74400
+   },
+   "w270": {
+    "vw": 270,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 75200
+   },
+   "w306": {
+    "vw": 306,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 82400
+   },
+   "w310": {
+    "vw": 310,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 83200
+   },
+   "w336": {
+    "vw": 336,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 88400
+   },
+   "w340": {
+    "vw": 340,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 89200
+   }
+  },
+  {
+   "id": "blurred-circle-accents",
+   "name": "Blurred Circle Accents",
+   "card320": {
+    "vw": 278,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [
+     ".cl-bluraccent-c2→284"
+    ],
+    "paintedPx": 86436
+   },
+   "card360": {
+    "vw": 318,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [
+     ".cl-bluraccent-c2→324"
+    ],
+    "paintedPx": 93036
+   },
+   "card390": {
+    "vw": 348,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [
+     ".cl-bluraccent-c2→354"
+    ],
+    "paintedPx": 97986
+   },
+   "card1440": {
+    "vw": 302,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [
+     ".cl-bluraccent-c2→308"
+    ],
+    "paintedPx": 90396
+   },
+   "w266": {
+    "vw": 266,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [
+     ".cl-bluraccent-c2→272"
+    ],
+    "paintedPx": 105040
+   },
+   "w270": {
+    "vw": 270,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [
+     ".cl-bluraccent-c2→276"
+    ],
+    "paintedPx": 105840
+   },
+   "w306": {
+    "vw": 306,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [
+     ".cl-bluraccent-c2→312"
+    ],
+    "paintedPx": 113040
+   },
+   "w310": {
+    "vw": 310,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [
+     ".cl-bluraccent-c2→316"
+    ],
+    "paintedPx": 113840
+   },
+   "w336": {
+    "vw": 336,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [
+     ".cl-bluraccent-c2→342"
+    ],
+    "paintedPx": 119040
+   },
+   "w340": {
+    "vw": 340,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [
+     ".cl-bluraccent-c2→346"
+    ],
+    "paintedPx": 119840
+   }
+  },
+  {
+   "id": "social-share-row",
+   "name": "Social Share Row",
+   "card320": {
+    "vw": 278,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 5264
+   },
+   "card360": {
+    "vw": 318,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 5264
+   },
+   "card390": {
+    "vw": 348,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 5264
+   },
+   "card1440": {
+    "vw": 302,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 5264
+   },
+   "w266": {
+    "vw": 266,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 5264
+   },
+   "w270": {
+    "vw": 270,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 5264
+   },
+   "w306": {
+    "vw": 306,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 5264
+   },
+   "w310": {
+    "vw": 310,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 5264
+   },
+   "w336": {
+    "vw": 336,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 5264
+   },
+   "w340": {
+    "vw": 340,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 5264
+   }
+  },
+  {
+   "id": "embed-video-frame",
+   "name": "Embed Video Frame",
+   "card320": {
+    "vw": 278,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 34313
+   },
+   "card360": {
+    "vw": 318,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 45563
+   },
+   "card390": {
+    "vw": 348,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 54057
+   },
+   "card1440": {
+    "vw": 302,
+    "vh": 189,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 40847
+   },
+   "w266": {
+    "vw": 266,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 31289
+   },
+   "w270": {
+    "vw": 270,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 32279
+   },
+   "w306": {
+    "vw": 306,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 41999
+   },
+   "w310": {
+    "vw": 310,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 43169
+   },
+   "w336": {
+    "vw": 336,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 51213
+   },
+   "w340": {
+    "vw": 340,
+    "vh": 700,
+    "overflow": 0,
+    "offenders": [],
+    "paintedPx": 52518
+   }
+  }
+ ]
+}

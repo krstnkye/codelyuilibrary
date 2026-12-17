@@ -293,3 +293,28 @@ The pilot's v1 run classified 21 failing IDs and v3 23. mini-sparkline-stat and 
 | `welcome-screen` | contrast | component-defect | automated pass (candidate, awaiting Codex 03) | 6e47e09 |  |
 | `zoom-bounce-entrance` | controls | shared-subsystem SYS-03 (motion controls) | open (controls) | — |  |
 | `zoom-in-bounce-effect` | controls | shared-subsystem SYS-03 (motion controls) | open (controls) | — |  |
+
+## Codex 03 independent findings merged (checkpoint 2)
+
+Codex 03's independent acceptance of `bfb6ede` reported findings, some outside the 259 automated IDs. One row per unique ID; full reasoning and evidence are in `CHECKPOINT2_CODEX03_FINDINGS.md`.
+
+| ID | Source | Relation to rows above | Class | Owner | Status |
+|---|---|---|---|---|---|
+| `user-menu-dropdown` | Codex 03 | new ID | component-defect (engine gap A: in-app frame width) | Claude 01 candidate; Codex 03 acceptance | repaired, checkpoint 2 |
+| `magnetic-buttons` | Codex 03 | new ID | component-defect (engine gap A) | Claude 01 candidate; Codex 03 acceptance | repaired, checkpoint 2 |
+| `circular-stat-rings` | Codex 03 | new ID | component-defect (engine gap A) | Claude 01 candidate; Codex 03 acceptance | repaired, checkpoint 2 |
+| `newsletter-signup-strip` | Codex 03 | **duplicate** of the row above | component-defect | — | repaired c13f7b1; not in Codex 03's open list on bfb6ede |
+| `center-glow-divider` | Codex 03 | **duplicate** of the row above | component-defect | — | repaired 0e1f100; not in Codex 03's open list on bfb6ede |
+| `notification-settings-row` | Codex 03 | **duplicate** of the row above | component-defect | — | repaired 6e47e09; **independently confirmed resolved** |
+| `inline-date-picker` | Codex 03 | same ID as the manual-review row (new check) | component-defect (keyboard, engine gap C) | Claude 01 candidate; Codex 03 acceptance | keyboard repaired, checkpoint 2; contrast stays manual review |
+| `collapsible-print-preview` | Codex 03 | new ID | component-defect (print, engine gap D) | Claude 01 candidate; owner chose "print everything expanded" | repaired, checkpoint 2 |
+| 10 previously invisible previews | Codex 03 | **duplicates** of C-blank rows above | component-defect | — | repaired 0e1f100; Codex 03 confirms 10/14 render at all six widths |
+| `blurred-circle-accents` | Codex 03 | new ID | component-defect (root 0px wide, engine gap B) | Claude 01 candidate; Codex 03 acceptance | repaired, checkpoint 2 |
+| `cinematic-overlay-hero` | Codex 03 | new ID | component-defect (engine gap B) | Claude 01 candidate; Codex 03 acceptance | repaired, checkpoint 2 |
+| `embed-video-frame` | Codex 03 | new ID | component-defect (engine gap B) | Claude 01 candidate; Codex 03 acceptance | repaired, checkpoint 2 |
+| `floating-orbs-animation` | Codex 03 | same ID as the SYS-03 row above | component-defect (engine gap B) + SYS-03 | preview: Claude 01; controls: **Codex 02** | preview repaired, checkpoint 2; controls open |
+| `social-share-row` | Codex 03 | same ID as the contrast row above (new check) | component-defect (glyph-only names, engine gap E) | Claude 01 candidate; Codex 03 acceptance | repaired, checkpoint 2 |
+
+Unique IDs in this ledger after the merge: 259 + 7 new (user-menu-dropdown, magnetic-buttons, circular-stat-rings, collapsible-print-preview, blurred-circle-accents, cinematic-overlay-hero, embed-video-frame) = **266**.
+
+CSV/JSON: the 7 new IDs are rows with `stage = codex03-independent`; the notes on the 6 existing rows Codex 03 also reported are updated. (Running `stabilization-ledger.js` again regenerates only the 259 automated rows.)

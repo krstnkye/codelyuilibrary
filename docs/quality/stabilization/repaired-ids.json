@@ -1,6 +1,6 @@
 {
  "schema": "codely-stabilization-repairs/1",
- "note": "Candidate repairs on claude/phase11-stabilization. Automated evidence only; awaiting Codex 03 independent acceptance. knownOpen = checks still failing for a reason outside recipe scope (SYS-03 controls, core/customize.js, Codex 02).",
+ "note": "Candidate repairs on claude/phase11-stabilization. Automated evidence only; awaiting Codex 03 independent acceptance. knownOpen = checks still failing for a reason outside recipe scope (SYS-03 controls, core/customize.js, Codex 02). Checkpoint 2 (CP2-codex03): 10 IDs from Codex 03 independent findings on bfb6ede; inline-date-picker contrast stays open (manual review: past dates are inactive), floating-orbs-animation controls stays open (SYS-03, Codex 02).",
  "components": {
   "3d-coverflow-carousel": {
    "workstreams": [
@@ -674,7 +674,8 @@
   },
   "social-share-row": {
    "workstreams": [
-    "D-contrast"
+    "D-contrast",
+    "CP2-codex03"
    ]
   },
   "soft-edge-separator": {
@@ -815,6 +816,57 @@
   "welcome-screen": {
    "workstreams": [
     "D-contrast"
+   ]
+  },
+  "user-menu-dropdown": {
+   "workstreams": [
+    "CP2-codex03"
+   ]
+  },
+  "magnetic-buttons": {
+   "workstreams": [
+    "CP2-codex03"
+   ]
+  },
+  "circular-stat-rings": {
+   "workstreams": [
+    "CP2-codex03"
+   ]
+  },
+  "inline-date-picker": {
+   "workstreams": [
+    "CP2-codex03"
+   ],
+   "knownOpen": [
+    "contrast"
+   ]
+  },
+  "collapsible-print-preview": {
+   "workstreams": [
+    "CP2-codex03"
+   ]
+  },
+  "blurred-circle-accents": {
+   "workstreams": [
+    "CP2-codex03"
+   ]
+  },
+  "cinematic-overlay-hero": {
+   "workstreams": [
+    "CP2-codex03"
+   ]
+  },
+  "embed-video-frame": {
+   "workstreams": [
+    "CP2-codex03"
+   ]
+  },
+  "floating-orbs-animation": {
+   "workstreams": [
+    "CP2-codex03"
+   ],
+   "knownOpen": [
+    "controls"
    ]
   }
  }
