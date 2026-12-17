@@ -11,8 +11,9 @@ Attribution is **measured**: an ID is listed under a commit when that commit cha
 | `714880a` | fix(quality): css-valid no longer counts @import or other engines' vendor pseudo rules as dropped | 0 |
 | `6e47e09` | repair(components): WCAG 1.4.3 contrast, accessible names and reduced-motion fallbacks — AWAITING INDEPENDENT ACCEPTANCE | 46 |
 | `ff37b59` | repair(components): dual-panel-hero buttons wrap at 320px (root was 322px, 1px document overflow the engine tolerated) — AWAITING INDEPENDENT ACCEPTANCE | 1 |
+| `b445376` | repair(components): checkpoint 2 — Codex 03 independent findings on bfb6ede (10 IDs) — AWAITING INDEPENDENT ACCEPTANCE | 10 |
 
-Distinct component IDs changed across all commits: **156** (all in `repaired-ids.json`; no other component changed; none added or removed).
+Distinct component IDs changed across all commits: **165** (all in `repaired-ids.json`; no other component changed; none added or removed).
 Other commits on the branch (no component change): knowledge regeneration, motion-acceptance tool, e2e:stabilization suite, reports.
 
 ## `4bbf1e53be7a31cdc9ab0dde67fe9d4c0bf8f340`
@@ -197,7 +198,7 @@ repair(components): WCAG 1.4.3 contrast, accessible names and reduced-motion fal
 | `rising-placeholder-field` | D-contrast | `414c1dfe393efda4` | `d8d407747e3fe225` |
 | `server-error-500-page` | D-contrast | `15b3ba5d1db289a1` | `4289915540479c50` |
 | `settings-toggle-row` | D-names | `1c5148963928c4f6` | `7d9d91493f183a5c` |
-| `social-share-row` | D-contrast | `7219f108fa2c96e6` | `2b48cf9d09115ce6` |
+| `social-share-row` | D-contrast+CP2-codex03 | `7219f108fa2c96e6` | `2b48cf9d09115ce6` |
 | `state-label-toggle` | D-names | `169a82a79a704f01` | `5f420db02262864d` |
 | `switch-with-label` | D-contrast | `e24404387a746359` | `d0f831f8eddb68e4` |
 | `text-divider` | D-contrast | `724a6dd8c9f8fda8` | `6a3d24150d2ba02d` |
@@ -214,3 +215,20 @@ repair(components): dual-panel-hero buttons wrap at 320px (root was 322px, 1px d
 | ID | Workstream | Fingerprint before | Fingerprint after |
 |---|---|---|---|
 | `dual-panel-hero` | B-preview | `5638bf6ff6da0c64` | `35a5e1277676df4a` |
+
+## `b445376f026259a0148848a9243dec234e67f5a5`
+
+repair(components): checkpoint 2 — Codex 03 independent findings on bfb6ede (10 IDs) — AWAITING INDEPENDENT ACCEPTANCE
+
+| ID | Workstream | Fingerprint before | Fingerprint after |
+|---|---|---|---|
+| `blurred-circle-accents` | CP2-codex03 | `f7775bbb6f79b03e` | `a03fc68e5957e27f` |
+| `cinematic-overlay-hero` | CP2-codex03 | `d908c8b36ed5d2a6` | `1b345da23ea56ba7` |
+| `circular-stat-rings` | CP2-codex03 | `d82e4149cfa9fa10` | `b198c79265b6da11` |
+| `collapsible-print-preview` | CP2-codex03 | `cbc5dd3353c914b6` | `dc6815b2c690859c` |
+| `embed-video-frame` | CP2-codex03 | `a436a6f867f247df` | `e1c2c7a210ca6f3b` |
+| `floating-orbs-animation` | CP2-codex03 | `218ef9d33e12db06` | `b4594c37ded7cccd` |
+| `inline-date-picker` | CP2-codex03 | `d081bcbf812732be` | `b938eff8b6b1bce3` |
+| `magnetic-buttons` | CP2-codex03 | `e590723ef3b623f6` | `bbb642e0bba3267b` |
+| `social-share-row` | D-contrast+CP2-codex03 | `2b48cf9d09115ce6` | `85c6f138d81d71e7` |
+| `user-menu-dropdown` | CP2-codex03 | `2e6f708db02296ac` | `9a6c11fb114b0c58` |
