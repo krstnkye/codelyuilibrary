@@ -10,7 +10,7 @@ h:`<section class="cl-tsl" aria-roledescription="carousel" aria-label="Testimoni
  </div>
  <div class="cl-tsl-nav"><button class="prev" aria-label="Previous">&larr;</button><div class="dots"></div><button class="next" aria-label="Next">&rarr;</button></div>
 </section>`,
-css:`.cl-tsl{width:520px;max-width:100%;padding:30px;border-radius:20px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;text-align:center}
+css:`.cl-tsl,.cl-tsl *,.cl-tsl *::before,.cl-tsl *::after{box-sizing:border-box}\n.cl-tsl{width:520px;max-width:100%;padding:30px;border-radius:20px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;text-align:center}
 .cl-tsl-track{display:grid}
 .cl-tsl blockquote{grid-area:1/1;margin:0;opacity:0;transform:translateY(10px);transition:.45s;pointer-events:none}
 .cl-tsl blockquote.on{opacity:1;transform:none;pointer-events:auto}
@@ -29,7 +29,7 @@ s.addEventListener('mouseenter',stop);s.addEventListener('mouseleave',play);s.ad
 R({c:'testimonials',n:'Testimonial Card with Stars',d:'Single review card: star rating, quote, avatar and verified badge.',l:'Easy',s:'.cl-trc',
 h:`<figure class="cl-trc"><div class="cl-trc-st" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Codely saved me 10+ hours on my last launch. Insanely good.”</blockquote>
 <figcaption><img src="{{IMG}}" alt="Daniel P."><div><b>Daniel P.</b><span>✔ Verified buyer</span></div></figcaption></figure>`,
-css:`.cl-trc{width:340px;max-width:100%;margin:0;padding:24px;border-radius:18px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0}
+css:`.cl-trc,.cl-trc *,.cl-trc *::before,.cl-trc *::after{box-sizing:border-box}\n.cl-trc{width:340px;max-width:100%;margin:0;padding:24px;border-radius:18px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0}
 .cl-trc-st{color:#F5C76B;letter-spacing:3px;font-size:18px}
 .cl-trc blockquote{margin:12px 0 18px;font-size:17px;line-height:1.5}
 .cl-trc figcaption{display:flex;gap:12px;align-items:center}

@@ -324,7 +324,7 @@ R({c:'pricing',n:'Single Offer Price Card',d:'One-product price box with crossed
 h:`<div class="cl-poc"><span class="cl-poc-k">Today only</span><h3>The Complete Bundle</h3>
 <div class="cl-poc-pr"><s>$297</s> <b>$97</b></div><ul><li>Full course (42 lessons)</li><li>Templates pack</li><li>Private community</li><li>Bonus: 1:1 audit call</li></ul>
 <a href="#">Get Instant Access</a><small>🔒 Secure checkout &middot; 30-day money-back guarantee</small></div>`,
-css:`.cl-poc{width:340px;max-width:100%;padding:30px;border-radius:20px;background:#22272B;border:2px dashed #B9F36B;color:#F5F5F0;text-align:center}
+css:`.cl-poc,.cl-poc *,.cl-poc *::before,.cl-poc *::after{box-sizing:border-box}\n.cl-poc{width:340px;max-width:100%;padding:30px;border-radius:20px;background:#22272B;border:2px dashed #B9F36B;color:#F5F5F0;text-align:center}
 .cl-poc-k{display:inline-block;background:#FF7777;color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
 .cl-poc h3{margin:14px 0 6px;font-size:22px}
 .cl-poc-pr s{color:#92999F;font-size:22px}.cl-poc-pr b{font-size:48px;color:#B9F36B}
@@ -359,7 +359,7 @@ css:`.cl-gpc-bg{padding:40px;border-radius:20px;background:radial-gradient(circl
 R({c:'pricing',n:'Pricing Slider Calculator',d:'Drag a slider to choose seats or contacts and see the price update live.',l:'Advanced',s:'.cl-psl',
 h:`<div class="cl-psl"><label for="cl-psl-r">How many contacts?</label><output id="cl-psl-o">2,500 contacts</output>
 <input id="cl-psl-r" type="range" min="500" max="50000" step="500" value="2500"><div class="cl-psl-pr"><b id="cl-psl-p">$25</b>/month</div></div>`,
-css:`.cl-psl{width:360px;max-width:100%;padding:28px;border-radius:18px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;display:grid;gap:12px}
+css:`.cl-psl,.cl-psl *,.cl-psl *::before,.cl-psl *::after{box-sizing:border-box}\n.cl-psl{width:360px;max-width:100%;padding:28px;border-radius:18px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;display:grid;gap:12px}
 .cl-psl label{color:#92999F;font-size:14px}.cl-psl output{font-size:22px;font-weight:700}
 .cl-psl input{accent-color:#B9F36B;width:100%}
 .cl-psl-pr{color:#92999F}.cl-psl-pr b{font-size:40px;color:#B9F36B}`,

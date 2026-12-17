@@ -60,7 +60,7 @@ css:`.cl-stripebar{width:360px;max-width:100%;height:26px;border-radius:999px;ba
 
 R({c:'progress',n:'Multi-Step Form',d:'Form split into steps with Next/Back buttons and a progress bar.',l:'Advanced',s:'.cl-msform',
 h:`<form class="cl-msform"><i><span></span></i><fieldset><legend>Step 1: Your name</legend><input placeholder="Full name" required></fieldset><fieldset hidden><legend>Step 2: Your email</legend><input type="email" placeholder="you@email.com" required></fieldset><fieldset hidden><legend>Step 3: Your goal</legend><select><option>Get more leads</option><option>Launch a course</option></select></fieldset><div><button type="button" data-back>Back</button><button type="button" data-next>Next</button></div></form>`,
-css:`.cl-msform{width:360px;max-width:100%;padding:24px;border-radius:18px;background:#141b28;border:1px solid #232c3d;font-family:system-ui;color:#fff}
+css:`.cl-msform,.cl-msform *,.cl-msform *::before,.cl-msform *::after{box-sizing:border-box}\n.cl-msform{width:360px;max-width:100%;padding:24px;border-radius:18px;background:#141b28;border:1px solid #232c3d;font-family:system-ui;color:#fff}
 .cl-msform>i{display:block;height:6px;border-radius:6px;background:#232c3d;margin-bottom:18px}
 .cl-msform>i span{display:block;height:100%;width:33%;background:#B9F36B;border-radius:inherit;transition:width .4s}
 .cl-msform fieldset{border:0;padding:0;margin:0}.cl-msform legend{font-weight:700;margin-bottom:12px}
@@ -111,7 +111,7 @@ js:`document.querySelectorAll('.cl-tslider').forEach(function(w){var tr=w.queryS
 
 R({c:'social',n:'Rating Summary Bars',d:'Average score plus 5-to-1 star distribution bars.',l:'Medium',s:'.cl-ratesum',
 h:`<div class="cl-ratesum"><div class="cl-ratesum-big"><b>4.8</b><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>Your total reviews</small></div><ul><li style="--w:82%">5</li><li style="--w:12%">4</li><li style="--w:4%">3</li><li style="--w:1%">2</li><li style="--w:1%">1</li></ul></div>`,
-css:`.cl-ratesum{display:flex;gap:24px;align-items:center;width:420px;max-width:100%;padding:22px;border-radius:16px;background:#141b28;font-family:system-ui;color:#fff}
+css:`.cl-ratesum,.cl-ratesum *,.cl-ratesum *::before,.cl-ratesum *::after{box-sizing:border-box}\n.cl-ratesum{display:flex;gap:24px;align-items:center;width:420px;max-width:100%;padding:22px;border-radius:16px;background:#141b28;font-family:system-ui;color:#fff}
 .cl-ratesum-big{text-align:center}.cl-ratesum-big b{font-size:44px}.cl-ratesum-big span{display:block;color:#facc15}.cl-ratesum-big small{color:#94a3b8}
 .cl-ratesum ul{flex:1;list-style:none;margin:0;padding:0}
 .cl-ratesum li{display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;margin:5px 0}
@@ -179,7 +179,8 @@ js:`document.querySelectorAll('.cl-vlight').forEach(function(b){b.addEventListen
 
 R({c:'video',n:'Device Frame Video',d:'Wraps your video or screenshot in a glowing laptop-style frame.',l:'Easy',s:'.cl-device',
 h:`<div class="cl-device"><div class="cl-device-screen"><img src="{{IMG}}" alt="Screen"></div><div class="cl-device-base"></div></div>`,
-css:`.cl-device{width:380px;max-width:100%}
+css:`.cl-device,.cl-device *,.cl-device *::before,.cl-device *::after{box-sizing:border-box}
+.cl-device{width:380px;max-width:100%}
 .cl-device-screen{padding:10px;border-radius:16px 16px 0 0;background:#1e293b;border:1px solid #334155;box-shadow:0 0 40px rgba(185,243,107,.2)}
 .cl-device-screen img,.cl-device-screen iframe,.cl-device-screen video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:0;border-radius:6px}
 .cl-device-base{height:14px;margin:0 -18px;border-radius:0 0 14px 14px;background:linear-gradient(#475569,#1e293b)}`});

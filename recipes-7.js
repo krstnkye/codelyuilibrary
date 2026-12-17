@@ -316,7 +316,7 @@ set(o.dataset.val);var b=o.parentElement.querySelector('button');if(b)b.onclick=
 
 R({c:'stats',n:'Progress Goal Tracker',d:'Fundraising-style goal bar with raised amount, target and backers.',l:'Easy',s:'.cl-goal',
 h:`<div class="cl-goal"><div class="t"><b>$7,420</b> raised of $10,000</div><div class="bar" role="progressbar" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100"><i style="width:74%"></i></div><div class="m"><span><b>312</b> backers</span><span><b>9</b> days left</span></div></div>`,
-css:`.cl-goal{width:380px;max-width:100%;padding:22px;border-radius:16px;background:#22272B;border:1px solid #343A3F;color:#92999F}
+css:`.cl-goal,.cl-goal *,.cl-goal *::before,.cl-goal *::after{box-sizing:border-box}\n.cl-goal{width:380px;max-width:100%;padding:22px;border-radius:16px;background:#22272B;border:1px solid #343A3F;color:#92999F}
 .cl-goal .t b{font-size:26px;color:#F5F5F0}
 .cl-goal .bar{height:12px;border-radius:999px;background:#151719;margin:12px 0;overflow:hidden}
 .cl-goal .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#B9F36B,#A78BFA);animation:cl-goal 1.4s ease-out}
@@ -326,7 +326,7 @@ css:`.cl-goal{width:380px;max-width:100%;padding:22px;border-radius:16px;backgro
 /* ================= TIMELINES & STEPS ================= */
 R({c:'timeline',n:'Vertical Timeline',d:'Classic vertical timeline with dates, dots and content cards.',l:'Easy',s:'.cl-vtl',
 h:`<ol class="cl-vtl"><li><time>Jan 2025</time><h4>Idea</h4><p>Started as a folder of snippets.</p></li><li><time>Jun 2025</time><h4>Launch</h4><p>First 50 recipes went live.</p></li><li class="now"><time>Today</time><h4>178+ recipes</h4><p>Used by thousands of creators.</p></li></ol>`,
-css:`.cl-vtl{list-style:none;margin:0;padding:0 0 0 28px;border-left:2px solid #343A3F;width:420px;max-width:100%;color:#F5F5F0}
+css:`.cl-vtl,.cl-vtl *,.cl-vtl *::before,.cl-vtl *::after{box-sizing:border-box}\n.cl-vtl{list-style:none;margin:0;padding:0 0 0 28px;border-left:2px solid #343A3F;width:420px;max-width:100%;color:#F5F5F0}
 .cl-vtl li{position:relative;padding:0 0 26px}
 .cl-vtl li::before{content:"";position:absolute;left:-36px;top:3px;width:14px;height:14px;border-radius:50%;background:#151719;border:2px solid #92999F}
 .cl-vtl li.now::before{background:#B9F36B;border-color:#B9F36B;box-shadow:0 0 0 6px rgba(185,243,107,.2)}
@@ -360,7 +360,7 @@ R({c:'timeline',n:'Interactive Step Wizard',d:'Multi-step form wizard with next/
 h:`<form class="cl-wiz" onsubmit="event.preventDefault()"><div class="pb"><i></i></div><p class="st">Step 1 of 3</p>
 <fieldset class="on"><legend>What's your name?</legend><input placeholder="Your name"></fieldset><fieldset><legend>What do you sell?</legend><input placeholder="e.g. Online course"></fieldset><fieldset><legend>Your email?</legend><input type="email" placeholder="you@email.com"></fieldset>
 <div class="nav"><button type="button" class="bk">Back</button><button type="button" class="nx">Next</button></div></form>`,
-css:`.cl-wiz{width:380px;max-width:100%;padding:26px;border-radius:18px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0}
+css:`.cl-wiz,.cl-wiz *,.cl-wiz *::before,.cl-wiz *::after{box-sizing:border-box}\n.cl-wiz{width:380px;max-width:100%;padding:26px;border-radius:18px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0}
 .cl-wiz .pb{height:6px;border-radius:999px;background:#151719;overflow:hidden}.cl-wiz .pb i{display:block;height:100%;width:33%;background:#B9F36B;transition:width .35s}
 .cl-wiz .st{color:#92999F;font-size:13px;margin:10px 0 16px}
 .cl-wiz fieldset{border:0;padding:0;margin:0;display:none}.cl-wiz fieldset.on{display:block;animation:cl-wiz .35s}

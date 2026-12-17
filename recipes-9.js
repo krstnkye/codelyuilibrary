@@ -113,7 +113,7 @@ h:`<form class="cl9-signin" novalidate data-signin>
   <p class="cl9-alt">New here? <a href="#" class="cl9-link">Create an account</a></p>
   <p class="cl9-ok" role="status" data-status></p>
 </form>`,
-css:`.cl9-signin{width:min(380px,100%);padding:28px;border-radius:20px;background:#22272B;border:1px solid #343A3F;font-family:Inter,system-ui,sans-serif;color:#F5F5F0;display:flex;flex-direction:column;gap:14px}
+css:`.cl9-signin,.cl9-signin *,.cl9-signin *::before,.cl9-signin *::after{box-sizing:border-box}\n.cl9-signin{width:min(380px,100%);padding:28px;border-radius:20px;background:#22272B;border:1px solid #343A3F;font-family:Inter,system-ui,sans-serif;color:#F5F5F0;display:flex;flex-direction:column;gap:14px}
 .cl9-signin h2{margin:0;font:700 24px/1.2 "Space Grotesk",Inter,sans-serif}
 .cl9-signin-sub{margin:-8px 0 4px;color:#A3AAB0;font-size:14px}
 .cl9-field{display:flex;flex-direction:column;gap:6px}
@@ -170,7 +170,7 @@ h:`<form class="cl9-signup" novalidate data-signup>
   <button type="submit" class="cl9-su-btn">Create account</button>
   <p class="cl9-su-legal">By continuing you agree to the Terms and Privacy Policy.</p>
 </form>`,
-css:`.cl9-signup{width:min(400px,100%);display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:20px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
+css:`.cl9-signup,.cl9-signup *,.cl9-signup *::before,.cl9-signup *::after{box-sizing:border-box}\n.cl9-signup{width:min(400px,100%);display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:20px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
 .cl9-signup h2{margin:0 0 4px;font:700 24px/1.2 "Space Grotesk",Inter,sans-serif}
 .cl9-su-field{display:flex;flex-direction:column;gap:6px}
 .cl9-su-field label{font-size:13px;font-weight:600}
@@ -216,7 +216,7 @@ h:`<div class="cl9-magic" data-magic>
     <button type="button" data-resend disabled>Resend in <span data-left>30</span>s</button>
   </div>
 </div>`,
-css:`.cl9-magic{width:min(420px,100%);padding:28px;border-radius:20px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
+css:`.cl9-magic,.cl9-magic *,.cl9-magic *::before,.cl9-magic *::after{box-sizing:border-box}\n.cl9-magic{width:min(420px,100%);padding:28px;border-radius:20px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
 .cl9-magic h2{margin:0 0 6px;font:700 22px/1.2 "Space Grotesk",Inter,sans-serif}
 .cl9-magic p{margin:0 0 16px;color:#A3AAB0;font-size:14.5px;line-height:1.55}
 .cl9-magic label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
@@ -388,7 +388,7 @@ h:`<section class="cl9-feed" aria-labelledby="cl9-feed-h" data-feed>
   </ol>
   <p class="cl9-feed-s" role="status"></p>
 </section>`,
-css:`.cl9-feed{width:min(420px,100%);padding:20px;border-radius:18px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
+css:`.cl9-feed,.cl9-feed *,.cl9-feed *::before,.cl9-feed *::after{box-sizing:border-box}\n.cl9-feed{width:min(420px,100%);padding:20px;border-radius:18px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
 .cl9-feed header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .cl9-feed h2{margin:0;font:700 18px "Space Grotesk",Inter,sans-serif}
 .cl9-feed header button{border:0;background:none;color:#B9F36B;font:600 13px Inter,sans-serif;cursor:pointer;padding:6px;border-radius:6px}
@@ -458,7 +458,7 @@ h:`<section class="cl9-empty" aria-labelledby="cl9-empty-h">
   <p>New messages from customers will land here. Turn on notifications so you don't miss one.</p>
   <div class="cl9-empty-acts"><a href="#" class="cl9-btn-pri">Turn on notifications</a><a href="#" class="cl9-btn-link">View archive</a></div>
 </section>`,
-css:`.cl9-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;width:min(440px,100%);padding:36px 28px;border-radius:20px;border:1px dashed #454C53;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
+css:`.cl9-empty,.cl9-empty *,.cl9-empty *::before,.cl9-empty *::after{box-sizing:border-box}\n.cl9-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;width:min(440px,100%);padding:36px 28px;border-radius:20px;border:1px dashed #454C53;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
 .cl9-empty-art{width:150px;height:auto;margin-bottom:6px}
 .cl9-empty-art rect,.cl9-empty-art path{fill:none;stroke:#7A828A;stroke-width:3;stroke-linejoin:round}
 .cl9-empty-art .cl9-spark1{fill:#B9F36B;stroke:none;transform-origin:120px 27px;animation:cl9-twinkle 2.4s ease-in-out infinite}
@@ -486,7 +486,7 @@ h:`<section class="cl9-nores" data-nores aria-live="polite">
   <p>Check the spelling or try a broader word.</p>
   <p class="cl9-nores-try">Try: <button type="button" data-s="dashboard">dashboard</button><button type="button" data-s="analytics">analytics</button><button type="button" data-s="reports">reports</button></p>
 </section>`,
-css:`.cl9-nores{width:min(460px,100%);text-align:center;padding:32px 24px;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
+css:`.cl9-nores,.cl9-nores *,.cl9-nores *::before,.cl9-nores *::after{box-sizing:border-box}\n.cl9-nores{width:min(460px,100%);text-align:center;padding:32px 24px;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
 .cl9-nores-ic{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;border:2px dashed #454C53;color:#A3AAB0;font:700 22px "Space Grotesk",sans-serif}
 .cl9-nores h2{margin:0 0 6px;font:700 20px/1.3 "Space Grotesk",Inter,sans-serif;word-break:break-word}
 .cl9-nores p{margin:0 0 12px;color:#A3AAB0;font-size:14.5px}
@@ -515,7 +515,7 @@ h:`<section class="cl9-first" aria-labelledby="cl9-first-h">
     <a href="#" class="cl9-opt"><span class="cl9-opt-ic" aria-hidden="true">&#8593;</span><b>Import</b><small>Bring an existing HTML page</small></a>
   </div>
 </section>`,
-css:`.cl9-first{width:min(640px,100%);text-align:center;padding:32px 20px;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
+css:`.cl9-first,.cl9-first *,.cl9-first *::before,.cl9-first *::after{box-sizing:border-box}\n.cl9-first{width:min(640px,100%);text-align:center;padding:32px 20px;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
 .cl9-first h2{margin:0 0 6px;font:700 24px/1.2 "Space Grotesk",Inter,sans-serif}
 .cl9-first>p{margin:0 0 22px;color:#A3AAB0}
 .cl9-first-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -535,7 +535,7 @@ h:`<section class="cl9-off" data-offline role="status">
   <p data-msg>We'll keep your changes and sync when the connection is back.</p>
   <button type="button" data-retry>Try again</button>
 </section>`,
-css:`.cl9-off{width:min(400px,100%);text-align:center;padding:30px 24px;border-radius:20px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
+css:`.cl9-off,.cl9-off *,.cl9-off *::before,.cl9-off *::after{box-sizing:border-box}\n.cl9-off{width:min(400px,100%);text-align:center;padding:30px 24px;border-radius:20px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;font-family:Inter,system-ui,sans-serif}
 .cl9-off svg{width:64px;height:64px;margin-bottom:10px}
 .cl9-off svg path,.cl9-off svg circle{fill:none;stroke:#A3AAB0;stroke-width:3.5;stroke-linecap:round}
 .cl9-off svg circle{fill:#A3AAB0;stroke:none}
