@@ -49,7 +49,7 @@ node tools/quality/engine.js --ids <id> --workers 1 --out work/quality/repro
 # behavioural acceptance (what the fix must pass)
 node tools/quality/motion-acceptance.js --ids <id>
 # all 84
-node tools/quality/motion-acceptance.js --ids $(node -e "console.log(require('./docs/quality/stabilization/motion-controls-analysis.json').map(r=>r.id).join(' '))")
+node tools/quality/motion-acceptance.js --ids $(node -e "console.log(require('./docs/quality/stabilization/motion-controls-analysis.json').map(r=>r.id).join(','))")
 ```
 
 ## Acceptance test for the eventual fix
