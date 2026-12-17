@@ -40,7 +40,8 @@
     "quality:static": "node tools/quality/engine.js --static-only",
     "quality:pilot": "node tools/quality/engine.js --sample 60 --workers 2",
     "quality:compare": "node tools/quality/compare.js",
-    "quality:handoffs": "node tools/quality/handoff-verify.js"
+    "quality:handoffs": "node tools/quality/handoff-verify.js",
+    "e2e:stabilization": "node tests/e2e-stabilization.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0"
