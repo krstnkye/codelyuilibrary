@@ -203,7 +203,7 @@ css:`.cl-review-badge{display:inline-flex;align-items:center;gap:8px;padding:10p
 /* ============ MISC UTILITY ============ */
 R({c:'dividers',n:'Gradient Divider',d:'Horizontal rule with a gradient fade from transparent to accent and back.',l:'Easy',s:'.cl-divider-grad',
 h:`<hr class="cl-divider-grad">`,
-css:`.cl-divider-grad{border:0;height:1px;background:linear-gradient(90deg,transparent,#B9F36B,transparent);margin:24px 0}`});
+css:`.cl-divider-grad{width:100%;box-sizing:border-box}\n.cl-divider-grad{border:0;height:1px;background:linear-gradient(90deg,transparent,#B9F36B,transparent);margin:24px 0}`});
 
 R({c:'dividers',n:'Text Divider',d:'Divider with centered text label like "OR" between lines.',l:'Easy',s:'.cl-divider-text',
 h:`<div class="cl-divider-text"><span>OR</span></div>`,

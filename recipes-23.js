@@ -182,7 +182,8 @@ css:`.cl-skel-card{width:280px;padding:16px;background:#1e2024;border-radius:12p
 
 R({c:'loading',n:'Text Skeleton',d:'Paragraph-shaped skeleton loader with varying line widths.',l:'Easy',s:'.cl-skel-text',
 h:`<div class="cl-skel-text"><div class="line"></div><div class="line"></div><div class="line short"></div></div>`,
-css:`.cl-skel-text{max-width:400px}
+css:`.cl-skel-text{width:100%;box-sizing:border-box}
+.cl-skel-text{max-width:400px}
 .cl-skel-text .line{height:14px;border-radius:7px;background:linear-gradient(90deg,#2a2d32 25%,#333 50%,#2a2d32 75%);background-size:200% 100%;animation:cl-shimmer 1.5s infinite;margin-bottom:10px}
 .cl-skel-text .short{width:65%}
 @keyframes cl-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}

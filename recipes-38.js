@@ -303,7 +303,7 @@ css:`.cl-tmrole{display:flex;align-items:center;gap:12px;padding:14px 16px;backg
 /* ============ DIVIDERS ============ */
 R({c:'dividers',n:'Gradient Fade Divider',d:'A horizontal divider that fades from transparent to the accent color and back.',l:'Easy',s:'.cl-gdiv',
 h:'<hr class="cl-gdiv">',
-css:`.cl-gdiv{border:none;height:1px;background:linear-gradient(90deg,transparent,#B9F36B,transparent);margin:32px 0}`});
+css:`.cl-gdiv{width:100%;box-sizing:border-box}\n.cl-gdiv{border:none;height:1px;background:linear-gradient(90deg,transparent,#B9F36B,transparent);margin:32px 0}`});
 
 
 /* ============ ONBOARDING ============ */
