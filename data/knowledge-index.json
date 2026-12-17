@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-16T11:48:36.799Z",
+ "syncedAt": "2026-12-17T05:43:34.105Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -1174,6 +1174,7 @@
    "category": "scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -1186,7 +1187,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "45b6b1168ca93d08",
+   "hash": "364ca48abe5876c0",
    "status": "published"
   },
   {
@@ -1594,7 +1595,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-1.js",
-   "hash": "b029633c504c8df9",
+   "hash": "0cc4377f01f31038",
    "status": "published"
   },
   {
@@ -2377,7 +2378,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "a485f25fc9b6feb3",
+   "hash": "26841b61be0aefce",
    "status": "published"
   },
   {
@@ -2517,7 +2518,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "d2db134ffd4c0dd8",
+   "hash": "88499879aa7b044a",
    "status": "published"
   },
   {
@@ -2617,7 +2618,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "1e827aab3c0a1d5c",
+   "hash": "42bcf6d745034822",
    "status": "published"
   },
   {
@@ -2660,7 +2661,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "b20c6c5ab28c0221",
+   "hash": "b262cff8416c1f09",
    "status": "published"
   },
   {
@@ -2678,7 +2679,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "14c1f157ef6a94e9",
+   "hash": "07638dbdba6fc7f7",
    "status": "published"
   },
   {
@@ -2968,7 +2969,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "3abbb66c50ede6d7",
+   "hash": "af0ebf5b47429374",
    "status": "published"
   },
   {
@@ -3083,7 +3084,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "9ccec8693dac94af",
+   "hash": "6639146691c5e04f",
    "status": "published"
   },
   {
@@ -3240,7 +3241,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "a7bc13feb7e13b75",
+   "hash": "44fcb73961fa4d50",
    "status": "published"
   },
   {
@@ -3321,7 +3322,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "05315b2e88e80902",
+   "hash": "dd6c6a95993358a7",
    "status": "published"
   },
   {
@@ -3382,7 +3383,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "c74b606928c473d8",
+   "hash": "05a12b0f7eea482a",
    "status": "published"
   },
   {
@@ -4162,7 +4163,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "4249c54a8e2492d4",
+   "hash": "53754f5916a1c086",
    "status": "published"
   },
   {
@@ -4203,7 +4204,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "45717b207cc089d3",
+   "hash": "5f539fa283a65888",
    "status": "published"
   },
   {
@@ -4262,7 +4263,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "00dd12bfc731ec81",
+   "hash": "fb5592f5e7fd4d30",
    "status": "published"
   },
   {
@@ -4303,7 +4304,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "66881402022dbbb6",
+   "hash": "3f916ba0aba4fd07",
    "status": "published"
   },
   {
@@ -4345,7 +4346,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "1aaf988eb77002a3",
+   "hash": "373c2ab7b0eb8f6c",
    "status": "published"
   },
   {
@@ -4402,7 +4403,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "fea6dcccda083a56",
+   "hash": "5b2e6abc0f5d0961",
    "status": "published"
   },
   {
@@ -4440,7 +4441,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "ed16e09460be78fb",
+   "hash": "49def5c0d72cdbf3",
    "status": "published"
   },
   {
@@ -4459,7 +4460,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "42ed814a5b1981e1",
+   "hash": "d5617491753c6517",
    "status": "published"
   },
   {
@@ -4611,6 +4612,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -4621,7 +4623,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "ff929e1beb3a1c69",
+   "hash": "6937b3e5618047d1",
    "status": "published"
   },
   {
@@ -4661,7 +4663,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "aae464858b98a1c8",
+   "hash": "cb1864023aea5ea8",
    "status": "published"
   },
   {
@@ -4680,7 +4682,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "b2208e065c784db5",
+   "hash": "ba4c0096d09bb7df",
    "status": "published"
   },
   {
@@ -5042,7 +5044,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "071ff2eab9d405dc",
+   "hash": "5773bfac49eae29f",
    "status": "published"
   },
   {
@@ -5083,7 +5085,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-6.js",
-   "hash": "91e81dd27e07f44f",
+   "hash": "79e2f13816ac3782",
    "status": "published"
   },
   {
@@ -5943,7 +5945,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "82ea9681797f57bf",
+   "hash": "ad817d003c7d9066",
    "status": "published"
   },
   {
@@ -5961,7 +5963,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "7c351175e011b4cb",
+   "hash": "d63ad97c7775521d",
    "status": "published"
   },
   {
@@ -6022,7 +6024,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "6676227b07183f01",
+   "hash": "d8c97c94b84d2c3b",
    "status": "published"
   },
   {
@@ -6049,6 +6051,7 @@
    "name": "Process Arrow Steps",
    "category": "timeline",
    "tags": [
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -6059,7 +6062,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "bfeee55d43178bcc",
+   "hash": "c74cbf63009d531c",
    "status": "published"
   },
   {
@@ -6293,7 +6296,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "1499310a5cd63402",
+   "hash": "9a42a830a40bf153",
    "status": "published"
   },
   {
@@ -6355,7 +6358,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "73eed00f98469d01",
+   "hash": "824f10711270d3f0",
    "status": "published"
   },
   {
@@ -6568,7 +6571,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "58d5c5ab6bd460b9",
+   "hash": "51df6086405e51bb",
    "status": "published"
   },
   {
@@ -6735,7 +6738,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "a180e9d2d507b2b9",
+   "hash": "30f8528c58c75425",
    "status": "published"
   },
   {
@@ -7116,7 +7119,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-9.js",
-   "hash": "48d2098c61929464",
+   "hash": "1b629aef01e60f63",
    "status": "published"
   },
   {
@@ -7137,7 +7140,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-9.js",
-   "hash": "af53de6c243c21e7",
+   "hash": "94550d8bd382946d",
    "status": "published"
   },
   {
@@ -7157,7 +7160,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-9.js",
-   "hash": "b16786d6fe069a18",
+   "hash": "01cb9ba69d51868c",
    "status": "published"
   },
   {
@@ -7177,7 +7180,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-9.js",
-   "hash": "3f12dddbc9c7066a",
+   "hash": "cc93ee27e367d3ba",
    "status": "published"
   },
   {
@@ -7239,7 +7242,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-9.js",
-   "hash": "019849b92ae2dbd0",
+   "hash": "5c1b97a2e9fc0e74",
    "status": "published"
   },
   {
@@ -7283,7 +7286,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-9.js",
-   "hash": "a1fb5c09c4eb87ef",
+   "hash": "5fc8fed0a3e10408",
    "status": "published"
   },
   {
@@ -7303,7 +7306,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-9.js",
-   "hash": "ed8f42500fa789ec",
+   "hash": "a8b7d85b4b19d145",
    "status": "published"
   },
   {
@@ -7324,7 +7327,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-9.js",
-   "hash": "1d13a4480bcb25b6",
+   "hash": "583ccf23b26f18e0",
    "status": "published"
   },
   {
@@ -7343,7 +7346,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-9.js",
-   "hash": "745e4fb156da139b",
+   "hash": "4181edf532c266a2",
    "status": "published"
   },
   {
@@ -8328,7 +8331,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-11.js",
-   "hash": "2742def922405b38",
+   "hash": "0989bf5d80b2746b",
    "status": "published"
   },
   {
@@ -9202,7 +9205,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-12.js",
-   "hash": "3ad108a175458c4f",
+   "hash": "b2e7efa8877f4507",
    "status": "published"
   },
   {
@@ -10338,7 +10341,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-13.js",
-   "hash": "4511a216b5722638",
+   "hash": "89454394dbfa360a",
    "status": "published"
   },
   {
@@ -10799,7 +10802,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "0ad9b7c868a1b35a",
+   "hash": "5b119b6682bc6c88",
    "status": "published"
   },
   {
@@ -11005,7 +11008,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "10c48d8dc918795f",
+   "hash": "7f81e5a854ee5c2a",
    "status": "published"
   },
   {
@@ -11070,7 +11073,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "940669545d5ad927",
+   "hash": "be9667ad14f46679",
    "status": "published"
   },
   {
@@ -11632,7 +11635,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-15.js",
-   "hash": "5cf3492ffd870f1e",
+   "hash": "38ca922c814ad4f0",
    "status": "published"
   },
   {
@@ -11954,7 +11957,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-15.js",
-   "hash": "a5935738ed58a2b1",
+   "hash": "f4506787b8dc8ee7",
    "status": "published"
   },
   {
@@ -12093,7 +12096,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-15.js",
-   "hash": "86bbf262f1a87c62",
+   "hash": "0d190d6d8f401ceb",
    "status": "published"
   },
   {
@@ -12956,7 +12959,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-16.js",
-   "hash": "5a123f303d11d7e8",
+   "hash": "5a0c8b0f54fbc2b9",
    "status": "published"
   },
   {
@@ -13003,7 +13006,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-16.js",
-   "hash": "d6989459af8a4268",
+   "hash": "aabb447ef2a65662",
    "status": "published"
   },
   {
@@ -13942,7 +13945,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-17.js",
-   "hash": "79d6525e02ff62d4",
+   "hash": "805e8730326b8742",
    "status": "published"
   },
   {
@@ -14517,7 +14520,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-18.js",
-   "hash": "b2efa428e5f3d725",
+   "hash": "d85cb469d2311451",
    "status": "published"
   },
   {
@@ -17291,6 +17294,7 @@
    "name": "Cart Line Item with Saved for Later",
    "category": "ecommerce",
    "tags": [
+    "responsive-tuned",
     "interactive",
     "image",
     "cart",
@@ -17305,7 +17309,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-21.js",
-   "hash": "e56a3e3dea90252d",
+   "hash": "032964cf1cb7fcc7",
    "status": "published"
   },
   {
@@ -18586,7 +18590,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "e0846dfd36feba85",
+   "hash": "fcca45f26940e272",
    "status": "published"
   },
   {
@@ -18726,7 +18730,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "e208cad68174e240",
+   "hash": "341ac57a219aec0e",
    "status": "published"
   },
   {
@@ -18973,7 +18977,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "39a668ac576740c6",
+   "hash": "85daef9d9b30dd41",
    "status": "published"
   },
   {
@@ -19036,7 +19040,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "63d976c9da712c98",
+   "hash": "d00bcdf38e3ffd4b",
    "status": "published"
   },
   {
@@ -19058,7 +19062,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "3b913a48d31ce482",
+   "hash": "149209f459237261",
    "status": "published"
   },
   {
@@ -19490,7 +19494,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-25.js",
-   "hash": "0a025733770212a7",
+   "hash": "b25daef17f35ec5e",
    "status": "published"
   },
   {
@@ -19651,7 +19655,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-25.js",
-   "hash": "92c8b2e349e693f2",
+   "hash": "9af2037335002cbf",
    "status": "published"
   },
   {
@@ -19694,7 +19698,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "e2a6d1d8f9d2bc78",
+   "hash": "2898ef6906309812",
    "status": "published"
   },
   {
@@ -19879,7 +19883,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "c5c489957ef78687",
+   "hash": "291057952a54b06d",
    "status": "published"
   },
   {
@@ -20001,7 +20005,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "e6e0fc5b25de5750",
+   "hash": "917d3eaa83ecc24e",
    "status": "published"
   },
   {
@@ -20038,7 +20042,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "9d4d98b0687e1353",
+   "hash": "c93630fca1f7b575",
    "status": "published"
   },
   {
@@ -20056,7 +20060,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "624d4b00de0ad6b6",
+   "hash": "195bb3a1bc97cfcf",
    "status": "published"
   },
   {
@@ -20114,7 +20118,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-27.js",
-   "hash": "13b75a3bac8911e1",
+   "hash": "5b63977ec4446640",
    "status": "published"
   },
   {
@@ -20365,7 +20369,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-27.js",
-   "hash": "c3b0277e402a9de8",
+   "hash": "91783f38194208ed",
    "status": "published"
   },
   {
@@ -20771,7 +20775,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-28.js",
-   "hash": "69a0d4c60c66118d",
+   "hash": "d772002cf99a9341",
    "status": "published"
   },
   {
@@ -20885,7 +20889,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-28.js",
-   "hash": "c4ef0652e1c61a65",
+   "hash": "ca67e733ab230c73",
    "status": "published"
   },
   {
@@ -21263,7 +21267,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-29.js",
-   "hash": "d323c46cf98b4002",
+   "hash": "01fb0e90c3a26129",
    "status": "published"
   },
   {
@@ -21558,7 +21562,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-30.js",
-   "hash": "fe10ebd6e197a47e",
+   "hash": "7ae4d7d56af9dc7f",
    "status": "published"
   },
   {
@@ -21735,7 +21739,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-31.js",
-   "hash": "a68e23afacdf76b0",
+   "hash": "8a3c0f9f4b957c63",
    "status": "published"
   },
   {
@@ -21808,7 +21812,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-31.js",
-   "hash": "2a6010301fef6f2d",
+   "hash": "04b0e65d0237074e",
    "status": "published"
   },
   {
@@ -21827,7 +21831,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-31.js",
-   "hash": "dbf5ae69c1271766",
+   "hash": "75c992a04983a273",
    "status": "published"
   },
   {
@@ -21845,7 +21849,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-31.js",
-   "hash": "10801e3d13f1ce3d",
+   "hash": "81150134d79b1643",
    "status": "published"
   },
   {
@@ -21923,7 +21927,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-32.js",
-   "hash": "95f0cc93223898f7",
+   "hash": "48fcf7019f0311a3",
    "status": "published"
   },
   {
@@ -22020,7 +22024,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-32.js",
-   "hash": "1268428d6f04675e",
+   "hash": "726e5a3cf00e9585",
    "status": "published"
   },
   {
@@ -22059,7 +22063,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-32.js",
-   "hash": "fd61b2171b454ffe",
+   "hash": "ce292dee79ed4d34",
    "status": "published"
   },
   {
@@ -22319,7 +22323,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-33.js",
-   "hash": "69ec1f76a1f41fde",
+   "hash": "426ba0aeee2435a8",
    "status": "published"
   },
   {
@@ -22394,7 +22398,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-33.js",
-   "hash": "af167d747eccdb97",
+   "hash": "581c9da36acc764f",
    "status": "published"
   },
   {
@@ -22590,7 +22594,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-33.js",
-   "hash": "0828ef42cc150d0d",
+   "hash": "e0015b3a30a7710d",
    "status": "published"
   },
   {
@@ -22610,7 +22614,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-34.js",
-   "hash": "a4c8c2faa3318063",
+   "hash": "da9341713199924a",
    "status": "published"
   },
   {
@@ -22745,7 +22749,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-34.js",
-   "hash": "86f3e30eb0e3183f",
+   "hash": "e95ac59fb077e1e8",
    "status": "published"
   },
   {
@@ -23294,7 +23298,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-36.js",
-   "hash": "d657ae8ec77dc72e",
+   "hash": "4660a3dce42f7dd3",
    "status": "published"
   },
   {
@@ -23670,7 +23674,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-36.js",
-   "hash": "a33e462637d0c14f",
+   "hash": "ec594af1cb81aca2",
    "status": "published"
   },
   {
@@ -25045,7 +25049,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-38.js",
-   "hash": "348cff4ee768aaf6",
+   "hash": "620d6340659bc82a",
    "status": "published"
   },
   {
@@ -25213,7 +25217,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-38.js",
-   "hash": "14524101182b708e",
+   "hash": "69111eb50685ccdf",
    "status": "published"
   },
   {
@@ -25305,7 +25309,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-38.js",
-   "hash": "11ca05c3ea563dc3",
+   "hash": "fe1e9b909d8ea825",
    "status": "published"
   },
   {
@@ -25734,7 +25738,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-39.js",
-   "hash": "752517a64252aa2d",
+   "hash": "a547885353b34748",
    "status": "published"
   },
   {
@@ -25752,7 +25756,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-39.js",
-   "hash": "bb771004c5f5f1f2",
+   "hash": "f441a3dbdcccd49a",
    "status": "published"
   },
   {
@@ -25824,7 +25828,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-39.js",
-   "hash": "ec2d3b97df9d8b44",
+   "hash": "e6464e75e4408feb",
    "status": "published"
   },
   {
@@ -25978,7 +25982,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-39.js",
-   "hash": "c037a0e1efbed75b",
+   "hash": "f00dafb1f7cfa55f",
    "status": "published"
   },
   {
@@ -27153,7 +27157,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-41.js",
-   "hash": "daf4f6510a19cb3c",
+   "hash": "3340c365c706741b",
    "status": "published"
   },
   {
@@ -27291,7 +27295,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-41.js",
-   "hash": "d2dbdf0ba0395563",
+   "hash": "603c3262e347c319",
    "status": "published"
   },
   {
@@ -27560,7 +27564,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-41.js",
-   "hash": "bff5e64ae49d8589",
+   "hash": "ba131c5922358cb5",
    "status": "published"
   },
   {
@@ -27620,7 +27624,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-41.js",
-   "hash": "42dca4647dea03f6",
+   "hash": "a546a9bfa3c95fae",
    "status": "published"
   },
   {
@@ -27641,7 +27645,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-41.js",
-   "hash": "10b05a8f276395b5",
+   "hash": "0944aa1640de7673",
    "status": "published"
   },
   {
@@ -27896,7 +27900,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-41.js",
-   "hash": "caae0a790bfecb7b",
+   "hash": "9feeaeca41597855",
    "status": "published"
   },
   {
@@ -28323,7 +28327,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-41.js",
-   "hash": "c02e364086ca2915",
+   "hash": "0ac4c5111d349c54",
    "status": "published"
   },
   {
@@ -28698,7 +28702,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-42.js",
-   "hash": "33a83485eae65da6",
+   "hash": "ab2bcffaf9abe4a1",
    "status": "published"
   },
   {
@@ -28945,7 +28949,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-42.js",
-   "hash": "2c7dd804b6bebf02",
+   "hash": "aca732eeb8c39f12",
    "status": "published"
   },
   {
@@ -28986,7 +28990,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-42.js",
-   "hash": "9225a814609976f4",
+   "hash": "28bc07828e17176f",
    "status": "published"
   },
   {
@@ -29138,7 +29142,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-42.js",
-   "hash": "dc930d2c67b6aef7",
+   "hash": "17b6d3dddcce9ba2",
    "status": "published"
   },
   {
@@ -29286,7 +29290,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-42.js",
-   "hash": "2420d7d41aa5acc0",
+   "hash": "52a9db00a2293cf7",
    "status": "published"
   },
   {
@@ -29327,7 +29331,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-42.js",
-   "hash": "bab8025e25091551",
+   "hash": "16b1ea478801920e",
    "status": "published"
   },
   {
@@ -29735,7 +29739,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-42.js",
-   "hash": "224e1a6162e2cbcc",
+   "hash": "b624d6c0ea2fb10f",
    "status": "published"
   },
   {
@@ -29793,7 +29797,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-42.js",
-   "hash": "92e1b121c6578656",
+   "hash": "3f8ea00664bf235c",
    "status": "published"
   },
   {
@@ -30535,7 +30539,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-43.js",
-   "hash": "e0ce2f6f89d53bfa",
+   "hash": "354ec3bdc06ea8e0",
    "status": "published"
   },
   {
@@ -30729,7 +30733,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-43.js",
-   "hash": "0051bee081153ce1",
+   "hash": "5432621a585cfe8b",
    "status": "published"
   },
   {
@@ -30942,7 +30946,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-43.js",
-   "hash": "16b02c954b93990f",
+   "hash": "bfa0b0ad6c1ca944",
    "status": "published"
   },
   {
@@ -31115,7 +31119,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-43.js",
-   "hash": "d28061936317368a",
+   "hash": "800455c9c5473c16",
    "status": "published"
   },
   {
@@ -31972,7 +31976,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-44.js",
-   "hash": "bd14c82e10e888c2",
+   "hash": "a2b50798d3f12bfd",
    "status": "published"
   },
   {
@@ -32047,7 +32051,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-44.js",
-   "hash": "9a3696b9d817870c",
+   "hash": "8494b5de5eb78b91",
    "status": "published"
   },
   {
@@ -32180,7 +32184,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-44.js",
-   "hash": "15018267902cd456",
+   "hash": "2c5b21b0fc7f3b27",
    "status": "published"
   },
   {
@@ -32206,6 +32210,7 @@
    "name": "Logo Wall Social Proof",
    "category": "testimonials",
    "tags": [
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -32216,7 +32221,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-44.js",
-   "hash": "1b153a2d11c8246d",
+   "hash": "d6115daac3e9e00b",
    "status": "published"
   },
   {
@@ -32494,7 +32499,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-44.js",
-   "hash": "ed8fdf2709fe9cfc",
+   "hash": "572731e509bf1780",
    "status": "published"
   },
   {
@@ -32793,7 +32798,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-44.js",
-   "hash": "3f752d6354336701",
+   "hash": "9b6c98eee69d31a2",
    "status": "published"
   },
   {
@@ -33115,7 +33120,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-45.js",
-   "hash": "9b66367e647cf8d3",
+   "hash": "026e05d46f557250",
    "status": "published"
   },
   {
@@ -33283,7 +33288,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-45.js",
-   "hash": "934b81e31b4a37cc",
+   "hash": "efe76ee399e67d5f",
    "status": "published"
   },
   {
@@ -34144,7 +34149,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-45.js",
-   "hash": "9dc7320c9686bafc",
+   "hash": "6b9813e21d51e3ec",
    "status": "published"
   },
   {
@@ -34185,7 +34190,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-45.js",
-   "hash": "084082e15001610d",
+   "hash": "c77612748e731f4a",
    "status": "published"
   },
   {
@@ -34610,6 +34615,7 @@
    "name": "Team Grid Gallery",
    "category": "team",
    "tags": [
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -34620,7 +34626,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-45.js",
-   "hash": "3c84f7194f6afdde",
+   "hash": "2ddbf2f034665b05",
    "status": "published"
   },
   {
@@ -35070,7 +35076,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-46.js",
-   "hash": "812c6576c22fce27",
+   "hash": "b0c12f796037fbb8",
    "status": "published"
   },
   {
@@ -35283,7 +35289,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-46.js",
-   "hash": "b269fb512455bcab",
+   "hash": "f2bb4b3935562b6b",
    "status": "published"
   },
   {
@@ -36550,7 +36556,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-47.js",
-   "hash": "32e18d5914499e25",
+   "hash": "a0d11a2d9a38002b",
    "status": "published"
   },
   {
@@ -36650,7 +36656,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-47.js",
-   "hash": "e5a6e4a34e0084fe",
+   "hash": "a0184bf3cb53e2c8",
    "status": "published"
   },
   {
@@ -37075,7 +37081,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-47.js",
-   "hash": "edb6aba846d2abc3",
+   "hash": "924c2f467b48104d",
    "status": "published"
   },
   {
@@ -37211,7 +37217,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-47.js",
-   "hash": "55d26115231e0cc1",
+   "hash": "cd0e8687f6100258",
    "status": "published"
   },
   {
@@ -37455,7 +37461,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-47.js",
-   "hash": "f7e3058f85c15277",
+   "hash": "fe113191fcf783c2",
    "status": "published"
   },
   {
@@ -37954,7 +37960,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-48.js",
-   "hash": "4f86ae4e1b20967f",
+   "hash": "af54987daab2af75",
    "status": "published"
   },
   {
@@ -38000,6 +38006,7 @@
    "category": "footers",
    "tags": [
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -38010,7 +38017,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-48.js",
-   "hash": "62d1062243be1f87",
+   "hash": "8f70707727dd7541",
    "status": "published"
   },
   {
@@ -38029,7 +38036,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-48.js",
-   "hash": "824c79e98ca9d02f",
+   "hash": "31aba874bd94b20f",
    "status": "published"
   },
   {
@@ -38331,7 +38338,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-48.js",
-   "hash": "5faf9f9ef1391a35",
+   "hash": "02fe23a9d3a1cac8",
    "status": "published"
   },
   {
@@ -38615,7 +38622,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-48.js",
-   "hash": "a49515cb775e4da5",
+   "hash": "1a0246ad0872badd",
    "status": "published"
   },
   {
@@ -38656,7 +38663,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-48.js",
-   "hash": "cf5cd90a63c5c3ea",
+   "hash": "9d7fd426dabd8289",
    "status": "published"
   },
   {
@@ -38958,7 +38965,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-49.js",
-   "hash": "0e68a63cacd6c177",
+   "hash": "68de0eb2a9488ef4",
    "status": "published"
   },
   {
@@ -39152,7 +39159,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-49.js",
-   "hash": "2b245dda9480d7d0",
+   "hash": "0099591b92fa1e0f",
    "status": "published"
   },
   {
@@ -39213,7 +39220,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-49.js",
-   "hash": "99f11561fbcf85ce",
+   "hash": "04f5920a2ece7645",
    "status": "published"
   },
   {
@@ -39559,6 +39566,7 @@
    "name": "Triple Feature Showcase",
    "category": "features",
    "tags": [
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -39569,7 +39577,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-49.js",
-   "hash": "aa9729e494ff3225",
+   "hash": "94704eee6ce48242",
    "status": "published"
   },
   {
@@ -39778,7 +39786,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-49.js",
-   "hash": "4360c3eb7b30de78",
+   "hash": "ca5d3ff18068d6ac",
    "status": "published"
   },
   {
@@ -40320,6 +40328,7 @@
    "name": "Three Column Equal Grid",
    "category": "layouts",
    "tags": [
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -40330,7 +40339,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-50.js",
-   "hash": "8b742c4ed8b5432f",
+   "hash": "f5552eae49b68669",
    "status": "published"
   },
   {
@@ -40533,7 +40542,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-50.js",
-   "hash": "b3252fcaf6757af7",
+   "hash": "510a99deb075b8a0",
    "status": "published"
   },
   {
@@ -40818,7 +40827,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-50.js",
-   "hash": "a2e2e56d320209bb",
+   "hash": "b3127997b12fbd04",
    "status": "published"
   },
   {
@@ -40994,7 +41003,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-50.js",
-   "hash": "0040448e1e546a41",
+   "hash": "adae70df8fce6904",
    "status": "published"
   },
   {
@@ -41561,7 +41570,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-51.js",
-   "hash": "6d19fbac397a2289",
+   "hash": "8956a9685f7b0940",
    "status": "published"
   },
   {
@@ -41823,7 +41832,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-51.js",
-   "hash": "4a3d3b9e1fa606e2",
+   "hash": "1cc5d9f87b8bec6e",
    "status": "published"
   },
   {
@@ -41842,7 +41851,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-51.js",
-   "hash": "ec40f450c2e8ab61",
+   "hash": "d4e1e2497ebce543",
    "status": "published"
   },
   {
@@ -42483,7 +42492,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-52.js",
-   "hash": "a8ba4f27a855c6ae",
+   "hash": "ba352506fe3976a0",
    "status": "published"
   },
   {
@@ -42614,7 +42623,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-52.js",
-   "hash": "8deaabdb110ff9a1",
+   "hash": "825f4664df0d782a",
    "status": "published"
   },
   {
@@ -42990,7 +42999,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-52.js",
-   "hash": "11201efa8e3b3cdc",
+   "hash": "5058e222a2677d1e",
    "status": "published"
   },
   {
@@ -43761,7 +43770,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-53.js",
-   "hash": "15c26b61577a1315",
+   "hash": "60a6388ff63dff57",
    "status": "published"
   },
   {
@@ -43857,7 +43866,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-53.js",
-   "hash": "b6e3c849cd078383",
+   "hash": "a60662d078e0543d",
    "status": "published"
   },
   {
@@ -44136,7 +44145,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-53.js",
-   "hash": "5d6dbf87d24280a4",
+   "hash": "849d9779b1a42572",
    "status": "published"
   },
   {
@@ -47661,6 +47670,7 @@
    "href": "#component/slide-in-from-sides",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "full-width"
@@ -47682,7 +47692,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "3043e2a5eb406ca2"
+   "hash": "13f3680aa8a3789c"
   },
   {
    "key": "component:staggered-list-reveal",
@@ -53105,6 +53115,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -53123,7 +53134,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "e54efe82a492aeec"
+   "hash": "b5248d5e8984aedd"
   },
   {
    "key": "component:feature-tabs-with-preview",
@@ -55366,6 +55377,7 @@
    "source": "recipes-7.js",
    "href": "#component/process-arrow-steps",
    "tags": [
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -55383,7 +55395,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "6a6d3fed76cec350"
+   "hash": "dd9a4ac5d78a1e96"
   },
   {
    "key": "component:chevron-breadcrumbs",
@@ -72338,6 +72350,7 @@
    "source": "recipes-21.js",
    "href": "#component/cart-line-item-with-saved-for-later",
    "tags": [
+    "responsive-tuned",
     "interactive",
     "image",
     "cart",
@@ -72359,7 +72372,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a355ac92ed669cc2"
+   "hash": "a6a4e7439d7d634d"
   },
   {
    "key": "component:passwordless-email-code-login",
@@ -95884,6 +95897,7 @@
    "source": "recipes-44.js",
    "href": "#component/logo-wall-social-proof",
    "tags": [
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -95902,7 +95916,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "71220b0c6fad69e2"
+   "hash": "529afe640cf4121c"
   },
   {
    "key": "component:carousel-testimonial-slider",
@@ -99726,6 +99740,7 @@
    "source": "recipes-45.js",
    "href": "#component/team-grid-gallery",
    "tags": [
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -99744,7 +99759,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "6289f5ffdd9b8f75"
+   "hash": "79b579485786e3f4"
   },
   {
    "key": "component:contact-card-with-actions",
@@ -105133,6 +105148,7 @@
    "href": "#component/sitemap-footer-layout",
    "tags": [
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -105151,7 +105167,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f99bed1ec6bbe837"
+   "hash": "82400829a3c77efe"
   },
   {
    "key": "component:faded-edge-divider",
@@ -107632,6 +107648,7 @@
    "source": "recipes-49.js",
    "href": "#component/triple-feature-showcase",
    "tags": [
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -107650,7 +107667,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "0ac5b91eced876ac"
+   "hash": "ca22c34ffa83fb85"
   },
   {
    "key": "component:bracket-frame-accent",
@@ -108850,6 +108867,7 @@
    "source": "recipes-50.js",
    "href": "#component/three-column-equal-grid",
    "tags": [
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -108868,7 +108886,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b7906defeff0a1eb"
+   "hash": "78a60f8096f9e323"
   },
   {
    "key": "component:vertical-tab-sidebar",
