@@ -55,7 +55,15 @@ const HARNESS = {
   'variable-weight-wave-text': '@import counted as a dropped rule; engine fixed in 714880a',
 };
 const COMMIT = { 'B-export': '4bbf1e5', 'B-preview': 'c13f7b1', 'C-blank': '0e1f100', 'D-contrast': '6e47e09', 'D-names': '6e47e09', 'D-motion': '6e47e09', 'harness-css-valid': '714880a' };
-const COMMIT_OVERRIDE = { 'device-frame-video': '4bbf1e5+c13f7b1', 'single-offer-price-card': '4bbf1e5+c13f7b1', 'searchable-dropdown': 'c13f7b1' };
+// --commit-fingerprints FILE: { "<commit>": { "<id>": sha256 }, ... } in commit order (first = base).
+// When given, a repair is attributed to every commit that changed that component's fingerprint
+// (measured), instead of the workstream default above.
+const MEASURED = {};
+if (arg('--commit-fingerprints')) {
+  const fp = JSON.parse(fs.readFileSync(path.resolve(ROOT, arg('--commit-fingerprints')), 'utf8')), cs = Object.keys(fp);
+  for (let k = 1; k < cs.length; k++) for (const id of Object.keys(fp[cs[k]])) if (fp[cs[k]][id] !== fp[cs[k - 1]][id]) MEASURED[id] = (MEASURED[id] ? MEASURED[id] + '+' : '') + cs[k];
+}
+const COMMIT_OVERRIDE = Object.assign({ 'device-frame-video': '4bbf1e5+c13f7b1', 'single-offer-price-card': '4bbf1e5+c13f7b1', 'searchable-dropdown': 'c13f7b1', 'dual-panel-hero': 'c13f7b1+ff37b59' }, MEASURED);
 
 const rows = [];
 for (const [id, o] of B) {
