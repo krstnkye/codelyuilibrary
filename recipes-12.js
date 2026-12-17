@@ -43,10 +43,10 @@ R({c:'ecommerce', n:'Product Image Gallery', d:'Main product image with clickabl
 h:`<div class="clc-gal" data-gal>
   <div class="main"><img src="{{IMG}}" alt="Sneaker, side view"></div>
   <div class="thumbs" role="group" aria-label="Product images">
-    <button type="button" aria-pressed="true" data-alt="Sneaker, side view"><img src="{{IMG}}" alt=""></button>
-    <button type="button" aria-pressed="false" data-alt="Sneaker, top view"><img src="{{IMG}}" alt=""></button>
-    <button type="button" aria-pressed="false" data-alt="Sneaker sole"><img src="{{IMG}}" alt=""></button>
-    <button type="button" aria-pressed="false" data-alt="Sneaker on foot"><img src="{{IMG}}" alt=""></button>
+    <button type="button" aria-pressed="true" data-alt="Sneaker, side view" aria-label="Sneaker, side view"><img src="{{IMG}}" alt=""></button>
+    <button type="button" aria-pressed="false" data-alt="Sneaker, top view" aria-label="Sneaker, top view"><img src="{{IMG}}" alt=""></button>
+    <button type="button" aria-pressed="false" data-alt="Sneaker sole" aria-label="Sneaker sole"><img src="{{IMG}}" alt=""></button>
+    <button type="button" aria-pressed="false" data-alt="Sneaker on foot" aria-label="Sneaker on foot"><img src="{{IMG}}" alt=""></button>
   </div>
 </div>`,
 css:`.clc-gal{box-sizing:border-box;width:min(420px,100%);font-family:Inter,system-ui,sans-serif}

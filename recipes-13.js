@@ -545,7 +545,7 @@ h:`<div class="cld-tri" data-tri>
   <div class="prev"><b>Preview</b><p>Using <span>system</span> theme (<em>dark</em> right now).</p></div>
 </div>`,
 css:`.cld-tri{box-sizing:border-box;--bg:#151719;--card:#22272B;--fg:#F5F5F0;--mut:#92999F;width:min(400px,100%);padding:20px;border-radius:20px;background:var(--bg);color:var(--fg);font:14px Inter,system-ui,sans-serif;transition:background .3s,color .3s}
-.cld-tri.light{--bg:#F5F5F0;--card:#FFFFFF;--fg:#151719;--mut:#5A6168}
+.cld-tri.light{--bg:#F5F5F0;--card:#FFFFFF;--fg:#151719;--mut:#5A6168}.cld-tri.light em{color:#7E55F8}
 .cld-tri fieldset{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:4px;border:1px solid color-mix(in srgb,var(--fg) 15%,transparent);border-radius:999px;background:var(--card)}
 .cld-tri .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:999px;background:#B9F36B;transform:translateX(calc(var(--i,1)*100%));transition:transform .3s cubic-bezier(.3,1.3,.6,1)}
 .cld-tri label{position:relative;z-index:1;cursor:pointer}

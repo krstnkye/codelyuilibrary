@@ -12,7 +12,7 @@ css:`.cl-chat-bubbles{display:flex;flex-direction:column;gap:8px;padding:16px;fo
 .cl-chat-bubbles .bubble{padding:10px 14px;border-radius:14px}
 .cl-chat-bubbles .received .bubble{background:#1e2024;color:#ccc;border-bottom-left-radius:4px}
 .cl-chat-bubbles .sent .bubble{background:#B9F36B;color:#151719;border-bottom-right-radius:4px}
-.cl-chat-bubbles time{font-size:11px;color:#666;margin-top:2px;padding:0 4px}
+.cl-chat-bubbles time{font-size:11px;color:#8E8E8E;margin-top:2px;padding:0 4px}
 .cl-chat-bubbles .sent time{text-align:right}`});
 
 R({c:'media',n:'Image Gallery Grid',d:'Responsive image gallery in a grid with hover overlay.',l:'Medium',s:'.cl-gallery',
@@ -80,9 +80,9 @@ css:`.cl-changelog{max-width:520px;font:400 14px/1.6 Inter,sans-serif}
 .cl-changelog .badge{padding:2px 8px;border-radius:4px;font:600 11px Inter,sans-serif;text-transform:uppercase}
 .cl-changelog .feat{background:rgba(185,243,107,.15);color:#B9F36B}
 .cl-changelog .fix{background:rgba(239,68,68,.15);color:#ef4444}
-.cl-changelog time{color:#666;font-size:12px}
+.cl-changelog time{color:#8E8E8E;font-size:12px}
 .cl-changelog h4{margin:0 0 6px;color:#F5F5F0;font:700 15px "Space Grotesk",sans-serif}
-.cl-changelog ul{margin:0;padding-left:18px;color:#888;font-size:13px}
+.cl-changelog ul{margin:0;padding-left:18px;color:#9A9A9A;font-size:13px}
 .cl-changelog li{margin:2px 0}`});
 
 R({c:'badges',n:'Tag Cloud',d:'Weighted tag cloud with varying sizes.',l:'Easy',s:'.cl-tag-cloud',

@@ -85,7 +85,7 @@ css:`.cl-toast-stack{display:flex;flex-direction:column;gap:8px;align-items:flex
 R({c:'toggles',n:'Switch with Label',d:'Toggle switch with on/off label text.',l:'Easy',s:'.cl-switch-label',
 h:`<div class="cl-switch-label"><span class="off">Off</span><label class="cl-sw"><input type="checkbox"><span class="track"><span class="thumb"></span></span></label><span class="on">On</span></div>`,
 css:`.cl-switch-label{display:inline-flex;align-items:center;gap:8px;font:500 13px Inter,sans-serif}
-.cl-switch-label .off{color:#888}.cl-switch-label .on{color:#666}
+.cl-switch-label .off{color:#9A9A9A}.cl-switch-label .on{color:#8E8E8E}
 .cl-sw{display:inline-block;cursor:pointer}.cl-sw input{display:none}
 .cl-sw .track{display:block;width:40px;height:22px;background:#333;border-radius:11px;position:relative;transition:background .2s}
 .cl-sw .thumb{position:absolute;top:2px;left:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:left .2s}

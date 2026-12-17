@@ -56,7 +56,7 @@ css:`.cl-date-wrap{font:400 14px/1.5 Inter,sans-serif}
 R({c:'avatars',n:'User Profile Card',d:'Compact user profile card with avatar, name, role, and stats.',l:'Easy',s:'.cl-profile',
 h:`<div class="cl-profile"><div class="av">JD</div><h3>Jane Doe</h3><p class="role">Senior Designer</p><div class="stats"><div><strong>124</strong><small>Projects</small></div><div><strong>8.5k</strong><small>Followers</small></div><div><strong>52</strong><small>Awards</small></div></div><button type="button">Follow</button></div>`,
 css:`.cl-profile{max-width:260px;padding:24px;background:#1e2024;border-radius:16px;text-align:center;font:400 14px/1.5 Inter,sans-serif}
-.cl-profile .av{width:64px;height:64px;border-radius:50%;background:#A78BFA;color:#fff;display:grid;place-items:center;font:700 22px "Space Grotesk",sans-serif;margin:0 auto 12px}
+.cl-profile .av{width:64px;height:64px;border-radius:50%;background:#A78BFA;color:#151719;display:grid;place-items:center;font:700 22px "Space Grotesk",sans-serif;margin:0 auto 12px}
 .cl-profile h3{margin:0;color:#F5F5F0;font-size:18px}.cl-profile .role{color:#888;margin:4px 0 16px;font-size:13px}
 .cl-profile .stats{display:flex;justify-content:center;gap:20px;padding:12px 0;border-top:1px solid #333;border-bottom:1px solid #333;margin-bottom:16px}
 .cl-profile .stats strong{display:block;color:#F5F5F0;font-size:16px}.cl-profile .stats small{color:#888;font-size:11px}

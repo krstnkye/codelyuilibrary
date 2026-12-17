@@ -164,7 +164,7 @@ css:`.cl-waves{height:220px;background:#151719;display:flex;align-items:flex-end
 .cl-waves .w1{fill:rgba(167,139,250,.5);animation:cl-wv 9s linear infinite}
 .cl-waves .w2{fill:#B9F36B;animation:cl-wv 6s linear infinite reverse}
 @keyframes cl-wv{to{transform:translateX(-600px)}}
-@media (prefers-reduced-motion:reduce){.cl-waves path{animation:none}}`});
+@media (prefers-reduced-motion:reduce){.cl-waves path,.cl-waves .w1,.cl-waves .w2{animation:none}}`});
 
 R({c:'decor',n:'Starfield Twinkle',d:'Twinkling star background generated with JS. Lightweight and decorative.',l:'Easy',s:'.cl-stars',p:'full',
 h:`<div class="cl-stars" aria-hidden="true"></div>`,

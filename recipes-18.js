@@ -193,7 +193,7 @@ h:`<section class="cli-sfill">
   <p data-sfill>We build tools for people who ship. Every component is accessible, themeable and ready to paste into the builder you already use. No lock-in, no bloat, just good defaults.</p>
 </section>`,
 css:`.cli-sfill{padding:30vh 24px;background:#151719}
-.cli-sfill p{max-width:820px;margin:0 auto;font:600 clamp(26px,4vw,44px)/1.3 "Space Grotesk",Inter,sans-serif;color:#343A3F}
+.cli-sfill p{max-width:820px;margin:0 auto;font:600 clamp(26px,4vw,44px)/1.3 "Space Grotesk",Inter,sans-serif;color:#5C6770}
 .cli-sfill .w{transition:color .3s}.cli-sfill .w.on{color:#F5F5F0}.cli-sfill .w.on.hi{color:#B9F36B}`,
 js:`(function(){
   var p=document.querySelector('[data-sfill]');if(!p)return;

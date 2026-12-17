@@ -130,8 +130,8 @@ css:`.cl-badge-ver{display:inline-block;padding:4px 10px;background:#1e2024;bord
 R({c:'timeline',n:'Horizontal Timeline',d:'Horizontal timeline with connected nodes and labels below.',l:'Medium',s:'.cl-timeline-h',
 h:`<div class="cl-timeline-h"><div class="node done"><span>Jan</span>Planning</div><div class="node done"><span>Mar</span>Design</div><div class="node active"><span>Jun</span>Development</div><div class="node"><span>Sep</span>Testing</div><div class="node"><span>Dec</span>Launch</div></div>`,
 css:`.cl-timeline-h{display:flex;align-items:flex-start;gap:0;font:400 12px/1.5 Inter,sans-serif;overflow-x:auto;padding:16px 0}
-.cl-timeline-h .node{flex:1;text-align:center;position:relative;min-width:80px;color:#666;padding-top:28px}
-.cl-timeline-h .node span{display:block;font-weight:700;color:#888;margin-bottom:4px}
+.cl-timeline-h .node{flex:1;text-align:center;position:relative;min-width:80px;color:#8E8E8E;padding-top:28px}
+.cl-timeline-h .node span{display:block;font-weight:700;color:#9A9A9A;margin-bottom:4px}
 .cl-timeline-h .node::before{content:"";position:absolute;top:8px;left:0;right:0;height:2px;background:#333}
 .cl-timeline-h .node::after{content:"";position:absolute;top:2px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#333;border:2px solid #151719;z-index:1}
 .cl-timeline-h .done::before{background:#B9F36B}.cl-timeline-h .done::after{background:#B9F36B}

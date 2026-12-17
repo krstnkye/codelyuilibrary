@@ -351,8 +351,8 @@ css:`.cl-flipcd{display:flex;align-items:center;gap:8px}
 .cl-flipcd-unit{display:flex;flex-direction:column;align-items:center;gap:6px}
 .cl-flipcd-num{padding:14px 18px;font:700 32px/1 var(--font-mono,JetBrains Mono,monospace);color:#F5F5F0;background:#151719;border:1px solid rgba(245,245,240,.08);border-radius:10px;min-width:64px;text-align:center;position:relative;overflow:hidden}
 .cl-flipcd-num::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(245,245,240,.06)}
-.cl-flipcd-unit span{font:600 11px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.35);text-transform:uppercase;letter-spacing:.04em}
-.cl-flipcd-sep{font:700 28px/1 var(--font-mono,JetBrains Mono,monospace);color:rgba(245,245,240,.2);padding-bottom:20px}`});
+.cl-flipcd-unit span{font:600 11px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.6);text-transform:uppercase;letter-spacing:.04em}
+.cl-flipcd-sep{font:700 28px/1 var(--font-mono,JetBrains Mono,monospace);color:rgba(245,245,240,.4);padding-bottom:20px}`});
 
 /* ============ STATS ============ */
 R({c:'stats',n:'Comparison Stat Bar',d:'A horizontal bar comparing two values with labeled ends.',l:'Easy',s:'.cl-cmpbar',

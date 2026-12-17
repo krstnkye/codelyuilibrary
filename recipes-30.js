@@ -75,7 +75,7 @@ R({c:'scroll',n:'Infinite Scroll Trigger',d:'Bottom of list scroll trigger with 
 h:`<div class="cl-scroll-trigger"><div class="item">Item 1</div><div class="item">Item 2</div><div class="item">Item 3</div><div class="loading"><span class="spin"></span> Loading more…</div></div>`,
 css:`.cl-scroll-trigger{max-height:200px;overflow-y:auto;font:400 14px/1.5 Inter,sans-serif}
 .cl-scroll-trigger .item{padding:12px 16px;border-bottom:1px solid #1e2024;color:#ccc}
-.cl-scroll-trigger .loading{padding:16px;text-align:center;color:#666;display:flex;align-items:center;justify-content:center;gap:8px}
+.cl-scroll-trigger .loading{padding:16px;text-align:center;color:#8E8E8E;display:flex;align-items:center;justify-content:center;gap:8px}
 .cl-scroll-trigger .spin{width:16px;height:16px;border:2px solid #333;border-top-color:#B9F36B;border-radius:50%;display:inline-block;animation:cl-sp .6s linear infinite}
 @keyframes cl-sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.cl-scroll-trigger,.cl-scroll-trigger *,.cl-scroll-trigger::before,.cl-scroll-trigger::after,.cl-scroll-trigger *::before,.cl-scroll-trigger *::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}`});

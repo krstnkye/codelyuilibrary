@@ -524,7 +524,7 @@ h:`<div class="cle-lc" data-lc>
 </div>`,
 css:`.cle-lc{position:relative;min-height:520px;background:#151719;font:14px Inter,system-ui,sans-serif;color:#F5F5F0}
 .cle-lc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.cle-lc .fab{position:absolute;right:20px;bottom:20px;width:58px;height:58px;border:0;border-radius:50%;background:#B9F36B;font-size:24px;cursor:pointer;box-shadow:0 10px 30px rgba(185,243,107,.3);transition:transform .2s}
+.cle-lc .fab{position:absolute;right:20px;bottom:20px;width:58px;height:58px;border:0;border-radius:50%;background:#B9F36B;color:#151719;font-size:24px;cursor:pointer;box-shadow:0 10px 30px rgba(185,243,107,.3);transition:transform .2s}
 .cle-lc .fab:hover{transform:scale(1.06)}
 .cle-lc .badge{position:absolute;top:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:#FF7777;color:#151719;font:700 11px/20px Inter,sans-serif}
 .cle-lc .panel{position:absolute;right:20px;bottom:92px;display:flex;flex-direction:column;width:min(340px,calc(100% - 40px));height:400px;border-radius:20px;background:#22272B;border:1px solid #343A3F;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);transform-origin:bottom right;animation:cle-lc .25s cubic-bezier(.2,.7,.2,1)}
@@ -824,7 +824,7 @@ css:`.cle-mcal{max-width:960px;margin:0 auto;padding:28px 20px;font:13px Inter,s
 .cle-mcal .dow span{padding:6px;color:#92999F;font-weight:600;font-size:12px}
 .cle-mcal .grid{border-top:1px solid #343A3F;border-left:1px solid #343A3F;border-radius:12px;overflow:hidden}
 .cle-mcal .cell{min-height:96px;padding:6px;border-right:1px solid #343A3F;border-bottom:1px solid #343A3F;background:#1B1E21;display:flex;flex-direction:column;gap:3px}
-.cle-mcal .cell.dim{background:#151719;color:#4A5257}
+.cle-mcal .cell.dim{background:#151719;color:#77838B}
 .cle-mcal .num{font-weight:600;font-size:12px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
 .cle-mcal .cell.today .num{background:#B9F36B;color:#151719}
 .cle-mcal .ev{display:block;width:100%;padding:3px 6px;border:0;border-radius:6px;background:var(--c);color:#151719;font:600 11px Inter,sans-serif;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}

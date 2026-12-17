@@ -127,10 +127,10 @@ css:`.cl-team-list{max-width:400px;font:400 14px/1.5 Inter,sans-serif}
 R({c:'blog',n:'Blog List Row',d:'Compact horizontal blog post row for list views.',l:'Easy',s:'.cl-blog-row',
 h:`<article class="cl-blog-row"><time>Dec 9</time><div><h4><a href="#">Understanding CSS Container Queries</a></h4><p>A deep dive into the new container query specification.</p></div><span class="cat">CSS</span></article>`,
 css:`.cl-blog-row{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #222;font:400 14px/1.5 Inter,sans-serif}
-.cl-blog-row time{color:#666;font:500 13px Inter,sans-serif;white-space:nowrap;min-width:48px}
+.cl-blog-row time{color:#8E8E8E;font:500 13px Inter,sans-serif;white-space:nowrap;min-width:48px}
 .cl-blog-row h4{margin:0;font-size:14px}.cl-blog-row h4 a{color:#F5F5F0;text-decoration:none;transition:color .2s}.cl-blog-row h4 a:hover{color:#B9F36B}
-.cl-blog-row p{color:#888;margin:2px 0 0;font-size:13px}
-.cl-blog-row .cat{margin-left:auto;padding:3px 10px;background:#1e2024;color:#888;border-radius:4px;font:600 11px Inter,sans-serif;text-transform:uppercase;white-space:nowrap}
+.cl-blog-row p{color:#9A9A9A;margin:2px 0 0;font-size:13px}
+.cl-blog-row .cat{margin-left:auto;padding:3px 10px;background:#1e2024;color:#9A9A9A;border-radius:4px;font:600 11px Inter,sans-serif;text-transform:uppercase;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.cl-blog-row,.cl-blog-row *,.cl-blog-row::before,.cl-blog-row::after,.cl-blog-row *::before,.cl-blog-row *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'blog',n:'Featured Blog Hero',d:'Large featured blog post card with overlay text on a full-width image.',l:'Medium',s:'.cl-blog-hero',
@@ -188,8 +188,8 @@ R({c:'footers',n:'Minimal Footer',d:'Simple centered footer with links and copyr
 h:`<footer class="cl-footer-min"><div class="links"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Support</a></div><p>© 2026 Codely. All rights reserved.</p></footer>`,
 css:`.cl-footer-min{padding:24px;text-align:center;border-top:1px solid #222;font:400 13px/1.5 Inter,sans-serif}
 .cl-footer-min .links{display:flex;justify-content:center;gap:20px;margin-bottom:12px}
-.cl-footer-min a{color:#888;text-decoration:none;transition:color .2s}.cl-footer-min a:hover{color:#F5F5F0}
-.cl-footer-min p{color:#666;margin:0}
+.cl-footer-min a{color:#9A9A9A;text-decoration:none;transition:color .2s}.cl-footer-min a:hover{color:#F5F5F0}
+.cl-footer-min p{color:#8E8E8E;margin:0}
 @media (prefers-reduced-motion:reduce){.cl-footer-min,.cl-footer-min *,.cl-footer-min::before,.cl-footer-min::after,.cl-footer-min *::before,.cl-footer-min *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ SOCIAL PROOF ============ */
@@ -207,7 +207,7 @@ css:`.cl-divider-grad{width:100%;box-sizing:border-box}\n.cl-divider-grad{border
 
 R({c:'dividers',n:'Text Divider',d:'Divider with centered text label like "OR" between lines.',l:'Easy',s:'.cl-divider-text',
 h:`<div class="cl-divider-text"><span>OR</span></div>`,
-css:`.cl-divider-text{display:flex;align-items:center;gap:16px;color:#666;font:600 12px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:1px}
+css:`.cl-divider-text{display:flex;align-items:center;gap:16px;color:#8E8E8E;font:600 12px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:1px}
 .cl-divider-text::before,.cl-divider-text::after{content:"";flex:1;height:1px;background:#222}`});
 
 R({c:'avatars',n:'Status Avatar',d:'Avatar with online/offline status dot indicator.',l:'Easy',s:'.cl-avatar-status',

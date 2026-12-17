@@ -85,7 +85,7 @@ h:`<div class="cl-pagination-cursor"><button type="button">← Previous</button>
 css:`.cl-pagination-cursor{display:flex;align-items:center;justify-content:space-between;padding:12px 0;font:500 13px/1 Inter,sans-serif}
 .cl-pagination-cursor button{padding:8px 16px;background:#1e2024;border:1px solid #333;border-radius:8px;color:#ccc;cursor:pointer;transition:border-color .2s}
 .cl-pagination-cursor button:hover{border-color:#B9F36B;color:#F5F5F0}
-.cl-pagination-cursor span{color:#666}
+.cl-pagination-cursor span{color:#8E8E8E}
 @media (prefers-reduced-motion:reduce){.cl-pagination-cursor,.cl-pagination-cursor *,.cl-pagination-cursor::before,.cl-pagination-cursor::after,.cl-pagination-cursor *::before,.cl-pagination-cursor *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 /* ============ TABS (expanded) ============ */
@@ -135,7 +135,7 @@ h:`<div class="cl-empty-search"><div class="icon">🔍</div><h3>No results found
 css:`.cl-empty-search{text-align:center;padding:48px 24px;font:400 14px/1.5 Inter,sans-serif}
 .cl-empty-search .icon{font-size:40px;margin-bottom:12px;opacity:.4}
 .cl-empty-search h3{color:#ccc;font:600 16px "Space Grotesk",sans-serif;margin:0 0 6px}
-.cl-empty-search p{color:#666;margin:0;max-width:300px;margin-inline:auto}`});
+.cl-empty-search p{color:#8E8E8E;margin:0;max-width:300px;margin-inline:auto}`});
 
 /* ============ CARDS (expanded) ============ */
 R({c:'cards',n:'Feature Card',d:'Card with icon, title, description, and hover elevation effect.',l:'Easy',s:'.cl-card-feat',

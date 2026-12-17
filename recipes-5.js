@@ -192,7 +192,7 @@ css:`.cl-aur{position:relative;min-height:420px;display:grid;place-items:center;
 .cl-aur-in{position:relative;color:#fff;padding:20px}
 .cl-aur-in h1{font-size:clamp(36px,7vw,72px);margin:0 0 10px}
 .cl-aur-in p{opacity:.8;margin:0}
-@media (prefers-reduced-motion:reduce){.cl-aur-bg i{animation:none}}`});
+@media (prefers-reduced-motion:reduce){.cl-aur-bg i,.cl-aur-bg i:nth-child(n){animation:none}}`});
 
 R({c:'heroes',n:'Hero with Email Capture',d:'Lead-gen hero with an inline email field and button, ideal for opt-in pages.',l:'Easy',s:'.cl-ehero',p:'full',
 h:`<section class="cl-ehero"><h1>Get the free 5-day course</h1><p>One short lesson in your inbox every morning.</p>

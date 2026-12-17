@@ -197,7 +197,7 @@ html[data-motion=reduce] .cl-skel-line::after{animation:none}`});
 R({c:'loading',n:'Progress Steps Bar',d:'A stepped progress bar showing completed, current, and upcoming steps.',l:'Easy',s:'.cl-psteps',
 h:'<div class="cl-psteps"><div class="cl-psteps-step cl-psteps-done"><span>1</span>Details</div><div class="cl-psteps-step cl-psteps-cur"><span>2</span>Review</div><div class="cl-psteps-step"><span>3</span>Confirm</div></div>',
 css:`.cl-psteps{display:flex;gap:4px;max-width:480px}
-.cl-psteps-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;font:12px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.35)}
+.cl-psteps-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;font:12px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.6)}
 .cl-psteps-step span{width:28px;height:28px;display:flex;align-items:center;justify-content:center;font:600 13px/1 var(--font-ui,Inter,sans-serif);border-radius:50%;border:2px solid rgba(245,245,240,.1);color:rgba(245,245,240,.35)}
 .cl-psteps-done span{background:#B9F36B;border-color:#B9F36B;color:#151719}
 .cl-psteps-done{color:#B9F36B}
@@ -230,7 +230,7 @@ h:'<div class="cl-prodrate"><span class="cl-prodrate-stars">&#9733;&#9733;&#9733
 css:`.cl-prodrate{display:flex;align-items:center;gap:6px}
 .cl-prodrate-stars{font-size:16px;color:#f59e0b;letter-spacing:2px}
 .cl-prodrate-score{font:700 14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
-.cl-prodrate-count{font:13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.35)}`});
+.cl-prodrate-count{font:13px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.6)}`});
 
 /* ============ TESTIMONIALS ============ */
 R({c:'testimonials',n:'Five-Star Review Testimonial',d:'A testimonial card with star rating above the quote text.',l:'Easy',s:'.cl-startesti',

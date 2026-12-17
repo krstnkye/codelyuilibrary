@@ -80,7 +80,7 @@ css:`.cl-cart-item{display:flex;align-items:center;gap:14px;padding:14px 0;borde
 .cl-cart-item .qty{display:flex;align-items:center;gap:0;border:1px solid #333;border-radius:6px;overflow:hidden}
 .cl-cart-item .qty button{width:28px;height:28px;background:#1e2024;border:0;color:#ccc;font-size:14px;cursor:pointer}
 .cl-cart-item .qty span{padding:0 10px;color:#F5F5F0;font:600 13px Inter,sans-serif}
-.cl-cart-item .rm{background:0;border:0;color:#666;font-size:16px;cursor:pointer;padding:4px}`});
+.cl-cart-item .rm{background:0;border:0;color:#8E8E8E;font-size:16px;cursor:pointer;padding:4px}`});
 
 R({c:'ecommerce',n:'Order Summary',d:'Checkout order summary with line items and total.',l:'Medium',s:'.cl-order-summary',
 h:`<div class="cl-order-summary"><h3>Order Summary</h3><div class="line"><span>Pro License</span><span>$49.00</span></div><div class="line"><span>Theme Pack</span><span>$19.00</span></div><div class="line sub"><span>Subtotal</span><span>$68.00</span></div><div class="line sub"><span>Tax</span><span>$6.80</span></div><div class="line total"><span>Total</span><strong>$74.80</strong></div><button type="button">Place Order</button></div>`,
@@ -115,11 +115,11 @@ css:`.cl-theme-switch{display:flex;gap:6px;padding:4px;background:#151719;border
 R({c:'forms',n:'Danger Zone',d:'Settings danger zone with destructive action buttons.',l:'Easy',s:'.cl-danger-zone',
 h:`<div class="cl-danger-zone"><h4>Danger Zone</h4><div class="item"><div><strong>Delete Account</strong><span>Permanently delete your account and all data.</span></div><button type="button">Delete Account</button></div><div class="item"><div><strong>Transfer Ownership</strong><span>Transfer this project to another user.</span></div><button type="button">Transfer</button></div></div>`,
 css:`.cl-danger-zone{padding:20px;border:1px solid rgba(239,68,68,.2);border-radius:14px;font:400 14px/1.5 Inter,sans-serif}
-.cl-danger-zone h4{margin:0 0 14px;color:#ef4444;font:700 14px Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.cl-danger-zone h4{margin:0 0 14px;color:#F15E5E;font:700 14px Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px}
 .cl-danger-zone .item{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid rgba(239,68,68,.1)}
 .cl-danger-zone strong{display:block;color:#ccc;font-size:14px}
-.cl-danger-zone span{color:#666;font-size:12px}
-.cl-danger-zone button{padding:8px 16px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:8px;color:#ef4444;font:600 12px Inter,sans-serif;cursor:pointer;flex-shrink:0}`});
+.cl-danger-zone span{color:#8E8E8E;font-size:12px}
+.cl-danger-zone button{padding:8px 16px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:8px;color:#F26565;font:600 12px Inter,sans-serif;cursor:pointer;flex-shrink:0}`});
 
 /* ============ PATTERNS ============ */
 R({c:'backgrounds',n:'Sticky Header',d:'Header that sticks to top on scroll with blur background.',l:'Medium',s:'.cl-sticky-head',

@@ -17,9 +17,9 @@ h:`<div class="cl-onboard-welcome"><div class="illust">🚀</div><h2>Welcome to 
 css:`.cl-onboard-welcome{text-align:center;padding:48px 24px;max-width:400px;margin:auto;font:400 14px/1.5 Inter,sans-serif}
 .cl-onboard-welcome .illust{font-size:56px;margin-bottom:16px}
 .cl-onboard-welcome h2{margin:0 0 8px;color:#F5F5F0;font:700 24px "Space Grotesk",sans-serif}
-.cl-onboard-welcome p{color:#888;margin:0 0 24px}
+.cl-onboard-welcome p{color:#9A9A9A;margin:0 0 24px}
 .cl-onboard-welcome button{padding:12px 32px;background:#B9F36B;color:#151719;border:0;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer}
-.cl-onboard-welcome .skip{display:block;margin-top:12px;color:#666;font-size:13px;cursor:pointer}`});
+.cl-onboard-welcome .skip{display:block;margin-top:12px;color:#8E8E8E;font-size:13px;cursor:pointer}`});
 
 R({c:'errors',n:'500 Error Page',d:'Server error page with retry button.',l:'Easy',s:'.cl-error-500',
 h:`<div class="cl-error-500"><div class="icon">⚠</div><h2>Something went wrong</h2><p>We're experiencing a temporary issue. Please try again in a moment.</p><button type="button">Try Again</button></div>`,
@@ -61,10 +61,10 @@ h:`<div class="cl-blog-list"><article class="item"><div class="thumb">📸</div>
 css:`.cl-blog-list{font:400 14px/1.5 Inter,sans-serif;max-width:600px}
 .cl-blog-list .item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #222}
 .cl-blog-list .thumb{width:80px;height:80px;background:#1e2024;border-radius:10px;display:grid;place-items:center;font-size:28px;flex-shrink:0}
-.cl-blog-list .meta{display:flex;gap:12px;margin-bottom:4px;color:#666;font-size:12px}
+.cl-blog-list .meta{display:flex;gap:12px;margin-bottom:4px;color:#8E8E8E;font-size:12px}
 .cl-blog-list .meta span{color:#B9F36B;font-weight:600}
 .cl-blog-list h3{margin:0 0 2px;color:#F5F5F0;font:700 15px "Space Grotesk",sans-serif}
-.cl-blog-list p{color:#888;margin:0;font-size:13px}`});
+.cl-blog-list p{color:#9A9A9A;margin:0;font-size:13px}`});
 
 /* ============ CTA SECTIONS ============ */
 R({c:'rows',n:'CTA Banner',d:'Full-width call-to-action banner with gradient background.',l:'Easy',s:'.cl-cta-banner',
