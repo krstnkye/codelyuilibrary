@@ -9,7 +9,7 @@
 | Local recovered proposal | `45b1230` (cherry-pick preserving authorship) |
 | Excluded history | Five unrelated quality/customization commits between `f423842` and the proposal branch head were not merged |
 | Reported QA candidate | `023c676268a47f74252f0afe86bbd8eaf8f8cc53` is unavailable after fetch; no contents inferred |
-| Focused validation | `npm run e2e:auth` passed all existing and durable cross-tab/restart checks |
+| Focused validation | `npm run e2e:auth` passed all existing and durable cross-tab/restart checks; maintained `npm run e2e` passed completely after aligning the harness with F31 and the 49 authoritative prompts |
 | Integration status | Isolated only; Agent 03 acceptance and authorized master integration required |
 | Protected state | Founder master, private data, main, frozen beta and deployments unchanged |
 

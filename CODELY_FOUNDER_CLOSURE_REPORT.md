@@ -116,3 +116,7 @@ All rows include the required fields. “Unavailable” means the complaint text
 6. Obtain explicit founder acceptance per requirement; no automated result advances a row to level 7.
 
 Release readiness: **not declared**.
+
+## Current consolidated browser evidence
+
+The first maintained-browser run exposed two harness assumptions rather than production fixes: it expected admin authentication to bypass F31 and land directly on `#admin`, and it expected 42 prompts after seven reviewed Phase 8 prompts raised the authoritative total to 49. The isolated harness now asserts the F31 homepage, explicitly navigates to Admin Console, and requires exactly 49 prompt cards. The complete rerun passed every maintained browser check. These harness changes and passing automation do not advance any item to founder-accepted status.

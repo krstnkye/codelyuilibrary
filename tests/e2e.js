@@ -85,7 +85,9 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await ap.addInitScript(()=>{try{localStorage.setItem('codely-intro-seen','true')}catch(e){}});
   await ap.goto(base+'#admin');await ap.fill('#au-email','admin-e2e@example.com');await ap.fill('#au-pass','correct horse battery staple');await ap.click('button[type=submit]');
   /* F31: every role lands on #home after sign-in; open the admin console explicitly. */
-  await ap.waitForSelector('#cx-acct',{timeout:15000});await ap.goto(base+'#admin');
+  await ap.waitForSelector('#cx-acct',{timeout:15000});
+  ok(/#home/.test(ap.url()),'successful admin login opens the homepage before explicit console navigation');
+  await ap.goto(base+'#admin');
   await ap.waitForSelector('[data-create-form]',{timeout:15000});
   ok(await ap.locator('[data-create-form] button[type=submit]').evaluate(el=>el.scrollWidth<=el.clientWidth),'admin create button label fits with the sidebar open');
   ok(await ap.locator('#ad-months option').count()===12,'admin can choose 1 to 12 months of access');
