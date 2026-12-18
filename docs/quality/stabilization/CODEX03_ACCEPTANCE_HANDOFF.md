@@ -247,3 +247,17 @@ Run in an isolated checkout. Never use port 8080 or the rehearsal worktree.
 8. Your own harness: re-run your 168 targeted checks and the 14 previews at all six widths. The 4 clipped previews now have a real root width (272–600px).
 9. Regression for everything I touched: `npm run e2e:stabilization` (168 IDs; `knownOpen` lists only the open controls/contrast items), plus `npm run check`, `npm run lint`, `npm test` and `npm run e2e:repairs`.
 10. Record your verdict per ID in **your** ledger. I don't write to it.
+
+## Collapsible Print Preview: owner's six criteria (2026-12-18)
+
+The owner approved "print everything expanded" with six criteria: all sections expanded in print, screen state unchanged, nothing clipped, duplicated or missing, correct multi-page pagination, keyboard and accessibility, and the same behaviour in standalone exports. My measured result is **all six pass after the change, and criteria 1, 3, 4 and 6 fail before it**. See the table in `CHECKPOINT2_CODEX03_FINDINGS.md`.
+
+To reproduce:
+`node tools/quality/probes/print-acceptance.js . work/quality/acc2/print` (needs `pdftotext` on PATH). It prints one line per place (preview, export, zip, stress) with c1–c5, then c6.
+
+Please also check by hand:
+1. Open the standalone export (`index.html`) with the section closed and use the browser's Print → Save as PDF. The body text should be in the PDF.
+2. After closing the print dialog, the section should still be closed.
+3. Try it once with the section open; it should stay open.
+
+The summary label is not printed by the original design; the owner can ask for it.

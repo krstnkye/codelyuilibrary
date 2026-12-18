@@ -89,3 +89,26 @@ The PDFs are in `checkpoint2/before|after/collapsible-print-preview.pdf`.
 ## Library-wide follow-up (not in this checkpoint)
 
 A read-only scan of all 2,186 previews in the real gallery-card frame found **77** IDs with horizontal overflow in the 278px card at a 320px app width, and 16 that paint nothing inside the 190px-tall card. See `checkpoint2/INAPP_CARD_SCAN_BACKLOG.md`. I propose these as the next responsive workstream, after the engine learns the in-app frame widths (gap A); some need a product decision first.
+
+## Collapsible Print Preview — owner's acceptance criteria (approved 2026-12-18)
+
+The owner approved "print everything expanded" and set six criteria. I checked the existing repair (`b445376`) against all six with `tools/quality/probes/print-acceptance.js` and needed no further code change. The probe builds the component through the real app pipeline and tests it in four places:
+- **preview**: the in-app sandbox document
+- **export**: the standalone HTML export opened from disk
+- **zip**: the `html/` folder of the real ZIP download
+- **stress**: the export with 4 sections (2 open, 2 closed) of 40 numbered paragraphs each, to force several pages
+
+Each place gets a real `page.pdf()` (A4), the PDF text is read with `pdftotext`, and every paragraph marker is counted.
+
+| # | Criterion | How it is measured | Before (`ede9221`) | After (`b445376`) |
+|---|---|---|---|---|
+| 1 | All sections print fully expanded | every section's text is in the PDF; every body has height in print media | **Fail**: the closed section's text is absent; stress: 80 of 160 paragraphs missing (both closed sections) | **Pass** in all 4 places (160/160 in stress) |
+| 2 | On-screen collapsed/expanded state unchanged | `<details open>` per section before printing, after `page.pdf()`, and after beforeprint/print/afterprint | Pass (nothing ever opened) | **Pass**: `[closed, open, closed, open]` before and after |
+| 3 | Not clipped, duplicated or missing | each marker exactly once; no body taller than its box (`overflow:hidden` section) in print | **Fail** (missing) | **Pass**: 0 missing, 0 duplicated, 0 clipped |
+| 4 | Multi-page pagination correct | page count, no blank page, paragraph order kept across pages | **Fail**: single-section PDFs are an empty page; stress loses order | **Pass**: stress prints on 5 pages, sections start on pages 1/2/3/4, every paragraph in order, no blank page |
+| 5 | Keyboard and accessibility work | Tab focuses the summary; Enter and Space toggle; accessibility tree role `DisclosureTriangle` with `expanded` matching the state, checked before and after printing | Pass | **Pass** in all 4 places |
+| 6 | Standalone exports keep the same print behaviour | criteria 1–5 on the HTML export and the ZIP's `html/` folder | **Fail** (same defect) | **Pass**: export and ZIP behave the same as the preview |
+
+Evidence is in `checkpoint2/print-acceptance/before|after/`: the PDFs per place, the `pdftotext` output and `print-acceptance.json`.
+
+Design note for the owner and Codex 03 (not changed): the recipe's original print CSS hides the `<summary>` toggle label in print (`@media print{.cl-pprev summary{display:none}}`). The PDF therefore has the section **bodies** but not the toggle labels. That is the original design, and I left it alone. If you want section titles to print as headings, it is a one-line change in the recipe — say the word.
