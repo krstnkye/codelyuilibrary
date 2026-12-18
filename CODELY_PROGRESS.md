@@ -1,5 +1,15 @@
 # Codely shared progress
 
+## 2026-12-18 — P0 durable sign-out and founder closure audit candidate
+
+- Isolated branch `codex/p0-durable-signout-closure-audit` starts from Claude source `f423842` and preserves the reviewed sign-out proposal as local cherry-pick `45b1230`.
+- Cross-tab, newly opened tab, simulated ordinary browser restart, offline ambiguity, server retry/revocation, stale marker and existing F49/F50/F31 checks pass in `npm run e2e:auth`.
+- `CODELY_SESSION_SIGNOUT_ARCHITECTURE.md` records the server authorization boundary and explicit offline/cleared-storage/other-device limitations.
+- `CODELY_FOUNDER_CLOSURE_REPORT.md` enumerates F01–F50 and 20 later directives. Forty-six original complaint definitions are absent from accessible evidence and remain conservatively unclosed rather than reconstructed.
+- `CODELY_UNIFIED_STABILIZATION_REHEARSAL_PLAN.md` records available checkpoints and the 2,186-ID rehearsal gates. Reported QA commit `023c676` is unavailable and not inferred.
+- Validation: lint passes 388 files/2,186 recipes; repository and Knowledge checks have zero errors; 937 component-review warnings remain visible. Full unit run passes 215/217; both failures are existing search performance budgets and also reproduce in isolated execution. No test was weakened.
+- Founder master `296e24b`, localhost founder data, main, frozen beta, and deployments remain unchanged.
+
 This is the live multi-agent checkpoint. Historical expansion results remain in `docs/SESSION_PROGRESS.md`; AI detail remains in `docs/AI_AGENT_PLAN.md`; platform-core detail remains in `docs/PLATFORM_CORE_CHECKPOINT.md`.
 
 Updated: 2026-12-13

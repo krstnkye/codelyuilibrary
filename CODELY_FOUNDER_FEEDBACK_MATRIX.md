@@ -21,6 +21,8 @@ This matrix records actual integrated behavior. `PASS` requires source plus auto
 | FDR-015 | Genuine hosted AI generation | PARTIAL / provider-dependent | `core/ai.js`, `server/ai-provider.js`, `platform/studio.js` | Deterministic mode is labeled; real generation requires an authorized configured provider |
 | FDR-016 | Cross-device database persistence | BLOCKED for production | Agent 01 Project Core/PostgreSQL branches | Frontend state contracts exist; authoritative database integration remains Agent 01-owned |
 | FDR-017 | New login opens `#home` with sidebar closed and full-width content | PASS | `auth/auth.js`, `platform/account.js`, `index.html`, `app.js`, `style.css` | Browser verifies home route, pre-paint collapsed state, full-width main, hamburger open/close and ARIA state |
+| FDR-018 | Subscription-only business model with equal active-member access | Integrated in founder master; not present in this creative-source branch | Founder master `296e24b`; `CODELY_BUSINESS_MODEL.md`, authentication and account/library/Studio views | 14/14 focused policy/authentication checks and maintained browser suite passed on the founder master; independent founder acceptance remains pending |
+| FDR-019 | Interrupted sign-out remains concealed across tabs and ordinary browser restart | Tested on isolated branch | `platform/account.js`, `auth/auth.js`, `tests/e2e-auth.js`, `CODELY_SESSION_SIGNOUT_ARCHITECTURE.md`; isolated commit `45b1230` | Auth regression suite passes cross-tab, new-tab, restart, offline, retry and stale-marker scenarios; Agent 03 and founder-master integration remain pending |
 
 ## Current component inventory
 
