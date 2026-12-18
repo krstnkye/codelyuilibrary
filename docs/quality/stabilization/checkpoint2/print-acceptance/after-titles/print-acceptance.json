@@ -1,0 +1,322 @@
+{
+ "component": "collapsible-print-preview",
+ "root": "C:\\Users\\kianj\\OneDrive\\Documents\\Director\\codely-stabilization",
+ "revision": "5e8cdb21b0560dae195afb6f7127ed4ebf85a1d0",
+ "c6_exportsSameBehaviour": true,
+ "contexts": {
+  "preview": {
+   "url": "preview.html",
+   "stateBefore": [
+    false
+   ],
+   "ariaBefore": {
+    "role": "DisclosureTriangle",
+    "name": "Print preview section",
+    "expanded": false
+   },
+   "stateAfterPdf": [
+    false
+   ],
+   "print": [
+    {
+     "open": true,
+     "bodyH": 23,
+     "bodyScrollH": 23,
+     "clippedByBody": false,
+     "clippedBySection": false
+    }
+   ],
+   "stateAfterPrintEvents": [
+    false
+   ],
+   "pages": 1,
+   "blankPages": 0,
+   "markers": 1,
+   "missing": [],
+   "duplicated": [],
+   "titles": [
+    {
+     "title": "Print preview section",
+     "count": 1,
+     "page": 1,
+     "firstBodyPage": 1,
+     "beforeBody": true
+    }
+   ],
+   "titlesOk": true,
+   "keyboardAfterPrint": {
+    "focused": "SUMMARY",
+    "enterToggles": true,
+    "spaceToggles": true,
+    "ariaAfterEnter": {
+     "role": "DisclosureTriangle",
+     "name": "Print preview section",
+     "expanded": true
+    },
+    "restored": true
+   },
+   "ariaAfter": {
+    "role": "DisclosureTriangle",
+    "name": "Print preview section",
+    "expanded": false
+   },
+   "pass": {
+    "c1_allExpandedInPrint": true,
+    "c2_screenStateUnchanged": true,
+    "c3_noClipDupMissing": true,
+    "c4_pagination": true,
+    "c5_keyboardA11y": true
+   }
+  },
+  "export": {
+   "url": "export\\index.html",
+   "stateBefore": [
+    false
+   ],
+   "ariaBefore": {
+    "role": "DisclosureTriangle",
+    "name": "Print preview section",
+    "expanded": false
+   },
+   "stateAfterPdf": [
+    false
+   ],
+   "print": [
+    {
+     "open": true,
+     "bodyH": 18,
+     "bodyScrollH": 18,
+     "clippedByBody": false,
+     "clippedBySection": false
+    }
+   ],
+   "stateAfterPrintEvents": [
+    false
+   ],
+   "pages": 1,
+   "blankPages": 0,
+   "markers": 1,
+   "missing": [],
+   "duplicated": [],
+   "titles": [
+    {
+     "title": "Print preview section",
+     "count": 1,
+     "page": 1,
+     "firstBodyPage": 1,
+     "beforeBody": true
+    }
+   ],
+   "titlesOk": true,
+   "keyboardAfterPrint": {
+    "focused": "SUMMARY",
+    "enterToggles": true,
+    "spaceToggles": true,
+    "ariaAfterEnter": {
+     "role": "DisclosureTriangle",
+     "name": "Print preview section",
+     "expanded": true
+    },
+    "restored": true
+   },
+   "ariaAfter": {
+    "role": "DisclosureTriangle",
+    "name": "Print preview section",
+    "expanded": false
+   },
+   "pass": {
+    "c1_allExpandedInPrint": true,
+    "c2_screenStateUnchanged": true,
+    "c3_noClipDupMissing": true,
+    "c4_pagination": true,
+    "c5_keyboardA11y": true
+   }
+  },
+  "zip": {
+   "url": "zip\\index.html",
+   "stateBefore": [
+    false
+   ],
+   "ariaBefore": {
+    "role": "DisclosureTriangle",
+    "name": "Print preview section",
+    "expanded": false
+   },
+   "stateAfterPdf": [
+    false
+   ],
+   "print": [
+    {
+     "open": true,
+     "bodyH": 18,
+     "bodyScrollH": 18,
+     "clippedByBody": false,
+     "clippedBySection": false
+    }
+   ],
+   "stateAfterPrintEvents": [
+    false
+   ],
+   "pages": 1,
+   "blankPages": 0,
+   "markers": 1,
+   "missing": [],
+   "duplicated": [],
+   "titles": [
+    {
+     "title": "Print preview section",
+     "count": 1,
+     "page": 1,
+     "firstBodyPage": 1,
+     "beforeBody": true
+    }
+   ],
+   "titlesOk": true,
+   "keyboardAfterPrint": {
+    "focused": "SUMMARY",
+    "enterToggles": true,
+    "spaceToggles": true,
+    "ariaAfterEnter": {
+     "role": "DisclosureTriangle",
+     "name": "Print preview section",
+     "expanded": true
+    },
+    "restored": true
+   },
+   "ariaAfter": {
+    "role": "DisclosureTriangle",
+    "name": "Print preview section",
+    "expanded": false
+   },
+   "pass": {
+    "c1_allExpandedInPrint": true,
+    "c2_screenStateUnchanged": true,
+    "c3_noClipDupMissing": true,
+    "c4_pagination": true,
+    "c5_keyboardA11y": true
+   }
+  },
+  "stress": {
+   "url": "stress\\index.html",
+   "stateBefore": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "ariaBefore": {
+    "role": "DisclosureTriangle",
+    "name": "Section 1",
+    "expanded": false
+   },
+   "stateAfterPdf": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "print": [
+    {
+     "open": true,
+     "bodyH": 1344,
+     "bodyScrollH": 1344,
+     "clippedByBody": false,
+     "clippedBySection": false
+    },
+    {
+     "open": true,
+     "bodyH": 1344,
+     "bodyScrollH": 1344,
+     "clippedByBody": false,
+     "clippedBySection": false
+    },
+    {
+     "open": true,
+     "bodyH": 1344,
+     "bodyScrollH": 1344,
+     "clippedByBody": false,
+     "clippedBySection": false
+    },
+    {
+     "open": true,
+     "bodyH": 1344,
+     "bodyScrollH": 1344,
+     "clippedByBody": false,
+     "clippedBySection": false
+    }
+   ],
+   "stateAfterPrintEvents": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "pages": 5,
+   "blankPages": 0,
+   "markers": 160,
+   "missing": [],
+   "duplicated": [],
+   "titles": [
+    {
+     "title": "Section 1",
+     "count": 1,
+     "page": 1,
+     "firstBodyPage": 1,
+     "beforeBody": true
+    },
+    {
+     "title": "Section 2",
+     "count": 1,
+     "page": 2,
+     "firstBodyPage": 2,
+     "beforeBody": true
+    },
+    {
+     "title": "Section 3",
+     "count": 1,
+     "page": 3,
+     "firstBodyPage": 3,
+     "beforeBody": true
+    },
+    {
+     "title": "Section 4",
+     "count": 1,
+     "page": 4,
+     "firstBodyPage": 4,
+     "beforeBody": true
+    }
+   ],
+   "titlesOk": true,
+   "inOrder": true,
+   "pageOfFirst": {
+    "S1": 1,
+    "S2": 2,
+    "S3": 3,
+    "S4": 4
+   },
+   "keyboardAfterPrint": {
+    "focused": "SUMMARY",
+    "enterToggles": true,
+    "spaceToggles": true,
+    "ariaAfterEnter": {
+     "role": "DisclosureTriangle",
+     "name": "Section 1",
+     "expanded": true
+    },
+    "restored": true
+   },
+   "ariaAfter": {
+    "role": "DisclosureTriangle",
+    "name": "Section 1",
+    "expanded": false
+   },
+   "pass": {
+    "c1_allExpandedInPrint": true,
+    "c2_screenStateUnchanged": true,
+    "c3_noClipDupMissing": true,
+    "c4_pagination": true,
+    "c5_keyboardA11y": true
+   }
+  }
+ }
+}
