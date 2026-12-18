@@ -121,7 +121,8 @@ css:`.cli-pgroup{position:relative;display:inline-grid;grid-template-columns:rep
 .cli-pgroup button{position:relative;padding:11px 22px;border:0;background:none;color:#92999F;font:600 14px Inter,system-ui,sans-serif;border-radius:999px;cursor:pointer;transition:color .2s}
 .cli-pgroup button[aria-pressed=true]{color:#151719}
 .cli-pgroup button:focus-visible{outline:2px solid #F5F5F0;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.cli-pgroup .hl{transition:none}}`,
+@media (prefers-reduced-motion:reduce){.cli-pgroup .hl{transition:none}}
+@media (max-width:319px){.cli-pgroup button{padding:10px 12px}}`,
 js:`(function(){
   var g=document.querySelector('.cli-pgroup');if(!g)return;var hl=g.querySelector('.hl'),bs=g.querySelectorAll('button');
   Array.prototype.forEach.call(bs,function(b,i){b.addEventListener('click',function(){

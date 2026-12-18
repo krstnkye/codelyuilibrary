@@ -182,7 +182,8 @@ css:`.cl-glass-signin{padding:40px 20px;border-radius:18px;background:conic-grad
 .cl-glass-signin input{padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#F5F5F0;font:400 14px Inter,sans-serif}
 .cl-glass-signin input:focus{outline:2px solid #B9F36B;outline-offset:1px}
 .cl-glass-signin button{padding:11px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font:600 14px Inter,sans-serif;cursor:pointer}
-@supports not (backdrop-filter:blur(1px)){.cl-glass-signin form{background:#1a1c1f}}`,
+@supports not (backdrop-filter:blur(1px)){.cl-glass-signin form{background:#1a1c1f}}
+@media (max-width:319px){:where(body) .cl-glass-signin{padding:24px 10px}.cl-glass-signin form{padding:16px}.cl-glass-signin input{min-width:0;width:100%}}`,
 js:`(function(){var f=document.querySelector('.cl-glass-signin form');if(f)f.addEventListener('submit',function(e){e.preventDefault()})})()`});
 
 /* ============ TEAM ============ */

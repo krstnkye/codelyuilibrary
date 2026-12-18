@@ -39,7 +39,8 @@ css:`.cl-pills{display:inline-flex;gap:6px;padding:6px;background:#141b28;border
 .cl-pills input{position:absolute;opacity:0}
 .cl-pills span{display:block;padding:10px 18px;border-radius:999px;color:#cbd5e1;cursor:pointer;font-weight:600;transition:all .2s}
 .cl-pills input:checked+span{background:#B9F36B;color:#151719}
-.cl-pills input:focus-visible+span{outline:2px solid #B9F36B}`});
+.cl-pills input:focus-visible+span{outline:2px solid #B9F36B}
+@media (max-width:319px){:where(body) .cl-pills{flex-wrap:wrap;justify-content:center;border-radius:20px}.cl-pills span{padding:9px 14px}}`});
 
 R({c:'forms',n:'Submit with Success State',d:'Button shows a spinner, then a green "You\'re in!" confirmation.',l:'Medium',s:'.cl-successform',
 h:`<form class="cl-successform"><input type="email" placeholder="you@email.com" required><button type="submit">Get Access</button></form>`,
@@ -188,7 +189,8 @@ h:`<div class="cl-hdim"><div>Starter</div><div>Pro</div><div>Agency</div></div>`
 css:`.cl-hdim{display:flex;gap:12px;font:700 16px system-ui}
 .cl-hdim>div{padding:24px 26px;border-radius:14px;background:#141b28;color:#fff;transition:opacity .3s,transform .3s}
 .cl-hdim:hover>div{opacity:.4}
-.cl-hdim>div:hover{opacity:1;transform:scale(1.05);outline:2px solid #B9F36B}`});
+.cl-hdim>div:hover{opacity:1;transform:scale(1.05);outline:2px solid #B9F36B}
+@media (max-width:319px){:where(body) .cl-hdim{flex-wrap:wrap;justify-content:center}.cl-hdim>div{padding:18px 16px}}`});
 
 R({c:'hover',n:'Hover Tooltip',d:'Pure-CSS tooltip using a data attribute.',l:'Easy',s:'.cl-tip',
 h:`<span class="cl-tip" data-tip="Billed once, yours forever">Lifetime deal &#9432;</span>`,
@@ -209,7 +211,8 @@ h:`<nav class="cl-blurnav"><b>Brand</b><div><a href="#">Features</a><a href="#">
 css:`.cl-blurnav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:rgba(11,15,23,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);font-family:system-ui}
 .cl-blurnav b{color:#B9F36B;font-size:18px}
 .cl-blurnav a{color:#e2e8f0;text-decoration:none;margin-left:20px;font-size:15px}
-.cl-blurnav .cl-blurnav-cta{background:#B9F36B;color:#151719;padding:8px 16px;border-radius:8px;font-weight:700}`});
+.cl-blurnav .cl-blurnav-cta{background:#B9F36B;color:#151719;padding:8px 16px;border-radius:8px;font-weight:700}
+@media (max-width:319px){:where(body) .cl-blurnav{flex-wrap:wrap;gap:6px 10px;padding:12px 14px}.cl-blurnav>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.cl-blurnav a{margin-left:0}}`});
 
 R({c:'navigation',n:'Mobile Hamburger Menu',d:'Animated hamburger icon that toggles a slide-down menu.',l:'Medium',s:'.cl-burger',p:'full',
 h:`<nav class="cl-burger"><b>Brand</b><button aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><ul><li><a href="#">Home</a></li><li><a href="#">Course</a></li><li><a href="#">Contact</a></li></ul></nav>`,
@@ -230,7 +233,8 @@ h:`<nav class="cl-slidenav"><a href="#">Home</a><a href="#">About</a><a href="#"
 css:`.cl-slidenav{position:relative;display:flex;max-width:100%;gap:4px;font:600 15px system-ui}
 .cl-slidenav a{padding:12px clamp(8px,3vw,16px);color:#cbd5e1;text-decoration:none}
 .cl-slidenav a:hover{color:#fff}
-.cl-slidenav i{position:absolute;bottom:0;height:3px;border-radius:3px;background:#B9F36B;transition:all .3s;width:0}`,
+.cl-slidenav i{position:absolute;bottom:0;height:3px;border-radius:3px;background:#B9F36B;transition:all .3s;width:0}
+@media (max-width:319px){:where(body) .cl-slidenav{gap:0;font-size:12.5px}.cl-slidenav a{padding:12px 5px}}`,
 js:`document.querySelectorAll('.cl-slidenav').forEach(function(n){var i=n.querySelector('i');function go(a){i.style.left=a.offsetLeft+'px';i.style.width=a.offsetWidth+'px'}var links=n.querySelectorAll('a');go(links[0]);links.forEach(function(a){a.addEventListener('mouseenter',function(){go(a)})});n.addEventListener('mouseleave',function(){go(links[0])})});`});
 
 R({c:'navigation',n:'Pill Navigation',d:'Rounded pill menu with an active highlight.',l:'Easy',s:'.cl-pillnav',
@@ -344,7 +348,8 @@ css:`.cl-lightbox{display:flex;gap:10px}
 .cl-lightbox img:hover{transform:scale(1.05)}
 .cl-lb-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(0,0,0,.85);cursor:zoom-out;padding:20px}
 .cl-lb-overlay img{max-width:90vw;max-height:85vh;border-radius:14px;animation:cl-pop .25s}
-@keyframes cl-pop{from{opacity:0;transform:scale(.9)}}`,
+@keyframes cl-pop{from{opacity:0;transform:scale(.9)}}
+@media (max-width:319px){.cl-lightbox img{width:min(100px,calc((100vw - 76px)/3));height:auto;aspect-ratio:4/3}}`,
 js:`document.querySelectorAll('.cl-lightbox img').forEach(function(img){img.addEventListener('click',function(){var o=document.createElement('div');o.className='cl-lb-overlay';var big=document.createElement('img');big.src=img.src;big.alt=img.alt;o.appendChild(big);o.addEventListener('click',function(){o.remove()});document.body.appendChild(o)})});`});
 
 R({c:'modals',n:'Two-Step Opt-in Popup',d:'Yes/No question first, then the email form. Proven to lift opt-ins.',l:'Advanced',s:'.cl-twostep',p:'full',
@@ -397,7 +402,8 @@ css:`.cl-flipcd{display:flex;align-items:center;gap:6px;font:800 40px system-ui;
 .cl-flipcd span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#151719}
 .cl-flipcd span.is-flip{animation:cl-flp .4s}
 .cl-flipcd i{color:#B9F36B;font-style:normal}
-@keyframes cl-flp{50%{transform:rotateX(70deg)}}`,
+@keyframes cl-flp{50%{transform:rotateX(70deg)}}
+@media (max-width:319px){:where(body) .cl-flipcd{font-size:30px;gap:4px}.cl-flipcd span{padding:8px}}`,
 js:CL_CD_CORE+`document.querySelectorAll('.cl-flipcd').forEach(function(w){var end=new Date(w.getAttribute('data-end')).getTime();function t(){var p=parts(end-Date.now());p.h+=p.d*24;w.querySelectorAll('[data-u]').forEach(function(s){var v=pad(p[s.getAttribute('data-u')]);if(s.textContent!==v){s.textContent=v;s.classList.remove('is-flip');void s.offsetWidth;s.classList.add('is-flip')}})}t();setInterval(t,1000)});`});
 
 R({c:'countdown',n:'Sticky Countdown Bar',d:'Fixed top bar with countdown and CTA that stays visible while scrolling.',l:'Medium',s:'.cl-cdbar',p:'full',

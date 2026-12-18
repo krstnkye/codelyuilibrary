@@ -552,7 +552,8 @@ css:`.clj-hcard{margin:120px 0 0;font:16px Inter,system-ui,sans-serif;color:#929
 .clj-hcard .wrap:hover .card,.clj-hcard a:focus-visible+.card{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .clj-hcard .av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#B9F36B,#A78BFA);color:#151719;font-weight:800;margin-bottom:4px}
 .clj-hcard strong{color:#F5F5F0}.clj-hcard small{font-size:12px}.clj-hcard em{font-style:normal;color:#F5F5F0;font-size:13px;margin:4px 0}
-.clj-hcard .st{font-size:12px}.clj-hcard .st b{color:#F5F5F0}`,
+.clj-hcard .st{font-size:12px}.clj-hcard .st b{color:#F5F5F0}
+@media (max-width:319px){.clj-hcard .card{width:min(250px,calc(100vw - 48px))}}`,
 js:``});
 
 R({c:'tooltips', n:'Onboarding Hint Beacon', d:'A pulsing beacon dot that opens a small hint popover with "Got it" — for pointing out new features.', l:'Easy', s:'.clj-beacon', p:'center', tags:['beacon','hint','new feature'],

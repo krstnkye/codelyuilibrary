@@ -485,7 +485,8 @@ css:`.clg-maint{display:grid;justify-items:center;align-content:center;min-heigh
 .clg-maint button{padding:0 16px;border:0;border-radius:12px;background:#B9F36B;color:#151719;font:700 14px Inter,sans-serif;cursor:pointer}
 .clg-maint .st{color:#B9F36B;font-size:13px;min-height:1em}.clg-maint :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
 @keyframes clg-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.clg-maint .gears span{animation:none}}`,
+@media (prefers-reduced-motion:reduce){.clg-maint .gears span{animation:none}}
+@media (max-width:319px){:where(body) .clg-maint{grid-template-columns:minmax(0,1fr);padding:32px 14px}.clg-maint .cd{gap:6px}.clg-maint .cd div{min-width:0;flex:1;padding:10px 6px}.clg-maint .cd b{font-size:26px}}`,
 js:`(function(){
 var w=document.querySelector('[data-maint]');if(!w)return;var total=(+w.dataset.mins||45)*60,end=Date.now()+total*1000;
 function p(n){return ('0'+n).slice(-2);}
@@ -538,7 +539,8 @@ css:`.clg-soon{display:grid;justify-items:center;align-content:center;gap:16px;m
 .clg-soon .st{margin:0;color:#B9F36B;min-height:1em}
 .clg-soon nav{display:flex;gap:10px}.clg-soon nav a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #343A3F;color:#F5F5F0;text-decoration:none}.clg-soon nav a:hover{border-color:#B9F36B}
 .clg-soon :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
-@media (max-width:480px){.clg-soon form{flex-direction:column}.clg-soon button{padding:13px}.clg-soon .cd li{min-width:60px}}`,
+@media (max-width:480px){.clg-soon form{flex-direction:column}.clg-soon button{padding:13px}.clg-soon .cd li{min-width:60px}}
+@media (max-width:319px){:where(body) .clg-soon{grid-template-columns:minmax(0,1fr);padding:40px 14px}.clg-soon .cd{gap:6px}.clg-soon .cd li{min-width:0;flex:1;padding:10px 4px;font-size:10px}.clg-soon .cd b{font-size:22px}}`,
 js:`(function(){
 var w=document.querySelector('[data-soon]');if(!w)return;var end=Date.now()+(+w.dataset.days||14)*864e5,b=w.querySelectorAll('.cd b');
 function p(n){return ('0'+n).slice(-2);}
@@ -945,7 +947,8 @@ css:`.clg-bgrid{max-width:1040px;margin:0 auto;padding:44px 20px;font:15px Inter
 .clg-bgrid p{margin:0 4px;color:#92999F;line-height:1.5;flex:1}
 .clg-bgrid footer{display:flex;align-items:center;gap:8px;margin:6px 4px 0;color:#92999F;font-size:13px}
 .clg-bgrid .av{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#B9F36B;color:#151719;font-size:10px;font-weight:800}
-@media (prefers-reduced-motion:reduce){.clg-bgrid article{transition:none}}`,
+@media (prefers-reduced-motion:reduce){.clg-bgrid article{transition:none}}
+@media (max-width:319px){:where(body) .clg-bgrid{padding:32px 14px}.clg-bgrid .grid{grid-template-columns:minmax(0,1fr)}}`,
 js:``});
 
 R({c:'blog', n:'Featured Article Hero with Sidebar', d:'A magazine-style top section: one big featured story on the left, a numbered "Trending" list on the right.', l:'Easy', s:'.clg-feat', p:'full', tags:['blog','magazine','featured'],

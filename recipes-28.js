@@ -70,7 +70,8 @@ css:`.cl-banner-cookie{display:flex;align-items:center;gap:16px;padding:16px 24p
 .cl-banner-cookie p{margin:0;flex:1}
 .cl-banner-cookie .actions{display:flex;gap:8px;flex-shrink:0}
 .cl-banner-cookie .pri{padding:8px 18px;background:#B9F36B;color:#151719;border:0;border-radius:8px;font:600 13px Inter,sans-serif;cursor:pointer}
-.cl-banner-cookie .sec{padding:8px 18px;background:0;color:#ccc;border:1px solid #444;border-radius:8px;font:600 13px Inter,sans-serif;cursor:pointer}`});
+.cl-banner-cookie .sec{padding:8px 18px;background:0;color:#ccc;border:1px solid #444;border-radius:8px;font:600 13px Inter,sans-serif;cursor:pointer}
+@media (max-width:319px){:where(body) .cl-banner-cookie{flex-wrap:wrap;padding:14px 16px;gap:12px}.cl-banner-cookie p{flex-basis:100%}.cl-banner-cookie .pri,.cl-banner-cookie .sec{padding:8px 14px}}`});
 
 /* ============ PAGINATION ============ */
 R({c:'pagination',n:'Dot Pagination',d:'Minimal dot-style pagination for carousels and sliders.',l:'Easy',s:'.cl-pagination-dots',
@@ -94,7 +95,8 @@ h:`<div class="cl-tabs-pill"><button type="button" class="active">All</button><b
 css:`.cl-tabs-pill{display:flex;gap:6px;padding:4px;background:#1e2024;border-radius:12px;font:500 13px/1 Inter,sans-serif;width:fit-content}
 .cl-tabs-pill button{padding:8px 18px;background:0;border:0;border-radius:8px;color:#888;cursor:pointer;transition:all .2s}
 .cl-tabs-pill .active{background:#B9F36B;color:#151719;font-weight:600}
-@media (prefers-reduced-motion:reduce){.cl-tabs-pill,.cl-tabs-pill *,.cl-tabs-pill::before,.cl-tabs-pill::after,.cl-tabs-pill *::before,.cl-tabs-pill *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
+@media (prefers-reduced-motion:reduce){.cl-tabs-pill,.cl-tabs-pill *,.cl-tabs-pill::before,.cl-tabs-pill::after,.cl-tabs-pill *::before,.cl-tabs-pill *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media (max-width:319px){:where(body) .cl-tabs-pill{flex-wrap:wrap;max-width:100%;gap:4px}.cl-tabs-pill button{padding:8px 10px}}`});
 
 R({c:'navigation',n:'Context Menu',d:'Right-click context menu with nested submenus indicated by arrows.',l:'Medium',s:'.cl-menu-ctx',
 h:`<div class="cl-menu-ctx"><div class="item">Cut</div><div class="item">Copy</div><div class="item">Paste</div><div class="sep"></div><div class="item sub">Share →</div><div class="sep"></div><div class="item">Select All</div></div>`,

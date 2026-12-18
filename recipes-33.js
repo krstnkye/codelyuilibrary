@@ -21,7 +21,8 @@ css:`.cl-grad-icon{width:56px;height:56px;display:grid;place-items:center;backgr
 /* ============ TYPOGRAPHY ============ */
 R({c:'text',n:'Display Heading',d:'Large display heading with tight line height.',l:'Easy',s:'.cl-display',
 h:`<h1 class="cl-display">Design.<br>Develop.<br>Deliver.</h1>`,
-css:`.cl-display{font:900 64px/.95 "Space Grotesk",sans-serif;color:#F5F5F0;letter-spacing:-2px;margin:0}`});
+css:`.cl-display{font:900 64px/.95 "Space Grotesk",sans-serif;color:#F5F5F0;letter-spacing:-2px;margin:0}
+@media (max-width:319px){:where(body) .cl-display{font-size:clamp(40px,18vw,64px);letter-spacing:-1px}}`});
 
 R({c:'text',n:'Paragraph Styles',d:'Body text with proper line height and max-width for readability.',l:'Easy',s:'.cl-prose',
 h:`<div class="cl-prose"><p class="lead">Codely makes building beautiful interfaces fast and enjoyable.</p><p>Our component library includes everything you need for modern web development. From simple buttons to complex data tables, each component is carefully crafted with attention to detail.</p><p>Start building today and ship with confidence.</p></div>`,

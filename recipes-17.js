@@ -65,7 +65,8 @@ css:`.clh-tfilt{max-width:1000px;margin:0 auto;padding:40px 20px;font:15px Inter
 .clh-tfilt blockquote{margin:0 0 14px;line-height:1.55}.clh-tfilt figcaption{color:#92999F;font-size:13px}.clh-tfilt figcaption b{color:#B9F36B}
 .clh-tfilt button:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
 @keyframes clh-in{from{opacity:0;transform:scale(.97)}}
-@media (prefers-reduced-motion:reduce){.clh-tfilt figure{animation:none}}`,
+@media (prefers-reduced-motion:reduce){.clh-tfilt figure{animation:none}}
+@media (max-width:319px){:where(body) .clh-tfilt{padding:32px 14px}.clh-tfilt .grid{grid-template-columns:minmax(0,1fr)}}`,
 js:`(function(){
 var w=document.querySelector('[data-tfilt]');if(!w)return;var figs=w.querySelectorAll('figure'),ct=w.querySelector('.ct');
 function run(f){var n=0;figs.forEach(function(x){var on=f==='all'||x.dataset.r===f;x.hidden=!on;if(on)n++;});ct.textContent='Showing '+n+' review'+(n===1?'':'s');w.querySelectorAll('[data-f]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});}
@@ -172,7 +173,8 @@ css:`.clh-plat{display:grid;grid-template-columns:repeat(4,1fr);max-width:980px;
 .clh-plat .lg{font:800 15px "Space Grotesk",sans-serif;color:var(--c)}
 .clh-plat .sc{display:flex;align-items:center;gap:8px}.clh-plat .sc b{font:700 26px "Space Grotesk",sans-serif}.clh-plat .sc i{font-style:normal;color:#F5C76B;letter-spacing:1px}
 .clh-plat small{color:#92999F}
-@media (max-width:720px){.clh-plat{grid-template-columns:1fr 1fr}.clh-plat div:nth-child(3){border-left:0}.clh-plat div:nth-child(n+3){border-top:1px solid #343A3F}}`,
+@media (max-width:720px){.clh-plat{grid-template-columns:1fr 1fr}.clh-plat div:nth-child(3){border-left:0}.clh-plat div:nth-child(n+3){border-top:1px solid #343A3F}}
+@media (max-width:319px){:where(body) .clh-plat{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 10px}.clh-plat div{padding:10px 6px;min-width:0}.clh-plat .sc{flex-wrap:wrap;justify-content:center;gap:4px}}`,
 js:``});
 
 R({c:'testimonials', n:'Featured Quote with Signature', d:'A single elegant testimonial with a portrait ring, big serif quote, and an animated handwritten-style SVG signature.', l:'Easy', s:'.clh-sig', p:'center', tags:['quote','signature','founder'],
@@ -413,7 +415,8 @@ css:`.clh-faqtabs{max-width:720px;margin:0 auto;padding:40px 20px;font:15px Inte
 .clh-faqtabs summary{display:flex;justify-content:space-between;padding:18px 4px;font-weight:600;cursor:pointer;list-style:none}.clh-faqtabs summary::-webkit-details-marker{display:none}
 .clh-faqtabs summary::after{content:"+";color:#B9F36B;font-size:20px;transition:transform .2s}.clh-faqtabs details[open] summary::after{transform:rotate(45deg)}
 .clh-faqtabs details p{margin:0 4px 18px;color:#C9CED2;line-height:1.6}
-.clh-faqtabs :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}`,
+.clh-faqtabs :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
+@media (max-width:319px){:where(body) .clh-faqtabs{padding:32px 14px}.clh-faqtabs .tl{flex-wrap:wrap;width:auto;max-width:100%}.clh-faqtabs [role=tab]{padding:8px 12px}}`,
 js:`(function(){
 var w=document.querySelector('[data-faqtabs]');if(!w)return;var tabs=w.querySelectorAll('[role=tab]');
 function sel(i,f){tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});if(f)tabs[i].focus();}
@@ -838,7 +841,8 @@ css:`.clh-orbit{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:
 .clh-orbit .sys:hover .ring{animation-play-state:paused}
 @keyframes clh-spin{to{transform:rotate(360deg)}}
 @media (max-width:760px){.clh-orbit{grid-template-columns:1fr;text-align:center}}
-@media (prefers-reduced-motion:reduce){.clh-orbit .ring{animation:none}}`,
+@media (prefers-reduced-motion:reduce){.clh-orbit .ring{animation:none}}
+@media (max-width:319px){:where(body) .clh-orbit{grid-template-columns:minmax(0,1fr);padding:40px 14px}.clh-orbit .sys{width:min(380px,62vw)}.clh-orbit .r1 i{--rad:min(106px,17vw)}.clh-orbit .r2 i{--rad:min(190px,29vw)}}`,
 js:``});
 
 R({c:'features', n:'Three-Step How It Works', d:'Three numbered steps connected by a dashed line that draws in when scrolled into view, each with icon, title and description.', l:'Easy', s:'.clh-how', p:'full', tags:['steps','process','how-it-works'],

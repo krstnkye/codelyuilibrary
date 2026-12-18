@@ -207,7 +207,8 @@ css:`.cl-dashbar{display:flex;justify-content:space-between;align-items:center;f
 .cl-dashbar-acts{display:flex;gap:10px;align-items:center}
 .cl-dashbar-search{padding:8px 14px;font:400 13px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:#1A1D20;border:1px solid #343A3F;border-radius:8px;outline:none;width:200px}
 .cl-dashbar-search:focus{border-color:#B9F36B}
-.cl-dashbar-btn{padding:8px 18px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#151719;background:#B9F36B;border:none;border-radius:8px;cursor:pointer}`});
+.cl-dashbar-btn{padding:8px 18px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#151719;background:#B9F36B;border:none;border-radius:8px;cursor:pointer}
+@media (max-width:319px){.cl-dashbar-acts{flex-wrap:wrap;width:100%}.cl-dashbar-search{flex:1 1 120px;width:auto;min-width:0}}`});
 
 /* ============ BADGES ============ */
 R({c:'badges',n:'Tag Input with Remove',d:'A tag/chip input that shows selected tags with remove buttons.',l:'Medium',s:'.cl-tags',
@@ -273,7 +274,8 @@ css:`.cl-srch{max-width:480px}
 .cl-srch-list{list-style:none;padding:4px;margin:4px 0 0;background:#22272B;border:1px solid #343A3F;border-radius:12px}
 .cl-srch-item{display:flex;justify-content:space-between;padding:10px 12px;border-radius:8px;cursor:pointer;font:400 14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
 .cl-srch-item:hover{background:#2B3136}
-.cl-srch-cat{font-size:12px;color:#899198}`});
+.cl-srch-cat{font-size:12px;color:#899198}
+@media (max-width:319px){.cl-srch-bar input{min-width:0;width:100%}}`});
 
 /* ============ EMPTY STATES ============ */
 R({c:'empty',n:'Empty Search Results State',d:'An empty state for search results with an illustration and suggestion.',l:'Easy',s:'.cl-nores',
@@ -299,7 +301,8 @@ css:`.cl-segtabs{display:inline-flex;padding:4px;background:#1A1D20;border-radiu
 .cl-segtab{padding:10px 24px;font:500 14px/1 var(--font-ui,Inter,sans-serif);color:#899198;background:none;border:none;border-radius:10px;cursor:pointer;transition:all .15s}
 .cl-segtab.on{color:#151719;background:#B9F36B}
 .cl-segtab:hover:not(.on){color:#F5F5F0;background:#22272B}
-@media(prefers-reduced-motion:reduce){.cl-segtab{transition:none}}`});
+@media(prefers-reduced-motion:reduce){.cl-segtab{transition:none}}
+@media (max-width:319px){:where(body) .cl-segtabs{flex-wrap:wrap;max-width:100%}.cl-segtab{padding:9px 9px;font-size:13px}}`});
 
 /* ============ AVATARS ============ */
 R({c:'avatars',n:'Avatar with Online Badge',d:'A circular avatar image with an online/offline status indicator.',l:'Easy',s:'.cl-avb',

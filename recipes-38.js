@@ -271,7 +271,8 @@ css:`.cl-chatin{display:flex;align-items:center;gap:8px;padding:8px 12px;backgro
 .cl-chatin-send{color:#B9F36B}
 .cl-chatin-in{flex:1;padding:6px 0;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:transparent;border:none;outline:none}
 .cl-chatin-in::placeholder{color:rgba(245,245,240,.3)}
-/* a11y: contrast and focus */.cl-chatin .cl-chatin-att{color:#848585}`});
+/* a11y: contrast and focus */.cl-chatin .cl-chatin-att{color:#848585}
+@media (max-width:319px){.cl-chatin-in{min-width:0;width:100%}}`});
 
 /* ============ CALENDAR ============ */
 R({c:'calendar',n:'Compact Month Calendar Widget',d:'A compact calendar widget showing the current month with today highlighted.',l:'Medium',s:'.cl-mincal',
@@ -355,7 +356,8 @@ css:`.cl-flipcd{display:flex;align-items:center;gap:8px}
 .cl-flipcd-num{padding:14px 18px;font:700 32px/1 var(--font-mono,JetBrains Mono,monospace);color:#F5F5F0;background:#151719;border:1px solid rgba(245,245,240,.08);border-radius:10px;min-width:64px;text-align:center;position:relative;overflow:hidden}
 .cl-flipcd-num::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(245,245,240,.06)}
 .cl-flipcd-unit span{font:600 11px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.6);text-transform:uppercase;letter-spacing:.04em}
-.cl-flipcd-sep{font:700 28px/1 var(--font-mono,JetBrains Mono,monospace);color:rgba(245,245,240,.4);padding-bottom:20px}`});
+.cl-flipcd-sep{font:700 28px/1 var(--font-mono,JetBrains Mono,monospace);color:rgba(245,245,240,.4);padding-bottom:20px}
+@media (max-width:319px){:where(body) .cl-flipcd{gap:4px}.cl-flipcd-num{min-width:0;padding:10px 8px;font-size:24px}.cl-flipcd-sep{font-size:20px}}`});
 
 /* ============ STATS ============ */
 R({c:'stats',n:'Comparison Stat Bar',d:'A horizontal bar comparing two values with labeled ends.',l:'Easy',s:'.cl-cmpbar',
