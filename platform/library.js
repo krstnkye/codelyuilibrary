@@ -78,7 +78,7 @@
       '<section class="cx-band" aria-labelledby="cx-h-fw"><span class="cx-eyebrow">Framework support</span><h2 id="cx-h-fw">Use it where you build</h2><p class="sub">Only formats with real, valid code are offered. Tailwind appears on components that ship a Tailwind version.</p><div class="cx-fw">' +
       buildSupportCards() + '</div></section>' +
 
-      '<section class="cx-band" aria-labelledby="cx-h-price"><div class="cx-cta"><div><span class="cx-eyebrow">Pricing</span><h2 id="cx-h-price" style="margin:8px 0 6px">Free while Codely grows</h2><p class="cx-muted" style="margin:0">The full library, playground, demo AI and local workspace are free. Pro features are on the way.</p></div><div class="cx-row"><a class="btn" href="#pricing">See plans</a><a class="btn pri" href="#components">Explore Components</a></div></div></section>' +
+      '<section class="cx-band" aria-labelledby="cx-h-access"><div class="cx-cta"><div><span class="cx-eyebrow">Membership</span><h2 id="cx-h-access" style="margin:8px 0 6px">One subscription. Complete member access.</h2><p class="cx-muted" style="margin:0">Every active paid member can use all available Codely member features. View your confirmed access dates in My Account.</p></div><div class="cx-row"><a class="btn" href="#account">My Account</a><a class="btn pri" href="#components">Explore Components</a></div></div></section>' +
       footer() + '</div>';
 
     var demoFrame = $('.cx-demo iframe', root);
@@ -103,7 +103,7 @@
   };
 
   function footer() {
-    return '<footer class="cx-foot"><div><b style="color:var(--c-text)">codely_</b> UI Library<br>Original components and code by the Codely Team.</div><nav aria-label="Footer"><a href="#components">Components</a><a href="#playground">Playground</a><a href="#ai">AI Studio</a><a href="#learn">Learn</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#settings">Settings</a></nav></footer>';
+    return '<footer class="cx-foot"><div><b style="color:var(--c-text)">codely_</b> UI Library<br>Original components and code by the Codely Team.</div><nav aria-label="Footer"><a href="#components">Components</a><a href="#playground">Playground</a><a href="#ai">AI Studio</a><a href="#learn">Learn</a><a href="#account">My Account</a><a href="#about">About</a><a href="#settings">Settings</a></nav></footer>';
   }
   CX.footer = footer;
 

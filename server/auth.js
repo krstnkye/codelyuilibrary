@@ -153,7 +153,8 @@ function createStore(file) {
 }
 
 function publicUser(u) {
-  return { id: u.id, email: u.email, name: u.name || '', avatar: u.avatar || '', role: u.role, status: statusOf(u), createdAt: u.createdAt, lastLoginAt: u.lastLoginAt || null, accessExpiresAt: u.accessExpiresAt || null, renewalRequired: accessExpired(u, Date.now()), disabled: !!u.disabled, mustChangePassword: !!u.mustChangePassword };
+  const status = statusOf(u), expired = accessExpired(u, Date.now()), active = status === 'active' && !u.disabled && !expired;
+  return { id: u.id, email: u.email, name: u.name || '', avatar: u.avatar || '', role: u.role, status: status, createdAt: u.createdAt, lastLoginAt: u.lastLoginAt || null, subscriptionStartedAt: u.paymentConfirmedAt || u.approvedAt || null, accessExpiresAt: u.accessExpiresAt || null, renewalRequired: expired, entitlement: u.role === 'admin' ? 'administrative' : active ? 'full-member-access' : 'inactive', fullAccess: u.role === 'admin' || active, disabled: !!u.disabled, mustChangePassword: !!u.mustChangePassword };
 }
 function adminView(u) {
   const v = Object.assign(publicUser(u), { paymentConfirmed: !!u.paymentConfirmed, approvedAt: u.approvedAt || null, approvedBy: u.approvedBy || null, tempExpiresAt: u.mustChangePassword ? u.tempExpiresAt || null : null });

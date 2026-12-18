@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-12T15:46:35.306Z",
+ "syncedAt": "2026-12-18T08:03:10.700Z",
  "stats": {
   "components": 809,
   "categories": 57,
@@ -19181,11 +19181,11 @@
    "hash": "d6969e23f3a84324"
   },
   {
-   "id": "page:#pricing",
+   "id": "page:#account",
    "kind": "page",
-   "title": "Pricing",
-   "href": "#pricing",
-   "hash": "2e301cf233bec0be"
+   "title": "Subscription access",
+   "href": "#account",
+   "hash": "04317830a9344fd7"
   },
   {
    "id": "page:#about",
@@ -48456,14 +48456,14 @@
    "hash": "2ab3d698f84fdaa3"
   },
   {
-   "key": "documentation:pricing",
-   "id": "pricing",
+   "key": "documentation:account",
+   "id": "account",
    "type": "documentation",
-   "name": "Pricing",
-   "summary": "Codely plans.",
+   "name": "Subscription access",
+   "summary": "View confirmed Codely membership status, access dates and renewal information.",
    "status": "documented",
    "source": "server/knowledge/pages.js",
-   "href": "#pricing",
+   "href": "#account",
    "tags": [
     "page"
    ],
@@ -48473,7 +48473,7 @@
    ],
    "limitations": [],
    "relations": [],
-   "hash": "ceebd23a7311ed2c"
+   "hash": "b0f821be1d816d12"
   },
   {
    "key": "documentation:about",

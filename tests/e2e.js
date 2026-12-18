@@ -120,10 +120,11 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await ep.waitForSelector('text=Your subscription access has ended');
   ok(await ep.isVisible('text=ask an admin to confirm your renewal'),'expired member sees a clear renewal message and cannot enter the app');
   await expiredContext.close();
-  for (const r of ['#home','#components','#component/neon-glow-button','#templates','#learn','#pricing','#about','#nope-404','#library','#explore']) {
+  for (const r of ['#home','#components','#component/neon-glow-button','#templates','#learn','#about','#nope-404','#library','#explore']) {
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);
   }
+  await p.goto(base+'#pricing');await p.waitForURL(/#account$/);ok(await p.getByRole('heading',{name:'Your account',exact:true}).isVisible(),'legacy pricing route redirects to My Account');
   await p.goto(base+'#components?q='+encodeURIComponent('Animated hero for a luxury brand'));await p.waitForTimeout(450);
   ok(await p.locator('[data-results] .cx-comp').count()>0&&/hero/i.test(await p.locator('[data-results] .cx-comp h3').first().textContent()),'natural-language component search ranks the requested family');
   await p.goto(base+'#components?q='+encodeURIComponent('quantum teleportation widget'));await p.waitForTimeout(450);
@@ -324,7 +325,6 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   ok(p.url().includes('#components?q=')&&await p.locator('[data-results] .cx-comp').count()>0&&await p.getByRole('heading',{name:'Three-Tier Pricing Table',exact:true}).isVisible(),'home search uses ranked approved resources before offering AI generation');
   await p.goto(base+'#learn');await p.waitForTimeout(400);ok(await p.locator('[data-list] a').count()===11,'11 lessons');
   await p.goto(base+'#learn/accessible-forms');await p.waitForTimeout(600);ok(await p.isVisible('text=Try it in the Playground'),'lesson renders with try-it');
-  await p.goto(base+'#pricing');await p.waitForTimeout(300);ok(await p.isVisible('text=Free while Codely grows'),'pricing');
   await p.goto(base+'#about');await p.waitForTimeout(300);ok(await p.isVisible('h1:has-text("Built by a creator, for creators.")'),'about');
   // Dec 9 additions: Tailwind tab, editor colouring, skip link, legacy previews sandboxed
   await p.goto(base+'#component/plus-icon-faq');await p.waitForTimeout(800);

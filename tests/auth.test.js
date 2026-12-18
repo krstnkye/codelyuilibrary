@@ -122,7 +122,9 @@ test('admin creates paid members, expired access blocks sessions, and confirmed 
   assert.equal((await admin.post('/api/admin/users/create', { name: 'Duplicate', email: 'paid@example.com', durationMonths: 2 })).status, 409);
 
   const member = browser(); await member.session();
-  assert.equal((await member.post('/api/auth/login', { email: 'paid@example.com', password: r.body.tempPassword })).status, 200);
+  const firstLogin = await member.post('/api/auth/login', { email: 'paid@example.com', password: r.body.tempPassword });
+  assert.equal(firstLogin.status, 200); assert.equal(firstLogin.body.user.entitlement, 'full-member-access'); assert.equal(firstLogin.body.user.fullAccess, true);
+  assert.equal(firstLogin.body.user.subscriptionStartedAt, r.body.user.approvedAt, 'member access starts from confirmed approval/payment time, not first login');
   assert.equal((await member.post('/api/auth/password', { password: GOOD })).status, 200);
   const paid = store.byEmail('paid@example.com');
   store.update(paid.id, { accessExpiresAt: new Date(Date.now() - 1000).toISOString() });

@@ -167,7 +167,8 @@
       author: r.author || AUTHOR,
       createdAt: r.added || DEFAULT_DATE,
       updatedAt: r.updated || r.added || DEFAULT_DATE,
-      tier: r.tier === 'pro' ? 'pro' : 'free',
+      tier: 'member',
+      entitlement: 'full-member-access',
       featured: featured,
       isSection: SECTION_CATS.indexOf(cat) !== -1 || r.p === 'full',
       isAnimation: ANIMATION_CATS.indexOf(cat) !== -1 || /@keyframes/.test(r.css || ''),
@@ -216,7 +217,6 @@
         limit: reg.list.length
       });
       var records = ranked.map(function (item) { return item.record; });
-      if (q.tier) records = records.filter(function (record) { return record.tier === q.tier; });
       if (q.sort === 'az') records.sort(function (a, b) { return a.name.localeCompare(b.name); });
       else if (q.sort === 'za') records.sort(function (a, b) { return b.name.localeCompare(a.name); });
       else if (q.sort === 'newest') records.sort(function (a, b) { return b.createdAt.localeCompare(a.createdAt) || b.order - a.order; });
@@ -232,7 +232,6 @@
       if (q.category && rec.category !== q.category) return;
       if (q.tag && rec.tags.indexOf(q.tag) === -1) return;
       if (q.framework && rec.frameworks.indexOf(q.framework) === -1) return;
-      if (q.tier && rec.tier !== q.tier) return;
       if (q.difficulty && rec.difficulty !== q.difficulty) return;
       if (q.section && !rec.isSection) return;
       if (q.animation && !rec.isAnimation) return;

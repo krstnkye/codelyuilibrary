@@ -106,7 +106,7 @@ platform/             Views. Each registers on window.CX.views and renders into 
   shell.js            CX helpers: router hook, toasts, dialogs, menus, preview stage, cards, themes, Ctrl+K
   library.js          Home, component explorer, templates, component detail page, ZIP export
   workspace.js        Playground, dashboard, projects, collections, favorites, brand kits, settings, a11y tool, share links
-  studio.js           AI Studio, learning center, pricing, about
+  studio.js           AI Studio, learning center, legacy pricing redirect, about
 
 content/learn.js      Lessons (data only)
 content/tailwind.js   Hand-written Tailwind versions keyed by component id (fills `tw` on matching recipes)
@@ -166,7 +166,7 @@ Done: everything listed at the top, covered by unit, server, security and browse
 
 Dec 9 polish pass: the Playground editor has syntax colouring (a highlighted layer under the textarea, no editor dependency), 26 components now ship a Tailwind version, older-style previews (`#cat/...`, Explorer, Showcase) use the same locked-down sandbox document as the rest of the app, page titles follow the heading on every route, and the Skip to content link no longer triggers the router.
 
-Coming Soon (marked in the app): account-sync UI, durable hosted AI credits, Pro and Team plans, and team sharing. Local Creator projects and brand kits remain stored per browser until the explicit account-sync UX is integrated.
+Codely is subscription-only. Every active paid member receives the same available member features; subscription duration may vary, but feature entitlements do not. Prices and durations are set separately by the founder and are not invented in the application. Local Creator projects and brand kits remain stored per browser until the explicit account-sync UX is integrated.
 
 The repository is intentionally dependency-light, so future edits can be made directly in this folder without a build step.
 

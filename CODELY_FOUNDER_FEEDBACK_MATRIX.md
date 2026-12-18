@@ -21,6 +21,7 @@ This matrix records actual integrated behavior. `PASS` requires source plus auto
 | FDR-015 | Genuine hosted AI generation | PARTIAL / provider-dependent | `core/ai.js`, `server/ai-provider.js`, `platform/studio.js` | Deterministic mode is labeled; real generation requires an authorized configured provider |
 | FDR-016 | Cross-device database persistence | BLOCKED for production | Agent 01 Project Core/PostgreSQL branches | Frontend state contracts exist; authoritative database integration remains Agent 01-owned |
 | FDR-017 | New login opens `#home` with sidebar closed and full-width content | PASS | `auth/auth.js`, `platform/account.js`, `index.html`, `app.js`, `style.css` | Browser verifies home route, pre-paint collapsed state, full-width main, hamburger open/close and ARIA state |
+| FDR-018 | Subscription-only business model with equal active-member access | Integrated into founder master; independent verification pending | `CODELY_BUSINESS_MODEL.md`, `server/auth.js`, `platform/account.js`, `platform/library.js`, `platform/studio.js`, `platform/shell.js`, `core/registry.js` | Legacy Pricing redirects to My Account in the maintained browser suite; active/expired access remains server-enforced; 14/14 focused policy/authentication tests and complete browser suite pass. No prices, payment processor or real-data migration introduced |
 
 ## Current component inventory
 
