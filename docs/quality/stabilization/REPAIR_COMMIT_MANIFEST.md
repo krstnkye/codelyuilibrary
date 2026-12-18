@@ -12,6 +12,7 @@ Attribution is **measured**: an ID is listed under a commit when that commit cha
 | `6e47e09` | repair(components): WCAG 1.4.3 contrast, accessible names and reduced-motion fallbacks — AWAITING INDEPENDENT ACCEPTANCE | 46 |
 | `ff37b59` | repair(components): dual-panel-hero buttons wrap at 320px (root was 322px, 1px document overflow the engine tolerated) — AWAITING INDEPENDENT ACCEPTANCE | 1 |
 | `b445376` | repair(components): checkpoint 2 — Codex 03 independent findings on bfb6ede (10 IDs) — AWAITING INDEPENDENT ACCEPTANCE | 10 |
+| `04619cf` | repair(components): collapsible-print-preview prints section titles as headings (owner decision) — AWAITING INDEPENDENT ACCEPTANCE | 1 |
 
 Distinct component IDs changed across all commits: **165** (all in `repaired-ids.json`; no other component changed; none added or removed).
 Other commits on the branch (no component change): knowledge regeneration, motion-acceptance tool, e2e:stabilization suite, reports.
@@ -232,3 +233,11 @@ repair(components): checkpoint 2 — Codex 03 independent findings on bfb6ede (1
 | `magnetic-buttons` | CP2-codex03 | `e590723ef3b623f6` | `bbb642e0bba3267b` |
 | `social-share-row` | D-contrast+CP2-codex03 | `2b48cf9d09115ce6` | `85c6f138d81d71e7` |
 | `user-menu-dropdown` | CP2-codex03 | `2e6f708db02296ac` | `9a6c11fb114b0c58` |
+
+## `04619cf1fdf078a733891182e0be71538bf884f3`
+
+repair(components): collapsible-print-preview prints section titles as headings (owner decision) — AWAITING INDEPENDENT ACCEPTANCE
+
+| ID | Workstream | Fingerprint before | Fingerprint after |
+|---|---|---|---|
+| `collapsible-print-preview` | CP2-codex03 | `dc6815b2c690859c` | `5c2124de5cc38d30` |
