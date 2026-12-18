@@ -23,7 +23,10 @@ css:`.cl-pprev{border:1px solid rgba(21,23,25,.1);border-radius:10px;overflow:hi
 .cl-pprev summary{padding:12px 16px;font:600 14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:#151719;cursor:pointer;list-style:none}
 .cl-pprev summary::marker{display:none}
 .cl-pprev-body{padding:16px;color:#151719;background:#F5F5F0}
-@media print{.cl-pprev{border:none}.cl-pprev summary{display:none}.cl-pprev-body{display:block!important;padding:0}}`});
+@media print{.cl-pprev{border:none}.cl-pprev summary{display:block;padding:0 0 8px;background:none;color:#151719;font-size:16px;break-after:avoid;page-break-after:avoid}.cl-pprev-body{display:block!important;padding:0}}`,
+js:`(function(){var d=[].slice.call(document.querySelectorAll('.cl-pprev')),was=[];
+window.addEventListener('beforeprint',function(){was=d.map(function(x){var o=x.open;x.open=true;return o;});});
+window.addEventListener('afterprint',function(){d.forEach(function(x,i){x.open=!!was[i];});});})();`});
 
 R({c:'print',n:'Print Page Header',d:'A header bar with logo placeholder and date that appears only in print.',l:'Easy',s:'.cl-phdr',
 h:'<div class="cl-phdr"><span class="cl-phdr-logo">Codely</span><span class="cl-phdr-date">Dec 2026</span></div>',

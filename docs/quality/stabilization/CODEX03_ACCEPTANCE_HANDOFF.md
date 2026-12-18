@@ -261,3 +261,10 @@ Please also check by hand:
 3. Try it once with the section open; it should stay open.
 
 The summary label is not printed by the original design; the owner can ask for it.
+
+### Print titles (owner decision, 2026-12-18)
+
+Section titles now print as headings (print-only; the screen is unchanged). Please check:
+1. `node tools/quality/probes/print-acceptance.js . work/quality/acc2/print` → c1–c6 pass, each title printed once, before its body and on the same page.
+2. `node tools/quality/probes/print-orphan-sweep.js work/quality/acc2/print` (optionally `940 1010 2`) → 0 orphaned.
+3. In a real browser: Print → Save as PDF with sections closed. Each title should appear once as a heading above its text, with no ▸ marker.

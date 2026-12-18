@@ -11,7 +11,7 @@
  *              paragraphs each, to force a multi-page PDF
  * Each context: real page.pdf() (A4) -> pdftotext (poppler) -> every expected marker present
  * exactly once; page count; no blank page; on-screen <details> state identical before and after
- * printing; no clipping in print media; keyboard toggle (Enter, Space) and the accessible
+ * printing; each section title printed once, before its body and on the same page; no clipping in print media; keyboard toggle (Enter, Space) and the accessible
  * expanded state work before and after printing.
  * Requires pdftotext on PATH. Read-only: writes only into <outDir>.
  */
@@ -62,10 +62,10 @@ const { readZip } = require(path.join(ROOT, 'tools/quality/lib/zip-read.js'));
   const stressDir = path.join(OUT, 'stress'); write(stressDir, prep.exportFiles.filter((f) => f.path !== 'index.html').concat([{ path: 'index.html', content: stress }]));
 
   const contexts = [
-    { name: 'preview', url: 'file:///' + path.join(OUT, 'preview.html').replace(/\\/g, '/'), markers: ['This content expands for print output.'], minPages: 1 },
-    { name: 'export', url: 'file:///' + path.join(exportDir, 'index.html').replace(/\\/g, '/'), markers: ['This content expands for print output.'], minPages: 1 },
-    { name: 'zip', url: 'file:///' + path.join(zipDir, 'index.html').replace(/\\/g, '/'), markers: ['This content expands for print output.'], minPages: 1 },
-    { name: 'stress', url: 'file:///' + path.join(stressDir, 'index.html').replace(/\\/g, '/'), markers: [1, 2, 3, 4].flatMap((s) => Array.from({ length: 40 }, (_, m) => `S${s}-P${String(m + 1).padStart(2, '0')}`)), minPages: 2 },
+    { name: 'preview', url: 'file:///' + path.join(OUT, 'preview.html').replace(/\\/g, '/'), markers: ['This content expands for print output.'], titles: ['Print preview section'], minPages: 1 },
+    { name: 'export', url: 'file:///' + path.join(exportDir, 'index.html').replace(/\\/g, '/'), markers: ['This content expands for print output.'], titles: ['Print preview section'], minPages: 1 },
+    { name: 'zip', url: 'file:///' + path.join(zipDir, 'index.html').replace(/\\/g, '/'), markers: ['This content expands for print output.'], titles: ['Print preview section'], minPages: 1 },
+    { name: 'stress', url: 'file:///' + path.join(stressDir, 'index.html').replace(/\\/g, '/'), markers: [1, 2, 3, 4].flatMap((s) => Array.from({ length: 40 }, (_, m) => `S${s}-P${String(m + 1).padStart(2, '0')}`)), titles: ['Section 1', 'Section 2', 'Section 3', 'Section 4'], minPages: 2 },
   ];
   const results = {};
   for (const c of contexts) {
@@ -96,6 +96,10 @@ const { readZip } = require(path.join(ROOT, 'tools/quality/lib/zip-read.js'));
     r.pages = pages.length; r.blankPages = pages.filter((x) => !x.trim()).length;
     const count = (m) => txt.split(m).length - 1;
     r.markers = c.markers.length; r.missing = c.markers.filter((m) => count(m) === 0); r.duplicated = c.markers.filter((m) => count(m) > 1);
+    /* section titles: each printed exactly once, in order, on the same page as the first line of its body (not orphaned) */
+    r.titles = c.titles.map((t, i) => { const firstBody = c.name === 'stress' ? `S${i + 1}-P01` : c.markers[0]; const tp = pages.findIndex((pg) => pg.includes(t)), bp = pages.findIndex((pg) => pg.includes(firstBody));
+      return { title: t, count: count(t), page: tp + 1, firstBodyPage: bp + 1, beforeBody: txt.indexOf(t) >= 0 && txt.indexOf(t) < txt.indexOf(firstBody) }; });
+    r.titlesOk = r.titles.every((t) => t.count === 1 && t.page === t.firstBodyPage && t.beforeBody);
     if (c.name === 'stress') { /* order preserved across pages */ let last = -1, ordered = true; for (const m of c.markers) { const i = txt.indexOf(m); if (i < last) ordered = false; last = i; } r.inOrder = ordered;
       r.pageOfFirst = {}; [1, 2, 3, 4].forEach((s) => { r.pageOfFirst['S' + s] = pages.findIndex((pg) => pg.includes(`S${s}-P01`)) + 1; }); }
     /* keyboard + a11y, before and after printing */
@@ -108,8 +112,8 @@ const { readZip } = require(path.join(ROOT, 'tools/quality/lib/zip-read.js'));
     r.pass = {
       c1_allExpandedInPrint: r.missing.length === 0 && r.print.every((x) => x.bodyH > 0),
       c2_screenStateUnchanged: JSON.stringify(r.stateBefore) === JSON.stringify(r.stateAfterPdf) && JSON.stringify(r.stateBefore) === JSON.stringify(r.stateAfterPrintEvents),
-      c3_noClipDupMissing: r.missing.length === 0 && r.duplicated.length === 0 && r.print.every((x) => !x.clippedByBody && !x.clippedBySection),
-      c4_pagination: r.pages >= c.minPages && r.blankPages === 0 && (c.name !== 'stress' || r.inOrder === true),
+      c3_noClipDupMissing: r.missing.length === 0 && r.duplicated.length === 0 && r.titlesOk && r.print.every((x) => !x.clippedByBody && !x.clippedBySection),
+      c4_pagination: r.pages >= c.minPages && r.blankPages === 0 && r.titles.every((t) => t.page === t.firstBodyPage) && (c.name !== 'stress' || r.inOrder === true),
       c5_keyboardA11y: r.keyboardAfterPrint.focused === 'SUMMARY' && r.keyboardAfterPrint.enterToggles && r.keyboardAfterPrint.spaceToggles && r.keyboardAfterPrint.restored
         && !!r.ariaBefore && r.ariaBefore.expanded === r.stateBefore[0] && !!r.ariaAfter && r.ariaAfter.expanded === r.stateBefore[0] && !!r.keyboardAfterPrint.ariaAfterEnter && r.keyboardAfterPrint.ariaAfterEnter.expanded === !r.stateBefore[0],
     };

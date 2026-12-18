@@ -112,3 +112,13 @@ Each place gets a real `page.pdf()` (A4), the PDF text is read with `pdftotext`,
 Evidence is in `checkpoint2/print-acceptance/before|after/`: the PDFs per place, the `pdftotext` output and `print-acceptance.json`.
 
 Design note for the owner and Codex 03 (not changed): the recipe's original print CSS hides the `<summary>` toggle label in print (`@media print{.cl-pprev summary{display:none}}`). The PDF therefore has the section **bodies** but not the toggle labels. That is the original design, and I left it alone. If you want section titles to print as headings, it is a one-line change in the recipe — say the word.
+
+### Section titles print as headings (owner decision, 2026-12-18)
+
+The owner chose "Print titles as headings". This is a print-only change in the recipe's `@media print`. The `<summary>` was `display:none` in print. It now prints as a plain heading above its contents: block, dark ink on the page, 16px, no background, `break-after:avoid`. There's no toggle marker in print either (`list-style:none` and `::marker` hidden, as on screen). The on-screen look is unchanged.
+
+Re-run of the six criteria (`after-titles/`): **all pass in preview, HTML export, ZIP and the 5-page stress PDF.** The probe now also requires each title to be printed exactly once, before its body and on the same page as the first line of its body (preview/export/ZIP: "Print preview section" ×1; stress: Section 1–4 ×1 each, on pages 1/2/3/4, in order).
+
+Orphan sweep (`tools/quality/probes/print-orphan-sweep.js`): section 2's title was moved down the page in 20px steps (0–1100px) and in 2px steps across the page boundary (940–1010px), 92 positions in all. It printed on the same page as its body every time, including where it crosses from page 1 to page 2. Control without `break-after:avoid`: also 0 orphans. Chromium already keeps this title with its body, so the rule is a safeguard for other print engines, and this sweep cannot prove its effect in Chrome.
+
+Regression for this change: the engine at six widths (0px overflow) and in the standalone export at 390/1440 (0px) passes; contract v1 0/0; `compare.js` 0 regressions. `npm run check`, `npm run lint`, `npm run e2e:repairs` and knowledge sync pass. `npm test` is 239/241 under load, and the 2 timing tests pass 2/2 when run alone (pre-existing).
