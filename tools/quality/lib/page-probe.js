@@ -111,15 +111,79 @@ function measureRender(opts) {
     var low = [], sampled = 0;
     function parse(c) { var m = c && c.match(/rgba?\(([^)]+)\)/); if (!m) return null; var p = m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
     function lum(c) { var a = [c[0], c[1], c[2]].map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; }
-    function bgOf(el) {
-      for (var p = el; p; p = p.parentElement) {
-        var cs = getComputedStyle(p);
-        if (cs.backgroundImage && cs.backgroundImage !== 'none') return null; /* gradient/image: unknown */
-        if (cs.filter !== 'none' || cs.mixBlendMode !== 'normal' || cs.backdropFilter && cs.backdropFilter !== 'none') return null;
-        var c = parse(cs.backgroundColor); if (c && c[3] >= 0.99) return c; if (c && c[3] > 0.05) return null; /* translucent: unknown */
-      }
-      return parse(getComputedStyle(document.documentElement).backgroundColor) || [255, 255, 255, 1];
+    /* Effective background behind a text element (Phase 11.1). The old walk used DOM ancestors only, so a label
+       painted over a sibling layer (sliding tab indicator, badge chip) or positioned outside its coloured parent
+       was measured against the wrong colour. Now the background is resolved by paint order at points inside the
+       text's own line boxes: every element under the text at that point (document.elementsFromPoint, with hit
+       testing forced on so pointer-events:none layers count) is composited bottom-up with its alpha and
+       opacity. A gradient layer resolves to its worst colour stop only when every stop is solid; images,
+       filters, blend modes, backdrop filters or unresolved gradients make the sample indeterminate, which is
+       reported and never counted as a pass. Returns {bgs:[colour per point]} or {indeterminate:reason}. */
+    function over(top, a, under) { return [top[0] * a + under[0] * (1 - a), top[1] * a + under[1] * (1 - a), top[2] * a + under[2] * (1 - a), 1]; }
+    function opacityOf(el) { var o = 1; for (var q = el; q && q.nodeType === 1; q = q.parentElement) o *= +getComputedStyle(q).opacity; return o; }
+    function stops(img) {
+      if (!/^(repeating-)?(linear|radial|conic)-gradient\(/.test(img) || /url\(/.test(img) || img.indexOf('gradient(') !== img.lastIndexOf('gradient(')) return null;
+      var cs = img.match(/rgba?\([^)]+\)/g); if (!cs || cs.length < 2) return null;
+      var out = cs.map(parse); return out.some(function (c) { return !c || c[3] < 0.99; }) ? null : out;
     }
+    function layersAt(x, y, t) {
+      var stack = document.elementsFromPoint(x, y), i = stack.indexOf(t);
+      if (i < 0) { for (i = 0; i < stack.length && !t.contains(stack[i]); i++); if (i === stack.length) return null; }
+      return stack.slice(i).reverse(); /* bottom (html) first, text element last */
+    }
+    function bgAt(x, y, t) {
+      var layers = layersAt(x, y, t); if (!layers) return { indeterminate: 'text not hit-testable' };
+      var canvas = parse(getComputedStyle(document.documentElement).backgroundColor);
+      var acc = [[255, 255, 255, 1]]; /* a set of candidate colours: more than one only after a resolved gradient */
+      if (canvas && canvas[3] > 0.05) acc = acc.map(function (u) { return over(canvas, canvas[3], u); });
+      /* composite one painted box (element or pseudo-element) onto acc; returns a reason when it cannot be resolved */
+      function paint(cs, op, what) {
+        if (cs.filter !== 'none' || cs.mixBlendMode !== 'normal' || (cs.backdropFilter && cs.backdropFilter !== 'none')) return 'filter or blend on ' + what;
+        if (cs.backgroundImage && cs.backgroundImage !== 'none') {
+          if (op <= 0.01) return null;
+          var st = stops(cs.backgroundImage); if (!st || op < 0.99) return 'image or translucent gradient on ' + what;
+          acc = st; return null;
+        }
+        var c = parse(cs.backgroundColor); if (!c || c[3] * op <= 0.01) return null;
+        acc = acc.map(function (u) { return over(c, c[3] * op, u); }); return null;
+      }
+      /* Absolutely positioned ::before/::after boxes are not returned by elementsFromPoint. Their used offsets
+         are in px, so their box is rebuilt from the host's padding box. One with z-index < 0 paints under the text
+         and is composited; a visible one at z-index >= 0 over the sample point may cover the glyphs, so the
+         sample is indeterminate rather than guessed. */
+      function pseudoAt(e, which, op) {
+        var ps = getComputedStyle(e, which);
+        if (ps.content === 'none' || ps.content === 'normal' || ps.display === 'none' || ps.visibility === 'hidden' || !/^(absolute|fixed)$/.test(ps.position)) return null;
+        var bgc = parse(ps.backgroundColor), vis = (ps.backgroundImage && ps.backgroundImage !== 'none') || (bgc && bgc[3] > 0.01);
+        var pop = op * +ps.opacity; if (!vis || pop <= 0.01) return null;
+        var hr = e.getBoundingClientRect(), hcs = getComputedStyle(e), ox = ps.position === 'fixed' ? 0 : hr.left + parseFloat(hcs.borderLeftWidth), oy = ps.position === 'fixed' ? 0 : hr.top + parseFloat(hcs.borderTopWidth);
+        var L = ox + parseFloat(ps.left), T = oy + parseFloat(ps.top), W = parseFloat(ps.width), H = parseFloat(ps.height);
+        if (!(W > 0 && H > 0) || isNaN(L) || isNaN(T) || x < L || x > L + W || y < T || y > T + H) return null;
+        if (!(parseInt(ps.zIndex, 10) < 0)) return 'pseudo-element ' + which + ' of ' + describe(e) + ' may cover the text';
+        return paint(ps, pop, describe(e) + which);
+      }
+      for (var li = 0; li < layers.length; li++) {
+        var e = layers[li]; if (e === document.documentElement) continue;
+        var op = opacityOf(e), why = paint(getComputedStyle(e), op, describe(e));
+        if (!why) why = pseudoAt(e, '::before', op);
+        if (!why) why = pseudoAt(e, '::after', op);
+        if (why) return { indeterminate: why };
+      }
+      return { bgs: acc };
+    }
+    function textPoints(t) {
+      var pts = [], range = document.createRange();
+      for (var k = 0; k < t.childNodes.length && pts.length < 3; k++) {
+        var n = t.childNodes[k]; if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+        range.selectNodeContents(n); var rects = range.getClientRects();
+        for (var q = 0; q < rects.length && pts.length < 3; q++) { var rc = rects[q]; if (rc.width < 1 || rc.height < 1) continue;
+          var cy = rc.top + rc.height / 2; [0.5, 0.15, 0.85].forEach(function (f) { var x = rc.left + rc.width * f; if (pts.length < 3 && x >= 0 && x < innerWidth && cy >= 0 && cy < innerHeight) pts.push([x, cy]); }); }
+      }
+      return pts;
+    }
+    var indeterminate = [], hitStyle = document.createElement('style');
+    hitStyle.textContent = '*,*::before,*::after{pointer-events:auto!important}';
+    document.head.appendChild(hitStyle);
     for (var j = 0; j < all.length && sampled < 80; j++) {
       var t = all[j];
       var direct = false; for (var k = 0; k < t.childNodes.length; k++) if (t.childNodes[k].nodeType === 3 && t.childNodes[k].nodeValue.trim().length > 1) { direct = true; break; }
@@ -129,13 +193,24 @@ function measureRender(opts) {
       var tr = t.getBoundingClientRect(); if (tr.width < 2 || tr.height < 2) continue;
       if (tcs.webkitTextFillColor && /rgba\(0, 0, 0, 0\)|transparent/.test(tcs.webkitTextFillColor)) continue; /* gradient text */
       if (tcs.textShadow && tcs.textShadow !== 'none') continue;
-      var fg = parse(tcs.color), bg = bgOf(t); if (!fg || !bg) continue;
+      var fg0 = parse(tcs.color); if (!fg0) continue;
+      var pts = textPoints(t); if (!pts.length) continue;
+      /* the text's own background is behind its glyphs, so it is a layer like any other (t is last in the stack) */
+      var worst = Infinity, why = null;
+      for (var pi = 0; pi < pts.length; pi++) {
+        var b = bgAt(pts[pi][0], pts[pi][1], t); if (b.indeterminate) { why = b.indeterminate; break; }
+        b.bgs.forEach(function (bg) {
+          var fg = fg0[3] < 0.99 ? over(fg0, fg0[3], bg) : fg0;
+          var L1 = lum(fg), L2 = lum(bg), ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+          if (ratio < worst) worst = ratio;
+        });
+      }
+      if (why) { indeterminate.push({ el: describe(t), reason: why }); continue; }
       sampled++;
-      if (fg[3] < 0.99) fg = [fg[0] * fg[3] + bg[0] * (1 - fg[3]), fg[1] * fg[3] + bg[1] * (1 - fg[3]), fg[2] * fg[3] + bg[2] * (1 - fg[3]), 1];
-      var L1 = lum(fg), L2 = lum(bg), ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
-      if (ratio < opts.contrastMin) low.push({ el: describe(t), text: t.textContent.trim().slice(0, 40), ratio: Math.round(ratio * 100) / 100 });
+      if (worst < opts.contrastMin) low.push({ el: describe(t), text: t.textContent.trim().slice(0, 40), ratio: Math.round(worst * 100) / 100 });
     }
-    res.contrast = { sampled: sampled, low: low.slice(0, 5), lowCount: low.length };
+    hitStyle.remove();
+    res.contrast = { sampled: sampled, low: low.slice(0, 5), lowCount: low.length, indeterminate: indeterminate.slice(0, 5), indeterminateCount: indeterminate.length };
   }
   if (opts.motion) {
     var anims = document.getAnimations ? document.getAnimations() : [];

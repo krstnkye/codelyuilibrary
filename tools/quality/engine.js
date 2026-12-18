@@ -249,7 +249,7 @@ async function browserPhase(w, comp, r, a, evDir) {
     set(r, 'no-h-overflow', ov.length ? 'fail' : 'pass', ov.map((v) => v + 'px: scrollWidth ' + per[v].m.scrollWidth + ' > ' + per[v].m.vw + ' (' + per[v].m.offenders.map((o) => o.el + '→' + o.right).join(', ') + ')'), ov.length ? { failingViewports: ov } : {});
     const errV = vws.filter((v) => per[v].errs.length);
     set(r, 'js-runtime', errV.length ? 'fail' : 'pass', [...new Set(errV.flatMap((v) => per[v].errs))].slice(0, 6), errV.length ? { failingViewports: errV } : {});
-    if (want('contrast')) { const c = per[1024] && per[1024].m && per[1024].m.contrast; set(r, 'contrast', !c ? 'untested' : c.lowCount ? 'fail' : c.sampled ? 'pass' : 'skipped', c && c.lowCount ? c.low.map((x) => `${x.el} "${x.text}" ${x.ratio}:1`) : [], c && !c.sampled ? { reason: 'no measurable text (gradients, images or no text)' } : { sampled: c && c.sampled }); }
+    if (want('contrast')) { const c = per[1024] && per[1024].m && per[1024].m.contrast; set(r, 'contrast', !c ? 'untested' : c.lowCount ? 'fail' : c.sampled ? 'pass' : 'skipped', c && c.lowCount ? c.low.map((x) => `${x.el} "${x.text}" ${x.ratio}:1`) : [], Object.assign(c && !c.sampled ? { reason: 'no measurable text (gradients, images or no text)' } : { sampled: c && c.sampled }, c && c.indeterminateCount ? { indeterminate: c.indeterminateCount, indeterminateSamples: c.indeterminate } : {})); }
     if (want('accessible-names')) { const u = per[1024] && per[1024].unnamed; set(r, 'accessible-names', u == null ? 'untested' : u.length ? 'fail' : 'pass', u && u.length ? [u.length + ' unnamed: ' + u.join(', ')] : []); }
   }
 
