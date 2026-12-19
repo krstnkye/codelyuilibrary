@@ -65,8 +65,10 @@
   ];
 
   function slugify(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
-  /* Must match app.js rid(): existing favourites/collections are keyed by it. */
-  function rid(r) { return r.n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''); }
+  /* Canonical public component ID. Strip punctuation-created dashes from both
+     ends so quoted, emoji-prefixed and em-dash-wrapped names keep the IDs used
+     by the registry, routes, saved collections and exports. */
+  function rid(r) { return r.n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
 
   function deriveTags(r) {
     var css = r.css || '', js = r.js || '', h = r.h || '', t = [];

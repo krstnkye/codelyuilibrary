@@ -743,7 +743,7 @@ function getAllRecipes(){
   var arr=[];for(var k in R){
     var r=R[k];
     if(r&&typeof r==='object'){
-      if(r.id==null)r.id=r.n?String(r.n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,''):String(k);
+      if(r.id==null)r.id=r.n?(A&&A.rid?A.rid(r):String(r.n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')):String(k);
       if(r.title==null)r.title=r.n||String(k);
       if(r.cat==null)r.cat=r.c;
       if(r.desc==null)r.desc=r.d;
