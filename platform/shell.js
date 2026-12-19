@@ -519,6 +519,9 @@
   };
   var AUTH_VIEWS = { login: 1, signup: 1, 'set-password': 1, 'admin/login': 1 };
   CX.tryRoute = function (hash, app) {
+    /* A pending logout is not authorization state, but every initialized route must
+       preserve concealment until the server confirms revocation. */
+    if (CX.auth && CX.auth.guardPendingSignOut && CX.auth.guardPendingSignOut()) return true;
     var r = parse(hash || location.hash || '#home');
     if (!AUTH_VIEWS[r.path] && !AUTH_VIEWS[r.view] && CX.auth && CX.auth.loaded && !CX.auth.user && !CX.auth.offline) {
       location.hash = '#login';

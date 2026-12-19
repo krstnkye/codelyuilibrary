@@ -639,6 +639,12 @@
   var baseInit = CX.init;
   var watchPending = false;
   function isSignOutPending() { return auth.signOutPending || storedPending(); }
+  auth.guardPendingSignOut = function () {
+    if (!isSignOutPending()) return false;
+    showSignOutRetry('Finishing an interrupted sign-out…');
+    revokePending();
+    return true;
+  };
   function watch() {
     if (watchPending) return;
     watchPending = true;
@@ -648,7 +654,7 @@
     }, function () { watchPending = false; });
   }
   CX.init = function (capi) {
-    if (isSignOutPending()) { CX.tryRoute = function () { return true; }; showSignOutRetry('Finishing an interrupted sign-out…'); revokePending(); return; }
+    if (auth.guardPendingSignOut()) return;
     baseInit(capi); mountTopbar(); mountSidebar(); watch();
     setInterval(watch, 60000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) watch(); });
