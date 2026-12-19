@@ -91,3 +91,17 @@
 | Honest quality status | 937 component-factory review warnings remain. Four serious accessibility findings are documented as audit-tool limitations and still need independent verification. Per-recipe copy/export and screen-reader validation remain incomplete. |
 | Preserved Agent 02 behavior | Search Intelligence, Functional Excellence, synchronization fixes, closed-sidebar login, Admin Console corrections and shared UI files were not replaced in this batch |
 | Transfer and continuation | Agent 03 should independently test combined checkpoint `544b6fa98cf4e2d2eee00a4c539b6021ab1db5fd`. After acceptance, semantically reconcile Claude recipes 1–22 and shared About/mascot, Code Check & Fix, Brand Kit, Playground, dashboard and navigation changes in separate reviewed batches. Preserve the 937 review warnings, four accessibility verification cases, and incomplete per-recipe copy/export and screen-reader coverage as open limitations. Do not merge the raw recovery branch into master. |
+## 2026-12-19 — Agent 02 core application stabilization checkpoint 3
+
+| Field | Value |
+|---|---|
+| Source branch | `codex/agent02-core-application-repairs` based on `529eb9cc226c0a1e09bf996c5c92e4b74429e4f1` |
+| Published implementation | `7493c7a7e0497c74664b94d32b137cb307d14a9c` before the documentation commit |
+| Integrated repairs | Canonical leading-dash ID generation; 84-ID motion controls; font-selector accessibility; enlarged-preview focus containment; code tab/panel relationships; command-menu active-descendant lifecycle; account focus contrast; reduced-motion sign-in feedback |
+| Search budgets | Existing limits unchanged; seven runs: build 8.99–17.52 ms / 1,500 ms, 50 searches 190.94–221.79 ms / 750 ms |
+| Inventory | 2,186 IDs preserved across 57 categories |
+| Validation | 246/246 automated tests; full maintained browser suite passed; 84/84 targeted motion/quality set; repository/Knowledge errors 0 |
+| Open quality evidence | 937 factory review warnings remain; no screen-reader acceptance; four JS-timer components have no direct timing contract |
+| Conflicts | Codex 01 owns durable sign-out; no sign-out implementation was modified. Main and production unchanged. |
+| Acceptance handoff | `docs/quality/stabilization/checkpoint3/ACCESSIBILITY_REPAIR_MANIFEST.md` |
+| Next continuation | Independent Codex 03 acceptance, followed by Codex 01 semantic integration; production remains HOLD. |
