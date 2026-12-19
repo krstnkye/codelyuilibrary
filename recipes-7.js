@@ -108,7 +108,7 @@ h:`<div class="cl-umenu"><button aria-expanded="false" aria-haspopup="true"><img
 css:`.cl-umenu{position:relative;color:#F5F5F0;margin-bottom:180px}
 .cl-umenu>button{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid #343A3F;background:#22272B;color:inherit;font:inherit;cursor:pointer}
 .cl-umenu img{width:32px;height:32px;border-radius:50%;object-fit:cover}
-.cl-umenu ul{position:absolute;top:calc(100% + 8px);left:0;min-width:190px;list-style:none;margin:0;padding:6px;border-radius:14px;background:#22272B;border:1px solid #343A3F;box-shadow:0 18px 40px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s}
+.cl-umenu ul{position:absolute;top:calc(100% + 8px);left:0;min-width:min(190px,calc(50vw + 50% - 24px));list-style:none;margin:0;padding:6px;border-radius:14px;background:#22272B;border:1px solid #343A3F;box-shadow:0 18px 40px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s}
 .cl-umenu>button[aria-expanded=true]+ul{opacity:1;visibility:visible;transform:none}
 .cl-umenu a{display:block;padding:9px 12px;border-radius:8px;color:#F5F5F0;text-decoration:none;font-size:14px}
 .cl-umenu a:hover,.cl-umenu a:focus{background:#2B3136;outline:none}
