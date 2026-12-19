@@ -11,9 +11,10 @@ The server session remains the authorization boundary. The browser marker never 
 1. Before requesting `/api/auth/logout`, the initiating tab conceals protected content and records `codely-signout-pending` in both `sessionStorage` and `localStorage`.
 2. The `localStorage` record contains only a timestamp. Its storage event causes other same-origin tabs to conceal protected content.
 3. New tabs and ordinary browser restarts read the durable marker during application initialization, render only the retry state, and revalidate with the server.
-4. A successful logout response, or a successful session check that returns no user, is the only condition that clears the marker and reports sign-out as complete.
-5. Network errors keep the application concealed. Retry is bounded with exponential backoff, reacts to the `online` event, and remains manually available.
-6. A newly authenticated session clears a stale marker only after the server has accepted normal credential authentication.
+4. The shared `CX.tryRoute` dispatcher invokes `auth.guardPendingSignOut()` before resolving platform or legacy routes. This keeps already initialized tabs concealed during internal links, programmatic routing, Back/Forward, offline retries, and direct route-dispatch calls.
+5. A successful logout response, or a successful session check that returns no user, is the only condition that clears the marker and reports sign-out as complete.
+6. Network errors keep the application concealed. Retry is bounded with exponential backoff, reacts to the `online` event, and remains manually available.
+7. A newly authenticated session clears a stale marker only after the server has accepted normal credential authentication.
 
 ## Stale-state recovery
 
@@ -37,6 +38,7 @@ The server session remains the authorization boundary. The browser marker never 
 - same-tab concealment, Back/Forward/direct-route persistence, and retry;
 - no Force Leave bypass;
 - cross-tab concealment;
+- internal-link, programmatic, Back, Forward and direct-dispatch concealment after application initialization;
 - a newly opened tab during interrupted sign-out;
 - ordinary browser restart with cookie and durable marker preserved;
 - offline ambiguity without a false success message;

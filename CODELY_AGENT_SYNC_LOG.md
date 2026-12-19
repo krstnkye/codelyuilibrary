@@ -13,6 +13,16 @@
 | Integration status | Isolated only; Agent 03 acceptance and authorized master integration required |
 | Protected state | Founder master, private data, main, frozen beta and deployments unchanged |
 
+## 2026-12-19 — pending-sign-out route-guard repair
+
+| Field | Value |
+|---|---|
+| Accepted base | `d9667d72fab957a277b4b95e53e6cfccdecb66be` |
+| Independent result | 38 maintained auth checks, eight independent scenarios and `npm run check` passed; source review held integration for missing runtime dispatcher guard |
+| Repair | `platform/shell.js` invokes the auth-owned pending guard before route resolution; `platform/account.js` exposes the guard without treating it as authorization |
+| New regression coverage | Internal/programmatic navigation, Back, Forward, direct dispatch and offline navigation during pending revocation |
+| Integration status | Awaiting Codex 03 acceptance on the exact repair commit |
+
 ## 2026-12-14 — combined frontend checkpoint
 
 | Field | Value |

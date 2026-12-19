@@ -10,6 +10,13 @@
 - Validation: lint passes 388 files/2,186 recipes; repository and Knowledge checks have zero errors; 937 component-review warnings remain visible. Full unit run passes 215/217; both failures are existing search performance budgets and also reproduce in isolated execution. The maintained browser harness follows F31 by asserting `#home` before explicitly opening `#admin`, aligns with all 49 authoritative reviewed prompts, and passes completely. No requirement was weakened.
 - Founder master `296e24b`, localhost founder data, main, frozen beta, and deployments remain unchanged.
 
+### Final runtime routing security gate
+
+- Codex 03 independently accepted 38 maintained auth checks, eight independent scenarios and repository validation on `d9667d7`, but held integration because the initialized route dispatcher lacked an explicit pending-state guard.
+- The gap was reproduced from source and corrected at the centralized `CX.tryRoute` boundary without changing server authorization or revocation semantics.
+- New permanent checks cover internal/programmatic navigation, browser Back/Forward, direct dispatcher invocation and offline navigation while retry is pending. The complete maintained auth suite passes.
+- Independent acceptance is required on the separate repair checkpoint before master integration.
+
 This is the live multi-agent checkpoint. Historical expansion results remain in `docs/SESSION_PROGRESS.md`; AI detail remains in `docs/AI_AGENT_PLAN.md`; platform-core detail remains in `docs/PLATFORM_CORE_CHECKPOINT.md`.
 
 Updated: 2026-12-13

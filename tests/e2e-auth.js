@@ -248,6 +248,16 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
     const marker = await p2.evaluate(() => localStorage.getItem('codely-signout-pending'));
     ok(!/csrf|token|password|session|@/i.test(marker), 'durable sign-out: marker holds no credential or account data (' + marker + ')');
     ok(!!(await serverUser(ctx)), 'durable sign-out: no false claim, the server session is still active while revocation is blocked');
+    /* Runtime dispatcher: navigation in an already initialized tab must not replace
+       the concealment screen while the server session is still active. */
+    await p2.evaluate(() => { location.hash = '#components'; }); await p2.waitForTimeout(300);
+    ok((await concealed(p2)).retry && !(await p2.evaluate(() => !!document.querySelector('.cx-library,[data-component-grid]'))), 'durable sign-out: internal/programmatic navigation remains concealed');
+    await p2.evaluate(() => { history.back(); }); await p2.waitForTimeout(300);
+    ok((await concealed(p2)).retry, 'durable sign-out: browser Back remains concealed');
+    await p2.evaluate(() => { history.forward(); }); await p2.waitForTimeout(300);
+    ok((await concealed(p2)).retry, 'durable sign-out: browser Forward remains concealed');
+    await p2.evaluate(() => { const app = document.getElementById('app'); if (window.CX && CX.tryRoute) CX.tryRoute('#projects', app); }); await p2.waitForTimeout(200);
+    ok((await concealed(p2)).retry && !(await p2.evaluate(() => !!document.querySelector('.cx-projects'))), 'durable sign-out: direct route-dispatch call remains concealed');
     const p3 = await ctx.newPage();
     await p3.goto(base + '#components'); await p3.waitForTimeout(1500);
     const c3 = await concealed(p3);
@@ -288,8 +298,9 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
     await ctx.route('**/api/auth/**', (route) => route.abort('internetdisconnected'));
     await p.evaluate(() => document.querySelector('[data-signout]').click());
     await p.click('[data-retry-signout]'); await p.waitForTimeout(1500);
+    await p.evaluate(() => { location.hash = '#components'; }); await p.waitForTimeout(300);
     const c = await concealed(p);
-    ok(c.retry && !/#login/.test(p.url()), 'durable sign-out: offline keeps the pending screen and does not report signed out');
+    ok(c.retry && !/#login/.test(p.url()) && !(await p.evaluate(() => !!document.querySelector('.cx-library,[data-component-grid]'))), 'durable sign-out: offline navigation keeps the pending screen and does not report signed out');
     await ctx.unroute('**/api/auth/**');
     ok(!!(await serverUser(ctx)), 'durable sign-out: offline attempt left the session (correctly reported as pending)');
     await ctx.close();
