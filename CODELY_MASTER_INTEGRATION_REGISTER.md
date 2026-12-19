@@ -27,7 +27,7 @@ Status: active isolated rehearsal; production release **HOLD**. Candidate branch
 | Phase 11 stabilization CP2 | `529eb9cc226c0a1e09bf996c5c92e4b74429e4f1` | Newer than `ba0fc135`; candidate repairs remain awaiting acceptance; 22 overlap decisions blocked by draft access |
 | Phase 11.1 gallery engine | `0c75144df15aa3c6aec54202c658b9efab96e2fd` | Integrated semantically: 73/73 deterministic narrow-tier fixes, six final gallery repairs, two same-class repairs, user-menu transient correction, print-title repair and evidence; Knowledge regenerated |
 | Durable sign-out final repair | `e690270c009bb7ad8deec0978b3657d897a69cd8` | Semantically imported as `58359cf` + `fa1ddb8`; independently accepted in isolation by Codex 03; combined-candidate acceptance pending |
-| Codex 02 motion customization repair | `caa3631dfcb21854e8b020793e1da7b3230bd305` | Cherry-picked as `132f875`; focused tests pass 4/4; combined acceptance pending |
+| Codex 02 core application repairs | `55c31468cdfce0275c0b3a767e9976b1413fcfd4` | Motion customization (`132f875`), keyboard-accessible font selector (`37f28ef`) and contained enlarged-preview focus (`750439e`) integrated; focused and maintained browser checks pass; independent combined acceptance pending |
 | PostgreSQL implementation | `ffd0fbcd5df634cec871e01f761316cc4cd81bf3` | Experimental, not activated in founder environment |
 | Audio candidate | `61dc65111d76bb1da8dfb76980aaa862c3b10af2` | Owner listening approval remains open; not integrated |
 | Unavailable isolated QA candidate | `023c676268a47f74252f0afe86bbd8eaf8f8cc53` | Not present locally or on fetched refs; no changes inferred |
@@ -40,6 +40,7 @@ Status: active isolated rehearsal; production release **HOLD**. Candidate branch
 - `npm test`: 233/235 pass. The two preserved failures are the concurrent search-performance budgets; both pass in three consecutive isolated focused runs.
 - Phase 11.1 deterministic check: 73/73 recorded responsive fixes present. The eight final gallery targets report zero overflow at 278px and 320px.
 - Print acceptance: preview, exported HTML, ZIP and five-page stress output satisfy all six criteria; `pdftotext` was resolved from the existing Git for Windows installation.
+- Maintained `npm run e2e`: pass, including 390px/1440px modal focus containment, iframe Escape, keyboard font selection, account/project/Creator/export/Studio/AI workflows and no console errors.
 - Runnable isolated candidate: `http://localhost:8086`, PID `12192`, synthetic data at `C:\Users\kianj\.codex\data\codely-unified-rehearsal-next`; founder port 8080 and founder data are unchanged.
 - Phase 11 non-component QA infrastructure is now integrated as `eb35944`, `960d2fc`, `5d30e2e`, `330d2d9`, `e9a8bdb` and `c3d8027`: ZIP classification, failure records, CSS-valid probing, stabilization selection, motion acceptance and the reproducible SYS-03 ledger. Focused quality tests pass 17/17; lint passes 431 files/2,186 recipes.
 

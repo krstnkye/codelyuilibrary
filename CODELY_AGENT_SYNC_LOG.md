@@ -29,6 +29,8 @@ Phase 11 QA-only follow-up: imported `6ca4104`, `ea94d1a`, `714880a`, `34df10e`,
 | Protected state | Main, founder data/port 8080, frozen beta, protected branches and deployments unchanged |
 | Remaining source blocker | Exact 15-v5/seven-Claude overlap map and 986-component acceptance matrix are not accessible; no source was guessed |
 
+Codex 02 follow-up fetch advanced `codex/agent02-core-application-repairs` from `caa3631` to `55c3146`. Commits `9fa0da8` and `55c3146` were imported as `37f28ef` and `750439e`. The complete maintained browser suite passes with keyboard font selection and focus-contained enlarged previews at 390px and 1440px, including Escape from the isolated iframe.
+
 ## 2026-12-18 — P0 durable sign-out proposal recovery
 
 | Field | Value |

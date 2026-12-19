@@ -17,7 +17,7 @@ The final handoff commit is the commit containing this document. Codex 03 should
 - Durable sign-out repair `e690270c009bb7ad8deec0978b3657d897a69cd8`, already independently accepted in isolation (42 maintained checks and eight independent scenarios).
 - Phase 11 checkpoint 2 print-title chain from `529eb9cc226c0a1e09bf996c5c92e4b74429e4f1`.
 - Phase 11.1 final responsive source through `0c75144df15aa3c6aec54202c658b9efab96e2fd`, applied semantically so newer reduced-motion and contrast fixes remain.
-- Codex 02 motion customization repair `caa3631dfcb21854e8b020793e1da7b3230bd305`.
+- Codex 02 core application repair branch through `55c31468cdfce0275c0b3a767e9976b1413fcfd4`: motion customization, keyboard-accessible font selectors and focus-contained enlarged previews.
 
 ## Codex 01 evidence
 
@@ -28,6 +28,7 @@ The final handoff commit is the commit containing this document. Codex 03 should
 - Phase 11.1 check: 73/73 fixes present.
 - Eight final responsive targets: zero overflow in the 278px card, no-padding and 320px contexts.
 - Print acceptance: all criteria pass for preview, HTML export, ZIP and five-page stress output.
+- `npm run e2e`: pass, including desktop/mobile enlarged-preview focus containment and iframe Escape, keyboard font selection, Creator/project/export/Studio/AI workflows and no console errors.
 - Full unit run: 233/235. Two unchanged search-performance budgets fail only under the parallel full-suite load and pass in three consecutive focused runs. Assertions and budgets were not altered.
 
 ## Required independent gates
