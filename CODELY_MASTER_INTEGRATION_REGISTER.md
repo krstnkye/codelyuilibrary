@@ -37,5 +37,6 @@ Status: active isolated rehearsal; production release **HOLD**. Candidate branch
 - Component audit: 937 warnings, all `selector is not documented`; zero duplicate-source and zero missing reduced-motion warnings. These are metadata review gaps, not 937 confirmed component defects.
 - `npm run e2e:auth`: all maintained and runtime-navigation sign-out checks pass on an ephemeral isolated server.
 - `npm test`: 229/231 pass. The two preserved failures are the concurrent search-performance budgets; both pass in three isolated focused runs.
+- Phase 11 non-component QA infrastructure is now integrated as `eb35944`, `960d2fc`, `5d30e2e`, `330d2d9`, `e9a8bdb` and `c3d8027`: ZIP classification, failure records, CSS-valid probing, stabilization selection, motion acceptance and the reproducible SYS-03 ledger. Focused quality tests pass 17/17; lint passes 431 files/2,186 recipes.
 
 Immediate next integration action: obtain the exact 22-row comparison, import the 15 Codex 03 v5 and seven Claude 01 recipe bodies individually, regenerate runtime/Knowledge data, and hand the resulting SHA to Codex 03.

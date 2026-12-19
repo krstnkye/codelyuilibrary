@@ -9,6 +9,7 @@
 - Phase 11 CP2 `529eb9c` is verified newer than `ba0fc135`. Its candidate component changes are not yet imported because the exact approved 15/7 overlap matrix is inaccessible in the private recovery draft.
 - PostgreSQL live execution is blocked on this machine by missing Docker, Podman and `psql`; the accepted experimental source remains isolated at `ffd0fbc`.
 - Release remains HOLD. Exact continuation is the per-ID 22-component import after the owner supplies the authenticated comparison, followed by regeneration, targeted repair regression and Codex 03 handoff.
+- Integrated the compatible Phase 11 QA-only infrastructure without importing component candidates: Quality ZIP classification/failure records, CSS-valid probing, stabilization selection, motion acceptance and SYS-03 evidence. Focused quality tests pass 17/17; lint passes 431 files and repository validation remains clean apart from the classified selector metadata warnings.
 
 ## 2026-12-18 — P0 durable sign-out and founder closure audit candidate
 

@@ -14,6 +14,8 @@
 | Release state | HOLD; isolated rehearsal only; founder data, main, frozen beta and deployments unchanged |
 | Next action | Obtain exact overlap matrix, import selected recipes individually, regenerate authoritative artifacts and request Codex 03 acceptance |
 
+Phase 11 QA-only follow-up: imported `6ca4104`, `ea94d1a`, `714880a`, `34df10e`, `3713df5` and `f51ed06` as rehearsal commits `eb35944` through `c3d8027`. No recipe body or generated registry was changed. `node --test tests/quality-contract.test.js tests/quality-engine.test.js` passes 17/17; lint and repository checks pass.
+
 ## 2026-12-18 — P0 durable sign-out proposal recovery
 
 | Field | Value |
