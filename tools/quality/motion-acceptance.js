@@ -34,15 +34,42 @@ function doc(code, layout) {
     (code.css || '') + '</style></head><body class="' + layout + '">' + String(code.html || '').replace(/\{\{IMG\}\}/g, 'data:,') + '<script>' + (code.js || '') + '<\/script></body></html>';
 }
 async function measure(page, html) {
-  await page.setContent(html); await page.waitForTimeout(400);
-  return page.evaluate(() => document.getAnimations().filter((a) => a.animationName !== undefined).map((a) => {
+  /* A full document navigation is required here. page.setContent() reuses the
+     existing Window, which would retain customization observers from the prior
+     case and contaminate later duration/delay measurements. */
+  await page.goto('about:blank');
+  await page.setContent(html); await page.waitForTimeout(80);
+  let count = await page.evaluate(() => document.getAnimations().filter((a) => a.animationName !== undefined).length);
+  if (!count) {
+    /* Conditional components animate only after their real interaction. Exercise the
+       component instead of treating an idle button/cursor effect as motionless. */
+    const motionArea = page.locator('[class*="sparkle"],[class*="cursor"],body > *').first();
+    if (await motionArea.count()) {
+      try { const area = await motionArea.boundingBox(); if (area) { await page.mouse.move(area.x + 8, area.y + 8); await page.mouse.move(area.x + Math.min(area.width - 8, 80), area.y + Math.min(area.height - 8, 60), { steps: 4 }); } } catch (e) {}
+    }
+    const trigger = page.locator('button,[role="button"]').first();
+    if (await trigger.count()) {
+      try { await trigger.click({ timeout: 500, noWaitAfter: true }); } catch (e) {}
+      try { const box = await trigger.boundingBox(); if (box) { await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down(); } } catch (e) {}
+    }
+    try { await page.waitForFunction(() => document.getAnimations().some((a) => a.animationName !== undefined), null, { timeout: 350 }); } catch (e) {}
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  }
+  /* The customization runtime itself is scheduled on animation frames. Observe
+     only after two frames so the assertion measures settled behavior. */
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const result = await page.evaluate(() => { const occurrences = new Map(); return document.getAnimations().filter((a) => a.animationName !== undefined).map((a) => {
     const t = a.effect.target, tm = a.effect.getTiming();
-    return { key: (t ? t.tagName + '.' + (typeof t.className === 'string' ? t.className : '') : '?') + (a.effect.pseudoElement || '') + '#' + a.animationName, delay: tm.delay, duration: tm.duration, playState: a.playState };
-  }));
+    const base = (t ? t.tagName + '.' + (typeof t.className === 'string' ? t.className : '') : '?') + (a.effect.pseudoElement || '') + '#' + a.animationName;
+    const occurrence = occurrences.get(base) || 0; occurrences.set(base, occurrence + 1);
+    return { key: base + '@' + occurrence, delay: tm.delay, duration: tm.duration, playState: a.playState };
+  }); });
+  try { await page.mouse.up(); } catch (e) {}
+  return result;
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const page = await browser.newPage({ viewport: { width: 1024, height: 800 } });
   const results = []; let failing = 0;
   for (const id of ids) {
@@ -62,6 +89,7 @@ async function measure(page, html) {
       if (key === 'anim-delay') { const good = pairs.filter(([b, a]) => Math.abs(a.delay - b.delay - 1500) < 1); ok = pairs.length > 0 && good.length === pairs.length; detail = `${good.length}/${pairs.length} animations delayed by +1500ms`; }
       else if (key === 'anim-play') { const good = pairs.filter(([, a]) => a.playState === 'paused'); ok = pairs.length > 0 && good.length === pairs.length; detail = `${good.length}/${pairs.length} animations paused`; }
       else { const good = pairs.filter(([b, a]) => typeof b.duration === 'number' && Math.abs(a.duration - b.duration * 2) < 1); ok = pairs.length > 0 && good.length === pairs.length; detail = `${good.length}/${pairs.length} animations at 2x duration`; }
+      if (!ok && pairs.length) detail += '; measured ' + pairs.map(([b, a]) => key === 'anim-delay' ? `${b.delay}->${a.delay}` : key === 'anim-speed' ? `${b.duration}->${a.duration}` : `${b.playState}->${a.playState}`).join(', ');
       row.controls[key] = { pass: ok, detail };
       if (!ok) failing++;
     }
