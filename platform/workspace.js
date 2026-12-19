@@ -202,6 +202,7 @@
       var found = CodelyFonts.search(fontSearch.value, fontCategory.value, 60), recent = fontList('codely-font-recent'), favs = fontList('codely-font-favorites');
       found.sort(function (a, b) { return (favs.indexOf(b.family) !== -1) - (favs.indexOf(a.family) !== -1) || (recent.indexOf(a.family) < 0) - (recent.indexOf(b.family) < 0); });
       fontFamily.innerHTML = found.length ? found.map(function (font) { return '<option value="' + esc(font.family) + '">' + esc(font.family + ' — ' + font.category) + '</option>'; }).join('') : '<option value="">No matching fonts</option>';
+      fontFamily.dispatchEvent(new Event('change', { bubbles: true }));
       refreshWeights();
     }
     fontSearch.oninput = U.debounce(refreshFonts, 120); fontCategory.onchange = refreshFonts; fontFamily.onchange = refreshWeights;

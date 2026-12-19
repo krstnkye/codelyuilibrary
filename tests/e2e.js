@@ -288,6 +288,18 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   ok(/codely-font:start/.test(await p.inputValue('#cx-pg-ta'))&&/Space Grotesk/.test(await p.inputValue('#cx-pg-ta')),'Playground font choice updates generated CSS');
   ok(/Space\+Grotesk/.test(await p.locator('[data-stage] iframe').getAttribute('srcdoc')),'Playground preview uses the same selected font source');
   ok(/Space Grotesk/.test(await p.locator('[data-stage] iframe').contentFrame().locator('.cl-glow').evaluate(el=>getComputedStyle(el).fontFamily)),'Playground preview applies the selected font to the target');
+  // The shared enhanced font selector remains named and keyboard-operable at mobile width.
+  await p.setViewportSize({width:390,height:844});
+  await p.fill('[data-font-search]','');await p.waitForTimeout(200);
+  const fontWrap=p.locator('[data-font-family]').locator('xpath=..'),fontTrigger=fontWrap.getByRole('button');
+  ok(await fontTrigger.getAttribute('aria-label')==='Family','font selector trigger exposes its field name, not only the selected value');
+  await fontTrigger.focus();await p.keyboard.press('Enter');
+  ok(await fontWrap.getByRole('listbox',{name:'Family'}).count()===1,'font listbox has an accessible name');
+  const beforeFont=await p.inputValue('[data-font-family]');await p.keyboard.press('ArrowDown');await p.keyboard.press('Enter');
+  ok((await p.inputValue('[data-font-family]'))!==beforeFont,'font selector supports keyboard selection at 390px');
+  await fontTrigger.focus();await p.keyboard.press('Enter');await p.keyboard.press('Escape');
+  ok(await fontTrigger.getAttribute('aria-expanded')==='false'&&await fontTrigger.evaluate(el=>document.activeElement===el),'Escape dismisses the mobile font list and restores trigger focus');
+  await p.setViewportSize({width:1366,height:900});
   // Accessibility findings provide remediation and a copyable fix prompt.
   await p.click('#cx-pgt-html');await p.fill('#cx-pg-ta','<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">');await p.click('[data-a11y] [data-run]');await p.waitForSelector('[data-fix-prompt]',{timeout:8000});
   ok(await p.isVisible('text=Why it matters:')&&await p.isVisible('text=Recommended correction:'),'accessibility findings explain impact and remediation');
