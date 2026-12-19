@@ -7,6 +7,18 @@ const Registry = core('registry'), Convert = core('convert'), Store = core('stor
 const { list } = loadRecipes();
 const reg = Registry.build(list, {});
 
+test('registry: punctuation-wrapped names keep their established component IDs', function () {
+  const cases = [
+    ['"As Featured In" Strip', 'as-featured-in-strip'],
+    ['🔊 Sound On VSL Banner', 'sound-on-vsl-banner'],
+    ['— Or Text Divider —', 'or-text-divider']
+  ];
+  cases.forEach(function (pair) {
+    assert.equal(Registry.rid({ n: pair[0] }), pair[1]);
+    assert.equal(Registry.build([{ c: 'text', n: pair[0], h: '<p>x</p>', css: '', js: '' }], {}).list[0].id, pair[1]);
+  });
+});
+
 test('registry: every recipe normalizes with a unique id', function () {
   assert.ok(reg.list.length >= 349, 'expected at least 349 components, got ' + reg.list.length);
   const ids = new Set(reg.list.map(function (r) { return r.id; }));
@@ -158,7 +170,7 @@ test('a11y: injection script is self-contained', function () {
 test('tailwind: every hand-written Tailwind version maps to a real component and is safe markup', function () {
   const tw = require('../content/tailwind.js');
   const { list } = loadRecipes();
-  const ids = {}; list.forEach(function (r) { ids[r.n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')] = r; });
+  const ids = {}; list.forEach(function (r) { ids[Registry.rid(r)] = r; });
   const keys = Object.keys(tw.TW);
   assert.ok(keys.length >= 18, 'expected at least 18 Tailwind versions');
   keys.forEach(function (k) {

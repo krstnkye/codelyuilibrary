@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-18T08:16:08.830Z",
-  "previousSync": "2026-12-17T14:24:33.920Z",
-  "durationMs": 1628,
+  "syncedAt": "2026-12-19T11:07:05.179Z",
+  "previousSync": "2026-12-18T08:16:08.830Z",
+  "durationMs": 542,
   "totals": {
     "components": 2186,
     "categories": 57,
@@ -27,10 +27,21 @@
   },
   "changes": {
     "added": [],
-    "updated": [
-      "collapsible-print-preview"
+    "updated": [],
+    "renamed": [
+      {
+        "from": "-as-featured-in-strip",
+        "to": "as-featured-in-strip"
+      },
+      {
+        "from": "-sound-on-vsl-banner",
+        "to": "sound-on-vsl-banner"
+      },
+      {
+        "from": "-or-text-divider",
+        "to": "or-text-divider"
+      }
     ],
-    "renamed": [],
     "removed": []
   },
   "promptChanges": {
@@ -40,10 +51,18 @@
     "removed": []
   },
   "resourceChanges": {
-    "added": [],
+    "added": [
+      "component:as-featured-in-strip",
+      "component:sound-on-vsl-banner",
+      "component:or-text-divider"
+    ],
     "updated": [],
     "renamed": [],
-    "removed": []
+    "removed": [
+      "component:-as-featured-in-strip",
+      "component:-sound-on-vsl-banner",
+      "component:-or-text-divider"
+    ]
   },
   "validation": {
     "errors": [],

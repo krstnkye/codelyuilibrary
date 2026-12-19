@@ -29,9 +29,9 @@ const DRAWER = arg('--drawer') ? arg('--drawer').split(',').map(Number) : [];
   await p.waitForFunction(() => window.CX && CX.reg && CX.reg.byId && CX.API && typeof CX.API.buildPreview === 'function', null, { timeout: 30000 });
   const list = await p.evaluate((ids) => {
     var all = window.CL_R;
-    var rid=function(r){return r.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')}; return all.map(function (r) { return { rid: rid(r), name: r.n }; }).filter(function (x) { return !ids || ids.indexOf(x.rid) >= 0 || ids.indexOf(x.name) >= 0; });
+    return all.map(function (r) { return { rid: CodelyRegistry.rid(r), name: r.n }; }).filter(function (x) { return !ids || ids.indexOf(x.rid) >= 0 || ids.indexOf(x.name) >= 0; });
   }, IDS);
-  const docFor = (key) => p.evaluate(async (k) => { var r = window.CL_R.find(function(x){return x.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')===k}); if (r && r._loaded === false) r = await CX.API.ensureRecipe(k); var b=CX.API.getBrand(); return r ? CX.API.buildPreview(r, b.acc, b.ink) : null; }, key);
+  const docFor = (key) => p.evaluate(async (k) => { var r = window.CL_R.find(function(x){return CodelyRegistry.rid(x)===k}); if (r && r._loaded === false) r = await CX.API.ensureRecipe(k); var b=CX.API.getBrand(); return r ? CX.API.buildPreview(r, b.acc, b.ink) : null; }, key);
   const rp = await ctx.newPage();
   const measure = async (doc, w, h) => {
     await rp.setViewportSize({ width: w, height: h });

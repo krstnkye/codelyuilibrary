@@ -15,12 +15,15 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const { loadRegistry } = require('../../lib/registry');
+const Registry = require('../../../core/registry.js');
 
 const sha = (s) => crypto.createHash('sha256').update(String(s == null ? '' : s)).digest('hex');
 const ser = (v) => (typeof v === 'function' ? v.toString() : JSON.stringify(v));
-/* The two ID derivations that exist in the codebase. */
+/* The published registry ID and the application route ID must use the same
+   canonical implementation. Keeping a second regex here previously turned
+   punctuation-prefixed names into false missing-component failures. */
 const slug = (v) => String(v).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const appRid = (n) => String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+const appRid = (n) => Registry.rid({ n: String(n) });
 
 function fingerprint(rec) {
   const keys = Object.keys(rec).sort();

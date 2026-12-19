@@ -121,7 +121,7 @@ var COLS=[
 function $(s,p){return(p||document).querySelector(s)}
 function $$(s,p){return[].slice.call((p||document).querySelectorAll(s))}
 function el(tag,cl,html){var e=document.createElement(tag);if(cl)e.className=cl;if(html!=null)e.innerHTML=html;return e}
-function rid(r){return r.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')}
+function rid(r){return window.CodelyRegistry?CodelyRegistry.rid(r):r.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function hasCss(r){return r._hasCss!=null?r._hasCss:!!r.css}
 function hasJs(r){return r._hasJs!=null?r._hasJs:!!r.js}
