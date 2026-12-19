@@ -47,6 +47,7 @@ Updated: 2026-12-13
 
 ## Current locks
 
+- Codex 01 owns the isolated `codex/beta-30-day-extension-prep` beta-duration configuration, preservation-safe tester seeding, focused tests and beta documentation. The frozen `beta/private-preview-7day` branch and any deployed environment remain unchanged.
 - Agent 02's combined frontend integration temporarily owns `app.js`, `index.html`, `lab.js`, `lab.css`, `platform/library.js`, `platform/shell.js`, `platform/workspace.js`, `core/a11y.js`, `core/activity.js`, `core/code-doctor.js`, `core/fonts.js`, `core/registry.js`, `core/search-intelligence.js`, `server/knowledge/core.js`, `server/knowledge/search.js` and focused tests while reconciling already-published contributions. It does not own backend persistence, schemas, authentication or Claude files that have not been supplied.
 - Agent 02's frontend-only persistence-state module, narrow Creator sync-status presentation, one additive script include and focused tests are complete. Claude Design retains navigation, global header/search, dashboard composition and shared visual-system ownership; this contribution adds no competing redesign.
 - Milestone 3.6A completed the seven persistence/audit/planning documents and coordinated status records. Its documentation locks are released after validation; application code, schemas, stored records, `.data`, synthetic fixtures and Agent 02 accessibility files were not modified.

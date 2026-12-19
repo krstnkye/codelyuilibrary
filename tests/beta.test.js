@@ -4,7 +4,7 @@ const test = require('node:test'), assert = require('node:assert'), os = require
 const Beta = require('../server/beta.js');
 const HASH = 'scrypt$32768$8$1$c2FsdHNhbHRzYWx0c2FsdA==$' + Buffer.alloc(64, 1).toString('base64');
 function env(extra) {
-  return Object.assign({ CODELY_BETA: '1', CODELY_BETA_START: '2026-12-15T00:00:00Z', CODELY_BETA_END: '2026-12-22T00:00:00Z', CODELY_BETA_INVITES: 'tester01=' + HASH + ';tester02=' + HASH, CODELY_DATA_DIR: path.join(os.tmpdir(), 'codely-beta-test-' + process.pid) }, extra || {});
+  return Object.assign({ CODELY_BETA: '1', CODELY_BETA_START: '2026-12-15T00:00:00Z', CODELY_BETA_END: '2027-01-14T00:00:00Z', CODELY_BETA_MAX_DAYS: '30', CODELY_BETA_INVITES: 'tester01=' + HASH + ';tester02=' + HASH, CODELY_DATA_DIR: path.join(os.tmpdir(), 'codely-beta-test-' + process.pid) }, extra || {});
 }
 function fakeRes() { const r = { headers: {}, setHeader: function (k, v) { r.headers[k] = v; } }; return r; }
 function run(cfg, url, t) {
@@ -22,7 +22,7 @@ test('a valid beta config forces demo AI, synthetic data and closed sign-up', fu
   assert.strictEqual(c.env.CODELY_ALLOW_SIGNUP, '0');
 });
 test('unsafe settings are refused', function () {
-  [{ GEMINI_API_KEY: 'x' }, { ANTHROPIC_API_KEY: 'x' }, { DATABASE_URL: 'postgres://x' }, { STRIPE_SECRET_KEY: 'x' }, { CODELY_AI_PROVIDER: 'gemini' }, { CODELY_DATA_ENVIRONMENT: 'founder' }, { CODELY_ALLOW_SIGNUP: '1' }, { CODELY_DATA_DIR: '/tmp/founder-data' }, { CODELY_BETA_END: '2026-12-23T00:00:00Z' }, { CODELY_BETA_INVITES: '' }, { CODELY_BETA_INVITES: 'admin=' + HASH }, { CODELY_BETA_INVITES: 'tester01=plaintext-code' }, { CODELY_BETA_FEEDBACK_URL: 'http://forms.example' }]
+  [{ GEMINI_API_KEY: 'x' }, { ANTHROPIC_API_KEY: 'x' }, { DATABASE_URL: 'postgres://x' }, { STRIPE_SECRET_KEY: 'x' }, { CODELY_AI_PROVIDER: 'gemini' }, { CODELY_DATA_ENVIRONMENT: 'founder' }, { CODELY_ALLOW_SIGNUP: '1' }, { CODELY_DATA_DIR: '/tmp/founder-data' }, { CODELY_BETA_END: '2027-01-15T02:00:00Z' }, { CODELY_BETA_MAX_DAYS: '0' }, { CODELY_BETA_MAX_DAYS: '91' }, { CODELY_BETA_INVITES: '' }, { CODELY_BETA_INVITES: 'admin=' + HASH }, { CODELY_BETA_INVITES: 'tester01=plaintext-code' }, { CODELY_BETA_FEEDBACK_URL: 'http://forms.example' }]
     .forEach(function (extra) { assert.throws(function () { Beta.configure(env(extra)); }, /Beta configuration refused/, JSON.stringify(extra)); });
   assert.throws(function () { Beta.configure(env({ CODELY_DATA_DIR: path.join(__dirname, '..', 'codely-beta') }), { appRoot: path.join(__dirname, '..') }); }, /outside the application/);
 });
@@ -31,7 +31,7 @@ test('seeded testers are synthetic members that expire with the beta', function 
   Beta.seed(c);
   const doc = JSON.parse(fs.readFileSync(path.join(c.dataDir, 'accounts.json'), 'utf8'));
   assert.deepStrictEqual(doc.users.map(function (u) { return u.email; }), ['tester01@beta.codely', 'tester02@beta.codely']);
-  doc.users.forEach(function (u) { assert.strictEqual(u.role, 'user'); assert.strictEqual(u.accessExpiresAt, '2026-12-22T00:00:00.000Z'); assert.strictEqual(u.paymentConfirmed, false); });
+  doc.users.forEach(function (u) { assert.strictEqual(u.role, 'user'); assert.strictEqual(u.accessExpiresAt, '2027-01-14T00:00:00.000Z'); assert.strictEqual(u.paymentConfirmed, false); });
   assert.strictEqual(JSON.parse(fs.readFileSync(path.join(c.dataDir, '.codely-environment.json'), 'utf8')).environment, 'synthetic');
   fs.rmSync(c.dataDir, { recursive: true, force: true });
 });
@@ -41,8 +41,26 @@ test('admin, sign-up, public previews and internal files are closed; time window
     const r = run(c, u, open); assert.ok(r.handled && r.code === 404, u + ' ' + r.code);
   });
   ['/', '/app.js', '/api/auth/login', '/api/ai/status'].forEach(function (u) { assert.strictEqual(run(c, u, open).handled, false, u); });
-  assert.strictEqual(run(c, '/', Date.parse('2026-12-22T00:00:01Z')).code, 410);
-  assert.strictEqual(run(c, '/api/auth/login', Date.parse('2026-12-22T00:00:01Z')).code, 410);
+  assert.strictEqual(run(c, '/', Date.parse('2027-01-14T00:00:01Z')).code, 410);
+  assert.strictEqual(run(c, '/api/auth/login', Date.parse('2027-01-14T00:00:01Z')).code, 410);
   assert.strictEqual(run(c, '/', Date.parse('2026-12-14T00:00:00Z')).code, 403);
   assert.match(run(c, '/', open).headers['X-Robots-Tag'], /noindex/);
+});
+
+test('duration limit is configurable and individual extensions are enforced without resetting records', function () {
+  const dir = path.join(os.tmpdir(), 'codely-beta-preserve-' + process.pid);
+  fs.rmSync(dir, { recursive: true, force: true });
+  const c = Beta.configure(env({ CODELY_DATA_DIR: dir, CODELY_BETA_END: '2026-12-29T00:00:00Z', CODELY_BETA_EXTENSIONS: 'tester01=2027-01-14T00:00:00Z' }));
+  assert.strictEqual(c.maxDays, 30); assert.strictEqual(c.gateEnd, Date.parse('2027-01-14T00:00:00Z'));
+  Beta.seed(c, Date.parse('2026-12-15T00:00:00Z'));
+  const file = path.join(dir, 'accounts.json'), doc = JSON.parse(fs.readFileSync(file, 'utf8')), first = doc.users[0];
+  first.name = 'Preserved tester'; first.hash = HASH.replace('AQEBAQ', 'AgICAg'); first.profileNote = 'keep'; first.sessionVersion = 7;
+  fs.writeFileSync(file, JSON.stringify(doc, null, 2));
+  Beta.seed(c, Date.parse('2026-12-20T00:00:00Z'));
+  const next = JSON.parse(fs.readFileSync(file, 'utf8')).users;
+  assert.strictEqual(next[0].id, first.id); assert.strictEqual(next[0].name, 'Preserved tester'); assert.strictEqual(next[0].hash, first.hash); assert.strictEqual(next[0].profileNote, 'keep'); assert.strictEqual(next[0].sessionVersion, 7);
+  assert.strictEqual(next[0].accessExpiresAt, '2027-01-14T00:00:00.000Z'); assert.strictEqual(next[1].accessExpiresAt, '2026-12-29T00:00:00.000Z');
+  assert.strictEqual(run(c, '/', Date.parse('2027-01-01T00:00:00Z')).handled, false);
+  assert.strictEqual(run(c, '/', Date.parse('2027-01-14T00:00:01Z')).code, 410);
+  fs.rmSync(dir, { recursive: true, force: true });
 });

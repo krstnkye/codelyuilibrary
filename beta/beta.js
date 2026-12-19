@@ -27,7 +27,7 @@
       '<li>Test data may be reset at any time, including saved projects.</li>' +
       '<li>No payment is required. Nothing can be purchased here.</li>' +
       '<li>AI features run in demo mode, without a live AI model.</li>' +
-      '<li>Access expires seven days after the beta opens.</li>' +
+      '<li>Access expires at the date shown below' + (cfg.durationDays ? ' after this ' + esc(cfg.durationDays) + '-day testing window' : '') + '.</li>' +
       '</ul>' +
       '<div class="cb-dates">Beta open: <b>' + esc(fmt(cfg.start)) + '</b><br>Access ends: <b>' + esc(fmt(cfg.end)) + '</b></div>' +
       (cfg.feedbackUrl ? '<p>Found a bug or have an opinion? Use <b>Give feedback</b> at the bottom of any page.</p>' : '<p class="cb-missing">The feedback form has not been connected yet. Please send feedback the way your invitation describes.</p>') +
