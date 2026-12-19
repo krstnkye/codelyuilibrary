@@ -1,0 +1,1828 @@
+{
+ "appWidth": 320,
+ "cardFrame": [
+  278,
+  189
+ ],
+ "root": "C:\\Users\\kianj\\OneDrive\\Documents\\Director\\codely-phase11.1",
+ "results": [
+  {
+   "id": "pill-radio-selector",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "focus-dim-siblings",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "sticky-blur-navbar",
+   "layout": "full",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "sliding-underline-nav",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "image-lightbox",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "flip-style-digits",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "underline-tabs",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "hover-card-preview",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "user-menu-dropdown",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "magnetic-buttons",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "circular-stat-rings",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "orbiting-planets",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "bento-integrations-grid",
+   "layout": "full",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "leaderboard-table",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "coupon-code-field",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "threaded-comment-section",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "social-post-card",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "inline-date-picker",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "agenda-list-view",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "shop-by-category-tiles",
+   "layout": "full",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "maintenance-mode-page",
+   "layout": "full",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "coming-soon-launch-page",
+   "layout": "full",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "blog-post-card-grid",
+   "layout": "full",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "filterable-testimonial-grid",
+   "layout": "full",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "review-platform-ratings-strip",
+   "layout": "full",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "faq-category-tabs",
+   "layout": "full",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "integrations-orbit",
+   "layout": "full",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 8,
+    "leftCut": 0,
+    "offenders": [
+     {
+      "sel": ".ring",
+      "left": 5,
+      "right": 323,
+      "w": 319,
+      "css": {
+       "width": "288px",
+       "minWidth": "0px",
+       "flex": "0 1 auto",
+       "display": "block",
+       "whiteSpace": "normal",
+       "flexWrap": "nowrap",
+       "gridCols": "",
+       "position": "absolute",
+       "fontSize": "16px"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "gradient-pill-button-group",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "emoji-feedback-form",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "rich-profile-hover-card",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "mini-audio-player-bar",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "arrow-breadcrumb",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "three-tier-pricing",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "cookie-banner",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "pill-tabs",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "countdown-timer",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "minimal-hero",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "comparison-table",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "display-heading",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "glass-sign-in-panel",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "dashboard-header-bar",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "typeahead-search-with-suggestions",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "rounded-segment-tabs",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "collapsible-print-preview",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "chat-input-with-attachments",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "flip-card-countdown",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "striped-data-table",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "glass-navigation-bar",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "certificate-of-completion",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "delivery-range-picker",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "filtered-tag-search-input",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "horizontal-step-progress",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "numbered-pagination-with-ellipsis",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "chat-compose-bar-with-clip",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "gradient-text-heading",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "distance-radius-indicator",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "glass-stat-counter",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "animated-counter-number",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "verification-code-boxes",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "new-year-countdown-grid",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 1,
+    "leftCut": 1,
+    "offenders": [
+     {
+      "sel": ".cl-nycountdown",
+      "left": -1,
+      "right": 321,
+      "w": 323,
+      "css": {
+       "width": "322.688px",
+       "minWidth": "auto",
+       "flex": "0 1 auto",
+       "display": "flex",
+       "whiteSpace": "normal",
+       "flexWrap": "nowrap",
+       "gridCols": "",
+       "position": "static",
+       "fontSize": "15px"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "rotating-words-headline",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "sprint-roadmap-timeline",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "underline-animated-tabs",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "file-type-icon-grid",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "glass-stat-tiles-row",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "lightbox-thumbnail-row",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "share-count-button-row",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "animated-stat-counter-row",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "social-share-row",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "command-palette-input",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "dark-tooltip-above",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "verification-code-input",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "stepped-wizard-navigation",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "start-end-date-selector",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "email-subscribe-footer",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "underline-tab-nav",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "staff-portrait-grid",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "comment-input-with-avatar",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "two-column-content",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "checkbox-card-select",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  },
+  {
+   "id": "team-grid-with-roles",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "nopad": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "wide": {
+    "vw": 320,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   }
+  }
+ ]
+}

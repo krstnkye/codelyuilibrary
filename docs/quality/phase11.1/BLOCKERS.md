@@ -1,0 +1,19 @@
+# Phase 11.1 outstanding blockers
+
+| # | Blocker | Owner needed | Detail | What unblocks it |
+|---|---|---|---|---|
+| B1 | **Codex 03 evidence package not found** | Codex 03 / owner | The relay summarises 3,024 measurements, 49 overflow measurements and 21 components at ba0fc13, but the itemised findings were not available to me. Searched: `~/OneDrive/CODELY_HANDOFFS/CODEX_03` (only v2/v4/v5 zips, the reporting contract, agent03-continued-7f98f67 and historical folders); every file on disk modified on 2026-12-18; all `origin` branches (the latest Codex 03 commit is 7f98f67, 2026-12-15); `~/.codex`, Downloads, Documents. The project Library is not reachable from this machine. I reconciled only the components the relay names. The other ~14 of the 21 are not yet in the ledger. | Codex 03 places the package (CSV/JSON of measurements, with surface and width) in `CODELY_HANDOFFS/CODEX_03/` or commits it to a branch. I then rerun `build-ledger.js` with it as a source. |
+| B2 | **user-menu-dropdown not reproduced** | Codex 03 | Reported as 9–11px overflow in the expanded preview at 320. Not reproduced at ba0fc13: detail frame 270px, dialog frame 228px, dialog device presets, a 200–480px sweep × body padding 24/12/0 × forced 15px scrollbar, menu open and closed. No change made (do not change without evidence). | The exact frame width, browser and version, menu state, and offending element from Codex 03's measurement. |
+| B3 | **Shared preview-frame patch SYS-P111 (`core/sandbox.js`)** | Codex 02 / owner (per-batch claim) | 8 shared-container IDs fit the 278 card only with this patch: leaderboard-table, threaded-comment-section, social-post-card, agenda-list-view, emoji-feedback-form, rich-profile-hover-card, certificate-of-completion, underline-tab-nav. It is supplied as a patch plus proposal and is not committed. | Codex 02 review and apply (`SYS-P111_SHARED_PATCH_PROPOSAL.md`). |
+| B4 | **12 manual-review cases** | Codex 03 / founder | Contrast on disabled controls (4), logotypes (2), watermark (1); reduced-motion alternatives (4); print-only (1). The engine still flags them on purpose; nothing is suppressed. | Human verdicts using `MANUAL_REVIEW_TEST_INSTRUCTIONS.md`. |
+| B5 | **integrations-orbit at 320** | Claude 01 (next batch) | Fits at 278 and below after repair, but the rotating outer ring crosses the 320 frame edge by about 8px mid-rotation. It is outside the narrow tier by design, so it was not changed in this checkpoint. | Decide whether a 320–389 tier is wanted. |
+| B6 | **2 performance timing tests** | n/a (environment) | "performance: knowledge builds…" and "registry: 2,000-record…" fail on ba0fc13 and on this branch alike: timing under load while the full harness runs. Not a regression. | Rerun on an idle machine. |
+| B7 | **Codex 01 preferred implementation for the 22 v5 IDs** | Codex 01 | This branch touches none of the 24 v5 IDs, and v5 apply status is unchanged (all conflict on ba0fc13 already). A choice is still needed. | `CODEX01_COORDINATION_NOTE.md`. |
+| B8 | **Independent acceptance** | Codex 03 | An automated pass is not acceptance. The 66 repairs and the engine change are AWAITING INDEPENDENT ACCEPTANCE. | `CODEX03_ACCEPTANCE_HANDOFF_P111.md`. |
+| B9 | Carried over from Phase 11: SYS-03 motion and `rid()` items | Codex 02 | Unchanged by this phase (not touched). | As in the Phase 11 blocker list. |
+
+## Update at `phase11.1-final-repair`
+- **B2 resolved:** user-menu-dropdown reproduced (a transient during resize) and repaired in 39b2a9b. See `final-repair/FINAL_REPAIR_P111.md` §2.
+- **B3 no longer blocking:** all 8 SYS-P111 IDs are repaired at component level. `core/sandbox.js` is not needed for any ledger ID.
+- Print-title gap found by Codex 03 closed by feb4e50.
+- B1, B4, B5, B6, B7, B9 unchanged. B8 (independent acceptance) still open: `final-repair/CODEX03_FINAL_ACCEPTANCE_HANDOFF_P111.md`.

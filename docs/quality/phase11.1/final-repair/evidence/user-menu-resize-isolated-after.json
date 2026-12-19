@@ -1,0 +1,1106 @@
+{
+ "as-shipped 390->320": [
+  {
+   "t": "settled@390",
+   "vw": 390,
+   "sw": 0,
+   "ulRight": 330,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 171px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 0,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 46,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 64,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 114,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 163,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 212,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 278,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 401,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 810,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  }
+ ],
+ "as-shipped 320->270": [
+  {
+   "t": "settled@320",
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 0,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 33,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 65,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 112,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 158,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 205,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 267,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 404,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 813,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  }
+ ],
+ "as-shipped 375->228": [
+  {
+   "t": "settled@375",
+   "vw": 375,
+   "sw": 0,
+   "ulRight": 323,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 163.5px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 0,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 37,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 69,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 116,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 162,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 209,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 271,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 410,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 800,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  }
+ ],
+ "as-shipped 320->228": [
+  {
+   "t": "settled@320",
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 0,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 31,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 61,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 109,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 156,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 203,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 266,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 406,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 814,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  }
+ ],
+ "as-shipped 270->228": [
+  {
+   "t": "settled@270",
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 0,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 37,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 69,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 100,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 164,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 211,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 276,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 414,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 806,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  }
+ ],
+ "as-shipped 300->240": [
+  {
+   "t": "settled@300",
+   "vw": 300,
+   "sw": 0,
+   "ulRight": 276,
+   "ulW": 181,
+   "minW": "min(190px, 50% + 126px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 0,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 38,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 69,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 116,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 164,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 212,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 274,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 414,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 801,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  }
+ ],
+ "transition-limited-to-opacity-transform-visibility 390->320": [
+  {
+   "t": "settled@390",
+   "vw": 390,
+   "sw": 0,
+   "ulRight": 330,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 171px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 0,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 36,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 67,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 115,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 162,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 209,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 273,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 413,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 803,
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  }
+ ],
+ "transition-limited-to-opacity-transform-visibility 320->270": [
+  {
+   "t": "settled@320",
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 0,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 32,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 62,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 109,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 155,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 216,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 263,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 402,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 805,
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  }
+ ],
+ "transition-limited-to-opacity-transform-visibility 375->228": [
+  {
+   "t": "settled@375",
+   "vw": 375,
+   "sw": 0,
+   "ulRight": 323,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 163.5px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 0,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 36,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 68,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 115,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 164,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 211,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 273,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 413,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 803,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  }
+ ],
+ "transition-limited-to-opacity-transform-visibility 320->228": [
+  {
+   "t": "settled@320",
+   "vw": 320,
+   "sw": 0,
+   "ulRight": 295,
+   "ulW": 190,
+   "minW": "min(190px, 50% + 136px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 0,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 35,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 66,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 111,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 159,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 207,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 269,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 409,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 804,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  }
+ ],
+ "transition-limited-to-opacity-transform-visibility 270->228": [
+  {
+   "t": "settled@270",
+   "vw": 270,
+   "sw": 0,
+   "ulRight": 246,
+   "ulW": 166,
+   "minW": "min(190px, 50% + 111px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 0,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 34,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 67,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 114,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 162,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 208,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 270,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 411,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 800,
+   "vw": 228,
+   "sw": 0,
+   "ulRight": 204,
+   "ulW": 145,
+   "minW": "min(190px, 50% + 90px)",
+   "tp": "opacity, transform, visibility"
+  }
+ ],
+ "transition-limited-to-opacity-transform-visibility 300->240": [
+  {
+   "t": "settled@300",
+   "vw": 300,
+   "sw": 0,
+   "ulRight": 276,
+   "ulW": 181,
+   "minW": "min(190px, 50% + 126px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 0,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 37,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 67,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 113,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 160,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 207,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 270,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 409,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  },
+  {
+   "t": 801,
+   "vw": 240,
+   "sw": 0,
+   "ulRight": 216,
+   "ulW": 151,
+   "minW": "min(190px, 50% + 96px)",
+   "tp": "opacity, transform, visibility"
+  }
+ ]
+}
