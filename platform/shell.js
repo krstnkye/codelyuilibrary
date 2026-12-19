@@ -74,17 +74,21 @@
   var dialogStack = [];
   function dialog(opts) {
     var prev = document.activeElement;
+    var inerted = [];
     var scrim = el('div', { class: 'cx-scrim cxp' });
     var d = el('div', { class: 'cx-dialog ' + (opts.size || ''), role: opts.role || 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'cxd-t' + dialogStack.length });
     d.innerHTML = '<div class="cx-dialog-h"><h2 id="cxd-t' + dialogStack.length + '">' + esc(opts.title || '') + '</h2><button type="button" class="cx-iconbtn" data-close aria-label="Close">' + icon('close') + '</button></div><div class="cx-dialog-b"></div>' + (opts.footer !== false ? '<div class="cx-dialog-f"></div>' : '');
     var body = $('.cx-dialog-b', d), foot = $('.cx-dialog-f', d);
     if (typeof opts.body === 'string') body.innerHTML = opts.body; else if (opts.body) body.appendChild(opts.body);
     scrim.appendChild(d); document.body.appendChild(scrim);
+    [].forEach.call(document.body.children, function (node) { if (node !== scrim && !node.inert) { node.inert = true; inerted.push(node); } });
     var api = { el: d, body: body, foot: foot, close: close };
     function close(val) {
       if (api.closed) return; api.closed = true;
       document.removeEventListener('keydown', onKey, true);
+      document.removeEventListener('focusin', onFocus, true);
       scrim.remove(); dialogStack.pop();
+      inerted.forEach(function (node) { if (node.isConnected) node.inert = false; });
       if (prev && prev.focus) try { prev.focus(); } catch (e) {}
       if (opts.onClose) opts.onClose(val);
     }
@@ -97,7 +101,13 @@
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
+    function onFocus(e) {
+      if (dialogStack[dialogStack.length - 1] !== api || d.contains(e.target)) return;
+      var first = $('[autofocus]', d) || $('input,textarea,select', body) || $('.cx-dialog-f .btn:last-child', d) || $('[data-close]', d);
+      if (first) first.focus();
+    }
     document.addEventListener('keydown', onKey, true);
+    document.addEventListener('focusin', onFocus, true);
     scrim.addEventListener('mousedown', function (e) { if (e.target === scrim && opts.dismissable !== false) close(); });
     $('[data-close]', d).onclick = function () { close(); };
     (opts.actions || []).forEach(function (a) {
@@ -106,7 +116,9 @@
       foot.appendChild(b);
     });
     dialogStack.push(api);
-    setTimeout(function () { var f = $('[autofocus]', d) || $('input,textarea,select', body) || $('.cx-dialog-f .btn:last-child', d) || $('[data-close]', d); if (f) f.focus(); }, 30);
+    function focusInitial() { var f = $('[autofocus]', d) || $('input,textarea,select', body) || $('.cx-dialog-f .btn:last-child', d) || $('[data-close]', d); if (f) f.focus(); }
+    focusInitial();
+    setTimeout(function () { if (!api.closed && !d.contains(document.activeElement)) focusInitial(); }, 0);
     return api;
   }
   function confirmDialog(title, message, okLabel, danger) {
@@ -284,6 +296,7 @@
           errbar.innerHTML = icon('warn') + '<span>' + esc(data.message) + (data.jsLine > 0 ? ' (JS line ' + data.jsLine + ')' : '') + '</span>';
           if (opts.onError) opts.onError(data);
         }
+        if (kind === 'escape' && opts.onEscape) opts.onEscape();
         if (opts.onMessage) opts.onMessage(kind, data);
       });
     }
@@ -293,7 +306,7 @@
     var ex = $('[data-expand]', s);
     if (ex) ex.onclick = function () {
       var d = dialog({ title: opts.title || 'Preview', size: 'full', footer: false });
-      var big = stage({ getCode: opts.getCode, layout: opts.layout, title: opts.title, noExpand: true, theme: state.theme, device: 'fit' });
+      var big = stage({ getCode: opts.getCode, layout: opts.layout, title: opts.title, noExpand: true, theme: state.theme, device: 'fit', onEscape: d.close });
       big.querySelector('.cx-viewport').classList.add('full');
       d.body.appendChild(big); big.refresh();
     };

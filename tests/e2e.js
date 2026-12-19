@@ -128,6 +128,21 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);
   }
+  // Enlarged preview is a contained modal at desktop and mobile widths, including iframe Escape.
+  for(const width of [390,1440]){
+    await p.setViewportSize({width:width,height:850});await p.goto(base+'#component/neon-glow-button');await p.waitForTimeout(450);
+    const expand=p.locator('[data-expand]').first();await expand.focus();await expand.click();const previewDialog=p.locator('.cx-dialog.full');await previewDialog.waitFor();
+    ok(await previewDialog.getAttribute('aria-labelledby')!==null&&await previewDialog.getByRole('heading',{name:/Preview of Neon Glow Button/i}).count()===1,'enlarged preview has an accessible name at '+width+'px');
+    const modalState=await p.evaluate(()=>{const d=document.querySelector('.cx-dialog.full');return{inside:!!(d&&d.contains(document.activeElement)),active:(document.activeElement.id||document.activeElement.className||document.activeElement.tagName),nonInert:[...document.body.children].filter(x=>!x.classList.contains('cx-scrim')&&!x.inert).map(x=>x.id||x.className||x.tagName)}});
+    ok(modalState.inside&&modalState.nonInert.length===0,'enlarged preview moves focus inside and prevents background focus at '+width+'px '+JSON.stringify(modalState));
+    const focusState=await p.evaluate(()=>{document.querySelector('#burger').focus();const d=document.querySelector('.cx-dialog.full');return{inside:d.contains(document.activeElement),active:(document.activeElement.id||document.activeElement.className||document.activeElement.tagName)}});ok(focusState.inside,'background controls cannot take focus behind enlarged preview at '+width+'px '+JSON.stringify(focusState));
+    await previewDialog.getByRole('button',{name:'Close'}).click();ok(await expand.evaluate(el=>document.activeElement===el),'closing enlarged preview restores its opener at '+width+'px');
+    await expand.click();const bigFrame=p.locator('.cx-dialog.full iframe');await bigFrame.contentFrame().locator('body').evaluate(el=>{el.tabIndex=-1;el.focus()});await p.keyboard.press('Escape');
+    const frameEscapeClosed=await p.locator('.cx-dialog.full').waitFor({state:'detached',timeout:1200}).then(()=>true).catch(()=>false);ok(frameEscapeClosed,'Escape inside the isolated preview closes the enlarged dialog at '+width+'px');
+    if(!frameEscapeClosed)await p.locator('.cx-dialog.full').getByRole('button',{name:'Close'}).click();
+    ok(await expand.evaluate(el=>document.activeElement===el),'iframe Escape restores focus to the preview opener at '+width+'px');
+  }
+  await p.setViewportSize({width:1366,height:900});
   await p.goto(base+'#components?q='+encodeURIComponent('Animated hero for a luxury brand'));await p.waitForTimeout(450);
   ok(await p.locator('[data-results] .cx-comp').count()>0&&/hero/i.test(await p.locator('[data-results] .cx-comp h3').first().textContent()),'natural-language component search ranks the requested family');
   await p.goto(base+'#components?q='+encodeURIComponent('quantum teleportation widget'));await p.waitForTimeout(450);
