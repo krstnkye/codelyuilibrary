@@ -32,7 +32,8 @@ css:`.cl-bread-arrow ol{display:flex;list-style:none;margin:0;padding:0;font:600
 .cl-bread-arrow li:first-child a{padding-left:16px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
 .cl-bread-arrow a:hover{background:#333;color:#B9F36B}
 .cl-bread-arrow [aria-current] span{background:#B9F36B;color:#151719}
-@media (prefers-reduced-motion:reduce){.cl-bread-arrow,.cl-bread-arrow *,.cl-bread-arrow::before,.cl-bread-arrow::after,.cl-bread-arrow *::before,.cl-bread-arrow *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
+@media (prefers-reduced-motion:reduce){.cl-bread-arrow,.cl-bread-arrow *,.cl-bread-arrow::before,.cl-bread-arrow::after,.cl-bread-arrow *::before,.cl-bread-arrow *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media (max-width:319px){.cl-bread-arrow ol{flex-wrap:wrap;font-size:12px}.cl-bread-arrow a,.cl-bread-arrow span{padding:9px 14px 9px 20px}.cl-bread-arrow li:first-child a{padding-left:12px}}`});
 
 R({c:'timeline',n:'Dot Stepper',d:'Minimal dot stepper with active dot enlarged and filled.',l:'Easy',s:'.cl-stepper-dot',
 h:`<nav class="cl-stepper-dot" aria-label="Step 2 of 4"><ol><li class="done"></li><li class="active"></li><li></li><li></li></ol></nav>`,

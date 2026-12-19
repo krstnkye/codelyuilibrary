@@ -595,7 +595,8 @@ css:`.cll-mini{display:flex;align-items:center;gap:12px;width:min(520px,100%);bo
 .cll-mini input{flex:1;accent-color:#B9F36B}
 .cll-mini span{font-family:"JetBrains Mono",monospace}
 .cll-mini [data-rate]{flex:none;padding:6px 9px;border:1px solid #343A3F;border-radius:8px;background:none;color:#F5F5F0;font:700 12px "JetBrains Mono",monospace;cursor:pointer}
-.cll-mini button:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}`,
+.cll-mini button:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
+@media (max-width:319px){:where(body) .cll-mini{gap:8px}.cll-mini input{min-width:0;width:100%}}`,
 js:`(function(){
   var w=document.querySelector('.cll-mini');if(!w)return;var a=w.querySelector('audio'),pp=w.querySelector('[data-pp]'),r=w.querySelector('input'),cur=w.querySelector('[data-cur]'),dur=w.querySelector('[data-dur]'),rb=w.querySelector('[data-rate]'),rates=[1,1.25,1.5,2],ri=0,fake=0,iv,total=1104;
   function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}

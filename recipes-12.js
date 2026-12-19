@@ -216,7 +216,8 @@ css:`.clc-coupon{box-sizing:border-box;width:min(400px,100%);color:#C9CDD1;font:
 .clc-coupon .msg{min-height:20px;margin:8px 0 0}
 .clc-coupon .msg.ok{color:#B9F36B}.clc-coupon .msg.err{color:#FF7777}
 .clc-coupon .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:999px;background:rgba(185,243,107,.14);color:#B9F36B;font:700 13px "JetBrains Mono",monospace}
-.clc-coupon .chip button{min-width:0;width:22px;height:22px;padding:0;border-radius:50%;background:rgba(185,243,107,.25);color:#B9F36B}`,
+.clc-coupon .chip button{min-width:0;width:22px;height:22px;padding:0;border-radius:50%;background:rgba(185,243,107,.25);color:#B9F36B}
+@media (max-width:319px){.clc-coupon input{min-width:0}.clc-coupon button{min-width:0;padding:0 14px}}`,
 js:`(function(){
 var f=document.querySelector('[data-coupon]');if(!f)return;
 var inp=f.querySelector('input'),btn=f.querySelector('button'),msg=f.querySelector('.msg'),row=f.querySelector('.row');

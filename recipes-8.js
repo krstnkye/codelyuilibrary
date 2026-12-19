@@ -147,7 +147,8 @@ css:`.cl-orbit{position:relative;width:240px;height:240px}
 .cl-orbit i:nth-of-type(1){inset:70px}.cl-orbit i:nth-of-type(2){inset:35px;animation-duration:10s}.cl-orbit i:nth-of-type(3){inset:0;animation-duration:16s}
 .cl-orbit s{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#A78BFA}
 .cl-orbit i:nth-of-type(2) s{background:#F5C76B;width:16px;height:16px;top:-8px}.cl-orbit i:nth-of-type(3) s{background:#7dd3fc}
-@keyframes cl-orb{to{transform:rotate(360deg)}}`});
+@keyframes cl-orb{to{transform:rotate(360deg)}}
+@media (max-width:319px){:where(body) .cl-orbit{transform:scale(.75);margin:-30px}}`});
 
 R({c:'decor',n:'CSS Robot Mascot',d:'A tiny blinking robot drawn entirely in CSS. Fun for 404 pages or empty states.',l:'Medium',s:'.cl-robo',
 h:`<div class="cl-robo" aria-hidden="true"><div class="ant"></div><div class="head"><i></i><i></i><span></span></div><div class="body"></div></div>`,

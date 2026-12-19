@@ -211,7 +211,8 @@ css:`.cl-strtbl{width:100%;max-width:560px;border-collapse:collapse;border:1px s
 .cl-strtbl th{padding:10px 16px;font:600 12px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.5);text-align:left;text-transform:uppercase;letter-spacing:.04em;background:rgba(245,245,240,.03);border-bottom:1px solid rgba(245,245,240,.06)}
 .cl-strtbl td{padding:10px 16px;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
 .cl-strtbl tbody tr:nth-child(even){background:rgba(245,245,240,.02)}
-.cl-strtbl tbody tr:hover{background:rgba(245,245,240,.04)}`});
+.cl-strtbl tbody tr:hover{background:rgba(245,245,240,.04)}
+@media (max-width:319px){.cl-strtbl th,.cl-strtbl td{padding:8px}.cl-strtbl th{font-size:10px;letter-spacing:0}}`});
 
 /* ============ BLOG ============ */
 R({c:'blog',n:'Author Byline with Avatar',d:'A blog author byline with avatar, name, and bio snippet.',l:'Easy',s:'.cl-byline',
@@ -247,7 +248,8 @@ css:`.cl-glassnav{display:flex;align-items:center;justify-content:space-between;
 .cl-glassnav strong{font:700 16px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
 .cl-glassnav-links{display:flex;gap:16px}
 .cl-glassnav-links a{font:14px/1 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.6);text-decoration:none}
-.cl-glassnav-links a:hover{color:#B9F36B}`});
+.cl-glassnav-links a:hover{color:#B9F36B}
+@media (max-width:319px){:where(body) .cl-glassnav{flex-wrap:wrap;justify-content:center;gap:8px 12px;padding:12px 14px}.cl-glassnav-links{gap:12px}.cl-glassnav-links a{font-size:13px}}`});
 
 /* ============ BENTO ============ */
 R({c:'bento',n:'Asymmetric Three-Tile Bento',d:'A bento layout with one large tile and two smaller stacked tiles.',l:'Easy',s:'.cl-b3asym',

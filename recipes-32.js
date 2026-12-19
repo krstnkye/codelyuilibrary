@@ -99,4 +99,5 @@ css:`.cl-compare-table{width:100%;max-width:600px;border-collapse:collapse;font:
 .cl-compare-table th:first-child{text-align:left}
 .cl-compare-table td{text-align:center;padding:12px;border-bottom:1px solid #1e2024;color:#888}
 .cl-compare-table td:first-child{text-align:left;color:#ccc;font-weight:500}
-.cl-compare-table .yes{color:#B9F36B;font-weight:700}`});
+.cl-compare-table .yes{color:#B9F36B;font-weight:700}
+@media (max-width:319px){.cl-compare-table th,.cl-compare-table td{padding:8px 5px}.cl-compare-table th{font-size:10px;letter-spacing:0}}`});

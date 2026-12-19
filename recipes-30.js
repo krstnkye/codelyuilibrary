@@ -59,7 +59,8 @@ css:`.cl-hero-minimal{text-align:center;padding:80px 24px;max-width:640px;margin
 .cl-hero-minimal p{color:#888;margin:0 0 28px;font-size:18px}
 .cl-hero-minimal .ctas{display:flex;gap:12px;justify-content:center}
 .cl-hero-minimal .pri{padding:12px 28px;background:#B9F36B;color:#151719;border:0;border-radius:10px;font:700 15px Inter,sans-serif;cursor:pointer}
-.cl-hero-minimal .sec{padding:12px 28px;background:0;color:#ccc;border:1px solid #444;border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer}`});
+.cl-hero-minimal .sec{padding:12px 28px;background:0;color:#ccc;border:1px solid #444;border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer}
+@media (max-width:319px){:where(body) .cl-hero-minimal{padding:48px 8px}.cl-hero-minimal h1{font-size:34px}.cl-hero-minimal .ctas{flex-wrap:wrap}}`});
 
 R({c:'navigation',n:'Collapsible Sidebar',d:'Sidebar that collapses to icon-only mode.',l:'Medium',s:'.cl-sidebar-collapse',
 h:`<aside class="cl-sidebar-collapse"><div class="logo">CL</div><nav><a href="#" class="active" title="Dashboard"><span class="ico">📊</span><span class="txt">Dashboard</span></a><a href="#" title="Projects"><span class="ico">📁</span><span class="txt">Projects</span></a><a href="#" title="Messages"><span class="ico">💬</span><span class="txt">Messages</span></a><a href="#" title="Settings"><span class="ico">⚙</span><span class="txt">Settings</span></a></nav></aside>`,

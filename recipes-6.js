@@ -178,7 +178,8 @@ css:`.cl-utab{width:460px;max-width:100%;color:#F5F5F0}
 .cl-utab [role=tab][aria-selected=true]{color:#F5F5F0}
 .cl-utab .bar{position:absolute;bottom:-1px;height:2px;background:#B9F36B;transition:left .3s,width .3s}
 .cl-utab [role=tabpanel]{padding:18px 4px;color:#92999F}
-@media (prefers-reduced-motion:reduce){.cl-utab,.cl-utab *,.cl-utab::before,.cl-utab::after,.cl-utab *::before,.cl-utab *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+@media (prefers-reduced-motion:reduce){.cl-utab,.cl-utab *,.cl-utab::before,.cl-utab::after,.cl-utab *::before,.cl-utab *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media (max-width:319px){.cl-utab [role=tab]{padding:12px 6px;font-size:14px}}`,
 js:`(function(){document.querySelectorAll('.cl-utab').forEach(function(w){var ts=[].slice.call(w.querySelectorAll('[role=tab]')),ps=w.querySelectorAll('[role=tabpanel]'),bar=w.querySelector('.bar');
 function sel(i,f){ts.forEach(function(t,j){t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;ps[j].hidden=j!==i});bar.style.left=ts[i].offsetLeft+'px';bar.style.width=ts[i].offsetWidth+'px';if(f)ts[i].focus()}
 ts.forEach(function(t,i){t.onclick=function(){sel(i)};t.onkeydown=function(e){if(e.key==='ArrowRight')sel((i+1)%ts.length,1);if(e.key==='ArrowLeft')sel((i-1+ts.length)%ts.length,1)}});sel(0)});})();`});
@@ -297,7 +298,8 @@ css:`.cl-hcard-p{color:#92999F}
 .cl-hcard-b img{width:44px;height:44px;border-radius:50%;object-fit:cover;margin-bottom:6px}
 .cl-hcard-b small{color:#92999F}.cl-hcard-b em{font-style:normal;font-size:13px;color:#A78BFA}
 .cl-hcard:hover .cl-hcard-b,.cl-hcard:focus .cl-hcard-b{opacity:1;visibility:visible;transform:none}
-@media (prefers-reduced-motion:reduce){.cl-hcard,.cl-hcard *,.cl-hcard::before,.cl-hcard::after,.cl-hcard *::before,.cl-hcard *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
+@media (prefers-reduced-motion:reduce){.cl-hcard,.cl-hcard *,.cl-hcard::before,.cl-hcard::after,.cl-hcard *::before,.cl-hcard *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media (max-width:479px){.cl-hcard-p{position:relative}:where(body) .cl-hcard{position:static}.cl-hcard-b{left:50%;width:min(220px,calc(100vw - 32px));transform:translate(-50%,6px)}.cl-hcard:hover .cl-hcard-b,.cl-hcard:focus .cl-hcard-b{transform:translate(-50%,0)}}`});
 
 R({c:'tooltips',n:'Animated Bounce Tooltip',d:'Tooltip that pops in with a springy bounce. Fun for CTAs.',l:'Easy',s:'.cl-btip',
 h:`<a href="#" class="cl-btip">Claim bonus<span>Only 7 left!</span></a>`,
