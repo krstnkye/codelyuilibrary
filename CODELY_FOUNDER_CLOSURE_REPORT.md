@@ -104,7 +104,7 @@ All rows include the required fields. “Unavailable” means the complaint text
 | FDR-017 | Login opens full-width home with sidebar closed. | Agent 02 / Claude 01 | auth/shell CSS; founder master `f77a64d`, creative `13318ad` | Browser evidence on master and isolated auth suite | Latest creative integration pending; level 6; not accepted |
 | FDR-018 | Subscription-only product; all active paid members get equal feature access; no Free/Pro/Team page. | Agent 01 | business model/auth/account/library/Studio; `296e24b` | 14/14 focused tests and complete browser suite in founder master | Independent founder-master verification pending; level 5; not accepted |
 | SD-001 | Founder data, recovery data, and synthetic data are explicitly separated. | Agent 01 | data-environment/startup safeguards; founder environment branch and master | localhost `/api/auth/session` currently reports `founder` | Physical backup/founder sign-in acceptance remains private; level 5; not accepted |
-| SD-002 | Interrupted sign-out conceals new tabs and survives ordinary restart until server revocation. | Agent 01; Agent 03 acceptance | `platform/account.js`, `auth/auth.js`, `tests/e2e-auth.js`; isolated `45b1230` | Current `npm run e2e:auth` passes all cross-tab/restart/offline/retry checks | Server cannot revoke offline; cleared storage/other devices cannot carry client marker; level 4; not accepted |
+| SD-002 | Interrupted sign-out conceals new tabs and survives ordinary restart until server revocation. | Agent 01; Agent 03 acceptance | `platform/account.js`, `platform/shell.js`, `auth/auth.js`, `tests/e2e-auth.js`; published `e690270c009bb7ad8deec0978b3657d897a69cd8` | Current `npm run e2e:auth` passes cross-tab/restart/offline/retry plus internal link, programmatic, Back, Forward and direct dispatcher checks | Codex 03 independently passed the pre-guard scenarios but requested the centralized route guard; final `e690270` retest is pending. Server cannot revoke offline; cleared storage/other devices cannot carry the marker; level 4; not accepted |
 
 ## Priority closure backlog
 
@@ -116,6 +116,10 @@ All rows include the required fields. “Unavailable” means the complaint text
 6. Obtain explicit founder acceptance per requirement; no automated result advances a row to level 7.
 
 Release readiness: **not declared**.
+
+### Consolidated missing-source request
+
+To recover F01–F29 and F32–F48 without invention, provide the original handwritten pages/screenshots at original resolution, any transcription that preserves ID labels, capture dates/context, and the commit or application version the complaint refers to. Hash each supplied file before transcription. Contextual sources already available are the F30 audio handoff, F31 authentication tests, F49/F50 security commits, the later FDR matrix and the collaborator-only recovery draft; none defines the missing 46 complaints.
 
 ## Current consolidated browser evidence
 

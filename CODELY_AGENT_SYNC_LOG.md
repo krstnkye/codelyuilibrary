@@ -1,5 +1,19 @@
 # Codely Agent Synchronization Log
 
+## 2026-12-19 — next unified rehearsal checkpoint
+
+| Field | Value |
+|---|---|
+| Integration branch | `codex/unified-rehearsal-next` |
+| Base | `dc02ee12b2b912077fc94329bee3f2bbcf663f48` |
+| Durable sign-out source | `codex/p0-durable-signout-closure-audit` / `e690270c009bb7ad8deec0978b3657d897a69cd8`; imported semantically as `58359cf` and `fa1ddb8` after preserving rehearsal account changes |
+| Phase 11 source | `claude/phase11-stabilization` / `529eb9cc226c0a1e09bf996c5c92e4b74429e4f1`; inventoried but component candidates not yet imported |
+| Component overlap | BLOCKED: private draft's exact 15 Codex 03 / 7 Claude 01 mapping is inaccessible; neither competing patch set was applied wholesale |
+| Historical recovery | BLOCKED: no authenticated draft access and required archives/bundles are absent locally |
+| Validation | Auth browser suite passed; repository check 2,186 components / 57 chunks / 2,419 resources / zero errors; full tests 229/231 with two preserved search-performance failures; focused performance tests pass 3/3 runs |
+| Release state | HOLD; isolated rehearsal only; founder data, main, frozen beta and deployments unchanged |
+| Next action | Obtain exact overlap matrix, import selected recipes individually, regenerate authoritative artifacts and request Codex 03 acceptance |
+
 ## 2026-12-18 — P0 durable sign-out proposal recovery
 
 | Field | Value |

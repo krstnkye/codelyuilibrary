@@ -1,5 +1,15 @@
 # Codely shared progress
 
+## 2026-12-19 — lead integration rehearsal resumed
+
+- Created `codex/unified-rehearsal-next` from verified rehearsal `dc02ee1`; founder localhost data and the frozen beta were not touched.
+- Integrated the durable pending-sign-out implementation and centralized runtime route guard from published source `e690270`. The isolated auth suite passes startup, internal/programmatic navigation, Back/Forward, direct dispatch, cross-tab, restart, offline, retry and stale-marker scenarios. Final Codex 03 acceptance of the route guard is pending.
+- Repository validation passes with 2,186 unique components, 57 runtime chunks, 2,419 approved Knowledge resources, zero registry errors and zero Knowledge errors/warnings. The 937 component warnings are all missing selector-documentation metadata.
+- Full `npm test` is 229/231. The two existing search-performance assertions fail only under concurrent suite load in this evidence set and pass in three focused reruns; their budgets remain unchanged.
+- Phase 11 CP2 `529eb9c` is verified newer than `ba0fc135`. Its candidate component changes are not yet imported because the exact approved 15/7 overlap matrix is inaccessible in the private recovery draft.
+- PostgreSQL live execution is blocked on this machine by missing Docker, Podman and `psql`; the accepted experimental source remains isolated at `ffd0fbc`.
+- Release remains HOLD. Exact continuation is the per-ID 22-component import after the owner supplies the authenticated comparison, followed by regeneration, targeted repair regression and Codex 03 handoff.
+
 ## 2026-12-18 — P0 durable sign-out and founder closure audit candidate
 
 - Isolated branch `codex/p0-durable-signout-closure-audit` starts from Claude source `f423842` and preserves the reviewed sign-out proposal as local cherry-pick `45b1230`.
