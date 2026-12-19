@@ -25,6 +25,16 @@ This is the live multi-agent checkpoint. Historical expansion results remain in 
 
 Updated: 2026-12-13
 
+## 2026-12-19 — runnable unified rehearsal candidate
+
+- Integrated the independently accepted durable sign-out repair into the isolated rehearsal and reran the complete maintained authentication harness successfully.
+- Integrated Phase 11.1 through `0c75144`: 73/73 deterministic responsive repairs, the final six gallery repairs, two same-class repairs, user-menu transient correction and the accepted Collapsible Print Preview title behavior.
+- Integrated Codex 02 motion customization checkpoint `caa3631`; focused tests pass 4/4.
+- Regenerated Knowledge Core: 2,186 components, 57 categories/chunks and 2,419 approved resources with zero Knowledge errors/warnings.
+- Runnable synthetic rehearsal is available at `http://localhost:8086`; the founder's port 8080 and external data were not changed.
+- Full automated run is 233/235. The two existing parallel search timing gates remain open; both pass in three consecutive focused runs and were not weakened.
+- Production remains HOLD. Exact overlap selection and the 986-component acceptance matrix remain blocked by inaccessible private evidence.
+
 ## Git state
 
 - `origin/main`: `57a9887` — current combined Agent 01 and Agent 02 integration baseline.

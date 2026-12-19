@@ -16,6 +16,19 @@
 
 Phase 11 QA-only follow-up: imported `6ca4104`, `ea94d1a`, `714880a`, `34df10e`, `3713df5` and `f51ed06` as rehearsal commits `eb35944` through `c3d8027`. No recipe body or generated registry was changed. `node --test tests/quality-contract.test.js tests/quality-engine.test.js` passes 17/17; lint and repository checks pass.
 
+## 2026-12-19 — Phase 11.1, durable sign-out and Codex 02 rehearsal integration
+
+| Field | Value |
+|---|---|
+| Target | `codex/unified-rehearsal-next` from published checkpoint `e694dbf` |
+| Phase 11.1 source | `claude/phase11.1-gallery-engine` through `0c75144df15aa3c6aec54202c658b9efab96e2fd` |
+| Conflict resolution | Kept current reduced-motion/contrast fixes; applied the source branch's deterministic narrow-tier manifest/tool; retained the accepted print-title behavior; regenerated Knowledge from recipes |
+| Codex 02 source | `codex/agent02-core-application-repairs` / `caa3631dfcb21854e8b020793e1da7b3230bd305`, cherry-picked as `132f875` |
+| Durable sign-out | Source `e690270c009bb7ad8deec0978b3657d897a69cd8`; Codex 03 isolated acceptance recorded; integrated auth harness passes |
+| Validation | lint/check pass; 2,186 IDs/57 categories; 73/73 responsive fixes; eight-target overflow probe 0; print criteria pass; auth passes; motion 4/4; full units 233/235 with two preserved parallel search timing failures that pass 3/3 focused runs |
+| Protected state | Main, founder data/port 8080, frozen beta, protected branches and deployments unchanged |
+| Remaining source blocker | Exact 15-v5/seven-Claude overlap map and 986-component acceptance matrix are not accessible; no source was guessed |
+
 ## 2026-12-18 — P0 durable sign-out proposal recovery
 
 | Field | Value |
