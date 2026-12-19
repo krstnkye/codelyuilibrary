@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-19T11:32:55.188Z",
+ "syncedAt": "2026-12-19T12:03:03.601Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -5544,7 +5544,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "c076c7a43d38da75",
+   "hash": "a06deff65a07c576",
    "status": "published"
   },
   {
@@ -8737,6 +8737,7 @@
    "name": "Leaderboard Table",
    "category": "tables",
    "tags": [
+    "responsive-tuned",
     "css-only",
     "table",
     "ranking",
@@ -8750,7 +8751,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-11.js",
-   "hash": "35cd58e32ef30e31",
+   "hash": "224b66ed267cbf14",
    "status": "published"
   },
   {
@@ -9508,6 +9509,7 @@
    "category": "community",
    "tags": [
     "hover",
+    "responsive-tuned",
     "interactive",
     "form",
     "comments",
@@ -9522,7 +9524,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-12.js",
-   "hash": "ce0fda1c60f7470f",
+   "hash": "513d51b73d9660c1",
    "status": "published"
   },
   {
@@ -9549,7 +9551,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-12.js",
-   "hash": "06f898608fad5b7f",
+   "hash": "39cdaebaff01860b",
    "status": "published"
   },
   {
@@ -11067,6 +11069,7 @@
    "name": "Agenda List View",
    "category": "calendar",
    "tags": [
+    "responsive-tuned",
     "css-only",
     "agenda",
     "events",
@@ -11080,7 +11083,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "be9667ad14f46679",
+   "hash": "8f54ca6c6a5a74f6",
    "status": "published"
   },
   {
@@ -15367,6 +15370,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form",
     "feedback",
@@ -15381,7 +15385,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "c7755aa213ee7b98",
+   "hash": "279b3f13840455b2",
    "status": "published"
   },
   {
@@ -15896,7 +15900,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-19.js",
-   "hash": "68059ae3b56a9985",
+   "hash": "38b304401ba0bb4b",
    "status": "published"
   },
   {
@@ -27101,7 +27105,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-41.js",
-   "hash": "0ba05c69a5e5e021",
+   "hash": "f5664aff52c0c03f",
    "status": "published"
   },
   {
@@ -42649,6 +42653,7 @@
    "category": "tabs",
    "tags": [
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "frameworks": [
@@ -42659,7 +42664,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-52.js",
-   "hash": "825f4664df0d782a",
+   "hash": "75c728329f9b98f1",
    "status": "published"
   },
   {
@@ -59554,6 +59559,7 @@
    "source": "recipes-11.js",
    "href": "#component/leaderboard-table",
    "tags": [
+    "responsive-tuned",
     "css-only",
     "table",
     "ranking",
@@ -59574,7 +59580,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "4b87bc99991b36b1"
+   "hash": "a4f65df28dbe5bbc"
   },
   {
    "key": "component:animated-css-bar-chart",
@@ -60702,6 +60708,7 @@
    "href": "#component/threaded-comment-section",
    "tags": [
     "hover",
+    "responsive-tuned",
     "interactive",
     "form",
     "comments",
@@ -60723,7 +60730,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "5cfe19c1f3a23c51"
+   "hash": "ba9ce20a703bd2a5"
   },
   {
    "key": "component:social-post-card",
@@ -63017,6 +63024,7 @@
    "source": "recipes-14.js",
    "href": "#component/agenda-list-view",
    "tags": [
+    "responsive-tuned",
     "css-only",
     "agenda",
     "events",
@@ -63037,7 +63045,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "c72a89adcf2fee1f"
+   "hash": "d278d44eb4747bbd"
   },
   {
    "key": "component:event-card-with-add-to-calendar",
@@ -69497,6 +69505,7 @@
    "tags": [
     "transition",
     "hover",
+    "responsive-tuned",
     "interactive",
     "form",
     "feedback",
@@ -69518,7 +69527,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "a87580430c3db775"
+   "hash": "4f72e24cbdeaca88"
   },
   {
    "key": "component:credit-card-live-preview-form",
@@ -112615,6 +112624,7 @@
    "href": "#component/underline-tab-nav",
    "tags": [
     "hover",
+    "responsive-tuned",
     "css-only"
    ],
    "platforms": [
@@ -112632,7 +112642,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "443af20912bcde99"
+   "hash": "daff61f5d8ba969f"
   },
   {
    "key": "component:simple-hover-tooltip",

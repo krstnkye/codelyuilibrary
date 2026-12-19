@@ -67,6 +67,13 @@
   "css": ".cl-hcard-p{position:relative}.cl-hcard{position:static}.cl-hcard-b{left:50%;width:min(220px,calc(100vw - 32px));transform:translate(-50%,6px)}.cl-hcard:hover .cl-hcard-b,.cl-hcard:focus .cl-hcard-b{transform:translate(-50%,0)}"
  },
  "underline-tabs": ".cl-utab [role=tab]{padding:12px 6px;font-size:14px}",
- "rich-profile-hover-card": ".clj-hcard .card{width:min(250px,calc(100vw - 48px))}",
- "mini-audio-player-bar": ".cll-mini{gap:8px}.cll-mini input{min-width:0;width:100%}"
+ "rich-profile-hover-card": ".clj-hcard{position:relative}.clj-hcard .wrap{position:static}.clj-hcard .card{box-sizing:border-box;width:min(250px,100%)}",
+ "mini-audio-player-bar": ".cll-mini{gap:8px}.cll-mini input{min-width:0;width:100%}",
+ "leaderboard-table": ".clb-lead th{padding:6px 4px;font-size:10.5px;letter-spacing:.02em}.clb-lead td{padding:10px 6px}.clb-lead td:first-child{width:auto}.clb-lead caption{font-size:16px}",
+ "threaded-comment-section": ".clc-cm .c{gap:8px}.clc-cm .a{flex-wrap:wrap}.clc-cm .kids{padding-left:8px}.clc-cm form input{min-width:0}",
+ "agenda-list-view": ".cle-agenda{padding:6px 10px}.cle-agenda .day{grid-template-columns:40px minmax(0,1fr);gap:8px}.cle-agenda h4 b{font-size:22px}.cle-agenda li{flex-wrap:wrap;gap:6px 8px;padding:8px}",
+ "certificate-of-completion": ".cl-cert{padding:12px}.cl-cert-border{padding:16px 10px}.cl-cert-inner{padding:16px 8px}.cl-cert-label{letter-spacing:2px;font-size:.7rem}.cl-cert-name{font-size:1.75rem}.cl-cert-course{font-size:1.15rem;margin-bottom:20px}.cl-cert-date{margin-bottom:24px}.cl-cert-sig{gap:12px}.cl-cert-line{width:64px}",
+ "underline-tab-nav": ".cl-ultabs{flex-wrap:wrap}.cl-ultab{padding:10px 6px;font-size:.8rem}",
+ "social-post-card": ".clc-post{padding:12px}.clc-post header{gap:8px}.clc-post header div{min-width:0;overflow-wrap:anywhere}.clc-post footer{flex-wrap:wrap}.clc-post footer button{padding:8px 6px}",
+ "emoji-feedback-form": ".clj-emo{padding:14px}.clj-emo fieldset{min-width:0}.clj-emo .row{flex-wrap:wrap;justify-content:center;gap:8px 6px}.clj-emo .row span{font-size:26px}"
 }

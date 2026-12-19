@@ -930,7 +930,8 @@ css:`.cle-agenda{box-sizing:border-box;width:min(460px,100%);padding:8px 18px;bo
 .cle-agenda time{width:52px;color:#92999F;font:12px "JetBrains Mono",monospace}
 .cle-agenda li div{flex:1;min-width:0;overflow-wrap:anywhere}.cle-agenda time{flex:none}.cle-agenda small{display:block;color:#92999F;font-size:12px}
 .cle-agenda a{padding:6px 12px;border-radius:8px;background:#B9F36B;color:#151719;font-weight:700;font-size:12px;text-decoration:none}
-.cle-agenda a:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}`,
+.cle-agenda a:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
+@media (max-width:319px){:where(body) .cle-agenda{padding:6px 10px}.cle-agenda .day{grid-template-columns:40px minmax(0,1fr);gap:8px}.cle-agenda h4 b{font-size:22px}.cle-agenda li{flex-wrap:wrap;gap:6px 8px;padding:8px}}`,
 js:``});
 
 R({c:'calendar', n:'Event Card with Add to Calendar', d:'An event card with a tear-off date block and an "Add to calendar" menu that downloads a real .ics file or opens Google Calendar.', l:'Medium', s:'.cle-ics', p:'center', tags:['event','ics','calendar'],

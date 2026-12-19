@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-19T11:32:55.188Z",
-  "previousSync": "2026-12-18T09:08:08.291Z",
-  "durationMs": 1309,
+  "syncedAt": "2026-12-19T12:03:03.601Z",
+  "previousSync": "2026-12-19T11:32:55.188Z",
+  "durationMs": 1273,
   "totals": {
     "components": 2186,
     "categories": 57,
@@ -28,7 +28,15 @@
   "changes": {
     "added": [],
     "updated": [
-      "collapsible-print-preview"
+      "user-menu-dropdown",
+      "leaderboard-table",
+      "threaded-comment-section",
+      "social-post-card",
+      "agenda-list-view",
+      "emoji-feedback-form",
+      "rich-profile-hover-card",
+      "certificate-of-completion",
+      "underline-tab-nav"
     ],
     "renamed": [],
     "removed": []
@@ -41,7 +49,13 @@
   },
   "resourceChanges": {
     "added": [],
-    "updated": [],
+    "updated": [
+      "component:leaderboard-table",
+      "component:threaded-comment-section",
+      "component:agenda-list-view",
+      "component:emoji-feedback-form",
+      "component:underline-tab-nav"
+    ],
     "renamed": [],
     "removed": []
   },

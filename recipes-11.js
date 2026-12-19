@@ -560,7 +560,8 @@ css:`.clb-lead{box-sizing:border-box;width:min(520px,100%);font:14px Inter,syste
 .clb-lead .g td{background:#2A2A24}
 .clb-lead .you td{background:#283222;color:#F5F5F0}
 .clb-lead .you td:first-child{box-shadow:inset 3px 0 0 #B9F36B}
-.clb-lead .up{color:#B9F36B}.clb-lead .dn{color:#FF7777}.clb-lead .eq{color:#7A828A}`, js:''});
+.clb-lead .up{color:#B9F36B}.clb-lead .dn{color:#FF7777}.clb-lead .eq{color:#7A828A}
+@media (max-width:319px){.clb-lead th{padding:6px 4px;font-size:10.5px;letter-spacing:.02em}.clb-lead td{padding:10px 6px}.clb-lead td:first-child{width:auto}.clb-lead caption{font-size:16px}}`, js:''});
 
 /* ================= CHARTS ================= */
 R({c:'charts', n:'Animated CSS Bar Chart', d:'Vertical bar chart built with CSS grid; bars grow on load, values sit on top and the data stays readable as text.', l:'Easy', s:'.clb-bars', p:'center', tags:['chart','bars','css-only'],
