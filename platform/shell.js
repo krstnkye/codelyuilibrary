@@ -450,9 +450,9 @@
     if ($('.cx-palette')) return;
     var prev = document.activeElement;
     var scrim = el('div', { class: 'cx-scrim cxp', style: 'z-index:var(--z-palette)' });
-    scrim.innerHTML = '<div class="cx-palette" role="dialog" aria-modal="true" aria-label="Command menu"><div class="cx-pal-in">' + icon('search') + '<input type="text" role="combobox" aria-expanded="true" aria-controls="cx-pal-list" aria-autocomplete="list" placeholder="Search components, pages, lessons, actions…" autocomplete="off" spellcheck="false"><span class="cx-kbd">Esc</span></div><div class="cx-pal-list" id="cx-pal-list" role="listbox"></div><div class="cx-pal-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div></div>';
+    scrim.innerHTML = '<div class="cx-palette" role="dialog" aria-modal="true" aria-label="Command menu"><div class="cx-pal-in">' + icon('search') + '<input type="text" role="combobox" aria-expanded="true" aria-controls="cx-pal-list" aria-autocomplete="list" aria-describedby="cx-pal-status" placeholder="Search components, pages, lessons, actions…" autocomplete="off" spellcheck="false"><span class="cx-kbd">Esc</span></div><div class="cx-sr" id="cx-pal-status" role="status" aria-live="polite" aria-atomic="true"></div><div class="cx-pal-list" id="cx-pal-list" role="listbox" aria-label="Command results"></div><div class="cx-pal-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div></div>';
     document.body.appendChild(scrim);
-    var input = $('input', scrim), list = $('.cx-pal-list', scrim), items = [], sel = 0;
+    var input = $('input', scrim), list = $('.cx-pal-list', scrim), status = $('#cx-pal-status', scrim), items = [], sel = 0;
     var ACTIONS = [
       ['Switch theme', function () { var i = THEMES.map(function (t) { return t.k; }).indexOf(document.documentElement.getAttribute('data-theme')); applyTheme(THEMES[(i + 1) % THEMES.length].k); }, 'moon'],
       ['Create a website or funnel', function () { location.hash = '#create'; }, 'plus'],
@@ -463,6 +463,7 @@
     ];
     function close() { scrim.remove(); document.removeEventListener('keydown', key, true); if (prev && prev.focus) prev.focus(); }
     function build() {
+      input.removeAttribute('aria-activedescendant');
       var q = input.value.trim(), ql = q.toLowerCase(), groups = [];
       var pages = PAGES.filter(function (p) { return !q || p[0].toLowerCase().indexOf(ql) !== -1; }).slice(0, q ? 6 : 8);
       if (pages.length) groups.push(['Pages', pages.map(function (p) { return { label: p[0], ic: p[2], go: function () { location.hash = p[1]; } }; })]);
@@ -478,14 +479,19 @@
       groups.forEach(function (g) { html += '<div class="cx-pal-g" role="presentation">' + g[0] + '</div>'; g[1].forEach(function (it) { html += '<div class="cx-pal-item" role="option" id="cx-pal-' + items.length + '" data-i="' + items.length + '" aria-selected="false">' + icon(it.ic) + '<span>' + esc(it.label) + '</span>' + (it.hint ? '<small>' + esc(it.hint) + '</small>' : '') + '</div>'; items.push(it); }); });
       if (!items.length) html = '<div class="cx-empty" style="margin:10px;padding:24px"><p>No matches for "' + esc(q) + '". Try "button", "pricing" or "playground".</p></div>';
       list.innerHTML = html; sel = 0; mark();
+      status.textContent = items.length ? items.length + ' results available.' : 'No command results for ' + q + '.';
       $$('.cx-pal-item', list).forEach(function (n) { n.onclick = function () { run(+n.getAttribute('data-i')); }; n.onmousemove = function () { sel = +n.getAttribute('data-i'); mark(); }; });
     }
-    function mark() { $$('.cx-pal-item', list).forEach(function (n, i) { n.setAttribute('aria-selected', String(i === sel)); if (i === sel) { input.setAttribute('aria-activedescendant', n.id); n.scrollIntoView({ block: 'nearest' }); } }); }
+    function mark() {
+      var options = $$('.cx-pal-item', list), active = options[sel];
+      if (!active) input.removeAttribute('aria-activedescendant');
+      options.forEach(function (n, i) { n.setAttribute('aria-selected', String(i === sel)); if (i === sel) { input.setAttribute('aria-activedescendant', n.id); n.scrollIntoView({ block: 'nearest' }); } });
+    }
     function run(i) { var it = items[i]; if (!it) return; close(); it.go(); }
     function key(e) {
       if (e.key === 'Escape') { e.preventDefault(); close(); }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); mark(); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); mark(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); if (items.length) sel = Math.min(items.length - 1, sel + 1); mark(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (items.length) sel = Math.max(0, sel - 1); mark(); }
       else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
       else if (e.key === 'Tab') { e.preventDefault(); input.focus(); }
     }

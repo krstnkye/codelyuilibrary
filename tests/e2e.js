@@ -42,6 +42,19 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   ok(await p.evaluate(()=>document.documentElement.classList.contains('sb-collapsed')&&!document.querySelector('#sb').classList.contains('on')&&parseFloat(getComputedStyle(document.querySelector('.main')).marginLeft)===0),'successful login closes the sidebar and gives the homepage the full viewport width');
   await p.click('#burger');ok(await p.evaluate(()=>!document.documentElement.classList.contains('sb-collapsed')&&document.querySelector('#burger').getAttribute('aria-expanded')==='true'),'hamburger opens the sidebar with an accurate expanded state');
   await p.click('#burger');ok(await p.evaluate(()=>document.documentElement.classList.contains('sb-collapsed')&&document.querySelector('#burger').getAttribute('aria-expanded')==='false'),'hamburger closes the sidebar with an accurate expanded state');
+  // Command results keep an active descendant only while that option exists.
+  await p.setViewportSize({width:390,height:844});await p.locator('#burger').focus();await p.keyboard.press('Control+K');
+  const commandInput=p.getByRole('combobox'),commandStatus=p.locator('#cx-pal-status');
+  await p.fill('.cx-palette input','no-such-command-zzzz');await p.waitForTimeout(120);
+  ok(await commandInput.getAttribute('aria-activedescendant')===null&&/No command results/.test(await commandStatus.textContent()),'empty command results clear stale active-option references and announce the state');
+  await p.keyboard.press('ArrowDown');
+  ok(await commandInput.getAttribute('aria-activedescendant')===null,'command-menu arrows cannot reference a missing option');
+  await p.fill('.cx-palette input','pricing');await p.waitForTimeout(120);
+  const commandActive=await commandInput.getAttribute('aria-activedescendant');
+  ok(!!commandActive&&await p.locator('#'+commandActive+'[role="option"][aria-selected="true"]').count()===1,'updated command results expose a valid active option');
+  await p.keyboard.press('Escape');
+  ok(await p.locator('.cx-palette').count()===0&&await p.locator('#burger').evaluate(el=>document.activeElement===el),'Escape closes the mobile command menu and restores its opener');
+  await p.setViewportSize({width:1366,height:900});
   await p.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(base).origin});
   await p.goto(base+'#account');await p.waitForTimeout(500);
   ok(await p.locator('input[type="email"]:visible').count()===0&&await p.isVisible('text=Your sign-in email cannot be changed.'),'account email is read-only');
