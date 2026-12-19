@@ -1,0 +1,1396 @@
+{
+ "before": "08540c8",
+ "after": "feb4e50",
+ "narrowBreakpoint": 319,
+ "totals": {
+  "ids": 10,
+  "schemaChanged": 0,
+  "geomChangedWide": [],
+  "overflowNewWide": [],
+  "galleryFixed": 8,
+  "galleryStill": 0,
+  "exportHasTier": 8
+ },
+ "rows": [
+  {
+   "id": "leaderboard-table",
+   "schemaSame": true,
+   "customisedControl": "accent",
+   "customisedChanged": true,
+   "exportHasNarrowTier": true,
+   "gallery": {
+    "before": 7,
+    "after": 0,
+    "geomChanged": true
+   },
+   "playground": {
+    "228": {
+     "before": 57,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 17,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 15,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 7,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "customised": {
+    "228": {
+     "before": 57,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 17,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 15,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 7,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "export": {
+    "228": {
+     "before": 41,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 1,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   }
+  },
+  {
+   "id": "threaded-comment-section",
+   "schemaSame": true,
+   "customisedControl": "accent",
+   "customisedChanged": true,
+   "exportHasNarrowTier": true,
+   "gallery": {
+    "before": 10,
+    "after": 0,
+    "geomChanged": true
+   },
+   "playground": {
+    "228": {
+     "before": 60,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 20,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 18,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 10,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "customised": {
+    "228": {
+     "before": 60,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 20,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 18,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 10,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "export": {
+    "228": {
+     "before": 44,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 4,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 2,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   }
+  },
+  {
+   "id": "agenda-list-view",
+   "schemaSame": true,
+   "customisedControl": "accent",
+   "customisedChanged": true,
+   "exportHasNarrowTier": true,
+   "gallery": {
+    "before": 4,
+    "after": 0,
+    "geomChanged": true
+   },
+   "playground": {
+    "228": {
+     "before": 54,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 14,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 12,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 4,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "customised": {
+    "228": {
+     "before": 54,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 14,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 12,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 4,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "export": {
+    "228": {
+     "before": 38,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   }
+  },
+  {
+   "id": "rich-profile-hover-card",
+   "schemaSame": true,
+   "customisedControl": "accent",
+   "customisedChanged": true,
+   "exportHasNarrowTier": true,
+   "gallery": {
+    "before": 9,
+    "after": 0,
+    "geomChanged": true
+   },
+   "playground": {
+    "228": {
+     "before": 10,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 14,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 13,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 9,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "customised": {
+    "228": {
+     "before": 10,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 14,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 13,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 9,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "export": {
+    "228": {
+     "before": 35,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 15,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 14,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 10,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   }
+  },
+  {
+   "id": "certificate-of-completion",
+   "schemaSame": true,
+   "customisedControl": "color:#C9A04E",
+   "customisedChanged": true,
+   "exportHasNarrowTier": true,
+   "gallery": {
+    "before": 14,
+    "after": 0,
+    "geomChanged": true
+   },
+   "playground": {
+    "228": {
+     "before": 64,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 24,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 22,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 14,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "customised": {
+    "228": {
+     "before": 64,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 24,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 22,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 14,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "export": {
+    "228": {
+     "before": 31,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   }
+  },
+  {
+   "id": "underline-tab-nav",
+   "schemaSame": true,
+   "customisedControl": "accent",
+   "customisedChanged": true,
+   "exportHasNarrowTier": true,
+   "gallery": {
+    "before": 2,
+    "after": 0,
+    "geomChanged": true
+   },
+   "playground": {
+    "228": {
+     "before": 49,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 10,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 8,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 2,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "customised": {
+    "228": {
+     "before": 49,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 10,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 8,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 2,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "export": {
+    "228": {
+     "before": 33,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   }
+  },
+  {
+   "id": "user-menu-dropdown",
+   "schemaSame": true,
+   "customisedControl": "color:#F5F5F0",
+   "customisedChanged": true,
+   "exportHasNarrowTier": false,
+   "gallery": {
+    "before": 0,
+    "after": 0,
+    "geomChanged": false
+   },
+   "playground": {
+    "228": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "268": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "270": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "278": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "customised": {
+    "228": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "268": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "270": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "278": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "export": {
+    "228": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "268": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "270": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "278": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   }
+  },
+  {
+   "id": "social-post-card",
+   "schemaSame": true,
+   "customisedControl": "accent",
+   "customisedChanged": true,
+   "exportHasNarrowTier": true,
+   "gallery": {
+    "before": 7,
+    "after": 0,
+    "geomChanged": true
+   },
+   "playground": {
+    "228": {
+     "before": 57,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 17,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 15,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 7,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "customised": {
+    "228": {
+     "before": 57,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 17,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 15,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 7,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "export": {
+    "228": {
+     "before": 41,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 1,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   }
+  },
+  {
+   "id": "emoji-feedback-form",
+   "schemaSame": true,
+   "customisedControl": "accent",
+   "customisedChanged": true,
+   "exportHasNarrowTier": true,
+   "gallery": {
+    "before": 13,
+    "after": 0,
+    "geomChanged": true
+   },
+   "playground": {
+    "228": {
+     "before": 63,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 23,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 21,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 13,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "customised": {
+    "228": {
+     "before": 63,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 23,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 21,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 13,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "export": {
+    "228": {
+     "before": 47,
+     "after": 0,
+     "geomChanged": true
+    },
+    "268": {
+     "before": 7,
+     "after": 0,
+     "geomChanged": true
+    },
+    "270": {
+     "before": 5,
+     "after": 0,
+     "geomChanged": true
+    },
+    "278": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": true
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   }
+  },
+  {
+   "id": "collapsible-print-preview",
+   "schemaSame": true,
+   "customisedControl": "ink",
+   "customisedChanged": true,
+   "exportHasNarrowTier": false,
+   "gallery": {
+    "before": 0,
+    "after": 0,
+    "geomChanged": false
+   },
+   "playground": {
+    "228": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "268": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "270": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "278": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "customised": {
+    "228": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "268": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "270": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "278": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   },
+   "export": {
+    "228": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "268": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "270": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "278": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "320": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "390": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "768": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    },
+    "1440": {
+     "before": 0,
+     "after": 0,
+     "geomChanged": false
+    }
+   }
+  }
+ ]
+}

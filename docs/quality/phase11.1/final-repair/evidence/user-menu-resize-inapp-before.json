@@ -1,0 +1,157 @@
+[
+ {
+  "id": "user-menu-dropdown",
+  "appWidth": 1280,
+  "preset": "(default)",
+  "frame": [
+   1172,
+   580
+  ],
+  "closed": {
+   "cw": 1172,
+   "sw": 1172,
+   "overflow": 0,
+   "who": ""
+  },
+  "open": {
+   "cw": 1172,
+   "sw": 1172,
+   "overflow": 0,
+   "who": ""
+  },
+  "samples": [
+   {
+    "to": 390,
+    "t": 7,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 61,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 109,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 170,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 223,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 310,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 407,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 515,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 611,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 819,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 1212,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 3,
+    "overflow": 11,
+    "who": "UL"
+   },
+   {
+    "to": 320,
+    "t": 59,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 113,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 168,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 213,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 308,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 423,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 512,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 606,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 806,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 1215,
+    "overflow": 0,
+    "who": ""
+   }
+  ]
+ }
+]

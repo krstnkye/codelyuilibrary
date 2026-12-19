@@ -1,0 +1,157 @@
+[
+ {
+  "id": "user-menu-dropdown",
+  "appWidth": 1280,
+  "preset": "(default)",
+  "frame": [
+   1172,
+   580
+  ],
+  "closed": {
+   "cw": 1172,
+   "sw": 1172,
+   "overflow": 0,
+   "who": ""
+  },
+  "open": {
+   "cw": 1172,
+   "sw": 1172,
+   "overflow": 0,
+   "who": ""
+  },
+  "samples": [
+   {
+    "to": 390,
+    "t": 4,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 54,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 117,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 166,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 213,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 311,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 407,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 515,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 611,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 814,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 390,
+    "t": 1207,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 4,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 67,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 114,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 162,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 209,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 315,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 408,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 516,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 612,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 817,
+    "overflow": 0,
+    "who": ""
+   },
+   {
+    "to": 320,
+    "t": 1210,
+    "overflow": 0,
+    "who": ""
+   }
+  ]
+ }
+]

@@ -16,3 +16,9 @@ animated-stat-counter-row, arrow-breadcrumb, bento-integrations-grid, blog-post-
 How: each repair is a narrow-frame tier, `@media (max-width:319px){…}` (hover-card-preview: 479px), appended to the recipe's own `css`. 320px and above is unchanged, and so is the full-size appearance. Rules whose selector equals the recipe's main selector are written as `:where(body) <sel>`, so `core/customize.js` does not pick them up as customization controls: the schema is unchanged for all 77. Reapply or verify with `node tools/quality/phase11.1/apply-narrow-tier.js --check`.
 
 Not changed: `core/customize.js`, `core/sandbox.js`, `app.js`, `platform/*`, `rid()`, SYS-03 motion, any component ID, the 24 v5 IDs, the Codex 03-accepted IDs (magnetic-buttons, circular-stat-rings, inline-date-picker, social-share-row, collapsible-print-preview), user-menu-dropdown.
+
+## Final responsive repair
+| SHA | Files | IDs |
+|---|---|---|
+| ca57e5c / aadcac1 / feb4e50 | cherry-picks of df4bf6e / 5e8cdb2 / 04619cf: recipes-38.js, print probes, checkpoint 2 print evidence | collapsible-print-preview |
+| 39b2a9b | recipes-7/11/12/14/19/41/52.js, narrow-tier-fixes.json, knowledge index, probes frame-sweep.js + resize-timing.js | leaderboard-table, threaded-comment-section, agenda-list-view, rich-profile-hover-card, certificate-of-completion, underline-tab-nav, social-post-card, emoji-feedback-form, user-menu-dropdown |

@@ -15,3 +15,6 @@ Branch `claude/phase11.1-gallery-engine` from ba0fc13 (unchanged). Tag `phase11.
 | BLOCKERS.md | Outstanding blockers |
 
 Counts: 77 IDs reconciled. 63 component defects repaired. 10 shared-container IDs: 2 fit now (with a component tier), 8 need SYS-P111 (1 of those also has a component tier). 4 not reproduced. 66 recipes changed in total; 0 IDs changed.
+
+## Final responsive repair (tag `phase11.1-final-repair`)
+See `final-repair/`: `FINAL_REPAIR_P111.md` (before/after measurements, user-menu-dropdown classification, print-title port, regression), `INTEGRATION_P111_FINAL.md`, `CODEX03_FINAL_ACCEPTANCE_HANDOFF_P111.md`, `evidence/`. Gallery card: 0 of 81 ledger IDs overflow (8 at checkpoint 1). SYS-P111 is no longer needed. AWAITING INDEPENDENT ACCEPTANCE.

@@ -11,3 +11,9 @@
 | B7 | **Codex 01 preferred implementation for the 22 v5 IDs** | Codex 01 | This branch touches none of the 24 v5 IDs, and v5 apply status is unchanged (all conflict on ba0fc13 already). A choice is still needed. | `CODEX01_COORDINATION_NOTE.md`. |
 | B8 | **Independent acceptance** | Codex 03 | An automated pass is not acceptance. The 66 repairs and the engine change are AWAITING INDEPENDENT ACCEPTANCE. | `CODEX03_ACCEPTANCE_HANDOFF_P111.md`. |
 | B9 | Carried over from Phase 11: SYS-03 motion and `rid()` items | Codex 02 | Unchanged by this phase (not touched). | As in the Phase 11 blocker list. |
+
+## Update at `phase11.1-final-repair`
+- **B2 resolved:** user-menu-dropdown reproduced (a transient during resize) and repaired in 39b2a9b. See `final-repair/FINAL_REPAIR_P111.md` §2.
+- **B3 no longer blocking:** all 8 SYS-P111 IDs are repaired at component level. `core/sandbox.js` is not needed for any ledger ID.
+- Print-title gap found by Codex 03 closed by feb4e50.
+- B1, B4, B5, B6, B7, B9 unchanged. B8 (independent acceptance) still open: `final-repair/CODEX03_FINAL_ACCEPTANCE_HANDOFF_P111.md`.
