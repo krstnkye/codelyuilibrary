@@ -647,6 +647,7 @@
   };
   function watch() {
     if (watchPending) return;
+    if (isSignOutPending()) { showSignOutRetry('Sign-out was interrupted. Your session may still be active.'); return; }
     watchPending = true;
     auth.refresh().then(function (u) {
       watchPending = false;

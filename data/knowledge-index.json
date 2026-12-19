@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-19T14:33:10.625Z",
+ "syncedAt": "2026-12-19T15:25:43.490Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -3176,7 +3176,7 @@
    "status": "published"
   },
   {
-   "id": "-as-featured-in-strip",
+   "id": "as-featured-in-strip",
    "name": "\"As Featured In\" Strip",
    "category": "social",
    "tags": [
@@ -3294,7 +3294,7 @@
    "status": "published"
   },
   {
-   "id": "-sound-on-vsl-banner",
+   "id": "sound-on-vsl-banner",
    "name": "\"Sound On\" VSL Banner",
    "category": "video",
    "tags": [
@@ -3557,7 +3557,7 @@
    "status": "published"
   },
   {
-   "id": "-or-text-divider",
+   "id": "or-text-divider",
    "name": "\"OR\" Text Divider",
    "category": "dividers",
    "tags": [
@@ -50945,14 +50945,14 @@
    "hash": "8907b3d3451376b9"
   },
   {
-   "key": "component:-as-featured-in-strip",
-   "id": "-as-featured-in-strip",
+   "key": "component:as-featured-in-strip",
+   "id": "as-featured-in-strip",
    "type": "component",
    "name": "\"As Featured In\" Strip",
    "summary": "Muted logo row (text placeholders) for press or partner mentions you really have.",
    "status": "published",
    "source": "recipes-3.js",
-   "href": "#component/-as-featured-in-strip",
+   "href": "#component/as-featured-in-strip",
    "tags": [
     "transition",
     "hover",
@@ -50973,7 +50973,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "b943fe289264ee54"
+   "hash": "f8db0d8da6c3c89e"
   },
   {
    "key": "component:pulsing-play-button",
@@ -51130,14 +51130,14 @@
    "hash": "f37a7570af1e9cd2"
   },
   {
-   "key": "component:-sound-on-vsl-banner",
-   "id": "-sound-on-vsl-banner",
+   "key": "component:sound-on-vsl-banner",
+   "id": "sound-on-vsl-banner",
    "type": "component",
    "name": "\"Sound On\" VSL Banner",
    "summary": "Banner above a sales video reminding visitors to unmute.",
    "status": "published",
    "source": "recipes-3.js",
-   "href": "#component/-sound-on-vsl-banner",
+   "href": "#component/sound-on-vsl-banner",
    "tags": [
     "animated",
     "responsive-tuned",
@@ -51159,7 +51159,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "1a7e271ebd63e413"
+   "hash": "21b4f3cb9fc37486"
   },
   {
    "key": "component:video-chapter-list",
@@ -51546,14 +51546,14 @@
    "hash": "15f3e73e27467562"
   },
   {
-   "key": "component:-or-text-divider",
-   "id": "-or-text-divider",
+   "key": "component:or-text-divider",
+   "id": "or-text-divider",
    "type": "component",
    "name": "\"OR\" Text Divider",
    "summary": "Divider with text in the middle, handy between two options.",
    "status": "published",
    "source": "recipes-3.js",
-   "href": "#component/-or-text-divider",
+   "href": "#component/or-text-divider",
    "tags": [
     "css-only",
     "full-width"
@@ -51574,7 +51574,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "02abd21e94d1f78c"
+   "hash": "8efa1235292a86f2"
   },
   {
    "key": "component:layered-wave-divider",
