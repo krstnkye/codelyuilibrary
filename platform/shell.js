@@ -219,15 +219,31 @@
   CX.highlight = highlight;
 
   /* Code viewer with file tabs, copy and download. files: [{path, content}] */
+  var codeViewerSeq = 0;
   function codeViewer(files, opts) {
     opts = opts || {};
-    var wrap = el('div', { class: 'cx-code' }), cur = 0;
+    var wrap = el('div', { class: 'cx-code' }), cur = 0, viewerId = 'cx-code-' + (++codeViewerSeq);
+    function selectFile(index, focusTab) {
+      cur = index;
+      render();
+      if (focusTab) $('[data-i="' + cur + '"]', wrap).focus();
+    }
     function render() {
       var f = files[cur] || { path: '', content: '' };
-      wrap.innerHTML = '<div class="cx-code-h"><div role="tablist" aria-label="Files" class="cx-row">' + files.map(function (x, i) { return '<button type="button" role="tab" class="cx-file" aria-selected="' + (i === cur) + '" data-i="' + i + '">' + esc(x.path) + '</button>'; }).join('') + '</div><span class="grow"></span>' +
+      wrap.innerHTML = '<div class="cx-code-h"><div role="tablist" aria-label="Files" class="cx-row">' + files.map(function (x, i) { return '<button type="button" role="tab" class="cx-file" id="' + viewerId + '-tab-' + i + '" aria-controls="' + viewerId + '-panel" aria-selected="' + (i === cur) + '" tabindex="' + (i === cur ? '0' : '-1') + '" data-i="' + i + '">' + esc(x.path) + '</button>'; }).join('') + '</div><span class="grow"></span>' +
         '<button type="button" class="btn" data-dl>' + icon('download') + 'File</button><button type="button" class="btn" data-cp>' + icon('copy') + 'Copy</button></div>' +
-        '<pre tabindex="0" aria-label="' + esc(f.path) + ' code"><code>' + highlight(f.content) + '</code></pre>';
-      $$('[data-i]', wrap).forEach(function (b) { b.onclick = function () { cur = +b.getAttribute('data-i'); render(); $('[data-i="' + cur + '"]', wrap).focus(); }; });
+        '<pre id="' + viewerId + '-panel" role="tabpanel" tabindex="0" aria-labelledby="' + viewerId + '-tab-' + cur + '" aria-label="' + esc(f.path) + ' code"><code>' + highlight(f.content) + '</code></pre>';
+      $$('[data-i]', wrap).forEach(function (b) {
+        b.onclick = function () { selectFile(+b.getAttribute('data-i'), true); };
+        b.onkeydown = function (e) {
+          var tabs = $$('[data-i]', wrap), i = tabs.indexOf(b), next = -1;
+          if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          if (next >= 0) { e.preventDefault(); selectFile(next, true); }
+        };
+      });
       $('[data-cp]', wrap).onclick = function () { copy(f.content, f.path).then(function (done) { if (done && opts.onCopy) opts.onCopy(f); }); };
       $('[data-dl]', wrap).onclick = function () { download(f.path.split('/').pop(), f.content); };
     }

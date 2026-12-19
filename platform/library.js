@@ -247,7 +247,7 @@
       '<a class="btn" href="#playground/' + rec.slug + '">' + icon('code') + 'Open in Playground</a><a class="btn" href="#prompts/ui-component-from-brief?component=' + rec.id + '">' + icon('book') + 'Implementation brief</a><a class="btn vio" href="#ai?mode=remix&component=' + rec.id + '">' + icon('spark') + 'Ask Codely to modify</a></div></div>' +
       '<div class="cx-split"><div data-stage></div><aside class="cx-stack"><div class="cx-card"><h2 style="font-size:16px;margin-bottom:10px">Variants</h2><div class="cx-variants" role="group" aria-label="Variants">' + VARIANTS.map(function (v) { return '<button type="button" class="cx-chip" data-var="' + v.k + '" aria-pressed="' + (v.k === variant) + '">' + esc(v.n) + '</button>'; }).join('') + '</div>' + (kit ? '' : '<p class="cx-hint cx-mt-s">Set an active <a href="#brand-kits">brand kit</a> to get a variant in your brand.</p>') + '</div>' +
       '<div class="cx-card"><div class="cx-row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:16px">Customize</h2><button type="button" class="btn xs" data-resetc>' + icon('reset') + 'Reset</button></div><div class="cx-ctrls" data-ctrls></div></div></aside></div>' +
-      '<section class="cx-section" aria-labelledby="cx-code-h"><div class="cx-row" style="justify-content:space-between"><h2 id="cx-code-h">Code</h2><div class="cx-row"><button type="button" class="btn sm" data-guide>' + icon('book') + 'Platform paste guide</button><button type="button" class="btn sm pri" data-zip>' + icon('download') + 'Download ZIP (all formats)</button></div></div><div class="cx-tabs cx-mt-s" role="tablist" aria-label="Code format" data-fmts></div><div class="cx-mt-s" data-code></div><div class="cx-info cx-mt-s" data-install></div></section>' +
+      '<section class="cx-section" aria-labelledby="cx-code-h"><div class="cx-row" style="justify-content:space-between"><h2 id="cx-code-h">Code</h2><div class="cx-row"><button type="button" class="btn sm" data-guide>' + icon('book') + 'Platform paste guide</button><button type="button" class="btn sm pri" data-zip>' + icon('download') + 'Download ZIP (all formats)</button></div></div><div class="cx-tabs cx-mt-s" role="tablist" aria-label="Code format" data-fmts></div><div class="cx-mt-s" id="cx-format-panel" role="tabpanel" data-code></div><div class="cx-info cx-mt-s" data-install></div></section>' +
       '<section class="cx-section" aria-labelledby="cx-a11y-h"><h2 id="cx-a11y-h">Accessibility</h2><div class="cx-info"><div class="cx-card"><h3>Notes</h3><ul>' + rec.accessibility.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div><div class="cx-card" data-a11y><h3>Automated check</h3></div></div></section>' +
       '<section class="cx-section" aria-labelledby="cx-meta-h"><h2 id="cx-meta-h">Details</h2><div class="cx-info"><div class="cx-card"><h3>Dependencies</h3><ul>' + (rec.dependencies.length ? rec.dependencies.map(function (d) { return '<li>' + esc(d.name) + (d.optional ? ' (optional)' : '') + '</li>'; }).join('') : '<li>None. Plain HTML, CSS' + (rec.code.js ? ' and JavaScript' : '') + '.</li>') + '</ul></div>' +
       '<div class="cx-card"><h3>Browser support</h3><p class="cx-muted" style="margin:0 0 6px;font-size:14px">' + esc(rec.compat.baseline) + '</p><ul>' + rec.compat.features.map(function (f) { return '<li><b style="color:var(--c-text)">' + esc(f.feature) + ':</b> ' + esc(f.support) + '</li>'; }).join('') + '</ul></div>' +
@@ -287,11 +287,19 @@
 
     /* code tabs: only formats with real code */
     var formats = CodelyConvert.formats(rec), curFmt = formats[0], viewer = null;
-    $('[data-fmts]', root).innerHTML = formats.map(function (f) { return '<button type="button" role="tab" class="cx-tab" data-f="' + f + '" aria-selected="' + (f === curFmt) + '">' + FW_LABEL[f] + '</button>'; }).join('');
+    $('[data-fmts]', root).innerHTML = formats.map(function (f) { return '<button type="button" role="tab" class="cx-tab" id="cx-format-' + f + '" aria-controls="cx-format-panel" tabindex="' + (f === curFmt ? '0' : '-1') + '" data-f="' + f + '" aria-selected="' + (f === curFmt) + '">' + FW_LABEL[f] + '</button>'; }).join('');
+    function selectFormat(b, focusTab) {
+      curFmt = b.getAttribute('data-f');
+      $$('[data-f]', root).forEach(function (x) { var active = x === b; x.setAttribute('aria-selected', String(active)); x.tabIndex = active ? 0 : -1; });
+      $('[data-code]', root).setAttribute('aria-labelledby', b.id);
+      renderCode();
+      if (focusTab) b.focus();
+    }
     $$('[data-f]', root).forEach(function (b) {
-      b.onclick = function () { curFmt = b.getAttribute('data-f'); $$('[data-f]', root).forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); }); renderCode(); };
-      b.onkeydown = function (e) { var tabs = $$('[data-f]', root), i = tabs.indexOf(b); if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; n.focus(); n.click(); } };
+      b.onclick = function () { selectFormat(b, false); };
+      b.onkeydown = function (e) { var tabs = $$('[data-f]', root), i = tabs.indexOf(b), n = null; if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length]; else if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length]; else if (e.key === 'Home') n = tabs[0]; else if (e.key === 'End') n = tabs[tabs.length - 1]; if (n) { e.preventDefault(); selectFormat(n, true); } };
     });
+    $('[data-code]', root).setAttribute('aria-labelledby', 'cx-format-' + curFmt);
     function built() { return CodelyConvert.build(curFmt, fmt(CX.exportCode(rec, current()))); }
     function renderCode() {
       var out = built();

@@ -358,6 +358,23 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   // Dec 9 additions: Tailwind tab, editor colouring, skip link, legacy previews sandboxed
   await p.goto(base+'#component/plus-icon-faq');await p.waitForTimeout(800);
   ok(await p.locator('[data-f="tailwind"]').count()===1,'Tailwind tab on a component with a Tailwind version');
+  const formatTabs=p.locator('[data-fmts] [role="tab"]'),formatPanel=p.locator('#cx-format-panel');
+  ok(await formatPanel.getAttribute('role')==='tabpanel'&&await formatTabs.first().getAttribute('aria-controls')==='cx-format-panel','code format tabs identify their shared tab panel');
+  await formatTabs.first().focus();await p.keyboard.press('End');
+  let activeFormat=p.locator('[data-fmts] [role="tab"][aria-selected="true"]');
+  ok(await activeFormat.evaluate(el=>document.activeElement===el)&&await formatPanel.getAttribute('aria-labelledby')===await activeFormat.getAttribute('id'),'End activates and focuses the last code format');
+  await p.keyboard.press('Home');activeFormat=p.locator('[data-fmts] [role="tab"][aria-selected="true"]');
+  ok(await activeFormat.evaluate(el=>document.activeElement===el)&&await activeFormat.getAttribute('tabindex')==='0','Home activates the first code format with roving tab focus');
+  const fileTabs=p.locator('[data-code] [role="tablist"][aria-label="Files"] [role="tab"]');
+  ok(await fileTabs.count()>=2,'the HTML format exposes its real implementation files');
+  const firstFile=fileTabs.first();await firstFile.focus();await p.keyboard.press('ArrowRight');
+  const activeFile=p.locator('[data-code] [role="tab"][aria-selected="true"]'),filePanel=p.locator('[data-code] [role="tabpanel"]');
+  ok(await activeFile.evaluate(el=>document.activeElement===el)&&await activeFile.getAttribute('aria-controls')===await filePanel.getAttribute('id')&&await filePanel.getAttribute('aria-labelledby')===await activeFile.getAttribute('id'),'file tabs switch the labelled code panel with arrow keys');
+  await p.click('[data-code] [data-cp]');
+  const copiedSelectedFile=await p.waitForFunction(expected=>navigator.clipboard.readText().then(value=>value.trim()===expected.trim()),await filePanel.textContent(),{timeout:3000}).then(()=>true).catch(()=>false);
+  ok(copiedSelectedFile,'Copy writes the source displayed in the selected file panel');
+  const fileDownloadPromise=p.waitForEvent('download');await p.click('[data-code] [data-dl]');const fileDownload=await fileDownloadPromise;
+  ok(fs.readFileSync(await fileDownload.path(),'utf8').trim()===(await filePanel.textContent()).trim(),'File download matches the selected code panel');
   await p.click('[data-f="tailwind"]');await p.waitForTimeout(200);ok(/group-open:after:rotate-45/.test(await p.textContent('[data-code] pre')),'Tailwind code shown');
   await p.goto(base+'#playground/neon-glow-button');await p.waitForTimeout(900);
   ok(await p.locator('.cx-hl [data-hl] span').count()>0,'playground editor has syntax colouring');
