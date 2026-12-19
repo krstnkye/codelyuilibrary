@@ -55,6 +55,15 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.keyboard.press('Escape');
   ok(await p.locator('.cx-palette').count()===0&&await p.locator('#burger').evaluate(el=>document.activeElement===el),'Escape closes the mobile command menu and restores its opener');
   await p.setViewportSize({width:1366,height:900});
+  // Account menus retain a high-contrast focus ring and restore their trigger in every theme.
+  for(const theme of ['dark','midnight','light']){
+    await p.evaluate(t=>document.documentElement.setAttribute('data-theme',t),theme);await p.click('#cx-acct');
+    const accountItem=p.locator('.cx-menu [role="menuitem"]').first();
+    const focusContrast=await accountItem.evaluate(el=>{const parse=v=>(v.match(/[\d.]+/g)||[]).slice(0,3).map(Number),lum=rgb=>{const c=rgb.map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]},s=getComputedStyle(el),bg=getComputedStyle(el.closest('.cx-menu'));const a=lum(parse(s.outlineColor)),b=lum(parse(bg.backgroundColor));return{ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),width:parseFloat(s.outlineWidth)}});
+    ok(focusContrast.width>=3&&focusContrast.ratio>=3,'account-menu focus is clearly visible in '+theme+' theme '+JSON.stringify(focusContrast));
+    await p.keyboard.press('Escape');ok(await p.locator('#cx-acct').evaluate(el=>document.activeElement===el),'account-menu Escape restores its trigger in '+theme+' theme');
+  }
+  await p.evaluate(()=>document.documentElement.setAttribute('data-theme','dark'));
   await p.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(base).origin});
   await p.goto(base+'#account');await p.waitForTimeout(500);
   ok(await p.locator('input[type="email"]:visible').count()===0&&await p.isVisible('text=Your sign-in email cannot be changed.'),'account email is read-only');
@@ -135,6 +144,13 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await ep.waitForSelector('text=Your subscription access has ended');
   ok(await ep.isVisible('text=ask an admin to confirm your renewal'),'expired member sees a clear renewal message and cannot enter the app');
   await expiredContext.close();
+  // A reduced-motion sign-in keeps its visible status without a rotating spinner.
+  const reducedContext=await b.newContext({viewport:{width:900,height:700},reducedMotion:'reduce'}),rp=await reducedContext.newPage();
+  await rp.route('**/api/auth/login',async route=>{await new Promise(resolve=>setTimeout(resolve,350));await route.continue()});
+  await rp.goto(base+'#login');await rp.fill('#au-email','e2e@example.com');await rp.fill('#au-pass','correct horse battery staple');await rp.click('button[type=submit]');await rp.waitForSelector('.cx-auth-spin');
+  const reducedSignIn=await rp.locator('.cx-auth-submit').evaluate(el=>({animation:getComputedStyle(el.querySelector('.cx-auth-spin')).animationName,text:el.textContent.trim(),media:matchMedia('(prefers-reduced-motion: reduce)').matches,visible:!!(el.offsetWidth||el.offsetHeight||el.getClientRects().length)}));
+  ok(reducedSignIn.animation==='none'&&reducedSignIn.visible&&/Signing in/.test(reducedSignIn.text),'reduced-motion sign-in uses a static indicator while preserving its loading status '+JSON.stringify(reducedSignIn));
+  await reducedContext.close();
   for (const r of ['#home','#components','#component/neon-glow-button','#templates','#learn','#pricing','#about','#nope-404','#library','#explore']) {
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);

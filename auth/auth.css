@@ -127,6 +127,7 @@ a{color:var(--c-primary)}
 .cx-auth-submit svg{width:16px;height:16px}
 .cx-auth-spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:cxAuthSpin .7s linear infinite}
 @keyframes cxAuthSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cx-auth-spin{animation:none}}
 .cx-auth-meter{height:4px;border-radius:4px;background:var(--c-border);overflow:hidden;margin-top:calc(var(--sp-2) * -1)}
 .cx-auth-meter i{display:block;height:100%;width:calc(var(--s,0) * 25%);background:var(--c-error);transition:width var(--dur-base) var(--ease-standard),background var(--dur-base)}
 .cx-auth-meter i[data-s="1"]{background:var(--c-warning)}
