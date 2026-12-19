@@ -103,7 +103,7 @@
       '<div class="cx-card"><h2 style="font-size:16px;margin-bottom:8px">Ask Codely</h2><p class="cx-hint" style="margin:0 0 10px">Send this code to AI Studio to explain it, repair it, or convert it.</p><div class="cx-row"><button type="button" class="btn xs" data-ai="explain">Explain</button><button type="button" class="btn xs" data-ai="repair">Repair</button><button type="button" class="btn xs" data-ai="convert">Convert</button></div></div>' +
       '<div class="cx-card"><h2 style="font-size:16px;margin-bottom:8px">Keyboard</h2><p class="cx-hint" style="margin:0">Tab inserts two spaces. Press <span class="cx-kbd">Esc</span> then <span class="cx-kbd">Tab</span> to leave the editor. <span class="cx-kbd">Ctrl</span>+<span class="cx-kbd">Z</span> undo, <span class="cx-kbd">Ctrl</span>+<span class="cx-kbd">Y</span> redo, <span class="cx-kbd">Ctrl</span>+<span class="cx-kbd">S</span> save.</p></div></aside>' +
       '<div class="cx-pg-main"><div class="cx-pg-work"><div class="cx-editor"><div class="cx-tabs" role="tablist" aria-label="Code language">' + ['html', 'css', 'js'].map(function (l) { return '<button type="button" role="tab" class="cx-tab" id="cx-pgt-' + l + '" aria-controls="cx-pg-ta" data-lang="' + l + '" aria-selected="' + (l === lang) + '">' + l.toUpperCase() + '</button>'; }).join('') + '</div>' +
-      '<div class="cx-ed"><div class="cx-gutter" aria-hidden="true" data-gutter>1</div><div class="cx-edwrap"><pre class="cx-hl" aria-hidden="true"><code data-hl></code></pre><textarea id="cx-pg-ta" spellcheck="false" autocapitalize="off" autocomplete="off" aria-labelledby="cx-pgt-html"></textarea></div></div>' +
+      '<div class="cx-ed"><div class="cx-gutter" aria-hidden="true" data-gutter>1</div><div class="cx-edwrap"><pre class="cx-hl" aria-hidden="true"><code data-hl></code></pre><textarea id="cx-pg-ta" role="tabpanel" spellcheck="false" autocapitalize="off" autocomplete="off" aria-labelledby="cx-pgt-html"></textarea></div></div>' +
       '<div class="cx-console" role="log" aria-live="polite" aria-label="Console and errors" data-console><div class="ok">Console ready. Errors and warnings from the preview appear here.</div></div></div>' +
       '<div data-stage></div></div><section class="cx-card" aria-labelledby="cx-pg-a11y"><h2 id="cx-pg-a11y" style="font-size:16px;margin-bottom:10px">Accessibility check</h2><div data-a11y></div></section></div></div></div>';
 
@@ -125,6 +125,7 @@
     function syncHL() { hlPre.scrollTop = ta.scrollTop; hlPre.scrollLeft = ta.scrollLeft; }
     function gut() { var n = ta.value.split('\n').length, s = ''; for (var i = 1; i <= n; i++) s += i + '\n'; gutter.textContent = s; gutter.scrollTop = ta.scrollTop; if (ta.value.length > 60000) { hlCode.textContent = ''; hlPre.hidden = true; ta.classList.remove('hl'); } else { hlPre.hidden = false; ta.classList.add('hl'); paintHL(); } }
     function showLang() { ta.value = code[lang]; ta.setAttribute('aria-labelledby', 'cx-pgt-' + lang); gut(); }
+    function selectLang(b, focusEditor) { lang = b.getAttribute('data-lang'); $$('[data-lang]', root).forEach(function (x) { var active = x === b; x.setAttribute('aria-selected', String(active)); x.tabIndex = active ? 0 : -1; }); showLang(); (focusEditor ? ta : b).focus(); }
     function persist() {
       dirty = JSON.stringify(code) !== JSON.stringify(original);
       if (src.kind === 'draft' || src.kind === 'handoff') try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ name: src.name, layout: src.layout, code: code })); } catch (e) {}
@@ -153,8 +154,9 @@
     $('[data-undo]', root).onclick = undo; $('[data-redo]', root).onclick = redo;
 
     $$('[data-lang]', root).forEach(function (b) {
-      b.onclick = function () { lang = b.getAttribute('data-lang'); $$('[data-lang]', root).forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); }); showLang(); ta.focus(); };
-      b.onkeydown = function (e) { var tabs = $$('[data-lang]', root), i = tabs.indexOf(b); if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + 3) % 3]; n.focus(); n.click(); } };
+      b.tabIndex = b.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      b.onclick = function () { selectLang(b, true); };
+      b.onkeydown = function (e) { var tabs = $$('[data-lang]', root), i = tabs.indexOf(b), n = null; if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length]; else if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length]; else if (e.key === 'Home') n = tabs[0]; else if (e.key === 'End') n = tabs[tabs.length - 1]; if (n) { e.preventDefault(); selectLang(n, false); } };
     });
     $$('[data-lay]', root).forEach(function (b) { b.onclick = function () { src.layout = b.getAttribute('data-lay'); $$('[data-lay]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); st.remove(); st = CX.stage({ getCode: function () { return CX.codeFor(null, code); }, layout: src.layout, title: 'Playground preview', height: 460, onError: function (d) { log('err', d.message); } }); $('[data-stage]', root).appendChild(st); st.refresh(); persist(); }; });
 
