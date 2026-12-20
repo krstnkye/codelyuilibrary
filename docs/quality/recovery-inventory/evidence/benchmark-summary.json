@@ -1,0 +1,286 @@
+{
+  "main": {
+    "sha": "f31e5277b17070f25dcea1d4b7cfe5f2d6545217",
+    "appIds": 809,
+    "loopback": [
+      "http://127.0.0.1:36233",
+      "http://127.0.0.1:46831"
+    ],
+    "jsTotal": 2364636,
+    "jsRecipe": 1567828,
+    "jsCount": 54,
+    "recipeCount": 22,
+    "largest": [
+      {
+        "path": "/recipes-15.js",
+        "decoded": 133430,
+        "body": 133430
+      },
+      {
+        "path": "/recipes-14.js",
+        "decoded": 131642,
+        "body": 131642
+      },
+      {
+        "path": "/recipes-16.js",
+        "decoded": 128988,
+        "body": 128988
+      },
+      {
+        "path": "/recipes-17.js",
+        "decoded": 104804,
+        "body": 104804
+      },
+      {
+        "path": "/app.js",
+        "decoded": 101482,
+        "body": 101482
+      },
+      {
+        "path": "/recipes-21.js",
+        "decoded": 97550,
+        "body": 97550
+      },
+      {
+        "path": "/recipes-11.js",
+        "decoded": 91512,
+        "body": 91512
+      },
+      {
+        "path": "/recipes-12.js",
+        "decoded": 88779,
+        "body": 88779
+      },
+      {
+        "path": "/recipes-19.js",
+        "decoded": 85163,
+        "body": 85163
+      },
+      {
+        "path": "/recipes-20.js",
+        "decoded": 81207,
+        "body": 81207
+      },
+      {
+        "path": "/platform/workspace.js",
+        "decoded": 71992,
+        "body": 71992
+      },
+      {
+        "path": "/lab.js",
+        "decoded": 69463,
+        "body": 69463
+      }
+    ],
+    "home": {
+      "readyMs": {
+        "median": 889.0,
+        "min": 785,
+        "max": 1086
+      },
+      "domContentLoadedMs": {
+        "median": 670.25,
+        "min": 640.5,
+        "max": 917.4
+      },
+      "heapBytes": {
+        "median": 21922722.0,
+        "min": 18935562,
+        "max": 24986002
+      },
+      "resources": {
+        "median": 60.0,
+        "min": 60,
+        "max": 61
+      }
+    },
+    "workflow": {
+      "390": {
+        "gridMs": {
+          "median": 364.35,
+          "min": 305.3,
+          "max": 421
+        },
+        "searchMs": {
+          "median": 432.95,
+          "min": 366.5,
+          "max": 528.1
+        },
+        "previewMs": {
+          "median": 282.0,
+          "min": 252.8,
+          "max": 361.8
+        },
+        "demoAIMs": {
+          "median": 877.4,
+          "min": 834.4,
+          "max": 895.8
+        }
+      },
+      "1440": {
+        "gridMs": {
+          "median": 729.55,
+          "min": 501,
+          "max": 870.8
+        },
+        "searchMs": {
+          "median": 807.45,
+          "min": 592.6,
+          "max": 859.3
+        },
+        "previewMs": {
+          "median": 371.05,
+          "min": 281,
+          "max": 511.4
+        },
+        "demoAIMs": {
+          "median": 928.45,
+          "min": 906,
+          "max": 987.7
+        }
+      }
+    }
+  },
+  "provisional": {
+    "sha": "dbb15f6bb1a8803bf183bbde29c2e25215b6026e",
+    "appIds": 2186,
+    "loopback": [
+      "http://127.0.0.1:36169",
+      "http://127.0.0.1:41543"
+    ],
+    "jsTotal": 4830453,
+    "jsRecipe": 3075248,
+    "jsCount": 115,
+    "recipeCount": 53,
+    "largest": [
+      {
+        "path": "/recipes-15.js",
+        "decoded": 133643,
+        "body": 133643
+      },
+      {
+        "path": "/recipes-14.js",
+        "decoded": 131863,
+        "body": 131863
+      },
+      {
+        "path": "/recipes-16.js",
+        "decoded": 129550,
+        "body": 129550
+      },
+      {
+        "path": "/recipes-41.js",
+        "decoded": 120547,
+        "body": 120547
+      },
+      {
+        "path": "/app.js",
+        "decoded": 106470,
+        "body": 106470
+      },
+      {
+        "path": "/recipes-17.js",
+        "decoded": 105534,
+        "body": 105534
+      },
+      {
+        "path": "/core/background.js",
+        "decoded": 103115,
+        "body": 103115
+      },
+      {
+        "path": "/recipes-21.js",
+        "decoded": 97647,
+        "body": 97647
+      },
+      {
+        "path": "/recipes-11.js",
+        "decoded": 91705,
+        "body": 91705
+      },
+      {
+        "path": "/recipes-43.js",
+        "decoded": 91451,
+        "body": 91451
+      },
+      {
+        "path": "/recipes-45.js",
+        "decoded": 90843,
+        "body": 90843
+      },
+      {
+        "path": "/recipes-12.js",
+        "decoded": 89232,
+        "body": 89232
+      }
+    ],
+    "home": {
+      "readyMs": {
+        "median": 1188.0,
+        "min": 1016,
+        "max": 1255
+      },
+      "domContentLoadedMs": {
+        "median": 990.45,
+        "min": 870.4,
+        "max": 1091.5
+      },
+      "heapBytes": {
+        "median": 30057097.0,
+        "min": 18465607,
+        "max": 37692126
+      },
+      "resources": {
+        "median": 122.0,
+        "min": 122,
+        "max": 122
+      }
+    },
+    "workflow": {
+      "390": {
+        "gridMs": {
+          "median": 295.25,
+          "min": 268.9,
+          "max": 367.7
+        },
+        "searchMs": {
+          "median": 397.6,
+          "min": 358.7,
+          "max": 405.7
+        },
+        "previewMs": {
+          "median": 221.65,
+          "min": 188.1,
+          "max": 227.1
+        },
+        "demoAIMs": {
+          "median": 859.15,
+          "min": 845,
+          "max": 897.7
+        }
+      },
+      "1440": {
+        "gridMs": {
+          "median": 887.9,
+          "min": 673.5,
+          "max": 952.9
+        },
+        "searchMs": {
+          "median": 747.8,
+          "min": 520.2,
+          "max": 991.8
+        },
+        "previewMs": {
+          "median": 410.85,
+          "min": 303.4,
+          "max": 594.5
+        },
+        "demoAIMs": {
+          "median": 913.85,
+          "min": 864.8,
+          "max": 934.9
+        }
+      }
+    }
+  }
+}

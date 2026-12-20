@@ -1,0 +1,17 @@
+Git bundle verified in an empty bare repository
+The bundle contains these 9 refs:
+a17deabdba678d959bc7cd7f95f3699e5d6f8fa6 refs/remotes/origin/claude/agent01-creative-studio
+f42384222eb8a431d0ad1638ffd524f123278492 refs/remotes/origin/claude/agent01-creative-studio-2186-integration
+e38e327dded202022ae5ce17266210323394e6a8 refs/remotes/origin/claude/f30-audio-system
+61dc65111d76bb1da8dfb76980aaa862c3b10af2 refs/remotes/origin/claude/f30-audio-system-latest
+c073d3f03175ae94f5766811a1797eb07cbd689f refs/remotes/origin/claude/phase11-candidate-repairs
+4cd9fe5ff8ba4e598eb2c258356f5f200b0cc7d0 refs/remotes/origin/claude/phase11-integration-quality
+529eb9cc226c0a1e09bf996c5c92e4b74429e4f1 refs/remotes/origin/claude/phase11-stabilization
+0c75144df15aa3c6aec54202c658b9efab96e2fd refs/remotes/origin/claude/phase11.1-gallery-engine
+d998a1c02590c4b84bc7b949bca24cb2529827ae refs/remotes/origin/claude/experimental-durable-signout
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+f42384222eb8a431d0ad1638ffd524f123278492
+607da7fe461352d2216f9bde95e61006f2f93b8c
+ba0fc13592f4e7c0d96832685a21f7c29de2aeb5
+0c75144df15aa3c6aec54202c658b9efab96e2fd

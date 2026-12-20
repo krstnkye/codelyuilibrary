@@ -1,0 +1,79 @@
+{
+  "sha": "dbb15f6bb1a8803bf183bbde29c2e25215b6026e",
+  "routes": {},
+  "profiles": [],
+  "errors": [],
+  "url": "http://127.0.0.1:35407",
+  "firstUse": {
+    "bootVisible": true,
+    "elapsedSinceShellMs": 2209,
+    "hash": "#home"
+  },
+  "canonicalRoutes": [
+    {
+      "id": "as-featured-in-strip",
+      "canonical": {
+        "heading": null,
+        "preview": 1
+      },
+      "legacy": {
+        "heading": null,
+        "preview": 0
+      }
+    },
+    {
+      "id": "sound-on-vsl-banner",
+      "canonical": {
+        "heading": null,
+        "preview": 1
+      },
+      "legacy": {
+        "heading": null,
+        "preview": 0
+      }
+    },
+    {
+      "id": "or-text-divider",
+      "canonical": {
+        "heading": null,
+        "preview": 1
+      },
+      "legacy": {
+        "heading": null,
+        "preview": 0
+      }
+    }
+  ],
+  "creator": {
+    "project": "Independent Northstar sample",
+    "persistence": "Saved on this device",
+    "createdHash": "#creator/creative-mxvwz7zeehj7",
+    "reopen": "Unsaved changes",
+    "recoveredBanner": true,
+    "projectsListed": 0,
+    "dashboardListed": 0,
+    "download": "independent-northstar-sample-codely-project.zip",
+    "members": [
+      "index.html",
+      "method/index.html",
+      "contact/index.html",
+      "assets/style.css",
+      "assets/script.js",
+      "project.json",
+      "design-tokens.json",
+      "design-tokens.css",
+      "DESIGN.md",
+      "DEPENDENCIES.md",
+      "blueprint.json"
+    ],
+    "readme": [],
+    "objectiveInHome": true,
+    "standalone": {
+      "url": "http://127.0.0.1:37801",
+      "status": 200,
+      "heading": "Synthetic Northstar turns scattered product work into one clear signal.",
+      "objectiveRendered": true
+    }
+  },
+  "wordpress": "Great question! Here's the quick guide: 1. Browse the Code Library or search for what you need 2. Click \"Use\" on any recipe to open it 3. Choose your platform in the drawer 4. Copy the code and follow the paste instructions Need help with something specific?"
+}

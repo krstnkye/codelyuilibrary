@@ -87,3 +87,7 @@ Updated: 2026-12-20
 ## 2026-12-20 founder homepage and product-experience checkpoint
 
 The founder homepage retains its original two-column first fold while removing excess hero spacing; member and administrator login open `#home` with the sidebar closed, and the explicit administrator console remains available. Product pricing/tier claims, Free badges, and unverified export licensing claims are removed. Customized multi-file clipboard export is covered by maintained browser tests. The signed-out full-app homepage remains blocked on the current members-only server boundary and is routed to Codex 01 for a secure public-shell decision. Production remains HOLD.
+
+## Independent recovery and inventory follow-up
+
+- Recovery, inventory and acceptance evidence is recorded in [the Codex 03 QA handoff](docs/quality/recovery-inventory/README.md). It covers published Claude 01 history, main and provisional inventory, controlled browser performance, and the open workflow and release gates. Controlled beta is NOT READY. Production remains HOLD.

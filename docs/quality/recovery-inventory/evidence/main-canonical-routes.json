@@ -1,0 +1,47 @@
+{
+  "sha": "f31e5277b17070f25dcea1d4b7cfe5f2d6545217",
+  "routes": {},
+  "profiles": [],
+  "errors": [],
+  "url": "http://127.0.0.1:40705",
+  "firstUse": {
+    "bootVisible": true,
+    "elapsedSinceShellMs": 2216,
+    "hash": "#home"
+  },
+  "canonicalRoutes": [
+    {
+      "id": "as-featured-in-strip",
+      "canonical": {
+        "heading": null,
+        "preview": 0
+      },
+      "legacy": {
+        "heading": null,
+        "preview": 1
+      }
+    },
+    {
+      "id": "sound-on-vsl-banner",
+      "canonical": {
+        "heading": null,
+        "preview": 0
+      },
+      "legacy": {
+        "heading": null,
+        "preview": 1
+      }
+    },
+    {
+      "id": "or-text-divider",
+      "canonical": {
+        "heading": null,
+        "preview": 0
+      },
+      "legacy": {
+        "heading": null,
+        "preview": 1
+      }
+    }
+  ]
+}
