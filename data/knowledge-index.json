@@ -1,13 +1,13 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-19T14:33:10.625Z",
+ "syncedAt": "2026-12-20T07:09:17.236Z",
  "stats": {
   "components": 2186,
   "categories": 57,
   "animated": 542,
   "sections": 730,
   "withTailwind": 26,
-  "withJavaScript": 606,
+  "withJavaScript": 607,
   "lessons": 11,
   "prompts": 49,
   "studioDocs": 70,
@@ -18694,7 +18694,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "e0846dfd36feba85",
+   "hash": "fcca45f26940e272",
    "status": "published"
   },
   {
@@ -18834,7 +18834,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-23.js",
-   "hash": "e208cad68174e240",
+   "hash": "29899abacda18889",
    "status": "published"
   },
   {
@@ -19081,7 +19081,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "39a668ac576740c6",
+   "hash": "85daef9d9b30dd41",
    "status": "published"
   },
   {
@@ -19144,7 +19144,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "63d976c9da712c98",
+   "hash": "342f1ff9c57c8369",
    "status": "published"
   },
   {
@@ -19166,7 +19166,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-24.js",
-   "hash": "3b913a48d31ce482",
+   "hash": "9308e0db0939bcbe",
    "status": "published"
   },
   {
@@ -19759,7 +19759,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-25.js",
-   "hash": "92c8b2e349e693f2",
+   "hash": "472d94e1a62fc558",
    "status": "published"
   },
   {
@@ -19802,7 +19802,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "e2a6d1d8f9d2bc78",
+   "hash": "aed0d39b38d11139",
    "status": "published"
   },
   {
@@ -20146,7 +20146,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-26.js",
-   "hash": "9d4d98b0687e1353",
+   "hash": "c93630fca1f7b575",
    "status": "published"
   },
   {
@@ -21937,7 +21937,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-31.js",
-   "hash": "dbf5ae69c1271766",
+   "hash": "c1a0ccf9ae7babd2",
    "status": "published"
   },
   {
@@ -22130,7 +22130,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-32.js",
-   "hash": "1268428d6f04675e",
+   "hash": "f68dd3ee403f79b1",
    "status": "published"
   },
   {
@@ -22702,7 +22702,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-33.js",
-   "hash": "0828ef42cc150d0d",
+   "hash": "34e9fe1b1723f9ee",
    "status": "published"
   },
   {
@@ -22857,7 +22857,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-34.js",
-   "hash": "86f3e30eb0e3183f",
+   "hash": "d9349953b3f8289f",
    "status": "published"
   },
   {
@@ -23406,7 +23406,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-36.js",
-   "hash": "d657ae8ec77dc72e",
+   "hash": "1368512eba691075",
    "status": "published"
   },
   {
@@ -23773,7 +23773,7 @@
     "transition",
     "hover",
     "responsive-tuned",
-    "css-only"
+    "interactive"
    ],
    "frameworks": [
     "html",
@@ -23783,7 +23783,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-36.js",
-   "hash": "a33e462637d0c14f",
+   "hash": "e72dc0d424cf4ab5",
    "status": "published"
   },
   {
@@ -25160,7 +25160,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-38.js",
-   "hash": "348cff4ee768aaf6",
+   "hash": "2407740940018a46",
    "status": "published"
   },
   {
@@ -25329,7 +25329,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-38.js",
-   "hash": "14524101182b708e",
+   "hash": "69111eb50685ccdf",
    "status": "published"
   },
   {
@@ -25851,7 +25851,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-39.js",
-   "hash": "752517a64252aa2d",
+   "hash": "a547885353b34748",
    "status": "published"
   },
   {
@@ -26095,7 +26095,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-39.js",
-   "hash": "c037a0e1efbed75b",
+   "hash": "f00dafb1f7cfa55f",
    "status": "published"
   },
   {
@@ -27273,7 +27273,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-41.js",
-   "hash": "daf4f6510a19cb3c",
+   "hash": "3340c365c706741b",
    "status": "published"
   },
   {
@@ -82581,7 +82581,7 @@
     "transition",
     "hover",
     "responsive-tuned",
-    "css-only"
+    "interactive"
    ],
    "platforms": [
     "html",
@@ -82598,7 +82598,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "0772d013ca740a23"
+   "hash": "1ef089c3b5b5a99f"
   },
   {
    "key": "component:keyboard-hint-tooltip",

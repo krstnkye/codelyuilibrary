@@ -74,11 +74,10 @@ css:`.cl-route{display:flex;align-items:center;gap:12px;padding:16px 20px;backgr
 /* ============ COUNTDOWN ============ */
 R({c:'countdown',n:'Flip Digit Countdown',d:'Days, hours, minutes and seconds in split-flap tiles, counting to a set date.',l:'Medium',s:'.cl-flipcd',
 h:`<div class="cl-flipcd" data-to="2027-03-01T09:00:00" role="timer" aria-label="Time until launch"><div><b>00</b><span>Days</span></div><div><b>00</b><span>Hours</span></div><div><b>00</b><span>Min</span></div><div><b>00</b><span>Sec</span></div></div>`,
-css:`.cl-flipcd{display:flex;gap:10px;font:500 11px "JetBrains Mono",monospace;color:#8b8f94;text-transform:uppercase;letter-spacing:.1em}
-.cl-flipcd div{display:flex;flex-direction:column;align-items:center;gap:8px}
-.cl-flipcd b{position:relative;display:block;min-width:72px;padding:14px 8px;border-radius:10px;background:linear-gradient(#24272b 50%,#1c1e22 50%);color:#F5F5F0;font:700 40px/1 "Space Grotesk",sans-serif;text-align:center;letter-spacing:0}
+css:`.cl-flipcd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,2vw,10px);width:min(100%,318px);font:500 11px "JetBrains Mono",monospace;color:#8b8f94;text-transform:uppercase;letter-spacing:.1em}
+.cl-flipcd div{min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cl-flipcd b{position:relative;display:block;width:100%;box-sizing:border-box;overflow-wrap:anywhere;padding:14px clamp(4px,2vw,8px);border-radius:10px;background:linear-gradient(#24272b 50%,#1c1e22 50%);color:#F5F5F0;font:700 clamp(22px,8vw,40px)/1 "Space Grotesk",sans-serif;text-align:center;letter-spacing:0}
 .cl-flipcd b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0006}
-@media(max-width:480px){.cl-flipcd{max-width:100%}.cl-flipcd,.cl-flipcd *{box-sizing:border-box}}
 @media (prefers-reduced-motion:reduce){.cl-flipcd,.cl-flipcd *,.cl-flipcd::before,.cl-flipcd::after,.cl-flipcd *::before,.cl-flipcd *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var w=document.querySelector('.cl-flipcd');if(!w)return;var to=new Date(w.getAttribute('data-to')).getTime(),b=w.querySelectorAll('b');function p(n){return(n<10?'0':'')+n}function tick(){var s=Math.max(0,Math.floor((to-Date.now())/1000));b[0].textContent=p(Math.floor(s/86400));b[1].textContent=p(Math.floor(s/3600)%24);b[2].textContent=p(Math.floor(s/60)%60);b[3].textContent=p(s%60)}tick();setInterval(tick,1000)})()`});
 
@@ -271,12 +270,13 @@ css:`.cl-oneplan{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:6
 
 /* ============ TOOLTIPS ============ */
 R({c:'tooltips',n:'Definition Tooltip',d:'Dotted-underline term that shows its definition on hover and keyboard focus.',l:'Easy',s:'.cl-defn',
-h:`<p class="cl-defn">Every colour is stored as a <button type="button" aria-describedby="df-1">design token<span role="tooltip" id="df-1">A named value, like colour or spacing, shared by design and code.</span></button> so themes stay in sync.</p>`,
-css:`.cl-defn{max-width:460px;font:400 15px/1.6 Inter,sans-serif;color:#d6d7d9}
-.cl-defn button{position:relative;padding:0;border:0;background:none;font:inherit;color:#F5F5F0;text-decoration:underline dotted #B9F36B;text-underline-offset:4px;cursor:help}
-.cl-defn [role=tooltip]{position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 4px;width:220px;padding:10px 12px;border-radius:10px;background:#F5F5F0;color:#151719;font:400 13px/1.4 Inter,sans-serif;text-align:left;opacity:0;pointer-events:none;transition:.18s}
-.cl-defn button:hover [role=tooltip],.cl-defn button:focus-visible [role=tooltip]{opacity:1;translate:-50% 0}
-@media (prefers-reduced-motion:reduce){.cl-defn,.cl-defn *,.cl-defn::before,.cl-defn::after,.cl-defn *::before,.cl-defn *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
+h:`<p class="cl-defn">Every colour is stored as a <button type="button" aria-describedby="df-1">design token</button> so themes stay in sync.<span role="tooltip" id="df-1">A named value, like colour or spacing, shared by design and code.</span></p>`,
+css:`.cl-defn{position:relative;max-width:min(100%,460px);min-width:0;font:400 15px/1.6 Inter,sans-serif;color:#d6d7d9}
+.cl-defn button{padding:0;border:0;background:none;font:inherit;color:#F5F5F0;text-decoration:underline dotted #B9F36B;text-underline-offset:4px;cursor:help}
+.cl-defn [role=tooltip]{position:absolute;left:50%;bottom:100%;translate:-50% 0;width:min(100%,220px);box-sizing:border-box;padding:10px 12px;overflow-wrap:anywhere;border-radius:10px;background:#F5F5F0;color:#151719;font:400 13px/1.4 Inter,sans-serif;text-align:left;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .18s}
+.cl-defn[data-tip-open] [role=tooltip],.cl-defn:not([data-tip-ready]) button:hover~[role=tooltip],.cl-defn:not([data-tip-ready]) button:focus-visible~[role=tooltip]{visibility:visible;opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.cl-defn,.cl-defn *,.cl-defn::before,.cl-defn::after,.cl-defn *::before,.cl-defn *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`document.querySelectorAll('.cl-defn').forEach(function(root){var trigger=root.querySelector('button');if(!trigger)return;root.setAttribute('data-tip-ready','');function open(){root.setAttribute('data-tip-open','')}function close(){root.removeAttribute('data-tip-open')}trigger.addEventListener('pointerenter',open);trigger.addEventListener('focus',open);trigger.addEventListener('blur',function(){if(!root.matches(':hover'))close()});root.addEventListener('pointerleave',function(){if(document.activeElement!==trigger)close()});document.addEventListener('keydown',function(event){if(event.key==='Escape')close()})})`});
 
 R({c:'tooltips',n:'Keyboard Hint Tooltip',d:'Icon button whose tooltip shows the action and its keyboard shortcut.',l:'Easy',s:'.cl-kbtip',
 h:`<button type="button" class="cl-kbtip" aria-label="Copy code (Ctrl C)"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="6" width="10" height="11" rx="2"/><path d="M4 13V4a1 1 0 0 1 1-1h8"/></svg><span aria-hidden="true">Copy code <kbd>Ctrl</kbd><kbd>C</kbd></span></button>`,

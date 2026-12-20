@@ -69,10 +69,11 @@ css:`.cl-blog-list{font:400 14px/1.5 Inter,sans-serif;max-width:600px}
 /* ============ CTA SECTIONS ============ */
 R({c:'rows',n:'CTA Banner',d:'Full-width call-to-action banner with gradient background.',l:'Easy',s:'.cl-cta-banner',
 h:`<div class="cl-cta-banner"><div class="content"><h2>Ready to build something great?</h2><p>Start for free and upgrade when you need more.</p></div><button type="button">Get Started Free →</button></div>`,
-css:`.cl-cta-banner{display:flex;align-items:center;justify-content:space-between;padding:32px;background:linear-gradient(135deg,rgba(185,243,107,.08),rgba(167,139,250,.08));border:1px solid rgba(185,243,107,.15);border-radius:16px;font:400 14px/1.5 Inter,sans-serif}
+css:`.cl-cta-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;width:100%;min-width:0;box-sizing:border-box;padding:clamp(16px,4vw,32px);background:linear-gradient(135deg,rgba(185,243,107,.08),rgba(167,139,250,.08));border:1px solid rgba(185,243,107,.15);border-radius:16px;font:400 14px/1.5 Inter,sans-serif}
+.cl-cta-banner .content{flex:1 1 14rem;min-width:0;overflow-wrap:anywhere}
 .cl-cta-banner h2{margin:0 0 4px;color:#F5F5F0;font:700 22px "Space Grotesk",sans-serif}
 .cl-cta-banner p{color:#888;margin:0}
-.cl-cta-banner button{padding:12px 28px;background:#B9F36B;color:#151719;border:0;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer;flex-shrink:0;white-space:nowrap}`});
+.cl-cta-banner button{max-width:100%;padding:12px clamp(16px,4vw,28px);overflow-wrap:anywhere;background:#B9F36B;color:#151719;border:0;border-radius:10px;font:700 14px Inter,sans-serif;cursor:pointer}`});
 
 R({c:'rows',n:'CTA with Stats',d:'CTA section backed by impressive statistics.',l:'Medium',s:'.cl-cta-stats',
 h:`<div class="cl-cta-stats"><div class="stats"><div><strong>10k+</strong><span>Developers</span></div><div><strong>1M+</strong><span>Downloads</span></div><div><strong>4.9</strong><span>Rating</span></div></div><h2>Join thousands of developers</h2><p>Build beautiful interfaces faster with our component library.</p><button type="button">Start Building →</button></div>`,

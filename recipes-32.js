@@ -51,14 +51,15 @@ css:`.cl-dl{margin:0;font:400 14px/1.6 Inter,sans-serif;max-width:480px}
 
 R({c:'tables',n:'Metric Dashboard Row',d:'Horizontal metrics with icons and percentage change.',l:'Easy',s:'.cl-metrics-row',
 h:`<div class="cl-metrics-row"><div class="m"><span class="icon">💰</span><div><span class="label">Revenue</span><strong>$12.4k</strong></div><span class="ch up">+12%</span></div><div class="m"><span class="icon">👥</span><div><span class="label">Users</span><strong>2,841</strong></div><span class="ch up">+8%</span></div><div class="m"><span class="icon">📊</span><div><span class="label">Bounce</span><strong>24%</strong></div><span class="ch down">-3%</span></div></div>`,
-css:`.cl-metrics-row{display:flex;gap:12px;font:400 13px Inter,sans-serif}
-.cl-metrics-row .m{flex:1;display:flex;align-items:center;gap:10px;padding:14px;background:#1e2024;border:1px solid #222;border-radius:12px}
-.cl-metrics-row .icon{font-size:20px}
+css:`.cl-metrics-row{display:flex;flex-wrap:wrap;gap:12px;width:100%;min-width:0;font:400 13px Inter,sans-serif}
+.cl-metrics-row .m{flex:1 1 10rem;min-width:0;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:14px;background:#1e2024;border:1px solid #222;border-radius:12px}
+.cl-metrics-row .icon{flex-shrink:0;font-size:20px}
+.cl-metrics-row .m>div{min-width:0;overflow-wrap:anywhere}
 .cl-metrics-row .label{color:#888;font-size:11px}
 .cl-metrics-row strong{display:block;font:700 18px "Space Grotesk",sans-serif;color:#F5F5F0}
-.cl-metrics-row .ch{font-size:12px;font-weight:600;margin-left:auto}
+.cl-metrics-row .ch{flex-shrink:0;font-size:12px;font-weight:600;margin-left:auto}
 .cl-metrics-row .up{color:#22c55e}.cl-metrics-row .down{color:#ef4444}
-@media(max-width:480px){.cl-metrics-row{max-width:100%}.cl-metrics-row,.cl-metrics-row *{box-sizing:border-box}.cl-metrics-row{flex-wrap:wrap}.cl-metrics-row .m{max-width:100%;min-width:0}}`});
+@media(max-width:360px){.cl-metrics-row .m{flex-basis:100%}}`});
 
 /* ============ DROPDOWN EXTRAS ============ */
 R({c:'navigation',n:'Select Dropdown',d:'Custom styled select dropdown menu.',l:'Medium',s:'.cl-select-drop',

@@ -189,8 +189,8 @@ css:`.cl-key{display:inline-block;min-width:28px;padding:4px 10px;background:#1e
 
 R({c:'decor',n:'Color Swatch',d:'Named color swatch for design system documentation.',l:'Easy',s:'.cl-swatch',
 h:`<div class="cl-swatch-row"><div class="cl-swatch" style="--bg:#B9F36B"><span class="name">Lime</span><span class="hex">#B9F36B</span></div><div class="cl-swatch" style="--bg:#A78BFA"><span class="name">Violet</span><span class="hex">#A78BFA</span></div><div class="cl-swatch" style="--bg:#151719"><span class="name">Ink</span><span class="hex">#151719</span></div><div class="cl-swatch" style="--bg:#F5F5F0"><span class="name">Off-White</span><span class="hex">#F5F5F0</span></div></div>`,
-css:`.cl-swatch-row{display:flex;gap:8px}
-.cl-swatch{width:80px;border-radius:10px;overflow:hidden;font:400 12px Inter,sans-serif}
+css:`.cl-swatch-row{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+.cl-swatch{width:80px;max-width:100%;overflow-wrap:anywhere;border-radius:10px;overflow:hidden;font:400 12px Inter,sans-serif}
 .cl-swatch::before{content:"";display:block;height:60px;background:var(--bg);border-radius:10px 10px 0 0}
 .cl-swatch .name{display:block;padding:6px 8px 0;color:#ccc;font-weight:600}
 .cl-swatch .hex{display:block;padding:0 8px 8px;color:#888;font:400 11px "JetBrains Mono",monospace}`});

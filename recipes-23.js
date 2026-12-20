@@ -118,11 +118,11 @@ css:`.cl-banner-notify{display:flex;align-items:center;justify-content:center;ga
 js:`(function(){var b=document.querySelector('.cl-banner-notify button');if(b)b.addEventListener('click',function(){b.closest('.cl-banner-notify').remove()})})()`});
 
 R({c:'alerts',n:'Inline Alert Notification',d:'Colored inline notification boxes for success, error, warning, and info states.',l:'Easy',s:'.cl-notify-inline',
-h:`<div class="cl-notify-inline success" role="alert">✅ Operation completed successfully.</div>
+h:`<div class="cl-notify-list">\n<div class="cl-notify-inline success" role="alert">✅ Operation completed successfully.</div>
 <div class="cl-notify-inline error" role="alert">❌ Something went wrong. Please try again.</div>
 <div class="cl-notify-inline warning" role="alert">⚠️ Your session expires in 5 minutes.</div>
-<div class="cl-notify-inline info" role="alert">ℹ️ A new update is available.</div>`,
-css:`.cl-notify-inline{padding:12px 16px;border-radius:8px;font:500 14px/1.5 Inter,sans-serif;margin-bottom:8px}
+<div class="cl-notify-inline info" role="alert">ℹ️ A new update is available.</div>\n</div>`,
+css:`.cl-notify-list{width:min(520px,100%)}\n.cl-notify-inline{overflow-wrap:anywhere;padding:12px 16px;border-radius:8px;font:500 14px/1.5 Inter,sans-serif;margin-bottom:8px}
 .cl-notify-inline.success{background:rgba(185,243,107,.1);border:1px solid rgba(185,243,107,.3);color:#B9F36B}
 .cl-notify-inline.error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#ef4444}
 .cl-notify-inline.warning{background:rgba(234,179,8,.1);border:1px solid rgba(234,179,8,.3);color:#eab308}
@@ -183,7 +183,7 @@ css:`.cl-skel-card{width:280px;padding:16px;background:#1e2024;border-radius:12p
 
 R({c:'loading',n:'Text Skeleton',d:'Paragraph-shaped skeleton loader with varying line widths.',l:'Easy',s:'.cl-skel-text',
 h:`<div class="cl-skel-text"><div class="line"></div><div class="line"></div><div class="line short"></div></div>`,
-css:`.cl-skel-text{max-width:400px}
+css:`.cl-skel-text{width:min(100%,400px);min-width:0}
 .cl-skel-text .line{height:14px;border-radius:7px;background:linear-gradient(90deg,#2a2d32 25%,#333 50%,#2a2d32 75%);background-size:200% 100%;animation:cl-shimmer 1.5s infinite;margin-bottom:10px}
 .cl-skel-text .short{width:65%}
 @keyframes cl-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}

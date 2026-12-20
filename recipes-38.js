@@ -218,8 +218,8 @@ css:`.cl-ftnews{display:flex;justify-content:space-between;align-items:flex-end;
 .cl-ftnews-brand strong{font:700 20px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
 .cl-ftnews-brand p{margin:6px 0 0;font:14px/1.4 var(--font-ui,Inter,sans-serif);color:rgba(245,245,240,.4)}
 .cl-ftnews-sub label{display:block;margin-bottom:8px;font:600 13px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0}
-.cl-ftnews-row{display:flex;gap:6px}
-.cl-ftnews-in{padding:10px 14px;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.1);border-radius:8px;outline:none;min-width:200px}
+.cl-ftnews-row{display:flex;flex-wrap:wrap;gap:6px}
+.cl-ftnews-in{padding:10px 14px;font:14px/1 var(--font-ui,Inter,sans-serif);color:#F5F5F0;background:rgba(245,245,240,.04);border:1px solid rgba(245,245,240,.1);border-radius:8px;outline:none;box-sizing:border-box;flex:1 1 200px;min-width:0;max-width:100%}
 .cl-ftnews-in:focus{border-color:#B9F36B}
 .cl-ftnews-btn{padding:10px 18px;font:600 14px/1 var(--font-ui,Inter,sans-serif);color:#151719;background:#B9F36B;border:none;border-radius:8px;cursor:pointer}
 @media(max-width:600px){.cl-ftnews{flex-direction:column;align-items:flex-start}}
@@ -307,7 +307,7 @@ css:`.cl-tmrole{display:flex;align-items:center;gap:12px;padding:14px 16px;backg
 /* ============ DIVIDERS ============ */
 R({c:'dividers',n:'Gradient Fade Divider',d:'A horizontal divider that fades from transparent to the accent color and back.',l:'Easy',s:'.cl-gdiv',
 h:'<hr class="cl-gdiv">',
-css:`.cl-gdiv{border:none;height:1px;background:linear-gradient(90deg,transparent,#B9F36B,transparent);margin:32px 0}`});
+css:`.cl-gdiv{width:100%;box-sizing:border-box}\n.cl-gdiv{border:none;height:1px;background:linear-gradient(90deg,transparent,#B9F36B,transparent);margin:32px 0}`});
 
 
 /* ============ ONBOARDING ============ */

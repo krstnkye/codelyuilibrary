@@ -62,8 +62,8 @@ css:`.cl-feature-hl{text-align:center;max-width:280px;font:400 14px/1.6 Inter,sa
 
 R({c:'stats',n:'Stats Counter',d:'Animated counter showing key numbers.',l:'Easy',s:'.cl-counter',
 h:`<div class="cl-counter"><div class="item"><strong>50+</strong><span>Components</span></div><div class="item"><strong>1200+</strong><span>Recipes</span></div><div class="item"><strong>99%</strong><span>Satisfaction</span></div></div>`,
-css:`.cl-counter{display:flex;gap:32px;justify-content:center;font:400 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px}
-.cl-counter .item{text-align:center}
+css:`.cl-counter{display:flex;flex-wrap:wrap;gap:clamp(12px,4vw,32px);max-width:100%;justify-content:center;font:400 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.cl-counter .item{min-width:0;max-width:100%;text-align:center;overflow-wrap:anywhere}
 .cl-counter strong{display:block;font:800 36px "Space Grotesk",sans-serif;color:#B9F36B;margin-bottom:4px}
 .cl-counter span{color:#888}`});
 

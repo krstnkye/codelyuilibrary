@@ -131,8 +131,8 @@ css:`.cl-nav-bottom{position:fixed;bottom:0;left:0;right:0;display:flex;justify-
 
 R({c:'navigation',n:'Tab Bar',d:'Horizontal tab navigation with underline indicator on active tab.',l:'Easy',s:'.cl-tab-bar',
 h:`<nav class="cl-tab-bar"><a href="#" class="active">Overview</a><a href="#">Features</a><a href="#">Pricing</a><a href="#">FAQ</a></nav>`,
-css:`.cl-tab-bar{display:flex;border-bottom:1px solid #222;font:500 14px/1 Inter,sans-serif}
-.cl-tab-bar a{padding:12px 20px;color:#888;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s}
+css:`.cl-tab-bar{display:flex;flex-wrap:wrap;max-width:100%;min-width:0;border-bottom:1px solid #222;font:500 14px/1 Inter,sans-serif}
+.cl-tab-bar a{padding:12px clamp(7px,3vw,20px);color:#888;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s}
 .cl-tab-bar a:hover{color:#F5F5F0}
 .cl-tab-bar a.active{color:#B9F36B;border-bottom-color:#B9F36B}
 @media (prefers-reduced-motion:reduce){.cl-tab-bar,.cl-tab-bar *,.cl-tab-bar::before,.cl-tab-bar::after,.cl-tab-bar *::before,.cl-tab-bar *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
