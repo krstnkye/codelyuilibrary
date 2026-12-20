@@ -45,3 +45,19 @@ Status: active isolated rehearsal; production release **HOLD**. Candidate branch
 - Phase 11 non-component QA infrastructure is now integrated as `eb35944`, `960d2fc`, `5d30e2e`, `330d2d9`, `e9a8bdb` and `c3d8027`: ZIP classification, failure records, CSS-valid probing, stabilization selection, motion acceptance and the reproducible SYS-03 ledger. Focused quality tests pass 17/17; lint passes 431 files/2,186 recipes.
 
 Immediate next integration action: publish the current documented candidate, hand its exact SHA to Codex 03, and obtain the inaccessible exact 22-row comparison plus 986-component acceptance matrix before importing the 15 Codex 03 v5 and seven Claude 01 recipe bodies individually.
+
+## Codex 02 beta-readiness evidence workstream (2026-12-20)
+
+| Field | Value |
+|---|---|
+| Branch / base | `codex/beta-readiness-evidence` / `9cc93dc39f4a90b2b9398845d816ee56ddb7eea2` |
+| Workstream 0 | Source and evidence reconciliation completed against the latest fetched unified rehearsal; no runtime, recipe, database, generated-data or private-data change |
+| Workstream 1 | Accessibility acceptance disposition recorded in `CODELY_ACCESSIBILITY_ACCEPTANCE_MATRIX.md`; engineering evidence is separated from independent, assistive-technology and real-device acceptance |
+| Fresh baseline | `npm ci` completed with zero reported vulnerabilities; `npm test` 235/235; lint 495 files / 2,186 recipes; check 0 errors / 937 preserved warnings; Knowledge 0 errors/warnings; contracts/HTTP 29/29; maintained E2E passed; Agent 03 browser 21/21; quality self-test passed |
+| Deliverables | Cross-browser, interoperability, AI reliability, beta readiness, database compatibility, remaining defects and Codex 01/03 handoffs added as documentation-only evidence |
+| Blockers preserved | Exact 22-component overlap selection, reported 986-component matrix, 937 review warnings, live PostgreSQL, live-provider AI, screen-reader, Firefox/Safari/real-device and complete end-to-end acceptance |
+| New P0 finding | `e2e:auth` fails twice at the durable retry-button detachment race after 23 printed passes; 10 later assertions are blocked. Candidate runtime/test correction is isolated in `dbb15f6`, not imported here because Codex 01 owns auth. |
+| Ownership | Codex 01 remains integration/release owner; Codex 03 remains independent acceptance owner; founder retains approval |
+| Protected state | Main, protected branches, founder data, frozen beta and production unchanged; recovery draft unpublished |
+
+Codex 01 should integrate the eventual documentation commit by cherry-pick after semantically comparing this register with its newer branch. It must not merge this contribution wholesale over newer integration facts.

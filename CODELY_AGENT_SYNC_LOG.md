@@ -1,5 +1,21 @@
 # Codely Agent Synchronization Log
 
+## 2026-12-20 — Codex 02 beta-readiness evidence checkpoint
+
+| Field | Value |
+|---|---|
+| Source | `origin/codex/unified-rehearsal-next` / `9cc93dc39f4a90b2b9398845d816ee56ddb7eea2` |
+| Working branch | `codex/beta-readiness-evidence` |
+| Scope | Workstream 0 reconciliation and Workstream 1 accessibility disposition; documentation only |
+| Fresh evidence | `npm ci` zero reported vulnerabilities; unit/server 235/235; lint 495 files/2,186 recipes; repository/Knowledge 0 errors; 937 warnings preserved; contracts/HTTP 29/29; maintained E2E passed; Agent 03 browser 21/21; quality harness passed |
+| Added records | Accessibility matrix, cross-browser compatibility, application interoperability, AI reliability, beta readiness, database compatibility, remaining-defect register, Codex 01/03 handoffs and next-session resume |
+| Runtime inventory | Expected 2,186 component IDs / 57 categories; authoritative check is rerun before publication |
+| Unresolved | Exact 22-row overlap selection, reported 986-component matrix, 937 warnings, live PostgreSQL/provider, AT/real-device and complete journey acceptance |
+| Confirmed regression | `e2e:auth` failed twice when `[data-retry-signout]` detached during click; 23 checks printed PASS and 10 later assertions were not reached. Routed to Codex 01; narrow candidate exists in `dbb15f6`. |
+| Conflicts | None; no application file changed |
+| Protected state | Main, founder data, frozen beta, protected branches, recovery draft and production unchanged |
+| Next | Run full documentation-branch validation, record checksums, commit, push, verify remote and hand exact SHA to Codex 01/03 |
+
 ## 2026-12-19 — next unified rehearsal checkpoint
 
 | Field | Value |

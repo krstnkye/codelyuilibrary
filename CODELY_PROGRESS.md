@@ -120,3 +120,11 @@ Updated: 2026-12-13
 2. Agent 01 completes the remaining repository adapters on the separate Milestone 3.6B branch and runs isolated PostgreSQL plus two-instance acceptance before proposing integration. No founder record migration is authorized.
 3. Agent 02/Claude review the 197 unreviewed and five stale motion records, fixing or documenting them in scoped recipe batches while preserving normal-motion behavior.
 4. Agent 03 independently reviews the shared-search contribution against the unchanged 107-query gold standard and curates ambiguous semantic judgments. Current contribution results are held-out precision@5 1.0, compatibility 1.0 and verified no-match 1.0; aggregate top-result ceilings remain limited by empty label sets documented in `CODELY_AGENT02_SEARCH_IMPLEMENTATION.md`.
+# 2026-12-20 — Codex 02 beta-readiness evidence
+
+- Created isolated `codex/beta-readiness-evidence` from unified rehearsal `9cc93dc39f4a90b2b9398845d816ee56ddb7eea2`.
+- Completed Workstream 0 source/evidence reconciliation and documented Workstream 1 accessibility disposition without modifying runtime, recipes, backend, generated data or private records.
+- Added the required beta-readiness, compatibility, defect and Codex 01/03 handoff records.
+- Fresh initial baseline: `npm ci` reported zero vulnerabilities and `npm test` passed 235/235. Full publication validation is recorded in the final branch checkpoint.
+- Fresh browser disposition: maintained E2E passed; Agent 03 browser acceptance passed 21/21; quality self-tests passed. Auth acceptance failed twice at the retry-control DOM replacement race after 23 printed passes, blocking 10 later assertions; the regression is routed to Codex 01 with candidate source `dbb15f6` and is not concealed.
+- Release remains HOLD; automated evidence is not independent acceptance.
