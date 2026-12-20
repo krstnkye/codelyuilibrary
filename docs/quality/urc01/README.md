@@ -34,6 +34,7 @@ The verdict script consumes the preserved workflow probe format. A wrong revisio
 These tests cover 11 focused gates. Full acceptance still requires syntax and repository tests, the exact revision's CI, theme and accessibility, broader sign-in and subscription, Creator reload/persistence, real beta session acceptance in authorized staging, invitation and expiry, cross-browser coverage where applicable, rollback and founder approval. See the prior matrix and extend with candidate-specific results.
 
 ## Calibration and synchronization
+Independent source-level beta infrastructure acceptance for main is recorded in [the beta acceptance matrix delta](BETA_INFRASTRUCTURE_ACCEPTANCE.md). The beta expiry wording remains open and URC-01 regression is pending its exact integrated SHA.
 
 - Old provisional `dbb15f6bb1a8803bf183bbde29c2e25215b6026e` yielded three expected failures and one pass in the focused browser suite. The extra admin check detected document-wide overflow even when local controls fit. The existing evidence-based workflow grader produced five failures and two passes against the same provisional SHA. Grader test fixtures pass 3/3.
 - GitHub main and the clean Cloud local main both resolve to `b5ad3e8aa39175e673e88fc6126be33a44b7a572`. The beta recovery tests passed 7/7 on that exact main SHA. They cover synthetic invitation/account behavior and configuration, not deployment acceptance. Founder localhost was inaccessible.
