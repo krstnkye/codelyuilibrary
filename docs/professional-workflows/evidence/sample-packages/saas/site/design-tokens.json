@@ -1,0 +1,38 @@
+{
+  "name": "Modern SaaS",
+  "tokens": {
+    "color": {
+      "primary": "#B9F36B",
+      "on-primary": "#111111",
+      "secondary": "#77BDFB",
+      "accent": "#22D3EE",
+      "background": "#0D1011",
+      "surface": "#171C1E",
+      "text": "#F5F5F0",
+      "muted": "#9AA4A7"
+    },
+    "font": {
+      "heading": "\"Space Grotesk\", system-ui, sans-serif",
+      "body": "\"Inter\", system-ui, sans-serif",
+      "code": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "radius": {
+      "sm": "7px",
+      "md": "14px",
+      "lg": "21px",
+      "pill": "999px"
+    },
+    "space": {
+      "1": "4px",
+      "2": "8px",
+      "3": "12px",
+      "4": "16px",
+      "5": "24px",
+      "6": "32px",
+      "7": "48px"
+    },
+    "shadow": {
+      "md": "0 4px 16px rgba(0,0,0,.18)"
+    }
+  }
+}

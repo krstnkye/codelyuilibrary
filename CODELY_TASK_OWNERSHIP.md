@@ -53,6 +53,7 @@ Updated: 2026-12-20
 - Agent 01 owns the unmerged changes in `serve.js`, `server/auth.js`, `server/project-store.js`, `server/projects.js`, `core/project.js`, and `schemas/project.schema.json` through branch commit `0d41025`.
 - Agent 01 completed the Milestone 2 engine files at `1c96a36` and the matching integration contracts at `72dfd82`; there is no active Milestone 2 code or documentation lock. `index.html`, platform views, global styles and routing remain untouched.
 - The coordination baseline is committed at `ab36038`; no coordination-document edit is currently locked after this checkpoint update.
+- Claude 02 professional-workflows batch (branch `claude/claude02-professional-workflows`, started from `main` b5ad3e8 on 2026-12-20) owns only new files: `core/project-blueprint.js`, `starter-kits/`, `tools/professional-workflows/`, `tools/quality/component-maturity.js`, `docs/professional-workflows/`, `tests/project-blueprint.test.js`, `tests/starter-kits.test.js`. It changes no shared runtime file and stays out of URC-01. Integration proposals PW-01..PW-11 for Codex 01/02 are in `docs/professional-workflows/README.md`.
 - No other file lock is active. Absence of a lock is not permission to overwrite another agent's uncommitted work; fetch and inspect before every batch.
 
 ## Agent 02 completed-batch rulings

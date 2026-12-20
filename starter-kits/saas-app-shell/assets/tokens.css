@@ -1,0 +1,27 @@
+/* Design tokens. Change these first; component CSS reads only from tokens. */
+:root {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --leading: 1.55;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+  --duration: 180ms; --ease: cubic-bezier(.2,.7,.2,1);
+  --sidebar: 248px;
+
+  /* Light theme (default) */
+  --color-bg: #F6F6F2; --color-surface: #FFFFFF; --color-surface-2: #EFEFEA; --color-border: #DEDED6;
+  --color-text: #17191B; --color-text-muted: #5A5F64; --color-accent: #3D6B12; --color-accent-strong: #2C4F0C;
+  --color-accent-soft: #E6F4D3; --color-on-accent: #FFFFFF; --color-focus: #6B4FD8;
+  --color-danger: #B3261E; --color-danger-soft: #FBE9E7; --color-warning: #8A5A00; --color-warning-soft: #FFF1D6; --color-success: #2E6B1F; --color-success-soft: #E4F3DC;
+  --shadow: 0 1px 2px rgba(23,25,27,.06), 0 4px 16px rgba(23,25,27,.06);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --color-bg: #121416; --color-surface: #1A1D20; --color-surface-2: #23272B; --color-border: #30353A;
+  --color-text: #F2F2EC; --color-text-muted: #A6ABB0; --color-accent: #B9F36B; --color-accent-strong: #D2F99E;
+  --color-accent-soft: #263317; --color-on-accent: #151719; --color-focus: #A78BFA;
+  --color-danger: #FF8A80; --color-danger-soft: #3A1E1C; --color-warning: #F5C451; --color-warning-soft: #352A12; --color-success: #9BE07A; --color-success-soft: #1E3018;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  color-scheme: dark;
+}

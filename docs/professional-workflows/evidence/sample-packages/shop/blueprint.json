@@ -1,0 +1,778 @@
+{
+  "format": "codely-project-blueprint",
+  "version": 1,
+  "kind": "planning-document",
+  "notice": "Planning document. Nothing here is implemented until the checklist item is built and its acceptance criteria pass. Do not publish this text on the website.",
+  "project": {
+    "name": "Fern & Clay",
+    "scenario": "ecommerce",
+    "scenarioName": "E-commerce storefront",
+    "idea": "Small-batch ceramics shop"
+  },
+  "objectives": [
+    "First 100 orders"
+  ],
+  "audience": [
+    "Gift buyers"
+  ],
+  "sitemap": [
+    {
+      "slug": "/",
+      "name": "Home",
+      "purpose": "Show featured products and offers",
+      "sections": [
+        "navigation",
+        "hero",
+        "product-grid",
+        "testimonials",
+        "footer"
+      ],
+      "components": [
+        {
+          "section": "navigation",
+          "creatorSection": true,
+          "categories": [
+            "navigation"
+          ],
+          "components": [
+            {
+              "id": "minimal-sidebar",
+              "name": "Minimal Sidebar",
+              "category": "navigation",
+              "maturity": "M2"
+            },
+            {
+              "id": "transparent-navbar",
+              "name": "Transparent Navbar",
+              "category": "navigation",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "hero",
+          "creatorSection": true,
+          "categories": [
+            "heroes",
+            "backgrounds"
+          ],
+          "components": [
+            {
+              "id": "minimal-serif-editorial-hero",
+              "name": "Minimal Serif Editorial Hero",
+              "category": "heroes",
+              "maturity": "M2"
+            },
+            {
+              "id": "grid-spotlight-hero",
+              "name": "Grid Spotlight Hero",
+              "category": "heroes",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "product-grid",
+          "creatorSection": false,
+          "categories": [
+            "ecommerce",
+            "cards"
+          ],
+          "components": [
+            {
+              "id": "filterable-product-grid",
+              "name": "Filterable Product Grid",
+              "category": "ecommerce",
+              "maturity": "M2"
+            },
+            {
+              "id": "free-shipping-progress-bar",
+              "name": "Free Shipping Progress Bar",
+              "category": "ecommerce",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "testimonials",
+          "creatorSection": false,
+          "categories": [
+            "testimonials"
+          ],
+          "components": [
+            {
+              "id": "case-study-metric-testimonial",
+              "name": "Case Study Metric Testimonial",
+              "category": "testimonials",
+              "maturity": "M2"
+            },
+            {
+              "id": "infinite-testimonial-marquee",
+              "name": "Infinite Testimonial Marquee",
+              "category": "testimonials",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "footer",
+          "creatorSection": true,
+          "categories": [
+            "footers"
+          ],
+          "components": [
+            {
+              "id": "income-disclaimer-footer",
+              "name": "Income Disclaimer Footer",
+              "category": "footers",
+              "maturity": "M1"
+            },
+            {
+              "id": "cta-card-overlapping-footer",
+              "name": "CTA Card Overlapping Footer",
+              "category": "footers",
+              "maturity": "M2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/shop/",
+      "name": "Catalog",
+      "purpose": "Browse and filter products",
+      "sections": [
+        "navigation",
+        "search",
+        "product-grid",
+        "pagination",
+        "empty-state",
+        "footer"
+      ],
+      "components": [
+        {
+          "section": "navigation",
+          "creatorSection": true,
+          "categories": [
+            "navigation"
+          ],
+          "components": [
+            {
+              "id": "minimal-sidebar",
+              "name": "Minimal Sidebar",
+              "category": "navigation",
+              "maturity": "M2"
+            },
+            {
+              "id": "transparent-navbar",
+              "name": "Transparent Navbar",
+              "category": "navigation",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "search",
+          "creatorSection": false,
+          "categories": [
+            "search"
+          ],
+          "components": [
+            {
+              "id": "tag-token-search-input",
+              "name": "Tag Token Search Input",
+              "category": "search",
+              "maturity": "M2"
+            },
+            {
+              "id": "voice-search-field",
+              "name": "Voice Search Field",
+              "category": "search",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "product-grid",
+          "creatorSection": false,
+          "categories": [
+            "ecommerce",
+            "cards"
+          ],
+          "components": [
+            {
+              "id": "filterable-product-grid",
+              "name": "Filterable Product Grid",
+              "category": "ecommerce",
+              "maturity": "M2"
+            },
+            {
+              "id": "free-shipping-progress-bar",
+              "name": "Free Shipping Progress Bar",
+              "category": "ecommerce",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "pagination",
+          "creatorSection": false,
+          "categories": [
+            "pagination"
+          ],
+          "components": [
+            {
+              "id": "smart-ellipsis-pagination",
+              "name": "Smart Ellipsis Pagination",
+              "category": "pagination",
+              "maturity": "M2"
+            },
+            {
+              "id": "numbered-pagination-with-ellipsis",
+              "name": "Numbered Pagination with Ellipsis",
+              "category": "pagination",
+              "maturity": "M1"
+            }
+          ]
+        },
+        {
+          "section": "empty-state",
+          "creatorSection": false,
+          "categories": [
+            "empty"
+          ],
+          "components": [
+            {
+              "id": "empty-cart-state",
+              "name": "Empty Cart State",
+              "category": "empty",
+              "maturity": "M2"
+            },
+            {
+              "id": "first-project-empty-state",
+              "name": "First Project Empty State",
+              "category": "empty",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "footer",
+          "creatorSection": true,
+          "categories": [
+            "footers"
+          ],
+          "components": [
+            {
+              "id": "income-disclaimer-footer",
+              "name": "Income Disclaimer Footer",
+              "category": "footers",
+              "maturity": "M1"
+            },
+            {
+              "id": "cta-card-overlapping-footer",
+              "name": "CTA Card Overlapping Footer",
+              "category": "footers",
+              "maturity": "M2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/product/",
+      "name": "Product detail",
+      "purpose": "Decide and add to cart",
+      "sections": [
+        "navigation",
+        "product-detail",
+        "compare",
+        "faq",
+        "footer"
+      ],
+      "components": [
+        {
+          "section": "navigation",
+          "creatorSection": true,
+          "categories": [
+            "navigation"
+          ],
+          "components": [
+            {
+              "id": "minimal-sidebar",
+              "name": "Minimal Sidebar",
+              "category": "navigation",
+              "maturity": "M2"
+            },
+            {
+              "id": "transparent-navbar",
+              "name": "Transparent Navbar",
+              "category": "navigation",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "product-detail",
+          "creatorSection": false,
+          "categories": [
+            "ecommerce",
+            "images"
+          ],
+          "components": [
+            {
+              "id": "filterable-product-grid",
+              "name": "Filterable Product Grid",
+              "category": "ecommerce",
+              "maturity": "M2"
+            },
+            {
+              "id": "free-shipping-progress-bar",
+              "name": "Free Shipping Progress Bar",
+              "category": "ecommerce",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "compare",
+          "creatorSection": false,
+          "categories": [
+            "compare"
+          ],
+          "components": [
+            {
+              "id": "mobile-plan-comparison-switcher",
+              "name": "Mobile Plan Comparison Switcher",
+              "category": "compare",
+              "maturity": "M2"
+            },
+            {
+              "id": "product-spec-compare-cards",
+              "name": "Product Spec Compare Cards",
+              "category": "compare",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "faq",
+          "creatorSection": true,
+          "categories": [
+            "faq"
+          ],
+          "components": [
+            {
+              "id": "faq-with-contact-card-sidebar",
+              "name": "FAQ with Contact Card Sidebar",
+              "category": "faq",
+              "maturity": "M2"
+            },
+            {
+              "id": "glass-faq-cards",
+              "name": "Glass FAQ Cards",
+              "category": "faq",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "footer",
+          "creatorSection": true,
+          "categories": [
+            "footers"
+          ],
+          "components": [
+            {
+              "id": "income-disclaimer-footer",
+              "name": "Income Disclaimer Footer",
+              "category": "footers",
+              "maturity": "M1"
+            },
+            {
+              "id": "cta-card-overlapping-footer",
+              "name": "CTA Card Overlapping Footer",
+              "category": "footers",
+              "maturity": "M2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/cart/",
+      "name": "Cart",
+      "purpose": "Review the order",
+      "sections": [
+        "navigation",
+        "cart",
+        "empty-state",
+        "footer"
+      ],
+      "components": [
+        {
+          "section": "navigation",
+          "creatorSection": true,
+          "categories": [
+            "navigation"
+          ],
+          "components": [
+            {
+              "id": "minimal-sidebar",
+              "name": "Minimal Sidebar",
+              "category": "navigation",
+              "maturity": "M2"
+            },
+            {
+              "id": "transparent-navbar",
+              "name": "Transparent Navbar",
+              "category": "navigation",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "cart",
+          "creatorSection": false,
+          "categories": [
+            "ecommerce",
+            "empty"
+          ],
+          "components": [
+            {
+              "id": "filterable-product-grid",
+              "name": "Filterable Product Grid",
+              "category": "ecommerce",
+              "maturity": "M2"
+            },
+            {
+              "id": "free-shipping-progress-bar",
+              "name": "Free Shipping Progress Bar",
+              "category": "ecommerce",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "empty-state",
+          "creatorSection": false,
+          "categories": [
+            "empty"
+          ],
+          "components": [
+            {
+              "id": "empty-cart-state",
+              "name": "Empty Cart State",
+              "category": "empty",
+              "maturity": "M2"
+            },
+            {
+              "id": "first-project-empty-state",
+              "name": "First Project Empty State",
+              "category": "empty",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "footer",
+          "creatorSection": true,
+          "categories": [
+            "footers"
+          ],
+          "components": [
+            {
+              "id": "income-disclaimer-footer",
+              "name": "Income Disclaimer Footer",
+              "category": "footers",
+              "maturity": "M1"
+            },
+            {
+              "id": "cta-card-overlapping-footer",
+              "name": "CTA Card Overlapping Footer",
+              "category": "footers",
+              "maturity": "M2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/checkout/",
+      "name": "Checkout",
+      "purpose": "Pay securely",
+      "sections": [
+        "checkout",
+        "error-state"
+      ],
+      "components": [
+        {
+          "section": "checkout",
+          "creatorSection": false,
+          "categories": [
+            "ecommerce",
+            "forms"
+          ],
+          "components": [
+            {
+              "id": "filterable-product-grid",
+              "name": "Filterable Product Grid",
+              "category": "ecommerce",
+              "maturity": "M2"
+            },
+            {
+              "id": "free-shipping-progress-bar",
+              "name": "Free Shipping Progress Bar",
+              "category": "ecommerce",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "error-state",
+          "creatorSection": false,
+          "categories": [
+            "errors"
+          ],
+          "components": [
+            {
+              "id": "404-glitch-page",
+              "name": "404 Glitch Page",
+              "category": "errors",
+              "maturity": "M2"
+            },
+            {
+              "id": "404-page",
+              "name": "404 Page",
+              "category": "errors",
+              "maturity": "M2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hierarchy": [
+    {
+      "slug": "/",
+      "depth": 0,
+      "name": "Home"
+    },
+    {
+      "slug": "/shop/",
+      "depth": 1,
+      "name": "Catalog"
+    },
+    {
+      "slug": "/product/",
+      "depth": 1,
+      "name": "Product detail"
+    },
+    {
+      "slug": "/cart/",
+      "depth": 1,
+      "name": "Cart"
+    },
+    {
+      "slug": "/checkout/",
+      "depth": 1,
+      "name": "Checkout"
+    }
+  ],
+  "features": [
+    {
+      "name": "Product cards, cart and empty-cart UI",
+      "status": "library",
+      "statusText": "Available as Codely library components to copy or export individually",
+      "note": ""
+    },
+    {
+      "name": "Product catalog data and filtering",
+      "status": "agent",
+      "statusText": "Needs implementation by a developer or coding agent",
+      "note": ""
+    },
+    {
+      "name": "Cart state and persistence",
+      "status": "agent",
+      "statusText": "Needs implementation by a developer or coding agent",
+      "note": ""
+    },
+    {
+      "name": "Payments and order processing",
+      "status": "integration",
+      "statusText": "Needs an external service or backend that the user connects",
+      "note": "Use a hosted commerce or payment provider; never handle card data in custom code."
+    },
+    {
+      "name": "Inventory, tax and shipping rules",
+      "status": "integration",
+      "statusText": "Needs an external service or backend that the user connects",
+      "note": ""
+    }
+  ],
+  "journeys": [
+    "Shopper browses catalog, filters, opens product, adds to cart, checks out",
+    "Returning shopper finds an empty cart state with a route back to the catalog"
+  ],
+  "designDirection": {
+    "brand": {
+      "name": "Fern & Clay",
+      "personality": [
+        "warm",
+        "organic"
+      ],
+      "colors": {},
+      "fonts": {
+        "heading": "",
+        "body": ""
+      }
+    },
+    "creatorKit": null,
+    "kitFit": "none",
+    "guidance": [
+      "No brand colours supplied: pick a Creator direction, then confirm with the client.",
+      "Use at most two type families plus a monospace for code."
+    ]
+  },
+  "responsive": [
+    "Design mobile first at 360px; verify 390, 768, 1024 and 1440px.",
+    "No horizontal scrolling at 320px.",
+    "Touch targets at least 44 by 44px.",
+    "Navigation collapses to an accessible disclosure menu below 768px."
+  ],
+  "dataRequirements": [
+    "Product catalog (id, title, price, variants, images, stock)",
+    "Orders are owned by the commerce provider"
+  ],
+  "integrations": [
+    {
+      "name": "Commerce platform or payment provider",
+      "status": "integration",
+      "note": "Configure in the deployment environment. Never commit keys to the repository or the export."
+    },
+    {
+      "name": "Transactional email",
+      "status": "integration",
+      "note": "Configure in the deployment environment. Never commit keys to the repository or the export."
+    },
+    {
+      "name": "Analytics (with consent)",
+      "status": "integration",
+      "note": "Configure in the deployment environment. Never commit keys to the repository or the export."
+    }
+  ],
+  "accessibility": [
+    "WCAG 2.2 AA target: one h1 per page, landmarks, labelled form fields, visible focus.",
+    "Colour contrast 4.5:1 for body text, 3:1 for large text and UI.",
+    "Every animation honours prefers-reduced-motion.",
+    "Images carry meaningful alt text or are marked decorative.",
+    "Automated checks do not replace a manual keyboard and screen reader pass."
+  ],
+  "framework": {
+    "id": "next",
+    "name": "Next.js",
+    "codelySupport": "component",
+    "note": "Library components export to Next.js; whole projects need an agent port."
+  },
+  "codelyCoverage": {
+    "creatorKit": null,
+    "kitFit": "none",
+    "creatorSections": 10,
+    "totalSections": 22,
+    "recommendedComponents": 22,
+    "summary": "No Creator kit covers this scenario; build from library components and new code."
+  },
+  "constraints": [],
+  "implementation": [
+    {
+      "id": "S1",
+      "title": "Confirm brief, objectives and content inventory",
+      "accept": [
+        "Client approved objectives and sitemap in writing.",
+        "Content and assets owner named for each page."
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Set up project and design tokens",
+      "accept": [
+        "Tokens file defines colours, type, spacing, radius, motion.",
+        "Repository has README with run instructions; no secrets committed."
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Build page shells from library components",
+      "accept": [
+        "Each page in the sitemap exists with landmarks and one h1."
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Fill remaining sections from recommended library components",
+      "accept": [
+        "Every section in the sitemap is present.",
+        "Components restyled through tokens, not hard-coded colours."
+      ]
+    },
+    {
+      "id": "S5.1",
+      "title": "Implement: Product catalog data and filtering",
+      "accept": [
+        "Feature works for the journeys that need it.",
+        "Loading, empty and error states are handled."
+      ]
+    },
+    {
+      "id": "S5.2",
+      "title": "Implement: Cart state and persistence",
+      "accept": [
+        "Feature works for the journeys that need it.",
+        "Loading, empty and error states are handled."
+      ]
+    },
+    {
+      "id": "S6.1",
+      "title": "Connect: Payments and order processing",
+      "accept": [
+        "Credentials live in environment configuration only.",
+        "Failure path shows a helpful error and never claims success."
+      ]
+    },
+    {
+      "id": "S6.2",
+      "title": "Connect: Inventory, tax and shipping rules",
+      "accept": [
+        "Credentials live in environment configuration only.",
+        "Failure path shows a helpful error and never claims success."
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Accessibility, responsive and performance pass",
+      "accept": [
+        "Testing list in BLUEPRINT.md completed and recorded."
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Handover",
+      "accept": [
+        "README, AGENTS.md and checklist updated with what is done and what is not."
+      ]
+    }
+  ],
+  "testing": [
+    "npm-free static check: every page has lang, viewport, title and one h1.",
+    "Keyboard-only pass through every journey.",
+    "Viewport sweep 320-1440px with no horizontal overflow.",
+    "Forms: client validation messages, and no simulated success without a configured endpoint.",
+    "Reduced-motion pass with the OS setting enabled.",
+    "Lighthouse or equivalent run recorded with date and device; treat as indicative."
+  ],
+  "export": {
+    "codely": "Collect recommended components from the library (each exports HTML, React, Next.js and other formats) and assemble them in your codebase.",
+    "continuation": "Hand AGENTS.md, BLUEPRINT.md and IMPLEMENTATION_CHECKLIST.md to any coding agent. They are provider-neutral."
+  }
+}

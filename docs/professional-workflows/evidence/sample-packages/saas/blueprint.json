@@ -1,0 +1,682 @@
+{
+  "format": "codely-project-blueprint",
+  "version": 1,
+  "kind": "planning-document",
+  "notice": "Planning document. Nothing here is implemented until the checklist item is built and its acceptance criteria pass. Do not publish this text on the website.",
+  "project": {
+    "name": "Ledgerline",
+    "scenario": "saas-app",
+    "scenarioName": "SaaS application and dashboard",
+    "idea": "Expense approvals for small finance teams, without spreadsheets."
+  },
+  "objectives": [
+    "INTERNAL-PLAN: 200 beta sign-ups in 60 days",
+    "Reduce approval time"
+  ],
+  "audience": [
+    "Finance leads at 10-50 person companies",
+    "Approvers who use a phone"
+  ],
+  "sitemap": [
+    {
+      "slug": "/",
+      "name": "Marketing home",
+      "purpose": "Explain value and convert to sign-up",
+      "sections": [
+        "navigation",
+        "hero",
+        "feature-rail",
+        "pricing",
+        "faq",
+        "cta",
+        "footer"
+      ],
+      "components": [
+        {
+          "section": "navigation",
+          "creatorSection": true,
+          "categories": [
+            "navigation"
+          ],
+          "components": [
+            {
+              "id": "minimal-sidebar",
+              "name": "Minimal Sidebar",
+              "category": "navigation",
+              "maturity": "M2"
+            },
+            {
+              "id": "transparent-navbar",
+              "name": "Transparent Navbar",
+              "category": "navigation",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "hero",
+          "creatorSection": true,
+          "categories": [
+            "heroes",
+            "backgrounds"
+          ],
+          "components": [
+            {
+              "id": "minimal-serif-editorial-hero",
+              "name": "Minimal Serif Editorial Hero",
+              "category": "heroes",
+              "maturity": "M2"
+            },
+            {
+              "id": "grid-spotlight-hero",
+              "name": "Grid Spotlight Hero",
+              "category": "heroes",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "feature-rail",
+          "creatorSection": true,
+          "categories": [
+            "features",
+            "bento"
+          ],
+          "components": [
+            {
+              "id": "bento-grid-with-live-widgets",
+              "name": "Bento Grid with Live Widgets",
+              "category": "bento",
+              "maturity": "M2"
+            },
+            {
+              "id": "asymmetric-three-tile-bento",
+              "name": "Asymmetric Three-Tile Bento",
+              "category": "bento",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "pricing",
+          "creatorSection": true,
+          "categories": [
+            "pricing",
+            "compare"
+          ],
+          "components": [
+            {
+              "id": "plan-comparison-slider-cards",
+              "name": "Plan Comparison Slider Cards",
+              "category": "compare",
+              "maturity": "M2"
+            },
+            {
+              "id": "old-way-vs-new-way-cards",
+              "name": "Old Way vs New Way Cards",
+              "category": "compare",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "faq",
+          "creatorSection": true,
+          "categories": [
+            "faq"
+          ],
+          "components": [
+            {
+              "id": "faq-with-contact-card-sidebar",
+              "name": "FAQ with Contact Card Sidebar",
+              "category": "faq",
+              "maturity": "M2"
+            },
+            {
+              "id": "still-have-questions-cta",
+              "name": "Still Have Questions CTA",
+              "category": "faq",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "cta",
+          "creatorSection": true,
+          "categories": [
+            "buttons",
+            "features"
+          ],
+          "components": [
+            {
+              "id": "soft-bounce-button",
+              "name": "Soft Bounce Button",
+              "category": "buttons",
+              "maturity": "M2"
+            },
+            {
+              "id": "feature-accordion-with-image-swap",
+              "name": "Feature Accordion with Image Swap",
+              "category": "features",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "footer",
+          "creatorSection": true,
+          "categories": [
+            "footers"
+          ],
+          "components": [
+            {
+              "id": "logo-and-newsletter-footer",
+              "name": "Logo and Newsletter Footer",
+              "category": "footers",
+              "maturity": "M2"
+            },
+            {
+              "id": "four-column-footer-with-newsletter",
+              "name": "Four-Column Footer with Newsletter",
+              "category": "footers",
+              "maturity": "M1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/app/",
+      "name": "Dashboard",
+      "purpose": "Show account state at a glance",
+      "sections": [
+        "navigation",
+        "dashboard",
+        "data-table",
+        "empty-state",
+        "error-state"
+      ],
+      "components": [
+        {
+          "section": "navigation",
+          "creatorSection": true,
+          "categories": [
+            "navigation"
+          ],
+          "components": [
+            {
+              "id": "minimal-sidebar",
+              "name": "Minimal Sidebar",
+              "category": "navigation",
+              "maturity": "M2"
+            },
+            {
+              "id": "transparent-navbar",
+              "name": "Transparent Navbar",
+              "category": "navigation",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "dashboard",
+          "creatorSection": false,
+          "categories": [
+            "dashboards",
+            "stats",
+            "charts"
+          ],
+          "components": [
+            {
+              "id": "mini-progress-stat-tiles",
+              "name": "Mini Progress Stat Tiles",
+              "category": "stats",
+              "maturity": "M2"
+            },
+            {
+              "id": "usage-quota-meters",
+              "name": "Usage Quota Meters",
+              "category": "dashboards",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "data-table",
+          "creatorSection": false,
+          "categories": [
+            "tables",
+            "pagination",
+            "search"
+          ],
+          "components": [
+            {
+              "id": "bulk-select-table",
+              "name": "Bulk Select Table",
+              "category": "tables",
+              "maturity": "M2"
+            },
+            {
+              "id": "slash-breadcrumb",
+              "name": "Slash Breadcrumb",
+              "category": "pagination",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "empty-state",
+          "creatorSection": false,
+          "categories": [
+            "empty"
+          ],
+          "components": [
+            {
+              "id": "all-caught-up-notifications-state",
+              "name": "All Caught Up Notifications State",
+              "category": "empty",
+              "maturity": "M2"
+            },
+            {
+              "id": "empty-inbox-zero",
+              "name": "Empty Inbox Zero",
+              "category": "empty",
+              "maturity": "M1"
+            }
+          ]
+        },
+        {
+          "section": "error-state",
+          "creatorSection": false,
+          "categories": [
+            "errors"
+          ],
+          "components": [
+            {
+              "id": "500-server-error-with-retry",
+              "name": "500 Server Error with Retry",
+              "category": "errors",
+              "maturity": "M2"
+            },
+            {
+              "id": "rate-limit-warning",
+              "name": "Rate Limit Warning",
+              "category": "errors",
+              "maturity": "M1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/app/onboarding/",
+      "name": "Onboarding",
+      "purpose": "Reach first value quickly",
+      "sections": [
+        "onboarding",
+        "progress"
+      ],
+      "components": [
+        {
+          "section": "onboarding",
+          "creatorSection": false,
+          "categories": [
+            "onboarding"
+          ],
+          "components": [
+            {
+              "id": "feature-tour-spotlight",
+              "name": "Feature Tour Spotlight",
+              "category": "onboarding",
+              "maturity": "M2"
+            },
+            {
+              "id": "onboarding-checklist-widget",
+              "name": "Onboarding Checklist Widget",
+              "category": "onboarding",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "progress",
+          "creatorSection": true,
+          "categories": [
+            "progress"
+          ],
+          "components": [
+            {
+              "id": "animated-progress-bar",
+              "name": "Animated Progress Bar",
+              "category": "progress",
+              "maturity": "M2"
+            },
+            {
+              "id": "gradient-goal-thermometer",
+              "name": "Gradient Goal Thermometer",
+              "category": "progress",
+              "maturity": "M2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/app/settings/",
+      "name": "Settings",
+      "purpose": "Manage account and preferences",
+      "sections": [
+        "settings"
+      ],
+      "components": [
+        {
+          "section": "settings",
+          "creatorSection": false,
+          "categories": [
+            "forms",
+            "toggles",
+            "tabs"
+          ],
+          "components": [
+            {
+              "id": "plan-selection-card",
+              "name": "Plan Selection Card",
+              "category": "forms",
+              "maturity": "M2"
+            },
+            {
+              "id": "plan-feature-toggle-cards",
+              "name": "Plan Feature Toggle Cards",
+              "category": "toggles",
+              "maturity": "M2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/sign-in/",
+      "name": "Sign in",
+      "purpose": "Authenticate",
+      "sections": [
+        "auth",
+        "error-state"
+      ],
+      "components": [
+        {
+          "section": "auth",
+          "creatorSection": false,
+          "categories": [
+            "auth"
+          ],
+          "components": [
+            {
+              "id": "magic-link-login",
+              "name": "Magic Link Login",
+              "category": "auth",
+              "maturity": "M2"
+            },
+            {
+              "id": "multi-step-signup-flow",
+              "name": "Multi-Step Signup Flow",
+              "category": "auth",
+              "maturity": "M2"
+            }
+          ]
+        },
+        {
+          "section": "error-state",
+          "creatorSection": false,
+          "categories": [
+            "errors"
+          ],
+          "components": [
+            {
+              "id": "500-server-error-with-retry",
+              "name": "500 Server Error with Retry",
+              "category": "errors",
+              "maturity": "M2"
+            },
+            {
+              "id": "rate-limit-warning",
+              "name": "Rate Limit Warning",
+              "category": "errors",
+              "maturity": "M1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hierarchy": [
+    {
+      "slug": "/",
+      "depth": 0,
+      "name": "Marketing home"
+    },
+    {
+      "slug": "/app/",
+      "depth": 1,
+      "name": "Dashboard"
+    },
+    {
+      "slug": "/app/onboarding/",
+      "depth": 2,
+      "name": "Onboarding"
+    },
+    {
+      "slug": "/app/settings/",
+      "depth": 2,
+      "name": "Settings"
+    },
+    {
+      "slug": "/sign-in/",
+      "depth": 1,
+      "name": "Sign in"
+    }
+  ],
+  "features": [
+    {
+      "name": "Marketing pages",
+      "status": "creator",
+      "statusText": "Codely Creator builds and exports this today",
+      "note": ""
+    },
+    {
+      "name": "Dashboard, tables, stats and charts UI",
+      "status": "library",
+      "statusText": "Available as Codely library components to copy or export individually",
+      "note": ""
+    },
+    {
+      "name": "Authentication and sessions",
+      "status": "integration",
+      "statusText": "Needs an external service or backend that the user connects",
+      "note": ""
+    },
+    {
+      "name": "Application data, API and permissions",
+      "status": "agent",
+      "statusText": "Needs implementation by a developer or coding agent",
+      "note": ""
+    },
+    {
+      "name": "Loading, empty and error states",
+      "status": "library",
+      "statusText": "Available as Codely library components to copy or export individually",
+      "note": ""
+    },
+    {
+      "name": "Approval queue with bulk approve",
+      "status": "agent",
+      "statusText": "Needs implementation by a developer or coding agent",
+      "note": "Requested in the brief; not matched to an existing Codely capability."
+    }
+  ],
+  "journeys": [
+    "Visitor reads marketing page, signs up, completes onboarding, lands on dashboard",
+    "Member returns, signs in, reviews dashboard, changes a setting"
+  ],
+  "designDirection": {
+    "brand": {
+      "name": "Ledgerline",
+      "personality": [
+        "calm",
+        "precise"
+      ],
+      "colors": {
+        "accent": "#B9F36B",
+        "background": "#151719"
+      },
+      "fonts": {
+        "heading": "",
+        "body": ""
+      }
+    },
+    "creatorKit": "signal-saas",
+    "kitFit": "marketing-only",
+    "guidance": [
+      "Map brand colours to tokens (--color-background, --color-surface, --color-text, --color-accent) and check contrast before use.",
+      "Restrained motion, generous spacing, one accent colour.",
+      "Use at most two type families plus a monospace for code."
+    ]
+  },
+  "responsive": [
+    "Design mobile first at 360px; verify 390, 768, 1024 and 1440px.",
+    "No horizontal scrolling at 320px.",
+    "Touch targets at least 44 by 44px.",
+    "Navigation collapses to an accessible disclosure menu below 768px."
+  ],
+  "dataRequirements": [
+    "Account, workspace and domain records defined by the product",
+    "Usage metrics for the dashboard"
+  ],
+  "integrations": [
+    {
+      "name": "Auth provider",
+      "status": "integration",
+      "note": "Configure in the deployment environment. Never commit keys to the repository or the export."
+    },
+    {
+      "name": "Database/API",
+      "status": "integration",
+      "note": "Configure in the deployment environment. Never commit keys to the repository or the export."
+    },
+    {
+      "name": "Email",
+      "status": "integration",
+      "note": "Configure in the deployment environment. Never commit keys to the repository or the export."
+    },
+    {
+      "name": "Error monitoring",
+      "status": "integration",
+      "note": "Configure in the deployment environment. Never commit keys to the repository or the export."
+    }
+  ],
+  "accessibility": [
+    "WCAG 2.2 AA target: one h1 per page, landmarks, labelled form fields, visible focus.",
+    "Colour contrast 4.5:1 for body text, 3:1 for large text and UI.",
+    "Every animation honours prefers-reduced-motion.",
+    "Images carry meaningful alt text or are marked decorative.",
+    "Automated checks do not replace a manual keyboard and screen reader pass."
+  ],
+  "framework": {
+    "id": "static-html",
+    "name": "Static HTML/CSS/JS",
+    "codelySupport": "project",
+    "note": "Codely Creator compiles multi-page static sites today."
+  },
+  "codelyCoverage": {
+    "creatorKit": "signal-saas",
+    "kitFit": "marketing-only",
+    "creatorSections": 9,
+    "totalSections": 17,
+    "recommendedComponents": 30,
+    "summary": "Codely Creator can produce 9 of 17 planned sections with the signal-saas kit; the rest come from library components or new code."
+  },
+  "constraints": [],
+  "implementation": [
+    {
+      "id": "S1",
+      "title": "Confirm brief, objectives and content inventory",
+      "accept": [
+        "Client approved objectives and sitemap in writing.",
+        "Content and assets owner named for each page."
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Set up project and design tokens",
+      "accept": [
+        "Tokens file defines colours, type, spacing, radius, motion.",
+        "Repository has README with run instructions; no secrets committed."
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Generate base pages with Codely Creator (signal-saas) and export",
+      "accept": [
+        "Exported ZIP opens over HTTP with no console errors.",
+        "Planning text (objectives, internal notes) does not appear in page copy unless deliberately written as copy."
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Fill remaining sections from recommended library components",
+      "accept": [
+        "Every section in the sitemap is present.",
+        "Components restyled through tokens, not hard-coded colours."
+      ]
+    },
+    {
+      "id": "S5.1",
+      "title": "Implement: Application data, API and permissions",
+      "accept": [
+        "Feature works for the journeys that need it.",
+        "Loading, empty and error states are handled."
+      ]
+    },
+    {
+      "id": "S5.2",
+      "title": "Implement: Approval queue with bulk approve",
+      "accept": [
+        "Feature works for the journeys that need it.",
+        "Loading, empty and error states are handled."
+      ]
+    },
+    {
+      "id": "S6.1",
+      "title": "Connect: Authentication and sessions",
+      "accept": [
+        "Credentials live in environment configuration only.",
+        "Failure path shows a helpful error and never claims success."
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Accessibility, responsive and performance pass",
+      "accept": [
+        "Testing list in BLUEPRINT.md completed and recorded."
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Handover",
+      "accept": [
+        "README, AGENTS.md and checklist updated with what is done and what is not."
+      ]
+    }
+  ],
+  "testing": [
+    "npm-free static check: every page has lang, viewport, title and one h1.",
+    "Keyboard-only pass through every journey.",
+    "Viewport sweep 320-1440px with no horizontal overflow.",
+    "Forms: client validation messages, and no simulated success without a configured endpoint.",
+    "Reduced-motion pass with the OS setting enabled.",
+    "Lighthouse or equivalent run recorded with date and device; treat as indicative."
+  ],
+  "export": {
+    "codely": "Create the project from the signal-saas kit, customise in Creator, then Export to get a static site ZIP (pages, assets, design tokens, DESIGN.md, DEPENDENCIES.md, blueprint.json).",
+    "continuation": "Hand AGENTS.md, BLUEPRINT.md and IMPLEMENTATION_CHECKLIST.md to any coding agent. They are provider-neutral."
+  }
+}

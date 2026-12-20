@@ -1,0 +1,25 @@
+{
+  "format": "codely-blueprint",
+  "version": 1,
+  "projectSchemaVersion": 1,
+  "projectName": "Ledgerline",
+  "pages": [
+    {
+      "id": "home",
+      "slug": "/",
+      "file": "index.html"
+    },
+    {
+      "id": "method",
+      "slug": "/method/",
+      "file": "method/index.html"
+    },
+    {
+      "id": "contact",
+      "slug": "/contact/",
+      "file": "contact/index.html"
+    }
+  ],
+  "dependencies": [],
+  "hostedRequirements": []
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Approvals · Ledgerline</title>
+  <meta name="description" content="Expense approvals dashboard starter.">
+  <link rel="icon" href="data:,">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/kit.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Primary">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span>Ledgerline</a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="index.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>Approvals</a></li>
+        <li><a href="settings.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="2.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/></svg>Settings</a></li>
+        <li><a href="sign-in.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 4H5a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 5 16h3M12 13.5 15.5 10 12 6.5M15.5 10H8"/></svg>Sign-in page</a></li>
+      </ul>
+    </nav>
+    <p class="sidebar-foot">Starter kit · sample data only</p>
+  </aside>
+  <div>
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:var(--space-3)">
+        <button class="btn icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+        <h1>Approvals</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 12.5A6.5 6.5 0 0 1 7.5 4a6.5 6.5 0 1 0 8.5 8.5Z"/></svg></button>
+      </div>
+    </header>
+    <main class="content" id="main" tabindex="-1">
+      <section aria-labelledby="summary-title">
+        <h2 id="summary-title" class="visually-hidden">Summary</h2>
+        <dl class="stats">
+          <div class="card stat"><dt>Waiting for you</dt><dd data-stat="pending">—</dd><small>Pending requests</small></div>
+          <div class="card stat"><dt>Approved this month</dt><dd data-stat="approvedThisMonth">—</dd><small>Across all requesters</small></div>
+          <div class="card stat"><dt>Average time to approve</dt><dd data-stat="averageHoursToApprove">—</dd><small>Last 30 days</small></div>
+        </dl>
+      </section>
+
+      <section class="card" aria-labelledby="queue-title" data-approvals aria-busy="true">
+        <div class="card-head">
+          <h2 id="queue-title">Approval queue</h2>
+          <div class="bulkbar">
+            <label for="view" class="visually-hidden">Show</label>
+            <select id="view" data-view class="btn">
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="all">All</option>
+            </select>
+            <span data-selected-count aria-live="polite">None selected</span>
+            <button class="btn btn-primary" type="button" data-bulk-approve disabled>Approve selected</button>
+          </div>
+        </div>
+
+        <div data-state="loading" role="status" aria-label="Loading requests">
+          <div style="display:grid;gap:14px;padding:var(--space-5)">
+            <span class="skeleton" style="width:70%"></span><span class="skeleton" style="width:90%"></span><span class="skeleton" style="width:55%"></span><span class="skeleton" style="width:80%"></span>
+          </div>
+        </div>
+
+        <div class="table-wrap" data-state="ready" hidden>
+          <table>
+            <caption class="visually-hidden">Expense requests</caption>
+            <thead><tr><th scope="col"><input type="checkbox" data-select-all aria-label="Select all pending requests"></th><th scope="col">Request</th><th scope="col" class="hide-sm">Requester</th><th scope="col" class="hide-sm">Submitted</th><th scope="col" class="num">Amount</th><th scope="col">Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="state" data-state="empty" hidden>
+          <div class="state-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 10.5 3 3 7-7"/></svg></div>
+          <h3>Nothing here right now</h3>
+          <p>No requests match this view. New requests appear here as soon as someone submits them.</p>
+        </div>
+
+        <div class="state state-error" data-state="error" hidden role="alert">
+          <div class="state-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 6v5M10 14h.01"/><circle cx="10" cy="10" r="7.5"/></svg></div>
+          <h3>Requests didn’t load</h3>
+          <p data-error-hint>Check your connection and try again. Your data is unchanged.</p>
+          <button class="btn" type="button" data-retry>Try again</button>
+        </div>
+      </section>
+
+      <p class="notice">Review states: add <code>?state=empty</code>, <code>?state=error</code> or <code>?state=slow</code> to the address. Remove these demo controls when you connect a real API.</p>
+    </main>
+  </div>
+</div>
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+<script src="assets/kit.js" defer></script>
+</body>
+</html>

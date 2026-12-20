@@ -1,0 +1,153 @@
+{
+ "dir": "docs/professional-workflows/evidence/sample-packages/saas/site",
+ "checkedAt": "2026-12-20T14:41:25.737Z",
+ "host": "plain Node static server, external requests blocked",
+ "pages": 9,
+ "passed": 9,
+ "results": [
+  {
+   "page": "contact/index.html",
+   "width": 320,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Contact · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "contact/index.html",
+   "width": 390,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Contact · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "contact/index.html",
+   "width": 1440,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Contact · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "index.html",
+   "width": 320,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Home · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "index.html",
+   "width": 390,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Home · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "index.html",
+   "width": 1440,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Home · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "method/index.html",
+   "width": 320,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Method · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "method/index.html",
+   "width": 390,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Method · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "method/index.html",
+   "width": 1440,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Method · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  }
+ ]
+}

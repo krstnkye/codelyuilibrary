@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "pageId": "home",
+      "blockId": "navigation-1",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "navigation",
+      "dependencies": []
+    },
+    {
+      "pageId": "home",
+      "blockId": "hero-2",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "hero",
+      "dependencies": []
+    },
+    {
+      "pageId": "home",
+      "blockId": "feature-rail-3",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "feature-rail",
+      "dependencies": []
+    },
+    {
+      "pageId": "home",
+      "blockId": "product-showcase-4",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "product-showcase",
+      "dependencies": []
+    },
+    {
+      "pageId": "home",
+      "blockId": "pricing-5",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "pricing",
+      "dependencies": []
+    },
+    {
+      "pageId": "home",
+      "blockId": "cta-6",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "cta",
+      "dependencies": []
+    },
+    {
+      "pageId": "home",
+      "blockId": "footer-7",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "footer",
+      "dependencies": []
+    },
+    {
+      "pageId": "method",
+      "blockId": "navigation-1",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "navigation",
+      "dependencies": []
+    },
+    {
+      "pageId": "method",
+      "blockId": "hero-2",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "hero",
+      "dependencies": []
+    },
+    {
+      "pageId": "method",
+      "blockId": "timeline-3",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "timeline",
+      "dependencies": []
+    },
+    {
+      "pageId": "method",
+      "blockId": "faq-4",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "faq",
+      "dependencies": []
+    },
+    {
+      "pageId": "method",
+      "blockId": "footer-5",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "footer",
+      "dependencies": []
+    },
+    {
+      "pageId": "contact",
+      "blockId": "navigation-1",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "navigation",
+      "dependencies": []
+    },
+    {
+      "pageId": "contact",
+      "blockId": "contact-2",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "contact",
+      "dependencies": []
+    },
+    {
+      "pageId": "contact",
+      "blockId": "footer-3",
+      "resourceId": "codely-creator-section",
+      "variant": "default",
+      "kind": "footer",
+      "dependencies": []
+    }
+  ]
+}

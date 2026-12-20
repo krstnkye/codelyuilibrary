@@ -1,0 +1,23 @@
+{
+  "format": "codely-starter-kit",
+  "version": 1,
+  "id": "saas-app-shell",
+  "name": "SaaS app shell",
+  "status": "flagship-candidate",
+  "scenarios": ["saas-app", "startup-mvp"],
+  "fillsGap": "Codely Creator covers SaaS marketing pages only; this kit covers the signed-in application.",
+  "pages": [
+    { "file": "index.html", "purpose": "Dashboard with summary stats and an approval queue: loading, ready, empty and error states, bulk select" },
+    { "file": "settings.html", "purpose": "Profile and notification settings form with inline validation, saved to localStorage" },
+    { "file": "sign-in.html", "purpose": "Sign-in form with validation; states clearly that no auth provider is connected" }
+  ],
+  "tokens": "assets/tokens.css",
+  "themes": ["light", "dark"],
+  "frameworks": { "supported": ["static-html"], "portingNotes": "Each page section is self-contained markup; see AGENTS.md for React/Next.js porting guidance." },
+  "dependencies": [],
+  "externalRequests": [],
+  "sampleData": "data/approvals.json (fictional, labelled)",
+  "libraryLineage": ["usage-quota-meters", "bulk-select-table", "500-server-error-with-retry", "all-caught-up-notifications-state", "minimal-sidebar"],
+  "lineageNote": "Patterns were rebuilt on the kit's tokens after reviewing these Codely library components; the kit does not import their code.",
+  "verifiedBy": "tools/professional-workflows/portability-check.js and tests/starter-kits.test.js"
+}

@@ -1,0 +1,153 @@
+{
+ "dir": "starter-kits/saas-app-shell",
+ "checkedAt": "2026-12-20T14:40:30.618Z",
+ "host": "plain Node static server, external requests blocked",
+ "pages": 9,
+ "passed": 9,
+ "results": [
+  {
+   "page": "index.html",
+   "width": 320,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Approvals · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "index.html",
+   "width": 390,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Approvals · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "index.html",
+   "width": 1440,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Approvals · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "settings.html",
+   "width": 320,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Settings · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "settings.html",
+   "width": 390,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Settings · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "settings.html",
+   "width": 1440,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Settings · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "sign-in.html",
+   "width": 320,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Sign in · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "sign-in.html",
+   "width": 390,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Sign in · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  },
+  {
+   "page": "sign-in.html",
+   "width": 1440,
+   "status": 200,
+   "consoleErrors": [],
+   "failedRequests": [],
+   "externalRequests": [],
+   "metrics": {
+    "lang": "en",
+    "title": "Sign in · Ledgerline",
+    "h1": 1,
+    "overflow": 0,
+    "main": true
+   },
+   "ok": true
+  }
+ ]
+}

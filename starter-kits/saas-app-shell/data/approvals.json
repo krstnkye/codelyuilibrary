@@ -1,0 +1,14 @@
+{
+  "_note": "Sample data shipped with the starter kit. Replace with your API. No real people or companies.",
+  "summary": { "pending": 5, "approvedThisMonth": 18, "averageHoursToApprove": 6.5 },
+  "items": [
+    { "id": "EXP-1041", "title": "Team offsite catering", "requester": "Sample user A", "amount": 640.00, "currency": "USD", "submitted": "2026-12-18", "status": "pending" },
+    { "id": "EXP-1040", "title": "Design software seats", "requester": "Sample user B", "amount": 312.50, "currency": "USD", "submitted": "2026-12-18", "status": "pending" },
+    { "id": "EXP-1039", "title": "Conference travel", "requester": "Sample user C", "amount": 1180.00, "currency": "USD", "submitted": "2026-12-17", "status": "pending" },
+    { "id": "EXP-1038", "title": "Office supplies", "requester": "Sample user A", "amount": 86.20, "currency": "USD", "submitted": "2026-12-16", "status": "approved" },
+    { "id": "EXP-1037", "title": "Client dinner", "requester": "Sample user D", "amount": 214.00, "currency": "USD", "submitted": "2026-12-16", "status": "pending" },
+    { "id": "EXP-1036", "title": "Hosting overage", "requester": "Sample user B", "amount": 58.00, "currency": "USD", "submitted": "2026-12-15", "status": "rejected" },
+    { "id": "EXP-1035", "title": "Training course", "requester": "Sample user C", "amount": 420.00, "currency": "USD", "submitted": "2026-12-14", "status": "pending" },
+    { "id": "EXP-1034", "title": "Hardware repair", "requester": "Sample user D", "amount": 145.75, "currency": "USD", "submitted": "2026-12-13", "status": "approved" }
+  ]
+}

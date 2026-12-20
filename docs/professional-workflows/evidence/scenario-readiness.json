@@ -1,0 +1,362 @@
+{
+ "generatedAt": "2026-12-20T14:42:04.590Z",
+ "registry": "checkout of dbb15f6 (2,186 IDs)",
+ "scenarios": [
+  {
+   "id": "corporate",
+   "name": "Corporate website",
+   "matrix": {
+    "id": "corporate",
+    "name": "Corporate website",
+    "idea": "yes (blueprint)",
+    "customise": "partial (Creator partial)",
+    "usable": "needs 1 build + 1 integration",
+    "export": "static site ZIP",
+    "kit": "signal-saas",
+    "fit": "partial",
+    "features": {
+     "creator": 1,
+     "library": 2,
+     "agent": 1,
+     "integration": 1
+    }
+   },
+   "packageFiles": 36,
+   "siteFiles": 30,
+   "recommendedComponents": 31,
+   "coverage": "Codely Creator can produce 18 of 25 planned sections with the signal-saas kit; the rest come from library components or new code.",
+   "blueprintLeaksIntoSite": false,
+   "directCreatorLeak": true,
+   "portability": {
+    "passed": 9,
+    "checks": 9,
+    "failures": []
+   }
+  },
+  {
+   "id": "ecommerce",
+   "name": "E-commerce storefront",
+   "matrix": {
+    "id": "ecommerce",
+    "name": "E-commerce storefront",
+    "idea": "yes (blueprint)",
+    "customise": "components only",
+    "usable": "needs 2 build + 2 integration",
+    "export": "per-component",
+    "kit": null,
+    "fit": "none",
+    "features": {
+     "creator": 0,
+     "library": 1,
+     "agent": 2,
+     "integration": 2
+    }
+   },
+   "packageFiles": 6,
+   "siteFiles": 0,
+   "recommendedComponents": 22,
+   "coverage": "No Creator kit covers this scenario; build from library components and new code.",
+   "blueprintLeaksIntoSite": false,
+   "directCreatorLeak": null,
+   "portability": null
+  },
+  {
+   "id": "saas-app",
+   "name": "SaaS application and dashboard",
+   "matrix": {
+    "id": "saas-app",
+    "name": "SaaS application and dashboard",
+    "idea": "yes (blueprint)",
+    "customise": "partial (Creator marketing-only)",
+    "usable": "needs 1 build + 1 integration",
+    "export": "static site ZIP",
+    "kit": "signal-saas",
+    "fit": "marketing-only",
+    "features": {
+     "creator": 1,
+     "library": 2,
+     "agent": 1,
+     "integration": 1
+    }
+   },
+   "packageFiles": 36,
+   "siteFiles": 30,
+   "recommendedComponents": 30,
+   "coverage": "Codely Creator can produce 9 of 17 planned sections with the signal-saas kit; the rest come from library components or new code.",
+   "blueprintLeaksIntoSite": false,
+   "directCreatorLeak": true,
+   "portability": {
+    "passed": 9,
+    "checks": 9,
+    "failures": []
+   }
+  },
+  {
+   "id": "portfolio",
+   "name": "Professional portfolio",
+   "matrix": {
+    "id": "portfolio",
+    "name": "Professional portfolio",
+    "idea": "yes (blueprint)",
+    "customise": "yes (Creator)",
+    "usable": "needs 1 build + 1 integration",
+    "export": "static site ZIP",
+    "kit": "canvas-portfolio",
+    "fit": "strong",
+    "features": {
+     "creator": 1,
+     "library": 0,
+     "agent": 1,
+     "integration": 1
+    }
+   },
+   "packageFiles": 36,
+   "siteFiles": 30,
+   "recommendedComponents": 16,
+   "coverage": "Codely Creator can produce 12 of 12 planned sections with the canvas-portfolio kit; the rest come from library components or new code.",
+   "blueprintLeaksIntoSite": false,
+   "directCreatorLeak": true,
+   "portability": {
+    "passed": 9,
+    "checks": 9,
+    "failures": []
+   }
+  },
+  {
+   "id": "agency",
+   "name": "Creative agency website",
+   "matrix": {
+    "id": "agency",
+    "name": "Creative agency website",
+    "idea": "yes (blueprint)",
+    "customise": "partial (Creator partial)",
+    "usable": "needs 1 build + 1 integration",
+    "export": "static site ZIP",
+    "kit": "canvas-portfolio",
+    "fit": "partial",
+    "features": {
+     "creator": 1,
+     "library": 1,
+     "agent": 1,
+     "integration": 1
+    }
+   },
+   "packageFiles": 36,
+   "siteFiles": 30,
+   "recommendedComponents": 24,
+   "coverage": "Codely Creator can produce 16 of 21 planned sections with the canvas-portfolio kit; the rest come from library components or new code.",
+   "blueprintLeaksIntoSite": false,
+   "directCreatorLeak": true,
+   "portability": {
+    "passed": 9,
+    "checks": 9,
+    "failures": []
+   }
+  },
+  {
+   "id": "education",
+   "name": "Educational platform",
+   "matrix": {
+    "id": "education",
+    "name": "Educational platform",
+    "idea": "yes (blueprint)",
+    "customise": "components only",
+    "usable": "needs 1 build + 2 integration",
+    "export": "per-component",
+    "kit": null,
+    "fit": "none",
+    "features": {
+     "creator": 0,
+     "library": 1,
+     "agent": 1,
+     "integration": 2
+    }
+   },
+   "packageFiles": 6,
+   "siteFiles": 0,
+   "recommendedComponents": 27,
+   "coverage": "No Creator kit covers this scenario; build from library components and new code.",
+   "blueprintLeaksIntoSite": false,
+   "directCreatorLeak": null,
+   "portability": null
+  },
+  {
+   "id": "service-business",
+   "name": "Service-business website",
+   "matrix": {
+    "id": "service-business",
+    "name": "Service-business website",
+    "idea": "yes (blueprint)",
+    "customise": "partial (Creator partial)",
+    "usable": "needs 2 integration",
+    "export": "static site ZIP",
+    "kit": "atelier-architecture",
+    "fit": "partial",
+    "features": {
+     "creator": 1,
+     "library": 1,
+     "agent": 0,
+     "integration": 2
+    }
+   },
+   "packageFiles": 36,
+   "siteFiles": 30,
+   "recommendedComponents": 20,
+   "coverage": "Codely Creator can produce 15 of 18 planned sections with the atelier-architecture kit; the rest come from library components or new code.",
+   "blueprintLeaksIntoSite": false,
+   "directCreatorLeak": true,
+   "portability": {
+    "passed": 9,
+    "checks": 9,
+    "failures": []
+   }
+  },
+  {
+   "id": "lead-funnel",
+   "name": "Lead generation funnel",
+   "matrix": {
+    "id": "lead-funnel",
+    "name": "Lead generation funnel",
+    "idea": "yes (blueprint)",
+    "customise": "yes (Creator)",
+    "usable": "needs 1 integration",
+    "export": "static site ZIP",
+    "kit": "field-notes-lead",
+    "fit": "strong",
+    "features": {
+     "creator": 1,
+     "library": 1,
+     "agent": 0,
+     "integration": 1
+    }
+   },
+   "packageFiles": 36,
+   "siteFiles": 30,
+   "recommendedComponents": 12,
+   "coverage": "Codely Creator can produce 10 of 10 planned sections with the field-notes-lead kit; the rest come from library components or new code.",
+   "blueprintLeaksIntoSite": false,
+   "directCreatorLeak": true,
+   "portability": {
+    "passed": 9,
+    "checks": 9,
+    "failures": []
+   }
+  },
+  {
+   "id": "product-landing",
+   "name": "Product landing page",
+   "matrix": {
+    "id": "product-landing",
+    "name": "Product landing page",
+    "idea": "yes (blueprint)",
+    "customise": "yes (Creator)",
+    "usable": "needs 1 integration",
+    "export": "static site ZIP",
+    "kit": "launch-sequence",
+    "fit": "strong",
+    "features": {
+     "creator": 1,
+     "library": 1,
+     "agent": 0,
+     "integration": 1
+    }
+   },
+   "packageFiles": 36,
+   "siteFiles": 30,
+   "recommendedComponents": 16,
+   "coverage": "Codely Creator can produce 8 of 8 planned sections with the launch-sequence kit; the rest come from library components or new code.",
+   "blueprintLeaksIntoSite": false,
+   "directCreatorLeak": true,
+   "portability": {
+    "passed": 9,
+    "checks": 9,
+    "failures": []
+   }
+  },
+  {
+   "id": "startup-mvp",
+   "name": "Startup MVP",
+   "matrix": {
+    "id": "startup-mvp",
+    "name": "Startup MVP",
+    "idea": "yes (blueprint)",
+    "customise": "partial (Creator marketing-only)",
+    "usable": "needs 1 build + 1 integration",
+    "export": "static site ZIP",
+    "kit": "signal-saas",
+    "fit": "marketing-only",
+    "features": {
+     "creator": 1,
+     "library": 1,
+     "agent": 1,
+     "integration": 1
+    }
+   },
+   "packageFiles": 36,
+   "siteFiles": 30,
+   "recommendedComponents": 20,
+   "coverage": "Codely Creator can produce 7 of 11 planned sections with the signal-saas kit; the rest come from library components or new code.",
+   "blueprintLeaksIntoSite": false,
+   "directCreatorLeak": true,
+   "portability": {
+    "passed": 9,
+    "checks": 9,
+    "failures": []
+   }
+  },
+  {
+   "id": "brand-experience",
+   "name": "Interactive brand experience",
+   "matrix": {
+    "id": "brand-experience",
+    "name": "Interactive brand experience",
+    "idea": "yes (blueprint)",
+    "customise": "components only",
+    "usable": "needs 2 build",
+    "export": "per-component",
+    "kit": null,
+    "fit": "none",
+    "features": {
+     "creator": 0,
+     "library": 1,
+     "agent": 2,
+     "integration": 0
+    }
+   },
+   "packageFiles": 6,
+   "siteFiles": 0,
+   "recommendedComponents": 12,
+   "coverage": "No Creator kit covers this scenario; build from library components and new code.",
+   "blueprintLeaksIntoSite": false,
+   "directCreatorLeak": null,
+   "portability": null
+  },
+  {
+   "id": "codely-2050",
+   "name": "Immersive Codely 2050 website",
+   "matrix": {
+    "id": "codely-2050",
+    "name": "Immersive Codely 2050 website",
+    "idea": "yes (blueprint)",
+    "customise": "components only",
+    "usable": "needs 2 build",
+    "export": "per-component",
+    "kit": null,
+    "fit": "none",
+    "features": {
+     "creator": 0,
+     "library": 1,
+     "agent": 2,
+     "integration": 0
+    }
+   },
+   "packageFiles": 6,
+   "siteFiles": 0,
+   "recommendedComponents": 10,
+   "coverage": "No Creator kit covers this scenario; build from library components and new code.",
+   "blueprintLeaksIntoSite": false,
+   "directCreatorLeak": null,
+   "portability": null
+  }
+ ]
+}

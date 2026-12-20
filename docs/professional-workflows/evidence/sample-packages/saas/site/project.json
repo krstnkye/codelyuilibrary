@@ -1,0 +1,726 @@
+{
+  "schemaVersion": 1,
+  "name": "Ledgerline",
+  "description": "A precise product story with a live workflow strip, proof architecture, and calm conversion path.",
+  "type": "website",
+  "visibility": "private",
+  "pages": [
+    {
+      "id": "home",
+      "name": "Home",
+      "slug": "/",
+      "blocks": [
+        {
+          "id": "navigation-1",
+          "resourceId": "codely-creator-section",
+          "kind": "navigation",
+          "variant": "default",
+          "content": {
+            "kind": "navigation",
+            "data": {
+              "brand": "Ledgerline",
+              "links": [
+                "Product",
+                "Method",
+                "Pricing"
+              ],
+              "action": "Join the beta"
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        },
+        {
+          "id": "hero-2",
+          "resourceId": "codely-creator-section",
+          "kind": "hero",
+          "variant": "default",
+          "content": {
+            "kind": "hero",
+            "data": {
+              "eyebrow": "A quieter way to ship",
+              "title": "Ledgerline turns scattered product work into one clear signal.",
+              "body": "Approve team expenses in minutes, from any device.",
+              "primaryAction": "Join the beta",
+              "secondaryAction": "See the workflow",
+              "visual": "signal-console"
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        },
+        {
+          "id": "feature-rail-3",
+          "resourceId": "codely-creator-section",
+          "kind": "feature-rail",
+          "variant": "default",
+          "content": {
+            "kind": "feature-rail",
+            "data": {
+              "eyebrow": "Workflow",
+              "title": "From question to decision without the handoff maze",
+              "items": [
+                "Capture the signal",
+                "Shape the evidence",
+                "Share the decision"
+              ]
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        },
+        {
+          "id": "product-showcase-4",
+          "resourceId": "codely-creator-section",
+          "kind": "product-showcase",
+          "variant": "default",
+          "content": {
+            "kind": "product-showcase",
+            "data": {
+              "title": "See the work, not another dashboard",
+              "body": "A structured project view keeps the brief, evidence, decision, and next action in one sequence.",
+              "items": [
+                "Decision log",
+                "Evidence threads",
+                "Release signal"
+              ]
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        },
+        {
+          "id": "pricing-5",
+          "resourceId": "codely-creator-section",
+          "kind": "pricing",
+          "variant": "default",
+          "content": {
+            "kind": "pricing",
+            "data": {
+              "eyebrow": "Access",
+              "title": "Start with the team you have",
+              "items": [
+                "Pilot — for one product team",
+                "Studio — for several active products"
+              ],
+              "note": "Pricing is configured by the project owner."
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        },
+        {
+          "id": "cta-6",
+          "resourceId": "codely-creator-section",
+          "kind": "cta",
+          "variant": "default",
+          "content": {
+            "kind": "cta",
+            "data": {
+              "title": "Make the next decision obvious.",
+              "body": "Begin with a focused pilot and keep your current tools connected.",
+              "primaryAction": "Request access"
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        },
+        {
+          "id": "footer-7",
+          "resourceId": "codely-creator-section",
+          "kind": "footer",
+          "variant": "default",
+          "content": {
+            "kind": "footer",
+            "data": {
+              "brand": "Ledgerline",
+              "note": "Clear product work, built deliberately."
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        }
+      ],
+      "layout": {},
+      "settings": {}
+    },
+    {
+      "id": "method",
+      "name": "Method",
+      "slug": "/method/",
+      "blocks": [
+        {
+          "id": "navigation-1",
+          "resourceId": "codely-creator-section",
+          "kind": "navigation",
+          "variant": "default",
+          "content": {
+            "kind": "navigation",
+            "data": {
+              "brand": "Ledgerline",
+              "links": [
+                "Home",
+                "Pricing"
+              ],
+              "action": "Join the beta"
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        },
+        {
+          "id": "hero-2",
+          "resourceId": "codely-creator-section",
+          "kind": "hero",
+          "variant": "default",
+          "content": {
+            "kind": "hero",
+            "data": {
+              "eyebrow": "The method",
+              "title": "Evidence before momentum.",
+              "body": "A four-part operating rhythm for decisions that survive contact with reality."
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        },
+        {
+          "id": "timeline-3",
+          "resourceId": "codely-creator-section",
+          "kind": "timeline",
+          "variant": "default",
+          "content": {
+            "kind": "timeline",
+            "data": {
+              "title": "A repeatable decision cycle",
+              "items": [
+                "Frame",
+                "Gather",
+                "Decide",
+                "Review"
+              ]
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        },
+        {
+          "id": "faq-4",
+          "resourceId": "codely-creator-section",
+          "kind": "faq",
+          "variant": "default",
+          "content": {
+            "kind": "faq",
+            "data": {
+              "title": "Before you begin",
+              "items": [
+                "What replaces our current tools?",
+                "How does a pilot work?",
+                "Can we export our record?"
+              ]
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        },
+        {
+          "id": "footer-5",
+          "resourceId": "codely-creator-section",
+          "kind": "footer",
+          "variant": "default",
+          "content": {
+            "kind": "footer",
+            "data": {
+              "brand": "Ledgerline"
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        }
+      ],
+      "layout": {},
+      "settings": {}
+    },
+    {
+      "id": "contact",
+      "name": "Contact",
+      "slug": "/contact/",
+      "blocks": [
+        {
+          "id": "navigation-1",
+          "resourceId": "codely-creator-section",
+          "kind": "navigation",
+          "variant": "default",
+          "content": {
+            "kind": "navigation",
+            "data": {
+              "brand": "Ledgerline",
+              "links": [
+                "Home",
+                "Method"
+              ],
+              "action": "Contact"
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        },
+        {
+          "id": "contact-2",
+          "resourceId": "codely-creator-section",
+          "kind": "contact",
+          "variant": "default",
+          "content": {
+            "kind": "contact",
+            "data": {
+              "eyebrow": "Private beta",
+              "title": "Tell us where decisions get stuck.",
+              "body": "This form requires a connected form provider before it can submit.",
+              "fields": [
+                "Name",
+                "Work email",
+                "What should move faster?"
+              ],
+              "submissionMode": "integration-required"
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        },
+        {
+          "id": "footer-3",
+          "resourceId": "codely-creator-section",
+          "kind": "footer",
+          "variant": "default",
+          "content": {
+            "kind": "footer",
+            "data": {
+              "brand": "Ledgerline"
+            }
+          },
+          "design": {
+            "customization": {}
+          },
+          "layout": {
+            "config": {}
+          },
+          "customization": {},
+          "responsive": {
+            "config": {
+              "hideOn": []
+            }
+          },
+          "motion": {
+            "config": {
+              "preset": "none",
+              "duration": 300,
+              "delay": 0,
+              "easing": "ease-out"
+            }
+          },
+          "editable": [
+            "content.data",
+            "design.customization",
+            "responsive.config",
+            "motion.config"
+          ],
+          "dependencies": []
+        }
+      ],
+      "layout": {},
+      "settings": {}
+    }
+  ],
+  "designSystem": {
+    "name": "Modern SaaS",
+    "colors": {
+      "background": "#0D1011",
+      "surface": "#171C1E",
+      "text": "#F5F5F0",
+      "muted": "#9AA4A7",
+      "primary": "#B9F36B",
+      "secondary": "#77BDFB"
+    },
+    "fonts": {
+      "heading": "Space Grotesk",
+      "body": "Inter",
+      "code": "JetBrains Mono"
+    },
+    "radius": 14,
+    "spacing": "comfortable",
+    "shadow": "soft",
+    "mode": "dark"
+  },
+  "assets": [],
+  "dependencies": [],
+  "forms": [],
+  "funnel": null,
+  "settings": {
+    "creator": {
+      "kitId": "signal-saas",
+      "kitName": "Signal / SaaS",
+      "artDirection": "Technical field guide",
+      "objective": "Approve team expenses in minutes, from any device.",
+      "businessName": "Ledgerline",
+      "mode": "beginner"
+    },
+    "forms": {
+      "status": "not-connected"
+    },
+    "export": {
+      "contract": "codely-blueprint-v1",
+      "source": "standalone-html",
+      "blueprint": "available"
+    }
+  }
+}

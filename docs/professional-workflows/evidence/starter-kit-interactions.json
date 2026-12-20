@@ -1,0 +1,60 @@
+{
+ "kit": "saas-app-shell",
+ "checkedAt": "2026-12-20T14:40:48.052Z",
+ "passed": 13,
+ "total": 13,
+ "results": [
+  {
+   "name": "dashboard loads rows from JSON",
+   "ok": true
+  },
+  {
+   "name": "only one state visible",
+   "ok": true
+  },
+  {
+   "name": "bulk approve is disabled until selection",
+   "ok": true
+  },
+  {
+   "name": "bulk approve updates view and says it is local only",
+   "ok": true
+  },
+  {
+   "name": "approved filter shows approved rows",
+   "ok": true
+  },
+  {
+   "name": "theme toggle persists",
+   "ok": true
+  },
+  {
+   "name": "error state with retry",
+   "ok": true
+  },
+  {
+   "name": "empty state",
+   "ok": true
+  },
+  {
+   "name": "loading state is announced busy",
+   "ok": true
+  },
+  {
+   "name": "sign-in validates and never fakes success",
+   "ok": true
+  },
+  {
+   "name": "settings save locally and restore",
+   "ok": true
+  },
+  {
+   "name": "mobile menu opens, focuses first link, closes on Escape",
+   "ok": true
+  },
+  {
+   "name": "no console errors",
+   "ok": true
+  }
+ ]
+}

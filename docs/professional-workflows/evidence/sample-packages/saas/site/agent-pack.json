@@ -1,0 +1,162 @@
+{
+  "format": "codely-agent-pack",
+  "version": 1,
+  "projectSchemaVersion": 1,
+  "projectName": "Ledgerline",
+  "framework": "html",
+  "fullStack": false,
+  "sourceIncluded": true,
+  "projectBrainIncluded": false,
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 3193,
+      "sha256": "46b8c1212a33bbf0535d5fdd1533fae8f94938c867c1bc52778055cc20f3f861"
+    },
+    {
+      "path": "method/index.html",
+      "bytes": 1837,
+      "sha256": "412e533ad8f2de5e28e1043846a6a1c7decc374555008f64cb22e95602867e5e"
+    },
+    {
+      "path": "contact/index.html",
+      "bytes": 1588,
+      "sha256": "8805fe6183764511582afd53bf163bbe9a9df13e5f961667deeee612249a2480"
+    },
+    {
+      "path": "assets/style.css",
+      "bytes": 13799,
+      "sha256": "c87351f0a8b266b9405aa6cfdb8edcfa0c1091db97e54241d01305eac7459fb5"
+    },
+    {
+      "path": "assets/script.js",
+      "bytes": 2328,
+      "sha256": "386cb3e841d947b664fab716c5ed69880013e9e8bdc9a4bb83c7256825f7240c"
+    },
+    {
+      "path": "project.json",
+      "bytes": 18553,
+      "sha256": "614ab25d2ade50ef2d81e665d9f4c84d901ef2657a418758d0413a45ae049fce"
+    },
+    {
+      "path": "design-tokens.json",
+      "bytes": 805,
+      "sha256": "eb00781f8e18f5fde4ab6c3094991bd1e8e809e94932f41bcde9b685f1af0bcc"
+    },
+    {
+      "path": "design-tokens.css",
+      "bytes": 713,
+      "sha256": "232919df7c772f5ba53b4e65d8f730894f55ec432a0b17a6b04f2f56499de116"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 422,
+      "sha256": "0c166ea27dc35260fbd27c55c0a4447fd7db362cc856cdc874abccb370898af8"
+    },
+    {
+      "path": "DEPENDENCIES.md",
+      "bytes": 190,
+      "sha256": "7cbf6ba0a7e6090b2551418c060e1c7f3d7ba11d305a2abea3fbfd005379d93c"
+    },
+    {
+      "path": "blueprint.json",
+      "bytes": 450,
+      "sha256": "bb019565d26e2d8036ec5dd2bd3c7dc43fc41217a29ca1580f8722d0760b1cca"
+    },
+    {
+      "path": "README.md",
+      "bytes": 523,
+      "sha256": "3be3492e5af28f7b829e4e871496dae1438693527ad414659724237804e8dd14"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 391,
+      "sha256": "c198c802e5423f04d810c9974df912a4ace80891ce8afd70e6a38b7966bacd75"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 397,
+      "sha256": "0a98533e685611c41dac7f05115c90e57e0ed7927c0bc8ebdebaa9b1e4e46796"
+    },
+    {
+      "path": "PRD.md",
+      "bytes": 267,
+      "sha256": "9a70948b9d1dea17d72ff44509171b8a40f0b261de9179d553ebaab17eb44a88"
+    },
+    {
+      "path": "BUILD_PROMPT.md",
+      "bytes": 1803,
+      "sha256": "4faf4466dedb4643d225fd90d217c7e42b2666d3c64367913836b7d005538637"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "bytes": 448,
+      "sha256": "0f4562557fbe47b840310ccf54e42923944e7e5e7064596db5a031222b233ddc"
+    },
+    {
+      "path": "DATABASE.md",
+      "bytes": 197,
+      "sha256": "983761bed3b6388ea4fa7a577fb09def33e9f2d7b4f1d0aba172de71591b2491"
+    },
+    {
+      "path": "API.md",
+      "bytes": 105,
+      "sha256": "bd462de86fee220f20b39b729275fc3a53f5ba309aa013eb5212afbd73f42773"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 293,
+      "sha256": "84c6919b7866614f9c8e4c52bbf42245c05b3a90ba082595c5da6bd909024aeb"
+    },
+    {
+      "path": "MOTION.md",
+      "bytes": 127,
+      "sha256": "8a4571da1cfdbe3636076b1a713fcfea2e853c705a99868b8a06493d19b6e19c"
+    },
+    {
+      "path": "TASKS.md",
+      "bytes": 273,
+      "sha256": "eb1415bb526b9610c258d7fff917d8c31dd351662eafc98e44df526239db1db0"
+    },
+    {
+      "path": "PROGRESS.md",
+      "bytes": 197,
+      "sha256": "b4bfea8f56c5b1e707228692a70d57c9182e4ff92a8e6c5843ae7a16b00850d0"
+    },
+    {
+      "path": "COMPONENTS.md",
+      "bytes": 1030,
+      "sha256": "1339452bcc4b20a45c8a46de39edba2f051e3ea5624464acdbada922cb6cc4cf"
+    },
+    {
+      "path": "ACCESSIBILITY.md",
+      "bytes": 126,
+      "sha256": "e01012620221fb5fb4268262689b4249f1e94826421c35c54f978d1ffd97c7ed"
+    },
+    {
+      "path": "IMPLEMENTATION.md",
+      "bytes": 377,
+      "sha256": "87e2cfec5ddcb7921eff6ad3d23c54cd336e975dc50ca775e657a987ce22b5e8"
+    },
+    {
+      "path": "component-manifest.json",
+      "bytes": 2936,
+      "sha256": "964ecdc2dbd1b4e9a664683461ea410a7e18eee9e61b1f2ba899ff98812b0734"
+    },
+    {
+      "path": "project-config.json",
+      "bytes": 18553,
+      "sha256": "614ab25d2ade50ef2d81e665d9f4c84d901ef2657a418758d0413a45ae049fce"
+    },
+    {
+      "path": "asset-manifest.json",
+      "bytes": 35,
+      "sha256": "a8174f5941573d1acd5d5df5dee4bca235701e21c29685694d143512d3247acf"
+    }
+  ],
+  "limitations": [
+    "No database or hosted backend is included.",
+    "External platform compatibility is not claimed.",
+    "Hosted integrations require separate authorized infrastructure."
+  ]
+}
