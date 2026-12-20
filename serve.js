@@ -13,20 +13,24 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.resolve(process.argv[2] || __dirname);
 loadEnv(path.join(__dirname, '.env'));
 const port = +(process.argv[3] || process.env.PORT || 8080);
+const Beta = require('./server/beta.js');
+const beta = Beta.configure(process.env, { appRoot: __dirname });
 const host = process.env.HOST || '127.0.0.1';
+const env = beta ? beta.env : process.env;
+const betaInventory = beta ? Beta.seed(beta) : null;
 
 const { createProvider } = require('./server/ai-provider.js');
-const provider = createProvider({ env: process.env });
+const provider = createProvider({ env: env });
 const AIContract = require('./core/ai-contract.js');
 const { createAuth } = require('./server/auth.js');
-const dataDir = path.resolve(process.env.CODELY_DATA_DIR || path.join(__dirname, '.data'));
-const auth = createAuth({ dataDir: dataDir, env: process.env, json: json });
+const dataDir = path.resolve(env.CODELY_DATA_DIR || path.join(__dirname, '.data'));
+const auth = createAuth({ dataDir: dataDir, env: env, json: json });
 const { createProjects } = require('./server/projects.js');
 const projects = createProjects({ dataDir: dataDir, auth: auth, json: json });
 const { createClientWorkspaces } = require('./server/client-workspaces.js');
 const clientWorkspaces = createClientWorkspaces({ dataDir: dataDir, auth: auth, json: json, send: send, projectStore: projects.store });
 const BODY_LIMIT = 200 * 1024;
-const RATE = { windowMs: 60000, max: +(process.env.CODELY_AI_RATE_LIMIT || 20) };
+const RATE = { windowMs: 60000, max: +(env.CODELY_AI_RATE_LIMIT || 20) };
 const hits = new Map();
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.md': 'text/markdown; charset=utf-8' };
@@ -165,21 +169,23 @@ function serveStatic(req, res, base) {
   if (f !== base && !f.startsWith(base + path.sep)) return send(res, 403, 'Forbidden');
   if (BLOCKED.test(p)) return send(res, 404, 'Not found');
   const signedIn = !!auth.member(req);
-  if (!signedIn && !PUBLIC.test(p)) {
+  if (!signedIn && !PUBLIC.test(p) && !(beta && Beta.PUBLIC.test(p))) {
     if (p === '/index.html') return fs.readFile(SIGN_IN_PAGE, function (err, data) {
       if (err) return send(res, 500, 'Sign-in page missing', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
-      send(res, 200, data, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', Vary: 'Cookie' });
+      send(res, 200, beta ? Beta.injectHtml(data) : data, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', Vary: 'Cookie' });
     });
     return send(res, 401, 'Sign in required', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', Vary: 'Cookie' });
   }
   fs.readFile(f, function (err, data) {
     if (err) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
     const ext = path.extname(f).toLowerCase();
+    if (beta && ext === '.html') data = Beta.injectHtml(data);
     send(res, 200, data, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': signedIn ? (ext === '.html' ? 'private, no-store' : 'private, no-cache') : 'no-cache', Vary: 'Cookie' });
   });
 }
 
 function handle(req, res, base) {
+  if (beta && Beta.guard(beta, req, res, { json: json, send: send, secure: auth.isSecure })) return;
   const url = req.url.split('?')[0];
   if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { auth.handle(req, res, url); return; }
   if (url.indexOf('/client-preview/') === 0 || url.indexOf('/api/client-preview/') === 0) { clientWorkspaces.handlePublic(req, res, url).then(function (handled) { if (handled === false && !res.headersSent) json(res, 404, { error: 'Preview not found.' }); }).catch(function (error) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(error); }); return; }
@@ -216,8 +222,9 @@ if (require.main === module) {
     const s = provider.status();
     const shown = host === '0.0.0.0' || host === '127.0.0.1' || host === '::1' ? 'localhost' : host;
     console.log('Codely is running at http://' + shown + ':' + port);
+    if (beta) console.log('Controlled beta: ' + betaInventory.configuredTesters + ' invitations, ' + betaInventory.administrators + ' administrator(s), open ' + beta.publicConfig.start + ' to ' + beta.publicConfig.gateEnd + (beta.feedbackUrl ? '' : '. WARNING: feedback URL is not configured'));
     if (port !== 8080) console.log('Note: Codely normally runs on port 8080. This run uses port ' + port + ' because it was asked for.');
     console.log(s.configured ? 'AI Studio: connected to ' + s.provider + ' (' + s.model + ')' : 'AI Studio: demo mode (' + s.reason + ')');
   });
 }
-module.exports = { server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, projects: projects, clientWorkspaces: clientWorkspaces, handle: handle };
+module.exports = { beta: beta, server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, projects: projects, clientWorkspaces: clientWorkspaces, handle: handle };

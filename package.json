@@ -8,6 +8,10 @@
   "scripts": {
     "start": "node serve.js . 8080",
     "serve": "node serve.js . 8080",
+    "start:beta": "node serve.js",
+    "beta:init": "node tools/beta-init.js",
+    "beta:invite": "node tools/beta-invite.js",
+    "beta:preflight": "node tools/beta-preflight.js",
     "sync": "node tools/dev-workflow.js sync",
     "dev:sync": "node tools/dev-workflow.js dev",
     "verify": "node tools/dev-workflow.js verify",

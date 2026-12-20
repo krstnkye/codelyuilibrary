@@ -1,0 +1,29 @@
+/* Codely controlled beta: notice dialog, beta pill, sign-in guidance and status pages. */
+.cb-pill{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:999px;background:#151719;color:#F5F5F0;border:1px solid rgba(185,243,107,.45);box-shadow:0 6px 24px rgba(0,0,0,.35);font:500 13px/1.2 Inter,system-ui,sans-serif}
+.cb-pill b{font:600 12px/1 "Space Grotesk",Inter,sans-serif;letter-spacing:.02em;color:#B9F36B}
+.cb-pill button,.cb-pill a{appearance:none;border:0;cursor:pointer;border-radius:999px;padding:7px 11px;font:600 12.5px/1 Inter,system-ui,sans-serif;text-decoration:none;background:rgba(245,245,240,.08);color:#F5F5F0}
+.cb-pill a.cb-go{background:#B9F36B;color:#151719}
+.cb-pill button:hover,.cb-pill a:hover{filter:brightness(1.12)}
+.cb-pill :focus-visible,.cb-dialog :focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
+.cb-dialog{max-width:520px;width:calc(100% - 32px);padding:0;border:1px solid rgba(185,243,107,.35);border-radius:18px;background:#151719;color:#F5F5F0;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.cb-dialog::backdrop{background:rgba(10,11,12,.72)}
+.cb-dialog-in{padding:24px 24px 20px;font:400 14.5px/1.55 Inter,system-ui,sans-serif;max-height:calc(100vh - 64px);overflow:auto}
+.cb-tag{display:inline-flex;padding:4px 10px;border-radius:999px;background:rgba(185,243,107,.12);color:#B9F36B;font:600 12px/1 "Space Grotesk",Inter,sans-serif}
+.cb-dialog h2{margin:12px 0 6px;font:700 22px/1.2 "Space Grotesk",Inter,sans-serif;color:#F5F5F0}
+.cb-dialog p{margin:0 0 12px;color:#C9CAC4}
+.cb-dialog ul{margin:0 0 16px;padding-left:20px;color:#E4E5DF}
+.cb-dialog li{margin:4px 0}
+.cb-dialog .cb-dates{padding:10px 12px;border-radius:10px;background:rgba(167,139,250,.1);color:#E4E5DF;font-size:13.5px;margin-bottom:16px}
+.cb-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.cb-actions button,.cb-actions a{appearance:none;cursor:pointer;border-radius:10px;padding:10px 16px;font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none;border:1px solid rgba(245,245,240,.18);background:transparent;color:#F5F5F0}
+.cb-actions .cb-primary{background:#B9F36B;border-color:#B9F36B;color:#151719}
+.cb-missing{color:#FCD34D!important;font-size:13px}
+body.cb-beta a[href="#signup"]{display:none!important}
+.cb-signin-hint{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:rgba(185,243,107,.1);color:inherit;font-size:13.5px;line-height:1.5}
+body.cb-ended{margin:0;min-height:100vh;display:grid;place-items:center;background:#151719;color:#F5F5F0;font:400 16px/1.6 Inter,system-ui,sans-serif;padding:24px}
+.cb-ended-card{max-width:520px;text-align:center}
+.cb-ended-card h1{font:700 28px/1.2 "Space Grotesk",Inter,sans-serif;margin:16px 0 8px}
+.cb-ended-card p{color:#C9CAC4}
+.cb-ended-card a{color:#B9F36B}
+@media (max-width:520px){.cb-pill{left:8px;bottom:8px;padding:5px}.cb-pill button,.cb-pill a{padding:7px 9px;font-size:12px}.cb-pill b{display:none}.cb-dialog-in{padding:20px 18px 16px}}
+@media print{.cb-pill{display:none}}

@@ -80,6 +80,13 @@ The app is members-only. Member requests, password hashes, paid-access end dates
 | `npm run lint` | Checks that every JS file parses, recipe names are unique, recipe JS runs, and no file contains an API key. |
 | `npm run check` | Factory, runtime, ecosystem and dev-server checks. |
 | `npm run e2e` | Browser test of the main flows. First run `npx playwright install chromium`, or set `CHROME_PATH` to your Chrome. |
+| `npm run beta:init -- <private-folder>` | Creates an empty purpose-marked beta data directory outside the repository. |
+| `npm run beta:invite -- <count> <private-folder>` | Generates private beta invitation codes and server-side hashes outside the repository. |
+| `npm run beta:preflight -- http://localhost:8080` | Audits a deliberately activated beta instance without changing its data. |
+
+### Controlled beta mode
+
+Beta infrastructure is present but inactive unless `CODELY_BETA=1` and the complete fail-closed configuration in `docs/beta/BETA_OPERATIONS.md` is supplied. It uses a separate synthetic `codely-beta*` data directory, invitation-only temporary credentials, server-enforced access dates and demo AI. It never uses founder data, opens public registration, activates payments or deploys the application by itself.
 
 ## Architecture
 Add a call like this to the appropriate recipe file. The recipe files are the editable source of truth; do not add them to `index.html`.

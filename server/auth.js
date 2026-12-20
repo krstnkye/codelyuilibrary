@@ -156,7 +156,7 @@ function publicUser(u) {
   return { id: u.id, email: u.email, name: u.name || '', avatar: u.avatar || '', role: u.role, status: statusOf(u), createdAt: u.createdAt, lastLoginAt: u.lastLoginAt || null, accessExpiresAt: u.accessExpiresAt || null, renewalRequired: accessExpired(u, Date.now()), disabled: !!u.disabled, mustChangePassword: !!u.mustChangePassword };
 }
 function adminView(u) {
-  const v = Object.assign(publicUser(u), { paymentConfirmed: !!u.paymentConfirmed, approvedAt: u.approvedAt || null, approvedBy: u.approvedBy || null, tempExpiresAt: u.mustChangePassword ? u.tempExpiresAt || null : null });
+  const v = Object.assign(publicUser(u), { paymentConfirmed: !!u.paymentConfirmed, approvedAt: u.approvedAt || null, approvedBy: u.approvedBy || null, tempExpiresAt: u.mustChangePassword ? u.tempExpiresAt || null : null, betaInvite: !!u.betaInvite, betaInviteId: u.betaInvite ? u.betaInviteId || null : null });
   delete v.avatar;
   return v;
 }
