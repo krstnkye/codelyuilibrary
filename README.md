@@ -76,6 +76,13 @@ The app is members-only. Member requests, password hashes, paid-access end dates
 | Command | What it does |
 |---|---|
 | `npm start` | Runs the app and the AI endpoint on port 8080. |
+| `npm run sync` | Safely fetches the official remote, fast-forwards clean local `main`, and detects stale contribution workspaces without resolving conflicts automatically. |
+| `npm run doctor` | Checks Git state, Node, locked dependencies, workspace freshness and localhost status. |
+| `npm run verify` | Runs lint, automated tests, repository checks and the optional build hook. |
+| `npm run verify:e2e` | Runs complete verification plus the maintained browser suite. |
+| `npm run dev:sync` | Synchronizes and validates the workspace, then starts the standard server only if port 8080 is free. |
+| `npm run health` | Checks that Codely is responding on `http://localhost:8080` without starting or stopping a process. |
+| `npm run handoff` | Prints a sanitized Git and evidence skeleton for the next agent. |
 | `npm test` | Unit and server tests (Node's built-in test runner). No browser needed. |
 | `npm run lint` | Checks that every JS file parses, recipe names are unique, recipe JS runs, and no file contains an API key. |
 | `npm run check` | Factory, runtime, ecosystem and dev-server checks. |

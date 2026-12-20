@@ -2,6 +2,10 @@
 
 Read `README.md` first for the architecture. These are the rules that keep Codely working.
 
+## Mandatory development protocol
+
+Read and follow [`docs/AGENT_PROTOCOL.md`](docs/AGENT_PROTOCOL.md) before every task. It is the canonical repository-wide synchronization, ownership, validation, publication, localhost-verification and handover policy. This file adds Codely-specific implementation rules; it does not replace or weaken the canonical protocol.
+
 ## Multi-agent coordination
 
 Before starting a batch, fetch Git and read `CODELY_FEATURE_MATRIX.md`, `CODELY_PROGRESS.md`, `CODELY_TASK_OWNERSHIP.md`, `CODELY_INTEGRATION_CONTRACTS.md`, and `CODELY_HANDOFF.md`. Claim the batch and any shared files in `CODELY_TASK_OWNERSHIP.md` before editing them. Work on a separate branch or worktree, record validated commits in `CODELY_PROGRESS.md`, and never merge another agent's branch or resolve its conflicts without an authorized integration step.
@@ -11,7 +15,7 @@ Read `CODELY_MASTER_PLAN.md` for the approved product scope and `CODELY_NEXT_STE
 ## Ground rules
 
 - Run the app with `npm start`: it always serves http://localhost:8080. Do not move Codely to another port (sign-in cookies and bookmarks belong to localhost:8080). If 8080 is busy, stop the other program. `.claude/launch.json` pins 8080 for the Claude desktop preview.
-- Commit and push finished work to `main` as you go, not only at the end. The owner continues on other accounts and devices when usage limits are reached, and GitHub is the only shared copy.
+- Commit and publish finished work as coherent checkpoints, not only at the end. Use a named contribution branch and the protected-main integration workflow in `docs/AGENT_PROTOCOL.md`; never bypass branch protection or claim `main` integration until the remote commit proves it. The owner continues on other accounts and devices when usage limits are reached, and GitHub is the only shared source copy.
 - Stay vanilla: plain HTML, CSS and ES5-style JavaScript (`var`, `function`), no framework, no bundler, no TypeScript in the app. Node code in `serve.js`, `server/` and `tests/` may use modern syntax.
 - Do not rename or remove existing routes, recipe names, localStorage keys or `window.*` APIs. Other code and users' saved data depend on them:
   - localStorage: `codely-ws-v1` (workspace), `codely-fav` (favorites, shared with app.js), `codely-theme`, `codely-motion`, `codely-sound`, `codely-xray`, `codely-intro-seen`, `codely-pg-draft`, `codely-sb-collapsed`
