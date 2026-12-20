@@ -7,6 +7,7 @@ Updated: 2026-12-12
 ## Active agents
 
 - **Development protocol and tooling** — `codex/codely-development-protocol`, based on `5761fca`. Scope: agent instructions, developer commands in `package.json`, isolated tooling, CI and coordination docs. No runtime source or dependency versions changed. Review via pull request.
+- **Beta infrastructure recovery** — `codex/beta-infrastructure-recovery`, based on `f31e527`. Scope: semantically recover the private-beta server/UI/tooling/tests from `8c333b1`, `adbbfdc` and `75b6eff`; preserve current authentication; keep beta inactive and omit deployment activation. No founder data or production configuration is in scope.
 
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|
@@ -36,6 +37,7 @@ Updated: 2026-12-12
 
 ## Current locks
 
+- Codex 01 owns the beta-recovery batch in `server/beta.js`, `serve.js`, `beta/`, `tools/beta-*.js`, `tests/beta.test.js`, `docs/beta/`, `.env.example`, `.gitignore`, `package.json`, `README.md` and matching coordination records. Existing authentication internals remain unchanged unless a verified compatibility defect requires a separately documented edit.
 - Final browser acceptance integration consumed the exact `origin/codex/agent02-final-browser-acceptance` range and released the 12 application/test file locks after 123/123, 29/29, 19/19 and maintained-browser validation. Master coordination/package records remain temporarily held through publication verification.
 - The authorized `codex/codely-master-recovery` integration owns coordination records and packaging until founder review finishes. `main` remains unchanged.
 - Agent 01's stabilization files and Agent 02's focused frontend files are merged; their former branch locks are released. Future edits require a new recorded batch.
