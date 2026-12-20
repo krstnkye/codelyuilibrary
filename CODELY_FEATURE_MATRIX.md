@@ -6,7 +6,7 @@ Updated: 2026-12-20
 
 | Capability | Status | Current evidence | Owner / next dependency |
 |---|---|---|---|
-| Controlled invitation-only beta | Validated contribution; inactive | `server/beta.js`, beta notice, private invite/init/preflight tools and 7 focused tests provide closed registration, expiring invitations/access, preserved claimed identities, role-protected tester management and fail-closed data/provider isolation. Normal beta-disabled localhost and the maintained browser suite pass. | Owner approval is required before activation; protected-main review and independent activated-environment/TLS acceptance remain |
+| Controlled invitation-only beta | Integrated; inactive | `server/beta.js`, beta notice, private invite/init/preflight tools and 7 focused tests provide closed registration, expiring invitations/access, preserved claimed identities, role-protected tester management and fail-closed data/provider isolation. Normal beta-disabled localhost and the maintained browser suite pass. | Owner approval is required before activation; independent activated-environment/TLS acceptance remains |
 | Member authentication and profiles | Validated | `server/auth.js`; protected app; immutable email; one-time name; avatar replacement; authorization tests pass | Agent 01 owns security contract; Agent 02 owns account UX |
 | Paid access administration | Validated | Admin creation, 1–12 month access, renewal, expiry enforcement, disable/reset, search, 20-row paging and responsive controls pass browser tests | Shared workflow; backend changes Agent 01, UI changes Agent 02 |
 | Codely UI catalog | Validated | 809 recipe records pass lint; library, detail, discovery, collections and copy flows pass browser checks | Agent 02 |

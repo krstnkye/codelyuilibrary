@@ -7,7 +7,7 @@ Updated: 2026-12-20
 ## Active agents
 
 - **Development protocol and tooling** — `codex/codely-development-protocol`, based on `5761fca`. Scope: agent instructions, developer commands in `package.json`, isolated tooling, CI and coordination docs. No runtime source or dependency versions changed. Review via pull request.
-- **Beta infrastructure recovery** — `codex/beta-infrastructure-recovery` / `fffb21b`, based on `f31e527`. Implementation and branch validation are complete. Scope was semantically recovered from `8c333b1`, `adbbfdc` and `75b6eff`; beta remains inactive, current authentication is preserved, and deployment/founder data remain out of scope. Shared runtime files are released pending protected-main review.
+- **Beta infrastructure recovery** — `codex/beta-infrastructure-recovery` / `fffb21b`, based on `f31e527`, integrated into `main` at `8707055`. Implementation, validation and synchronization are complete. Beta remains inactive, current authentication is preserved, and deployment/founder data remain out of scope. Shared runtime files are released.
 
 | Agent | Branch / worktree | Current batch | State |
 |---|---|---|---|

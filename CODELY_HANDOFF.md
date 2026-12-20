@@ -4,7 +4,7 @@ Updated: 2026-12-20
 
 ## Controlled private-beta recovery
 
-The recoverable implementation is on `codex/beta-infrastructure-recovery` at `fffb21b`, based on `origin/main` / `f31e527`. It semantically adapts the old `8c333b1`, `adbbfdc` and `75b6eff` beta work instead of merging the divergent branch.
+The implementation checkpoint is `codex/beta-infrastructure-recovery` / `fffb21b`, based on `f31e527`, and its validated handoff was integrated into `main` at `8707055`. It semantically adapts the old `8c333b1`, `adbbfdc` and `75b6eff` beta work instead of merging the divergent branch.
 
 - Beta mode is off unless `CODELY_BETA=1` and every fail-closed setting is valid.
 - The data directory must be a separately initialized, purpose-marked `codely-beta*` folder outside the repository. Founder, generic development and recovery stores are refused.

@@ -22,7 +22,7 @@ Updated: 2026-12-20
 
 ## Controlled beta continuation
 
-The recovered controlled-beta contribution is validated on `codex/beta-infrastructure-recovery` at `fffb21b` and remains inactive. Next: complete protected-main review, then obtain explicit owner approval before preparing any activated isolated beta environment. Public hosting, live providers, payments, founder-data reuse and automatic deployment are not authorized.
+The recovered controlled-beta contribution is integrated into `main` at `8707055` and remains inactive. Next: obtain explicit owner approval before preparing any activated isolated beta environment. Public hosting, live providers, payments, founder-data reuse and automatic deployment are not authorized.
 
 After master consolidation, Agent 01's next backend assignment is durable AI usage accounting only after the owner approves storage, reset and subscription policy. Until then, validate consolidation defects only; do not start AI-4, AI-5 or another milestone.
 
