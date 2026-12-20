@@ -16,6 +16,7 @@ Updated: 2026-12-12
 | Authorized master recovery | `codex/codely-master-recovery` from `57a9887` | Reconcile accessible Agent 01, Agent 02 and selective Agent 03 work | Integration and combined validation complete locally; founder testing/package delivery remain; `main` is unchanged |
 | Agent 01 — Final master QA incorporation | `codex/codely-master-recovery` after `f0bbba0` | Incorporate recovered Agent 03 QA sources and historical reports, run combined validation, refresh founder package | Completed and validated; documentation/packaging lock released after final checkpoint; no production/UI files changed |
 | Agent 01 — Final browser acceptance integration | `codex/codely-master-recovery` after `fbc6032` | Integrated Agent 02 commits `f7e7cf0..dc84b86`; validated both browser suites and unified contracts | Implementation and validation complete; master coordination/package records remain claimed only until publication is verified |
+| Codex 01 — Agent synchronization protocol | `codex/mandatory-agent-sync-protocol` from `origin/main` / `5761fca` | Canonical agent policy, cross-platform synchronization tooling, CI validation and handover reporting | Active; owns only the instruction/protocol files, `package.json`, protocol tooling/tests and CI workflow listed in this batch |
 
 ## Shared-file ownership
 
@@ -34,6 +35,7 @@ Updated: 2026-12-12
 
 ## Current locks
 
+- Codex 01 exclusively owns this protocol batch in `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `CONTRIBUTING.md`, `docs/AGENT_PROTOCOL.md`, `package.json`, `tools/dev-protocol.js`, `tests/dev-protocol.test.js`, `.github/workflows/ci.yml`, `README.md`, `CODELY_PROGRESS.md`, `CODELY_HANDOFF.md` and the matching ownership record. No application runtime, founder data, database, recipe or generated resource file is included.
 - Final browser acceptance integration consumed the exact `origin/codex/agent02-final-browser-acceptance` range and released the 12 application/test file locks after 123/123, 29/29, 19/19 and maintained-browser validation. Master coordination/package records remain temporarily held through publication verification.
 - The authorized `codex/codely-master-recovery` integration owns coordination records and packaging until founder review finishes. `main` remains unchanged.
 - Agent 01's stabilization files and Agent 02's focused frontend files are merged; their former branch locks are released. Future edits require a new recorded batch.
