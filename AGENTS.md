@@ -2,16 +2,14 @@
 
 Read `README.md` first for the architecture. These are the rules that keep Codely working.
 
-## Multi-agent coordination
+## Shared development workflow
 
-Before starting a batch, fetch Git and read `CODELY_FEATURE_MATRIX.md`, `CODELY_PROGRESS.md`, `CODELY_TASK_OWNERSHIP.md`, `CODELY_INTEGRATION_CONTRACTS.md`, and `CODELY_HANDOFF.md`. Claim the batch and any shared files in `CODELY_TASK_OWNERSHIP.md` before editing them. Work on a separate branch or worktree, record validated commits in `CODELY_PROGRESS.md`, and never merge another agent's branch or resolve its conflicts without an authorized integration step.
+Follow [the canonical development and synchronization protocol](docs/AGENT_PROTOCOL.md) before and after every task. It covers Git synchronization, ownership, validation, publication and handoff. Use [CONTRIBUTING.md](CONTRIBUTING.md) for the contributor entry point.
 
-Read `CODELY_MASTER_PLAN.md` for the approved product scope and `CODELY_NEXT_STEPS.md` for the current continuation point. Treat unmerged review patches as proposals until they are validated against the live branch.
+Read `CODELY_MASTER_PLAN.md` for approved product scope and `CODELY_NEXT_STEPS.md` for the continuation point. Treat unmerged review patches as proposals until validated against the live branch.
 
 ## Ground rules
 
-- Run the app with `npm start`: it always serves http://localhost:8080. Do not move Codely to another port (sign-in cookies and bookmarks belong to localhost:8080). If 8080 is busy, stop the other program. `.claude/launch.json` pins 8080 for the Claude desktop preview.
-- Commit and push finished work to `main` as you go, not only at the end. The owner continues on other accounts and devices when usage limits are reached, and GitHub is the only shared copy.
 - Stay vanilla: plain HTML, CSS and ES5-style JavaScript (`var`, `function`), no framework, no bundler, no TypeScript in the app. Node code in `serve.js`, `server/` and `tests/` may use modern syntax.
 - Do not rename or remove existing routes, recipe names, localStorage keys or `window.*` APIs. Other code and users' saved data depend on them:
   - localStorage: `codely-ws-v1` (workspace), `codely-fav` (favorites, shared with app.js), `codely-theme`, `codely-motion`, `codely-sound`, `codely-xray`, `codely-intro-seen`, `codely-pg-draft`, `codely-sb-collapsed`, `codely-studio-v1` (Codely Studio designs, favourites, colours, drafts)
@@ -54,15 +52,15 @@ Script order in `index.html` matters: recipes, then `content/tailwind.js`, then 
 
 ## Continuing the Codely AI agent work (any coding agent, e.g. ChatGPT / Codex or Claude)
 
-1. Pull `main`. Read `docs/AI_AGENT_PLAN.md` (phase table, live check, next priorities) and `docs/CODELY_AI_ARCHITECTURE.md` (how it works).
+1. Follow the canonical synchronization protocol and read `docs/AI_AGENT_PLAN.md` (phase table, live check, next priorities) and `docs/CODELY_AI_ARCHITECTURE.md` (how it works).
 2. Keep the rules in that architecture doc: keys only in `.env`; the model gets read-only tools only (`server/ai/tools.js`); Codely AI never invents components, counts or features; anything that changes data is a user-clicked button; drafts never enter the Knowledge Core.
 3. New provider = one file in `server/ai/providers/` implementing `turn`, `streamText`, `generateJSON`, plus one entry in `server/ai/index.js`.
 4. New tool = one entry in `TOOLS` in `server/ai/tools.js` with a schema; add a test in `tests/knowledge.test.js`.
-5. After changing components run `npm run knowledge:sync`. Then run the checks below, update `docs/AI_AGENT_PLAN.md`, commit and push to `main`.
+5. After changing components run `npm run knowledge:sync`. Then run the applicable checks, update `docs/AI_AGENT_PLAN.md`, and use the canonical integration workflow.
 
 To use ChatGPT models as Codely AI's brain: in `.env` set `CODELY_AI_PROVIDER=openai`, `OPENAI_API_KEY=...` and `CODELY_AI_MODEL=<an OpenAI model id>`.
 
-## Checks before you finish
+## Product checks
 
 ```bash
 npm run lint
@@ -71,7 +69,7 @@ npm run e2e     # needs Playwright: npx playwright install chromium (or CHROME_P
 npm run e2e:studio   # Codely Studio browser checks
 ```
 
-Also open the app (`npm start`) and look at the pages you changed in all three themes (theme button in the top bar) and at 360px width.
+Follow the validation gates in the canonical protocol. Also open the app (`npm start`) and inspect affected pages in all three themes and at 360px. Install Chromium with `npx playwright install chromium` or set `CHROME_PATH` to an installed Chrome executable for browser tests.
 
 ## Continuous contribution integration
 

@@ -36,6 +36,10 @@ Updated: 2026-12-13
 - Full automated run is 233/235. The two existing parallel search timing gates remain open; both pass in three consecutive focused runs and were not weakened.
 - Production remains HOLD. Exact overlap selection and the 986-component acceptance matrix remain blocked by inaccessible private evidence.
 
+## Development workflow
+
+- Shared protocol and synchronization tooling on `codex/codely-development-protocol` from `5761fca`. Local Linux evidence: 124 unit tests, 136 maintained browser assertions, lint, repository checks, loopback health and disposable sign-in on port 8080. Dirty and divergent worktree safeguards and occupied-port preservation passed. GitHub CI and merged-main status are tracked in the pull request. The Git state below records historical checkpoints. See [AGENT_PROTOCOL.md](docs/AGENT_PROTOCOL.md).
+
 ## Git state
 
 - `origin/main`: `57a9887` — current combined Agent 01 and Agent 02 integration baseline.
