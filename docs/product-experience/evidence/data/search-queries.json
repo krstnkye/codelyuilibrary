@@ -1,0 +1,138 @@
+{
+ "pricing section for a SaaS website": {
+  "cnt": "100",
+  "top": [
+   "Highlighted Pricing Card",
+   "Three-Tier Pricing Table",
+   "Monthly / Yearly Pricing Toggle",
+   "Pricing Comparison Table",
+   "Glass Pricing Card"
+  ]
+ },
+ "accessible mobile navigation": {
+  "cnt": "19",
+  "top": [
+   "Mobile Hamburger Menu",
+   "Bottom Mobile Tab Bar",
+   "Mobile Bottom Tab Bar",
+   "Bottom Tab Bar Mobile Nav",
+   "Mobile Hamburger Toggle"
+  ]
+ },
+ "animated hero section": {
+  "cnt": "25",
+  "top": [
+   "Glass Hero",
+   "Animated Gradient Hero",
+   "Typewriter Hero",
+   "Aurora Hero",
+   "Zoom-Out Hero Image"
+  ]
+ },
+ "modern contact form": {
+  "cnt": "6",
+  "top": [
+   "Contact Form",
+   "One-Page Checkout Form",
+   "Pricing Slider Calculator",
+   "Conversation List Sidebar",
+   "Outlined Stroke Text"
+  ]
+ },
+ "appointment booking interface": {
+  "cnt": "1",
+  "top": [
+   "Appointment Time Slot Picker"
+  ]
+ },
+ "minimal portfolio layout": {
+  "cnt": "11",
+  "top": [
+   "Portfolio Bento Layout",
+   "Split Screen Scroll Layout",
+   "Portfolio Bento Grid",
+   "Receipt Confirmation Slip",
+   "Printable Invoice"
+  ]
+ },
+ "button": {
+  "cnt": "100",
+  "top": [
+   "Soft Bounce Button",
+   "Pulse Button",
+   "Neon Glow Button",
+   "Shine Sweep Button",
+   "Arrow Slide Button"
+  ]
+ },
+ "login": {
+  "cnt": "56",
+  "top": [
+   "Login Form",
+   "Glass Login Panel",
+   "Magic Link Login",
+   "Social Login Buttons",
+   "Split-Screen Login Page"
+  ]
+ },
+ "navbar": {
+  "cnt": "100",
+  "top": [
+   "Sticky Blur Navbar",
+   "Glass Navbar",
+   "Floating Dock Navbar",
+   "Scroll Progress Navbar",
+   "Navbar with Active Pill Indicator"
+  ]
+ },
+ "dark mode toggle": {
+  "cnt": "16",
+  "top": [
+   "Dark Mode Toggle Switch",
+   "Dark Light Mode Toggle",
+   "Sun Moon Morph Toggle",
+   "Theme Mode Switcher",
+   "Appearance Mode Switch"
+  ]
+ },
+ "testimonial carousel": {
+  "cnt": "100",
+  "top": [
+   "Testimonial Carousel Card",
+   "Carousel Testimonial Slider",
+   "Carousel Testimonial Slide",
+   "Testimonial Slider",
+   "Fading Quote Carousel"
+  ]
+ },
+ "countdown timer": {
+  "cnt": "33",
+  "top": [
+   "Countdown Timer",
+   "Sale Countdown Timer",
+   "Launch Day Countdown Timer",
+   "Circular Countdown Timer",
+   "Ticket Availability Timer"
+  ]
+ },
+ "newsletter signup": {
+  "cnt": "71",
+  "top": [
+   "Inline Newsletter Signup Card",
+   "Newsletter Signup Inline",
+   "Newsletter Signup Strip",
+   "Newsletter Signup Footer",
+   "Newsletter Footer"
+  ]
+ },
+ "hamburger menu": {
+  "cnt": "39",
+  "top": [
+   "Mobile Hamburger Menu",
+   "Hamburger Menu Navbar",
+   "Morphing Hamburger Fullscreen Nav",
+   "Hover Dropdown Menu",
+   "Mega Menu"
+  ]
+ }
+}
