@@ -6,6 +6,7 @@ Updated: 2026-12-12
 
 ## Active agents
 
+- **Claude 02 — Product experience and beta readiness** — `claude/claude02-beta-readiness`, based on `f31e527` (`origin/main`). Scope: seven root product documents (`CODELY_PRODUCT_EXPERIENCE_ARCHITECTURE.md`, `CODELY_USER_JOURNEY_MATRIX.md`, `CODELY_ONBOARDING_PLAN.md`, `CODELY_WORKFLOW_READINESS_REGISTER.md`, `CODELY_CONTROLLED_BETA_PLAN.md`, `CODELY_BETA_TESTER_GUIDE.md`, `CODELY_PRODUCT_ROADMAP.md`) and `docs/product-experience/beta-readiness/`. Documentation only: no runtime, test, dependency or shared entry-point files. Product evaluated at `dbb15f6`. Implementation of findings belongs to Codex 02, acceptance to Codex 03.
 - **Development protocol and tooling** — `codex/codely-development-protocol`, based on `5761fca`. Scope: agent instructions, developer commands in `package.json`, isolated tooling, CI and coordination docs. No runtime source or dependency versions changed. Review via pull request.
 
 | Agent | Branch / worktree | Current batch | State |

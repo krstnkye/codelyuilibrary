@@ -1,0 +1,11 @@
+const L=require('./lib.js');
+(async()=>{const o='/home/user/ev/ai';const {b,p,errs,main,ctrls,shot}=await L.start(o);const log=console.log;
+await p.goto('http://127.0.0.1:8080/#component/highlighted-pricing-card');await p.waitForTimeout(2000);
+await p.click('.fab');await p.waitForTimeout(800);
+const ta=await p.$('textarea:visible');await ta.fill('How do I put this pricing card on my WordPress site?');await ta.press('Enter');await p.waitForTimeout(3000);
+await shot('04-fab-chat');log('ASK',(await p.evaluate(()=>{const d=[...document.querySelectorAll('[role=dialog],aside,.chat,[class*=chat]')].filter(x=>x.offsetParent).map(x=>x.innerText).join('\n---\n');return d})).slice(-1200));
+await p.goto('http://127.0.0.1:8080/#ai');await p.waitForTimeout(1500);
+await p.fill('textarea:visible','a dashboard with KPI cards and a revenue chart for a SaaS app');await p.click('button:visible:text-is("Generate")').catch(async()=>{await p.click('form button[type=submit]:visible')});await p.waitForTimeout(4000);
+await p.evaluate(()=>window.scrollTo(0,0));await shot('05-ai-generate');
+log('RESULT',await p.evaluate(()=>{const r=[...document.querySelectorAll('section,div')].find(e=>/Result|closest|match/i.test(e.className+e.getAttribute('aria-label')) && e.offsetParent);return r?r.innerText.slice(0,900):''}));
+log('ERRS',errs);await b.close();})();

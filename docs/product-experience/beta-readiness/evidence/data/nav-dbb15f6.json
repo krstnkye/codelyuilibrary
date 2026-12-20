@@ -1,0 +1,246 @@
+{
+ "nav": [
+  {
+   "t": "codely_ UI LIBRARY",
+   "h": "#home"
+  },
+  {
+   "t": "Home",
+   "h": "#home"
+  },
+  {
+   "t": "Components 2186",
+   "h": "#components"
+  },
+  {
+   "t": "Sections",
+   "h": "#sections"
+  },
+  {
+   "t": "Templates",
+   "h": "#templates"
+  },
+  {
+   "t": "Animations",
+   "h": "#animations"
+  },
+  {
+   "t": "Codely Studio",
+   "h": "#create/studio"
+  },
+  {
+   "t": "Gradient Maker",
+   "h": "#create/gradient"
+  },
+  {
+   "t": "Background Maker",
+   "h": "#create/background"
+  },
+  {
+   "t": "Motion Studio",
+   "h": "#create/motion"
+  },
+  {
+   "t": "Motion Director",
+   "h": "#create/director"
+  },
+  {
+   "t": "Codely 2050",
+   "h": "#create/2050"
+  },
+  {
+   "t": "Design Atlas",
+   "h": "#create/atlas"
+  },
+  {
+   "t": "Reference Studio",
+   "h": "#create/reference"
+  },
+  {
+   "t": "Unified Studio",
+   "h": "#create/unified"
+  },
+  {
+   "t": "Workflow Packs",
+   "h": "#create/packs"
+  },
+  {
+   "t": "Playground",
+   "h": "#playground"
+  },
+  {
+   "t": "AI Studio",
+   "h": "#ai"
+  },
+  {
+   "t": "Accessibility Check",
+   "h": "#a11y"
+  },
+  {
+   "t": "Prompts",
+   "h": "#prompts"
+  },
+  {
+   "t": "Learn",
+   "h": "#learn"
+  },
+  {
+   "t": "Dashboard",
+   "h": "#dashboard"
+  },
+  {
+   "t": "Projects",
+   "h": "#projects"
+  },
+  {
+   "t": "Collections",
+   "h": "#collections"
+  },
+  {
+   "t": "Favorites 0",
+   "h": "#favorites"
+  },
+  {
+   "t": "Brand Kits",
+   "h": "#brand-kits"
+  },
+  {
+   "t": "Settings",
+   "h": "#settings"
+  },
+  {
+   "t": "Systeme.io",
+   "h": "#platform-systeme"
+  },
+  {
+   "t": "HighLevel",
+   "h": "#platform-highlevel"
+  },
+  {
+   "t": "WordPress",
+   "h": "#platform-wordpress"
+  },
+  {
+   "t": "Wix",
+   "h": "#platform-wix"
+  },
+  {
+   "t": "Shopify",
+   "h": "#platform-shopify"
+  },
+  {
+   "t": "Webflow",
+   "h": "#platform-webflow"
+  },
+  {
+   "t": "Squarespace",
+   "h": "#platform-squarespace"
+  },
+  {
+   "t": "ClickFunnels",
+   "h": "#platform-clickfunnels"
+  },
+  {
+   "t": "Kartra",
+   "h": "#platform-kartra"
+  },
+  {
+   "t": "Code Library",
+   "h": "#library"
+  },
+  {
+   "t": "Explorer",
+   "h": "#explore"
+  },
+  {
+   "t": "Find My Component",
+   "h": "#finder"
+  },
+  {
+   "t": "Mascot Studio",
+   "h": "#studio"
+  },
+  {
+   "t": "Code Checker",
+   "h": "#checker"
+  },
+  {
+   "t": "Code Doctor",
+   "h": "#doctor"
+  },
+  {
+   "t": "Recently Used",
+   "h": "#recent"
+  },
+  {
+   "t": "M member-ux member-ux@example.com",
+   "h": "#account"
+  },
+  {
+   "t": "Create",
+   "h": "#create"
+  },
+  {
+   "t": "Components",
+   "h": "#components"
+  },
+  {
+   "t": "Playground",
+   "h": "#playground"
+  },
+  {
+   "t": "Templates",
+   "h": "#templates"
+  },
+  {
+   "t": "Learn",
+   "h": "#learn"
+  },
+  {
+   "t": "Projects",
+   "h": "#projects"
+  },
+  {
+   "t": "Components",
+   "h": "#components"
+  },
+  {
+   "t": "Playground",
+   "h": "#playground"
+  },
+  {
+   "t": "AI Studio",
+   "h": "#ai"
+  },
+  {
+   "t": "Learn",
+   "h": "#learn"
+  },
+  {
+   "t": "Pricing",
+   "h": "#pricing"
+  },
+  {
+   "t": "About",
+   "h": "#about"
+  },
+  {
+   "t": "Settings",
+   "h": "#settings"
+  }
+ ],
+ "top": [
+  "Show sidebar",
+  "Create",
+  "Components",
+  "Playground",
+  "Templates",
+  "Learn",
+  "Projects",
+  "X-Ray",
+  "Settings",
+  "Account menu for member-ux@example.com",
+  "Theme: Codely Dark. Change theme",
+  "AI Studio"
+ ]
+}

@@ -1,0 +1,12 @@
+const {chromium}=require('/home/user/cand/node_modules/playwright');const fs=require('fs');
+exports.start=async(out,opts={})=>{fs.mkdirSync(out,{recursive:true});const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
+const ctx=await b.newContext({viewport:{width:opts.w||1440,height:opts.h||900},acceptDownloads:true});
+await ctx.grantPermissions(['clipboard-read','clipboard-write'],{origin:'http://127.0.0.1:8080'});
+await ctx.addInitScript(()=>{try{localStorage.setItem('codely-intro-seen','true')}catch(e){}});
+const p=await ctx.newPage();const errs=[];p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,160))});p.on('pageerror',e=>errs.push('PE '+e.message.slice(0,160)));
+await p.goto('http://127.0.0.1:8080/#home');await p.waitForSelector('#au-email');
+await p.fill('#au-email',opts.email||'member-ux@example.com');await p.fill('#au-pass','correct horse battery staple');await p.click('button[type=submit]');await p.waitForTimeout(2500);
+const main=()=>p.evaluate(()=>(document.querySelector('main')||document.querySelector('#app')||document.body).innerText);
+const ctrls=()=>p.evaluate(()=>{const m=document.querySelector('main')||document.querySelector('#app')||document.body;return [...m.querySelectorAll('button,a,input,select,textarea')].filter(e=>e.offsetParent).map(e=>e.tagName[0]+':'+((e.getAttribute('aria-label')||e.innerText||e.placeholder||e.name||e.id||'').trim().replace(/\s+/g,' ').slice(0,40)))});
+const shot=n=>p.screenshot({path:out+'/'+n+'.png'});
+return {b,ctx,p,errs,main,ctrls,shot};};

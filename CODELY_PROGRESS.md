@@ -8,6 +8,10 @@ Updated: 2026-12-12
 
 - Shared protocol and synchronization tooling on `codex/codely-development-protocol` from `5761fca`. Local Linux evidence: 124 unit tests, 136 maintained browser assertions, lint, repository checks, loopback health and disposable sign-in on port 8080. Dirty and divergent worktree safeguards and occupied-port preservation passed. GitHub CI and merged-main status are tracked in the pull request. The Git state below records historical checkpoints. See [AGENT_PROTOCOL.md](docs/AGENT_PROTOCOL.md).
 
+## Product experience and beta readiness (Claude 02, 2026-12-20)
+
+- `claude/claude02-beta-readiness` on `f31e527`: product experience architecture, user journey matrix, onboarding plan, workflow readiness register (PX-29…PX-41, 8 workflows), controlled beta plan, tester guide and P0–P3 roadmap. Evaluated the running candidate `dbb15f6` on loopback 8080 with disposable data (46 routes, 8 scripted workflows, 1440 and 390 px; automated walkthrough only, no human testers). Beta P0: beta mode is absent from `dbb15f6` and `main` (PX-36). Supersedes the 30-day plan and feedback templates on `0c1d0da`. Production HOLD.
+
 ## Git state
 
 - `origin/main`: `57a9887` — current combined Agent 01 and Agent 02 integration baseline.
