@@ -11,6 +11,7 @@ Updated: 2026-12-12
 ## Product experience and beta readiness (Claude 02, 2026-12-20)
 
 - `claude/claude02-beta-readiness` on `f31e527`: product experience architecture, user journey matrix, onboarding plan, workflow readiness register (PX-29…PX-41, 8 workflows), controlled beta plan, tester guide and P0–P3 roadmap. Evaluated the running candidate `dbb15f6` on loopback 8080 with disposable data (46 routes, 8 scripted workflows, 1440 and 390 px; automated walkthrough only, no human testers). Beta P0: beta mode is absent from `dbb15f6` and `main` (PX-36). Supersedes the 30-day plan and feedback templates on `0c1d0da`. Production HOLD.
+- Follow-up deliverables (2026-12-20): 2050 experience audit (all 36 classified as prompt-only), four navigation founder decisions, 17-item navigation structure mapping all 46 routes, acceptance criteria for 5 priority areas (42 test scenarios), consolidated improvement register (PX-01…PX-44, 44 findings), Codex 01/02/03 handoff notes. All documentation only; no implementation.
 
 ## Git state
 
