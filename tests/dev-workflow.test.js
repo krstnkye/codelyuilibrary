@@ -52,14 +52,16 @@ test('sync preserves a dirty tree and divergent history, fast-forwards clean wor
   }
   const localFile = path.join(checkout, 'content.txt');
   publish('package-lock.json', '{ "lockfileVersion": 3 }\n');
+  const originalContents = fs.readFileSync(localFile);
   fs.appendFileSync(localFile, 'local edit\n');
+  const dirtyContents = fs.readFileSync(localFile);
   const dirty = workflow();
   assert.equal(dirty.status, 1);
   assert.match(dirty.stderr, /worktree has staged, unstaged or untracked changes/i);
   assert.equal(git(checkout, 'rev-parse', 'HEAD'), original);
-  assert.equal(fs.readFileSync(localFile, 'utf8'), 'initial\nlocal edit\n');
+  assert.deepEqual(fs.readFileSync(localFile), dirtyContents);
 
-  fs.writeFileSync(localFile, 'initial\n');
+  fs.writeFileSync(localFile, originalContents);
   const clean = workflow();
   assert.equal(clean.status, 0, clean.stderr);
   const synced = git(checkout, 'rev-parse', 'HEAD');
