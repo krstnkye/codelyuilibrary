@@ -164,6 +164,14 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   /* ===== Durable pending sign-out (candidate) ===== */
   const concealed = (p) => p.evaluate(() => { const a = document.getElementById('app'), sb = document.getElementById('sb'); return { retry: !!document.querySelector('[data-retry-signout]'), sidebarHidden: !sb || sb.style.display === 'none', text: a ? a.textContent.slice(0, 200) : '' }; });
   const serverUser = async (ctx) => { const r = await ctx.request.get(base + 'api/auth/session'); const j = await r.json().catch(() => ({})); return j.user || null; };
+  const retryIfPresent = async (p) => {
+    const retry = p.locator('[data-retry-signout]');
+    if (!(await retry.count())) return;
+    await retry.click({ timeout: 5000 }).catch(function (error) {
+      /* Automatic retry may confirm revocation between locating and clicking. */
+      if (!/#login/.test(p.url()) && !p.url().endsWith('/')) throw error;
+    });
+  };
   /* 1. Cross-tab: signing out in one tab conceals every other tab. */
   {
     const { ctx, p } = await signedInContext();
@@ -194,7 +202,7 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
     ok(c3.retry && c3.sidebarHidden && !(await p3.evaluate(() => !!document.querySelector('#cx-acct .cx-sbacct-who'))), 'durable sign-out: a NEW tab opened while pending stays concealed');
     /* 2. Connection restored: retry revokes, and both tabs leave only after the server confirms. */
     await ctx.unroute('**/api/auth/logout');
-    await p.click('[data-retry-signout]');
+    await retryIfPresent(p);
     await p.waitForTimeout(2500);
     ok(!(await serverUser(ctx)), 'durable sign-out: retry revokes the server session');
     ok(/#login/.test(p.url()) || p.url().endsWith('/'), 'durable sign-out: originating tab ends on the sign-in page');
@@ -218,7 +226,7 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
     const c = await concealed(q);
     ok(c.retry && c.sidebarHidden && !(await q.evaluate(() => !!document.querySelector('.cx-home, [data-home]'))), 'durable sign-out: after restart the app stays concealed (no member content)');
     await q.unroute('**/api/auth/logout');
-    await q.click('[data-retry-signout]'); await q.waitForTimeout(2500);
+    await retryIfPresent(q); await q.waitForTimeout(2500);
     ok(!(await serverUser(ctx2)), 'durable sign-out: after restart the pending sign-out revokes the session');
     await ctx2.close();
   }

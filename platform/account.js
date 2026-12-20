@@ -112,8 +112,18 @@
     concealApp();
     var app = document.getElementById('app');
     auth.signOutPending = true;
-    setPending();
+    if (!storedPending()) setPending();
     if (!app) return;
+    /* Route guards, visibility checks and cross-tab storage events can all reach
+       this function while the same sign-out is pending. Preserve the existing
+       controls so a keyboard or pointer activation cannot lose its target. */
+    var existing = $('[data-retry-signout]', app);
+    if (existing) {
+      var currentStatus = $('[data-signout-status]', app);
+      if (currentStatus && errorMsg) currentStatus.textContent = errorMsg;
+      scheduleRetry();
+      return;
+    }
     app.innerHTML = '<div style="max-width:400px;margin:120px auto;padding:24px;text-align:center;font-family:var(--font-body,Inter,sans-serif);color:var(--c-text,#F5F5F0)">' +
       '<h2 style="margin:0 0 12px">Sign-out interrupted</h2>' +
       '<p data-signout-status role="status" style="color:var(--c-muted,#999);margin:0 0 20px">' + U.esc(errorMsg || 'The server could not be reached. Your session may still be active.') + '</p>' +
