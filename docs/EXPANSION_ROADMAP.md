@@ -102,3 +102,15 @@ Required infrastructure at this scale:
 - Deprecation and migration policy.
 - Component ownership and review history.
 - Analytics that identify useful families rather than rewarding raw count.
+
+## Creative intelligence and innovation track
+
+Detail: [product-experience/INNOVATION_ROADMAP.md](product-experience/INNOVATION_ROADMAP.md) (Claude 02, 2026-12-20, baseline `b5ad3e8`).
+
+This track runs alongside the component phases above and follows the same rule: extend existing modules, no new top-level pages. Summary:
+
+- Design identity extends the existing Brand Kit / Creator direction / project `designSystem` shape. The experimental `core/design-genome.js` adds motion and type-scale layers, versioned import/export, measured contrast audit and accessible variants without a second token system.
+- Creator remains the single visual editor. Studio and Motion tools come from rebasing the unmerged `claude/agent01-creative-studio` branch, not a rebuild.
+- Component intelligence starts with accurate metadata in the existing registry and Ask Codely tools; embeddings only if measured search results justify them.
+- Experimental web technology lives in Codely 2050 with documented fallbacks.
+- Order: isolated engine work during URC-01; Studio rebase, Brand Kit/Creator integration and Project Command Center after URC-01; discovery, timelines and portable formats after beta; research last.

@@ -21,6 +21,8 @@ Updated: 2026-12-20
 | Agent 01 — Final master QA incorporation | `codex/codely-master-recovery` after `f0bbba0` | Incorporate recovered Agent 03 QA sources and historical reports, run combined validation, refresh founder package | Completed and validated; documentation/packaging lock released after final checkpoint; no production/UI files changed |
 | Agent 01 — Final browser acceptance integration | `codex/codely-master-recovery` after `fbc6032` | Integrated Agent 02 commits `f7e7cf0..dc84b86`; validated both browser suites and unified contracts | Implementation and validation complete; master coordination/package records remain claimed only until publication is verified |
 
+- **Claude 02 — Creative intelligence roadmap** — `claude/claude02-innovation-roadmap`, based on `b5ad3e8`. Scope: new `core/design-genome.js`, `tests/design-genome.test.js`, `docs/product-experience/INNOVATION_ROADMAP.md`, an appended section in `docs/EXPANSION_ROADMAP.md`, and one row each in the feature matrix and progress records. No runtime entry point, view, server, beta or URC-01 file is touched. Experimental; awaiting Agent 03 acceptance before any merge.
+
 ## Shared-file ownership
 
 | Area | Default owner | Coordination rule |
