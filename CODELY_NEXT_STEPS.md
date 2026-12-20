@@ -1,6 +1,6 @@
 # Codely continuation checkpoint
 
-Updated: 2026-12-12
+Updated: 2026-12-20
 
 ## Current integration baseline
 
@@ -19,6 +19,10 @@ Updated: 2026-12-12
 1. Agent 03 independently reproduces the published 123/123, 29/29, 19/19 and maintained browser gates on the exact master recovery commit.
 2. Expand approved resource-backed Smart Block coverage without changing canonical Creator/compiler contracts.
 3. Add Agent Pack inspection/download only for compiler-ready standalone projects, with frontend-only and hosted-service limitations shown before download.
+
+## Controlled beta continuation
+
+The recovered controlled-beta contribution is validated on `codex/beta-infrastructure-recovery` at `fffb21b` and remains inactive. Next: complete protected-main review, then obtain explicit owner approval before preparing any activated isolated beta environment. Public hosting, live providers, payments, founder-data reuse and automatic deployment are not authorized.
 
 After master consolidation, Agent 01's next backend assignment is durable AI usage accounting only after the owner approves storage, reset and subscription policy. Until then, validate consolidation defects only; do not start AI-4, AI-5 or another milestone.
 

@@ -2,7 +2,7 @@
 
 This is the live multi-agent checkpoint. Historical expansion results remain in `docs/SESSION_PROGRESS.md`; AI detail remains in `docs/AI_AGENT_PLAN.md`; platform-core detail remains in `docs/PLATFORM_CORE_CHECKPOINT.md`.
 
-Updated: 2026-12-12
+Updated: 2026-12-20
 
 ## Development workflow
 
@@ -22,6 +22,7 @@ Updated: 2026-12-12
 
 | Batch | Branch / commit | Result | Validation |
 |---|---|---|---|
+| Controlled private-beta recovery | `codex/beta-infrastructure-recovery` / `fffb21b` | Recovered invitation-only registration, tester lifecycle, invitation/access expiration, role-protected administration, external feedback link and safe activation/deactivation against the current authentication architecture. Beta remains inactive by default and refuses founder data, live providers, payment/database credentials and open signup. | 131/131 automated tests; 7/7 focused beta checks; lint 262/809; repository/server/Knowledge checks; complete maintained browser suite; isolated beta-disabled localhost health on port 8080 |
 | Admin member management and responsive account controls | `main` through `e677e7b` | Paid member creation, duration, renewals, expiry, searchable paged accounts | Included in full browser suite |
 | Canonical project foundation | `codex/codely-platform-core` / `0d41025` | Schema v1, tenant-isolated persistence, CSRF, optimistic revisions, history, restore and archive | Lint; 70 unit/server tests; repository check; full browser suite |
 | Project integration documentation | `codex/codely-platform-core` / `e1c25ea` | API and Agent 02 integration sequence | Diff checked; references tested implementation |

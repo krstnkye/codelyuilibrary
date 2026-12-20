@@ -1,6 +1,17 @@
 # Codely multi-agent handoff
 
-Updated: 2026-12-12
+Updated: 2026-12-20
+
+## Controlled private-beta recovery
+
+The recoverable implementation is on `codex/beta-infrastructure-recovery` at `fffb21b`, based on `origin/main` / `f31e527`. It semantically adapts the old `8c333b1`, `adbbfdc` and `75b6eff` beta work instead of merging the divergent branch.
+
+- Beta mode is off unless `CODELY_BETA=1` and every fail-closed setting is valid.
+- The data directory must be a separately initialized, purpose-marked `codely-beta*` folder outside the repository. Founder, generic development and recovery stores are refused.
+- Public signup and commercial account routes are closed. Existing current-auth administrators retain role-protected tester list, disable/enable and reset operations.
+- Invitation credentials expire, first sign-in requires a private password, access expiration is server-enforced, and restarts preserve claimed UUIDs, hashes, profiles and settings.
+- Validation at this checkpoint: 131/131 automated, 7/7 focused beta, lint, repository checks, complete maintained browser suite, and a beta-disabled isolated localhost:8080 health check.
+- Beta activation, public hosting, TLS, physical invitations and real feedback collection remain unapproved and untested. Review `docs/beta/BETA_OPERATIONS.md` before any authorized rehearsal.
 
 ## Final master recovery checkpoint
 
