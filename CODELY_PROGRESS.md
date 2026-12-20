@@ -79,3 +79,7 @@ Updated: 2026-12-20
 2. Connect approved Smart Blocks, Quality findings and canonical compiler exports to Creator; then expose Agent Pack review only for eligible standalone projects.
 3. Integrate the complete AI-3 presentation contract in Studio with real progress, usage, provenance, validation and recoverable failure states.
 4. Build the private client workspace and Brand Vault UI against `docs/CLIENT_WORKSPACE_CONTRACTS.md`, including revoked-link and two-account browser journeys.
+
+## URC-01 independent acceptance
+
+- Codex 03 maintains [the URC-01 QA handoff](docs/quality/urc01/README.md). Focused tests are calibrated against the earlier provisional candidate, with independent acceptance blocked on Codex 02's exact integrated SHA. Controlled beta remains NOT READY. Production remains HOLD.
