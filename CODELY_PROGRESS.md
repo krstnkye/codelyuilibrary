@@ -77,3 +77,7 @@ Updated: 2026-12-12
 2. Connect approved Smart Blocks, Quality findings and canonical compiler exports to Creator; then expose Agent Pack review only for eligible standalone projects.
 3. Integrate the complete AI-3 presentation contract in Studio with real progress, usage, provenance, validation and recoverable failure states.
 4. Build the private client workspace and Brand Vault UI against `docs/CLIENT_WORKSPACE_CONTRACTS.md`, including revoked-link and two-account browser journeys.
+
+## Independent recovery and inventory follow-up
+
+- Recovery, inventory and acceptance evidence is recorded in [the Codex 03 QA handoff](docs/quality/recovery-inventory/README.md). It covers published Claude 01 history, main and provisional inventory, controlled browser performance, and the open workflow and release gates. Controlled beta is NOT READY. Production remains HOLD.

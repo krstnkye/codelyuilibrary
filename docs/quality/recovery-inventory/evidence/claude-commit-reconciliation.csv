@@ -1,0 +1,75 @@
+track,sha,subject,main_status,provisional_status
+Creative original,f3fff68cec4f0bc241a9c8f34ce9d50def974eeb,Add Codely Studio: Gradient Maker and Background Maker,no whole-commit match,no whole-commit match
+Creative original,a17deabdba678d959bc7cd7f95f3699e5d6f8fa6,Add Motion Studio and Motion Director (Phases 3-4),no whole-commit match,stable patch equivalent
+Creative expanded,2be9d0d950f2fc1a92b216911a609c32ad81adf0,Integrate Codely Studio (Gradient + Background Maker) onto 2186-component baseline,no whole-commit match,ancestor or excluded by Git comparison range
+Creative expanded,efc4703bc9d5ac5cbcad03db4c31b0de6e2c7f9e,Integrate Motion Studio and Motion Director onto 2186-component baseline,no whole-commit match,ancestor or excluded by Git comparison range
+Creative expanded,a4a123fea308a01d6d2cd2048ee163769625a32e,Regenerate knowledge index for 2186 components + creative tools,no whole-commit match,ancestor or excluded by Git comparison range
+Creative expanded,607da7fe461352d2216f9bde95e61006f2f93b8c,Add Codely 2050 Studio (Phase 5),no whole-commit match,ancestor or excluded by Git comparison range
+Creative expanded,0d456ca725cf6461aeabca8a9ed569f37d569c6f,Add Design Atlas (Phase 6),no whole-commit match,no whole-commit match
+Creative expanded,77c4f90dc5b73678f3798789d7ddd5d3a5489974,Add Reference Studio (Phase 7),no whole-commit match,stable patch equivalent
+Creative expanded,424c194f50ed1f7651383b31926ac9a1617b893a,Add 7 advanced creative Prompt Lab profiles (Phase 8),no whole-commit match,stable patch equivalent
+Creative expanded,44cedba4ffe2a5a1dfc951f56623b9ca419e246f,Add Unified Creative Studio (Phase 9),no whole-commit match,stable patch equivalent
+Creative expanded,42906f2d07c02b90fe0d5656ad29d0c02b746e01,Add Professional Workflow Packs (Phase 10),no whole-commit match,stable patch equivalent
+Creative expanded,3ae8c037d48b69e1c32c4df73534355e1b828137,Fix confirmed creative defects (P1/P2),no whole-commit match,stable patch equivalent
+Creative expanded,f1216d21363254337eb196bb86f5c1a10e55b030,fix(P0): Reference Studio crash and el() string argument bug,no whole-commit match,stable patch equivalent
+Creative expanded,d49235b4b0e8a93784dfbbac8b02f2a62034c383,"fix(P2): add page titles for Codely 2050, Design Atlas and Reference Studio",no whole-commit match,stable patch equivalent
+Creative expanded,b51869e4a3980e1b2ec51fd48edf94f600e4a2e7,WIP: Audio integration candidate (creative 3ae8c03 + audio e38e327),no whole-commit match,no whole-commit match
+Creative expanded,8568e6b4056cd8d2337e3abd7dc52651037a75da,Fix F49 continuous refresh loop and F50 unauthorized access,no whole-commit match,stable patch equivalent
+Creative expanded,e7954f92d21ecb60dc364c80e3645ff0c1ce8e15,"fix(studio): drawer focus management, Escape dismissal and pointer interception",no whole-commit match,stable patch equivalent
+Creative expanded,64391effd9c9b7b8d9d4e01a307a658302a4817e,fix(auth): interrupted sign-out regression + dev startup diagnostic,no whole-commit match,no whole-commit match
+Creative expanded,35d2b7cb9ef0ac8b26650437079d6274af76195a,fix(audio): wire motion-play/motion-stop cues to Motion Studio controls,no whole-commit match,no whole-commit match
+Creative expanded,13318ad81f05411bb516f5eb27bf5b5c83afd0cd,fix(auth): F31 all roles land on homepage after sign-in,no whole-commit match,stable patch equivalent
+Creative expanded,943f130a4eb12439888d69cab78523974c66212a,fix(auth): remove Force Leave security regression,no whole-commit match,no whole-commit match
+Creative expanded,f42384222eb8a431d0ad1638ffd524f123278492,fix(creator): preserve motion settings when changing design direction,no whole-commit match,stable patch equivalent
+F30 audio-only,e36d883287e03b085423a7187b42746a86e8d101,"WIP F30: central sound engine (core/audio.js), not yet wired into the app",no whole-commit match,no whole-commit match
+F30 audio-only,b7ebb0f1c89cd85b88ab58547ac980c525660eeb,"F30: working Codely sound system wired into the app, Settings controls and playback tests",no whole-commit match,no whole-commit match
+F30 audio-only,e38e327dded202022ae5ce17266210323394e6a8,docs(F30): record that the CSP e2e failure also fails on the base,no whole-commit match,no whole-commit match
+F30 audio combined,ab5a4139b7d193274a0a8a4e77b2b78bbacfcbd2,"WIP F30: central sound engine (core/audio.js), not yet wired into the app",no whole-commit match,no whole-commit match
+F30 audio combined,5bb3e2ed427eabf34a99fb00dd7572d7541c413c,"F30: working Codely sound system wired into the app, Settings controls and playback tests",no whole-commit match,no whole-commit match
+F30 audio combined,3a92e9c0e23997f46d389d5adc7a7abc786e8d68,docs(F30): record that the CSP e2e failure also fails on the base,no whole-commit match,no whole-commit match
+F30 audio combined,61dc65111d76bb1da8dfb76980aaa862c3b10af2,"docs(F30): listening environment on 127.0.0.1:8084, integration candidate, CSP/perf findings",no whole-commit match,no whole-commit match
+Phase 11 stabilization,a5060bbce2d1934da57f8f9a13417baa032b2eb0,feat(quality): Phase 11.1 handoff verifier and recovery rehearsal evidence,no whole-commit match,stable patch equivalent
+Phase 11 stabilization,e4118566125bb867b15fdaffdd3bb9dffba6048b,fix(customize): stop default accent/ink emitting invalid CSS into every export,no whole-commit match,stable patch equivalent
+Phase 11 stabilization,70c0f9057e3d923d6e36e91eb1004d1c265aff82,feat(quality): Phase 11.4 Automated Quality Engine,no whole-commit match,stable patch equivalent
+Phase 11 stabilization,b2585c2cca988495e3d51a321a5fc47ebf2f643b,feat(quality): adopt Component Quality Report v1 contract (native producer + validator),no whole-commit match,no whole-commit match
+Phase 11 stabilization,62e27023daa3ecb731cbd03b44a91e3a3598ebfe,test(customize): self-contained export regression suite for the accent/ink fix; engine checkpoints reports,no whole-commit match,stable patch equivalent
+Phase 11 stabilization,51dad9f360e8c42cf4d64e9efc0c9f2f99d1a1df,fix(quality): clipboard-queue time no longer counts against the component timeout; e2e updated for F31 and Phase 8 prompts,no whole-commit match,stable patch equivalent
+Phase 11 stabilization,6ca41048e4f40ee3e4adf80214efa24f4989fb10,fix(quality): ZIP check accepts rgb() form of a customized hex; unclassified failures are 'unknown'; pilot classification,no whole-commit match,stable patch equivalent
+Phase 11 stabilization,c073d3f03175ae94f5766811a1797eb07cbd689f,repair(components): candidate fixes for 3 confirmed layout defects — AWAITING INDEPENDENT ACCEPTANCE,no whole-commit match,no whole-commit match
+Phase 11 stabilization,ea94d1a08f0e6b60b5df451ce8e737b1d0bafe7a,fix(quality): ZIP gates get failure records when the ZIP check fails before producing baseline/customized detail,no whole-commit match,stable patch equivalent
+Phase 11 stabilization,4cd9fe5ff8ba4e598eb2c258356f5f200b0cc7d0,"docs(quality): automated coverage of all 2,186 components (1,927 pass / 259 fail), per-check IDs and causes",no whole-commit match,no whole-commit match
+Phase 11 stabilization,4bbf1e53be7a31cdc9ab0dde67fe9d4c0bf8f340,repair(components): SYS-01 per-recipe border-box for 18 export-only overflow IDs — AWAITING INDEPENDENT ACCEPTANCE,no whole-commit match,no whole-commit match
+Phase 11 stabilization,c13f7b18bf49aa0d9d9c1b504b86485c4f16cb11,repair(components): responsive overflow at 320/360/390 for 76 preview IDs — AWAITING INDEPENDENT ACCEPTANCE,no whole-commit match,no whole-commit match
+Phase 11 stabilization,0e1f100e24af5f40f4c4155b6294e2a99d07c63b,repair(components): blank previews — 16 roots get an intrinsic width (center-fade-gradient-rule approach) — AWAITING INDEPENDENT ACCEPTANCE,no whole-commit match,no whole-commit match
+Phase 11 stabilization,714880a26a09700622a017d280b7ec12033f8fb8,fix(quality): css-valid no longer counts @import or other engines' vendor pseudo rules as dropped,no whole-commit match,stable patch equivalent
+Phase 11 stabilization,6e47e09b31965e912b0c00264f149012d9424302,"repair(components): WCAG 1.4.3 contrast, accessible names and reduced-motion fallbacks — AWAITING INDEPENDENT ACCEPTANCE",no whole-commit match,no whole-commit match
+Phase 11 stabilization,2e9787c8c6f82953ca304375eaefae8de1802485,chore(knowledge): regenerate knowledge index after stabilization recipe repairs,no whole-commit match,no whole-commit match
+Phase 11 stabilization,34df10e5ef5e844a55aa1b6287f0f24e16351557,test(quality): behavioural motion-controls acceptance tool and stabilization regression suite,no whole-commit match,stable patch equivalent
+Phase 11 stabilization,3713df567519e6f524459fb37d4a48c09ce616dd,"docs(quality): Codex 02 motion-controls repro (84 IDs, behavioural baseline), v5 patch-set run, deduplicated ledger tool",no whole-commit match,stable patch equivalent
+Phase 11 stabilization,ff37b599448583f36112ae67483ff79fecb5c2fb,"repair(components): dual-panel-hero buttons wrap at 320px (root was 322px, 1px document overflow the engine tolerated) — AWAITING INDEPENDENT ACCEPTANCE",no whole-commit match,no whole-commit match
+Phase 11 stabilization,f51ed066ff79d2b6e306fa22e24ab43f1081f9b9,docs(quality): motion repro command takes comma-separated IDs,no whole-commit match,stable patch equivalent
+Phase 11 stabilization,4e7d5af74fb94a52a24c708f57dc7390f76aa2ba,docs(quality): repair commit manifest with measured per-commit fingerprint attribution (156 IDs),no whole-commit match,no whole-commit match
+Phase 11 stabilization,bfb6edec18891dd9dae5e4c8f3e6123674821c69,"docs(quality): Codex 03 acceptance handoff — 159 IDs, verification commands, v5 overlap per ID (22 repaired twice, 2 v5-only)",no whole-commit match,no whole-commit match
+Phase 11 stabilization,ede92214082d18b9e7ef2265cffc3bca43ab0fc3,"docs(quality): full 2,186 regression on the stabilization tip — 2,083 pass / 103 fail (was 1,927 / 259), 0 regressions, contracts 0/0; deduplicated ledger, before/after",no whole-commit match,no whole-commit match
+Phase 11 stabilization,b445376f026259a0148848a9243dec234e67f5a5,repair(components): checkpoint 2 — Codex 03 independent findings on bfb6ede (10 IDs) — AWAITING INDEPENDENT ACCEPTANCE,no whole-commit match,no whole-commit match
+Phase 11 stabilization,ba0fc13592f4e7c0d96832685a21f7c29de2aeb5,docs(quality): measured commit attribution and manifest include checkpoint 2 (165 component IDs across 7 commits),no whole-commit match,no whole-commit match
+Phase 11 stabilization,df4bf6e288344f2324fb0f61e8fce457f4654bf1,"test(quality): print acceptance for collapsible-print-preview — owner's 6 criteria pass on checkpoint 2 (preview, HTML export, ZIP, 5-page stress); before: 1,3,4,6 fail",no whole-commit match,no whole-commit match
+Phase 11 stabilization,5e8cdb21b0560dae195afb6f7127ed4ebf85a1d0,chore(quality): keep stabilization evidence PDFs/PNGs binary (no CRLF conversion on Windows checkouts),no whole-commit match,stable patch equivalent
+Phase 11 stabilization,04619cf1fdf078a733891182e0be71538bf884f3,repair(components): collapsible-print-preview prints section titles as headings (owner decision) — AWAITING INDEPENDENT ACCEPTANCE,no whole-commit match,no whole-commit match
+Phase 11 stabilization,529eb9cc226c0a1e09bf996c5c92e4b74429e4f1,docs(quality): manifest includes 04619cf (collapsible-print-preview titles),no whole-commit match,no whole-commit match
+Phase 11.1 gallery,9a597624436cf1a57e68054a71b2df6fde2e89bb,"test(quality): Phase 11.1 probes — gallery card (278px, no-padding and 320 variants), four-context (gallery/playground/customised/export) and expanded-preview",no whole-commit match,stable patch equivalent
+Phase 11.1 gallery,313971eeb16e25e3e2bff463eafe630c83a69628,repair(components): Phase 11.1 narrow-frame tier for 66 gallery-card overflow IDs — AWAITING INDEPENDENT ACCEPTANCE,no whole-commit match,no whole-commit match
+Phase 11.1 gallery,c6fe5288b31aa96ded53d996ec4a33417dde8589,chore(knowledge): regenerate knowledge index after Phase 11.1 recipe repairs,no whole-commit match,no whole-commit match
+Phase 11.1 gallery,08540c825c967379165641f25b2c0fc09718f78e,"fix(quality): contrast resolves the effective background by paint order (layers, alpha, opacity, pseudo-elements); gradients use the worst solid stop; images are indeterminate",no whole-commit match,no whole-commit match
+Phase 11.1 gallery,98961e890791ded42e1ff02adc59aaa8b634f331,"docs(quality): Phase 11.1 checkpoint 1 — ledger, manifest, manual review, handoffs",no whole-commit match,no whole-commit match
+Phase 11.1 gallery,ca57e5c6d1a8a5b84586f759d13f57dd6a6e9cd7,"test(quality): print acceptance for collapsible-print-preview — owner's 6 criteria pass on checkpoint 2 (preview, HTML export, ZIP, 5-page stress); before: 1,3,4,6 fail",no whole-commit match,no whole-commit match
+Phase 11.1 gallery,aadcac1e37918598aa00e856a5c19f039b8792d8,chore(quality): keep stabilization evidence PDFs/PNGs binary (no CRLF conversion on Windows checkouts),no whole-commit match,stable patch equivalent
+Phase 11.1 gallery,feb4e50026056b1319211d0e15e3ac991a8de836,repair(components): collapsible-print-preview prints section titles as headings (owner decision) — AWAITING INDEPENDENT ACCEPTANCE,no whole-commit match,no whole-commit match
+Phase 11.1 gallery,39b2a9ba8f6db25ec8c66c77226eecf7413019c0,"repair(components): Phase 11.1 final responsive repair — six gallery overflow IDs, two same-class IDs, user-menu-dropdown transient — AWAITING INDEPENDENT ACCEPTANCE",no whole-commit match,no whole-commit match
+Phase 11.1 gallery,0c75144df15aa3c6aec54202c658b9efab96e2fd,"docs(quality): Phase 11.1 final repair — measurements, user-menu classification, print-title port, ledger, integration, Codex 03 handoff",no whole-commit match,no whole-commit match
+Experimental auth,a5060bbce2d1934da57f8f9a13417baa032b2eb0,feat(quality): Phase 11.1 handoff verifier and recovery rehearsal evidence,no whole-commit match,stable patch equivalent
+Experimental auth,e4118566125bb867b15fdaffdd3bb9dffba6048b,fix(customize): stop default accent/ink emitting invalid CSS into every export,no whole-commit match,stable patch equivalent
+Experimental auth,70c0f9057e3d923d6e36e91eb1004d1c265aff82,feat(quality): Phase 11.4 Automated Quality Engine,no whole-commit match,stable patch equivalent
+Experimental auth,b2585c2cca988495e3d51a321a5fc47ebf2f643b,feat(quality): adopt Component Quality Report v1 contract (native producer + validator),no whole-commit match,no whole-commit match
+Experimental auth,62e27023daa3ecb731cbd03b44a91e3a3598ebfe,test(customize): self-contained export regression suite for the accent/ink fix; engine checkpoints reports,no whole-commit match,stable patch equivalent
+Experimental auth,d998a1c02590c4b84bc7b949bca24cb2529827ae,experimental(auth): durable cross-tab pending sign-out candidate,no whole-commit match,no whole-commit match
