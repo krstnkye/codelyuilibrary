@@ -1,0 +1,19 @@
+✔ beta is inert unless explicitly enabled (1.026597ms)
+✔ beta initializer creates only a new purpose-marked empty environment (159.802777ms)
+✔ beta configuration fails closed on unsafe or incomplete settings (152.984001ms)
+✔ seeding preserves administrators, claimed identities and profiles while revoking removed invitations (418.097841ms)
+✔ beta startup refuses missing administrators and non-beta member records (134.13185ms)
+✔ beta guard enforces the window, closes public/commercial routes and preserves role-protected admin routes (102.746078ms)
+[auth] admin sign-in: admin@example.test from 127.0.0.1
+[auth] admin admin@example.test disabled tester01@beta.codely
+[auth] admin admin@example.test enabled tester01@beta.codely
+[auth] admin admin@example.test reset the password of tester01@beta.codely
+✔ invited tester activates through current auth and admin management remains role-protected (1134.077575ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2228.653332
