@@ -26,7 +26,7 @@ The blueprint engine is **not yet wired into the app UI**. Doing so touches `pla
 5. [Professional Client Mode Roadmap](PROFESSIONAL_CLIENT_MODE_ROADMAP.md)
 6. [Project Portability Standards](PROJECT_PORTABILITY_STANDARDS.md)
 7. [Component Quality Maturity Framework](COMPONENT_QUALITY_MATURITY_FRAMEWORK.md)
-8. [Creative Innovation Roadmap](CREATIVE_INNOVATION_ROADMAP.md)
+8. [Creative Innovation Roadmap](CREATIVE_INNOVATION_ROADMAP.md) — workflow delta to the canonical `INNOVATION_ROADMAP.md` (branch claude/claude02-innovation-roadmap)
 9. [Competitive Differentiation Strategy](COMPETITIVE_DIFFERENTIATION_STRATEGY.md)
 10. [Product Education and Discoverability Plan](PRODUCT_EDUCATION_DISCOVERABILITY_PLAN.md)
 
