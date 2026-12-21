@@ -1374,6 +1374,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){
     if($('#drawer').classList.contains('on'))closeDrawer();
     else if($('#chat').classList.contains('on'))closeChat();
+    else if($('#sb').classList.contains('on')){setMobileSidebar(false);$('#burger').focus()}
   }
 });
 
@@ -1383,17 +1384,21 @@ function setSidebar(collapsed){
   try{localStorage.setItem('codely-sb-collapsed',collapsed?'1':'0')}catch(e){}
   var b=$('#burger');if(b){b.setAttribute('aria-expanded',String(!collapsed));b.setAttribute('aria-label',collapsed?'Show sidebar':'Hide sidebar');b.title=collapsed?'Show sidebar':'Hide sidebar'}
 }
+function setMobileSidebar(open){
+  var sidebar=$('#sb'),b=$('#burger');if(sidebar)sidebar.classList.toggle('on',open);
+  if(b){b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Hide sidebar':'Show sidebar');b.title=open?'Hide sidebar':'Show sidebar'}
+}
 CX.resetSidebarAfterLogin=function(){
   setSidebar(true);
-  var sidebar=$('#sb');if(sidebar)sidebar.classList.remove('on');
+  setMobileSidebar(false);
 };
 try{setSidebar(localStorage.getItem('codely-sb-collapsed')==='1')}catch(e){}
 $('#burger').addEventListener('click',function(){
-  if(window.matchMedia('(max-width:900px)').matches){$('#sb').classList.toggle('on')}
+  if(window.matchMedia('(max-width:900px)').matches){setMobileSidebar(!$('#sb').classList.contains('on'))}
   else setSidebar(!document.documentElement.classList.contains('sb-collapsed'));
 });
 var sbHide=$('#sb-hide');if(sbHide)sbHide.addEventListener('click',function(){
-  if(window.matchMedia('(max-width:900px)').matches)$('#sb').classList.remove('on');else setSidebar(true);
+  if(window.matchMedia('(max-width:900px)').matches)setMobileSidebar(false);else setSidebar(true);
 });
 
 /* ===== CODELY API for LAB layer ===== */

@@ -40,6 +40,8 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   ok(await p.locator('script[src="recipes-1.js"]').count()===1,'signed in: the app loads');
   ok(new URL(p.url()).hash==='#home','successful member login opens the homepage');
   ok(await p.evaluate(()=>document.documentElement.classList.contains('sb-collapsed')&&!document.querySelector('#sb').classList.contains('on')&&parseFloat(getComputedStyle(document.querySelector('.main')).marginLeft)===0),'successful login closes the sidebar and gives the homepage the full viewport width');
+  const homeLayout=await p.evaluate(()=>{const top=document.querySelector('.top').getBoundingClientRect(),eyebrow=document.querySelector('.cx-hero .cx-eyebrow').getBoundingClientRect();return{top:top.top,headerBottom:top.bottom,eyebrow:eyebrow.top,gap:eyebrow.top-top.bottom,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth}});
+  ok(homeLayout.top===0&&homeLayout.gap<=110&&homeLayout.overflow===0,'homepage topbar and first fold use the viewport without excess space '+JSON.stringify(homeLayout));
   await p.click('#burger');ok(await p.evaluate(()=>!document.documentElement.classList.contains('sb-collapsed')&&document.querySelector('#burger').getAttribute('aria-expanded')==='true'),'hamburger opens the sidebar with an accurate expanded state');
   await p.click('#burger');ok(await p.evaluate(()=>document.documentElement.classList.contains('sb-collapsed')&&document.querySelector('#burger').getAttribute('aria-expanded')==='false'),'hamburger closes the sidebar with an accurate expanded state');
   await p.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(base).origin});
@@ -66,6 +68,9 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   ok((await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-recent')||'[]'))).length===0,'viewing a component does not add Recently Used');
   await p.click('.cx-code [data-cp]');await p.waitForTimeout(150);
   ok((await p.evaluate(()=>JSON.parse(localStorage.getItem('codely-recent')||'[]')))[0]==='neon-glow-button','successful recipe copy adds Recently Used');
+  await p.locator('[data-ctrls] input[type=color]').first().evaluate(el=>{el.value='#ff3366';el.dispatchEvent(new Event('input',{bubbles:true}))});await p.waitForTimeout(180);
+  await p.click('[data-copyall]');const copiedBundle=await p.evaluate(()=>navigator.clipboard.readText());
+  ok(/index\.html/.test(copiedBundle)&&/style\.css/.test(copiedBundle)&&/#ff3366/i.test(copiedBundle),'copy all files includes customized HTML and CSS in one clipboard action');
   await p.goto(base+'#recent');await p.waitForTimeout(300);
   ok(await p.isVisible('text=Recipes whose code you successfully copied'),'Recently Used explains its clipboard-based meaning');
   // Code Doctor exposes real issue categories and requires context for Other.
@@ -124,7 +129,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await ep.waitForSelector('text=Your subscription access has ended');
   ok(await ep.isVisible('text=ask an admin to confirm your renewal'),'expired member sees a clear renewal message and cannot enter the app');
   await expiredContext.close();
-  for (const r of ['#home','#components','#component/neon-glow-button','#templates','#learn','#pricing','#about','#nope-404','#library','#explore']) {
+  for (const r of ['#home','#components','#component/neon-glow-button','#templates','#learn','#about','#nope-404','#library','#explore']) {
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);
   }
@@ -355,12 +360,13 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   ok(p.url().includes('#components?q=')&&await p.locator('[data-results] .cx-comp').count()>0&&await p.getByRole('heading',{name:'Three-Tier Pricing Table',exact:true}).isVisible(),'home search uses ranked approved resources before offering AI generation');
   await p.goto(base+'#learn');await p.waitForTimeout(400);ok(await p.locator('[data-list] a').count()===11,'11 lessons');
   await p.goto(base+'#learn/accessible-forms');await p.waitForTimeout(600);ok(await p.isVisible('text=Try it in the Playground'),'lesson renders with try-it');
-  await p.goto(base+'#pricing');await p.waitForTimeout(300);ok(await p.isVisible('text=Free while Codely grows'),'pricing');
+  await p.goto(base+'#pricing');await p.waitForURL(/#account$/);ok(await p.locator('[href="#pricing"]').count()===0,'legacy pricing route redirects to account and pricing links are removed');
   await p.goto(base+'#about');await p.waitForTimeout(300);ok(await p.isVisible('h1:has-text("Built by a creator, for creators.")'),'about');
   // Dec 9 additions: Tailwind tab, editor colouring, skip link, legacy previews sandboxed
   await p.goto(base+'#component/plus-icon-faq');await p.waitForTimeout(800);
   ok(await p.locator('[data-f="tailwind"]').count()===1,'Tailwind tab on a component with a Tailwind version');
   await p.click('[data-f="tailwind"]');await p.waitForTimeout(200);ok(/group-open:after:rotate-45/.test(await p.textContent('[data-code] pre')),'Tailwind code shown');
+  ok(await p.getByText('visual customizations are not applied',{exact:false}).isVisible(),'Tailwind tab discloses that visual customizations use original values');
   await p.goto(base+'#playground/neon-glow-button');await p.waitForTimeout(900);
   ok(await p.locator('.cx-hl [data-hl] span').count()>0,'playground editor has syntax colouring');
   await p.goto(base+'#components');await p.waitForTimeout(500);

@@ -7,6 +7,16 @@ Method: heuristic walkthroughs in headless Chromium 1440×900 and 320–1920 px,
 Priority key: P0 blocks an essential journey · P1 significant · P2 moderate · P3 polish · FE future enhancement.
 Status key: OPEN · FIXED-PENDING-ACCEPTANCE (Claude 02 commit, awaiting Codex 03) · ROUTED (owner named) · NEEDS-FOUNDER.
 
+## Codex 02 integration update — 2026-12-20
+
+- PX-01: **FIXED-PENDING-INDEPENDENT-ACCEPTANCE** — product pricing/tier surfaces and the per-resource Free badge are removed; legacy `#pricing` redirects to Account. Export archives no longer make an unverified licence promise.
+- PX-02: **FIXED-PENDING-INDEPENDENT-ACCEPTANCE** — “Copy all current files” copies the selected format's customized files in one action; browser coverage verifies customized HTML and CSS are present.
+- PX-04: **FIXED for primary surfaces** — the generator remains AI Studio and the helper is Ask Codely. A complete legacy-copy sweep remains follow-up work.
+- PX-11: **DISCLOSED** — Tailwind keeps original resource design values; both the UI and exported README state this limitation.
+- PX-15, PX-22, PX-23: **INDEPENDENTLY REPRODUCED AND INTEGRATED** from Claude 02 `055bda6`.
+- PX-21: **FIXED-PENDING-FOUNDER/QA REVIEW** — the topbar is at `y=0`; the actual hero spacing source is reduced without layout hacks. Eight-width focused browser checks pass.
+- Unauthenticated same-homepage request: **BLOCKED ON SECURITY CONTRACT** — see `CODELY_HOMEPAGE_RESTORATION_REPORT.md`; the current signed-out server contract intentionally exposes only authentication assets.
+
 No P0 product-experience defect was found. The core journey works end to end on `9cc93dc`: sign in, search, open a component, customize it, preview, copy or download, ZIP export and reset. The engineering P0 items (DEF-001/002/008/013) remain in `CODELY_REMAINING_DEFECT_REGISTER.md` and are not duplicated here.
 
 | ID | Pri | Module | User scenario | Observed (exact revision 9cc93dc) | Expected | Evidence | Proposed solution | Owner | Acceptance criteria | Status |

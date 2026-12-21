@@ -135,3 +135,17 @@ Codex 02 follow-up fetch advanced `codex/agent02-core-application-repairs` from 
 | Honest quality status | 937 component-factory review warnings remain. Four serious accessibility findings are documented as audit-tool limitations and still need independent verification. Per-recipe copy/export and screen-reader validation remain incomplete. |
 | Preserved Agent 02 behavior | Search Intelligence, Functional Excellence, synchronization fixes, closed-sidebar login, Admin Console corrections and shared UI files were not replaced in this batch |
 | Transfer and continuation | Agent 03 should independently test combined checkpoint `544b6fa98cf4e2d2eee00a4c539b6021ab1db5fd`. After acceptance, semantically reconcile Claude recipes 1–22 and shared About/mascot, Code Check & Fix, Brand Kit, Playground, dashboard and navigation changes in separate reviewed batches. Preserve the 937 review warnings, four accessibility verification cases, and incomplete per-recipe copy/export and screen-reader coverage as open limitations. Do not merge the raw recovery branch into master. |
+## 2026-12-20 — protocol, Claude audit and founder-homepage integration
+
+| Field | Value |
+|---|---|
+| Source branch/base | `codex/founder-homepage-restoration` from unified `9cc93dc` |
+| Canonical protocol | `origin/main` / `f31e527` (PR #3; source `3a531cf`), semantically merged while preserving unified-app instructions |
+| Claude 02 source | `claude/claude02-product-experience` / `0c1d0da`; runtime fix `055bda6` and all 19 audit documents/evidence imported with authorship |
+| Integrated work | Founder homepage spacing; member/admin `#home`; mobile sidebar state/Escape/focus; pricing/free/licence cleanup; copy-all customized files; AI naming; Tailwind parity disclosure |
+| Component inventory | 2,186 IDs / 57 categories preserved |
+| Validation | Claude audit independently reproduced at 235/235 and maintained e2e; current lint 523/2,186; check 0 errors; maintained e2e passed; focused homepage harness passed at 8 widths and 3 themes |
+| Unresolved conflict | Public full app homepage is incompatible with the current members-only server contract; Codex 01 security/public-shell design and Codex 03 acceptance required |
+| Evidence | `CODELY_HOMEPAGE_RESTORATION_REPORT.md`, `docs/homepage-restoration/evidence/SHA256SUMS` |
+| Protected state | `main`, frozen beta, founder records, port 8080 and production unchanged |
+| Next continuation | Publish this contribution branch, independently accept it, then let Codex 01 integrate. Do not expose recipes publicly without an approved boundary. |

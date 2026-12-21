@@ -35,7 +35,6 @@ const PAGES = [
   { href: '#finder', title: 'Find My Component', summary: 'Guided finder that asks a few questions.', keywords: 'finder wizard find' },
   { href: '#studio', title: 'Mascot Studio', summary: 'Play with the Codely mascot and its animations.', keywords: 'mascot robot' },
   { href: '#settings', title: 'Settings', summary: 'Theme, motion, sound and AI connection settings.', keywords: 'settings theme motion sound' },
-  { href: '#pricing', title: 'Pricing', summary: 'Codely plans.', keywords: 'price plan' },
   { href: '#about', title: 'About Codely', summary: 'What Codely is.', keywords: 'about' }
 ];
 module.exports = { PAGES: PAGES };

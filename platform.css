@@ -383,7 +383,7 @@ html[data-motion=reduced] .cxp *{animation:none!important;transition-duration:.0
 .cx-hist small{color:var(--c-subtle);font-size:11.5px}
 
 /* ================= home ================= */
-.cx-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--sp-10);align-items:center;padding:clamp(28px,6vw,72px) 0 var(--sp-12)}
+.cx-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--sp-10);align-items:center;padding:clamp(16px,3vw,40px) 0 var(--sp-12)}
 @media (max-width:960px){.cx-hero{grid-template-columns:1fr}}
 .cx-hero h1{font:700 var(--fs-3xl)/1.04 var(--font-display);letter-spacing:-.035em;margin:14px 0 16px}
 .cx-hero h1 em{font-style:normal;color:var(--c-primary)}

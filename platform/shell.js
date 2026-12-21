@@ -427,7 +427,7 @@
     ['Home', '#home', 'home'], ['Codely Studio', '#create/studio', 'spark'], ['Gradient Maker', '#create/gradient', 'palette'], ['Background Maker', '#create/background', 'layers'], ['Motion Studio', '#create/motion', 'spark'], ['Motion Director', '#create/director', 'spark'], ['Codely 2050', '#create/2050', 'spark'], ['Design Atlas', '#create/atlas', 'palette'], ['Reference Studio', '#create/reference', 'book'], ['Unified Studio', '#create/unified', 'spark'], ['Workflow Packs', '#create/packs', 'layers'], ['My Studio designs', '#create/saved', 'folder'], ['Components', '#components', 'grid'], ['Sections', '#sections', 'layers'], ['Templates', '#templates', 'layers'], ['Animations', '#animations', 'spark'],
     ['Create a website or funnel', '#create', 'plus'], ['Playground', '#playground', 'code'], ['AI Studio', '#ai', 'spark'], ['Learn', '#learn', 'book'], ['Accessibility checker', '#a11y', 'a11y'], ['Dashboard', '#dashboard', 'home'],
     ['Projects', '#projects', 'folder'], ['Collections', '#collections', 'layers'], ['Favorites', '#favorites', 'star'], ['Brand kits', '#brand-kits', 'palette'], ['Settings', '#settings', 'gear'],
-    ['Pricing', '#pricing', 'bolt'], ['About Codely', '#about', 'user'], ['Code Library (classic)', '#library', 'list'], ['Explorer (lab)', '#explore', 'grid'], ['Find My Component', '#finder', 'search'],
+    ['About Codely', '#about', 'user'], ['Code Library (classic)', '#library', 'list'], ['Explorer (lab)', '#explore', 'grid'], ['Find My Component', '#finder', 'search'],
     ['Mascot Studio', '#studio', 'user'], ['Code Doctor', '#doctor', 'a11y'], ['Code Checker', '#checker', 'check'], ['Showcase (immersive home)', '#showcase', 'spark']
   ];
   function palette() {
@@ -443,7 +443,7 @@
       ['New component project', function () { location.hash = '#projects'; setTimeout(function () { CX.newProject && CX.newProject(); }, 50); }, 'folder'],
       ['New brand kit', function () { location.hash = '#brand-kits?new=1'; }, 'palette'],
       ['Generate a component with AI', function () { location.hash = '#ai'; }, 'spark'],
-      ['Open the classic Ask Codely chat', function () { var b = $('#ask-btn'); if (b) b.click(); }, 'spark']
+      ['Open Ask Codely', function () { var b = $('#fab'); if (b) b.click(); }, 'spark']
     ];
     function close() { scrim.remove(); document.removeEventListener('keydown', key, true); if (prev && prev.focus) prev.focus(); }
     function build() {

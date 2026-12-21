@@ -23,8 +23,11 @@ This matrix records actual integrated behavior. `PASS` requires source plus auto
 | FDR-017 | New login opens `#home` with sidebar closed and full-width content | PASS | `auth/auth.js`, `platform/account.js`, `index.html`, `app.js`, `style.css` | Browser verifies home route, pre-paint collapsed state, full-width main, hamburger open/close and ARIA state |
 | FDR-018 | Subscription-only business model with equal active-member access | Integrated in founder master; not present in this creative-source branch | Founder master `296e24b`; `CODELY_BUSINESS_MODEL.md`, authentication and account/library/Studio views | 14/14 focused policy/authentication checks and maintained browser suite passed on the founder master; independent founder acceptance remains pending |
 | FDR-019 | Interrupted sign-out remains concealed across tabs and ordinary browser restart | Tested on isolated branch | `platform/account.js`, `auth/auth.js`, `tests/e2e-auth.js`, `CODELY_SESSION_SIGNOUT_ARCHITECTURE.md`; isolated commit `45b1230` | Auth regression suite passes cross-tab, new-tab, restart, offline, retry and stale-marker scenarios; Agent 03 and founder-master integration remain pending |
+| FDR-020 | Founder-approved homepage is the default post-login destination with compact first-fold spacing | PASS pending independent acceptance | `platform.css`, `app.js`, `tests/e2e-homepage.js` | Member/admin `#home`, closed sidebar, interactive preview, eight widths, three themes, mobile Escape/focus and explicit admin console pass with synthetic accounts |
+| FDR-021 | Signed-out visitors see the same full application homepage | BLOCKED by current security contract | `AGENTS.md`, `serve.js`, `tests/e2e-homepage.js` | Full application scripts/recipes are members-only. Requires Codex 01-approved public-shell/auth boundary plus security acceptance; no client-only bypass implemented |
+| FDR-022 | Remove premature pricing/free/licensing claims | PASS pending independent acceptance | `platform/library.js`, `platform/studio.js`, `platform/shell.js`, `core/convert.js` | Product pricing links/tier UI/Free badge removed; legacy route redirects; archive licence notice is honest and review-required |
 
 ## Current component inventory
 
-- Integrated and validated: 809 registry recipes.
-- Reported by Claude but unavailable for inspection: 1,250. This is not an integrated or validated count.
+- Integrated and validated in this contribution source: 2,186 registry recipes across 57 categories.
+- No component ID or category was removed by the homepage/product correction batch.
