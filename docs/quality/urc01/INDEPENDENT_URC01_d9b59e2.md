@@ -17,6 +17,8 @@ Candidate `d9b59e2195649b9cc027289cb2eb7336ae009466` on `codex/urc-01-integratio
 | Founder synchronization | **BLOCKED.** No redacted Codex 01 founder evidence was available. Clean Cloud main and fetched GitHub main matched `b5ad3e8aa39175e673e88fc6126be33a44b7a572`. Cloud loopback data does not verify founder localhost. |
 | Hosted activation and approval | **BLOCKED.** The isolated beta fixture is not hosted acceptance. The published audio variant is separate and remains pending owner listening approval and integration if required. |
 
+See the [controlled-beta decision gates](CONTROLLED_BETA_GATES.md) for the remaining environment and standalone export evidence, plus the component quality follow-up.
+
 ## Small serial performance comparison
 
 Same Cloud machine, Chromium and authenticated loopback procedure, synthetic data and external requests blocked. Compared `d9b59e2` against `dbb15f6` in serial. Each revision supplied two warm Home measurements and two samples per viewport. Values are local medians, not stable production estimates.
