@@ -37,6 +37,10 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.fill('#au-email','e2e@example.com');await p.fill('#au-pass','correct horse battery staple');await p.click('button[type=submit]');
   await p.waitForSelector('#cx-acct',{timeout:15000});await p.waitForTimeout(600);
   ok(await p.locator('script[src="recipes-1.js"]').count()===1,'signed in: the app loads');
+  ok(new URL(p.url()).hash==='#home','successful member login opens the homepage');
+  ok(await p.evaluate(()=>document.documentElement.classList.contains('sb-collapsed')&&!document.querySelector('#sb').classList.contains('on')&&parseFloat(getComputedStyle(document.querySelector('.main')).marginLeft)===0),'successful login closes the sidebar and gives the homepage the full viewport width');
+  const homeLayout=await p.evaluate(()=>{const top=document.querySelector('.top').getBoundingClientRect(),eyebrow=document.querySelector('.cx-hero .cx-eyebrow').getBoundingClientRect();return{top:top.top,headerBottom:top.bottom,eyebrow:eyebrow.top,gap:eyebrow.top-top.bottom,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth}});
+  ok(homeLayout.top===0&&homeLayout.gap<=110&&homeLayout.overflow===0,'homepage topbar and first fold use the viewport without excess space '+JSON.stringify(homeLayout));
   await p.goto(base+'#account');await p.waitForTimeout(500);
   ok(await p.locator('input[type="email"]:visible').count()===0&&await p.isVisible('text=Your sign-in email cannot be changed.'),'account email is read-only');
   await p.fill('#ac-name','E2E Profile');await p.click('[data-name-form] button[type="submit"]');await p.waitForSelector('text=Your name was set once and is now locked.');
@@ -81,7 +85,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await ep.waitForSelector('text=Your subscription access has ended');
   ok(await ep.isVisible('text=ask an admin to confirm your renewal'),'expired member sees a clear renewal message and cannot enter the app');
   await expiredContext.close();
-  for (const r of ['#home','#components','#component/neon-glow-button','#templates','#learn','#pricing','#about','#nope-404','#library','#explore']) {
+  for (const r of ['#home','#components','#component/neon-glow-button','#templates','#learn','#about','#nope-404','#library','#explore']) {
     await p.goto(base+r); await p.waitForTimeout(700);
     ok(await p.locator('h1').count()>0, 'renders '+r);
   }
@@ -259,12 +263,13 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   ok(await p.isVisible('[data-res] [data-pg]'),'home prompt runs AI directly');
   await p.goto(base+'#learn');await p.waitForTimeout(400);ok(await p.locator('[data-list] a').count()===11,'11 lessons');
   await p.goto(base+'#learn/accessible-forms');await p.waitForTimeout(600);ok(await p.isVisible('text=Try it in the Playground'),'lesson renders with try-it');
-  await p.goto(base+'#pricing');await p.waitForTimeout(300);ok(await p.isVisible('text=Free while Codely grows'),'pricing');
+  await p.goto(base+'#pricing');await p.waitForURL(/#account$/);ok(await p.locator('[href="#pricing"]').count()===0,'legacy pricing route redirects to account and pricing links are removed');
   await p.goto(base+'#about');await p.waitForTimeout(300);ok(await p.isVisible('h1:has-text("Built by a creator, for creators.")'),'about');
   // Dec 9 additions: Tailwind tab, editor colouring, skip link, legacy previews sandboxed
   await p.goto(base+'#component/plus-icon-faq');await p.waitForTimeout(800);
   ok(await p.locator('[data-f="tailwind"]').count()===1,'Tailwind tab on a component with a Tailwind version');
   await p.click('[data-f="tailwind"]');await p.waitForTimeout(200);ok(/group-open:after:rotate-45/.test(await p.textContent('[data-code] pre')),'Tailwind code shown');
+  ok(await p.getByText('visual customizations are not applied',{exact:false}).isVisible(),'Tailwind tab discloses that visual customizations use original values');
   await p.goto(base+'#playground/neon-glow-button');await p.waitForTimeout(900);
   ok(await p.locator('.cx-hl [data-hl] span').count()>0,'playground editor has syntax colouring');
   await p.goto(base+'#components');await p.waitForTimeout(500);

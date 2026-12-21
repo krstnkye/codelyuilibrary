@@ -258,7 +258,7 @@
       dependencies: ['tailwindcss@>=3.4'], install: 'npm install -D tailwindcss   # then follow tailwindcss.com/docs/installation for your build tool',
       placement: 'Paste the markup into a template that your Tailwind build scans (content paths in tailwind.config).',
       usage: 'Works as plain HTML or inside JSX (rename class to className).',
-      limitations: ['Uses Tailwind default theme classes plus a few arbitrary values like bg-[#B9F36B].']
+      limitations: ['Uses Tailwind default theme classes plus a few arbitrary values like bg-[#B9F36B].', 'This Tailwind implementation uses the resource\'s original design values; Codely visual customizations are not applied to this format.']
     };
   }
 
@@ -279,7 +279,7 @@
 
   /* README that ships with every export (deps, install, placement, usage, limitations, a11y). */
   function readme(name, results, a11y) {
-    var s = '# ' + name + '\n\nExported from Codely UI Library. Original code by the Codely Team; free to use in your projects.\n';
+    var s = '# ' + name + '\n\nExported from Codely UI Library. Original code by the Codely Team. Licence terms are not included in this archive; confirm permitted use with the project owner before publishing or distributing it.\n';
     results.forEach(function (r) {
       if (!r) return;
       s += '\n## ' + r.label + '\n\n**Files:** ' + r.files.map(function (f) { return '`' + f.path + '`'; }).join(', ') + '\n\n';

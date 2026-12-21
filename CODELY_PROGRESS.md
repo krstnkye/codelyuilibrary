@@ -83,3 +83,7 @@ Updated: 2026-12-20
 ## URC-01 independent acceptance
 
 - Codex 03 maintains [the URC-01 QA handoff](docs/quality/urc01/README.md). Focused tests are calibrated against the earlier provisional candidate, with independent acceptance blocked on Codex 02's exact integrated SHA. Controlled beta remains NOT READY. Production remains HOLD.
+
+## 2026-12-20 founder homepage and product-experience checkpoint
+
+The founder homepage retains its original two-column first fold while removing excess hero spacing; member and administrator login open `#home` with the sidebar closed, and the explicit administrator console remains available. Product pricing/tier claims, Free badges, and unverified export licensing claims are removed. Customized multi-file clipboard export is covered by maintained browser tests. The signed-out full-app homepage remains blocked on the current members-only server boundary and is routed to Codex 01 for a secure public-shell decision. Production remains HOLD.

@@ -25,7 +25,7 @@
     var handoff = CX.aiHandoff || null; CX.aiHandoff = null;
     var ctrl = null, lastInput = null, provider = null, status = null, current = null;
 
-    root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">AI Studio</span><h1>Ask Codely</h1><p>Generate, remix, repair, explain and convert UI code. Every result opens in an isolated preview you can test before you use it.</p></div><div class="cx-provider" data-prov style="max-width:420px"><span class="cx-spin"></span> Checking AI provider…</div></div>' +
+    root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Creative development</span><h1>AI Studio</h1><p>Generate, remix, repair, explain and convert UI code. Every result opens in an isolated preview you can test before you use it.</p></div><div class="cx-provider" data-prov style="max-width:420px"><span class="cx-spin"></span> Checking AI provider…</div></div>' +
       '<div class="cx-ai"><div class="cx-stack"><div class="cx-modes" role="group" aria-label="AI mode">' + MODES.map(function (m) { return '<button type="button" class="cx-mode" data-mode="' + m.k + '" aria-pressed="' + (m.k === mode) + '">' + icon(m.ic) + '<b>' + m.n + '</b><span style="font-size:12px">' + m.d + '</span></button>'; }).join('') + '</div>' +
       '<form class="cx-card cx-stack" data-form novalidate></form>' +
       '<div class="cx-disclose">' + icon('warn') + '<span>AI output can be wrong. Review the code, test it in the preview and run the accessibility check before you ship it.</span></div>' +
@@ -260,17 +260,8 @@
 
   /* ================= PRICING ================= */
   V.pricing = function (root) {
-    CX.setMeta('Pricing', 'Codely is free while it grows. Pro and Team plans are coming soon.');
-    var n = CX.reg.list.length;
-    function plan(name, price, desc, feats, cta, hi) {
-      return '<div class="cx-card cx-stack" style="' + (hi ? 'border-color:var(--c-primary-line);box-shadow:0 0 0 1px var(--c-primary-line)' : '') + '"><div class="cx-row" style="justify-content:space-between"><h2 style="font-size:20px">' + name + '</h2>' + (hi ? '<span class="cx-badge pri">Available now</span>' : '<span class="cx-badge vio">Coming Soon</span>') + '</div><div style="font:700 30px/1 var(--font-head)">' + price + '</div><p class="cx-muted" style="margin:0">' + desc + '</p><ul style="margin:0;padding-left:18px;color:var(--c-muted);line-height:1.9">' + feats.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' + cta + '</div>';
-    }
-    root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Pricing</span><h1>Free while Codely grows</h1><p>Everything that works today is free. Paid plans will add hosted AI credits, cloud sync and team features. No prices are set yet.</p></div></div>' +
-      '<div class="cx-grid" style="--min:280px">' +
-      plan('Free', '$0', 'For creators, designers and developers.', ['All ' + n + ' components with live previews', 'Playground with versions and visual controls', 'AI Studio in demo mode, or connect your own AI provider on your server', 'Projects, collections, favorites and brand kits (stored in your browser)', 'Export to HTML, React, TypeScript, Next.js and Systeme.io', 'Accessibility checker'], '<a class="btn pri" href="#components">Start building</a>', true) +
-      plan('Pro', 'Coming Soon', 'For freelancers who ship every week.', ['Hosted AI generation (no server setup)', 'Cloud sync across devices', 'Private share links with expiry', 'Priority new components'], '<button type="button" class="btn" disabled>Coming Soon</button>') +
-      plan('Team', 'Coming Soon', 'For agencies and product teams.', ['Shared projects and brand kits', 'Roles and permissions', 'Review comments on components'], '<button type="button" class="btn" disabled>Coming Soon</button>') +
-      '</div><section class="cx-section"><h2>Questions</h2><div class="cx-stack cx-mt-s">' + [['Can I use the components in client work?', 'Yes. Components in the library are original work by the Codely Team and are free to use in personal and commercial projects. See the README in each export.'], ['Do I need an API key?', 'No. AI Studio runs in demo mode without one. If you host Codely yourself you can add a key on the server to use a real AI model; it is never sent to the browser.'], ['Where is my data stored?', 'In your browser (local storage). Export it from Settings to back it up or move it to another browser.']].map(function (f) { return '<details class="cx-panel"><summary style="cursor:pointer;font-weight:600">' + f[0] + '</summary><p class="cx-muted" style="margin:8px 0 0">' + f[1] + '</p></details>'; }).join('') + '</div></section>' + CX.footer() + '</div>';
+    root.innerHTML = '';
+    location.hash = '#account';
   };
 
   /* ================= ABOUT ================= */

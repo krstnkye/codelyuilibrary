@@ -30,7 +30,8 @@
     "components:scaffold": "node tools/component-factory.js scaffold",
     "test": "node --test",
     "lint": "node tests/lint.js",
-    "e2e": "node tests/e2e.js"
+    "e2e": "node tests/e2e.js",
+    "e2e:home": "node tests/e2e-homepage.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0"

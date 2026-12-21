@@ -1,17 +1,17 @@
 {
-  "syncedAt": "2026-12-11T06:02:31.571Z",
-  "previousSync": "2026-12-10T16:31:23.747Z",
-  "durationMs": 638,
+  "syncedAt": "2026-12-21T05:56:03.768Z",
+  "previousSync": "2026-12-11T06:02:31.571Z",
+  "durationMs": 241,
   "totals": {
     "components": 809,
     "categories": 57,
     "prompts": 42,
-    "docs": 83,
-    "resources": 949,
+    "docs": 82,
+    "resources": 948,
     "resourceTypes": {
       "component": 809,
       "prompt": 42,
-      "documentation": 35,
+      "documentation": 34,
       "product": 6,
       "smart-block": 4,
       "design-system": 1,
@@ -32,22 +32,18 @@
     "removed": []
   },
   "promptChanges": {
-    "added": [
-      "focused-website-change",
-      "continue-unfinished-project"
-    ],
+    "added": [],
     "updated": [],
     "renamed": [],
     "removed": []
   },
   "resourceChanges": {
-    "added": [
-      "prompt:focused-website-change",
-      "prompt:continue-unfinished-project"
-    ],
+    "added": [],
     "updated": [],
     "renamed": [],
-    "removed": []
+    "removed": [
+      "documentation:pricing"
+    ]
   },
   "validation": {
     "errors": [],

@@ -706,6 +706,7 @@ html.sb-collapsed .sb{transform:translateX(-100%)}
 html.sb-collapsed .main{margin-left:0}
 html.sb-collapsed .xr-cols{left:0}
 @media (max-width:900px){
+  .main{transition:none}
   html.sb-collapsed .sb.on,.sb.on{transform:none}
 }
 
