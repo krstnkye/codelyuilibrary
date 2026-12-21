@@ -76,6 +76,16 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   ok(await p.inputValue('#c2050-t-Sitename') === 'Pulse Lab', 'customisation is remembered after reload');
   await p.click('text=Reset to blueprint'); await p.waitForTimeout(200);
   ok(await p.inputValue('#c2050-t-Sitename') === 'Echo', 'Reset returns to the blueprint');
+  ok(/No Brand Kits yet/.test(await p.textContent('.cx-st-2050-kit')), 'Brand Kit section links to Brand Kits when none exist');
+  await p.evaluate(() => { CX.store.saveBrandKit({ name: 'E2E Kit', mode: 'dark', colors: { primary: '#33CC99', secondary: '#AA88FF', accent: '#33CC99', background: '#101820', surface: '#1A2530', text: '#F2F2F2', muted: '#9AA5B1', lightBackground: '#F7F7F2', lightText: '#101820' }, fonts: { heading: 'Space Grotesk', body: 'Inter', code: 'JetBrains Mono' }, radius: 12, spacing: 'comfortable', shadow: 'soft', motion: { duration: 300, easing: 'standard', distance: 16, stagger: 60, reduced: 'none', profile: 'cinematic' } }); });
+  await p.goto(base + '#home'); await p.waitForTimeout(300); await p.goto(base + '#create/2050?x=echo'); await p.waitForTimeout(800);
+  await p.click('text=Apply Brand Kit'); await p.waitForTimeout(500);
+  f = await demoFrame();
+  ok(f && await f.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim().toLowerCase() === '#101820' && getComputedStyle(document.documentElement).getPropertyValue('--accent').trim().toLowerCase() === '#33cc99'), 'Brand Kit colours reach the live demo');
+  ok(/Motion intensity 85/.test(await p.textContent('.cx-st-2050-kitnotes')) && await p.inputValue('#c2050-r-intensity') === '85', 'Brand Kit motion profile sets intensity and the notes say what changed');
+  ok(/Brand/.test(await p.textContent('.cx-st-2050-changes')), 'changes list records the Brand Kit');
+  await p.click('.cx-st-2050-kitbtns >> text=Undo'); await p.waitForTimeout(400);
+  ok(await f.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim().toLowerCase() !== '#33cc99'), 'Undo restores the previous colours');
 
   /* the other two demos and a prompt-only experience */
   for (const id of ['monolith', 'chronos']) {
