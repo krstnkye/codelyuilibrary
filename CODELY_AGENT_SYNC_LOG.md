@@ -174,3 +174,17 @@ Codex 02 follow-up fetch advanced `codex/agent02-core-application-repairs` from 
 | Conflict resolution | Shared application files were reconciled semantically. Beta/data-environment safeguards, Tailwind export parity, motion runtime controls, responsive Admin Console repair, post-login sidebar state, and accessibility relationships were combined rather than replaced. |
 | Protected state | `main`, protected branches, frozen beta, founder data, beta activation and production remain unchanged. |
 | Remaining acceptance | Run the exact committed candidate through direct browser gates, beta runtime, workflow evidence/verdict, maintained browser suites, CI, and Codex 03 independent acceptance. Automated evidence is not release acceptance. |
+
+## 2026-12-21 — URC-01 integrated application candidate validated locally
+
+| Field | Value |
+|---|---|
+| Tested application checkpoint | `55b821e246340e97e2b2281317a7a50521d85c01` on `codex/urc-01-integration` |
+| Source reconciliation | Accepted main `b5ad3e8aa39175e673e88fc6126be33a44b7a572`, provisional `dbb15f6bb1a8803bf183bbde29c2e25215b6026e`, Codex 03 recovery/acceptance infrastructure, and the focused URC remediation were semantically combined. |
+| Completed repairs | 360px Admin overflow, pricing/Free labeling, beta-expiry copy, customized copy/Tailwind ZIP parity, Creator project discovery, planning-objective privacy, false recovery banner, compiled README, current WordPress help, and Agent Pack README collision. |
+| Inventory and checks | 2,186 IDs / 57 categories; lint 522/2,186; repository and Knowledge errors 0; 937 review warnings retained. |
+| Regression evidence | Unit 250/250; maintained Chromium all PASS; direct URC browser 4/4; beta runtime 7/7; workflow verdict 7/7; workflow-verdict unit 3/3. |
+| Performance evidence | Local controlled probe: warm ready 393–419 ms; decoded JS 4,869,852 bytes; no browser errors. Eager recipe loading remains open. |
+| Unintegrated reviewed source | Audio branch `61dc65111d76bb1da8dfb76980aaa862c3b10af2` is not ancestral and overlaps shared files; selective integration and listening approval remain required. |
+| Protected state | Main, frozen beta, founder data, beta activation and production unchanged. |
+| Next continuation | Publish and remotely verify this branch, require passing GitHub Actions, then hand the exact candidate to Codex 03. Codex 01 remains the integration/release owner. |

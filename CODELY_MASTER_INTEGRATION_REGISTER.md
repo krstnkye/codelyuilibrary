@@ -45,3 +45,13 @@ Status: active isolated rehearsal; production release **HOLD**. Candidate branch
 - Phase 11 non-component QA infrastructure is now integrated as `eb35944`, `960d2fc`, `5d30e2e`, `330d2d9`, `e9a8bdb` and `c3d8027`: ZIP classification, failure records, CSS-valid probing, stabilization selection, motion acceptance and the reproducible SYS-03 ledger. Focused quality tests pass 17/17; lint passes 431 files/2,186 recipes.
 
 Immediate next integration action: publish the current documented candidate, hand its exact SHA to Codex 03, and obtain the inaccessible exact 22-row comparison plus 986-component acceptance matrix before importing the 15 Codex 03 v5 and seven Claude 01 recipe bodies individually.
+
+## URC-01 candidate handoff (Codex 02)
+
+- Branch: `codex/urc-01-integration`.
+- Tested application checkpoint: `55b821e246340e97e2b2281317a7a50521d85c01`.
+- Base: accepted beta-infrastructure main `b5ad3e8aa39175e673e88fc6126be33a44b7a572`.
+- Integrated provisional parent: `dbb15f6bb1a8803bf183bbde29c2e25215b6026e` through merge checkpoint `6b83d353600a2237cd33479c849f1d868bdb6a16`.
+- Local acceptance: 2,186 IDs / 57 categories; 250/250 unit tests; full maintained Chromium PASS; URC browser 4/4; beta runtime 7/7; workflow gates 7/7; zero repository or Knowledge errors.
+- Preserved limitations: 937 component review warnings; 4.87 MB eager decoded JavaScript; audio `61dc651` unintegrated pending selective review and listening approval; exact-candidate independent QA and founder acceptance pending.
+- Integration instruction: Codex 01 should review the merge parents and focused commits, then request Codex 03 acceptance of the exact published branch head. Do not activate beta, modify main or deploy until that evidence and founder approval exist.
