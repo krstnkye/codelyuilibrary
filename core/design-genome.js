@@ -6,7 +6,11 @@
    It is not a second token system: toBrandKit()/toDesignSystem() return the existing shapes and
    toCSS() extends CodelyBrand.toCSS().
    Every audit finding says whether it was measured (WCAG contrast maths) or is a rule of thumb.
-   Nothing here is an independent judgement of design quality. Pure functions, no DOM. */
+   Nothing here is an independent judgement of design quality. Pure functions, no DOM.
+   v1.1 (additive, same schema version): bridges to the two Studio shapes that landed with the
+   URC-01 candidate, Design Atlas tokens (platform/studio-atlas.js) and Motion Director profiles
+   (core/motion.js), so one identity can move between Brand Kits, Creator, Atlas and Director.
+   Bridges report what they cannot carry (`lossy`) instead of dropping it silently. */
 (function (root, factory) {
   var m;
   if (typeof module === 'object' && module.exports) { m = factory(require('./brand.js')); module.exports = m; }
@@ -18,6 +22,14 @@
   var SPACING = ['compact', 'comfortable', 'spacious'], SHADOWS = ['none', 'soft', 'strong', 'glow'], MODES = ['dark', 'light', 'both'];
   var EASINGS = { standard: 'cubic-bezier(.2,0,0,1)', emphasized: 'cubic-bezier(.2,.8,.2,1)', 'ease-out': 'ease-out', linear: 'linear' };
   var REDUCED = ['none', 'fade'];
+  /* Copies of Motion Director's ids and curves (core/motion.js). tests/design-genome.test.js fails if they drift. */
+  var PROFILES = ['minimal', 'professional', 'editorial', 'energetic', 'cinematic', 'futuristic', 'experimental'];
+  var DIRECTOR_EASES = {
+    linear: 'linear', ease: 'ease', 'ease-in': 'ease-in', 'ease-out': 'ease-out', 'ease-in-out': 'ease-in-out',
+    snappy: 'cubic-bezier(.2,.8,.2,1)', 'out-quart': 'cubic-bezier(.25,1,.5,1)', 'out-expo': 'cubic-bezier(.16,1,.3,1)',
+    'out-circ': 'cubic-bezier(0,.55,.45,1)', 'out-back': 'cubic-bezier(.34,1.56,.64,1)', 'in-out-cubic': 'cubic-bezier(.65,0,.35,1)',
+    'in-out-sine': 'cubic-bezier(.37,0,.63,1)', 'in-quart': 'cubic-bezier(.5,0,.75,0)'
+  };
   var RATIOS = { '1.125': 'Major second', '1.2': 'Minor third', '1.25': 'Major third', '1.333': 'Perfect fourth', '1.5': 'Perfect fifth', '1.618': 'Golden ratio' };
   var MOTION = { duration: 240, easing: 'standard', distance: 16, stagger: 60, reduced: 'none' };
   var TYPE = { base: 16, ratio: 1.25, lineHeight: 1.6 };
@@ -80,9 +92,9 @@
         mode: pick(id.mode, MODES, 'dark', err, 'identity.mode')
       },
       motion: {
-        duration: Math.round(num(m.duration, MOTION.duration, 0, 1200, err, 'motion.duration')),
+        duration: Math.round(num(m.duration, MOTION.duration, 0, 1600, err, 'motion.duration')),
         easing: pick(m.easing, Object.keys(EASINGS), MOTION.easing, err, 'motion.easing'),
-        distance: Math.round(num(m.distance, MOTION.distance, 0, 64, err, 'motion.distance')),
+        distance: Math.round(num(m.distance, MOTION.distance, 0, 80, err, 'motion.distance')),
         stagger: Math.round(num(m.stagger, MOTION.stagger, 0, 300, err, 'motion.stagger')),
         reduced: pick(m.reduced, REDUCED, MOTION.reduced, err, 'motion.reduced')
       },
@@ -93,6 +105,10 @@
       },
       source: { kind: kind }
     };
+    if (m.profile != null && m.profile !== '') g.motion.profile = pick(m.profile, PROFILES, undefined, err, 'motion.profile');
+    if (m.ease != null && m.ease !== '') g.motion.ease = pick(m.ease, Object.keys(DIRECTOR_EASES), undefined, err, 'motion.ease');
+    if (g.motion.profile === undefined) delete g.motion.profile;
+    if (g.motion.ease === undefined) delete g.motion.ease;
     return err.length ? { ok: false, errors: err, genome: g } : { ok: true, errors: [], genome: g };
   }
   function create(input) {
@@ -187,7 +203,7 @@
 
   function toCSS(g) {
     var m = g.motion, rm = reducedMotion(m), lines = [':root {'];
-    lines.push('  --motion-duration: ' + m.duration + 'ms;', '  --motion-easing: ' + EASINGS[m.easing] + ';', '  --motion-distance: ' + m.distance + 'px;', '  --motion-stagger: ' + m.stagger + 'ms;');
+    lines.push('  --motion-duration: ' + m.duration + 'ms;', '  --motion-easing: ' + (m.ease ? DIRECTOR_EASES[m.ease] : EASINGS[m.easing]) + ';', '  --motion-distance: ' + m.distance + 'px;', '  --motion-stagger: ' + m.stagger + 'ms;');
     lines.push('  --type-base: ' + g.type.base + 'px;', '  --type-line-height: ' + g.type.lineHeight + ';');
     typeScale(g.type).forEach(function (s) { lines.push('  --type-' + s.name + ': ' + s.rem + 'rem;'); });
     lines.push('}', '@media (prefers-reduced-motion: reduce) {', '  :root {', '    --motion-duration: ' + rm.duration + 'ms;', '    --motion-distance: 0px;', '    --motion-stagger: 0ms;', '  }', '}');
@@ -195,7 +211,75 @@
   }
   function serialize(g) { return JSON.stringify({ schema: SCHEMA, version: VERSION, name: g.name, identity: g.identity, motion: g.motion, type: g.type }, null, 2) + '\n'; }
 
+  /* ---------- Bridges to the Studio shapes (v1.1) ---------- */
+
+  /* Design Atlas keeps a flat token object and a numeric spacing unit. */
+  var ATLAS_COLORS = ['primary', 'secondary', 'accent', 'background', 'surface', 'text', 'muted'];
+  var UNIT_FOR = { compact: 2, comfortable: 4, spacious: 8 };
+  function spacingFromUnit(u) { u = Number(u); return !isFinite(u) ? 'comfortable' : u <= 2 ? 'compact' : u <= 4 ? 'comfortable' : 'spacious'; }
+
+  function fromAtlas(tokens, name) {
+    if (!plain(tokens)) return { ok: false, errors: ['Atlas tokens must be an object.'], lossy: [] };
+    var colors = {}, lossy = [];
+    ATLAS_COLORS.forEach(function (k) { if (tokens[k] != null) colors[k] = tokens[k]; });
+    var fonts = {};
+    if (tokens.fontHeading) fonts.heading = tokens.fontHeading;
+    if (tokens.fontBody) fonts.body = tokens.fontBody;
+    if (tokens.fontMono) fonts.code = tokens.fontMono;
+    var spacing = spacingFromUnit(tokens.spacingUnit);
+    if (tokens.spacingUnit != null && UNIT_FOR[spacing] !== Number(tokens.spacingUnit)) lossy.push('spacingUnit ' + clean(tokens.spacingUnit, 6) + 'px is stored as the "' + spacing + '" density (' + UNIT_FOR[spacing] + 'px unit).');
+    var r = parse({ name: name || 'Design Atlas tokens', colors: colors, fonts: fonts, radius: tokens.radius, spacing: spacing, mode: 'dark' });
+    if (r.genome) r.genome.source = { kind: 'atlas' };
+    r.lossy = lossy;
+    return r;
+  }
+  function toAtlas(g) {
+    var c = g.identity.colors, f = g.identity.fonts, out = {};
+    ATLAS_COLORS.forEach(function (k) { out[k] = c[k] || Brand.DEFAULTS[k]; });
+    out.fontHeading = f.heading || 'Space Grotesk';
+    out.fontBody = f.body || 'Inter';
+    out.fontMono = f.code || 'JetBrains Mono';
+    out.radius = g.identity.radius;
+    out.spacingUnit = UNIT_FOR[g.identity.spacing];
+    return out;
+  }
+
+  /* Motion Director keeps a project motion profile. The genome carries the profile id, the exact
+     curve and the four timing values; the profile's own reveal/hero/hover/page choices come back
+     from the profile. Anything customised beyond that is listed in `lossy`. */
+  var EASE_TO_DIRECTOR = { standard: 'out-quart', emphasized: 'snappy', 'ease-out': 'ease-out', linear: 'linear' };
+  var EASE_FROM_DIRECTOR = { snappy: 'emphasized', 'ease-out': 'ease-out', linear: 'linear' };
+  var DIRECTOR_EXTRAS = ['reveal', 'hero', 'hover', 'page', 'parallax', 'loops', 'intensity', 'repeat'];
+  function fromDirector(cfg, base, profileDefaults) {
+    if (!plain(cfg)) return { ok: false, errors: ['Director config must be an object.'], lossy: [] };
+    var g = base ? JSON.parse(JSON.stringify(base)) : create({ name: cfg.name || 'Motion Director profile' });
+    var lossy = [], d = profileDefaults;
+    g.motion = {
+      duration: cfg.dur, easing: EASE_FROM_DIRECTOR[cfg.ease] || 'standard', distance: cfg.dist, stagger: cfg.stagger,
+      reduced: cfg.reduced === 'fade' ? 'fade' : 'none', profile: cfg.profile, ease: cfg.ease
+    };
+    if (plain(d)) DIRECTOR_EXTRAS.forEach(function (k) { if (cfg[k] != null && d[k] != null && cfg[k] !== d[k]) lossy.push(k + ' "' + clean(cfg[k], 20) + '" differs from the ' + clean(cfg.profile, 20) + ' profile and is not stored in the genome.'); });
+    if (plain(cfg.hierarchy) && (cfg.hierarchy.secondary !== 0.8 || cfg.hierarchy.tertiary !== 0.6)) lossy.push('Custom hierarchy timing is not stored in the genome.');
+    var r = parse(g);
+    if (r.genome) r.genome.source = { kind: 'director' };
+    r.lossy = lossy;
+    return r;
+  }
+  function toDirector(g) {
+    var m = g.motion;
+    return {
+      v: 1, kind: 'director', name: g.name, profile: m.profile || 'professional',
+      dur: Math.max(150, m.duration), ease: m.ease || EASE_TO_DIRECTOR[m.easing], dist: m.distance, stagger: m.stagger,
+      reduced: m.reduced === 'fade' ? 'fade' : 'static'
+    };
+  }
+
+  /* One identity, every shape Codely stores. */
+  function identities(g) { return { brandKit: toBrandKit(g), designSystem: toDesignSystem(g), atlas: toAtlas(g), director: toDirector(g) }; }
+
   return {
+    PROFILES: PROFILES, DIRECTOR_EASES: DIRECTOR_EASES,
+    fromAtlas: fromAtlas, toAtlas: toAtlas, fromDirector: fromDirector, toDirector: toDirector, identities: identities,
     SCHEMA: SCHEMA, VERSION: VERSION, EASINGS: EASINGS, RATIOS: RATIOS, NOTE: NOTE,
     parse: parse, create: create, toBrandKit: toBrandKit, toDesignSystem: toDesignSystem,
     typeScale: typeScale, reducedMotion: reducedMotion, audit: audit, harmony: harmony,
