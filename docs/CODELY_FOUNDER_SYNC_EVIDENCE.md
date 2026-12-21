@@ -40,3 +40,18 @@ The remote currently exposes candidate `d9b59e2` and an Agent 03 acceptance bran
 - Read-only founder preflight: passed with a version-1 founder marker and three account records. No identity or sensitive field was emitted.
 
 The repository still reports the pre-existing 69 component review warnings and four Knowledge warnings; this readiness batch neither suppresses nor reclassifies them.
+
+## Exact URC-01 Windows verification
+
+Verification date: 2026-12-21. Candidate: `d9b59e2195649b9cc027289cb2eb7336ae009466`. Machine label: founder laptop (`KEEYAHN`). This section contains no founder identity, account record, credential, cookie, session token or private data path.
+
+- The normally visible checkout remained clean on its existing Claude branch at `f423842`; it was not switched, reset or updated. GitHub `main` remained `b5ad3e8`. Port 8080 was idle before the rehearsal.
+- A new isolated worktree outside OneDrive was pinned to the exact accepted candidate. `npm ci --ignore-scripts` installed the locked dependencies under Node 26/npm 11 and reported zero vulnerabilities.
+- `npm run verify -- --browser` passed on Windows: lint covered 522 files and 2,186 recipes; repository checks found 2,186 unique IDs across 57 categories, zero registry errors, and zero Knowledge errors/warnings; 250/250 automated tests passed; session health passed; the complete maintained Chromium suite passed.
+- The candidate was launched through the repository's existing `npm run dev:sync` workflow on `http://localhost:8080`. Startup diagnostics identified source `d9b59e2`, PID 20808 and `Synthetic testing`; beta was off. Normal member authentication succeeded in Chrome and the loaded application visibly reported 2,186 components.
+- A canonical 12-file standalone project was generated outside the repository. The entry-point SHA-256 was `9b74dc3657c9070c5e3f80038e9e55ca12ca479540a10ddbc0adc7b28384969f`.
+- Windows Chrome rendered the standalone home page directly from `file://`, including styles. Root-relative links then resolved outside the export directory, so direct-file multipage navigation is not complete and is not accepted as the supported workflow.
+- Serving the same export over loopback HTTP rendered the home page and navigated successfully to `/features/`. Local HTTP is the verified multipage launch procedure for this export format.
+- The review server uses a disposable generated account store and disposable member account. It does not read or modify the founder account store. Its data is removed when the `dev:sync` process is stopped.
+
+This closes the missing exact-candidate Windows/localhost execution evidence. It does not authorize integration into `main`, beta activation or production deployment. The remaining controlled-beta gates and founder approval remain governed by Agent 03's acceptance record.

@@ -12,6 +12,7 @@ Review `codex/founder-local-readiness` at `77f9ad0abe2fe680b5f30653ec02be3713aba
 - The external founder marker/account fingerprint passed a read-only preflight with three records. No identity, credential, token, hash or private path is included in source evidence.
 - Do not run the founder launcher from this topic branch. After review, authorized integration to `main`, and an exact `CODELY_APPROVED_COMMIT`, back up the store and run `START_CODELY.ps1 -Sync -CheckOnly` before starting localhost:8080.
 - URC-01 candidate `d9b59e2` and the latest fetched QA evidence `e3dbfae` are visible remotely but were not integrated or activated by this batch. The QA evidence keeps controlled beta **NOT READY** pending founder-localhost and remaining release gates.
+- Exact-candidate Windows follow-up is now recorded in `docs/CODELY_FOUNDER_SYNC_EVIDENCE.md`: full verify passed at `d9b59e2`, localhost:8080 served that SHA with synthetic data and beta off, normal browser authentication exposed 2,186 components, and the canonical export passed its HTTP multipage workflow. Direct-file home rendering works but root-relative multipage navigation does not.
 
 ## Controlled private-beta recovery
 
