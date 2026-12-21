@@ -32,7 +32,7 @@ Tiers: **T1** immediately valuable and safe during URC-01 (isolated, additive, n
 | # | Initiative (plan §) | Tier | Status now | Build on | Owner | Acceptance standard (summary) |
 |---|---|---|---|---|---|---|
 | G1 | Design Genome engine + Atlas/Director bridges (§5) | T1 | **Experimental, unit-validated** (15 tests) on `claude/claude02-innovation-roadmap-v2` | Brand Kits, Creator directions, project `designSystem`, Atlas tokens, Director profiles | Claude 02 prototype; Agent 01 contract review; Agent 03 acceptance | See §3 |
-| N1 | Consolidate Studio navigation: one "Studio" sidebar entry, tools as cards inside it; merge the two hubs (§3, §13) | T2 | Planned (founder decision D1) | `#create/studio` hub, `#create/unified` workflows, existing routes unchanged | Agent 02 (shared shell), Claude 02 IA spec | Sidebar fixed links drop from 34 to 25 or fewer; every old `#create/*` route still opens; command palette still finds each tool by name; keyboard path into each tool in 2 steps or fewer; three themes + 360px |
+| N1 | Consolidate Studio navigation: one "Studio" sidebar entry, tools as cards inside it; merge the two hubs (§3, §13) | T2 | Planned; **founder approved (D1, 2026-12-21)** | `#create/studio` hub, `#create/unified` workflows, existing routes unchanged | Agent 02 (shared shell), Claude 02 IA spec | Sidebar fixed links drop from 34 to 25 or fewer; every old `#create/*` route still opens; command palette still finds each tool by name; keyboard path into each tool in 2 steps or fewer; three themes + 360px |
 | G2 | One identity everywhere: Atlas and Director "Save" also offer "Save as Brand Kit"; Brand Kits import Atlas/Director files (§5) | T2 | Engine ready (G1 bridges); UI planned | `#brand-kits`, `CodelyGenome.identities()` | Agent 02 | Existing kits and vault items open unchanged; no localStorage key renamed; anything a bridge cannot carry is shown to the user before saving (`lossy`) |
 | G3 | Apply a genome to a Creator project, including the Director motion profile (§5, §8) | T2 | Planned | `Creator.applyDirection`, `CodelyMotion.creatorSettings` | Agent 02 (UI), Agent 01 (schema if motion/type persist in `designSystem`) | Undoable; contrast regressions shown before apply; compiled export carries the tokens and the reduced-motion override |
 | C1 | Composition advice in Ask Codely: "how and why" for section order, pairing, hierarchy (§2) | T2 | Partial (related-component tools and search intelligence exist) | `server/ai/tools.js`, `core/search-intelligence.js`, Knowledge Core, Creator kits | Agent 01 (tool), Claude 02 (rules content) | Cites real component IDs only; every rule labelled convention vs measured; deterministic answer works without hosted AI |
@@ -125,6 +125,18 @@ Future Lab record (F1), one per experiment: creative purpose · technical feasib
 
 ## 7. Open decisions for the founder
 
-- **D1 (new):** collapse the ten Studio sidebar links into one "Studio" entry with one hub (recommended), or keep them. Routes stay the same either way.
+- **D1 — DECIDED 2026-12-21 by the founder:** one "Studio" sidebar entry with one hub. Implementation is N1, after URC-01 reaches main (spec in §8).
 - **D2 (carried):** persist motion and type inside the canonical project `designSystem` (additive Agent 01 schema change) or keep them in Brand Kits only. Recommendation: Brand Kits first (G2); schema change only when G3 starts.
 - **D3 (new):** make Design Atlas the editing surface for Brand Kits (one identity, two views) rather than a separate saved-design type. Recommended; G2 enables it.
+
+## 8. N1 specification: one Studio entry (approved D1)
+
+For Agent 02 after URC-01 reaches main. Claim `app.js` (sidebar), `platform/shell.js` (palette) and `platform/studio-tools.js` / `platform/studio-unified.js` (hubs) first.
+
+1. **Sidebar:** replace the ten links in `app.js` (Codely Studio … Workflow Packs) with one link, "Studio" → `#create/studio`. The link shows as active for every `#create/<tool>` route except `#create` itself (the Website & Funnel Creator) and `#create/saved`.
+2. **One hub:** `#create/studio` becomes the only hub. Move the Unified Studio content (recent work, creative workflows) into it as sections below the tool cards. `#create/unified` keeps working and redirects to `#create/studio` (`history.replaceState`), so old links and saved bookmarks still land.
+3. **Tool cards on the hub:** Gradient Maker, Background Maker, Motion Studio, Motion Director, Design Atlas, Reference Studio, Workflow Packs, Codely 2050, My Studio designs. Each card is one link: name, one-line purpose, no badge counts that are not measured.
+4. **Inside a tool:** a small "Studio" back link and a tool switcher (a `<nav aria-label="Studio tools">` with the same nine links) at the top of every `#create/<tool>` view, so moving between tools never needs the sidebar.
+5. **Unchanged:** every route, every view, the command palette entries (each tool stays searchable by name), the Studio vault key `codely-studio-v1`, Studio exports.
+
+Acceptance: sidebar fixed links 34 → 25 or fewer (counted in `app.js`, before and after in the PR); each tool reachable from the sidebar in two activations by keyboard; `#create/unified` and every `#create/<tool>` deep link still open the right view; `npm run e2e:studio` passes unchanged or with updated selectors only; three themes, 360px, no horizontal overflow; Agent 03 acceptance.
