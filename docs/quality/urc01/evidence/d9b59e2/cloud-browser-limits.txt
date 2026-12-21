@@ -1,0 +1,9 @@
+Revision: d9b59e2195649b9cc027289cb2eb7336ae009466
+[pid=45101][err] [45101:45101:1221/152902.370958:FATAL:chrome/browser/process_singleton_posix.cc:315] Socket path too long: <isolated tmp path>/SingletonSocket.
+FAIL qf-control-button: fails exactly [] (got [standalone-export])
+FAIL qf-overflow-panel: fails exactly [no-h-overflow] (got [no-h-overflow, standalone-export])
+FAIL qf-unnamed-icon-button: fails exactly [accessible-names] (got [accessible-names, standalone-export])
+FAIL qf-low-contrast-note: fails exactly [contrast] (got [contrast, standalone-export])
+FAIL qf-endless-spinner: fails exactly [reduced-motion] (got [reduced-motion, standalone-export])
+FAIL qf-invalid-selector: fails exactly [css-valid] (got [css-valid, standalone-export])
+FAIL qf-broken-markup: fails exactly [html-valid] (got [html-valid, standalone-export])

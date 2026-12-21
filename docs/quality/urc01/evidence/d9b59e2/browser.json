@@ -1,0 +1,65 @@
+{
+  "revision": "d9b59e2195649b9cc027289cb2eb7336ae009466",
+  "environment": "isolated Cloud loopback, synthetic accounts, beta off",
+  "gates": [
+    {
+      "id": "admin-mobile-document-search-pagination",
+      "status": "PASS",
+      "observations": [
+        {
+          "width": 320,
+          "document": 320,
+          "search": 0,
+          "pager": 0
+        },
+        {
+          "width": 360,
+          "document": 360,
+          "search": 0,
+          "pager": 0
+        },
+        {
+          "width": 390,
+          "document": 390,
+          "search": 0,
+          "pager": 0
+        }
+      ]
+    },
+    {
+      "id": "legacy-preview-csp-after-srcdoc-ready",
+      "status": "PASS",
+      "observations": [
+        {
+          "sandbox": "allow-scripts",
+          "sourceLength": 2921,
+          "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob: https:; media-src data: blob: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com; connect-src 'none'; form-action 'none'; base-uri 'none'"
+        }
+      ]
+    },
+    {
+      "id": "subscription-navigation-and-detail-branding",
+      "status": "PASS",
+      "observations": [
+        {
+          "pricingLinks": 0,
+          "pricingHeading": "Your account",
+          "freeBadges": 0
+        }
+      ]
+    },
+    {
+      "id": "customized-copy-and-tailwind-zip",
+      "status": "PASS",
+      "observations": [
+        {
+          "customizedClipboard": true,
+          "customizedHtmlCss": true,
+          "customizedTailwind": true
+        }
+      ]
+    }
+  ],
+  "loopback": "http://127.0.0.1:37589",
+  "browser": "156.0.8078.79"
+}
