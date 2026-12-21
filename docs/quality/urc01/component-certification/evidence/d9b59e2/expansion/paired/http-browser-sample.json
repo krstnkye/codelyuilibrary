@@ -1,0 +1,913 @@
+{
+  "schemaVersion": 1,
+  "revision": "d9b59e2195649b9cc027289cb2eb7336ae009466",
+  "browser": "156.0.8078.79",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logicalCpus": 3,
+  "systemMemoryBytes": 10452434944,
+  "scope": {
+    "widths": [
+      390,
+      1440
+    ],
+    "repetitions": 3,
+    "themes": [
+      "light",
+      "dark",
+      "midnight"
+    ],
+    "network": "loopback only; remote requests recorded and blocked",
+    "directFile": "untested by this HTTP probe"
+  },
+  "rows": [
+    {
+      "id": "sign-in-card",
+      "category": "auth",
+      "fingerprint": "310c509ec7225f78a458f9413a9da32cdcfeac526ba746bec97e2f0b9f568e80",
+      "status": "measured",
+      "startup": [
+        1038,
+        701,
+        511
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "form.cl9-signin",
+              "w": 292,
+              "h": 512
+            },
+            "maxVisibleArea": 149591,
+            "contrast": {
+              "sampled": 10,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "sign-in-card-390-light.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "keyboard reveals password",
+                "status": "pass"
+              },
+              {
+                "name": "pointer hides password",
+                "status": "pass"
+              },
+              {
+                "name": "empty email has visible inline validation",
+                "status": "fail",
+                "observed": ""
+              }
+            ]
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "form.cl9-signin",
+              "w": 380,
+              "h": 491
+            },
+            "maxVisibleArea": 186693,
+            "contrast": {
+              "sampled": 10,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "sign-in-card-1440-dark.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "keyboard reveals password",
+                "status": "pass"
+              },
+              {
+                "name": "pointer hides password",
+                "status": "pass"
+              },
+              {
+                "name": "empty email has visible inline validation",
+                "status": "fail",
+                "observed": ""
+              }
+            ]
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "form.cl9-signin",
+              "w": 292,
+              "h": 512
+            },
+            "maxVisibleArea": 149591,
+            "contrast": {
+              "sampled": 10,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "sign-in-card-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "5be9509f2ed89b85457936e9b2783d4439eb6c8cfb1504ac06069111ca9b2d5e",
+        "entries": [
+          {
+            "path": "sign-in-card/README.md",
+            "sha256": "e04f553d3b693808a235df821d193282d882103ccde0a457f24e638c2e9d0ca4",
+            "bytes": 4474
+          },
+          {
+            "path": "sign-in-card/html/index.html",
+            "sha256": "f03188696624012f3ec84a7c2838fd7fbc9928a48acb9b6b31270c85fff55534",
+            "bytes": 1461
+          },
+          {
+            "path": "sign-in-card/html/style.css",
+            "sha256": "f262a36d71e2e92beeaa43aefa308a82cf5d5bf0a5ab1622acbb28cec8ce7702",
+            "bytes": 2229
+          },
+          {
+            "path": "sign-in-card/html/script.js",
+            "sha256": "686480d714c88ea196ea0364425153ca9c4ce205f98a399e083dec398c3e4677",
+            "bytes": 1069
+          },
+          {
+            "path": "sign-in-card/react/SignInCard.jsx",
+            "sha256": "f1113a8ee0e0544be04b8ee5330fb02959dfeeba3e618b8d80ecb5bc99b09cff",
+            "bytes": 2807
+          },
+          {
+            "path": "sign-in-card/react/SignInCard.css",
+            "sha256": "f262a36d71e2e92beeaa43aefa308a82cf5d5bf0a5ab1622acbb28cec8ce7702",
+            "bytes": 2229
+          },
+          {
+            "path": "sign-in-card/tsx/SignInCard.tsx",
+            "sha256": "fe6ba6fde98e888959f5795af483b8727c14c9c78dcc0a03fdcf4b1918f0a2a6",
+            "bytes": 1759
+          },
+          {
+            "path": "sign-in-card/tsx/SignInCard.behavior.ts",
+            "sha256": "007deb2603e19aad633e0cfb5503955d646b02461e99da14072db91f1f75269b",
+            "bytes": 1309
+          },
+          {
+            "path": "sign-in-card/tsx/SignInCard.css",
+            "sha256": "f262a36d71e2e92beeaa43aefa308a82cf5d5bf0a5ab1622acbb28cec8ce7702",
+            "bytes": 2229
+          },
+          {
+            "path": "sign-in-card/next/components/SignInCard.tsx",
+            "sha256": "ac8a70debab85ffd86f66b02ccc081beddab40b108fcb5600efbdc916c0eaa57",
+            "bytes": 1774
+          },
+          {
+            "path": "sign-in-card/next/components/SignInCard.behavior.ts",
+            "sha256": "007deb2603e19aad633e0cfb5503955d646b02461e99da14072db91f1f75269b",
+            "bytes": 1309
+          },
+          {
+            "path": "sign-in-card/next/components/SignInCard.css",
+            "sha256": "f262a36d71e2e92beeaa43aefa308a82cf5d5bf0a5ab1622acbb28cec8ce7702",
+            "bytes": 2229
+          },
+          {
+            "path": "sign-in-card/next/app/sign-in-card/page.tsx",
+            "sha256": "e7dd11c97a84ae576378ee403f377ad5d76914a0edf99447759e3d6bc6173605",
+            "bytes": 198
+          },
+          {
+            "path": "sign-in-card/tailwind/sign-in-card.tailwind.html",
+            "sha256": "4888299ae96e1122b757449fabdf3294c0785fb91c1145f3923c04d705037ab9",
+            "bytes": 2189
+          },
+          {
+            "path": "sign-in-card/tailwind/sign-in-card.js",
+            "sha256": "686480d714c88ea196ea0364425153ca9c4ce205f98a399e083dec398c3e4677",
+            "bytes": 1069
+          },
+          {
+            "path": "sign-in-card/systeme/sign-in-card.systeme.html",
+            "sha256": "c5cd6f8e56d9a7b5ae89c2446603b967aae06d144992fd95002e3dfaccd05eed",
+            "bytes": 4847
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": true,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 50,
+            "visibleArea": 185192,
+            "errors": [],
+            "failedAssets": [],
+            "interaction": {
+              "status": "pass",
+              "checks": [
+                {
+                  "name": "keyboard reveals password",
+                  "status": "pass"
+                },
+                {
+                  "name": "pointer hides password",
+                  "status": "pass"
+                },
+                {
+                  "name": "empty email has visible inline validation",
+                  "status": "pass",
+                  "observed": "Enter a valid email address."
+                }
+              ]
+            }
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 212341,
+            "errors": [],
+            "failedAssets": [],
+            "interaction": {
+              "status": "pass",
+              "checks": [
+                {
+                  "name": "keyboard reveals password",
+                  "status": "pass"
+                },
+                {
+                  "name": "pointer hides password",
+                  "status": "pass"
+                },
+                {
+                  "name": "empty email has visible inline validation",
+                  "status": "pass",
+                  "observed": "Enter a valid email address."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 31,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2490648,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.8,
+          1,
+          16.8,
+          17,
+          19.6,
+          19,
+          11.7,
+          36.9,
+          12.4,
+          23,
+          10.6,
+          16.9
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "chip-tag-creator-input",
+      "category": "forms",
+      "fingerprint": "2ccaea543cbe452ab4d14b40c03eefa7bb83f567721de37f797b41df3edb8cb3",
+      "status": "measured",
+      "startup": [
+        818,
+        419,
+        292
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-taginput",
+              "w": 292,
+              "h": 46
+            },
+            "maxVisibleArea": 13341,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "chip-tag-creator-input-390-light.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "keyboard adds tag and clears input",
+                "status": "pass"
+              },
+              {
+                "name": "remove control exposes purpose",
+                "status": "fail",
+                "observed": "- button \"✕\""
+              },
+              {
+                "name": "keyboard removes selected tag",
+                "status": "pass"
+              }
+            ]
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-taginput",
+              "w": 365,
+              "h": 46
+            },
+            "maxVisibleArea": 16686,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "chip-tag-creator-input-1440-dark.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "keyboard adds tag and clears input",
+                "status": "pass"
+              },
+              {
+                "name": "remove control exposes purpose",
+                "status": "fail",
+                "observed": "- button \"✕\""
+              },
+              {
+                "name": "keyboard removes selected tag",
+                "status": "pass"
+              }
+            ]
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-taginput",
+              "w": 292,
+              "h": 46
+            },
+            "maxVisibleArea": 13341,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "chip-tag-creator-input-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "7ca38cce6f0a7d0bee4eb9e9d93675d53b209ed8dbc001c65b90554c4da71111",
+        "entries": [
+          {
+            "path": "chip-tag-creator-input/README.md",
+            "sha256": "ada51c31c30e11785efdbef653c6886ef921865f0e6cbd9229cf4d6c0b8f3682",
+            "bytes": 3820
+          },
+          {
+            "path": "chip-tag-creator-input/html/index.html",
+            "sha256": "bf108cc523ab58827d5eb54e7f9419c6b1535dbe5bff7c0804a274dc872fe101",
+            "bytes": 628
+          },
+          {
+            "path": "chip-tag-creator-input/html/style.css",
+            "sha256": "c90f505f4b61723bb4f3cbbded586b1e600a9da6c1d14d823fd207a9c9a3a8c3",
+            "bytes": 757
+          },
+          {
+            "path": "chip-tag-creator-input/html/script.js",
+            "sha256": "4d23bbe41596d7c2e8d0687a9b2717902fbb5cfc3726575c46ed825fee2bccd1",
+            "bytes": 689
+          },
+          {
+            "path": "chip-tag-creator-input/react/ChipTagCreatorInput.jsx",
+            "sha256": "af8bee9556cd8e475046d593232b871b84f1ddeb39c088280980a5039dd11f08",
+            "bytes": 1509
+          },
+          {
+            "path": "chip-tag-creator-input/react/ChipTagCreatorInput.css",
+            "sha256": "c90f505f4b61723bb4f3cbbded586b1e600a9da6c1d14d823fd207a9c9a3a8c3",
+            "bytes": 757
+          },
+          {
+            "path": "chip-tag-creator-input/tsx/ChipTagCreatorInput.tsx",
+            "sha256": "f10f6e7070582e898aea13ba0c6a2b039d1614959d28a167f1a812c80c43524b",
+            "bytes": 866
+          },
+          {
+            "path": "chip-tag-creator-input/tsx/ChipTagCreatorInput.behavior.ts",
+            "sha256": "2aa47f679c9e82f4dd5bc9c31a8153c9bf5726da5893458cbb5bb9d018cdacd0",
+            "bytes": 929
+          },
+          {
+            "path": "chip-tag-creator-input/tsx/ChipTagCreatorInput.css",
+            "sha256": "c90f505f4b61723bb4f3cbbded586b1e600a9da6c1d14d823fd207a9c9a3a8c3",
+            "bytes": 757
+          },
+          {
+            "path": "chip-tag-creator-input/next/components/ChipTagCreatorInput.tsx",
+            "sha256": "e511c51bf3c3ab6276b403b2161bdcd2914cdc09b5a1ed9648f2225de8fb04cf",
+            "bytes": 881
+          },
+          {
+            "path": "chip-tag-creator-input/next/components/ChipTagCreatorInput.behavior.ts",
+            "sha256": "2aa47f679c9e82f4dd5bc9c31a8153c9bf5726da5893458cbb5bb9d018cdacd0",
+            "bytes": 929
+          },
+          {
+            "path": "chip-tag-creator-input/next/components/ChipTagCreatorInput.css",
+            "sha256": "c90f505f4b61723bb4f3cbbded586b1e600a9da6c1d14d823fd207a9c9a3a8c3",
+            "bytes": 757
+          },
+          {
+            "path": "chip-tag-creator-input/next/app/chip-tag-creator-input/page.tsx",
+            "sha256": "74b604cf515eb9e31a4c8eca689193a53aba995cf8aae9135c0b81846b589077",
+            "bytes": 235
+          },
+          {
+            "path": "chip-tag-creator-input/systeme/chip-tag-creator-input.systeme.html",
+            "sha256": "9cef2fc46b36ac77ede7857a4bf595b41d0925d6fcc93cbecdf909ce826cba80",
+            "bytes": 2168
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 15708,
+            "errors": [],
+            "failedAssets": [],
+            "interaction": {
+              "status": "fail",
+              "checks": [
+                {
+                  "name": "keyboard adds tag and clears input",
+                  "status": "pass"
+                },
+                {
+                  "name": "remove control exposes purpose",
+                  "status": "fail",
+                  "observed": "- button \"✕\""
+                },
+                {
+                  "name": "keyboard removes selected tag",
+                  "status": "pass"
+                }
+              ]
+            }
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 17556,
+            "errors": [],
+            "failedAssets": [],
+            "interaction": {
+              "status": "fail",
+              "checks": [
+                {
+                  "name": "keyboard adds tag and clears input",
+                  "status": "pass"
+                },
+                {
+                  "name": "remove control exposes purpose",
+                  "status": "fail",
+                  "observed": "- button \"✕\""
+                },
+                {
+                  "name": "keyboard removes selected tag",
+                  "status": "pass"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 17,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2352750,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.4,
+          12.1,
+          17,
+          16.4,
+          20.3,
+          29.3,
+          5.3,
+          19.8,
+          41.5,
+          1.7,
+          6.5,
+          29.2
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "full-screen-image-overlay",
+      "category": "modals",
+      "fingerprint": "81dca85af97e8c49a01e36da4999d398f6b3cb4e3d6b56734d023e8193ab610d",
+      "status": "measured",
+      "startup": [
+        335,
+        245,
+        611
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-imgoverlay",
+              "w": 217,
+              "h": 341
+            },
+            "maxVisibleArea": 74098,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "full-screen-image-overlay-390-light.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "Escape dismisses overlay",
+                "status": "fail"
+              },
+              {
+                "name": "pointer Close dismisses overlay",
+                "status": "fail"
+              }
+            ]
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-imgoverlay",
+              "w": 217,
+              "h": 341
+            },
+            "maxVisibleArea": 74098,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "full-screen-image-overlay-1440-dark.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "Escape dismisses overlay",
+                "status": "fail"
+              },
+              {
+                "name": "pointer Close dismisses overlay",
+                "status": "fail"
+              }
+            ]
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-imgoverlay",
+              "w": 217,
+              "h": 341
+            },
+            "maxVisibleArea": 74098,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "full-screen-image-overlay-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "d9cee902e7207a1397c93689fbc55fdb4253832f188fa74bffbc4690b953e920",
+        "entries": [
+          {
+            "path": "full-screen-image-overlay/README.md",
+            "sha256": "deffe717b6b5dba1c3dec8b9eba985ea73d4495084081c870892ddd7c42d23c4",
+            "bytes": 3227
+          },
+          {
+            "path": "full-screen-image-overlay/html/index.html",
+            "sha256": "2aeb9fd83c8981fec86acf3b54fd5a979c0a31a45f4d67549ddb507b474b762b",
+            "bytes": 575
+          },
+          {
+            "path": "full-screen-image-overlay/html/style.css",
+            "sha256": "d1913d2c68126710f8f73a2e7b16246e0ebcaae38b201e3ac12ba0b54c4224d2",
+            "bytes": 710
+          },
+          {
+            "path": "full-screen-image-overlay/react/FullScreenImageOverlay.jsx",
+            "sha256": "296f84c55f777c6273c8de85f36341e8324bd1b86156be98c969dfba509c4b6b",
+            "bytes": 478
+          },
+          {
+            "path": "full-screen-image-overlay/react/FullScreenImageOverlay.css",
+            "sha256": "d1913d2c68126710f8f73a2e7b16246e0ebcaae38b201e3ac12ba0b54c4224d2",
+            "bytes": 710
+          },
+          {
+            "path": "full-screen-image-overlay/tsx/FullScreenImageOverlay.tsx",
+            "sha256": "b1578ec0e9baf3617218a3ba16d5b4ae567f692f8ec545b48ce4c71195ab4770",
+            "bytes": 491
+          },
+          {
+            "path": "full-screen-image-overlay/tsx/FullScreenImageOverlay.css",
+            "sha256": "d1913d2c68126710f8f73a2e7b16246e0ebcaae38b201e3ac12ba0b54c4224d2",
+            "bytes": 710
+          },
+          {
+            "path": "full-screen-image-overlay/next/components/FullScreenImageOverlay.tsx",
+            "sha256": "b1578ec0e9baf3617218a3ba16d5b4ae567f692f8ec545b48ce4c71195ab4770",
+            "bytes": 491
+          },
+          {
+            "path": "full-screen-image-overlay/next/components/FullScreenImageOverlay.css",
+            "sha256": "d1913d2c68126710f8f73a2e7b16246e0ebcaae38b201e3ac12ba0b54c4224d2",
+            "bytes": 710
+          },
+          {
+            "path": "full-screen-image-overlay/next/app/full-screen-image-overlay/page.tsx",
+            "sha256": "d0f41f33412625712716b3d5387912b5f245fee8a0066b655534650fb3a25c46",
+            "bytes": 247
+          },
+          {
+            "path": "full-screen-image-overlay/systeme/full-screen-image-overlay.systeme.html",
+            "sha256": "a2e84f69c8c350e327766d5257eb879b6db0110fedaabb7bd96c757a263ed05d",
+            "bytes": 1260
+          }
+        ],
+        "customized": false,
+        "htmlCustomization": null,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 127534,
+            "errors": [],
+            "failedAssets": [],
+            "interaction": {
+              "status": "fail",
+              "checks": [
+                {
+                  "name": "Escape dismisses overlay",
+                  "status": "fail"
+                },
+                {
+                  "name": "pointer Close dismisses overlay",
+                  "status": "fail"
+                }
+              ]
+            }
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 485584,
+            "errors": [],
+            "failedAssets": [],
+            "interaction": {
+              "status": "fail",
+              "checks": [
+                {
+                  "name": "Escape dismisses overlay",
+                  "status": "fail"
+                },
+                {
+                  "name": "pointer Close dismisses overlay",
+                  "status": "fail"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 17,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2317721,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          1.9,
+          17,
+          16.3,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.9,
+          16.4,
+          16.6,
+          16.7
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    }
+  ],
+  "creative": [],
+  "investigationThresholds": {
+    "previewStartupMs": 1500,
+    "iframeDecodedResourceBytes": 1000000,
+    "medianAnimationFrameMs": 34
+  },
+  "medianStartupById": {
+    "sign-in-card": 701,
+    "chip-tag-creator-input": 419,
+    "full-screen-image-overlay": 335
+  }
+}

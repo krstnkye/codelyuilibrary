@@ -1,0 +1,46 @@
+{
+  "revision": "b5ad3e8aa39175e673e88fc6126be33a44b7a572",
+  "mode": "disposable loopback test, simulated dates, no external access",
+  "checks": [
+    {
+      "name": "refuses unsafe setup and non-synthetic marker without writing records",
+      "status": "PASS"
+    },
+    {
+      "name": "invite-only registration, signed-out access, noindex and optional feedback",
+      "status": "PASS"
+    },
+    {
+      "name": "first-password replacement gates app access and retires the invitation credential",
+      "status": "PASS"
+    },
+    {
+      "name": "role-protected tester administration and revocation of an existing session",
+      "status": "PASS"
+    },
+    {
+      "name": "invitation cutoff, authorized extension, claimed identity across restart, HTTPS feedback link",
+      "status": "PASS"
+    },
+    {
+      "name": "server-enforced hard stop on a previously authorized session at the extended deadline",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit deactivation with separate data store preserves both data sets",
+      "status": "PASS"
+    }
+  ],
+  "ports": [
+    40763,
+    36693,
+    41721
+  ],
+  "findings": [
+    {
+      "id": "BETA-EXPIRY-COPY",
+      "status": 403,
+      "message": "Your subscription access has ended. Renew your subscription, then ask an admin to confirm your renewal before signing in again."
+    }
+  ]
+}

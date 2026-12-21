@@ -8,6 +8,12 @@ Updated: 2026-12-20
 
 - Shared protocol and synchronization tooling on `codex/codely-development-protocol` from `5761fca`. Local Linux evidence: 124 unit tests, 136 maintained browser assertions, lint, repository checks, loopback health and disposable sign-in on port 8080. Dirty and divergent worktree safeguards and occupied-port preservation passed. GitHub CI and merged-main status are tracked in the pull request. The Git state below records historical checkpoints. See [AGENT_PROTOCOL.md](docs/AGENT_PROTOCOL.md).
 
+## URC-01 independent acceptance
+
+- [Draft PR #4](https://github.com/krstnkye/codelyuilibrary/pull/4) tracks the [exact candidate review](docs/quality/urc01/INDEPENDENT_URC01_d9b59e2.md) for `d9b59e2195649b9cc027289cb2eb7336ae009466`. Cloud and GitHub validation are recorded there. Founder localhost remains unverified. Controlled beta is NOT READY and public production remains on HOLD.
+
+- [Component certification](docs/quality/urc01/component-certification/README.md) classifies 937 missing-selector warnings and links candidate-specific pilot evidence. The audited inventory has 2,186 registered IDs. Individual certification requires runtime and manual review.
+
 ## Git state
 
 - `origin/main`: `57a9887` — current combined Agent 01 and Agent 02 integration baseline.
@@ -79,3 +85,7 @@ Updated: 2026-12-20
 2. Connect approved Smart Blocks, Quality findings and canonical compiler exports to Creator; then expose Agent Pack review only for eligible standalone projects.
 3. Integrate the complete AI-3 presentation contract in Studio with real progress, usage, provenance, validation and recoverable failure states.
 4. Build the private client workspace and Brand Vault UI against `docs/CLIENT_WORKSPACE_CONTRACTS.md`, including revoked-link and two-account browser journeys.
+
+## URC-01 independent acceptance
+
+- Codex 03 maintains [the URC-01 QA handoff](docs/quality/urc01/README.md). Focused tests are calibrated against the earlier provisional candidate, with independent acceptance blocked on Codex 02's exact integrated SHA. Controlled beta remains NOT READY. Production remains HOLD.

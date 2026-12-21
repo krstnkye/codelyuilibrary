@@ -1,0 +1,82 @@
+{
+  "sha": "d9b59e2195649b9cc027289cb2eb7336ae009466",
+  "routes": {},
+  "profiles": [],
+  "errors": [],
+  "url": "http://127.0.0.1:44367",
+  "firstUse": {
+    "bootVisible": true,
+    "elapsedSinceShellMs": 2208,
+    "hash": "#home"
+  },
+  "canonicalRoutes": [
+    {
+      "id": "as-featured-in-strip",
+      "canonical": {
+        "heading": null,
+        "preview": 1
+      },
+      "legacy": {
+        "heading": null,
+        "preview": 0
+      }
+    },
+    {
+      "id": "sound-on-vsl-banner",
+      "canonical": {
+        "heading": null,
+        "preview": 1
+      },
+      "legacy": {
+        "heading": null,
+        "preview": 0
+      }
+    },
+    {
+      "id": "or-text-divider",
+      "canonical": {
+        "heading": null,
+        "preview": 1
+      },
+      "legacy": {
+        "heading": null,
+        "preview": 0
+      }
+    }
+  ],
+  "creator": {
+    "project": "Independent Northstar sample",
+    "persistence": "Saved on this device",
+    "createdHash": "#creator/creative-mxwyg5w9689y",
+    "reopen": "Unsaved changes",
+    "recoveredBanner": false,
+    "projectsListed": 1,
+    "dashboardListed": 1,
+    "download": "independent-northstar-sample-codely-project.zip",
+    "members": [
+      "index.html",
+      "method/index.html",
+      "contact/index.html",
+      "assets/style.css",
+      "assets/script.js",
+      "project.json",
+      "design-tokens.json",
+      "design-tokens.css",
+      "README.md",
+      "DESIGN.md",
+      "DEPENDENCIES.md",
+      "blueprint.json"
+    ],
+    "readme": [
+      "README.md"
+    ],
+    "objectiveInHome": false,
+    "standalone": {
+      "url": "http://127.0.0.1:36233",
+      "status": 200,
+      "heading": "Synthetic Northstar turns scattered product work into one clear signal.",
+      "objectiveRendered": false
+    }
+  },
+  "wordpress": "Great question! Here's the current WordPress workflow: 1. Browse Components or search for the component you need 2. Open the component details and review its compatibility notes 3. Customize and preview the implementation 4. Copy or download the export, then place the HTML in a WordPress Custom HTML block and add any separate CSS or JavaScript as documented If your WordPress setup strips scripts, use the HTML/CSS version or add JavaScript through an authorized theme or site-code tool."
+}

@@ -1,0 +1,3430 @@
+{
+  "schemaVersion": 1,
+  "sha": "d9b59e2195649b9cc027289cb2eb7336ae009466",
+  "registerSha256": "6becdb1d97d85f794115a0527c3047f619f077a50f1cf1676d56aef86c9c65d6",
+  "representative": {
+    "viewports": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "summary": {
+      "components": 57,
+      "categories": 57,
+      "priorPilot": 0,
+      "tags": {
+        "missing-selector": 31,
+        "ambiguous-selector": 3,
+        "controls-detected": 54,
+        "no-controls-detected": 3,
+        "advanced": 16,
+        "standard": 41,
+        "interaction-candidate": 33,
+        "javascript": 33,
+        "visual-effects": 22,
+        "responsive-css": 27,
+        "tailwind-declared": 2
+      }
+    },
+    "selection": [
+      {
+        "id": "receipt-confirmation-slip",
+        "category": "print",
+        "fingerprint": "cc3e72e301acd8910e29a853d5ba8282c576dca2ec7fab6723596637abeb9746",
+        "complexity": "Easy",
+        "warning": "selector-candidate-no-controls",
+        "controlCount": 0,
+        "controls": [],
+        "tags": [
+          "missing-selector",
+          "no-controls-detected",
+          "standard"
+        ],
+        "priorPilot": false,
+        "reason": "selector-warning without detected controls"
+      },
+      {
+        "id": "image-gallery-masonry",
+        "category": "media",
+        "fingerprint": "5b608cc46e82d9aa54519346e16bec397c4260b910ab5d8663f90f35b5b51ef4",
+        "complexity": "Easy",
+        "warning": "selector-candidate-no-controls",
+        "controlCount": 0,
+        "controls": [],
+        "tags": [
+          "missing-selector",
+          "no-controls-detected",
+          "standard",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "selector-warning without detected controls"
+      },
+      {
+        "id": "drag-compare-image-reveal",
+        "category": "compare",
+        "fingerprint": "e9e0f451e96a8a5bf2faf919aff7b63d929dc5ee9bb5d3ef7c24eaa718ab5142",
+        "complexity": "Medium",
+        "warning": "selector-ambiguous",
+        "controlCount": 1,
+        "controls": [
+          "accent"
+        ],
+        "tags": [
+          "missing-selector",
+          "ambiguous-selector",
+          "controls-detected",
+          "standard",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "ambiguous selector and pointer/keyboard candidate"
+      },
+      {
+        "id": "toast-position-playground",
+        "category": "alerts",
+        "fingerprint": "e562c51b30e2aedc6c6d8b3b4d07b4dd50e6ffcbffd7f273e470cf241a9ee4fd",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 12,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#343A3F",
+          "color:#22272B",
+          "color:#F5F5F0",
+          "color:#2B3136",
+          "background",
+          "font-family",
+          "padding",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "sign-in-card",
+        "category": "auth",
+        "fingerprint": "310c509ec7225f78a458f9413a9da32cdcfeac526ba746bec97e2f0b9f568e80",
+        "complexity": "Medium",
+        "warning": null,
+        "controlCount": 13,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "color:#A3AAB0",
+          "font-family",
+          "justify-content",
+          "padding",
+          "gap",
+          "border-radius",
+          "border-width",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects",
+          "tailwind-declared"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "animated-avatar-ring-story",
+        "category": "avatars",
+        "fingerprint": "47a65ebe477f099185877a8658d8544fc43d03b4e46dde4cf34170bce135ae2d",
+        "complexity": "Easy",
+        "warning": null,
+        "controlCount": 11,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#A78BFA",
+          "color:#F5C76B",
+          "color:#343A3F",
+          "font-family",
+          "gap",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "aurora-borealis-background",
+        "category": "backgrounds",
+        "fingerprint": "737e14f9391049140725e58c0a70e3cd15774ebe68aa22591044f0172886be07",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 8,
+        "controls": [
+          "accent",
+          "color:#0A0A0A",
+          "color:#A78BFA",
+          "color:#1A2A10",
+          "color:#2A1A3A",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "version-badge-with-copy",
+        "category": "badges",
+        "fingerprint": "e0eb9e8a665cda1e42cb99850b9b05ae8b69a9f55f1bb095c09eef46c7db0267",
+        "complexity": "Medium",
+        "warning": "selector-candidate",
+        "controlCount": 5,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#2A2D32",
+          "color:#1E2024",
+          "color:#999999"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "bento-hover-expand-grid",
+        "category": "bento",
+        "fingerprint": "67b4b2f267bbf257a75f8e49d4bcd5e1422640179cb0867b041991a24429a6b0",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 11,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "color:#92999F",
+          "background",
+          "font-family",
+          "padding",
+          "gap",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "blog-category-filter-tabs",
+        "category": "blog",
+        "fingerprint": "9a931f67b69ab01c8e63119f3a14329d1d6b3394e72a9d119663621ae3dc0f47",
+        "complexity": "Medium",
+        "warning": null,
+        "controlCount": 12,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#343A3F",
+          "color:#92999F",
+          "color:#2B3136",
+          "font-family",
+          "padding",
+          "max-width",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "animated-submit-button",
+        "category": "buttons",
+        "fingerprint": "9db53b430a7dc2679b179daf2c85eb8ef76438013487e9ce6df24eccff273f8d",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 6,
+        "controls": [
+          "accent",
+          "ink",
+          "anim-speed",
+          "anim-delay",
+          "anim-play",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "start-end-date-selector",
+        "category": "calendar",
+        "fingerprint": "81854311433a6c9aac867753fa9b6c2135dc20a1cf28ec86c9a69fb0aee49c37",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 5,
+        "controls": [
+          "accent",
+          "color:#1E2024",
+          "color:#2A2D32",
+          "color:#F5F5F0",
+          "color:#888888"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "expandable-details-card",
+        "category": "cards",
+        "fingerprint": "f15aa669735e0ffd6fbc8f50fa97f3ab3fae5dfc896b3fbe2cae29d9951c373e",
+        "complexity": "Medium",
+        "warning": "selector-candidate",
+        "controlCount": 6,
+        "controls": [
+          "accent",
+          "color:#1E2024",
+          "color:#F5F5F0",
+          "color:#1A2A10",
+          "color:#2A2D32",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "svg-line-chart-with-tooltip",
+        "category": "charts",
+        "fingerprint": "ef79ef8a4cc807da1fdb4c2f527e975584f72a0fa1fce6ef15494a76b8e17735",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 13,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "color:#2B3136",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "chat-compose-bar-with-clip",
+        "category": "chat",
+        "fingerprint": "eb7e9ce72251e9d9af0c91cbf48add47f56d2dcd42681dc4b60b1e2e7157c83d",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 6,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#1E2024",
+          "color:#2A2D32",
+          "color:#F5F5F0",
+          "color:#8C8C8C"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "social-post-card",
+        "category": "community",
+        "fingerprint": "fc4d9abf3ad89239c17c1993a35041e5a92fcec689272972a650e96a70bf72ba",
+        "complexity": "Medium",
+        "warning": null,
+        "controlCount": 14,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "color:#A78BFA",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width",
+          "anim-speed",
+          "anim-delay",
+          "anim-play",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "cookie-preferences-center",
+        "category": "consent",
+        "fingerprint": "ad79551208c2bb5168d538e79a6796bfe9113d341f89f208d1dd048e7cb95de4",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 11,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "color:#92999F",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "flip-style-digits",
+        "category": "countdown",
+        "fingerprint": "a705c9cad66f5098bd13151d2adc13ca16bccdab4adf547221762fffaedf344b",
+        "complexity": "Medium",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#1E293B",
+          "color:#141B28",
+          "font-family",
+          "justify-content",
+          "gap",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "javascript",
+          "visual-effects",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "magnetic-button-effect",
+        "category": "cursor",
+        "fingerprint": "4c364f2c7f5eccef39ff1f7152e596616142237a7e23ee475fb6d43e7fbad8dd",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 3,
+        "controls": [
+          "accent",
+          "ink",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "settings-panel-with-save-bar",
+        "category": "dashboards",
+        "fingerprint": "aa947abfa258cb081f3d548d183f00b525b2fa306e3576634c03e7455826ce05",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 14,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#92999F",
+          "color:#22272B",
+          "color:#343A3F",
+          "font-family",
+          "padding",
+          "gap",
+          "max-width",
+          "anim-speed",
+          "anim-delay",
+          "anim-play",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "animated-border-glow-card",
+        "category": "decor",
+        "fingerprint": "4452edc0e8fd7bcaa6f520d68d1ad441ac10bd8e468aeebe6035455aee4084cd",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 8,
+        "controls": [
+          "accent",
+          "color:#A78BFA",
+          "color:#3B82F6",
+          "color:#1E2024",
+          "color:#F5F5F0",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "wave-section-separator",
+        "category": "dividers",
+        "fingerprint": "181294adda185f3056fefc792a0180b3c34e8676ee7850c3afad35f034df232e",
+        "complexity": "Easy",
+        "warning": "selector-ambiguous",
+        "controlCount": 2,
+        "controls": [
+          "ink",
+          "color:#1E2024"
+        ],
+        "tags": [
+          "missing-selector",
+          "ambiguous-selector",
+          "controls-detected",
+          "standard"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "filterable-product-grid",
+        "category": "ecommerce",
+        "fingerprint": "69947b7e894c9c4780a23e81ae9b37d4cb5d049664b00e8caab7f66dd6c402d6",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 12,
+        "controls": [
+          "accent",
+          "color:#F5F5F0",
+          "color:#92999F",
+          "color:#343A3F",
+          "color:#22272B",
+          "font-family",
+          "padding",
+          "gap",
+          "max-width",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "no-search-results-state",
+        "category": "empty",
+        "fingerprint": "dc16980f5789964318064fdcca44ef12c8b5db98511e580f9da34349c66fcfbc",
+        "complexity": "Easy",
+        "warning": null,
+        "controlCount": 8,
+        "controls": [
+          "accent",
+          "color:#F5F5F0",
+          "color:#454C53",
+          "color:#A3AAB0",
+          "color:#22272B",
+          "font-family",
+          "text-align",
+          "padding"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript",
+          "tailwind-declared"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "stagger-fade-in-cards",
+        "category": "entrance",
+        "fingerprint": "e5a78f263471b272d7406fbabf4dc9065ed1e3a5d465e043faa2fdff6af65a8a",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 7,
+        "controls": [
+          "color:#1E2024",
+          "color:#2A2D32",
+          "color:#F5F5F0",
+          "color:#A0A0A0",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "visual-effects",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "maintenance-mode-page",
+        "category": "errors",
+        "fingerprint": "9aa2242d16afef769de80f1be96f2bdfaa73a73ac5bf75ce766ab97890834e99",
+        "complexity": "Medium",
+        "warning": null,
+        "controlCount": 13,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#A78BFA",
+          "color:#92999F",
+          "color:#22272B",
+          "font-family",
+          "text-align",
+          "padding",
+          "anim-speed",
+          "anim-delay",
+          "anim-play",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "searchable-faq-section",
+        "category": "faq",
+        "fingerprint": "346f9565469b16df4fa014fdbe09ce4f24cf222d24201ebe38095f97ea8ba324",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 6,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#1E2024",
+          "color:#F5F5F0",
+          "color:#2A2D32",
+          "color:#A0A0A0"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "use-case-switcher",
+        "category": "features",
+        "fingerprint": "9a2746b147414fbf35d98cb9f4a925ffdaf19177c28c813684396e4a54f89b1d",
+        "complexity": "Medium",
+        "warning": null,
+        "controlCount": 13,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#343A3F",
+          "color:#22272B",
+          "color:#92999F",
+          "font-family",
+          "padding",
+          "max-width",
+          "anim-speed",
+          "anim-delay",
+          "anim-play",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "email-subscribe-footer",
+        "category": "footers",
+        "fingerprint": "52b7fa78dc0f4b4e7d2d51e5cbc6a77dfdf2e0f0ff3cb5ca132853ff995eff9c",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 6,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#1E2024",
+          "color:#F5F5F0",
+          "color:#2A2D32",
+          "color:#888888"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "chip-tag-creator-input",
+        "category": "forms",
+        "fingerprint": "2ccaea543cbe452ab4d14b40c03eefa7bb83f567721de37f797b41df3edb8cb3",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 5,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#2A2D32",
+          "color:#1A2A10",
+          "color:#F5F5F0"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "glass-stat-counter",
+        "category": "glass",
+        "fingerprint": "ac7213103c8d2fda0d719928d3321c51aa1e9659941c7e503fe73f78cd3e3072",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 2,
+        "controls": [
+          "accent",
+          "color:#A78BFA"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "visual-effects",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "split-hero-with-video-background",
+        "category": "heroes",
+        "fingerprint": "54a2157c129ac184a186e47fa528dbf302b3c523bb7fbce17b1f99a6867afd4d",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 7,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#A0A0A0",
+          "color:#1A1A2E",
+          "color:#16213E",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "tilt-card-on-hover",
+        "category": "hover",
+        "fingerprint": "0d1a391e5822438508b668431d6652f2b32c970f0ffada747569848ee1690e91",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 5,
+        "controls": [
+          "color:#1E2024",
+          "color:#2A2D32",
+          "color:#F5F5F0",
+          "color:#A0A0A0",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "before-after-image-reveal",
+        "category": "images",
+        "fingerprint": "d8a05339d44ba44a9e22ab9b6252aec82fbfb875804ed7f6988e656e7a8003f7",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 5,
+        "controls": [
+          "accent",
+          "color:#2A2D32",
+          "color:#1E2024",
+          "color:#1A2A10",
+          "color:#0A1A05"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "javascript",
+          "visual-effects",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "classic-three-column-layout",
+        "category": "layouts",
+        "fingerprint": "505e6ddfdb9c7c03f39835708ab5a66fc82c27b338e35601527815ec2c6a692c",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 5,
+        "controls": [
+          "ink",
+          "color:#2A2D32",
+          "color:#1E2024",
+          "color:#F5F5F0",
+          "color:#8C8C8C"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "dashboard-skeleton-layout",
+        "category": "loading",
+        "fingerprint": "c3ef4c18c42103f4c29db582c858a767d4a24fa26ed16415f119fdf490e73c8c",
+        "complexity": "Easy",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "ink",
+          "color:#22272B",
+          "color:#2B3136",
+          "background",
+          "font-family",
+          "padding",
+          "gap",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "visual-effects",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "delivery-range-picker",
+        "category": "maps",
+        "fingerprint": "7b9f1ff1b456289908a0805d0244b2adf003c616b5e0fb3c5c74e88f7e30d5c1",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 4,
+        "controls": [
+          "accent",
+          "color:#1E2024",
+          "color:#F5F5F0",
+          "color:#A0A0A0"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "full-screen-image-overlay",
+        "category": "modals",
+        "fingerprint": "81dca85af97e8c49a01e36da4999d398f6b3cb4e3d6b56734d023e8193ab610d",
+        "complexity": "Easy",
+        "warning": "selector-ambiguous",
+        "controlCount": 2,
+        "controls": [
+          "color:#1E2024",
+          "color:#919191"
+        ],
+        "tags": [
+          "missing-selector",
+          "ambiguous-selector",
+          "controls-detected",
+          "standard",
+          "interaction-candidate"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "mega-menu",
+        "category": "navigation",
+        "fingerprint": "de2d2f3649630ced98ec4d14b4fe2f3f627fa9e2dae8062c75540dba2175b067",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 11,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "color:#2B3136",
+          "font-family",
+          "justify-content",
+          "padding",
+          "gap",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "feature-tour-spotlight",
+        "category": "onboarding",
+        "fingerprint": "7d44191b0347657c80c0a7b6d06fd3de7f7ac3b9ac7f189554f761aa5a68fbce",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 9,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#343A3F",
+          "color:#22272B",
+          "color:#92999F",
+          "background",
+          "font-family",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "numbered-pagination-with-ellipsis",
+        "category": "pagination",
+        "fingerprint": "a51c086f1e3e0b0fc8fec9960408a28e633092d2380c060ef4296bedd32f8843",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 4,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#2A2D32",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "annual-billing-toggle",
+        "category": "pricing",
+        "fingerprint": "1b143355f46588e43995438ae757a6b1aceaf7ef3975821a7080c525b2fc3c47",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 5,
+        "controls": [
+          "accent",
+          "color:#F5F5F0",
+          "color:#1A2A10",
+          "color:#2A2D32",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "interaction-candidate"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "circular-progress-indicator",
+        "category": "progress",
+        "fingerprint": "7dab91f19159904437a4a12086592ea2435c75a66c5294da9b6a1a0a0f79c419",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 3,
+        "controls": [
+          "accent",
+          "color:#2A2D32",
+          "color:#F5F5F0"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "activity-log-entry-row",
+        "category": "rows",
+        "fingerprint": "ebf4f5d048488203b618457ee73b1787fe88adb83446cc06726bdfb1448c663b",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 4,
+        "controls": [
+          "accent",
+          "color:#1E2024",
+          "color:#1A2A10",
+          "color:#888888"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "back-to-top-button",
+        "category": "scroll",
+        "fingerprint": "7a79681ec06f6f21a010737ab0609262f6fb140246a7d5f9087f0ecf9c380c51",
+        "complexity": "Easy",
+        "warning": null,
+        "controlCount": 8,
+        "controls": [
+          "accent",
+          "ink",
+          "background",
+          "font-family",
+          "font-size",
+          "font-weight",
+          "box-shadow",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "autocomplete-dropdown",
+        "category": "search",
+        "fingerprint": "88187b0c2e28776828cc5d3f974b025adc8f0c593c3dbb5d0326e03314fb9a66",
+        "complexity": "Medium",
+        "warning": "selector-candidate",
+        "controlCount": 6,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#2A2D32",
+          "color:#F5F5F0",
+          "color:#1E2024",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "as-featured-in-strip",
+        "category": "social",
+        "fingerprint": "9bf756fe3d43f329230fe09b3f63863d27510b7ede2beb4940566a8a95f53815",
+        "complexity": "Easy",
+        "warning": null,
+        "controlCount": 5,
+        "controls": [
+          "color:#64748B",
+          "color:#94A3B8",
+          "font-family",
+          "text-align",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "animated-counter-display",
+        "category": "stats",
+        "fingerprint": "fe1830db81c5078cf1ac327d08f77cf3a4e4d885b1541c46439e0a3063c2f43d",
+        "complexity": "Medium",
+        "warning": "selector-candidate",
+        "controlCount": 1,
+        "controls": [
+          "color:#F5F5F0"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "action-table",
+        "category": "tables",
+        "fingerprint": "09f294396afffd3e3a7361d0a3095c34a9ba3cb2087f3d5ab1d3f693e11dfe90",
+        "complexity": "Medium",
+        "warning": null,
+        "controlCount": 7,
+        "controls": [
+          "ink",
+          "color:#1E2024",
+          "color:#22C55E",
+          "color:#EAB308",
+          "color:#EF4444",
+          "font-family",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "3d-coverflow-carousel",
+        "category": "tabs",
+        "fingerprint": "82e97d9b9fdd86b6cc5316552fcebf642fbe8664f226aa1800b5caf77bbf967a",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 5,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#A78BFA",
+          "font-family",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "javascript",
+          "visual-effects",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "availability-status-list",
+        "category": "team",
+        "fingerprint": "d5b1770ee9c3014c9d17f441352cd3e0a76030fa3a527fcba98e3e431289de6b",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 5,
+        "controls": [
+          "accent",
+          "color:#1E2024",
+          "color:#F5F5F0",
+          "color:#1A1C20",
+          "color:#FF6B6B"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "audio-testimonial-card",
+        "category": "testimonials",
+        "fingerprint": "ab65a6b3923981671a0efcb0cdce9170d1007d2ebf7e02bf89ee5719a043782e",
+        "complexity": "Medium",
+        "warning": null,
+        "controlCount": 14,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#92999F",
+          "color:#A78BFA",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width",
+          "anim-speed",
+          "anim-delay",
+          "anim-play",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "text-truncation",
+        "category": "text",
+        "fingerprint": "77ea061aca94354ad0f641fe1db2f3b33d4b95e2e4b4d7fc1b81e7ccc7249e73",
+        "complexity": "Easy",
+        "warning": null,
+        "controlCount": 0,
+        "controls": [],
+        "tags": [
+          "no-controls-detected",
+          "standard"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "activity-log-stream",
+        "category": "timeline",
+        "fingerprint": "ce2b67327e64eb36d5b8328c3914054ccab444d8f135c8a5160ed9284a41f57d",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 5,
+        "controls": [
+          "accent",
+          "color:#1E2024",
+          "color:#1A2A10",
+          "color:#2A1A3A",
+          "color:#A78BFA"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "accent-theme-picker",
+        "category": "toggles",
+        "fingerprint": "ab4ffac9f383ac0b9df6ff9f42cac59cfd83dbefb7b928579fb6ddece6c2d3e9",
+        "complexity": "Medium",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#F5F5F0",
+          "color:#92999F",
+          "color:#FFFFFF",
+          "font-family",
+          "padding",
+          "border-radius",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "animated-bounce-tooltip",
+        "category": "tooltips",
+        "fingerprint": "27dcdb296973d45b78d02445b74eeb8d78be47c306d8302b073c48c6f8676c9e",
+        "complexity": "Easy",
+        "warning": null,
+        "controlCount": 9,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#FF7777",
+          "background",
+          "font-family",
+          "font-weight",
+          "padding",
+          "border-radius",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      },
+      {
+        "id": "chapter-jump-player",
+        "category": "video",
+        "fingerprint": "5c0244b9f6a6415f3bf5a273d8ef857554464afc9f1ab1672826a8ae938a6932",
+        "complexity": "Medium",
+        "warning": null,
+        "controlCount": 9,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#2A3A1A",
+          "color:#B6B9BD",
+          "color:#1E2024",
+          "font-family",
+          "gap",
+          "max-width"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "category coverage with balanced source attributes"
+      }
+    ]
+  },
+  "risk": {
+    "viewports": [
+      320,
+      390,
+      1440
+    ],
+    "summary": {
+      "components": 72,
+      "categories": 31,
+      "priorPilot": 0,
+      "tags": {
+        "missing-selector": 16,
+        "ambiguous-selector": 3,
+        "controls-detected": 70,
+        "no-controls-detected": 2,
+        "advanced": 54,
+        "standard": 18,
+        "interaction-candidate": 60,
+        "javascript": 55,
+        "visual-effects": 18,
+        "responsive-css": 15,
+        "tailwind-declared": 5
+      }
+    },
+    "selection": [
+      {
+        "id": "dot-row-divider",
+        "category": "dividers",
+        "fingerprint": "fd2f2fdf471b33bb2134d31b20317e5e2c22678a1751a4684052c3c7f3160935",
+        "complexity": "Easy",
+        "warning": "selector-candidate-no-controls",
+        "controlCount": 0,
+        "controls": [],
+        "tags": [
+          "missing-selector",
+          "no-controls-detected",
+          "standard"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "shipping-label-template",
+        "category": "print",
+        "fingerprint": "2502b1039e22191913a415c994276fe8d9868b376cc76dd749ea95ce881e105a",
+        "complexity": "Easy",
+        "warning": "selector-candidate-no-controls",
+        "controlCount": 0,
+        "controls": [],
+        "tags": [
+          "missing-selector",
+          "no-controls-detected",
+          "standard"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "image-gallery-lightbox",
+        "category": "images",
+        "fingerprint": "a9bf6d69c7726a029cb6c61d777314a520f083ab2464417cf2067bc5f6fddb4b",
+        "complexity": "Easy",
+        "warning": "selector-ambiguous",
+        "controlCount": 3,
+        "controls": [
+          "accent",
+          "color:#1A1C20",
+          "color:#888888"
+        ],
+        "tags": [
+          "missing-selector",
+          "ambiguous-selector",
+          "controls-detected",
+          "standard"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "saved-confirmation-toast",
+        "category": "alerts",
+        "fingerprint": "e61673b8dfe73610497a1f0915683179edb5b7a6c58e8353c5dae3cd78ae8c1c",
+        "complexity": "Easy",
+        "warning": "selector-ambiguous",
+        "controlCount": 4,
+        "controls": [
+          "accent",
+          "color:#1E2024",
+          "color:#1A2A10",
+          "color:#F5F5F0"
+        ],
+        "tags": [
+          "missing-selector",
+          "ambiguous-selector",
+          "controls-detected",
+          "standard",
+          "interaction-candidate"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "zigzag-section-divider",
+        "category": "dividers",
+        "fingerprint": "10df182099b4314c890b668796b740a6fdf9fa1c2b41bec7f2db833f54320fa6",
+        "complexity": "Easy",
+        "warning": "selector-ambiguous",
+        "controlCount": 2,
+        "controls": [
+          "ink",
+          "color:#1E2024"
+        ],
+        "tags": [
+          "missing-selector",
+          "ambiguous-selector",
+          "controls-detected",
+          "standard"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "analytics-stat-dashboard",
+        "category": "dashboards",
+        "fingerprint": "0728bfb2b4d7afe67be260131f8b1959861896964ce4fff7e339b007a965a737",
+        "complexity": "Medium",
+        "warning": null,
+        "controlCount": 8,
+        "controls": [
+          "accent",
+          "color:#F5F5F0",
+          "color:#A3AAB0",
+          "color:#343A3F",
+          "color:#22272B",
+          "font-family",
+          "padding",
+          "max-width"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "responsive-css",
+          "tailwind-declared"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "bento-feature-grid",
+        "category": "bento",
+        "fingerprint": "fb047a16c7b5d49bcb2bd7ca63159b54ed80b97321673cbdb5bf649c5667ab61",
+        "complexity": "Medium",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#A3AAB0",
+          "font-family",
+          "padding",
+          "max-width",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "responsive-css",
+          "tailwind-declared"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "electric-blue-button",
+        "category": "buttons",
+        "fingerprint": "8ad8b865f3c267b7eedbdbbb046e54a3a1a15c0d8a97b92f5cf9ddd58f3f3deb",
+        "complexity": "Easy",
+        "warning": null,
+        "controlCount": 12,
+        "controls": [
+          "color:#3D8BFF",
+          "color:#2F7BF0",
+          "color:#5EE7F5",
+          "font-family",
+          "justify-content",
+          "gap",
+          "border-radius",
+          "box-shadow",
+          "anim-speed",
+          "anim-delay",
+          "anim-play",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects",
+          "tailwind-declared"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "empty-inbox-state",
+        "category": "empty",
+        "fingerprint": "a4b58408092bee0dbb331c5150584bfb70dd07c4a673b5a15cd8d45e4f42ee0c",
+        "complexity": "Easy",
+        "warning": null,
+        "controlCount": 16,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#454C53",
+          "color:#F5F5F0",
+          "color:#7A828A",
+          "color:#A78BFA",
+          "font-family",
+          "text-align",
+          "justify-content",
+          "padding",
+          "gap",
+          "border-radius",
+          "border-width",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "visual-effects",
+          "tailwind-declared"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "magic-link-login",
+        "category": "auth",
+        "fingerprint": "c6955dcdf6ed719ec4771d97c7801f184ff8b5c11ef6e09c1b6a95f4f5a40ff7",
+        "complexity": "Easy",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "color:#A3AAB0",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript",
+          "tailwind-declared"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "ai-chat-interface",
+        "category": "chat",
+        "fingerprint": "b53b7e12db00b4544c3acf8e9ab40ce54ffcff93ac96aafa4908095d9e9d48b0",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 13,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#A78BFA",
+          "color:#343A3F",
+          "color:#22272B",
+          "font-family",
+          "justify-content",
+          "padding",
+          "max-width",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "annual-vs-monthly-toggle-pricing",
+        "category": "pricing",
+        "fingerprint": "98efa5d577dadee11b6a45c9eb0c257ce70d4784e0f244e5e2f92957811fdcad",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 5,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#1E2024",
+          "color:#2A2D32",
+          "color:#F5F5F0"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "api-keys-manager",
+        "category": "dashboards",
+        "fingerprint": "933e86951f4aa6223641bb913b3311f79891f3a174eb53d02c192ba8f1c9ab7a",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 13,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "color:#92999F",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "before-after-slider",
+        "category": "images",
+        "fingerprint": "882e9ae2ff27d23db6bdc1a466d9b3d54625248f3a3ce28a36ef92c9c6310642",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 3,
+        "controls": [
+          "accent",
+          "font-family",
+          "border-radius"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "button-group-toggle",
+        "category": "toggles",
+        "fingerprint": "4ee9dad5f36a4a5c0f4db27f4570aeb9b40b2651f6a5002b12e4f0662e6d24d6",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 6,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#1E2024",
+          "color:#A0A0A0",
+          "color:#F5F5F0",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "collapsible-detail-table",
+        "category": "tables",
+        "fingerprint": "cdfb5e141962fb360a6d481194735e0c63cfce6602999eb509a19ce220deddca",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 4,
+        "controls": [
+          "color:#2A2D32",
+          "color:#1E2024",
+          "color:#A0A0A0",
+          "color:#F5F5F0"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "command-palette",
+        "category": "search",
+        "fingerprint": "ee3aa1c43f551dc04be0c1346ffb0722867f32843a043bf0914ecc4daba91202",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#343A3F",
+          "color:#22272B",
+          "color:#F5F5F0",
+          "color:#92999F",
+          "font-family",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "community-feed-layout",
+        "category": "community",
+        "fingerprint": "36aad968d4e80d4a3d496a024541e3bd765f409eca4e9003bfa97ff42cbe0ea3",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#C9CDD1",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#A78BFA",
+          "background",
+          "font-family",
+          "padding",
+          "gap"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "confetti-burst-button",
+        "category": "buttons",
+        "fingerprint": "789605814a429b888246e9ff108b6332df7f97844ce532d77eab445ec7ca6b8a",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 7,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#A78BFA",
+          "color:#F5F5F0",
+          "font-family",
+          "padding",
+          "border-radius"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "credit-card-live-preview-form",
+        "category": "forms",
+        "fingerprint": "8736f797e33a75ac0fab0a689bdeb14ff10606eefcb031a54c4bddb620373bae",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 8,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#92999F",
+          "color:#2B3136",
+          "color:#22272B",
+          "color:#343A3F",
+          "font-family",
+          "gap"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "custom-video-player-controls",
+        "category": "media",
+        "fingerprint": "c0341f9d8036db857941a0176a32df6f1c324630e1ea6663c958e3ba5983b4da",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "color:#22272B",
+          "color:#2B3136",
+          "font-family",
+          "border-radius",
+          "border-width",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "dashboard-sidebar-layout",
+        "category": "dashboards",
+        "fingerprint": "7c5f356f1275cc2bb9f2d8f8ee8143ccc8ce60f14f84142c70b6e7ebcc80ec85",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#2B3136",
+          "color:#1A1D20",
+          "color:#A3AAB0",
+          "background",
+          "font-family",
+          "justify-content",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "date-range-picker",
+        "category": "calendar",
+        "fingerprint": "45456e9b05705ea3a9134a0960c3283a392a3424c52d9e15367d28aee48e2456",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "color:#92999F",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "day-night-scene-switch",
+        "category": "toggles",
+        "fingerprint": "998cee6263abfb8f4126130bdea79bfbb1d158cd667483d73942c32d639a4e19",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 8,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#6EC6FF",
+          "color:#A8E0FF",
+          "color:#FFD54A",
+          "color:#2E2A4A",
+          "font-family",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "draggable-bottom-drawer",
+        "category": "modals",
+        "fingerprint": "39149736cc8acb67c720aeba70514603dc61456eb2bea9189f0c19110fedf193",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#C9CDD1",
+          "color:#343A3F",
+          "color:#22272B",
+          "color:#F5F5F0",
+          "background",
+          "font-family",
+          "padding",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "emoji-picker-popover",
+        "category": "chat",
+        "fingerprint": "ec252c25ec3a020a5c0e8fda99b67fb69c2f4107bfd833fa66582c5d6edf3423",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#2B3136",
+          "font-family",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "grouped-command-menu",
+        "category": "search",
+        "fingerprint": "54ae8eaf0f3ee942a5d898e7681a0ac2a76281f64636773d3b66152e21f846c4",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 7,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#343A3F",
+          "color:#22272B",
+          "color:#92999F",
+          "font-family"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "hold-to-confirm-button",
+        "category": "buttons",
+        "fingerprint": "70d9900fd1db1553c89723c43ad26dafbd5aede5ad2df6ba471dfd142f1b167e",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 9,
+        "controls": [
+          "ink",
+          "color:#FF7777",
+          "color:#22272B",
+          "color:#A78BFA",
+          "color:#92999F",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "image-crop-modal",
+        "category": "modals",
+        "fingerprint": "3b4911be2eb3fe3a63e6c8172d5e16154d838864900c95fb9f36af64f53b3caf",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#343A3F",
+          "color:#22272B",
+          "color:#F5F5F0",
+          "color:#92999F",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "interactive-step-wizard",
+        "category": "timeline",
+        "fingerprint": "808b0586ab54f9cc3a5dfcf9ca7d5a5a0dfe13d0ea0e2708b590e8b623878b45",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 14,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "color:#92999F",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width",
+          "anim-speed",
+          "anim-delay",
+          "anim-play",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "live-chat-widget-launcher",
+        "category": "chat",
+        "fingerprint": "817066ad8525295bcdc3d1c232c73e147f78958c546145a666e3ae4ec9b8d54d",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 12,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#FF7777",
+          "color:#22272B",
+          "color:#343A3F",
+          "background",
+          "font-family",
+          "anim-speed",
+          "anim-delay",
+          "anim-play",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "live-password-strength-gauge",
+        "category": "auth",
+        "fingerprint": "9e8d8332cb5be38ba558f40fab6d3a422de839fad7b528f231c574b84eb43b61",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 7,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#1E2024",
+          "color:#F5F5F0",
+          "color:#2A2D32",
+          "color:#FF4444",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "location-search-autocomplete",
+        "category": "maps",
+        "fingerprint": "0beb21a4fefbd7b539be7ff499b49a0ddabd935d105600b926a5181b4a50b311",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 6,
+        "controls": [
+          "accent",
+          "color:#F5F5F0",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#92999F",
+          "font-family"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "mega-menu-with-promo-panel",
+        "category": "navigation",
+        "fingerprint": "85cfe9100b73897d6ebb9947d5f2b05dc2b809e1d83f9de4fbdad153eaf0ec09",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 13,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#1A1D20",
+          "color:#2B3136",
+          "color:#C9CDD1",
+          "color:#22272B",
+          "font-family",
+          "justify-content",
+          "padding",
+          "gap",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "mini-date-picker",
+        "category": "calendar",
+        "fingerprint": "a8c2f725944731e5ac06708ee25a7440e9bf05fcc756074e1c723949913d6458",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "color:#A3AAB0",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "mini-week-strip",
+        "category": "calendar",
+        "fingerprint": "971bbd7350be471adfa36490ff9874de022cd6221ea46978dcc38c5d3dd37713",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 6,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#1E2024",
+          "color:#2A2D32",
+          "color:#A78BFA",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "month-event-calendar",
+        "category": "calendar",
+        "fingerprint": "118fca5768ec523455fa956e07209d5964a17734f88cb6041c792aa3beeb8303",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 9,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#343A3F",
+          "color:#22272B",
+          "color:#92999F",
+          "font-family",
+          "padding",
+          "max-width"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "morphing-hamburger-fullscreen-nav",
+        "category": "navigation",
+        "fingerprint": "5089b9d20e2c69420518e53f189bbd0eac3c6b0b8eaa8e6dc6090c99557a5d7d",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#22272B",
+          "color:#A78BFA",
+          "background",
+          "font-family",
+          "justify-content",
+          "padding",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "multi-select-dropdown",
+        "category": "navigation",
+        "fingerprint": "03abefdfab154da63e9b2616e5c975893b2d31b295fd0b90273515a41c55145e",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 6,
+        "controls": [
+          "accent",
+          "color:#1E2024",
+          "color:#F5F5F0",
+          "color:#1A1C1E",
+          "font-family",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "multi-step-form",
+        "category": "progress",
+        "fingerprint": "b279543a14c8119a49aeb492f801bc919d42ff246cea8f0f9ab71cb347646c86",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 11,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#141B28",
+          "color:#232C3D",
+          "color:#2A3446",
+          "color:#CBD5E1",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "multi-step-signup-flow",
+        "category": "auth",
+        "fingerprint": "5cc24720e33e2c19ec4b1b3d5a1274d25981d894711ec0072c088f0c9c15b162",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 13,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "color:#92999F",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "odometer-rolling-digits",
+        "category": "stats",
+        "fingerprint": "ddda8eea3c05def362f90174c3e9ca3056ec38d0e7b03d59990afc00d8072384",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 8,
+        "controls": [
+          "accent",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "font-family",
+          "justify-content",
+          "gap",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "off-canvas-menu-with-overlay",
+        "category": "navigation",
+        "fingerprint": "56f6a830748b324757b876355081f461762b9df9c46174f407f721c0eb9eb6f1",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 11,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#343A3F",
+          "color:#22272B",
+          "color:#F5F5F0",
+          "color:#2B3136",
+          "background",
+          "font-family",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "one-page-checkout-form",
+        "category": "ecommerce",
+        "fingerprint": "e23c229aa1f3c076c63575165c8cdb24f3a473485b34bc1817b4ddf1c91b7ad5",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 7,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#C9CDD1",
+          "color:#F5F5F0",
+          "color:#343A3F",
+          "color:#22272B",
+          "font-family"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "passwordless-email-code-login",
+        "category": "auth",
+        "fingerprint": "f8b2fd77e3e5def940db64b77cdfc9876dfb7f12c8ae35790d9f8d6fcfb98c29",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#92999F",
+          "color:#F5F5F0",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "payment-method-selector",
+        "category": "ecommerce",
+        "fingerprint": "2f6d65127ac56567e495cfe9d53ce98556812964bd0c791c08c0d6e830179e6e",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 7,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#343A3F",
+          "color:#22272B",
+          "color:#92999F",
+          "font-family"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "pill-tab-selector",
+        "category": "tabs",
+        "fingerprint": "3e1ceadcba5a8c37d457a5a335dd987fa0596a30879424688aa0369924912ce5",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 7,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#1E2024",
+          "color:#A0A0A0",
+          "color:#F5F5F0",
+          "color:#2A2D32",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "price-range-filter",
+        "category": "search",
+        "fingerprint": "061f7880842793407ade5282d9a26d303ac64cc16cd5c65e7a22682718751f72",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 6,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#92999F",
+          "color:#F5F5F0",
+          "color:#343A3F",
+          "font-family"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "pricing-slider-calculator",
+        "category": "pricing",
+        "fingerprint": "4b4c846d0b8e6627028a191e572442b53db01c26075a6e2d8e6fbfe642f3b6de",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5F5F0",
+          "color:#92999F",
+          "font-family",
+          "padding",
+          "gap",
+          "border-radius",
+          "border-width"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "pricing-table",
+        "category": "pricing",
+        "fingerprint": "a183b4cfd5ad4558a9ea8ccf9c9f2f6e1751d73b84d39c54d1c511eb8709913d",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 8,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#1E2024",
+          "color:#F5F5F0",
+          "color:#2A2D31",
+          "font-family",
+          "gap",
+          "max-width"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "product-bundle-builder",
+        "category": "ecommerce",
+        "fingerprint": "f7b5dd62f02525a66fdbfd13187da9978664e32d61a5141f94b48647c64de3ba",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 10,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#92999F",
+          "color:#F5F5F0",
+          "font-family",
+          "padding",
+          "border-radius",
+          "border-width"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "product-reviews-section",
+        "category": "ecommerce",
+        "fingerprint": "a6952d6354fcb35b5e56ca491f09c1d65cfabf02415f9f564cb2271469361a23",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 9,
+        "controls": [
+          "accent",
+          "color:#F5F5F0",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#F5C76B",
+          "font-family",
+          "padding",
+          "gap",
+          "max-width"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "range-input-image-compare",
+        "category": "compare",
+        "fingerprint": "2fb3a60b3a6270b5a72b8c0e60768aa9d10903cff18efc6072df1d441865d4a9",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 9,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#3A3D42",
+          "color:#1C1E21",
+          "color:#A78BFA",
+          "font-family",
+          "max-width",
+          "border-radius"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "sortable-drag-and-drop-list",
+        "category": "media",
+        "fingerprint": "3e205b22329c02701e85adb61db7c8fa277045912505ce827b4977c263c9d412",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 8,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#92999F",
+          "font-family",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "split-action-button",
+        "category": "buttons",
+        "fingerprint": "02fdcefb59492751518dbdaf6c6fae061174f89b6caaa8402d7e25c37e100983",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 8,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#2B3136",
+          "color:#454C53",
+          "color:#343A3F",
+          "font-family",
+          "justify-content"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "spotlight-search",
+        "category": "search",
+        "fingerprint": "944a111f9beffda18d8ba4432007e94d50fc70aef1549fe677a8939437dfc637",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 9,
+        "controls": [
+          "accent",
+          "color:#1E2024",
+          "color:#F5F5F0",
+          "color:#1A1C1E",
+          "font-family",
+          "border-radius",
+          "border-width",
+          "box-shadow",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "store-locator-with-map-pins",
+        "category": "maps",
+        "fingerprint": "bcecef773c13b309e035e636ff6adff17708b4487d1f270f031034aaa9a54d6f",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 11,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#22272B",
+          "color:#343A3F",
+          "color:#92999F",
+          "font-family",
+          "padding",
+          "gap",
+          "max-width",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "tag-input-with-suggestions",
+        "category": "forms",
+        "fingerprint": "f40299a688b2aef4bb8b6f1bec75b91c288b325d7acc8943076238799e52062c",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 7,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#343A3F",
+          "color:#22272B",
+          "color:#2B3136",
+          "font-family"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "threaded-comment-section",
+        "category": "community",
+        "fingerprint": "46da5956ff547b70a490ad8d64c8ec38d79998b57a2d2e6a131b1f3cc4de1807",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 7,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#C9CDD1",
+          "color:#F5F5F0",
+          "color:#7A828A",
+          "color:#92999F",
+          "font-family"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "two-step-opt-in-popup",
+        "category": "modals",
+        "fingerprint": "90227e524b730031d1e1452b3b479ee8d3eb5adecb6fa55470d4724dd3f9ef9b",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 7,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#141B28",
+          "color:#94A3B8",
+          "color:#2A3446",
+          "font-family",
+          "padding"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "underline-tab-group",
+        "category": "tabs",
+        "fingerprint": "7fba2e97ead15fa674cf9a02b6c607d1fc0ac708c7bde32c30ac1f5eb59478ec",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 5,
+        "controls": [
+          "accent",
+          "color:#1E2024",
+          "color:#2A2D32",
+          "color:#F5F5F0",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "usage-based-pricing-calculator",
+        "category": "pricing",
+        "fingerprint": "b7f79733c5880f77060a377284d3bdeab236a598680e67c41e3bdda4b96e8467",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 6,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#1E2024",
+          "color:#F5F5F0",
+          "color:#A0A0A0",
+          "color:#8C8C8C"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "video-speed-control-bar",
+        "category": "video",
+        "fingerprint": "4685dd927e1397bf9c135ea0cec99e12665f36fe9eb066702e4bc4e0b3a174a6",
+        "complexity": "Advanced",
+        "warning": "selector-candidate",
+        "controlCount": 7,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#1E2024",
+          "color:#A0A0A0",
+          "color:#2A2D32",
+          "color:#F5F5F0",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "advanced",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "3d-tilt-image",
+        "category": "images",
+        "fingerprint": "c8afac0cafe327c5771e7ba3bd557a55a4f3668015c08b9b65ee97e50e41c55a",
+        "complexity": "Advanced",
+        "warning": null,
+        "controlCount": 2,
+        "controls": [
+          "font-family",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "advanced",
+          "javascript",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "403-access-denied-page",
+        "category": "errors",
+        "fingerprint": "89a0b160c41e2e686b84f64059ef3e190022c7ca7d52554d8e68fcaf3427b43f",
+        "complexity": "Easy",
+        "warning": null,
+        "controlCount": 13,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#FF7777",
+          "color:#92999F",
+          "color:#343A3F",
+          "background",
+          "font-family",
+          "text-align",
+          "padding",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "404-glitch-page",
+        "category": "errors",
+        "fingerprint": "914baa7316ea24a1e4604ad6c78e9a4cd5c8ea56a73b200daa369b3d08abd8d0",
+        "complexity": "Medium",
+        "warning": null,
+        "controlCount": 12,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#A78BFA",
+          "color:#92999F",
+          "color:#343A3F",
+          "font-family",
+          "text-align",
+          "padding",
+          "anim-speed",
+          "anim-delay",
+          "anim-play"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "visual-effects"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "404-page",
+        "category": "errors",
+        "fingerprint": "2a23ceaf4276821962e36c20015d2d4ccaf680b081489744ffb81e678f5132de",
+        "complexity": "Easy",
+        "warning": null,
+        "controlCount": 9,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#A78BFA",
+          "color:#F5F5F0",
+          "color:#A8E250",
+          "font-family",
+          "text-align",
+          "padding",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "404-with-search-and-popular-links",
+        "category": "errors",
+        "fingerprint": "62727b25c40a6f46b7f95eafa8d55cee46eff9efb9a92691cab33a344fea8e4c",
+        "complexity": "Easy",
+        "warning": null,
+        "controlCount": 11,
+        "controls": [
+          "accent",
+          "ink",
+          "color:#F5F5F0",
+          "color:#FF7777",
+          "color:#92999F",
+          "color:#343A3F",
+          "font-family",
+          "text-align",
+          "padding",
+          "max-width",
+          "trans-speed"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript",
+          "responsive-css"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "accent-separator",
+        "category": "dividers",
+        "fingerprint": "db5b3f839747f1c75b3705a7c4988460c93811df2e00982537a2487554b8680e",
+        "complexity": "Easy",
+        "warning": null,
+        "controlCount": 5,
+        "controls": [
+          "accent",
+          "font-family",
+          "justify-content",
+          "padding",
+          "gap"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "accordion-faq",
+        "category": "faq",
+        "fingerprint": "82f265505be925b10a9210fc6c4c221190babcd8104d7e99783534cbb678d804",
+        "complexity": "Medium",
+        "warning": null,
+        "controlCount": 3,
+        "controls": [
+          "color:#F5F5F0",
+          "font-family",
+          "max-width"
+        ],
+        "tags": [
+          "controls-detected",
+          "standard",
+          "interaction-candidate"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "accordion-faq-section",
+        "category": "faq",
+        "fingerprint": "aa0499a16c0c819bcc57642c93c1cb520888f7d90032737306a0229206755e27",
+        "complexity": "Medium",
+        "warning": "selector-candidate",
+        "controlCount": 4,
+        "controls": [
+          "color:#1E2024",
+          "color:#F5F5F0",
+          "color:#A0A0A0",
+          "trans-speed"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "interaction-candidate",
+          "javascript"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      },
+      {
+        "id": "account-deletion-confirm",
+        "category": "consent",
+        "fingerprint": "b845689aa558806a095fd9c3a50c9037cc49c04ad5b65e7c2ff9fcd60d7cd829",
+        "complexity": "Easy",
+        "warning": "selector-candidate",
+        "controlCount": 4,
+        "controls": [
+          "color:#1E2024",
+          "color:#442222",
+          "color:#FF6B6B",
+          "color:#A0A0A0"
+        ],
+        "tags": [
+          "missing-selector",
+          "controls-detected",
+          "standard",
+          "interaction-candidate"
+        ],
+        "priorPilot": false,
+        "reason": "higher-risk source attributes and category spread"
+      }
+    ]
+  }
+}

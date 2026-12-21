@@ -1,0 +1,94 @@
+{
+  "candidate": {
+    "revision": "d9b59e2195649b9cc027289cb2eb7336ae009466",
+    "url": "http://127.0.0.1:45351",
+    "sampleReadyMs": [
+      1097,
+      1136
+    ],
+    "medianReadyMs": 1116.5,
+    "decodedJS": 4831190,
+    "browserErrors": 0,
+    "runtimeRetainedIds": 2186,
+    "runtimeUniqueIds": 2186,
+    "runtimeDuplicates": 0,
+    "runtimeMissing": [],
+    "runtimeExtra": [],
+    "userTiming": [
+      {
+        "width": 390,
+        "gridMs": 248.2,
+        "searchMs": 428.3,
+        "previewMs": 227.5,
+        "demoAIMs": 861.9
+      },
+      {
+        "width": 390,
+        "gridMs": 298.1,
+        "searchMs": 341.5,
+        "previewMs": 230.4,
+        "demoAIMs": 837.1
+      },
+      {
+        "width": 1440,
+        "gridMs": 485,
+        "searchMs": 531.8,
+        "previewMs": 277.3,
+        "demoAIMs": 824.8
+      },
+      {
+        "width": 1440,
+        "gridMs": 455.9,
+        "searchMs": 491.1,
+        "previewMs": 291.5,
+        "demoAIMs": 1372.8
+      }
+    ]
+  },
+  "provisional": {
+    "revision": "dbb15f6bb1a8803bf183bbde29c2e25215b6026e",
+    "url": "http://127.0.0.1:35435",
+    "sampleReadyMs": [
+      1203,
+      1486
+    ],
+    "medianReadyMs": 1344.5,
+    "decodedJS": 4830453,
+    "browserErrors": 0,
+    "runtimeRetainedIds": 2186,
+    "runtimeUniqueIds": 2186,
+    "runtimeDuplicates": 0,
+    "runtimeMissing": [],
+    "runtimeExtra": [],
+    "userTiming": [
+      {
+        "width": 390,
+        "gridMs": 319.3,
+        "searchMs": 389.5,
+        "previewMs": 220.8,
+        "demoAIMs": 861.9
+      },
+      {
+        "width": 390,
+        "gridMs": 295.2,
+        "searchMs": 465,
+        "previewMs": 176.2,
+        "demoAIMs": 854.5
+      },
+      {
+        "width": 1440,
+        "gridMs": 441,
+        "searchMs": 477.8,
+        "previewMs": 389.4,
+        "demoAIMs": 843.9
+      },
+      {
+        "width": 1440,
+        "gridMs": 405.6,
+        "searchMs": 575.6,
+        "previewMs": 383.1,
+        "demoAIMs": 844.3
+      }
+    ]
+  }
+}

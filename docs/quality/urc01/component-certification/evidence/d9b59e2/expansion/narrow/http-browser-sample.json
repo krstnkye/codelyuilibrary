@@ -1,0 +1,955 @@
+{
+  "schemaVersion": 1,
+  "revision": "d9b59e2195649b9cc027289cb2eb7336ae009466",
+  "browser": "156.0.8078.79",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logicalCpus": 3,
+  "systemMemoryBytes": 10452434944,
+  "scope": {
+    "widths": [
+      320,
+      390,
+      1440
+    ],
+    "repetitions": 3,
+    "themes": [
+      "light",
+      "dark",
+      "midnight"
+    ],
+    "network": "loopback only; remote requests recorded and blocked",
+    "directFile": "untested by this HTTP probe"
+  },
+  "rows": [
+    {
+      "id": "mega-menu",
+      "category": "navigation",
+      "fingerprint": "de2d2f3649630ced98ec4d14b4fe2f3f627fa9e2dae8062c75540dba2175b067",
+      "status": "measured",
+      "startup": [
+        369,
+        280,
+        268
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 338,
+            "overflowX": true,
+            "offenders": [
+              {
+                "el": "ul",
+                "right": 338
+              },
+              {
+                "el": "li",
+                "right": 274
+              },
+              {
+                "el": "a",
+                "right": 274
+              }
+            ],
+            "root": {
+              "el": "nav.cl-mega",
+              "w": 270,
+              "h": 90
+            },
+            "maxVisibleArea": 70200,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "mega-menu-320-light.png",
+          "interaction": {
+            "status": "not-tested"
+          }
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "nav.cl-mega",
+              "w": 340,
+              "h": 90
+            },
+            "maxVisibleArea": 88400,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "mega-menu-390-light.png",
+          "interaction": {
+            "status": "not-tested"
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "nav.cl-mega",
+              "w": 838,
+              "h": 68
+            },
+            "maxVisibleArea": 217880,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "mega-menu-1440-dark.png",
+          "interaction": {
+            "status": "not-tested"
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "nav.cl-mega",
+              "w": 340,
+              "h": 90
+            },
+            "maxVisibleArea": 88400,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "mega-menu-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "806751b18a967710b99f486b612f56b273b1adc06cc207989bc5a0533a33d15a",
+        "entries": [
+          {
+            "path": "mega-menu/README.md",
+            "sha256": "004ab869e5cdba5d2c36fa9072aded21d48a57729ee5495c1fc77d1ddd881262",
+            "bytes": 3416
+          },
+          {
+            "path": "mega-menu/html/index.html",
+            "sha256": "c8958b7246cb158644e2e491cfbdf9b233bf752cfb5b40f18b950fba0f15654f",
+            "bytes": 890
+          },
+          {
+            "path": "mega-menu/html/style.css",
+            "sha256": "dec88a5f908a2c51a696ff297ccf70b771e507417715dd58bfa4b0db192c1136",
+            "bytes": 2250
+          },
+          {
+            "path": "mega-menu/html/script.js",
+            "sha256": "1a89d5aacf6b4fd9dde8428d1b238ecd18a62e43668c25ec2124f426eec335bf",
+            "bytes": 317
+          },
+          {
+            "path": "mega-menu/react/MegaMenu.jsx",
+            "sha256": "7090f1f43974d7d08fa2575cdd49de132b8253d6e2cfeac7b8c45ec32e1cbc0a",
+            "bytes": 1404
+          },
+          {
+            "path": "mega-menu/react/MegaMenu.css",
+            "sha256": "dec88a5f908a2c51a696ff297ccf70b771e507417715dd58bfa4b0db192c1136",
+            "bytes": 2250
+          },
+          {
+            "path": "mega-menu/tsx/MegaMenu.tsx",
+            "sha256": "021dcaf9e7789648cf063e77bc0b6ffb25c8e4152c40d118c9aef4692424c39b",
+            "bytes": 1122
+          },
+          {
+            "path": "mega-menu/tsx/MegaMenu.behavior.ts",
+            "sha256": "d5d55e831944e2e7bc6c60d367701d9a4b3dd13014617dceaacf69bc600351b9",
+            "bytes": 557
+          },
+          {
+            "path": "mega-menu/tsx/MegaMenu.css",
+            "sha256": "dec88a5f908a2c51a696ff297ccf70b771e507417715dd58bfa4b0db192c1136",
+            "bytes": 2250
+          },
+          {
+            "path": "mega-menu/next/components/MegaMenu.tsx",
+            "sha256": "0dd570c4d65a59435f513479eb666e7a66991ca0ca6b9f6de4bddc2347179272",
+            "bytes": 1137
+          },
+          {
+            "path": "mega-menu/next/components/MegaMenu.behavior.ts",
+            "sha256": "d5d55e831944e2e7bc6c60d367701d9a4b3dd13014617dceaacf69bc600351b9",
+            "bytes": 557
+          },
+          {
+            "path": "mega-menu/next/components/MegaMenu.css",
+            "sha256": "dec88a5f908a2c51a696ff297ccf70b771e507417715dd58bfa4b0db192c1136",
+            "bytes": 2250
+          },
+          {
+            "path": "mega-menu/next/app/mega-menu/page.tsx",
+            "sha256": "3a79390d2bac8f7103f02f1a81db96235556c756598892c3135f04805a14fb5e",
+            "bytes": 189
+          },
+          {
+            "path": "mega-menu/systeme/mega-menu.systeme.html",
+            "sha256": "67cb13c94e47e3ddd7d47679f66d778c87b1fca7ea41a810ae797529f6dedeb8",
+            "bytes": 3547
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 97240,
+            "errors": [],
+            "failedAssets": [],
+            "interaction": {
+              "status": "not-tested"
+            }
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 370240,
+            "errors": [],
+            "failedAssets": [],
+            "interaction": {
+              "status": "not-tested"
+            }
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 36,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2357527,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.4,
+          12.8,
+          16.8,
+          16.5,
+          16.7,
+          18,
+          15.2,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "maintenance-mode-page",
+      "category": "errors",
+      "fingerprint": "9aa2242d16afef769de80f1be96f2bdfaa73a73ac5bf75ce766ab97890834e99",
+      "status": "measured",
+      "startup": [
+        239,
+        246,
+        249
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 270,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "section.clg-maint",
+              "w": 270,
+              "h": 495
+            },
+            "maxVisibleArea": 133650,
+            "contrast": {
+              "sampled": 5,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 2,
+              "running": 2,
+              "longOrInfinite": 2
+            }
+          },
+          "screenshot": "maintenance-mode-page-320-light.png",
+          "interaction": {
+            "status": "not-tested"
+          }
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 348,
+            "overflowX": true,
+            "offenders": [
+              {
+                "el": "p",
+                "right": 348
+              },
+              {
+                "el": "div.pg",
+                "right": 344
+              },
+              {
+                "el": "form",
+                "right": 348
+              }
+            ],
+            "root": {
+              "el": "section.clg-maint",
+              "w": 340,
+              "h": 480
+            },
+            "maxVisibleArea": 163200,
+            "contrast": {
+              "sampled": 5,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 2,
+              "running": 2,
+              "longOrInfinite": 2
+            }
+          },
+          "screenshot": "maintenance-mode-page-390-light.png",
+          "interaction": {
+            "status": "not-tested"
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "section.clg-maint",
+              "w": 838,
+              "h": 480
+            },
+            "maxVisibleArea": 402240,
+            "contrast": {
+              "sampled": 5,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 2,
+              "running": 2,
+              "longOrInfinite": 2
+            }
+          },
+          "screenshot": "maintenance-mode-page-1440-dark.png",
+          "interaction": {
+            "status": "not-tested"
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 348,
+            "overflowX": true,
+            "offenders": [
+              {
+                "el": "p",
+                "right": 348
+              },
+              {
+                "el": "div.pg",
+                "right": 344
+              },
+              {
+                "el": "form",
+                "right": 348
+              }
+            ],
+            "root": {
+              "el": "section.clg-maint",
+              "w": 340,
+              "h": 480
+            },
+            "maxVisibleArea": 163200,
+            "contrast": {
+              "sampled": 5,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "maintenance-mode-page-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "88d56f175c937cbdfbedf57421983a06342a0a602d7d6d409bbd8f95c1bcf510",
+        "entries": [
+          {
+            "path": "maintenance-mode-page/README.md",
+            "sha256": "525c8c38e33c9e66990eac986405aa169206745fede1864cf1e549642926e6e2",
+            "bytes": 3801
+          },
+          {
+            "path": "maintenance-mode-page/html/index.html",
+            "sha256": "df6f089283f221ed5672631e94ea6d406950cdfc7b6f453d5af9f6e52e702e0a",
+            "bytes": 1010
+          },
+          {
+            "path": "maintenance-mode-page/html/style.css",
+            "sha256": "5fe2e9a928d4c4e2f680c5632843ac4ed48e12249a2234feedaa6e60a45bb21f",
+            "bytes": 2636
+          },
+          {
+            "path": "maintenance-mode-page/html/script.js",
+            "sha256": "e10f0a356aea474429875c816796a234f8f2c0de1932df9e65560b35d7472cdd",
+            "bytes": 650
+          },
+          {
+            "path": "maintenance-mode-page/react/MaintenanceModePage.jsx",
+            "sha256": "34eebc0b1c0d1ad022a1519f36b8612043b029c3e5e878aa5f339ce4a8cf620e",
+            "bytes": 1907
+          },
+          {
+            "path": "maintenance-mode-page/react/MaintenanceModePage.css",
+            "sha256": "5fe2e9a928d4c4e2f680c5632843ac4ed48e12249a2234feedaa6e60a45bb21f",
+            "bytes": 2636
+          },
+          {
+            "path": "maintenance-mode-page/tsx/MaintenanceModePage.tsx",
+            "sha256": "d9b21fbb888fe003d530e9b1cf0196a2f35d10689b7334edac36058ed451ef85",
+            "bytes": 1291
+          },
+          {
+            "path": "maintenance-mode-page/tsx/MaintenanceModePage.behavior.ts",
+            "sha256": "47a36e1561e87619f16e39eca19807756943ae5888cd5859835144717a026d88",
+            "bytes": 890
+          },
+          {
+            "path": "maintenance-mode-page/tsx/MaintenanceModePage.css",
+            "sha256": "5fe2e9a928d4c4e2f680c5632843ac4ed48e12249a2234feedaa6e60a45bb21f",
+            "bytes": 2636
+          },
+          {
+            "path": "maintenance-mode-page/next/components/MaintenanceModePage.tsx",
+            "sha256": "379a14f31f67eea011ce65b109d00010dc724cd86c39d223d979860b39262d29",
+            "bytes": 1306
+          },
+          {
+            "path": "maintenance-mode-page/next/components/MaintenanceModePage.behavior.ts",
+            "sha256": "47a36e1561e87619f16e39eca19807756943ae5888cd5859835144717a026d88",
+            "bytes": 890
+          },
+          {
+            "path": "maintenance-mode-page/next/components/MaintenanceModePage.css",
+            "sha256": "5fe2e9a928d4c4e2f680c5632843ac4ed48e12249a2234feedaa6e60a45bb21f",
+            "bytes": 2636
+          },
+          {
+            "path": "maintenance-mode-page/next/app/maintenance-mode-page/page.tsx",
+            "sha256": "8195c6e318dd6e933028c73cd48f48d5d20fd8a2aefb769009ac8202f56d1006",
+            "bytes": 234
+          },
+          {
+            "path": "maintenance-mode-page/systeme/maintenance-mode-page.systeme.html",
+            "sha256": "dfefd0f4d04c2254d2247bdc05705a26f9217af2d9d3abda1cff9ea941bd26e5",
+            "bytes": 4386
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 209440,
+            "errors": [],
+            "failedAssets": [],
+            "interaction": {
+              "status": "not-tested"
+            }
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 797440,
+            "errors": [],
+            "failedAssets": [],
+            "interaction": {
+              "status": "not-tested"
+            }
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 30,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2465036,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          16.7,
+          16.6,
+          20.2,
+          14,
+          15.8,
+          16.8,
+          16.6,
+          16.9,
+          17.5,
+          15.9,
+          16.3,
+          17
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "annual-billing-toggle",
+      "category": "pricing",
+      "fingerprint": "1b143355f46588e43995438ae757a6b1aceaf7ef3975821a7080c525b2fc3c47",
+      "status": "measured",
+      "startup": [
+        317,
+        262,
+        257
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 270,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-billtoggle",
+              "w": 222,
+              "h": 42
+            },
+            "maxVisibleArea": 9373,
+            "contrast": {
+              "sampled": 3,
+              "low": [
+                {
+                  "el": "span.cl-billtoggle-opt",
+                  "text": "Monthly",
+                  "ratio": 4.25
+                }
+              ],
+              "lowCount": 1
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "annual-billing-toggle-320-light.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "keyboard toggles checkbox",
+                "status": "pass"
+              },
+              {
+                "name": "checkbox has an accessible name",
+                "status": "fail",
+                "observed": "- checkbox"
+              }
+            ]
+          }
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-billtoggle",
+              "w": 242,
+              "h": 24
+            },
+            "maxVisibleArea": 5810,
+            "contrast": {
+              "sampled": 3,
+              "low": [
+                {
+                  "el": "span.cl-billtoggle-opt",
+                  "text": "Monthly",
+                  "ratio": 4.25
+                }
+              ],
+              "lowCount": 1
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "annual-billing-toggle-390-light.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "keyboard toggles checkbox",
+                "status": "pass"
+              },
+              {
+                "name": "checkbox has an accessible name",
+                "status": "fail",
+                "observed": "- checkbox"
+              }
+            ]
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-billtoggle",
+              "w": 242,
+              "h": 24
+            },
+            "maxVisibleArea": 5810,
+            "contrast": {
+              "sampled": 3,
+              "low": [
+                {
+                  "el": "span.cl-billtoggle-opt",
+                  "text": "Monthly",
+                  "ratio": 4.25
+                }
+              ],
+              "lowCount": 1
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "annual-billing-toggle-1440-dark.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "keyboard toggles checkbox",
+                "status": "pass"
+              },
+              {
+                "name": "checkbox has an accessible name",
+                "status": "fail",
+                "observed": "- checkbox"
+              }
+            ]
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-billtoggle",
+              "w": 242,
+              "h": 24
+            },
+            "maxVisibleArea": 5810,
+            "contrast": {
+              "sampled": 3,
+              "low": [
+                {
+                  "el": "span.cl-billtoggle-opt",
+                  "text": "Monthly",
+                  "ratio": 4.25
+                }
+              ],
+              "lowCount": 1
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "annual-billing-toggle-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "53d005a918e955d76386275d45c579389094240ec308cfb67f7edaa02c408968",
+        "entries": [
+          {
+            "path": "annual-billing-toggle/README.md",
+            "sha256": "47d1b74b5770b6124b2168421851ec4fb23a190ead2f6d410fded8c40136223f",
+            "bytes": 3316
+          },
+          {
+            "path": "annual-billing-toggle/html/index.html",
+            "sha256": "9c32915268978a01906104325078091a6f1f827ccbe6696fbab05dbd3c6ae4d8",
+            "bytes": 559
+          },
+          {
+            "path": "annual-billing-toggle/html/style.css",
+            "sha256": "4708ae91a8b6792c81699b191642cbc34f3e48737053eba7408e35ebce3b3a6d",
+            "bytes": 1105
+          },
+          {
+            "path": "annual-billing-toggle/react/AnnualBillingToggle.jsx",
+            "sha256": "ebba5606220fed794d87a00f538df4d97a765cad6d883d7de9200e5fbb07c6ec",
+            "bytes": 465
+          },
+          {
+            "path": "annual-billing-toggle/react/AnnualBillingToggle.css",
+            "sha256": "4708ae91a8b6792c81699b191642cbc34f3e48737053eba7408e35ebce3b3a6d",
+            "bytes": 1105
+          },
+          {
+            "path": "annual-billing-toggle/tsx/AnnualBillingToggle.tsx",
+            "sha256": "2258693dd7bf6a2ef3a5c0e59751cbefeada2953185fe0860c346a2216f59e00",
+            "bytes": 478
+          },
+          {
+            "path": "annual-billing-toggle/tsx/AnnualBillingToggle.css",
+            "sha256": "4708ae91a8b6792c81699b191642cbc34f3e48737053eba7408e35ebce3b3a6d",
+            "bytes": 1105
+          },
+          {
+            "path": "annual-billing-toggle/next/components/AnnualBillingToggle.tsx",
+            "sha256": "2258693dd7bf6a2ef3a5c0e59751cbefeada2953185fe0860c346a2216f59e00",
+            "bytes": 478
+          },
+          {
+            "path": "annual-billing-toggle/next/components/AnnualBillingToggle.css",
+            "sha256": "4708ae91a8b6792c81699b191642cbc34f3e48737053eba7408e35ebce3b3a6d",
+            "bytes": 1105
+          },
+          {
+            "path": "annual-billing-toggle/next/app/annual-billing-toggle/page.tsx",
+            "sha256": "350695c015c3333ab461d748a5a65b887dde7a5d2df7dabfd9b2035eef227517",
+            "bytes": 234
+          },
+          {
+            "path": "annual-billing-toggle/systeme/annual-billing-toggle.systeme.html",
+            "sha256": "2402a71307109178e74f31b182f3775527bfd421c326638dd108dd8bfec8236a",
+            "bytes": 1639
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 8976,
+            "errors": [],
+            "failedAssets": [],
+            "interaction": {
+              "status": "fail",
+              "checks": [
+                {
+                  "name": "keyboard toggles checkbox",
+                  "status": "pass"
+                },
+                {
+                  "name": "checkbox has an accessible name",
+                  "status": "fail",
+                  "observed": "- checkbox"
+                }
+              ]
+            }
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 34176,
+            "errors": [],
+            "failedAssets": [],
+            "interaction": {
+              "status": "fail",
+              "checks": [
+                {
+                  "name": "keyboard toggles checkbox",
+                  "status": "pass"
+                },
+                {
+                  "name": "checkbox has an accessible name",
+                  "status": "fail",
+                  "observed": "- checkbox"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 17,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2330277,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.2,
+          3.2,
+          16.9,
+          16.5,
+          18.3,
+          16.1,
+          15.6,
+          16.8,
+          16.6,
+          16.6,
+          16.7,
+          16.8
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    }
+  ],
+  "creative": [],
+  "investigationThresholds": {
+    "previewStartupMs": 1500,
+    "iframeDecodedResourceBytes": 1000000,
+    "medianAnimationFrameMs": 34
+  },
+  "medianStartupById": {
+    "mega-menu": 280,
+    "maintenance-mode-page": 246,
+    "annual-billing-toggle": 262
+  }
+}

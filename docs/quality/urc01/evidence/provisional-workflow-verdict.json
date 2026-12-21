@@ -1,0 +1,33 @@
+{
+  "revision": "dbb15f6bb1a8803bf183bbde29c2e25215b6026e",
+  "gates": [
+    {
+      "id": "canonical-component-detail",
+      "status": "PASS"
+    },
+    {
+      "id": "create-projects-and-dashboard-discovery",
+      "status": "FAIL"
+    },
+    {
+      "id": "project-objective-excluded-from-exported-page",
+      "status": "FAIL"
+    },
+    {
+      "id": "new-create-project-no-spurious-recovery",
+      "status": "FAIL"
+    },
+    {
+      "id": "compiled-project-readme-present",
+      "status": "FAIL"
+    },
+    {
+      "id": "standalone-compiled-home",
+      "status": "PASS"
+    },
+    {
+      "id": "local-wordpress-help-matches-current-component-interface",
+      "status": "FAIL"
+    }
+  ]
+}
