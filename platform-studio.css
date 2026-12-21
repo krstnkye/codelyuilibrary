@@ -517,3 +517,10 @@ html[data-motion=reduce] .cx-st-2050-frame{transition:none}
 }
 @media (max-width:640px){.cx-st-2050-live{padding:10px 10px 0}.cx-st-2050-info,.cx-st-2050-actions{padding-left:10px;padding-right:10px}.cx-st-2050-frame{height:70vh}}
 .cx-st-2050 .cx-st-right .cx-st-phead{padding:14px 16px 0;margin:0}
+/* Codely 2050: Brand Kit identity */
+.cx-st-2050-kit select{width:100%}
+.cx-st-2050-kitopts{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin:.5rem 0;font-size:.85rem}
+.cx-st-2050-kitopts label{display:inline-flex;align-items:center;gap:.35rem;margin:0}
+.cx-st-2050-kitbtns{display:flex;gap:.5rem}
+.cx-st-2050-kitnotes ul{margin:.5rem 0 0;padding-left:1.1rem;font-size:.8rem;line-height:1.45}
+.cx-st-2050-kitwarn{margin:.4rem 0 0;font-size:.8rem;line-height:1.45;color:var(--c-warning,#E5B94B)}

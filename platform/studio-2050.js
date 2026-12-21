@@ -226,6 +226,7 @@
       if (!curExp) { right.innerHTML = '<p class="cx-mute" style="padding:1rem">Select an experience to customise it.</p>'; return; }
       var hd = el('div', 'cx-st-phead'); hd.innerHTML = '<b>Customise</b>' + (hasDemo(curExp) ? ' <span class="cx-mute">changes apply to the live demo</span>' : ''); right.appendChild(hd);
 
+      renderBrandKit();
       addText('Site name', cfg.siteName, function (v) { cfg.siteName = v; update(true); });
       var palHd = el('div', 'cx-st-insp-sec'); palHd.innerHTML = '<b>Palette</b>'; right.appendChild(palHd);
       (curExp.palette || []).forEach(function (p) {
@@ -246,6 +247,52 @@
       var reset = el('button', 'btn sm'); reset.type = 'button'; reset.textContent = 'Reset to blueprint';
       reset.onclick = function () { forgetCfg(curExp); cfg = C.defaults(curExp); renderInspector(); sendConfig(); renderStageInfoOnly(); };
       var rr = el('div', 'cx-st-insp-sec'); rr.appendChild(reset); right.appendChild(rr);
+    }
+    /* Brand Kit identity (Design Genome v2 shape). Applies once on request and stays undoable; the
+       experience keeps its concept, its demo-specific settings and any later manual edits. */
+    var undoCfg = null, kitNotes = null;
+    function renderBrandKit() {
+      var kits = (CX.store && CX.store.brandKits) ? CX.store.brandKits() : [], active = CX.store && CX.store.activeKit ? CX.store.activeKit() : null;
+      var sec = el('div', 'cx-st-insp-sec cx-st-2050-kit'); sec.setAttribute('role', 'group'); sec.setAttribute('aria-label', 'Brand Kit');
+      if (!kits.length) {
+        sec.innerHTML = '<b>Brand Kit</b><p class="cx-mute">No Brand Kits yet. <a href="#brand-kits?new=1">Create one</a> to apply your colours, type and motion here.</p>';
+        right.appendChild(sec); return;
+      }
+      sec.innerHTML = '<label for="c2050-kit"><b>Brand Kit</b></label>';
+      var sel = el('select'); sel.id = 'c2050-kit';
+      kits.forEach(function (k) { var o = el('option'); o.value = k.id; o.textContent = k.name + (active && active.id === k.id ? ' (active)' : ''); if ((cfg.brand && cfg.brand === k.name) || (!cfg.brand && active && active.id === k.id)) o.selected = true; sel.appendChild(o); });
+      sec.appendChild(sel);
+      var opts = el('div', 'cx-st-2050-kitopts');
+      [['colors', 'Colours'], ['motion', 'Motion'], ['fonts', 'Fonts (prompt)']].forEach(function (o) {
+        var l = el('label'); l.innerHTML = '<input type="checkbox" checked data-k="' + o[0] + '"> ' + esc(o[1]); opts.appendChild(l);
+      });
+      sec.appendChild(opts);
+      var row = el('div', 'cx-st-2050-kitbtns');
+      var apply = el('button', 'btn sm pri'); apply.type = 'button'; apply.textContent = 'Apply Brand Kit';
+      var undo = el('button', 'btn sm'); undo.type = 'button'; undo.textContent = 'Undo'; undo.disabled = !(undoCfg && undoCfg.id === curExp.id);
+      row.appendChild(apply); row.appendChild(undo); sec.appendChild(row);
+      kitNotes = el('div', 'cx-st-2050-kitnotes'); kitNotes.setAttribute('aria-live', 'polite'); sec.appendChild(kitNotes);
+      apply.onclick = function () {
+        var kit = kits.filter(function (k) { return k.id === sel.value; })[0], o = {};
+        Array.prototype.forEach.call(opts.querySelectorAll('input'), function (i) { o[i.getAttribute('data-k')] = i.checked; });
+        var res = C.applyIdentity(curExp, cfg, kit, o);
+        undoCfg = { id: curExp.id, cfg: cfg };
+        cfg = res.cfg; saveCfg(curExp, cfg); renderInspector(); sendConfig();
+        showKitNotes(res);
+      };
+      undo.onclick = function () {
+        if (!undoCfg || undoCfg.id !== curExp.id) return;
+        cfg = undoCfg.cfg; undoCfg = null; saveCfg(curExp, cfg); renderInspector(); sendConfig();
+        kitNotes.innerHTML = '<p class="cx-mute">Brand Kit removed. The previous settings are back.</p>';
+      };
+      right.appendChild(sec);
+    }
+    function showKitNotes(res) {
+      if (!kitNotes) return;
+      var h = '';
+      if (res.applied.length) h += '<ul>' + res.applied.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      res.kept.concat(res.warnings).forEach(function (x) { h += '<p class="cx-st-2050-kitwarn">' + esc(x) + '</p>'; });
+      kitNotes.innerHTML = h || '<p class="cx-mute">Nothing to apply from this kit.</p>';
     }
     function renderStageInfoOnly() { if (!hasDemo(curExp)) renderStage(); }
     function short(v, k) { return C.titleCase(k.replace(/-/g, ' ')); }
