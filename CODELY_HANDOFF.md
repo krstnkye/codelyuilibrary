@@ -2,6 +2,17 @@
 
 Updated: 2026-12-20
 
+## Founder local environment readiness
+
+Review `codex/founder-local-readiness` at `77f9ad0abe2fe680b5f30653ec02be3713aba674`. It adds strict external founder-store validation, safe running-build metadata, a synchronized Windows launcher, additive backup verification and isolated test data markers without changing the current founder store.
+
+- Complete verification: 137/137 automated tests, repository and Knowledge checks, isolated server health, and the complete maintained browser suite.
+- `npm run sync`, `npm run dev:sync -- --check`, `npm run doctor` and `npm run handoff` were exercised. The one-shot server identified the exact branch/commit and `Synthetic testing`, then stopped cleanly.
+- The KEEYAHN checkout visible to the founder was an older Claude branch and port 8080 was idle. This explains why GitHub publication did not automatically appear on localhost.
+- The external founder marker/account fingerprint passed a read-only preflight with three records. No identity, credential, token, hash or private path is included in source evidence.
+- Do not run the founder launcher from this topic branch. After review, authorized integration to `main`, and an exact `CODELY_APPROVED_COMMIT`, back up the store and run `START_CODELY.ps1 -Sync -CheckOnly` before starting localhost:8080.
+- URC-01 candidate `d9b59e2` and QA evidence `f75ab7a` are visible remotely but were not integrated or activated by this batch.
+
 ## Controlled private-beta recovery
 
 The implementation checkpoint is `codex/beta-infrastructure-recovery` / `fffb21b`, based on `f31e527`, and its validated handoff was integrated into `main` at `8707055`. It semantically adapts the old `8c333b1`, `adbbfdc` and `75b6eff` beta work instead of merging the divergent branch.

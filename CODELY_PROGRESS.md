@@ -10,6 +10,7 @@ Updated: 2026-12-20
 
 ## Git state
 
+- Founder local readiness is published on `codex/founder-local-readiness` through `77f9ad0abe2fe680b5f30653ec02be3713aba674`, based on `b5ad3e8`. It is awaiting review and integration; it has not changed `main`, founder data, beta or production.
 - `origin/main`: `57a9887` — current combined Agent 01 and Agent 02 integration baseline.
 - Agent 02 consolidated frontend worktree: `codex/agent02-consolidated-frontend` / `7df56f5`, based exactly on `57a9887` and not merged to main.
 - Agent 01 contract checkpoint: `origin/codex/agent01-ai-stabilization` / `d7561a8`; Agent 03 QA reconciliation: `origin/codex/agent03-reconciliation` / `b3d2780`.
@@ -22,6 +23,7 @@ Updated: 2026-12-20
 
 | Batch | Branch / commit | Result | Validation |
 |---|---|---|---|
+| Founder local environment readiness | `codex/founder-local-readiness` / `77f9ad0` | Fail-closed founder/recovery/test data identification, safe source revision visibility, synchronized Windows founder startup, additive verified backups, and isolated test harnesses. The existing sync architecture remains authoritative. | `npm run sync`; `npm run dev:sync -- --check`; `npm run doctor`; `npm run handoff`; uninterrupted `npm run verify -- --browser`: lint 270/809, repository checks, 137/137 tests, isolated health check and complete browser E2E. Read-only founder preflight confirmed three account records without exposing identity or credentials. |
 | Controlled private-beta recovery | `codex/beta-infrastructure-recovery` / `fffb21b` | Recovered invitation-only registration, tester lifecycle, invitation/access expiration, role-protected administration, external feedback link and safe activation/deactivation against the current authentication architecture. Beta remains inactive by default and refuses founder data, live providers, payment/database credentials and open signup. | 131/131 automated tests; 7/7 focused beta checks; lint 262/809; repository/server/Knowledge checks; complete maintained browser suite; isolated beta-disabled localhost health on port 8080 |
 | Controlled private-beta integration | `main` / `8707055` | Fast-forwarded the validated inactive infrastructure and handoff into the authoritative branch without deploying or activating beta mode | Local branch, local main and remote main hashes matched after fetch; `npm run doctor` reported a clean, current checkout and current dependencies |
 | Admin member management and responsive account controls | `main` through `e677e7b` | Paid member creation, duration, renewals, expiry, searchable paged accounts | Included in full browser suite |

@@ -28,3 +28,15 @@ Previously pushed changes could be absent from localhost because the visible wor
 ## URC-01 boundary
 
 This readiness work does not integrate or activate URC-01. After Agent 03 independently accepts an exact candidate and it is authorized into `main`, repeat `npm run doctor`, backup founder data, run `START_CODELY.ps1 -Sync -CheckOnly`, start the accepted commit, verify the session build/environment metadata, verify the reported component inventory and smoke-test the accepted functions. Production and beta remain inactive.
+
+The remote currently exposes candidate `d9b59e2` and an Agent 03 acceptance branch through `f75ab7a`. Those refs are evidence for the authorized integration owner; the founder workspace remains unchanged until the candidate is integrated into `main` under the established process.
+
+## Executed synchronization evidence
+
+- `npm run sync`: passed on a clean isolated worktree; dependencies matched the lockfile with no reported vulnerabilities.
+- `npm run dev:sync -- --check`: passed against a disposable synthetic store. The health endpoint identified the exact topic branch and commit and labelled the store `Synthetic testing`; the process then stopped.
+- `npm run verify -- --browser`: passed in one uninterrupted run — lint 270 files/809 recipes, repository/server/Knowledge checks, 137/137 automated tests, isolated health verification and all maintained browser assertions.
+- `npm run doctor` and `npm run handoff`: confirmed a clean topic branch, current dependencies, matching local/fetched `main`, and no active localhost:8080 server.
+- Read-only founder preflight: passed with a version-1 founder marker and three account records. No identity or sensitive field was emitted.
+
+The repository still reports the pre-existing 69 component review warnings and four Knowledge warnings; this readiness batch neither suppresses nor reclassifies them.
