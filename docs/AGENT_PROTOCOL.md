@@ -32,3 +32,12 @@ This is the shared workflow for human contributors and every coding agent. Agent
 The disposable preview uses its own temporary store and demo AI regardless of the working shell's founder settings. For an explicitly approved persistent founder setup, use the separate environment instructions available in that checkout. Keep account files, session data and credentials out of Git, sync folders and CI artifacts. Do not expose preview or founder data to another device or public network.
 
 If an occupied port stops an operation, identify the listener and obtain permission from its owner before stopping it. If the tree is dirty, detached, in the middle of integration, or divergent from remote main, inspect it and use a clean isolated worktree or authorized manual reconciliation. Preserve original work. The tools never stash, reset, clean, push, force-merge, terminate other servers or apply migrations. A verified HTTP response alone does not establish feature acceptance.
+
+## GitHub Actions failure recovery
+
+1. Record the workflow run URL, exact head SHA, job name and failing step from GitHub before editing source. A workflow-level failure does not mean every setup or validation step failed.
+2. Reproduce the same command locally from a clean checkout of that SHA. For the validation workflow, use `npm run verify -- --browser`; run narrower maintained or independent checks only to isolate the cause, never as a substitute for the complete gate.
+3. Separate infrastructure blockers from product failures. Missing local browser or archive tooling is reported as blocked; it is not permission to skip browser behavior or ZIP-content assertions.
+4. Preserve the failing assertion and trace the user-visible cause. Responsive checks must account for transient layout states as well as the settled layout. Do not increase waits, viewports or overflow thresholds to hide a defect.
+5. Publish the correction on a topic branch, then verify the remote run for that exact SHA through the Actions run and job results. Local success alone is not a completed CI recovery.
+6. If the GitHub CLI is unavailable, use the repository's public Actions run and jobs API or the web run page. Downloadable raw logs may require repository-administrator authorization; record that limitation and use job steps, annotations and an unchanged local reproduction as evidence.

@@ -258,7 +258,7 @@
       dependencies: ['tailwindcss@>=3.4'], install: 'npm install -D tailwindcss   # then follow tailwindcss.com/docs/installation for your build tool',
       placement: 'Paste the markup into a template that your Tailwind build scans (content paths in tailwind.config).',
       usage: 'Works as plain HTML or inside JSX (rename class to className).',
-      limitations: ['Uses Tailwind default theme classes plus a few arbitrary values like bg-[#B9F36B].', 'This Tailwind implementation uses the resource\'s original design values; Codely visual customizations are not applied to this format.']
+      limitations: ['Uses Tailwind default theme classes plus a few arbitrary values like bg-[#B9F36B].', 'Colour substitutions are preserved when the Tailwind source contains the matching design value. Selector-scoped typography, spacing, shape and motion overrides are not converted to utility classes.']
     };
   }
 

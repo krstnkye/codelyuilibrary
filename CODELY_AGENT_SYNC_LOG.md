@@ -149,3 +149,16 @@ Codex 02 follow-up fetch advanced `codex/agent02-core-application-repairs` from 
 | Evidence | `CODELY_HOMEPAGE_RESTORATION_REPORT.md`, `docs/homepage-restoration/evidence/SHA256SUMS` |
 | Protected state | `main`, frozen beta, founder records, port 8080 and production unchanged |
 | Next continuation | Publish this contribution branch, independently accept it, then let Codex 01 integrate. Do not expose recipes publicly without an approved boundary. |
+
+## 2026-12-21 — URC-01 remediation checkpoint 1
+
+| Field | Value |
+|---|---|
+| Integration branch/base | `codex/urc-01-integration` from accepted main `b5ad3e8aa39175e673e88fc6126be33a44b7a572` |
+| Independent QA imported | Codex 03 `2c1be3b6bc7dcede0da64b3e7f1f914b8100bfac` and beta acceptance `408896e18e653186f7c5da2de2e22a7d131e1ebf`, preserved as exact cherry-picks |
+| Historical CI root cause | Run `50631912524` had one validate job; install and repository verification passed, maintained Chromium failed. The responsive Admin Console retained an animated desktop main margin and an absolutely positioned hidden table label temporarily widened the document. |
+| Repairs | Mobile main layout transition removed; action headers named directly; pricing/Free claims removed; multi-file copy retained; Tailwind color customization preserved; beta-expiry copy made appreciation-focused without changing access enforcement. |
+| Focused validation | Independent direct browser gates 4/4; core 18/18; beta contracts 7/7. Full branch verification and the seven workflow evidence gates remain pending. |
+| Current inventory | 809 recipes / 57 categories at this main-derived checkpoint. The independently reconciled 2,186-ID inventory is not yet integrated and must remain a separate reviewed batch. |
+| Protected state | Main, frozen beta, beta activation, founder data and production unchanged. |
+| Next continuation | Commit and publish this focused checkpoint, then reconcile the 2,186-ID source and execute all 11 URC workflow gates on one exact SHA. |

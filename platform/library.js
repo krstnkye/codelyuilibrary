@@ -227,13 +227,12 @@
     if (!hasAccent) VARIANTS = VARIANTS.filter(function (v) { return !v.color; });
 
     function current() {
-      var base = { html: rec.code.html, css: rec.code.css, js: rec.code.js };
+      var base = { html: rec.code.html, css: rec.code.css, js: rec.code.js, tailwind: rec.code.tailwind };
       var v = VARIANTS.filter(function (x) { return x.k === variant; })[0];
       var vals = Object.assign({}, values);
       if (v && v.color) vals.accent = v.color;
       var out = CodelyCustomize.apply(base, schema, vals, rec.selector);
       if (v && v.kit) out = CodelyBrand.applyToCode(out, v.kit);
-      out.tailwind = rec.code.tailwind;
       return out;
     }
     var group = CX.reg.groups.filter(function (g) { return g.k === rec.group; })[0] || { n: rec.groupName };

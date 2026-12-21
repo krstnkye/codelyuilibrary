@@ -180,7 +180,7 @@ test('invited tester activates through current auth and admin management remains
   let now = Date.parse('2026-12-20T00:00:00Z');
   const json = function (res, code, body) { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(body)); };
   const send = function (res, code, body, headers) { res.writeHead(code, headers || {}); res.end(body); };
-  const auth = Auth.createAuth({ dataDir: directory, env: config.env, json: json, now: function () { return now; } });
+  const auth = Auth.createAuth({ dataDir: directory, env: config.env, json: json, now: function () { return now; }, beta: true });
   const server = http.createServer(function (req, res) {
     if (Beta.guard(config, req, res, { json: json, send: send, secure: auth.isSecure }, now)) return;
     const route = req.url.split('?')[0];
@@ -245,6 +245,8 @@ test('invited tester activates through current auth and admin management remains
   result = await expiredAccess.post('/api/auth/login', { email: 'tester01@beta.codely', password: resetPassword });
   assert.equal(result.status, 403);
   assert.equal(result.body.code, 'renewal_required');
+  assert.match(result.body.error, /thank you for testing codely/i);
+  assert.doesNotMatch(result.body.error, /subscription|renew|payment|pricing|upgrade/i);
 });
 
 function cryptoId() {

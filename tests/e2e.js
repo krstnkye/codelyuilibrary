@@ -269,7 +269,7 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.goto(base+'#component/plus-icon-faq');await p.waitForTimeout(800);
   ok(await p.locator('[data-f="tailwind"]').count()===1,'Tailwind tab on a component with a Tailwind version');
   await p.click('[data-f="tailwind"]');await p.waitForTimeout(200);ok(/group-open:after:rotate-45/.test(await p.textContent('[data-code] pre')),'Tailwind code shown');
-  ok(await p.getByText('visual customizations are not applied',{exact:false}).isVisible(),'Tailwind tab discloses that visual customizations use original values');
+  ok(await p.getByText('Selector-scoped typography, spacing, shape and motion overrides are not converted',{exact:false}).isVisible(),'Tailwind tab discloses which customizations cannot be converted to utility classes');
   await p.goto(base+'#playground/neon-glow-button');await p.waitForTimeout(900);
   ok(await p.locator('.cx-hl [data-hl] span').count()>0,'playground editor has syntax colouring');
   await p.goto(base+'#components');await p.waitForTimeout(500);

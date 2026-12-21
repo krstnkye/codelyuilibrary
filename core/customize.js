@@ -63,8 +63,8 @@
   function hexToRgb(h) { var n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 
   function apply(code, schema, values, selector) {
-    var html = code.html || '', css = code.css || '', js = code.js || '';
-    function swapAll(re, to) { html = html.replace(re, to); css = css.replace(re, to); js = js.replace(re, to); }
+    var html = code.html || '', css = code.css || '', js = code.js || '', tailwind = code.tailwind || '';
+    function swapAll(re, to) { html = html.replace(re, to); css = css.replace(re, to); js = js.replace(re, to); tailwind = tailwind.replace(re, to); }
     var over = [];
     schema.forEach(function (c) {
       var v = values[c.key];
@@ -86,7 +86,7 @@
       else if (c.type === 'color' || c.type === 'select') over.push([selector, c.key + ':' + v]);
     });
     if (over.length && selector) css += '\n\n/* Codely customizations */\n' + over.map(function (o) { return o[0] + ' { ' + o[1] + '; }'; }).join('\n') + '\n';
-    return { html: html, css: css, js: js };
+    return { html: html, css: css, js: js, tailwind: tailwind };
   }
   return { analyze: analyze, apply: apply, rulesFor: rulesFor };
 });

@@ -177,6 +177,7 @@ function createAuth(options) {
   const env = options.env || process.env;
   const json = options.json;
   const now = options.now || Date.now;
+  const betaMode = options.beta === true;
   const store = options.store || createStore(path.join(options.dataDir, 'accounts.json'));
   const trustProxy = env.CODELY_TRUST_PROXY === '1';
   const cookieMode = (env.CODELY_COOKIE_SECURE || 'auto').toLowerCase();
@@ -293,7 +294,10 @@ function createAuth(options) {
       return json(res, 401, { error: wantAdmin ? GENERIC : GENERIC_USER });
     }
     if (!wantAdmin && accessExpired(u, now())) {
-      return json(res, 403, { error: 'Your subscription access has ended. Renew your subscription, then ask an admin to confirm your renewal before signing in again.', code: 'renewal_required' });
+      const message = betaMode
+        ? 'Thank you for testing Codely. Your private beta access period has ended. Your feedback and authorized beta records remain available to the Codely team for review.'
+        : 'Your subscription access has ended. Renew your subscription, then ask an admin to confirm your renewal before signing in again.';
+      return json(res, 403, { error: message, code: 'renewal_required' });
     }
     if (u.mustChangePassword && !(u.tempExpiresAt && Date.parse(u.tempExpiresAt) > now())) {
       return json(res, 401, { error: 'Your temporary password has expired. Ask an admin for a new one.' });

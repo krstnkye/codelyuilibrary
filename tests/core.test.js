@@ -50,10 +50,18 @@ test('convert: Next.js adds "use client" only when there is JavaScript', functio
 });
 test('convert: exports avoid unverified licence claims and disclose Tailwind customization limits', function () {
   const tailwind = Convert.build('tailwind', { name: 'A', html: '<button>A</button>', css: '.a{color:red}', js: '', tailwind: '<button class="text-red-500">A</button>' });
-  assert.match(tailwind.limitations.join(' '), /visual customizations are not applied/i);
+  assert.match(tailwind.limitations.join(' '), /colour substitutions are preserved/i);
+  assert.match(tailwind.limitations.join(' '), /spacing.*not converted/i);
   const readme = Convert.readme('A', [tailwind], []);
   assert.doesNotMatch(readme, /free to use|commercial projects/i);
   assert.match(readme, /Licence terms are not included/i);
+});
+test('customize: colour substitutions remain consistent in Tailwind source', function () {
+  const code = { html: '<button>A</button>', css: '.a{color:#B9F36B}', js: '', tailwind: '<button class="bg-[#B9F36B]">A</button>' };
+  const schema = Customize.analyze(code, '.a');
+  const customized = Customize.apply(code, schema, { accent: '#ff3366' }, '.a');
+  assert.match(customized.css, /#ff3366/i);
+  assert.match(customized.tailwind, /#ff3366/i);
 });
 test('zip: produces a valid archive header and central directory', function () {
   const bytes = Zip.create([{ path: 'a/readme.md', content: 'hello' }, { path: 'a/b.txt', content: 'ü' }]);
