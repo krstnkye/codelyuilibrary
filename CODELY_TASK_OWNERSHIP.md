@@ -22,6 +22,7 @@ Updated: 2026-12-20
 | Agent 01 — Final browser acceptance integration | `codex/codely-master-recovery` after `fbc6032` | Integrated Agent 02 commits `f7e7cf0..dc84b86`; validated both browser suites and unified contracts | Implementation and validation complete; master coordination/package records remain claimed only until publication is verified |
 
 - **Claude 02 — Creative intelligence roadmap** — `claude/claude02-innovation-roadmap`, based on `b5ad3e8`. Scope: new `core/design-genome.js`, `tests/design-genome.test.js`, `docs/product-experience/INNOVATION_ROADMAP.md`, an appended section in `docs/EXPANSION_ROADMAP.md`, and one row each in the feature matrix and progress records. No runtime entry point, view, server, beta or URC-01 file is touched. Experimental; awaiting Agent 03 acceptance before any merge.
+- **Claude 02 — Creative intelligence roadmap revision 2** — `claude/claude02-innovation-roadmap-v2`, based on URC-01 candidate `d9b59e2` (needs `core/motion.js`, which main lacks). Scope: `core/design-genome.js` v1.1 (Atlas and Motion Director bridges), `tests/design-genome.test.js`, `docs/product-experience/INNOVATION_ROADMAP.md` revision 2, the creative track section of `docs/EXPANSION_ROADMAP.md`, and one row each in the feature matrix and progress records. No runtime entry point, view, navigation, server, beta or URC-01 file is touched. Supersedes `claude/claude02-innovation-roadmap`. Experimental; awaiting Agent 03 acceptance.
 
 ## Shared-file ownership
 

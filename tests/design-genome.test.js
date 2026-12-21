@@ -50,7 +50,7 @@ test('unsafe or invalid values are rejected or dropped, never passed through', (
   assert.equal(Object.prototype.hasOwnProperty.call(r.genome.identity.colors, '__proto__'), false);
   const clamped = Genome.create({ schema: Genome.SCHEMA, version: 1, identity: { radius: 999 }, motion: { duration: 99999, easing: 'linear' }, type: { base: 4, ratio: 3 } });
   assert.equal(clamped.identity.radius, 40);
-  assert.equal(clamped.motion.duration, 1200);
+  assert.equal(clamped.motion.duration, 1600);
   assert.equal(clamped.type.base, 12);
   assert.equal(clamped.type.ratio, 1.618);
   assert.throws(() => Genome.create({ schema: Genome.SCHEMA, version: 1, motion: { easing: 'spring()' } }), /easing/);
@@ -109,4 +109,63 @@ test('a variant that breaks a passing contrast check is reported, not silently a
   assert.equal(broken.ok, false);
   assert.ok(broken.regressions.some(f => f.id === 'contrast-body-text-on-background'));
   assert.equal(Genome.variant(g, { identity: { spacing: 'huge' } }).ok, false);
+});
+
+// v1.1 bridges to the Studio shapes on the URC-01 candidate
+const Motion = require('../core/motion.js');
+
+test('the genome copies of Motion Director profile ids and curves match core/motion.js', () => {
+  assert.deepEqual(Genome.PROFILES, Motion.PROFILES.map(p => p.id));
+  assert.deepEqual(Genome.DIRECTOR_EASES, Motion.EASINGS);
+});
+
+test('every Motion Director profile survives Director -> genome -> Director with no loss', () => {
+  Motion.PROFILES.forEach(p => {
+    const d = Motion.profileConfig(p.id);
+    const r = Genome.fromDirector(d, Genome.create(lime), Motion.PROFILE_BY[p.id]);
+    assert.ok(r.ok, p.id + ': ' + r.errors.join(' '));
+    assert.deepEqual(r.lossy, [], p.id);
+    assert.deepEqual(r.genome.identity, Genome.create(lime).identity, p.id + ' keeps the identity');
+    const back = Motion.normalizeDirector(Genome.toDirector(r.genome));
+    ['profile', 'dur', 'ease', 'dist', 'stagger', 'reveal', 'hero', 'hover', 'page', 'parallax', 'loops', 'intensity', 'reduced'].forEach(k => assert.deepEqual(back[k], d[k], p.id + '.' + k));
+    assert.match(Genome.toCSS(r.genome), new RegExp('--motion-easing: ' + Motion.EASINGS[d.ease].replace(/[().]/g, '\\$&')));
+  });
+});
+
+test('Director customisations the genome cannot hold are reported, not silently dropped', () => {
+  const d = Motion.normalizeDirector({ profile: 'minimal', hover: 'tilt', parallax: 0.5 });
+  const r = Genome.fromDirector(d, null, Motion.PROFILE_BY.minimal);
+  assert.equal(r.lossy.length, 2);
+  assert.match(r.lossy.join(' '), /hover/);
+  assert.match(r.lossy.join(' '), /parallax/);
+});
+
+test('a genome without Director data still produces a valid Director config', () => {
+  const d = Motion.normalizeDirector(Genome.toDirector(Genome.create(lime)));
+  assert.equal(d.profile, 'professional');
+  assert.equal(d.dur, 240);
+  assert.equal(d.reduced, 'static');
+  assert.throws(() => Genome.create({ schema: 'codely.design-genome', version: 1, motion: { profile: 'chaos' } }));
+});
+
+test('Design Atlas tokens round-trip through the genome and keep Atlas defaults intact', () => {
+  const atlas = { primary: '#3B82F6', secondary: '#A78BFA', accent: '#B9F36B', background: '#151719', surface: '#22272B', text: '#F5F5F0', muted: '#9AA4B2', fontHeading: 'Space Grotesk', fontBody: 'Inter', fontMono: 'JetBrains Mono', radius: 8, spacingUnit: 4 };
+  const r = Genome.fromAtlas(atlas);
+  assert.ok(r.ok);
+  assert.deepEqual(r.lossy, []);
+  assert.deepEqual(Genome.toAtlas(r.genome), atlas);
+  const odd = Genome.fromAtlas(Object.assign({}, atlas, { spacingUnit: 6 }));
+  assert.equal(odd.genome.identity.spacing, 'spacious');
+  assert.equal(odd.lossy.length, 1);
+  assert.equal(Genome.fromAtlas(Object.assign({}, atlas, { primary: 'red' })).ok, false);
+});
+
+test('identities() gives every stored shape from one genome, and Atlas output feeds a valid project', () => {
+  const g = Genome.create(lime);
+  const all = Genome.identities(g);
+  assert.deepEqual(Object.keys(all), ['brandKit', 'designSystem', 'atlas', 'director']);
+  const viaAtlas = Genome.fromAtlas(all.atlas).genome;
+  const project = Project.normalize({ name: 'Atlas to project', type: 'website', designSystem: Genome.toDesignSystem(viaAtlas) });
+  assert.equal(project.designSystem.colors.primary, '#B9F36B');
+  assert.equal(project.designSystem.fonts.code, 'JetBrains Mono');
 });
