@@ -30,7 +30,7 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
 
   for (const r of ['#create/studio', '#create/gradient', '#create/background', '#create/saved']) { await p.goto(base + r); await p.waitForTimeout(900); ok(await p.locator('h1').count() > 0, 'renders ' + r); }
   await p.goto(base + '#create/background'); await p.waitForTimeout(600);
-  ok(await p.locator('.sb a.nl.on').count() === 1 && await p.locator('.sb a[data-v="create/background"].on').count() === 1, 'sidebar highlights only the current Studio tool');
+  ok(await p.locator('.sb a.nl.on').count() === 1 && await p.locator('.sb a[data-v="create/studio"].on').count() === 1, 'one Studio sidebar entry is active for every Studio tool (N1)');
 
   /* Gradient Maker */
   await p.goto(base + '#create/gradient'); await p.waitForTimeout(900);

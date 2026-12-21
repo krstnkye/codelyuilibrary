@@ -574,7 +574,7 @@
     app.innerHTML = '';
     app.classList.remove('lab-view');
     var exact = $$('.sb a.nl').some(function (a) { return a.getAttribute('data-v') === r.path; });
-    $$('.sb a.nl').forEach(function (a) { var v = a.getAttribute('data-v'), on = exact ? v === r.path : v === r.view; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $$('.sb a.nl').forEach(function (a) { var v = a.getAttribute('data-v'), on = exact ? v === r.path : v === r.view; if (!on && !exact && v === 'create/studio' && /^create\/./.test(r.path) && r.path !== 'create/saved') on = true; /* N1: one Studio entry covers every #create/<tool> */ a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $$('.cx-topnav a').forEach(function (a) { if (a.getAttribute('data-nav') === r.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     var sb = $('#sb'); if (sb) sb.classList.remove('on');
     var root = el('div', { class: 'cxp' });
