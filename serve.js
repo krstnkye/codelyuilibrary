@@ -24,7 +24,11 @@ const provider = createProvider({ env: env });
 const AIContract = require('./core/ai-contract.js');
 const { createAuth } = require('./server/auth.js');
 const dataDir = path.resolve(env.CODELY_DATA_DIR || path.join(__dirname, '.data'));
-const auth = createAuth({ dataDir: dataDir, env: env, json: json });
+const DataEnvironment = require('./server/data-environment.js');
+const dataEnvironment = DataEnvironment.resolveDataEnvironment({ dataDir: dataDir, env: env, appRoot: __dirname });
+const publicDataEnvironment = DataEnvironment.publicEnvironment(dataEnvironment);
+const buildInfo = require('./server/build-info.js').detect(__dirname, env);
+const auth = createAuth({ dataDir: dataDir, env: env, json: json, dataEnvironment: publicDataEnvironment, buildInfo: buildInfo });
 const { createProjects } = require('./server/projects.js');
 const projects = createProjects({ dataDir: dataDir, auth: auth, json: json });
 const { createClientWorkspaces } = require('./server/client-workspaces.js');
@@ -222,9 +226,11 @@ if (require.main === module) {
     const s = provider.status();
     const shown = host === '0.0.0.0' || host === '127.0.0.1' || host === '::1' ? 'localhost' : host;
     console.log('Codely is running at http://' + shown + ':' + port);
+    console.log('Source: ' + (buildInfo.branch || '(detached)') + ' @ ' + buildInfo.shortRevision + (buildInfo.dirty ? ' (working tree changed)' : ''));
+    console.log('Data environment: ' + dataEnvironment.label + ' (' + dataEnvironment.id + ')');
     if (beta) console.log('Controlled beta: ' + betaInventory.configuredTesters + ' invitations, ' + betaInventory.administrators + ' administrator(s), open ' + beta.publicConfig.start + ' to ' + beta.publicConfig.gateEnd + (beta.feedbackUrl ? '' : '. WARNING: feedback URL is not configured'));
     if (port !== 8080) console.log('Note: Codely normally runs on port 8080. This run uses port ' + port + ' because it was asked for.');
     console.log(s.configured ? 'AI Studio: connected to ' + s.provider + ' (' + s.model + ')' : 'AI Studio: demo mode (' + s.reason + ')');
   });
 }
-module.exports = { beta: beta, server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, projects: projects, clientWorkspaces: clientWorkspaces, handle: handle };
+module.exports = { beta: beta, server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, projects: projects, clientWorkspaces: clientWorkspaces, dataEnvironment: publicDataEnvironment, buildInfo: buildInfo, handle: handle };

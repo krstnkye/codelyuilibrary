@@ -55,6 +55,15 @@ test('passwords are hashed with scrypt and verified', async function () {
   assert.equal(passwordProblem(GOOD, 'a@b.co'), '');
 });
 
+test('session identifies the running source and data environment without exposing a path', async function () {
+  const value = await browser().session();
+  assert.equal(value.dataEnvironment.id, 'development');
+  assert.equal(value.dataEnvironment.founderData, false);
+  assert.equal(Object.prototype.hasOwnProperty.call(value.dataEnvironment, 'directory'), false);
+  assert.match(value.build.revision, /^[0-9a-f]{40}$/);
+  assert.match(value.build.shortRevision, /^[0-9a-f]{12}$/);
+});
+
 /* Request access, then approve as admin. Returns the temporary password. */
 async function approved(admin, email, name) {
   const v = browser(); await v.session();

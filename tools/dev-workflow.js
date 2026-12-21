@@ -106,9 +106,12 @@ async function sync(starting = false) {
 }
 
 function isolated(data) {
+  const marker = path.join(data, '.codely-environment.json');
+  if (!fs.existsSync(marker)) fs.writeFileSync(marker, JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'development-workflow' }, null, 2));
   return { ...process.env, HOST: '127.0.0.1', CODELY_DATA_DIR: data, CODELY_DATA_ENVIRONMENT: 'synthetic',
     CODELY_BETA: '0', CODELY_AI_PROVIDER: 'none', CODELY_COOKIE_SECURE: 'auto', CODELY_TRUST_PROXY: '0',
-    CODELY_ALLOW_SIGNUP: '1' };
+    CODELY_ALLOW_SIGNUP: '1', CODELY_SOURCE_COMMIT: ref('HEAD'), CODELY_SOURCE_BRANCH: git(['branch', '--show-current']),
+    CODELY_SOURCE_DIRTY: dirty() ? '1' : '0' };
 }
 
 async function health(port) {

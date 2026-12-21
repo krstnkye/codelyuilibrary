@@ -517,7 +517,8 @@
       '<section class="cx-card cx-stack"><h2 style="font-size:18px">AI provider</h2><div class="cx-provider" data-ai><span class="cx-spin"></span> Checking…</div><p class="cx-hint" style="margin:0">API keys are only ever set on the server in a <code>.env</code> file. Codely never asks for keys in the browser.</p></section>' +
       '<section class="cx-card cx-stack"><h2 style="font-size:18px">Your data</h2>' + localNote() + '<div class="cx-row"><button type="button" class="btn sm" data-exp>' + icon('download') + 'Export workspace (.json)</button><label class="btn sm" style="cursor:pointer">' + icon('upload') + 'Import workspace<input type="file" accept="application/json,.json" data-imp class="cx-sr"></label></div><p class="cx-hint" style="margin:0">Import adds projects, collections, brand kits and favorites. It never overwrites or deletes what you already have.</p>' +
       '<hr style="border:0;border-top:1px solid var(--c-border);width:100%"><div><h3 style="font-size:15px;color:var(--c-error)">Danger zone</h3><p class="cx-hint">Deletes every project, collection, brand kit, favorite and AI result in this browser.</p><button type="button" class="btn sm danger" data-clear>' + icon('trash') + 'Delete all local data</button></div></section>' +
-      '<section class="cx-card cx-stack"><h2 style="font-size:18px">Account</h2><p class="cx-muted" style="margin:0">Sign-in, cloud sync and team sharing: <span class="cx-badge vio">Coming Soon</span></p></section></div></div>';
+      '<section class="cx-card cx-stack"><h2 style="font-size:18px">Running environment</h2><div data-runtime><span class="cx-spin"></span> Checking…</div><p class="cx-hint" style="margin:0">Use this information when confirming that GitHub, this workspace and localhost are on the same accepted revision.</p></section>' +
+      '<section class="cx-card cx-stack"><h2 style="font-size:18px">Account</h2><p class="cx-muted" style="margin:0">Your authenticated account is managed by this Codely server. Cross-device database synchronization remains in development.</p></section></div></div>';
     $$('[data-th]', root).forEach(function (b) { b.onclick = function () { CX.applyTheme(b.getAttribute('data-th')); $$('[data-th]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }; });
     $$('[data-mo]', root).forEach(function (b) { b.onclick = function () { var v = b.getAttribute('data-mo'); if (LAB.setMotion) LAB.setMotion(v === 'system' ? null : v); $$('[data-mo]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); CX.notify('Motion: ' + b.textContent, 'info'); }; });
     $('[data-intro]', root).onclick = function () { if (LAB.replayBoot) LAB.replayBoot(); else CX.notify('Intro is not available', 'info'); };
@@ -540,6 +541,13 @@
       aiBox.innerHTML = s.connected ? icon('check') + '<div><b>Connected: ' + esc(s.provider) + '</b><br>Model: <code>' + esc(s.model || 'default') + '</code>. Requests go through your server; the key never reaches the browser.</div>'
         : icon('warn') + '<div><b>Demo mode</b><br>' + esc(s.reason || 'No AI provider is configured.') + ' AI Studio still works using Codely\'s built-in rules and library. To connect a provider, add <code>ANTHROPIC_API_KEY</code> to <code>.env</code> on the server and restart it (see README).</div>';
     });
+    var runtime = $('[data-runtime]', root);
+    CX.auth.refresh().then(function () {
+      var env = CX.auth.dataEnvironment || {}, build = CX.auth.build || {};
+      runtime.innerHTML = '<dl class="cx-auth-dl"><dt>Data</dt><dd><span class="cx-badge ' + (env.founderData ? 'vio' : '') + '">' + esc(env.label || 'Unknown') + '</span></dd>' +
+        '<dt>Branch</dt><dd><code>' + esc(build.branch || 'unavailable') + '</code></dd><dt>Commit</dt><dd><code>' + esc(build.shortRevision || 'unavailable') + '</code></dd>' +
+        '<dt>Source state</dt><dd>' + (build.dirty ? '<span class="cx-badge cx-auth-off">Changed</span>' : '<span class="cx-badge pri">Committed</span>') + '</dd></dl>';
+    }).catch(function () { runtime.textContent = 'Runtime details are unavailable.'; });
   };
   /* Cached provider status (server endpoint; demo mode when absent). */
   var statusP = null;

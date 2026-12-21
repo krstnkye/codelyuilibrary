@@ -25,6 +25,8 @@ Codely always runs at **http://localhost:8080**. If port 8080 is already in use,
 
 `node serve.js . 8080` works too, without `npm install`. Opening `index.html` directly mostly works, but AI Studio stays in demo mode and some browsers block features on `file://` pages.
 
+For the verified external founder data environment on Windows, use `START_CODELY.ps1` or `START_CODELY.bat` after configuring `CODELY_FOUNDER_DATA_DIR` and the independently accepted full `CODELY_APPROVED_COMMIT`. The launcher refuses a non-main, dirty, stale or mismatched checkout and never initializes or migrates account data. See [Founder local environment](docs/FOUNDER_LOCAL_ENVIRONMENT.md).
+
 ### Connect a real AI model (optional)
 
 Codely's AI (the "Ask Codely AI" chat agent and AI Studio) is provider-independent. Google Gemini is the default; Anthropic Claude also works.
