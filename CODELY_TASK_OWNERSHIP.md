@@ -6,6 +6,7 @@ Updated: 2026-12-20
 
 ## Active agents
 
+- **Standalone export compatibility standard** — `codex/export-compatibility-standard`, based on integrated URC-01 `d9b59e2195649b9cc027289cb2eb7336ae009466`. Scope: inspect existing export contracts; add reusable export compatibility validation, focused tests and documentation. Claims `core/convert.js` only if a verified defect requires it, plus new export tooling/tests/docs and coordination records. No unrelated frontend, founder data, beta activation or deployment changes.
 - **Development protocol and tooling** — `codex/codely-development-protocol`, based on `5761fca`. Scope: agent instructions, developer commands in `package.json`, isolated tooling, CI and coordination docs. No runtime source or dependency versions changed. Review via pull request.
 - **Beta infrastructure recovery** — `codex/beta-infrastructure-recovery` / `fffb21b`, based on `f31e527`, integrated into `main` at `8707055`. Implementation, validation and synchronization are complete. Beta remains inactive, current authentication is preserved, and deployment/founder data remain out of scope. Shared runtime files are released.
 
