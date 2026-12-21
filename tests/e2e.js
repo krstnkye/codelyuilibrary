@@ -10,9 +10,11 @@ delete process.env.ANTHROPIC_API_KEY;
 /* The app is only served to signed-in members: use a throwaway account store with one member. */
 const fs = require('fs'), os = require('os'), http = require('http');
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-e2e-'));
+fs.writeFileSync(path.join(dataDir, '.codely-environment.json'), JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'browser-e2e' }));
 const reviewDir = process.env.CODELY_CAPTURE_REVIEW ? path.join(__dirname, '..', '.impeccable', 'review') : null;
 if (reviewDir) fs.mkdirSync(reviewDir, { recursive: true });
 process.env.CODELY_DATA_DIR = dataDir;
+process.env.CODELY_DATA_ENVIRONMENT = 'test';
 const { server } = require(path.join(__dirname, '..', 'serve.js'));
 const { createStore, createAccount } = require(path.join(__dirname, '..', 'server', 'auth.js'));
 const EngineExample = require(path.join(__dirname, '..', 'examples', 'platform-engine-example.js'));
