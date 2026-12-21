@@ -173,6 +173,12 @@ Agent 01 review requests:
 
 No integration into `main` has been performed by Agent 01 under this handoff.
 
+## URC-01 integration handoff — 2026-12-22
+
+URC-01 is now integrated into remote `main` as exact commit `d9b59e2195649b9cc027289cb2eb7336ae009466`. The fast-forward introduced no integration-only application delta, so the independently accepted candidate content is unchanged. Post-push GitHub Actions run `50862555324` passed Ubuntu, Windows and Chromium.
+
+Do not add experimental recovery, creative rehearsal or audio work to this accepted source implicitly. The next operational action is founder-PC synchronization and manual review using `docs/quality/urc01/CODEX01_MAIN_INTEGRATION_RECORD.md`; use the verified founder launcher and external data directory, never the disposable `dev:sync` store. Beta activation and production remain unauthorized.
+
 ## Milestone 3.6A persistence handoff
 
 The read-only audit at source `36eead418027e473573005b5e1c67e7e112e77a8` confirms that Codely is not yet a centralized cross-device application. Accounts, projects and client records use atomic JSON under `CODELY_DATA_DIR`; most creative workspace data is browser-local; sessions and AI allowances are process-memory. One non-test three-account store was located in the original authorized installation, but the founder identity and browser-local records require private confirmation. A two-account `.test` store is synthetic and must never migrate.

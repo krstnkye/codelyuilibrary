@@ -66,6 +66,14 @@ Updated: 2026-12-20
 
 ## Current blockers and decisions
 
+## 2026-12-22 URC-01 exact-candidate main integration
+
+- Remote `main` was fast-forwarded from `b5ad3e8aa39175e673e88fc6126be33a44b7a572` to the independently accepted application checkpoint `d9b59e2195649b9cc027289cb2eb7336ae009466` without a merge rewrite or additional application changes.
+- The resulting remote commit and tree are identical to the accepted candidate. Post-push GitHub Actions run `50862555324` passed Ubuntu, Windows and Chromium.
+- The integration preserves 2,186 registered IDs, 57 categories, all 809 prior canonical IDs, beta/security safeguards and the accepted application behavior. Beta remains inactive and production remains on HOLD.
+- Founder-localhost verification remains open because the founder PC is unavailable. The safe synchronization, review and rollback procedure is recorded in `docs/quality/urc01/CODEX01_MAIN_INTEGRATION_RECORD.md`.
+- Recovery, Design Genome/Codely 2050, audio and other experimental checkpoints remain on their isolated branches and were not included.
+
 - Agent 03's original Git commit `6770902c` is not available from the remote, but its recovered four-file QA suite and eight historical reports are integrated from the founder-supplied archive. The independent contracts/HTTP gate passes 29/29, and Agent 02's compatible adaptation of its browser requirements passes 19/19.
 - Milestone 5 client/agency product UI remains unimplemented, but authorization, persistence and handoff contracts are available in `docs/CLIENT_WORKSPACE_CONTRACTS.md`.
 - Generated runtime data is synchronized at 809 recipe records and 57 chunks, but `index.html` still loads recipes eagerly. Do not claim incremental startup.

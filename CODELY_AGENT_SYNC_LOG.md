@@ -1,5 +1,20 @@
 # Codely Agent Synchronization Log
 
+## 2026-12-22 — URC-01 exact-candidate main integration
+
+| Field | Value |
+|---|---|
+| Previous remote main | `b5ad3e8aa39175e673e88fc6126be33a44b7a572` |
+| Accepted and integrated checkpoint | `d9b59e2195649b9cc027289cb2eb7336ae009466` |
+| Integration method | Exact fast-forward; no merge commit, conflict resolution or application rewrite |
+| Tree verification | Candidate and remote main both `88a2e16d2fa63a289c3995b59f03a0b12b19f82a` |
+| Inventory | 2,186 unique IDs, 57 categories, all 809 previous canonical IDs preserved |
+| Pre-integration CI | Exact-candidate run `50751667487` passed Ubuntu, Windows and Chromium |
+| Post-integration CI | Main run `50862555324` passed Ubuntu, Windows and Chromium at exact head |
+| Excluded work | Recovery foundation, Design Genome/Codely 2050 rehearsal, standalone audio and all other unaccepted experiments |
+| Operational status | Beta inactive; production HOLD; founder-localhost verification pending physical PC access |
+| Evidence and rollback | `docs/quality/urc01/CODEX01_MAIN_INTEGRATION_RECORD.md` |
+
 ## 2026-12-19 — next unified rehearsal checkpoint
 
 | Field | Value |
