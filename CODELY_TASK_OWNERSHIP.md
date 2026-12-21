@@ -6,6 +6,7 @@ Updated: 2026-12-20
 
 ## Active agents
 
+- **Data recovery integrity foundation** — `codex/recovery-integrity-foundation`, based on accepted URC-01 `d9b59e2195649b9cc027289cb2eb7336ae009466`. Codex 01 owns additive private-data backup/verification/non-destructive restore tooling, synthetic tests, recovery documentation and matching coordination updates. Runtime stores, schemas, authentication, application routes, founder records, database migrations and deployment remain unchanged.
 - **Development protocol and tooling** — `codex/codely-development-protocol`, based on `5761fca`. Scope: agent instructions, developer commands in `package.json`, isolated tooling, CI and coordination docs. No runtime source or dependency versions changed. Review via pull request.
 - **Beta infrastructure recovery** — `codex/beta-infrastructure-recovery` / `fffb21b`, based on `f31e527`, integrated into `main` at `8707055`. Implementation, validation and synchronization are complete. Beta remains inactive, current authentication is preserved, and deployment/founder data remain out of scope. Shared runtime files are released.
 

@@ -4,6 +4,13 @@ This is the live multi-agent checkpoint. Historical expansion results remain in 
 
 Updated: 2026-12-20
 
+## 2026-12-21 — file-backed data recovery integrity
+
+- Added explicit, private-path-only backup, SHA-256 integrity verification and non-destructive restore commands for the current JSON/file-backed data environment.
+- The tooling refuses repository destinations, existing restore targets, symbolic links, unsafe manifest paths, missing/modified/unrecorded files and partial restores. It never overwrites or deletes active data.
+- Four synthetic recovery tests cover round-trip restoration, corruption and injected-file detection, overwrite refusal and repository-path refusal. No founder or customer data was accessed.
+- This is not encryption, cross-device synchronization or a PostgreSQL backup. The experimental PostgreSQL work remains separate and requires its own independent dump/restore acceptance before activation.
+
 ## Development workflow
 
 - Shared protocol and synchronization tooling on `codex/codely-development-protocol` from `5761fca`. Local Linux evidence: 124 unit tests, 136 maintained browser assertions, lint, repository checks, loopback health and disposable sign-in on port 8080. Dirty and divergent worktree safeguards and occupied-port preservation passed. GitHub CI and merged-main status are tracked in the pull request. The Git state below records historical checkpoints. See [AGENT_PROTOCOL.md](docs/AGENT_PROTOCOL.md).

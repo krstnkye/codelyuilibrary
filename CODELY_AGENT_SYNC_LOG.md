@@ -1,5 +1,17 @@
 # Codely Agent Synchronization Log
 
+## 2026-12-21 — recovery integrity foundation
+
+| Field | Value |
+|---|---|
+| Base | URC-01 `d9b59e2195649b9cc027289cb2eb7336ae009466` |
+| Branch | `codex/recovery-integrity-foundation` |
+| Scope | Additive file-backed backup, verification, non-destructive restore, tests and documentation |
+| Data exercised | Disposable synthetic files only |
+| Runtime/schema impact | None; account/project stores and PostgreSQL branches are unchanged |
+| Security boundary | Backups remain sensitive and must use owner-approved encrypted storage outside Git/source synchronization |
+| Independent acceptance | Pending after publication |
+
 ## 2026-12-19 — next unified rehearsal checkpoint
 
 | Field | Value |

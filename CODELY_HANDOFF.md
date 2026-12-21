@@ -2,6 +2,10 @@
 
 Updated: 2026-12-20
 
+## Data recovery integrity foundation
+
+Branch `codex/recovery-integrity-foundation` adds `npm run data:backup`, `npm run data:verify` and `npm run data:restore` without changing runtime persistence. Review `docs/DATA_RECOVERY.md`. Validate with `node --test tests/data-recovery.test.js`, then run the maintained repository gates. Rehearsals must use synthetic data and new destinations outside the repository. Existing paths are intentionally never overwritten.
+
 ## Controlled private-beta recovery
 
 The implementation checkpoint is `codex/beta-infrastructure-recovery` / `fffb21b`, based on `f31e527`, and its validated handoff was integrated into `main` at `8707055`. It semantically adapts the old `8c333b1`, `adbbfdc` and `75b6eff` beta work instead of merging the divergent branch.
