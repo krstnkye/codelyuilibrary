@@ -13,6 +13,8 @@
 | Integration state | Preparation only; `main`, beta and production unchanged |
 | Next action | Explicit authorization, fresh fetch/preflight, protected-branch integration, exact-SHA CI and renewed independent verification when application bytes change |
 
+Signed-out operational evidence was added after an exact-SHA synthetic loopback check. It is intentionally classified separately from founder-local evidence and contains no private path, credential, account or project data.
+
 ## 2026-12-19 — next unified rehearsal checkpoint
 
 | Field | Value |

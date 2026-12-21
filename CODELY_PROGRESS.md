@@ -11,6 +11,7 @@ Updated: 2026-12-20
 - Agent 03's latest observed QA head is `3516e8c7f0305b804588265cbe76619d6b3d8cec`. Its certification expansion covers 141 distinct components without granting full certification; the remaining selector, overflow, accessibility, interaction and strict-TSX findings stay open.
 - Design Genome v2 is a direct four-commit descendant of URC-01. Codely 2050 shares the first three Genome commits and then diverges; neither branch is a superset. The documented sequence integrates final Genome first, then the three Codely 2050 post-divergence commits with semantic resolution of their two overlapping files. The divergent audio checkpoint remains separately deferred.
 - Protected-main integration, controlled-beta activation and production deployment remain unperformed. Exact integration and rollback steps are in `docs/URC01_INTEGRATION_PREPARATION.md`.
+- A separate signed-out synthetic smoke at the exact candidate confirmed public sign-in surfaces, 401 protection for application source/project APIs, 404 protection for private source paths, closed signup and beta-off state. `docs/quality/urc01/CODEX01_SIGNED_OUT_EVIDENCE.md` keeps founder-local verification explicitly blocked.
 
 ## Development workflow
 
