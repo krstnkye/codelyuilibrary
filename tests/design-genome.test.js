@@ -35,7 +35,7 @@ test('serialize and parse are lossless and reject other schemas, versions and ov
   assert.deepEqual(again.motion, g.motion);
   assert.deepEqual(again.type, g.type);
   assert.equal(Genome.parse({ schema: 'other' }).ok, false);
-  assert.match(Genome.parse({ schema: Genome.SCHEMA, version: 2 }).errors[0], /version/);
+  assert.match(Genome.parse({ schema: Genome.SCHEMA, version: 3 }).errors[0], /version/);
   assert.equal(Genome.parse('x'.repeat(20001)).ok, false);
   assert.equal(Genome.parse('{nope').ok, false);
 });
@@ -168,4 +168,313 @@ test('identities() gives every stored shape from one genome, and Atlas output fe
   const project = Project.normalize({ name: 'Atlas to project', type: 'website', designSystem: Genome.toDesignSystem(viaAtlas) });
   assert.equal(project.designSystem.colors.primary, '#B9F36B');
   assert.equal(project.designSystem.fonts.code, 'JetBrains Mono');
+});
+
+// --- v2: Layers, surfaces, responsive, version upgrade, inheritance ---
+
+test('v1 genome is upgraded to v2 and cleanLayers validates each layer independently', () => {
+  const v1 = Genome.create({ schema: Genome.SCHEMA, version: 1, identity: lime });
+  assert.equal(v1.version, Genome.VERSION);
+  assert.ok(v1.source && v1.source.upgradedFrom === 1 || Genome.VERSION <= 1, 'v1 upgrade recorded');
+  const good = Genome.cleanLayers({
+    motion: { duration: 300, easing: 'standard' },
+    type: { base: 16, ratio: 1.25 },
+    surfaces: { hero: { type: 'gradient', from: '#FF0000', to: '#00FF00', angle: 90 } },
+    responsive: { fluidType: true, minViewport: 400, maxViewport: 1200 }
+  });
+  assert.deepEqual(good.dropped, []);
+  assert.equal(good.layers.motion.duration, 300);
+  assert.equal(good.layers.type.base, 16);
+  assert.equal(good.layers.surfaces.hero.from, '#FF0000');
+  assert.equal(good.layers.responsive.minViewport, 400);
+  // bad layer is dropped; good layers survive
+  const mixed = Genome.cleanLayers({ motion: { duration: 'bad' }, type: { base: 18, ratio: 1.333 } });
+  assert.equal(mixed.dropped.length, 1);
+  assert.match(mixed.dropped[0], /motion/);
+  assert.equal(mixed.layers.type.base, 18);
+  assert.equal(mixed.layers.motion, undefined);
+  // empty input
+  assert.deepEqual(Genome.cleanLayers({}).layers, {});
+  assert.deepEqual(Genome.cleanLayers(null).layers, {});
+});
+
+test('surfaces only allows hero gradient and clamps angle', () => {
+  const g = Genome.create(Object.assign({}, lime, {
+    surfaces: { hero: { type: 'gradient', from: '#aabbcc', to: '#112233', angle: 400 } }
+  }));
+  assert.deepEqual(g.surfaces.hero, { type: 'gradient', from: '#AABBCC', to: '#112233', angle: 360 });
+  const bad = Genome.parse(Object.assign({}, lime, { surfaces: { custom: '#fff' } }));
+  assert.ok(bad.errors.some(e => /surface/.test(e)));
+});
+
+test('responsive defaults and clamps are applied correctly', () => {
+  const g = Genome.create(Object.assign({}, lime, { responsive: { minViewport: 200, maxViewport: 300 } }));
+  assert.equal(g.responsive.minViewport, 280);
+  assert.ok(g.responsive.maxViewport >= g.responsive.minViewport + 200);
+  assert.equal(g.responsive.fluidType, true);
+  const g2 = Genome.create(Object.assign({}, lime, { responsive: {} }));
+  assert.equal(g2.responsive.minViewport, 360);
+  assert.equal(g2.responsive.maxViewport, 1440);
+});
+
+test('serialize includes layers and round-trips through parse', () => {
+  const full = Genome.create(Object.assign({}, lime, {
+    surfaces: { hero: { type: 'gradient', from: '#FF0000', to: '#00FF00', angle: 135 } },
+    responsive: { fluidType: false, minViewport: 400, maxViewport: 1600 }
+  }));
+  const json = Genome.serialize(full);
+  const parsed = Genome.parse(json);
+  assert.ok(parsed.ok, parsed.errors && parsed.errors.join('; '));
+  assert.deepEqual(parsed.genome.surfaces, full.surfaces);
+  assert.deepEqual(parsed.genome.responsive, full.responsive);
+});
+
+test('toBrandKit and toDesignSystem pass layers through when requested', () => {
+  const g = Genome.create(Object.assign({}, lime, {
+    motion: { duration: 500, easing: 'ease-out', distance: 20 },
+    type: { base: 18, ratio: 1.333, lineHeight: 1.6 },
+    surfaces: { hero: { type: 'gradient', from: '#FF0000', to: '#00FF00', angle: 90 } },
+    responsive: { fluidType: true, minViewport: 320, maxViewport: 1280 }
+  }));
+  const kit = Genome.toBrandKit(g, { layers: true });
+  assert.equal(kit.motion.duration, 500);
+  assert.equal(kit.type.base, 18);
+  assert.deepEqual(kit.surfaces.hero.from, '#FF0000');
+  assert.equal(kit.responsive.minViewport, 320);
+  const ds = Genome.toDesignSystem(g, { layers: true });
+  assert.equal(ds.motion.duration, 500);
+  assert.equal(ds.motionDuration, 500);
+  assert.ok(ds.motionEasing);
+  assert.equal(ds.responsive.maxViewport, 1280);
+});
+
+test('validPath accepts correct paths and rejects bad ones', () => {
+  assert.ok(Genome.validPath('radius'));
+  assert.ok(Genome.validPath('spacing'));
+  assert.ok(Genome.validPath('colors.primary'));
+  assert.ok(Genome.validPath('fonts.heading'));
+  assert.ok(Genome.validPath('motion.duration'));
+  assert.ok(Genome.validPath('type.base'));
+  assert.ok(Genome.validPath('responsive.fluidType'));
+  assert.ok(Genome.validPath('surfaces.hero'));
+  assert.ok(!Genome.validPath('colors'));
+  assert.ok(!Genome.validPath('fonts'));
+  assert.ok(!Genome.validPath('motion'));
+  assert.ok(!Genome.validPath('a.b.c'));
+  assert.ok(!Genome.validPath(''));
+  assert.ok(!Genome.validPath(42));
+  assert.ok(!Genome.validPath('__proto__'));
+});
+
+test('link creates a design system with inherits record and kit never mutated', () => {
+  const kit = Object.assign({}, lime, { id: 'kit-1' });
+  const kitBefore = JSON.stringify(kit);
+  const ds = Genome.link(kit, 'kit-1');
+  assert.equal(ds.inherits.kitId, 'kit-1');
+  assert.equal(ds.inherits.kitName, lime.name);
+  assert.deepEqual(ds.inherits.overrides, []);
+  assert.deepEqual(ds.inherits.baseline, {});
+  assert.equal(ds.colors.primary, '#B9F36B');
+  assert.equal(ds.fonts.heading, 'Space Grotesk');
+  assert.equal(JSON.stringify(kit), kitBefore, 'kit must not be mutated');
+});
+
+test('override records the path and baseline; reset reverts to kit value', () => {
+  const kit = Object.assign({}, lime, { id: 'kit-1' });
+  const ds = Genome.link(kit, 'kit-1');
+  const ov = Genome.override(ds, 'colors.primary', '#FF0000', kit);
+  assert.equal(ov.colors.primary, '#FF0000');
+  assert.ok(ov.inherits.overrides.indexOf('colors.primary') !== -1);
+  assert.equal(ov.inherits.baseline['colors.primary'], '#B9F36B');
+  // ds must not be mutated
+  assert.equal(ds.colors.primary, '#B9F36B');
+  // second override at same path updates the value, doesn't double the entry
+  const ov2 = Genome.override(ov, 'colors.primary', '#00FF00', kit);
+  assert.equal(ov2.colors.primary, '#00FF00');
+  assert.equal(ov2.inherits.overrides.filter(p => p === 'colors.primary').length, 1);
+  // reset
+  const rst = Genome.reset(ov2, 'colors.primary', kit);
+  assert.equal(rst.colors.primary, '#B9F36B');
+  assert.ok(rst.inherits.overrides.indexOf('colors.primary') === -1);
+  // invalid path
+  assert.throws(() => Genome.override(ds, 'nope', 42, kit), /cannot be overridden/);
+  // override without inherits
+  assert.throws(() => Genome.override({ colors: {} }, 'radius', 8, kit), /does not follow/);
+});
+
+test('override for motion.duration validates through parse', () => {
+  const kit = Object.assign({}, lime);
+  const ds = Genome.link(kit, 'kit-1');
+  const ov = Genome.override(ds, 'motion.duration', 400, kit);
+  assert.equal(ov.motion.duration, 400);
+  assert.equal(ov.motionDuration, 400);
+});
+
+test('sync detects updates, conflicts, kept, and redundant overrides', () => {
+  const kit1 = Object.assign({}, lime, { id: 'kit-1', name: 'Lime v1' });
+  const ds = Genome.link(kit1, 'kit-1');
+  // override primary and radius
+  let ov = Genome.override(ds, 'colors.primary', '#FF0000', kit1);
+  ov = Genome.override(ov, 'radius', 20, kit1);
+  // kit evolves: primary changes, radius stays
+  const kit2 = Object.assign({}, lime, { id: 'kit-1', name: 'Lime v2', colors: Object.assign({}, lime.colors, { primary: '#00FF00', accent: '#AABBCC' }) });
+  const result = Genome.sync(ov, kit2);
+  // primary: project=#FF0000, kit changed from #B9F36B to #00FF00 -> conflict
+  assert.ok(result.conflicts.some(c => c.path === 'colors.primary'));
+  const conflict = result.conflicts.find(c => c.path === 'colors.primary');
+  assert.equal(conflict.project, '#FF0000');
+  assert.equal(conflict.brandBefore, '#B9F36B');
+  assert.equal(conflict.brandNow, '#00FF00');
+  // radius: project=20, kit stayed 14 -> kept
+  assert.ok(result.kept.indexOf('radius') !== -1);
+  // accent: not overridden, kit changed -> updated
+  assert.ok(result.updated.indexOf('colors.accent') !== -1);
+  assert.equal(result.designSystem.colors.accent, '#AABBCC');
+  // kitName updated
+  assert.equal(result.designSystem.inherits.kitName, 'Lime v2');
+});
+
+test('sync marks an override as redundant when the project value matches the kit', () => {
+  const kit = Object.assign({}, lime, { id: 'kit-1' });
+  const ds = Genome.link(kit, 'kit-1');
+  // override radius to the same value it already is
+  const ov = Genome.override(ds, 'radius', lime.radius, kit);
+  const result = Genome.sync(ov, kit);
+  assert.ok(result.redundant.indexOf('radius') !== -1);
+  assert.ok(result.designSystem.inherits.overrides.indexOf('radius') === -1);
+});
+
+test('resolve settles a conflict as project-wins or brand-wins', () => {
+  const kit1 = Object.assign({}, lime, { id: 'kit-1' });
+  const ds = Genome.link(kit1, 'kit-1');
+  const ov = Genome.override(ds, 'colors.primary', '#FF0000', kit1);
+  const kit2 = Object.assign({}, lime, { id: 'kit-1', colors: Object.assign({}, lime.colors, { primary: '#00FF00' }) });
+  // resolve as project: keep #FF0000 but update baseline
+  const rp = Genome.resolve(ov, 'colors.primary', 'project', kit2);
+  assert.equal(rp.colors.primary, '#FF0000');
+  assert.equal(rp.inherits.baseline['colors.primary'], '#00FF00');
+  // resolve as brand: revert to kit value
+  const rb = Genome.resolve(ov, 'colors.primary', 'brand', kit2);
+  assert.equal(rb.colors.primary, '#00FF00');
+  assert.ok(rb.inherits.overrides.indexOf('colors.primary') === -1);
+  assert.throws(() => Genome.resolve(ov, 'colors.primary', 'neither', kit2), /Choose/);
+});
+
+test('detach removes the inheritance record', () => {
+  const kit = Object.assign({}, lime, { id: 'kit-1' });
+  const ds = Genome.link(kit, 'kit-1');
+  const ov = Genome.override(ds, 'radius', 20, kit);
+  const detached = Genome.detach(ov);
+  assert.equal(detached.inherits, undefined);
+  assert.equal(detached.radius, 20);
+  assert.equal(ov.inherits.kitId, 'kit-1', 'original not mutated');
+});
+
+// --- Store and Project persistence ---
+
+test('Project.normalize preserves genome layers and inherits, stays backward-compatible', () => {
+  const withLayers = {
+    name: 'Test', type: 'website',
+    designSystem: {
+      name: 'Test DS', colors: lime.colors, fonts: lime.fonts, radius: 14,
+      spacing: 'comfortable', shadow: 'soft', mode: 'dark',
+      motion: { duration: 300, easing: 'standard', distance: 16, stagger: 60, reduced: 'none' },
+      type: { base: 16, ratio: 1.25, lineHeight: 1.5 },
+      surfaces: { hero: { type: 'gradient', from: '#FF0000', to: '#00FF00', angle: 135 } },
+      responsive: { fluidType: true, minViewport: 360, maxViewport: 1440 },
+      inherits: { kitId: 'kit-1', kitName: 'Lime', overrides: ['radius'], baseline: { radius: 12 } }
+    }
+  };
+  const p = Project.normalize(withLayers);
+  assert.equal(p.designSystem.motion.duration, 300);
+  assert.equal(p.designSystem.type.base, 16);
+  assert.deepEqual(p.designSystem.surfaces.hero.from, '#FF0000');
+  assert.equal(p.designSystem.responsive.fluidType, true);
+  assert.equal(p.designSystem.inherits.kitId, 'kit-1');
+  assert.deepEqual(p.designSystem.inherits.overrides, ['radius']);
+  // Old project without layers still works
+  const old = Project.normalize({ name: 'Old', type: 'website', designSystem: { colors: lime.colors, fonts: lime.fonts, radius: 14, spacing: 'comfortable', shadow: 'soft', mode: 'dark' } });
+  assert.equal(old.designSystem.motion, undefined);
+  assert.equal(old.designSystem.inherits, undefined);
+  assert.equal(old.designSystem.radius, 14);
+});
+
+test('Project.normalize drops bad layers without throwing', () => {
+  const p = Project.normalize({
+    name: 'Bad layers', type: 'website',
+    designSystem: {
+      colors: lime.colors, fonts: lime.fonts, radius: 14,
+      spacing: 'comfortable', shadow: 'soft', mode: 'dark',
+      motion: { duration: 'invalid' }, type: { base: 18, ratio: 1.333 }
+    }
+  });
+  assert.equal(p.designSystem.motion, undefined);
+  assert.equal(p.designSystem.type.base, 18);
+});
+
+const Store = require('../core/store.js');
+
+test('Store.validateKit preserves valid layers and rejects bad ones', () => {
+  const store = Store.createStore(Store.memoryAdapter());
+  const withMotion = Object.assign({}, lime, {
+    motion: { duration: 350, easing: 'standard' },
+    type: { base: 16, ratio: 1.25 }
+  });
+  const validated = store.validateKit(withMotion);
+  assert.equal(validated.motion.duration, 350);
+  assert.equal(validated.type.base, 16);
+  assert.equal(validated.colors.primary, '#B9F36B');
+  // bad layer throws
+  assert.throws(() => store.validateKit(Object.assign({}, lime, { motion: { duration: 'nope' } })), /motion/);
+});
+
+test('Creator.render uses motion/type from designSystem in the exported CSS', () => {
+  const withMotion = {
+    name: 'Motion project', type: 'website',
+    pages: [{ id: 'p1', name: 'Home', slug: '/', blocks: [
+      { id: 'b1', kind: 'hero', content: { title: 'Hello', body: 'World' } }
+    ] }],
+    designSystem: Object.assign({}, lime, {
+      motion: { duration: 400, easing: 'standard', distance: 30, stagger: 60, reduced: 'none' },
+      motionEasing: 'cubic-bezier(.3,0,.5,1)',
+      type: { base: 18, ratio: 1.333, lineHeight: 1.7 }
+    })
+  };
+  const result = Creator.render(withMotion);
+  assert.match(result.css, /font:18px\/1\.7/);
+  assert.match(result.css, /translateY\(30px\)/);
+  assert.match(result.css, /0\.4s cubic-bezier\(\.3,0,\.5,1\)/);
+  // Old project without motion/type uses defaults
+  const old = {
+    name: 'Old project', type: 'website',
+    pages: [{ id: 'p1', name: 'Home', slug: '/', blocks: [
+      { id: 'b1', kind: 'hero', content: { title: 'Hello', body: 'World' } }
+    ] }],
+    designSystem: Object.assign({}, lime)
+  };
+  const oldResult = Creator.render(old);
+  assert.match(oldResult.css, /font:16px\/1\.6/);
+  assert.match(oldResult.css, /translateY\(22px\)/);
+  assert.match(oldResult.css, /0\.54s cubic-bezier\(\.2,\.8,\.2,1\)/);
+});
+
+test('Creator.applyDirection preserves motion, type, surfaces, responsive, inherits', () => {
+  const proj = Project.normalize({
+    name: 'Layered', type: 'website',
+    pages: [{ id: 'p1', name: 'Home', slug: '/', blocks: [] }],
+    designSystem: Object.assign({}, lime, {
+      motion: { duration: 300, easing: 'standard', distance: 16, stagger: 60, reduced: 'none' },
+      type: { base: 18, ratio: 1.333, lineHeight: 1.6 },
+      surfaces: { hero: { type: 'gradient', from: '#FF0000', to: '#00FF00', angle: 90 } },
+      responsive: { fluidType: true, minViewport: 360, maxViewport: 1440 },
+      inherits: { kitId: 'kit-1', kitName: 'Lime', overrides: [], baseline: {} }
+    })
+  });
+  const dirId = Object.keys(Creator.directions)[0];
+  const { project: next } = Creator.applyDirection(proj, dirId);
+  assert.equal(next.designSystem.motion.duration, 300);
+  assert.equal(next.designSystem.type.base, 18);
+  assert.deepEqual(next.designSystem.surfaces.hero.from, '#FF0000');
+  assert.equal(next.designSystem.responsive.fluidType, true);
+  assert.equal(next.designSystem.inherits.kitId, 'kit-1');
 });
