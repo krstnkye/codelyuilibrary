@@ -1,0 +1,9 @@
+✔ founder environment requires a non-test path, marker and confirmed account (6.952023ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 288.106124

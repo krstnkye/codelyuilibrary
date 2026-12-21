@@ -1,0 +1,86 @@
+{
+  "revision": "d9b59e2195649b9cc027289cb2eb7336ae009466",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "browser": "156.0.8078.79",
+  "routes": {
+    "home": [
+      {
+        "readyMs": 1249,
+        "decodedJsBytes": 4831190,
+        "heapBytes": 26694429
+      },
+      {
+        "readyMs": 1111,
+        "decodedJsBytes": 4831190,
+        "heapBytes": 16738049
+      },
+      {
+        "readyMs": 988,
+        "decodedJsBytes": 4831190,
+        "heapBytes": 24647211
+      }
+    ],
+    "create/studio": [
+      129,
+      89,
+      121
+    ],
+    "create/atlas": [
+      111,
+      100,
+      98
+    ],
+    "create/director": [
+      102,
+      86,
+      111
+    ],
+    "create/2050": [
+      92,
+      66,
+      115
+    ],
+    "gradient-client-navigation": {
+      "title": "Something went wrong · Codely UI Library",
+      "error": "ST.takeHandoff is not a function"
+    },
+    "background-client-navigation": {
+      "title": "Something went wrong · Codely UI Library",
+      "error": "ST.takeHandoff is not a function"
+    }
+  },
+  "exports": {},
+  "checks": [
+    {
+      "name": "route:create/studio",
+      "state": "pass",
+      "result": {
+        "route": "#create/studio"
+      }
+    },
+    {
+      "name": "route:create/atlas",
+      "state": "pass",
+      "result": {
+        "route": "#create/atlas"
+      }
+    },
+    {
+      "name": "route:create/director",
+      "state": "pass",
+      "result": {
+        "route": "#create/director"
+      }
+    },
+    {
+      "name": "route:create/2050",
+      "state": "pass",
+      "result": {
+        "route": "#create/2050"
+      }
+    }
+  ],
+  "browserErrors": []
+}

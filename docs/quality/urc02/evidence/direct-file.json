@@ -1,0 +1,18 @@
+{
+  "revision": "383b1021d38a4c8b1b70f4e53a1ec69be3e7187a",
+  "launch": "default browser security, external network blocked",
+  "checks": [
+    {
+      "id": "echo",
+      "blocked": "page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file://<synthetic-fixture>"
+    },
+    {
+      "id": "monolith",
+      "blocked": "page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file://<synthetic-fixture>"
+    },
+    {
+      "id": "chronos",
+      "blocked": "page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file://<synthetic-fixture>"
+    }
+  ]
+}

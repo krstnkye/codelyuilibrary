@@ -1,0 +1,219 @@
+✔ founder environment requires a non-test path, marker and confirmed account (3.728462ms)
+ℹ tests 288
+ℹ suites 8
+ℹ pass 288
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31618.491867
+Codely session health verified at http://127.0.0.1:40877
+PASS signed out: only the sign-in page
+PASS signed in: the app loads
+PASS successful member login opens the homepage
+PASS successful login closes the sidebar and gives the homepage the full viewport width
+PASS homepage topbar and first fold use the viewport without excess space {"top":0,"headerBottom":69,"eyebrow":172.046875,"gap":103.046875,"overflow":0}
+PASS hamburger opens the sidebar with an accurate expanded state
+PASS hamburger closes the sidebar with an accurate expanded state
+PASS empty command results clear stale active-option references and announce the state
+PASS command-menu arrows cannot reference a missing option
+PASS updated command results expose a valid active option
+PASS Escape closes the mobile command menu and restores its opener
+PASS account-menu focus is clearly visible in dark theme {"ratio":11.038414606408876,"width":3}
+PASS account-menu Escape restores its trigger in dark theme
+PASS account-menu focus is clearly visible in midnight theme {"ratio":14.024421671965204,"width":3}
+PASS account-menu Escape restores its trigger in midnight theme
+PASS account-menu focus is clearly visible in light theme {"ratio":17.972038728854834,"width":3}
+PASS account-menu Escape restores its trigger in light theme
+PASS account email is read-only
+PASS profile name can be set only once
+PASS settings shows the current authenticated account and a supported account action
+PASS settings accurately separates authentication from unavailable workspace sync
+PASS settings distinguishes browser-local workspace data from explicit account copies
+PASS closed legacy dialogs are hidden from focus and the accessibility tree
+PASS Ask Codely opens with dialog semantics and moves focus to its input
+PASS closing Ask Codely restores focus to its trigger
+PASS component drawer opens as a named modal and moves focus inside
+PASS closing the component drawer restores focus to its trigger
+PASS viewing a component does not add Recently Used
+PASS successful recipe copy adds Recently Used
+PASS Recently Used explains its clipboard-based meaning
+PASS Code Doctor has complete issue categories and Other details
+PASS Code Doctor validates missing Other description
+PASS Code Doctor preserves the reported Other context
+PASS Mascot Studio selection updates pose and description
+PASS mascot popup uses the currently selected state
+PASS profile photo appears across account surfaces
+PASS successful admin login opens the homepage before explicit console navigation
+PASS admin create button label fits with the sidebar open
+PASS admin can choose 1 to 12 months of access
+PASS admin can create a paid member with a chosen access period
+PASS created member appears in the account list
+PASS admin account actions fit without overlap
+PASS admin account action labels stay inside their buttons
+PASS admin access-period dropdown stays native inside the scrolling table
+PASS renewal selector and button do not overlap
+PASS admin accounts are limited to 20 per page
+PASS admin account search finds a member
+PASS admin can open the remaining account page
+PASS admin account actions remain visible in dark theme
+PASS admin account actions remain visible in midnight theme
+PASS admin account actions remain visible in light theme
+PASS admin account actions stay grouped at 360px
+PASS admin account search and paging fit at 360px {"searchClient":286,"searchScroll":286,"pagerClient":286,"pagerScroll":286}
+PASS expired member sees a clear renewal message and cannot enter the app
+PASS reduced-motion sign-in uses a static indicator while preserving its loading status {"animation":"none","text":"Signing in…","media":true,"visible":true}
+PASS renders #home
+PASS renders #components
+PASS renders #component/neon-glow-button
+PASS renders #templates
+PASS renders #learn
+PASS renders #about
+PASS renders #nope-404
+PASS renders #library
+PASS renders #explore
+PASS enlarged preview has an accessible name at 390px
+PASS enlarged preview moves focus inside and prevents background focus at 390px {"inside":true,"active":"cx-iconbtn","nonInert":[]}
+PASS background controls cannot take focus behind enlarged preview at 390px {"inside":true,"active":"cx-iconbtn"}
+PASS closing enlarged preview restores its opener at 390px
+PASS Escape inside the isolated preview closes the enlarged dialog at 390px
+PASS iframe Escape restores focus to the preview opener at 390px
+PASS enlarged preview has an accessible name at 1440px
+PASS enlarged preview moves focus inside and prevents background focus at 1440px {"inside":true,"active":"cx-iconbtn","nonInert":[]}
+PASS background controls cannot take focus behind enlarged preview at 1440px {"inside":true,"active":"cx-iconbtn"}
+PASS closing enlarged preview restores its opener at 1440px
+PASS Escape inside the isolated preview closes the enlarged dialog at 1440px
+PASS iframe Escape restores focus to the preview opener at 1440px
+PASS natural-language component search ranks the requested family
+PASS no-match search stays honest and labels partial alternatives separately
+PASS Find My Component includes target implementation compatibility
+PASS platform pages label manual guidance without implying a native connection
+PASS platform pages disclose unsupported project publishing
+PASS public metadata distinguishes recipe inventory from independent verification
+PASS about page presents the approved founder story
+PASS about page uses the approved AI Era positioning
+PASS about page preserves the approved founder role
+PASS about page connects the founder story to original and AI-assisted audiences
+PASS about page includes the approved founder letter, timeline and feedback status
+PASS about page does not offer a feedback action before the workflow exists
+PASS about page distinguishes the working ecosystem from future plans
+PASS about ecosystem link resolves: #create
+PASS about ecosystem link resolves: #components
+PASS about ecosystem link resolves: #prompts
+PASS about ecosystem link resolves: #playground
+PASS about ecosystem link resolves: #brand-kits
+PASS about ecosystem link resolves: #ai
+PASS about ecosystem remains visible in dark theme
+PASS about ecosystem remains visible in midnight theme
+PASS about ecosystem remains visible in light theme
+PASS about page fits at 360px without horizontal overflow
+PASS creator opens with five complete kits
+PASS new Creator project reports its confirmed device-local state
+PASS website kit opens as an editable multi-page project
+PASS creator guidance points to real inline gradient controls
+PASS Creator exposes unsaved changes without implying account synchronization
+PASS unsaved creator work recovers after refresh
+PASS recovery notice remains visually distinct
+PASS recovered work can be discarded without changing the saved project
+PASS website edits save to the canonical local project
+PASS saved website reopens with edited content
+PASS creator loads the verified account-sync transport
+PASS local Creator project offers explicit account sync
+PASS account sync requires explicit opt-in and explains local preservation
+PASS confirmed account creation stores and displays only the server revision
+PASS linked account copy displays the explicit confirmed revision
+PASS a second signed-in browser can create a real account revision
+PASS revision conflict never advances the confirmed link or overwrites the saved local project
+PASS reload keeps the complete local draft as a separate local backup
+PASS reloaded account copy remains confirmed instead of becoming an unsaved local change
+PASS the account copy can advance again independently
+PASS a conflicting local draft can become a separate private account project
+PASS export dialog shows the canonical measured Quality review
+PASS compiled project package downloads as a real ZIP with source and Blueprint
+PASS creative project history lists saved revisions
+PASS a saved creative revision can be restored
+PASS funnel kit opens with a transparent connected flow
+PASS creative previews keep the opaque-origin sandbox boundary
+PASS creative editor remains usable in dark theme
+PASS creative editor remains usable in midnight theme
+PASS creative editor remains usable in light theme
+PASS creative editor fits at 360px without page overflow
+PASS framework support renders 10 visual cards
+PASS every framework support card has a visual mark
+PASS framework support remains visible in dark theme
+PASS framework support remains visible in midnight theme
+PASS framework support remains visible in light theme
+PASS framework support cards fit at 360px
+PASS 49 reviewed prompts render (42 + 7 creative Phase 8 profiles)
+PASS prompt search finds the new platform option
+PASS prompt composer lists the four real saved creative projects plus no-context
+PASS portable instruction includes selected project context
+PASS comprehensive output includes the selected project page structure
+PASS portable Markdown downloads with complete implementation guidance
+PASS continuation brief works without hosted AI
+PASS component detail links to a contextual implementation brief
+PASS project created with item via menu
+PASS toggle collection removes (no duplicates)
+PASS collection add
+PASS favorite saved
+PASS project detail lists item
+PASS undo works
+PASS redo works
+PASS version saved
+PASS restore creates new version
+PASS visual controls render (13)
+PASS console shows runtime error
+PASS Brand Kit applies a font from the shared catalog to live configuration
+PASS validation message on empty name
+PASS brand kit saved and active
+PASS kit variant on detail page
+PASS Playground font choice updates generated CSS
+PASS Playground preview uses the same selected font source
+PASS Playground preview applies the selected font to the target
+PASS font selector trigger exposes its field name, not only the selected value
+PASS font listbox has an accessible name
+PASS font selector supports keyboard selection at 390px
+PASS Escape dismisses the mobile font list and restores trigger focus
+PASS accessibility findings explain impact and remediation
+PASS Copy fix prompt writes actionable guidance
+PASS dashboard shows project
+PASS settings shows demo mode
+PASS sound settings explain opt-in browser behavior
+PASS sound preference and volume persist only after opt-in
+PASS collections page shows mine
+PASS demo mode shown
+PASS empty prompt validation
+PASS generate result with actions
+PASS history entry
+PASS remix -> Neon Glow Button remixes
+PASS repair -> Repaired code
+PASS explain -> Code explained
+PASS convert -> Converted to react
+PASS brand -> Neon Glow Button in Acme
+PASS page -> Landing page (7 sections)
+PASS cancel works
+PASS AI result opens in playground
+PASS home search uses ranked approved resources before offering AI generation
+PASS 11 lessons
+PASS lesson renders with try-it
+PASS legacy pricing route redirects to account and pricing links are removed
+PASS about
+PASS Tailwind tab on a component with a Tailwind version
+PASS code format tabs identify their shared tab panel
+PASS End activates and focuses the last code format
+PASS Home activates the first code format with roving tab focus
+PASS the HTML format exposes its real implementation files
+PASS file tabs switch the labelled code panel with arrow keys
+PASS Copy writes the source displayed in the selected file panel
+PASS File download matches the selected code panel
+PASS Tailwind code shown
+PASS Tailwind tab discloses which customizations cannot be converted to utility classes
+PASS playground editor has syntax colouring
+PASS skip link moves focus without a 404
+PASS legacy previews use the sandbox document (CSP)
+PASS legacy page title follows its heading
+PASS standalone compiled home page renders
+PASS standalone gradient is applied
+PASS standalone form does not simulate or send a submission
+PASS no console errors
+All browser checks passed

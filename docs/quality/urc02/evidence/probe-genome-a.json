@@ -1,0 +1,160 @@
+{
+  "revision": "66651f4d9d23262a751401f6db2bab239556348b",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "browser": "156.0.8078.79",
+  "routes": {
+    "home": [
+      {
+        "readyMs": 1036,
+        "decodedJsBytes": 4876761,
+        "heapBytes": 29968033
+      },
+      {
+        "readyMs": 1607,
+        "decodedJsBytes": 4876761,
+        "heapBytes": 16819518
+      },
+      {
+        "readyMs": 1607,
+        "decodedJsBytes": 4876761,
+        "heapBytes": 24578899
+      }
+    ],
+    "create/studio": [
+      189,
+      234,
+      208
+    ],
+    "create/atlas": [
+      160,
+      291,
+      213
+    ],
+    "create/director": [
+      290,
+      126,
+      184
+    ],
+    "create/2050": [
+      119,
+      247,
+      151
+    ]
+  },
+  "exports": {},
+  "checks": [
+    {
+      "name": "route:create/studio",
+      "state": "pass",
+      "result": {
+        "route": "#create/studio"
+      }
+    },
+    {
+      "name": "route:create/atlas",
+      "state": "pass",
+      "result": {
+        "route": "#create/atlas"
+      }
+    },
+    {
+      "name": "route:create/director",
+      "state": "pass",
+      "result": {
+        "route": "#create/director"
+      }
+    },
+    {
+      "name": "route:create/2050",
+      "state": "pass",
+      "result": {
+        "route": "#create/2050"
+      }
+    },
+    {
+      "name": "studio-primary-and-legacy-links",
+      "state": "fail",
+      "reason": "Expected values to be strictly deep-equal: + actual - expected + [ + 'gradient', + 'background', + 'motion', + 'director', + '2050', + 'atlas', + 'reference', + 'unified', + 'packs' + ] - [] "
+    },
+    {
+      "name": "studio-keyboard-entry-mobile-desktop",
+      "state": "pass",
+      "result": [
+        {
+          "width": 1440,
+          "theme": "light",
+          "focusAfterNavigation": "A"
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "focusAfterNavigation": "H1"
+        }
+      ]
+    },
+    {
+      "name": "atlas-kit-load-save-download",
+      "state": "pass",
+      "result": {
+        "version": 2,
+        "exportedMotionDuration": 660,
+        "exportedTypeBase": 18
+      }
+    }
+  ],
+  "browserErrors": [],
+  "studioDeepLinks": [
+    {
+      "tool": "gradient",
+      "title": "Something went wrong · Codely UI Library",
+      "active": false
+    },
+    {
+      "tool": "background",
+      "title": "Something went wrong · Codely UI Library",
+      "active": false
+    },
+    {
+      "tool": "motion",
+      "title": "Motion Studio · Codely UI Library",
+      "active": false
+    },
+    {
+      "tool": "director",
+      "title": "Motion Director · Codely UI Library",
+      "active": false
+    },
+    {
+      "tool": "2050",
+      "title": "Codely 2050 · Codely UI Library",
+      "active": false
+    },
+    {
+      "tool": "atlas",
+      "title": "Design Atlas · Codely UI Library",
+      "active": false
+    },
+    {
+      "tool": "reference",
+      "title": "Component Reference · Codely UI Library",
+      "active": false
+    },
+    {
+      "tool": "unified",
+      "title": "Codely Studio · Codely UI Library",
+      "active": false
+    },
+    {
+      "tool": "packs",
+      "title": "Workflow Packs · Codely UI Library",
+      "active": false
+    },
+    {
+      "tool": "saved",
+      "title": "My Studio designs · Codely UI Library",
+      "active": false
+    }
+  ]
+}

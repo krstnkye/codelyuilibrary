@@ -2,6 +2,8 @@
 
 The independently verified baseline is `d9b59e2195649b9cc027289cb2eb7336ae009466`. Current recommendation is **NOT READY** to open controlled-beta access. Public production remains **HOLD**. The prior [technical acceptance and raw evidence](INDEPENDENT_URC01_d9b59e2.md) apply to this exact revision. The [controlled-beta runbook](https://github.com/krstnkye/codelyuilibrary/blob/1713057d0ebdba45fae09ada563a1d9bf8dcfa2f/docs/quality/recovery-inventory/CONTROLLED_BETA_RUNBOOK.md) governs preflight and rollback.
 
+GitHub main now has the exact independently verified application SHA. Post-integration CI passed on Linux, Windows and Chromium. Codex 01’s preflight integrity and redacted synthetic Windows signed-out evidence are recorded separately from founder-localhost and intended-host verification. See the [integration acceptance](../urc02/ACCEPTANCE.md) for the exact revisions and results.
+
 ## Mandatory release gates
 
 | Gate | Status at the baseline | Release rationale and evidence needed |

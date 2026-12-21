@@ -1,0 +1,186 @@
+{
+  "revision": "96a0415a73ac49bb487109ccc02c129bd29bd1e0",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "browser": "156.0.8078.79",
+  "routes": {
+    "home": [
+      {
+        "readyMs": 3095,
+        "decodedJsBytes": 4842894,
+        "heapBytes": 26591066
+      },
+      {
+        "readyMs": 2408,
+        "decodedJsBytes": 4842894,
+        "heapBytes": 16762662
+      },
+      {
+        "readyMs": 3284,
+        "decodedJsBytes": 4842894,
+        "heapBytes": 24643020
+      }
+    ],
+    "create/studio": [
+      466,
+      305,
+      302
+    ],
+    "create/atlas": [
+      388,
+      296,
+      419
+    ],
+    "create/director": [
+      300,
+      426,
+      357
+    ],
+    "create/2050": [
+      317,
+      437,
+      185
+    ]
+  },
+  "exports": {
+    "echo": {
+      "bytes": 33971,
+      "sha256": "52521cb6f5b515e026b44ac44e53bf03cdda720556027184c04d21b0ee726ec6",
+      "expectedName": "QA echo",
+      "renderedStandaloneName": "ECHO",
+      "standaloneNameApplied": false,
+      "playgroundDialogRemainedOpen": true,
+      "playgroundName": "QA echo"
+    },
+    "monolith": {
+      "bytes": 31869,
+      "sha256": "b3695ebfb7b693ca6c7896301107b0258d28bac5cd10c00ba2b71a5a378cbfc8",
+      "expectedName": "QA monolith",
+      "renderedStandaloneName": "Monolith",
+      "standaloneNameApplied": false,
+      "playgroundDialogRemainedOpen": true,
+      "playgroundName": "QA monolith"
+    },
+    "chronos": {
+      "bytes": 30140,
+      "sha256": "f2ca91737c839e6d9654755a6902e7e7fa61f1e10b02c24bf8aaea0142e834a4",
+      "expectedName": "QA chronos",
+      "renderedStandaloneName": "CHRONOS",
+      "standaloneNameApplied": false,
+      "playgroundDialogRemainedOpen": true,
+      "playgroundName": "QA chronos"
+    }
+  },
+  "checks": [
+    {
+      "name": "route:create/studio",
+      "state": "pass",
+      "result": {
+        "route": "#create/studio"
+      }
+    },
+    {
+      "name": "route:create/atlas",
+      "state": "pass",
+      "result": {
+        "route": "#create/atlas"
+      }
+    },
+    {
+      "name": "route:create/director",
+      "state": "pass",
+      "result": {
+        "route": "#create/director"
+      }
+    },
+    {
+      "name": "route:create/2050",
+      "state": "pass",
+      "result": {
+        "route": "#create/2050"
+      }
+    },
+    {
+      "name": "echo:responsive-keyboard-motion",
+      "state": "fail",
+      "reason": "Expected values to be strictly equal: false !== true "
+    },
+    {
+      "name": "echo:standalone-name",
+      "state": "fail",
+      "result": {
+        "expected": "QA echo",
+        "observed": "ECHO"
+      }
+    },
+    {
+      "name": "echo:persist-download-playground",
+      "state": "pass",
+      "result": {
+        "bytes": 33971,
+        "sha256": "52521cb6f5b515e026b44ac44e53bf03cdda720556027184c04d21b0ee726ec6"
+      }
+    },
+    {
+      "name": "monolith:responsive-keyboard-motion",
+      "state": "fail",
+      "reason": "Expected values to be strictly equal: false !== true "
+    },
+    {
+      "name": "monolith:standalone-name",
+      "state": "fail",
+      "result": {
+        "expected": "QA monolith",
+        "observed": "Monolith"
+      }
+    },
+    {
+      "name": "monolith:persist-download-playground",
+      "state": "pass",
+      "result": {
+        "bytes": 31869,
+        "sha256": "b3695ebfb7b693ca6c7896301107b0258d28bac5cd10c00ba2b71a5a378cbfc8"
+      }
+    },
+    {
+      "name": "chronos:responsive-keyboard-motion",
+      "state": "pass",
+      "result": [
+        {
+          "width": 1440,
+          "ready": 430,
+          "viewport": 810,
+          "scroll": 810,
+          "reduced": false,
+          "heap": 5597236
+        },
+        {
+          "width": 390,
+          "ready": 203,
+          "viewport": 368,
+          "scroll": 368,
+          "reduced": true,
+          "heap": 8092892
+        }
+      ]
+    },
+    {
+      "name": "chronos:standalone-name",
+      "state": "fail",
+      "result": {
+        "expected": "QA chronos",
+        "observed": "CHRONOS"
+      }
+    },
+    {
+      "name": "chronos:persist-download-playground",
+      "state": "pass",
+      "result": {
+        "bytes": 30140,
+        "sha256": "f2ca91737c839e6d9654755a6902e7e7fa61f1e10b02c24bf8aaea0142e834a4"
+      }
+    }
+  ],
+  "browserErrors": []
+}

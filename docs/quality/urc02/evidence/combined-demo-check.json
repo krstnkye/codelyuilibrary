@@ -1,0 +1,51 @@
+{
+  "checkedAt": "2026-12-21T17:58:19.295Z",
+  "demos": [
+    {
+      "id": "monolith",
+      "score": 100,
+      "gates": {
+        "loads": "pass",
+        "network": "pass",
+        "pauseControl": "pass",
+        "liveConfig": "pass",
+        "names": "pass",
+        "cleanup": "pass",
+        "mobile360": "pass",
+        "reducedMotion": "pass"
+      },
+      "notes": []
+    },
+    {
+      "id": "echo",
+      "score": 100,
+      "gates": {
+        "loads": "pass",
+        "network": "pass",
+        "pauseControl": "pass",
+        "liveConfig": "pass",
+        "names": "pass",
+        "audioControls": "pass",
+        "cleanup": "pass",
+        "mobile360": "pass",
+        "reducedMotion": "pass"
+      },
+      "notes": []
+    },
+    {
+      "id": "chronos",
+      "score": 100,
+      "gates": {
+        "loads": "pass",
+        "network": "pass",
+        "pauseControl": "pass",
+        "liveConfig": "pass",
+        "names": "pass",
+        "cleanup": "pass",
+        "mobile360": "pass",
+        "reducedMotion": "pass"
+      },
+      "notes": []
+    }
+  ]
+}

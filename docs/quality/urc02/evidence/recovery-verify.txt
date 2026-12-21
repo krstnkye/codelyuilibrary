@@ -1,0 +1,10 @@
+✔ founder environment requires a non-test path, marker and confirmed account (2.97357ms)
+ℹ tests 254
+ℹ suites 8
+ℹ pass 254
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30924.098922
+Codely session health verified at http://127.0.0.1:33765

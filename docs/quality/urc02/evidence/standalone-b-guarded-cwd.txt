@@ -1,0 +1,9 @@
+﹣ founder environment requires a non-test path, marker and confirmed account (1.108138ms) # this checkout is under a temporary or test folder, which founder mode refuses by design; run from a normal folder
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 333.496746

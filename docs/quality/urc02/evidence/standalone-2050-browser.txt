@@ -1,0 +1,29 @@
+PASS Codely 2050 renders with one h1
+PASS intro states the live-demo count honestly
+PASS Live demos only filter lists the 3 demos
+PASS echo live demo mounts in a sandboxed iframe
+PASS iframe sandbox is allow-scripts only
+PASS loading status clears when the demo is ready
+PASS no sound before the visitor presses Play
+PASS Pause motion reaches the demo
+PASS pause button reports its state
+PASS Reduced motion reaches the demo
+PASS site name updates the live demo
+PASS accent colour updates the live demo
+PASS changes list follows the customiser
+PASS export dialog shows prompt, blueprint and config
+PASS live demo downloads as echo.html
+PASS downloaded demo inlines the kit and the customisation
+PASS downloaded demo has no sandbox bridge
+PASS similar experiences are listed
+PASS choosing a similar experience updates the deep link
+PASS customisation is remembered after reload
+PASS Reset returns to the blueprint
+PASS monolith live demo mounts
+PASS chronos live demo mounts
+PASS prompt-only experience shows a labelled concept preview, no demo
+PASS implementation prompt opens in a dialog
+PASS Open full size shows the demo in a dialog
+PASS leaving the view removes the demo iframe
+PASS no page errors
+All Codely 2050 checks passed

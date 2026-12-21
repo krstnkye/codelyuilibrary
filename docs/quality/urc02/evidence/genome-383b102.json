@@ -1,0 +1,27 @@
+{
+  "revision": "383b1021d38a4c8b1b70f4e53a1ec69be3e7187a",
+  "schema": 2,
+  "compatibleProjectTypes": [
+    "website",
+    "funnel",
+    "application",
+    "design-system",
+    "blueprint"
+  ],
+  "timings": {
+    "genomeCreate100Ms": [
+      3.555,
+      0.332,
+      0.226,
+      0.431,
+      0.433
+    ],
+    "projectWriteAndReopenMs": 3.427
+  },
+  "observations": {
+    "motionApplied": true,
+    "bodyTypeApplied": true,
+    "projectGradientApplied": false,
+    "fluidTypeSettingChangesCss": false
+  }
+}

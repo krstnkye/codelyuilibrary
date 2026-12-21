@@ -1,0 +1,60 @@
+PASS renders #create/studio
+PASS renders #create/gradient
+PASS renders #create/background
+PASS renders #create/saved
+FAIL sidebar highlights only the current Studio tool
+PASS gradient presets listed lazily (first page)
+PASS preset applies (Aurora Syntax)
+PASS A adds a colour stop
+PASS Shift+Arrow moves a stop by 10%
+PASS undo restores the stop count
+PASS mesh shows draggable points
+PASS true mesh blend renders on a canvas
+PASS method label says canvas
+PASS animation timeline appears
+PASS offline describe parser reports what it understood
+PASS describe box is labelled as not AI
+PASS contrast checker samples the gradient
+PASS export dialog lists code files
+PASS no unsupported video/GIF export is offered
+PASS PNG export downloads
+PASS WebP export downloads
+PASS resolution cap is enforced
+PASS 60+ generators in the add panel
+PASS adding a generator adds a layer
+PASS inspector shows the generator controls
+PASS inspector hides controls the generator does not use
+PASS hide layer
+PASS randomize runs
+PASS mobile preview size
+PASS screenshot downloads
+PASS background export shows CSS
+PASS invalid config is rejected with a message
+PASS valid config imports with unknown layers dropped
+PASS unsafe image URL never reaches the page
+PASS vault lists saved gradient and background
+PASS vault opens a design in its tool
+PASS Reference Studio renders without crash
+PASS Reference Studio shows component cards
+PASS Reference Studio shows component count
+PASS Reference Studio has category filter buttons
+PASS category filter shows filtered results
+PASS Reference search returns results
+PASS inspector shows component detail
+PASS inspector has Open in Playground button
+PASS layers panel is a drawer on phones
+PASS drawer opens
+PASS drawer receives focus on open
+PASS drawer shows backdrop
+PASS Escape dismisses drawer
+PASS focus returns to toggle after Escape
+PASS backdrop click closes drawer
+PASS toggle reopens drawer after close
+PASS toggle click closes open drawer
+PASS Motion Studio drawer opens at 320px
+PASS Motion Studio drawer gets focus at 320px
+PASS Motion Studio Escape closes at 320px
+PASS Motion Director drawer opens at 320px
+PASS Motion Director Escape closes at 320px
+PASS no console errors
+1 failed

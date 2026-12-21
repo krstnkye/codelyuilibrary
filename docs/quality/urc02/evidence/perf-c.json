@@ -1,0 +1,148 @@
+{
+  "revision": "383b1021d38a4c8b1b70f4e53a1ec69be3e7187a",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "browser": "156.0.8078.79",
+  "routes": {
+    "home": [
+      {
+        "readyMs": 1108,
+        "decodedJsBytes": 4888465,
+        "heapBytes": 30095384
+      },
+      {
+        "readyMs": 923,
+        "decodedJsBytes": 4888465,
+        "heapBytes": 25807319
+      },
+      {
+        "readyMs": 1067,
+        "decodedJsBytes": 4888465,
+        "heapBytes": 33743747
+      }
+    ],
+    "create/studio": [
+      117,
+      148,
+      90
+    ],
+    "create/atlas": [
+      94,
+      107,
+      105
+    ],
+    "create/director": [
+      89,
+      78,
+      71
+    ],
+    "create/2050": [
+      161,
+      112,
+      58
+    ],
+    "gradient-client-navigation": {
+      "title": "Something went wrong · Codely UI Library",
+      "error": "ST.takeHandoff is not a function"
+    },
+    "background-client-navigation": {
+      "title": "Something went wrong · Codely UI Library",
+      "error": "ST.takeHandoff is not a function"
+    }
+  },
+  "exports": {},
+  "checks": [
+    {
+      "name": "route:create/studio",
+      "state": "pass",
+      "result": {
+        "route": "#create/studio"
+      }
+    },
+    {
+      "name": "route:create/atlas",
+      "state": "pass",
+      "result": {
+        "route": "#create/atlas"
+      }
+    },
+    {
+      "name": "route:create/director",
+      "state": "pass",
+      "result": {
+        "route": "#create/director"
+      }
+    },
+    {
+      "name": "route:create/2050",
+      "state": "pass",
+      "result": {
+        "route": "#create/2050"
+      }
+    }
+  ],
+  "browserErrors": [],
+  "previewPerformance": [
+    {
+      "id": "echo",
+      "readyMs": 409,
+      "rafMs": [
+        16.600000000000023,
+        33.39999999999998,
+        16.69999999999999,
+        16.600000000000023,
+        16.69999999999999,
+        16.600000000000023,
+        16.69999999999999,
+        16.69999999999999,
+        16.69999999999999,
+        16.600000000000023,
+        16.69999999999999,
+        16.69999999999999
+      ],
+      "heapBytes": 1741349,
+      "frameDetached": true
+    },
+    {
+      "id": "monolith",
+      "readyMs": 364,
+      "rafMs": [
+        16.640000000000015,
+        16.599999999999966,
+        16.69999999999999,
+        16.700000000000045,
+        16.599999999999966,
+        16.69999999999999,
+        16.600000000000023,
+        16.69999999999999,
+        16.69999999999999,
+        16.700000000000045,
+        16.599999999999966,
+        16.69999999999999
+      ],
+      "heapBytes": 4581364,
+      "frameDetached": true
+    },
+    {
+      "id": "chronos",
+      "readyMs": 398,
+      "rafMs": [
+        16.69999999999999,
+        16.600000000000023,
+        16.600000000000023,
+        16.69999999999999,
+        16.69999999999999,
+        16.69999999999999,
+        16.600000000000023,
+        16.69999999999999,
+        16.69999999999999,
+        16.600000000000023,
+        16.69999999999999,
+        16.69999999999999
+      ],
+      "heapBytes": 7858527,
+      "frameDetached": true
+    }
+  ]
+}

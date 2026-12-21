@@ -1,0 +1,18 @@
+{
+  "revision": "2f4df72854858b0dbd02a9be4e6fc245d6016a8f",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "files": 2,
+  "checks": [
+    "manifest-digest",
+    "portable-copy",
+    "restore-round-trip",
+    "persistence-reopen",
+    "owner-list-boundary",
+    "existing-target-refusal",
+    "unix-file-mode",
+    "incomplete-checkpoint-refusal",
+    "malformed-manifest-refusal",
+    "same-length-corruption-refusal"
+  ]
+}
