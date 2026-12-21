@@ -6,6 +6,8 @@ Updated: 2026-12-20
 
 ## Active agents
 
+- **Founder local environment readiness** — `codex/founder-local-readiness`, based on `b5ad3e8`. Scope: audit KEEYAHN repository/worktrees and localhost ownership; validate the existing synchronization commands; add development-only revision/environment visibility and safe Windows startup/rollback guidance without modifying founder data, URC-01, beta activation or production.
+
 - **Development protocol and tooling** — `codex/codely-development-protocol`, based on `5761fca`. Scope: agent instructions, developer commands in `package.json`, isolated tooling, CI and coordination docs. No runtime source or dependency versions changed. Review via pull request.
 - **Beta infrastructure recovery** — `codex/beta-infrastructure-recovery` / `fffb21b`, based on `f31e527`, integrated into `main` at `8707055`. Implementation, validation and synchronization are complete. Beta remains inactive, current authentication is preserved, and deployment/founder data remain out of scope. Shared runtime files are released.
 
