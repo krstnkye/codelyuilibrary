@@ -1138,7 +1138,7 @@ function chatRespond(msg){
   }
   /* paano / how */
   if(/paano|how to|how do/.test(m)){
-    return'Great question! Here\'s the quick guide:\n\n1. <strong>Browse</strong> the <a href="#library" onclick="closeChat()">Code Library</a> or search for what you need\n2. <strong>Click "Use"</strong> on any recipe to open it\n3. <strong>Choose your platform</strong> in the drawer\n4. <strong>Copy the code</strong> and follow the paste instructions\n\nNeed help with something specific?';
+    return'Great question! Here\'s the current WordPress workflow:\n\n1. <strong>Browse Components</strong> or search for the component you need\n2. <strong>Open the component details</strong> and review its compatibility notes\n3. <strong>Customize and preview</strong> the implementation\n4. <strong>Copy or download the export</strong>, then place the HTML in a WordPress Custom HTML block and add any separate CSS or JavaScript as documented\n\nIf your WordPress setup strips scripts, use the HTML/CSS version or add JavaScript through an authorized theme or site-code tool.';
   }
   /* hello / hi */
   if(/^(hi|hello|hey|kumusta|musta|uy|yo)\b/.test(m)){

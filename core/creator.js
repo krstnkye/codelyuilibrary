@@ -32,7 +32,7 @@
 
   function clone(value) { return Project.copy(value); }
   function interpolate(value, vars) {
-    if (typeof value === 'string') return value.replace(/\{\{business\}\}/g, vars.businessName).replace(/\{\{objective\}\}/g, vars.objective);
+    if (typeof value === 'string') return value.replace(/\{\{business\}\}/g, vars.businessName).replace(/\{\{objective\}\}/g, vars.publicCopy);
     if (Array.isArray(value)) return value.map(function (item) { return interpolate(item, vars); });
     if (value && typeof value === 'object') { var out = {}; Object.keys(value).forEach(function (key) { out[key] = interpolate(value[key], vars); }); return out; }
     return value;
@@ -43,7 +43,7 @@
   function createFromKit(id, answers) {
     var kit = Kits.byId(id); if (!kit) throw new Error('Creative kit not found.');
     answers = answers || {};
-    var vars = { businessName: String(answers.businessName || 'Your studio').trim() || 'Your studio', objective: String(answers.objective || 'Help the right people understand the work and take a clear next step.').trim() };
+    var vars = { businessName: String(answers.businessName || 'Your studio').trim() || 'Your studio', objective: String(answers.objective || 'Help the right people understand the work and take a clear next step.').trim(), publicCopy: String(kit.summary || 'A focused experience built around the work and its audience.').trim() };
     var pages = kit.pages.map(function (source) {
       return { id: source.id, name: source.name, slug: source.slug, settings: clone(source.settings || {}), blocks: source.blocks.map(blockFrom) };
     });

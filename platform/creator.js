@@ -8,7 +8,7 @@
   function read() { var value = CX.store.setting(STORE_KEY); return Array.isArray(value) ? value : []; }
   function write(records) { CX.store.setting(STORE_KEY, records); }
   function recoveries() { var value = CX.store.setting(RECOVERY_KEY); return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
-  function saveRecovery(state) { var value = recoveries(); value[state.recordId] = { at: new Date().toISOString(), project: Project.normalize(state.draft) }; CX.store.setting(RECOVERY_KEY, value); state.recovered = true; }
+  function saveRecovery(state) { var value = recoveries(); value[state.recordId] = { at: new Date().toISOString(), project: Project.normalize(state.draft) }; CX.store.setting(RECOVERY_KEY, value); }
   function clearRecovery(id) { var value = recoveries(); if (!value[id]) return; delete value[id]; CX.store.setting(RECOVERY_KEY, value); }
   function copy(value) { return Project.copy(value); }
   function uid(prefix) { return prefix + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }

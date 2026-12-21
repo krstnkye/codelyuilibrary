@@ -8,7 +8,14 @@
   function err(e) { CX.notify(e && e.message ? e.message : String(e), 'error'); }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function codeOf(c) { return { html: c && c.html || '', css: c && c.css || '', js: c && c.js || '' }; }
-  function localNote() { return '<div class="cx-local" data-local-scope>' + icon('user') + '<span><b>On this device.</b> Workspace projects, collections, favorites, brand kits and AI history shown here are saved in this browser only. Export them from <a href="#settings">Settings</a> to back them up. Creator account copies are saved only when you explicitly choose that action; they are not included in these workspace totals. Full workspace sync and team sharing are unavailable.</span></div>'; }
+  function localNote() { return '<div class="cx-local" data-local-scope>' + icon('user') + '<span><b>On this device.</b> Workspace and Creator projects, collections, favorites, brand kits and AI history shown here are saved in this browser. Export them to keep a portable backup. Creator account copies are saved only when you explicitly choose that action; an account copy is not the same as full workspace sync. Team sharing remains unavailable.</span></div>'; }
+  function creatorProjects() { var value = CX.store.setting('creativeProjects'); return Array.isArray(value) ? value.filter(function (record) { return record && record.id && record.project; }) : []; }
+  function creatorProjectCard(record) {
+    var project = record.project;
+    var a = el('a', { class: 'cx-card hoverable', href: '#creator/' + record.id, style: 'text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px' });
+    a.innerHTML = '<div class="cx-row" style="justify-content:space-between"><h3 style="margin:0">' + esc(project.name) + '</h3>' + icon('layout') + '</div><p class="cx-muted" style="margin:0;font-size:14px">Creator ' + esc(project.type || 'project') + ' · ' + project.pages.length + ' page' + (project.pages.length === 1 ? '' : 's') + '</p><div class="cx-row"><span class="cx-badge">Creator</span><span class="cx-badge">' + (record.sync ? 'Account copy available' : 'On this device') + '</span><span class="cx-hint cx-right">Updated ' + esc(U.ago(record.updatedAt)) + '</span></div>';
+    return a;
+  }
   function empty(title, text, actions, state) {
     var d = el('div', { class: 'cx-empty' }, '<div data-m></div><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p><div class="cx-row" style="justify-content:center">' + (actions || '') + '</div>');
     $('[data-m]', d).appendChild(CX.mascot(state || 'waiting', 90));
@@ -269,9 +276,9 @@
   /* ================= DASHBOARD ================= */
   V.dashboard = function (root) {
     CX.setMeta('Dashboard', 'Your Codely workspace: projects, collections, favorites, brand kits and recent AI work.');
-    var s = CX.store, ps = s.projects(), favs = s.favorites().filter(function (id) { return CX.reg.byId[id]; }), hist = s.aiHistory();
+    var s = CX.store, ps = s.projects(), cps = creatorProjects(), favs = s.favorites().filter(function (id) { return CX.reg.byId[id]; }), hist = s.aiHistory();
     root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Workspace</span><h1>Dashboard</h1><p>Pick up where you left off.</p></div><div class="cx-row"><button type="button" class="btn" data-np>' + icon('plus') + 'New project</button><a class="btn" href="#playground">' + icon('code') + 'Playground</a><a class="btn pri" href="#ai">' + icon('spark') + 'AI Studio</a></div></div>' + localNote() +
-      '<div class="cx-grid cx-mt" style="--min:170px">' + [['folder', 'Projects', ps.length, '#projects'], ['layers', 'Collections', s.collections().length, '#collections'], ['star', 'Favorites', favs.length, '#favorites'], ['palette', 'Brand kits', s.brandKits().length, '#brand-kits'], ['spark', 'AI results', hist.length, '#ai']].map(function (x) {
+      '<div class="cx-grid cx-mt" style="--min:170px">' + [['folder', 'Projects', ps.length + cps.length, '#projects'], ['layers', 'Collections', s.collections().length, '#collections'], ['star', 'Favorites', favs.length, '#favorites'], ['palette', 'Brand kits', s.brandKits().length, '#brand-kits'], ['spark', 'AI results', hist.length, '#ai']].map(function (x) {
         return '<a class="cx-card hoverable" href="' + x[3] + '" style="text-decoration:none;color:inherit"><div class="cx-row" style="justify-content:space-between"><span class="cx-muted">' + x[1] + '</span>' + icon(x[0], 'cx-stat-ic') + '</div><div style="font:700 30px/1.1 var(--font-head);margin-top:8px">' + x[2] + '</div></a>';
       }).join('') + '</div>' +
       '<section class="cx-section"><div class="cx-row" style="justify-content:space-between"><h2>Recent projects on this device</h2><a href="#projects">All projects</a></div><div class="cx-grid cx-mt-s" style="--min:260px" data-rp></div></section>' +
@@ -279,8 +286,9 @@
       '<section class="cx-section"><h2>Recent AI work on this device</h2><div class="cx-hist cx-mt-s" data-ah></div></section>' + CX.footer() + '</div>';
     $('[data-np]', root).onclick = function () { CX.newProject(function (p) { location.hash = '#projects/' + p.id; }); };
     var rp = $('[data-rp]', root);
-    if (!ps.length) rp.appendChild(empty('No projects on this device yet', 'Device-local projects hold the components and pages you are building, with version history.', '<button type="button" class="btn pri" data-np2>' + icon('plus') + 'Create your first project</button>', 'pointing-right'));
-    ps.slice(0, 6).forEach(function (p) { rp.appendChild(projectCard(p)); });
+    if (!ps.length && !cps.length) rp.appendChild(empty('No projects on this device yet', 'Device-local projects hold the components and pages you are building, with version history.', '<button type="button" class="btn pri" data-np2>' + icon('plus') + 'Create your first project</button>', 'pointing-right'));
+    cps.concat().sort(function (a, b) { return String(b.updatedAt).localeCompare(String(a.updatedAt)); }).slice(0, 6).forEach(function (record) { rp.appendChild(creatorProjectCard(record)); });
+    ps.slice(0, Math.max(0, 6 - cps.length)).forEach(function (p) { rp.appendChild(projectCard(p)); });
     var np2 = $('[data-np2]', root); if (np2) np2.onclick = $('[data-np]', root).onclick;
     var fv = $('[data-fv]', root);
     if (!favs.length) fv.appendChild(empty('No favorites yet', 'Tap the star on any component to keep it here.', '<a class="btn" href="#components">Browse components</a>', 'idle'));
@@ -299,11 +307,12 @@
   V.projects = function (root, r) {
     if (r.sub) return projectDetail(root, r.sub);
     CX.setMeta('Projects', 'Group components and pages into projects with version history, brand kits and ZIP export.');
-    var ps = CX.store.projects();
+    var ps = CX.store.projects(), cps = creatorProjects();
     root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Workspace</span><h1>Projects</h1><p>Save components and pages together, keep versions, apply a brand kit and export everything at once.</p></div><button type="button" class="btn pri" data-np>' + icon('plus') + 'New project</button></div>' + localNote() + '<div class="cx-grid cx-mt" style="--min:280px" data-list></div></div>';
     var list = $('[data-list]', root);
     $('[data-np]', root).onclick = function () { CX.newProject(function (p) { location.hash = '#projects/' + p.id; }); };
-    if (!ps.length) { list.style.display = 'block'; list.appendChild(empty('No projects yet', 'Create a project, then add components from the library, the Playground or AI Studio.', '<button type="button" class="btn pri" data-np2>' + icon('plus') + 'New project</button><a class="btn" href="#components">Browse components</a>', 'pointing-right')); $('[data-np2]', root).onclick = $('[data-np]', root).onclick; }
+    if (!ps.length && !cps.length) { list.style.display = 'block'; list.appendChild(empty('No projects yet', 'Create a project, then add components from the library, the Playground or AI Studio.', '<button type="button" class="btn pri" data-np2>' + icon('plus') + 'New project</button><a class="btn" href="#components">Browse components</a>', 'pointing-right')); $('[data-np2]', root).onclick = $('[data-np]', root).onclick; }
+    cps.forEach(function (record) { list.appendChild(creatorProjectCard(record)); });
     ps.forEach(function (p) { list.appendChild(projectCard(p)); });
   };
 
