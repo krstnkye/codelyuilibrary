@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "revision": "d9b59e2195649b9cc027289cb2eb7336ae009466",
+  "browser": "156.0.8078.79",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logicalCpus": 3,
+  "systemMemoryBytes": 10452434944,
+  "scope": {
+    "widths": [
+      390,
+      1440
+    ],
+    "repetitions": 3,
+    "themes": [
+      "light",
+      "dark",
+      "midnight"
+    ],
+    "network": "loopback only; remote requests recorded and blocked",
+    "directFile": "untested by this HTTP probe"
+  },
+  "rows": [],
+  "creative": [
+    {
+      "route": "create/unified",
+      "width": 1440,
+      "reducedMotion": "no-preference",
+      "startup": [
+        120,
+        114,
+        110
+      ],
+      "runtime": {
+        "domNodes": 803,
+        "decodedResourceBytes": 5117684,
+        "resourceRequests": 128,
+        "sampledHeapBytes": 26272944,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          24.4,
+          1.6,
+          13.1,
+          17.4,
+          16.5,
+          17.4,
+          15.2,
+          17.2,
+          16.2,
+          16.8,
+          16.5,
+          16.7
+        ]
+      },
+      "medianStartupMs": 114,
+      "framePacingMs": 16.5,
+      "surfaceDetached": true
+    },
+    {
+      "route": "create/unified",
+      "width": 390,
+      "reducedMotion": "reduce",
+      "startup": [
+        59,
+        92,
+        71
+      ],
+      "runtime": {
+        "domNodes": 803,
+        "decodedResourceBytes": 5166878,
+        "resourceRequests": 134,
+        "sampledHeapBytes": 21843422,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          5.6,
+          14.9,
+          16.5,
+          16.8,
+          16.6,
+          16.8,
+          16.4,
+          16.7,
+          16.7,
+          16.9,
+          16.6,
+          16.5
+        ]
+      },
+      "medianStartupMs": 71,
+      "framePacingMs": 16.6,
+      "surfaceDetached": true
+    },
+    {
+      "route": "create/motion",
+      "width": 1440,
+      "reducedMotion": "no-preference",
+      "startup": [
+        128,
+        100,
+        112
+      ],
+      "runtime": {
+        "domNodes": 1083,
+        "decodedResourceBytes": 5216072,
+        "resourceRequests": 140,
+        "sampledHeapBytes": 32081561,
+        "runningAnimations": 1,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          6.9,
+          16.2,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          17,
+          17.2,
+          15.7
+        ]
+      },
+      "medianStartupMs": 112,
+      "framePacingMs": 16.7,
+      "surfaceDetached": true
+    },
+    {
+      "route": "create/motion",
+      "width": 390,
+      "reducedMotion": "reduce",
+      "startup": [
+        91,
+        94,
+        55
+      ],
+      "runtime": {
+        "domNodes": 1083,
+        "decodedResourceBytes": 5265266,
+        "resourceRequests": 146,
+        "sampledHeapBytes": 22247206,
+        "runningAnimations": 1,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          7.8,
+          16.4,
+          16.7,
+          16.5,
+          16.8,
+          16.7,
+          16.5,
+          16.6,
+          16.9,
+          16.4,
+          17,
+          16.6
+        ]
+      },
+      "medianStartupMs": 91,
+      "framePacingMs": 16.6,
+      "surfaceDetached": true
+    },
+    {
+      "route": "create/director",
+      "width": 1440,
+      "reducedMotion": "no-preference",
+      "startup": [
+        84,
+        106,
+        96
+      ],
+      "runtime": {
+        "domNodes": 808,
+        "decodedResourceBytes": 5314460,
+        "resourceRequests": 152,
+        "sampledHeapBytes": 32112112,
+        "runningAnimations": 14,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.4,
+          55.1,
+          34.2,
+          16.5,
+          10.1,
+          16.1,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.8,
+          16.5
+        ]
+      },
+      "medianStartupMs": 96,
+      "framePacingMs": 16.6,
+      "surfaceDetached": true
+    },
+    {
+      "route": "create/director",
+      "width": 390,
+      "reducedMotion": "reduce",
+      "startup": [
+        69,
+        77,
+        49
+      ],
+      "runtime": {
+        "domNodes": 808,
+        "decodedResourceBytes": 5363654,
+        "resourceRequests": 158,
+        "sampledHeapBytes": 42498318,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          20.9,
+          2.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.6,
+          16.7,
+          16.8,
+          16.6
+        ]
+      },
+      "medianStartupMs": 69,
+      "framePacingMs": 16.6,
+      "surfaceDetached": true
+    }
+  ],
+  "investigationThresholds": {
+    "previewStartupMs": 1500,
+    "iframeDecodedResourceBytes": 1000000,
+    "medianAnimationFrameMs": 34
+  },
+  "medianStartupById": {}
+}

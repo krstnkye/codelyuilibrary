@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "revision": "d9b59e2195649b9cc027289cb2eb7336ae009466",
+  "implementationOwner": "Codex 02, route recipe fixes to component owner; Claude 02 for intended presentation",
+  "findings": [
+    {"id":"frosted-glass-plan-card","status":"automated-reproduction","severity":"medium-if-user-visible","check":"overflow","surface":"isolated","viewportPx":[320,360],"overflowPx":[30,10],"next":"Compare background clipping against detail and gallery intent."},
+    {"id":"metric-dashboard-row","status":"automated-reproduction","severity":"medium-if-user-visible","check":"overflow","surface":"isolated","viewportPx":[320],"overflowPx":[12],"next":"Verify the final metric stays readable in the real preview and export."},
+    {"id":"definition-tooltip","status":"confirmed-preview","severity":"medium","check":"overflow","surface":"detail iframe","pageViewportPx":390,"viewportPx":[340],"overflowPx":[17],"evidence":"http/definition-tooltip-390-light.png","next":"Verify the tooltip with keyboard and pointer after correcting the real iframe layout. Recheck isolated 320px."},
+    {"id":"six-digit-verification-entry","status":"automated-reproduction","severity":"medium-if-user-visible","check":"overflow","surface":"isolated","viewportPx":[320,360],"overflowPx":[30,10],"next":"Verify field reachability, keyboard input and layout at the affected widths."},
+    {"id":"dot-grid-pattern-background","status":"confirmed-preview","severity":"medium","check":"empty-preview","surface":"detail iframe","pageViewportPx":390,"viewportPx":[340],"visibleComponentAreaPx":0,"evidence":"http/dot-grid-pattern-background-390-light.png","next":"Fix preview sizing while preserving standalone output, which rendered over HTTP."},
+    {"id":"social-share-row","status":"confirmed-contrast","severity":"medium","check":"text-contrast","surface":"isolated and detail iframe","minimumObservedRatio":2.83,"evidence":"http/social-share-row-390-light.png","next":"Correct the active social control text/background pair and check purpose-specific accessible names and focus."},
+    {"id":"inline-date-picker","status":"inactive-controls-heuristic","severity":"informational","check":"text-contrast","surface":"detail iframe","minimumObservedRatio":1.89,"evidence":"http/inline-date-picker-390-light.png","next":"The reported dates were disabled past dates on the fixture day. Recheck contrast of active dates and keyboard focus independently."}
+  ]
+}

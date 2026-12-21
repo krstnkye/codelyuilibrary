@@ -12,7 +12,13 @@ The independently verified baseline is `d9b59e2195649b9cc027289cb2eb7336ae009466
 | Standalone export in the announced beta workflow | HTTP PASS, direct-file PENDING | Confirm the actual download opens from disk on an authorized supported founder browser if opening directly or offline is part of the beta. Cloud Chromium blocked `file://`; the same exact revision passed the separate standalone HTTP check. If the founder expressly approves and communicates an HTTP-only workflow before invitations, the supported HTTP export path is the gate and direct-file support remains outside that beta scope. No scope change is currently recorded. |
 | Authorized environment preflight and founder decision | PENDING | Before opening access, require an isolated preflight representative of the intended host, with exact running revision, secure session/invite settings, synthetic storage and restart evidence, and a recorded rollback target. Founder approval is required to open access. Existing Cloud fixtures establish application behavior without establishing host configuration or authorization to launch. |
 
+## Reported Windows localhost evidence
+
+Codex 02 reported a clean checkout at the exact baseline, a matching published branch, a running Windows loopback application on port 8080, root HTTP 200 and isolated synthetic storage. This is a reported startup smoke on the founder machine. The independent Cloud agent cannot observe that machine. Codex 01's redacted process-to-revision confirmation, signed-out session check and direct-file result remain pending. Founder account synchronization has not been verified.
+
 ## Component quality follow-up
+
+The [component certification program and pilot](component-certification/README.md) preserve the warning classifications and new runtime findings. Promote a finding to the release gates when the verified impact matches the announced beta scope.
 
 Full manual assessment of all 2,186 components, triage of the 937 metadata review warnings, the unfinished 159-component stabilization sweep, and broader browser, assistive-technology and performance coverage stay in the QA backlog. Registry identity and representative browser workflows have evidence. These broader activities expand coverage and help prioritize the warnings. Escalate individual confirmed failures into the mandatory gates when they compromise a supported beta workflow, safe access, data integrity or usable accessibility. Preserve individual findings and do not represent untested behavior as passing.
 

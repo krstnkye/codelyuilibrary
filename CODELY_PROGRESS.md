@@ -12,6 +12,8 @@ Updated: 2026-12-20
 
 - [Draft PR #4](https://github.com/krstnkye/codelyuilibrary/pull/4) tracks the [exact candidate review](docs/quality/urc01/INDEPENDENT_URC01_d9b59e2.md) for `d9b59e2195649b9cc027289cb2eb7336ae009466`. Cloud and GitHub validation are recorded there. Founder localhost remains unverified. Controlled beta is NOT READY and public production remains on HOLD.
 
+- [Component certification](docs/quality/urc01/component-certification/README.md) classifies 937 missing-selector warnings and links candidate-specific pilot evidence. The audited inventory has 2,186 registered IDs. Individual certification requires runtime and manual review.
+
 ## Git state
 
 - `origin/main`: `57a9887` — current combined Agent 01 and Agent 02 integration baseline.
