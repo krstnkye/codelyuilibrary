@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-21T06:08:21.948Z",
+ "syncedAt": "2026-12-21T08:54:38.755Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -23783,7 +23783,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-36.js",
-   "hash": "a33e462637d0c14f",
+   "hash": "e8a58b53f671bea2",
    "status": "published"
   },
   {
@@ -38083,7 +38083,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-48.js",
-   "hash": "4f86ae4e1b20967f",
+   "hash": "af54987daab2af75",
    "status": "published"
   },
   {
