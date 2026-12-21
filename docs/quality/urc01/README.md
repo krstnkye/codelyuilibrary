@@ -4,7 +4,7 @@ Decision: **Controlled beta NOT READY. Production HOLD.** Acceptance owner: Code
 
 ## Candidate intake and coordination
 
-Codex 02 should identify the published branch, full SHA, integration base, and affected release gates in the handoff. Indicate how the subscription patch, Claude 02 UX fixes, 2,186-ID registry, recovered creative/quality work and beta infrastructure are represented. List intentionally deferred features separately. We will evaluate the exact candidate with synthetic accounts, compare inventory fingerprints, and keep individual browser and export gates visible. No published URC-01 SHA was identifiable at this checkpoint. The older provisional branch served as a known-red calibration target.
+Codex 02 should identify the published branch, full SHA, integration base, and affected release gates in the handoff. Indicate how the subscription patch, Claude 02 UX fixes, 2,186-ID registry, recovered creative/quality work and beta infrastructure are represented. List intentionally deferred features separately. We will evaluate the exact candidate with synthetic accounts, compare inventory fingerprints, and keep individual browser and export gates visible. The published candidate is evaluated in the revision-specific report below. The older provisional branch served as a known-red calibration target.
 
 The [preserved QA handoff](https://github.com/krstnkye/codelyuilibrary/tree/1713057d0ebdba45fae09ada563a1d9bf8dcfa2f/docs/quality/recovery-inventory) holds recovery refs, per-ID inventory, measured performance and the original/follow-up release matrices. Component and creative merges need to preserve the accepted 2,186 IDs and the three canonical detail fixes. The prior benchmark attributes roughly 61% of the decoded JS growth to eager recipe scripts. Keep loader optimization separate from this acceptance batch unless included in the release candidate.
 
@@ -35,7 +35,7 @@ These tests cover 11 focused gates. Full acceptance still requires syntax and re
 
 ## Calibration and synchronization
 The independent [URC-01 candidate review](INDEPENDENT_URC01_d9b59e2.md) pins the published d9b59e2 SHA, resolved gates and outstanding founder evidence.
-Independent source-level beta infrastructure acceptance for main is recorded in [the beta acceptance matrix delta](BETA_INFRASTRUCTURE_ACCEPTANCE.md). The beta expiry wording remains open and URC-01 regression is pending its exact integrated SHA.
+Independent source-level beta infrastructure acceptance for main is recorded in [the beta acceptance matrix delta](BETA_INFRASTRUCTURE_ACCEPTANCE.md). The candidate-specific report records the tested expiry wording separately.
 
 - Old provisional `dbb15f6bb1a8803bf183bbde29c2e25215b6026e` yielded three expected failures and one pass in the focused browser suite. The extra admin check detected document-wide overflow even when local controls fit. The existing evidence-based workflow grader produced five failures and two passes against the same provisional SHA. Grader test fixtures pass 3/3.
 - GitHub main and the clean Cloud local main both resolve to `b5ad3e8aa39175e673e88fc6126be33a44b7a572`. The beta recovery tests passed 7/7 on that exact main SHA. They cover synthetic invitation/account behavior and configuration, not deployment acceptance. Founder localhost was inaccessible.

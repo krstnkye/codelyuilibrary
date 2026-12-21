@@ -1,0 +1,379 @@
+{
+  "revision": "d9b59e2195649b9cc027289cb2eb7336ae009466",
+  "chromium": "156.0.8078.79",
+  "profiles": [
+    {
+      "theme": "light",
+      "size": [
+        48,
+        48
+      ],
+      "labelVisible": false,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img",
+      "width": 320,
+      "requestedTheme": "light",
+      "contrastOverWhite": 14.49,
+      "keyboardOpenAndFocusRestored": true,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "light",
+      "size": [
+        48,
+        48
+      ],
+      "labelVisible": false,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img",
+      "width": 360,
+      "requestedTheme": "light",
+      "contrastOverWhite": 14.49,
+      "keyboardOpenAndFocusRestored": true,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "light",
+      "size": [
+        48,
+        48
+      ],
+      "labelVisible": false,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img",
+      "width": 390,
+      "requestedTheme": "light",
+      "contrastOverWhite": 14.49,
+      "keyboardOpenAndFocusRestored": true,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "light",
+      "size": [
+        145.90625,
+        52
+      ],
+      "labelVisible": true,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img\n  - text: Ask Codely",
+      "width": 768,
+      "requestedTheme": "light",
+      "contrastOverWhite": 14.49,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "light",
+      "size": [
+        145.90625,
+        52
+      ],
+      "labelVisible": true,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img\n  - text: Ask Codely",
+      "width": 1024,
+      "requestedTheme": "light",
+      "contrastOverWhite": 14.49,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "light",
+      "size": [
+        145.90625,
+        52
+      ],
+      "labelVisible": true,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img\n  - text: Ask Codely",
+      "width": 1440,
+      "requestedTheme": "light",
+      "contrastOverWhite": 14.49,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "light",
+      "size": [
+        145.90625,
+        52
+      ],
+      "labelVisible": true,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img\n  - text: Ask Codely",
+      "width": 1920,
+      "requestedTheme": "light",
+      "contrastOverWhite": 14.49,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "dark",
+      "size": [
+        48,
+        48
+      ],
+      "labelVisible": false,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img",
+      "width": 320,
+      "requestedTheme": "dark",
+      "contrastOverWhite": 14.49,
+      "keyboardOpenAndFocusRestored": true,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "dark",
+      "size": [
+        48,
+        48
+      ],
+      "labelVisible": false,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img",
+      "width": 360,
+      "requestedTheme": "dark",
+      "contrastOverWhite": 14.49,
+      "keyboardOpenAndFocusRestored": true,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "dark",
+      "size": [
+        48,
+        48
+      ],
+      "labelVisible": false,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img",
+      "width": 390,
+      "requestedTheme": "dark",
+      "contrastOverWhite": 14.49,
+      "keyboardOpenAndFocusRestored": true,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "dark",
+      "size": [
+        145.90625,
+        52
+      ],
+      "labelVisible": true,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img\n  - text: Ask Codely",
+      "width": 768,
+      "requestedTheme": "dark",
+      "contrastOverWhite": 14.49,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "dark",
+      "size": [
+        145.90625,
+        52
+      ],
+      "labelVisible": true,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img\n  - text: Ask Codely",
+      "width": 1024,
+      "requestedTheme": "dark",
+      "contrastOverWhite": 14.49,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "dark",
+      "size": [
+        145.90625,
+        52
+      ],
+      "labelVisible": true,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img\n  - text: Ask Codely",
+      "width": 1440,
+      "requestedTheme": "dark",
+      "contrastOverWhite": 14.49,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "dark",
+      "size": [
+        145.90625,
+        52
+      ],
+      "labelVisible": true,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img\n  - text: Ask Codely",
+      "width": 1920,
+      "requestedTheme": "dark",
+      "contrastOverWhite": 14.49,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "midnight",
+      "size": [
+        48,
+        48
+      ],
+      "labelVisible": false,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img",
+      "width": 320,
+      "requestedTheme": "midnight",
+      "contrastOverWhite": 14.49,
+      "keyboardOpenAndFocusRestored": true,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "midnight",
+      "size": [
+        48,
+        48
+      ],
+      "labelVisible": false,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img",
+      "width": 360,
+      "requestedTheme": "midnight",
+      "contrastOverWhite": 14.49,
+      "keyboardOpenAndFocusRestored": true,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "midnight",
+      "size": [
+        48,
+        48
+      ],
+      "labelVisible": false,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img",
+      "width": 390,
+      "requestedTheme": "midnight",
+      "contrastOverWhite": 14.49,
+      "keyboardOpenAndFocusRestored": true,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "midnight",
+      "size": [
+        145.90625,
+        52
+      ],
+      "labelVisible": true,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img\n  - text: Ask Codely",
+      "width": 768,
+      "requestedTheme": "midnight",
+      "contrastOverWhite": 14.49,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "midnight",
+      "size": [
+        145.90625,
+        52
+      ],
+      "labelVisible": true,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img\n  - text: Ask Codely",
+      "width": 1024,
+      "requestedTheme": "midnight",
+      "contrastOverWhite": 14.49,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "midnight",
+      "size": [
+        145.90625,
+        52
+      ],
+      "labelVisible": true,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img\n  - text: Ask Codely",
+      "width": 1440,
+      "requestedTheme": "midnight",
+      "contrastOverWhite": 14.49,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    },
+    {
+      "theme": "midnight",
+      "size": [
+        145.90625,
+        52
+      ],
+      "labelVisible": true,
+      "color": "rgb(245, 245, 240)",
+      "background": "rgba(21, 23, 25, 0.95)",
+      "opacity": 1,
+      "accessibleName": "- button \"Ask Codely\":\n  - img\n  - text: Ask Codely",
+      "width": 1920,
+      "requestedTheme": "midnight",
+      "contrastOverWhite": 14.49,
+      "aiStudioIcon": 22,
+      "dashboardIcon": 20
+    }
+  ],
+  "pageErrors": [],
+  "gates": {
+    "mobileFab": true,
+    "visibleFabLabelContrast": true,
+    "aiStudioIcon": true,
+    "dashboardIcon": true
+  }
+}

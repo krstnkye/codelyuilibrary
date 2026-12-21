@@ -1,0 +1,11 @@
+{
+  "baselineRevision": "b5ad3e8aa39175e673e88fc6126be33a44b7a572",
+  "candidateRevision": "d9b59e2195649b9cc027289cb2eb7336ae009466",
+  "baselineRecords": 809,
+  "baselineUnique": 809,
+  "candidateRecords": 2186,
+  "candidateUnique": 2186,
+  "candidateCategories": 57,
+  "retained": 809,
+  "missing": []
+}
