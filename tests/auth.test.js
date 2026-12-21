@@ -2,7 +2,9 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const path = require('path'), fs = require('fs'), os = require('os');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-auth-'));
+fs.writeFileSync(path.join(tmp, '.codely-environment.json'), JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'auth-test' }));
 process.env.CODELY_DATA_DIR = tmp;
+process.env.CODELY_DATA_ENVIRONMENT = 'test';
 process.env.CODELY_AI_PROVIDER = 'none';
 process.env.CODELY_REQUEST_RATE_LIMIT = '50';
 process.env.CODELY_TRUST_PROXY = '1';
@@ -57,7 +59,7 @@ test('passwords are hashed with scrypt and verified', async function () {
 
 test('session identifies the running source and data environment without exposing a path', async function () {
   const value = await browser().session();
-  assert.equal(value.dataEnvironment.id, 'development');
+  assert.equal(value.dataEnvironment.id, 'test');
   assert.equal(value.dataEnvironment.founderData, false);
   assert.equal(Object.prototype.hasOwnProperty.call(value.dataEnvironment, 'directory'), false);
   assert.match(value.build.revision, /^[0-9a-f]{40}$/);
