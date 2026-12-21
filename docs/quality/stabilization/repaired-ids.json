@@ -1,0 +1,821 @@
+{
+ "schema": "codely-stabilization-repairs/1",
+ "note": "Candidate repairs on claude/phase11-stabilization. Automated evidence only; awaiting Codex 03 independent acceptance. knownOpen = checks still failing for a reason outside recipe scope (SYS-03 controls, core/customize.js, Codex 02).",
+ "components": {
+  "3d-coverflow-carousel": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "activity-feed-panel": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "activity-feed-stream": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "agenda-list-view": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "animated-gradient-line": {
+   "workstreams": [
+    "C-blank"
+   ],
+   "knownOpen": [
+    "controls"
+   ]
+  },
+  "annual-billing-toggle": {
+   "workstreams": [
+    "D-names"
+   ]
+  },
+  "api-keys-manager": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "app-download-footer": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "aurora-hero": {
+   "workstreams": [
+    "D-motion"
+   ]
+  },
+  "big-text-ticker": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "blog-list": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "blog-list-row": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "boxed-countdown-to-date": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "capsule-tab-group": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "card-carousel": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "cart-item": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "cart-line-item-with-saved-for-later": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "center-glow-divider": {
+   "workstreams": [
+    "C-blank"
+   ]
+  },
+  "centered-logo-navbar": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "centered-simple-footer": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "changelog-entry": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "chat-bubble": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "chat-bubble-with-timestamp": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "click-popover": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "click-to-open-modal": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "color-swatch": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "coming-soon-placeholder": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "content-placeholder-skeleton": {
+   "workstreams": [
+    "C-blank"
+   ]
+  },
+  "content-skeleton-loader": {
+   "workstreams": [
+    "C-blank"
+   ],
+   "knownOpen": [
+    "controls"
+   ]
+  },
+  "cookie-preference-dialog": {
+   "workstreams": [
+    "D-names"
+   ]
+  },
+  "cookie-preference-panel": {
+   "workstreams": [
+    "D-names"
+   ]
+  },
+  "cta-banner": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "cta-with-stats": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "cursor-pagination": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "danger-zone": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "date-range-picker-row": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "date-range-selector": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "definition-tooltip": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "device-frame-video": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "dot-grid-pattern-background": {
+   "workstreams": [
+    "C-blank"
+   ]
+  },
+  "dual-panel-hero": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "email-subscription-footer": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "empty-inbox-state": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "event-countdown-card": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "faded-edge-divider": {
+   "workstreams": [
+    "C-blank"
+   ]
+  },
+  "fading-quote-carousel": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "first-project-empty-state": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "flip-card-countdown": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "flip-digit-countdown": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "floating-dock-navbar": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "four-column-footer-with-newsletter": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "four-direction-tooltips": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "frosted-glass-plan-card": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "glass-icon-dock": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "glass-login-panel": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "glass-navigation-pill": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "glass-pricing-card": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "glassmorphism-card": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "gradient-divider": {
+   "workstreams": [
+    "C-blank"
+   ]
+  },
+  "gradient-fade-divider": {
+   "workstreams": [
+    "C-blank"
+   ]
+  },
+  "gradient-headline-hero": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "gradient-line-divider": {
+   "workstreams": [
+    "C-blank"
+   ]
+  },
+  "gradient-text-scroll-fill": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "horizontal-timeline": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "infinite-scroll-trigger": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "inline-alert-notification": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "interactive-step-wizard": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "labeled-switch-with-description": {
+   "workstreams": [
+    "D-names"
+   ]
+  },
+  "live-chat-widget-launcher": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "logo-and-newsletter-footer": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "logo-cloud-grid": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "logo-wall-social-proof": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "magic-link-login": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "mega-menu": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "metric-cards-row": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "metric-dashboard-row": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "minimal-centered-footer": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "minimal-centered-hero": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "minimal-footer": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "minimal-text-hero": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "mobile-bottom-sheet": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "month-event-calendar": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "morphing-blob-duo": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "multi-step-form": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "neumorphic-card": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "new-year-countdown": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "new-year-countdown-hero": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "newsletter-footer": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "newsletter-opt-in-bar": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "newsletter-signup-footer": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "newsletter-signup-inline": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "newsletter-signup-strip": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "no-results-found": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "no-search-results-state": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "not-found-404-page": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "notification-preference-row": {
+   "workstreams": [
+    "D-names"
+   ]
+  },
+  "notification-settings-row": {
+   "workstreams": [
+    "D-names"
+   ]
+  },
+  "offline-error-state": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "organizational-chart-row": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "payment-method-selector": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "phone-verification-with-sms-code": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "price-range-filter": {
+   "workstreams": [
+    "harness-css-valid"
+   ]
+  },
+  "pricing-slider-calculator": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "printable-certificate": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "printable-invoice": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "privacy-dashboard-controls": {
+   "workstreams": [
+    "D-names"
+   ]
+  },
+  "process-arrow-steps": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "product-image-gallery": {
+   "workstreams": [
+    "D-names"
+   ]
+  },
+  "product-rating-stars-display": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "progress-bar-indeterminate": {
+   "workstreams": [
+    "C-blank"
+   ],
+   "knownOpen": [
+    "controls"
+   ]
+  },
+  "progress-bar-loader": {
+   "workstreams": [
+    "C-blank"
+   ],
+   "knownOpen": [
+    "controls"
+   ]
+  },
+  "progress-goal-tracker": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "progress-steps-bar": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "quick-product-preview": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "rating-summary-bars": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "rising-placeholder-field": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "sawtooth-section-break": {
+   "workstreams": [
+    "C-blank"
+   ]
+  },
+  "searchable-dropdown": {
+   "workstreams": [
+    "B-preview",
+    "D-names"
+   ]
+  },
+  "server-error-500-page": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "settings-toggle-row": {
+   "workstreams": [
+    "D-names"
+   ]
+  },
+  "share-sheet-modal": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "show-differences-only-toggle": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "sign-in-card": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "sign-up-with-password-strength": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "single-offer-price-card": {
+   "workstreams": [
+    "B-export",
+    "D-contrast"
+   ]
+  },
+  "sitemap-footer-layout": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "skeleton-text-block": {
+   "workstreams": [
+    "C-blank"
+   ],
+   "knownOpen": [
+    "controls"
+   ]
+  },
+  "skeleton-text-lines": {
+   "workstreams": [
+    "C-blank"
+   ],
+   "knownOpen": [
+    "controls"
+   ]
+  },
+  "slide-in-from-sides": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "sliding-underline-nav": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "social-share-row": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "soft-edge-separator": {
+   "workstreams": [
+    "C-blank"
+   ]
+  },
+  "sortable-table-header": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "state-label-toggle": {
+   "workstreams": [
+    "D-names"
+   ]
+  },
+  "stats-counter": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "styled-range-slider": {
+   "workstreams": [
+    "harness-css-valid"
+   ]
+  },
+  "switch-with-label": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "tab-bar": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "tab-navigation-with-badge": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "team-grid-gallery": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "team-invite-card": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "testimonial-card-with-stars": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "text-divider": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "text-skeleton": {
+   "workstreams": [
+    "C-blank"
+   ]
+  },
+  "three-column-equal-grid": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "three-column-feature-cards": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "three-way-theme-switch": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "triple-feature-showcase": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "two-factor-code-input": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "two-step-opt-in-popup": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "underline-tab-nav": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "unread-message-indicator": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "user-profile-card": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  },
+  "variable-weight-wave-text": {
+   "workstreams": [
+    "harness-css-valid"
+   ]
+  },
+  "vertical-tab-group": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "vertical-timeline": {
+   "workstreams": [
+    "B-export"
+   ]
+  },
+  "video-speed-control-bar": {
+   "workstreams": [
+    "B-preview"
+   ]
+  },
+  "wavy-section-divider-animated": {
+   "workstreams": [
+    "D-motion"
+   ]
+  },
+  "welcome-screen": {
+   "workstreams": [
+    "D-contrast"
+   ]
+  }
+ }
+}

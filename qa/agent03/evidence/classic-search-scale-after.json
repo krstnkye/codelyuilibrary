@@ -1,0 +1,350 @@
+{
+  "commit": "e0ccf58a0fd2d40fc3c53ea98f176447f6bcbaaa",
+  "measuredAt": "2026-12-15T11:13:18.337Z",
+  "rows": [
+    {
+      "breakdown": {
+        "q": "button",
+        "queryMs": 92,
+        "returned": 100,
+        "rankedUncapped": 100,
+        "note": "card build time = renderMs - queryMs"
+      }
+    },
+    {
+      "breakdown": {
+        "q": "card",
+        "queryMs": 14,
+        "returned": 100,
+        "rankedUncapped": 100,
+        "note": "card build time = renderMs - queryMs"
+      }
+    },
+    {
+      "breakdown": {
+        "q": "hover",
+        "queryMs": 9,
+        "returned": 100,
+        "rankedUncapped": 100,
+        "note": "card build time = renderMs - queryMs"
+      }
+    },
+    {
+      "breakdown": {
+        "q": "animated",
+        "queryMs": 2,
+        "returned": 100,
+        "rankedUncapped": 100,
+        "note": "card build time = renderMs - queryMs"
+      }
+    },
+    {
+      "breakdown": {
+        "q": "text",
+        "queryMs": 10,
+        "returned": 100,
+        "rankedUncapped": 100,
+        "note": "card build time = renderMs - queryMs"
+      }
+    },
+    {
+      "breakdown": {
+        "q": "gradient",
+        "queryMs": 12,
+        "returned": 100,
+        "rankedUncapped": 100,
+        "note": "card build time = renderMs - queryMs"
+      }
+    },
+    {
+      "breakdown": {
+        "q": "form",
+        "queryMs": 7,
+        "returned": 100,
+        "rankedUncapped": 100,
+        "note": "card build time = renderMs - queryMs"
+      }
+    },
+    {
+      "breakdown": {
+        "q": "e",
+        "queryMs": 1,
+        "returned": 100,
+        "rankedUncapped": 100,
+        "note": "card build time = renderMs - queryMs"
+      }
+    },
+    {
+      "q": "button",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 8,
+      "domNodesAdded": 54,
+      "renderMs": 408,
+      "firstPaintMs": 433,
+      "longTasks": 2,
+      "longestTaskMs": 316,
+      "heapMB": 25,
+      "pageHeightPx": 3201,
+      "activeAfterScroll": 20,
+      "heapAfterScrollMB": 25,
+      "viewport": 1440
+    },
+    {
+      "q": "card",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 8,
+      "domNodesAdded": 54,
+      "renderMs": 484,
+      "firstPaintMs": 511,
+      "longTasks": 2,
+      "longestTaskMs": 397,
+      "heapMB": 22,
+      "pageHeightPx": 3098,
+      "activeAfterScroll": 20,
+      "heapAfterScrollMB": 22,
+      "viewport": 1440
+    },
+    {
+      "q": "hover",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 8,
+      "domNodesAdded": 54,
+      "renderMs": 284,
+      "firstPaintMs": 305,
+      "longTasks": 1,
+      "longestTaskMs": 238,
+      "heapMB": 25,
+      "pageHeightPx": 3181,
+      "activeAfterScroll": 20,
+      "heapAfterScrollMB": 25,
+      "viewport": 1440
+    },
+    {
+      "q": "animated",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 8,
+      "domNodesAdded": 54,
+      "renderMs": 434,
+      "firstPaintMs": 458,
+      "longTasks": 1,
+      "longestTaskMs": 364,
+      "heapMB": 22,
+      "pageHeightPx": 3172,
+      "activeAfterScroll": 20,
+      "heapAfterScrollMB": 22,
+      "viewport": 1440
+    },
+    {
+      "q": "text",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 8,
+      "domNodesAdded": 54,
+      "renderMs": 300,
+      "firstPaintMs": 319,
+      "longTasks": 1,
+      "longestTaskMs": 248,
+      "heapMB": 25,
+      "pageHeightPx": 3192,
+      "activeAfterScroll": 20,
+      "heapAfterScrollMB": 25,
+      "viewport": 1440
+    },
+    {
+      "q": "gradient",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 8,
+      "domNodesAdded": 54,
+      "renderMs": 299,
+      "firstPaintMs": 319,
+      "longTasks": 1,
+      "longestTaskMs": 243,
+      "heapMB": 23,
+      "pageHeightPx": 3192,
+      "activeAfterScroll": 20,
+      "heapAfterScrollMB": 24,
+      "viewport": 1440
+    },
+    {
+      "q": "form",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 8,
+      "domNodesAdded": 54,
+      "renderMs": 300,
+      "firstPaintMs": 321,
+      "longTasks": 1,
+      "longestTaskMs": 245,
+      "heapMB": 24,
+      "pageHeightPx": 3192,
+      "activeAfterScroll": 20,
+      "heapAfterScrollMB": 24,
+      "viewport": 1440
+    },
+    {
+      "q": "e",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 8,
+      "domNodesAdded": 54,
+      "renderMs": 370,
+      "firstPaintMs": 393,
+      "longTasks": 2,
+      "longestTaskMs": 295,
+      "heapMB": 25,
+      "pageHeightPx": 3242,
+      "activeAfterScroll": 20,
+      "heapAfterScrollMB": 25,
+      "viewport": 1440
+    },
+    {
+      "q": "button",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 2,
+      "domNodesAdded": 50,
+      "renderMs": 439,
+      "firstPaintMs": 452,
+      "longTasks": 2,
+      "longestTaskMs": 347,
+      "heapMB": 29,
+      "pageHeightPx": 10872,
+      "activeAfterScroll": 19,
+      "heapAfterScrollMB": 29,
+      "viewport": 390
+    },
+    {
+      "q": "card",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 2,
+      "domNodesAdded": 50,
+      "renderMs": 403,
+      "firstPaintMs": 414,
+      "longTasks": 1,
+      "longestTaskMs": 340,
+      "heapMB": 41,
+      "pageHeightPx": 10640,
+      "activeAfterScroll": 19,
+      "heapAfterScrollMB": 18,
+      "viewport": 390
+    },
+    {
+      "q": "hover",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 2,
+      "domNodesAdded": 50,
+      "renderMs": 445,
+      "firstPaintMs": 455,
+      "longTasks": 1,
+      "longestTaskMs": 385,
+      "heapMB": 30,
+      "pageHeightPx": 10555,
+      "activeAfterScroll": 19,
+      "heapAfterScrollMB": 30,
+      "viewport": 390
+    },
+    {
+      "q": "animated",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 2,
+      "domNodesAdded": 50,
+      "renderMs": 335,
+      "firstPaintMs": 346,
+      "longTasks": 1,
+      "longestTaskMs": 273,
+      "heapMB": 24,
+      "pageHeightPx": 10526,
+      "activeAfterScroll": 19,
+      "heapAfterScrollMB": 24,
+      "viewport": 390
+    },
+    {
+      "q": "text",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 2,
+      "domNodesAdded": 50,
+      "renderMs": 336,
+      "firstPaintMs": 347,
+      "longTasks": 1,
+      "longestTaskMs": 281,
+      "heapMB": 25,
+      "pageHeightPx": 10499,
+      "activeAfterScroll": 20,
+      "heapAfterScrollMB": 25,
+      "viewport": 390
+    },
+    {
+      "q": "gradient",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 2,
+      "domNodesAdded": 50,
+      "renderMs": 443,
+      "firstPaintMs": 453,
+      "longTasks": 1,
+      "longestTaskMs": 395,
+      "heapMB": 25,
+      "pageHeightPx": 10577,
+      "activeAfterScroll": 21,
+      "heapAfterScrollMB": 25,
+      "viewport": 390
+    },
+    {
+      "q": "form",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 2,
+      "domNodesAdded": 50,
+      "renderMs": 471,
+      "firstPaintMs": 482,
+      "longTasks": 1,
+      "longestTaskMs": 409,
+      "heapMB": 25,
+      "pageHeightPx": 10774,
+      "activeAfterScroll": 19,
+      "heapAfterScrollMB": 25,
+      "viewport": 390
+    },
+    {
+      "q": "e",
+      "results": 0,
+      "cards": 24,
+      "iframes": 24,
+      "activePreviews": 2,
+      "domNodesAdded": 50,
+      "renderMs": 252,
+      "firstPaintMs": 262,
+      "longTasks": 1,
+      "longestTaskMs": 208,
+      "heapMB": 37,
+      "pageHeightPx": 10716,
+      "activeAfterScroll": 19,
+      "heapAfterScrollMB": 24,
+      "viewport": 390
+    }
+  ]
+}

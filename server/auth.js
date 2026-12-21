@@ -179,6 +179,7 @@ function createAuth(options) {
   const now = options.now || Date.now;
   const betaMode = options.beta === true;
   const store = options.store || createStore(path.join(options.dataDir, 'accounts.json'));
+  const dataEnvironment = options.dataEnvironment || { id: 'development', label: 'Local development', founderData: false, synthetic: false, shared: false };
   const trustProxy = env.CODELY_TRUST_PROXY === '1';
   const cookieMode = (env.CODELY_COOKIE_SECURE || 'auto').toLowerCase();
   const allowSignup = env.CODELY_ALLOW_SIGNUP !== '0';
@@ -383,7 +384,7 @@ function createAuth(options) {
   }
   function sessionInfo(req, res) {
     const cur = readSession(req), csrf = ensureCsrf(req, res);
-    json(res, 200, { user: cur ? publicUser(cur.user) : null, csrfToken: csrf, signup: allowSignup });
+    json(res, 200, { user: cur ? publicUser(cur.user) : null, csrfToken: csrf, signup: allowSignup, dataEnvironment: dataEnvironment });
   }
   function requireAdmin(req, res) {
     const cur = readSession(req);

@@ -216,7 +216,8 @@ css:`.clc-coupon{box-sizing:border-box;width:min(400px,100%);color:#C9CDD1;font:
 .clc-coupon .msg{min-height:20px;margin:8px 0 0}
 .clc-coupon .msg.ok{color:#B9F36B}.clc-coupon .msg.err{color:#FF7777}
 .clc-coupon .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:999px;background:rgba(185,243,107,.14);color:#B9F36B;font:700 13px "JetBrains Mono",monospace}
-.clc-coupon .chip button{min-width:0;width:22px;height:22px;padding:0;border-radius:50%;background:rgba(185,243,107,.25);color:#B9F36B}`,
+.clc-coupon .chip button{min-width:0;width:22px;height:22px;padding:0;border-radius:50%;background:rgba(185,243,107,.25);color:#B9F36B}
+@media (max-width:319px){.clc-coupon input{min-width:0}.clc-coupon button{min-width:0;padding:0 14px}}`,
 js:`(function(){
 var f=document.querySelector('[data-coupon]');if(!f)return;
 var inp=f.querySelector('input'),btn=f.querySelector('button'),msg=f.querySelector('.msg'),row=f.querySelector('.row');
@@ -465,7 +466,8 @@ css:`.clc-cm{box-sizing:border-box;width:min(560px,100%);color:#C9CDD1;font:14px
 .clc-cm form input:focus{outline:none;border-color:#B9F36B}
 .clc-cm form button{padding:0 16px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font:700 13px Inter,sans-serif;cursor:pointer}
 .clc-cm button:focus-visible{outline:2px solid #B9F36B;outline-offset:2px}
-.clc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}`,
+.clc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:319px){.clc-cm .c{gap:8px}.clc-cm .a{flex-wrap:wrap}.clc-cm .kids{padding-left:8px}.clc-cm form input{min-width:0}}`,
 js:`(function(){
 var s=document.querySelector('[data-cm]');if(!s)return;
 function make(name,text,color){var a=document.createElement('article');a.className='c';a.innerHTML='<span class=\\'av\\'></span><div class=\\'b\\'><p class=\\'h\\'><b></b><time>now</time></p><p class=\\'t\\'></p><div class=\\'a\\'><button type=\\'button\\' class=\\'like\\' aria-pressed=\\'false\\'>\\u2661 <span>0</span></button><button type=\\'button\\' class=\\'rep\\'>Reply</button></div></div>';a.querySelector('.av').style.background=color;a.querySelector('.av').textContent=name.slice(0,2).toUpperCase();a.querySelector('b').textContent=name;a.querySelector('.t').textContent=text;return a;}
@@ -504,7 +506,8 @@ css:`.clc-post{box-sizing:border-box;width:min(480px,100%);padding:18px;border-r
 .clc-post .lk.pop span{animation:clc-pop .4s cubic-bezier(.34,1.56,.64,1)}
 .clc-post button:focus-visible{outline:2px solid #B9F36B;outline-offset:2px}
 @keyframes clc-pop{50%{transform:scale(1.5)}}
-@media (prefers-reduced-motion:reduce){.clc-post .lk.pop span{animation:none}}`,
+@media (prefers-reduced-motion:reduce){.clc-post .lk.pop span{animation:none}}
+@media (max-width:319px){:where(body) .clc-post{padding:12px}.clc-post header{gap:8px}.clc-post header div{min-width:0;overflow-wrap:anywhere}.clc-post footer{flex-wrap:wrap}.clc-post footer button{padding:8px 6px}}`,
 js:`(function(){
 var p=document.querySelector('[data-post]');if(!p)return;
 var lk=p.querySelector('.lk'),bm=p.querySelector('.bm'),sh=p.querySelector('.sh');

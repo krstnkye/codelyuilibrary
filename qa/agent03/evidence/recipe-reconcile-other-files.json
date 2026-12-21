@@ -1,0 +1,3185 @@
+{
+  "base": "e55e877",
+  "ours": "607da7f",
+  "theirs": "origin/codex/recovery-claude02-2186-1f5f364",
+  "generatedAt": "2026-12-15T11:14:05.450Z",
+  "files": [
+    {
+      "file": "recipes-3.js",
+      "counts": {
+        "base": 50,
+        "ours": 50,
+        "theirs": 50
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "stock-spots-remaining-bar",
+          "name": "Stock / Spots Remaining Bar",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "2e80bb2334ae7290",
+            "ours": "2e80bb2334ae7290",
+            "theirs": "d27e80ff3f89ce44"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "circular-percentage",
+          "name": "Circular Percentage",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "d4cefc47e437bb76",
+            "ours": "d4cefc47e437bb76",
+            "theirs": "c7b9535557d57886"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css",
+              "js"
+            ]
+          }
+        },
+        {
+          "id": "skill-bars-on-scroll",
+          "name": "Skill Bars on Scroll",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "bef49c070531425e",
+            "ours": "bef49c070531425e",
+            "theirs": "3b6238bab213b10b"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "multi-step-form",
+          "name": "Multi-Step Form",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "41a399ad479f3c22",
+            "ours": "41a399ad479f3c22",
+            "theirs": "aaf39cd9eae3b479"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "h",
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "testimonial-slider",
+          "name": "Testimonial Slider",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "262a254df87bd624",
+            "ours": "262a254df87bd624",
+            "theirs": "6440e8e2fe14ffb7"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css",
+              "js"
+            ]
+          }
+        },
+        {
+          "id": "rating-summary-bars",
+          "name": "Rating Summary Bars",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "fb2aaf4a906921d8",
+            "ours": "fb2aaf4a906921d8",
+            "theirs": "9405d18177ca902a"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "as-featured-in-strip",
+          "name": "\"As Featured In\" Strip",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "ab2eca7fad631552",
+            "ours": "ab2eca7fad631552",
+            "theirs": "4ef4f6283ea22c7a"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "video-thumbnail-overlay",
+          "name": "Video Thumbnail Overlay",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "f04cb8dd17e31fe4",
+            "ours": "f04cb8dd17e31fe4",
+            "theirs": "9076101c8cd88c5d"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "device-frame-video",
+          "name": "Device Frame Video",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "47bd57347e5d658f",
+            "ours": "47bd57347e5d658f",
+            "theirs": "b50620c267c79872"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "video-chapter-list",
+          "name": "Video Chapter List",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "1d8386fb06b1937d",
+            "ours": "1d8386fb06b1937d",
+            "theirs": "b99ab91ee0645e06"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "centered-simple-footer",
+          "name": "Centered Simple Footer",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "3e0419cb03ca36c2",
+            "ours": "3e0419cb03ca36c2",
+            "theirs": "aa231b2d2dbb52d9"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "newsletter-footer",
+          "name": "Newsletter Footer",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "34638bf39d2d5f4b",
+            "ours": "34638bf39d2d5f4b",
+            "theirs": "4f525218ca80b378"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "h"
+            ]
+          }
+        },
+        {
+          "id": "social-icon-row",
+          "name": "Social Icon Row",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "2578abd746f99d7e",
+            "ours": "2578abd746f99d7e",
+            "theirs": "eb5bd6c60a8916e6"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "footer-with-back-to-top",
+          "name": "Footer with Back-to-Top",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "5a64c0bbb55d40b5",
+            "ours": "5a64c0bbb55d40b5",
+            "theirs": "af36728eb8f6fbaf"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "top-loading-bar",
+          "name": "Top Loading Bar",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "3909fd775532c1d3",
+            "ours": "3909fd775532c1d3",
+            "theirs": "cfe1066413b5dad4"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-7.js",
+      "counts": {
+        "base": 39,
+        "ours": 39,
+        "theirs": 39
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "removable-filter-chips",
+          "name": "Removable Filter Chips",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "d4647e7ac696ff0d",
+            "ours": "d4647e7ac696ff0d",
+            "theirs": "fe1a73e84ea8c970"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "selectable-choice-chips",
+          "name": "Selectable Choice Chips",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "217b83ba46e9b6d4",
+            "ours": "217b83ba46e9b6d4",
+            "theirs": "03bbcaf9f716a94e"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "notification-count-badge",
+          "name": "Notification Count Badge",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "90a30630e4ed9fc1",
+            "ours": "90a30630e4ed9fc1",
+            "theirs": "0cca7d95f1cde470"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "avatar-stack-with-counter",
+          "name": "Avatar Stack with Counter",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "72dd9ff50b1494d5",
+            "ours": "72dd9ff50b1494d5",
+            "theirs": "75cf5fa5bd700afa"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "profile-card",
+          "name": "Profile Card",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "2dd1c62f293403a9",
+            "ours": "2dd1c62f293403a9",
+            "theirs": "a7732b01520d5643"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "user-menu-dropdown",
+          "name": "User Menu Dropdown",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "b39ee17184c1dc7a",
+            "ours": "b39ee17184c1dc7a",
+            "theirs": "7dfb3e2a115067aa"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "smooth-follower-cursor",
+          "name": "Smooth Follower Cursor",
+          "status": "both-identical",
+          "take": "ours",
+          "fingerprint": {
+            "base": "2decdd66a7abd50a",
+            "ours": "ff5c09cd9ffbb40e",
+            "theirs": "ff5c09cd9ffbb40e"
+          },
+          "fields": {
+            "ours": [
+              "css",
+              "js"
+            ],
+            "theirs": [
+              "css",
+              "js"
+            ]
+          }
+        },
+        {
+          "id": "magnetic-buttons",
+          "name": "Magnetic Buttons",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "0e6447a58ff1d7d6",
+            "ours": "0e6447a58ff1d7d6",
+            "theirs": "cea629050db09357"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "cursor-label-bubble",
+          "name": "Cursor Label Bubble",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "f8ed42ab209248a4",
+            "ours": "f8ed42ab209248a4",
+            "theirs": "4ed6dbb0a16fc12c"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "tilt-on-mouse-card",
+          "name": "Tilt on Mouse Card",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "5f433417006682ac",
+            "ours": "5f433417006682ac",
+            "theirs": "09b2076fe22a005b"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "dark-light-mode-toggle",
+          "name": "Dark Light Mode Toggle",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "0d6528691177fa4f",
+            "ours": "0d6528691177fa4f",
+            "theirs": "bc42791450d89d66"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "ios-style-switch",
+          "name": "iOS Style Switch",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "47f38b2bf5e8fadb",
+            "ours": "47f38b2bf5e8fadb",
+            "theirs": "1ca5ee0a6dc9b4c2"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "labeled-on-off-switch",
+          "name": "Labeled On Off Switch",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "914a64c648dc064a",
+            "ours": "914a64c648dc064a",
+            "theirs": "1c1b502056d2032e"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "settings-toggle-list",
+          "name": "Settings Toggle List",
+          "status": "both-identical",
+          "take": "ours",
+          "fingerprint": {
+            "base": "0b14d67ee84a995f",
+            "ours": "28e16165bc6f1f45",
+            "theirs": "28e16165bc6f1f45"
+          },
+          "fields": {
+            "ours": [
+              "css"
+            ],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "animated-checkbox",
+          "name": "Animated Checkbox",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "50d45270e51dc349",
+            "ours": "50d45270e51dc349",
+            "theirs": "fce71ddca9a4964d"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "radio-button-cards",
+          "name": "Radio Button Cards",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "9a24ffb602760367",
+            "ours": "9a24ffb602760367",
+            "theirs": "f07cddcda70b999a"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "animated-number-counter",
+          "name": "Animated Number Counter",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "405ced12ad544858",
+            "ours": "405ced12ad544858",
+            "theirs": "b880480dcde35a32"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css",
+              "js"
+            ]
+          }
+        },
+        {
+          "id": "circular-stat-rings",
+          "name": "Circular Stat Rings",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "fa90a4eb7f68c896",
+            "ours": "fa90a4eb7f68c896",
+            "theirs": "6e8dc09bbeeaf831"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "odometer-rolling-digits",
+          "name": "Odometer Rolling Digits",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "c60797110e7423bd",
+            "ours": "c60797110e7423bd",
+            "theirs": "5d79522fd2390bc3"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "progress-goal-tracker",
+          "name": "Progress Goal Tracker",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "a48ae8b90a9fe5e6",
+            "ours": "a48ae8b90a9fe5e6",
+            "theirs": "a5814648985c4923"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "vertical-timeline",
+          "name": "Vertical Timeline",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "e279951cd10f5634",
+            "ours": "e279951cd10f5634",
+            "theirs": "90f96be20feaff68"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "alternating-center-timeline",
+          "name": "Alternating Center Timeline",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "9fce1bd4a6412e9d",
+            "ours": "9fce1bd4a6412e9d",
+            "theirs": "c2a018420e5eb02f"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "interactive-step-wizard",
+          "name": "Interactive Step Wizard",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "5c7cc4a8cc996a18",
+            "ours": "5c7cc4a8cc996a18",
+            "theirs": "ae7e00413c5bdc5a"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "h",
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "process-arrow-steps",
+          "name": "Process Arrow Steps",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "e2adf7d712111b80",
+            "ours": "e2adf7d712111b80",
+            "theirs": "0a1d251190366cf2"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-9.js",
+      "counts": {
+        "base": 20,
+        "ours": 20,
+        "theirs": 20
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "sign-in-card",
+          "name": "Sign-In Card",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "72712d5c7a6e1dff",
+            "ours": "72712d5c7a6e1dff",
+            "theirs": "e430ec77eb127e46"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "sign-up-with-password-strength",
+          "name": "Sign-Up with Password Strength",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "cd7e71315bfc080f",
+            "ours": "cd7e71315bfc080f",
+            "theirs": "d0d31ed958101ad0"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "magic-link-login",
+          "name": "Magic Link Login",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "b561a40234a85d35",
+            "ours": "b561a40234a85d35",
+            "theirs": "3f6b9641b9817daa"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "two-factor-code-input",
+          "name": "Two-Factor Code Input",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "7d6a922053d1f2e4",
+            "ours": "7d6a922053d1f2e4",
+            "theirs": "040c501589d19607"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "revenue-sparkline-card",
+          "name": "Revenue Sparkline Card",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "18644b598ae1258b",
+            "ours": "18644b598ae1258b",
+            "theirs": "f494f691aac5966d"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "activity-feed-panel",
+          "name": "Activity Feed Panel",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "2b30c3861755cc2e",
+            "ours": "2b30c3861755cc2e",
+            "theirs": "63a5cbb7c7f77dc1"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "empty-inbox-state",
+          "name": "Empty Inbox State",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "ba9961b51d6e656f",
+            "ours": "ba9961b51d6e656f",
+            "theirs": "cad6935b762be043"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "no-search-results-state",
+          "name": "No Search Results State",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "d8f1107acb277843",
+            "ours": "d8f1107acb277843",
+            "theirs": "5a4381c0cd22bf82"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "first-project-empty-state",
+          "name": "First Project Empty State",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "0dce69d74c30ae26",
+            "ours": "0dce69d74c30ae26",
+            "theirs": "c59b49f8cdeec9e0"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "offline-error-state",
+          "name": "Offline Error State",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "f8fc8112460ea2e2",
+            "ours": "f8fc8112460ea2e2",
+            "theirs": "15ab59a2ab04c075"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-10.js",
+      "counts": {
+        "base": 35,
+        "ours": 35,
+        "theirs": 35
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "scrollspy-table-of-contents",
+          "name": "Scrollspy Table of Contents",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "37afdcb12371e1ac",
+            "ours": "37afdcb12371e1ac",
+            "theirs": "93a499be240b3956"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-11.js",
+      "counts": {
+        "base": 38,
+        "ours": 38,
+        "theirs": 38
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "floating-dock-navbar",
+          "name": "Floating Dock Navbar",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "2a2de6d3e3aa2b8c",
+            "ours": "2a2de6d3e3aa2b8c",
+            "theirs": "e57486df679c7422"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "vertical-icon-rail",
+          "name": "Vertical Icon Rail",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "fe539214506aaad3",
+            "ours": "fe539214506aaad3",
+            "theirs": "082c6668f69afba4"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "smart-ellipsis-pagination",
+          "name": "Smart Ellipsis Pagination",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "2f1eded29e793832",
+            "ours": "2f1eded29e793832",
+            "theirs": "314725770319e511"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "expandable-row-table",
+          "name": "Expandable Row Table",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "a41e9880520eef32",
+            "ours": "a41e9880520eef32",
+            "theirs": "140a0279f7cedd3b"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "file-upload-progress-list",
+          "name": "File Upload Progress List",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "01598c7c499769bf",
+            "ours": "01598c7c499769bf",
+            "theirs": "8c06f0a1be0bac90"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-12.js",
+      "counts": {
+        "base": 30,
+        "ours": 30,
+        "theirs": 30
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "product-image-gallery",
+          "name": "Product Image Gallery",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "63de52666eff7baa",
+            "ours": "63de52666eff7baa",
+            "theirs": "5e5a0f05156a1f6a"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "h"
+            ]
+          }
+        },
+        {
+          "id": "size-and-colour-picker",
+          "name": "Size and Colour Picker",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "20368c0e0adb956d",
+            "ours": "20368c0e0adb956d",
+            "theirs": "bedbf866a471ced1"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "shipping-method-selector",
+          "name": "Shipping Method Selector",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "dc8eaf772fb1a106",
+            "ours": "dc8eaf772fb1a106",
+            "theirs": "fb86b5815faa92a3"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "emoji-reaction-bar",
+          "name": "Emoji Reaction Bar",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "3386bd17b6f7a195",
+            "ours": "3386bd17b6f7a195",
+            "theirs": "06620ea8cf545f75"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-13.js",
+      "counts": {
+        "base": 21,
+        "ours": 21,
+        "theirs": 21
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "three-way-theme-switch",
+          "name": "Three-Way Theme Switch",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "cc646b6c4c2aeb4c",
+            "ours": "cc646b6c4c2aeb4c",
+            "theirs": "e4d6619ece2a95a2"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-14.js",
+      "counts": {
+        "base": 39,
+        "ours": 39,
+        "theirs": 39
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "image-upload-with-previews",
+          "name": "Image Upload with Previews",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "4b8ef86d2b941fd5",
+            "ours": "4b8ef86d2b941fd5",
+            "theirs": "0c2d53e64618eed8"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "avatar-upload-with-zoom",
+          "name": "Avatar Upload with Zoom",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "ad3b8290ede7fb4b",
+            "ours": "ad3b8290ede7fb4b",
+            "theirs": "3512a08a2c302e35"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "custom-video-player-controls",
+          "name": "Custom Video Player Controls",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "c0ca770a77826e65",
+            "ours": "c0ca770a77826e65",
+            "theirs": "85ee228e368c5a35"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "podcast-player-card",
+          "name": "Podcast Player Card",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "96bbab879617b35c",
+            "ours": "96bbab879617b35c",
+            "theirs": "731ffd5c58d28174"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "waveform-audio-player",
+          "name": "Waveform Audio Player",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "3ce31d3e41edf694",
+            "ours": "3ce31d3e41edf694",
+            "theirs": "453486f9ec0d3bc8"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "file-manager-grid-and-list",
+          "name": "File Manager Grid and List",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "26295426c342134e",
+            "ours": "26295426c342134e",
+            "theirs": "f408117a7c26ea9f"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "sortable-drag-and-drop-list",
+          "name": "Sortable Drag-and-Drop List",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "f04d1a1dd63f5237",
+            "ours": "f04d1a1dd63f5237",
+            "theirs": "4711358e2469a0c0"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "kanban-drag-and-drop-board",
+          "name": "Kanban Drag-and-Drop Board",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "93e1b026a6bf3f4e",
+            "ours": "93e1b026a6bf3f4e",
+            "theirs": "c3956abc4b49bdc4"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "file-type-icon-set",
+          "name": "File Type Icon Set",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "9533d3328739fd80",
+            "ours": "9533d3328739fd80",
+            "theirs": "8c83bbe3539f28c6"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "emoji-picker-popover",
+          "name": "Emoji Picker Popover",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "81296a3c20667eff",
+            "ours": "81296a3c20667eff",
+            "theirs": "83a7064c9ef87510"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "voice-message-bubble",
+          "name": "Voice Message Bubble",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "da8ac32cb8b0afa7",
+            "ours": "da8ac32cb8b0afa7",
+            "theirs": "1fb8719267de2973"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "message-hover-reactions",
+          "name": "Message Hover Reactions",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "396dc0df973149c3",
+            "ours": "396dc0df973149c3",
+            "theirs": "431aa736eac47378"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "inline-date-picker",
+          "name": "Inline Date Picker",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "0623919417640ea9",
+            "ours": "0623919417640ea9",
+            "theirs": "fea59003759dc7d9"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "date-range-picker",
+          "name": "Date Range Picker",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "2d69b250619636a3",
+            "ours": "2d69b250619636a3",
+            "theirs": "4846e85b4b43dd48"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "month-event-calendar",
+          "name": "Month Event Calendar",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "7ec879e5d06d77d5",
+            "ours": "7ec879e5d06d77d5",
+            "theirs": "572e6c3af92a6f29"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "weekly-schedule-view",
+          "name": "Weekly Schedule View",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "2a041562d324e34a",
+            "ours": "2a041562d324e34a",
+            "theirs": "a67febaf10daa5e7"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "appointment-time-slot-picker",
+          "name": "Appointment Time Slot Picker",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "df528cd537be4934",
+            "ours": "df528cd537be4934",
+            "theirs": "babd00fcef3dd77f"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "world-clock-time-zones",
+          "name": "World Clock Time Zones",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "00499e7c952402f6",
+            "ours": "00499e7c952402f6",
+            "theirs": "cfde7631fe61ead2"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "store-locator-with-map-pins",
+          "name": "Store Locator with Map Pins",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "0797135ef335c6c8",
+            "ours": "0797135ef335c6c8",
+            "theirs": "ed199709c672f0ae"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "delivery-route-tracker",
+          "name": "Delivery Route Tracker",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "b690967826730d64",
+            "ours": "b690967826730d64",
+            "theirs": "d78030cceb5f2433"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "delivery-radius-selector",
+          "name": "Delivery Radius Selector",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "d646b225d87a8cfd",
+            "ours": "d646b225d87a8cfd",
+            "theirs": "93284ac7935eae2c"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-15.js",
+      "counts": {
+        "base": 41,
+        "ours": 41,
+        "theirs": 41
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "colour-swatch-product-preview",
+          "name": "Colour Swatch Product Preview",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "af1fe72b0d7931ef",
+            "ours": "af1fe72b0d7931ef",
+            "theirs": "ac6042c85698c06c"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "frequently-bought-together",
+          "name": "Frequently Bought Together",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "6a3c6534f756f8bf",
+            "ours": "6a3c6534f756f8bf",
+            "theirs": "4d3b55b9df492c32"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "variant-selector-with-stock-levels",
+          "name": "Variant Selector with Stock Levels",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "d9172e27d8532942",
+            "ours": "d9172e27d8532942",
+            "theirs": "21cb25518a3b39d9"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "flash-sale-product-strip",
+          "name": "Flash Sale Product Strip",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "5598a2629fae43cd",
+            "ours": "5598a2629fae43cd",
+            "theirs": "136626e8b5f948e8"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "payment-method-selector",
+          "name": "Payment Method Selector",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "e763a55795d7c051",
+            "ours": "e763a55795d7c051",
+            "theirs": "f7ef03391c605c85"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "task-checklist-widget",
+          "name": "Task Checklist Widget",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "72ed8b8b46a290c5",
+            "ours": "72ed8b8b46a290c5",
+            "theirs": "5062faa075384242"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "dashboard-welcome-banner",
+          "name": "Dashboard Welcome Banner",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "f2d65a65ec6ec757",
+            "ours": "f2d65a65ec6ec757",
+            "theirs": "639ed79c991338e9"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "social-login-buttons",
+          "name": "Social Login Buttons",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "39b1020543b79f13",
+            "ours": "39b1020543b79f13",
+            "theirs": "d09baf1ce9bfc2cb"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "forgot-password-request",
+          "name": "Forgot Password Request",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "fd590887c01a80be",
+            "ours": "fd590887c01a80be",
+            "theirs": "3e2618f7d4799ea8"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "phone-verification-with-sms-code",
+          "name": "Phone Verification with SMS Code",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "6d56f4e43e805609",
+            "ours": "6d56f4e43e805609",
+            "theirs": "78877729fe4352be"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-16.js",
+      "counts": {
+        "base": 43,
+        "ours": 43,
+        "theirs": 43
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "onboarding-checklist-widget",
+          "name": "Onboarding Checklist Widget",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "9dc100e4b220ed37",
+            "ours": "9dc100e4b220ed37",
+            "theirs": "50f4161f437b9afd"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "interest-picker-chips",
+          "name": "Interest Picker Chips",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "7df38eea559640cf",
+            "ours": "7df38eea559640cf",
+            "theirs": "d6036a4e90775ebb"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "workspace-setup-wizard",
+          "name": "Workspace Setup Wizard",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "f34457374ebf27bb",
+            "ours": "f34457374ebf27bb",
+            "theirs": "16b36d1a3cd6221b"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "404-with-search-and-popular-links",
+          "name": "404 with Search and Popular Links",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "085476a8697fb18e",
+            "ours": "085476a8697fb18e",
+            "theirs": "f0eb8ab1af4a3ac2"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "coming-soon-launch-page",
+          "name": "Coming Soon Launch Page",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "2ed82d02d013e861",
+            "ours": "2ed82d02d013e861",
+            "theirs": "69926747cd77f124"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "cookie-preferences-center",
+          "name": "Cookie Preferences Center",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "a35774c3f2c8b766",
+            "ours": "a35774c3f2c8b766",
+            "theirs": "78ff74e2d958e704"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "h",
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "floating-cookie-settings-button",
+          "name": "Floating Cookie Settings Button",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "e8d6ad22a3410e00",
+            "ours": "e8d6ad22a3410e00",
+            "theirs": "ce7e48bc5bb864b9"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "granular-marketing-consent-checkboxes",
+          "name": "Granular Marketing Consent Checkboxes",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "73729cd5766fbc06",
+            "ours": "73729cd5766fbc06",
+            "theirs": "805b4acdd36efb63"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "printable-certificate",
+          "name": "Printable Certificate",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "76dfbd38117debfa",
+            "ours": "76dfbd38117debfa",
+            "theirs": "e280a920a6469a82"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "long-form-article-layout",
+          "name": "Long-Form Article Layout",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "966efc7ab72d173e",
+            "ours": "966efc7ab72d173e",
+            "theirs": "bbb07cf1a1763f69"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "sticky-share-sidebar",
+          "name": "Sticky Share Sidebar",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "6047115fb57cd2ed",
+            "ours": "6047115fb57cd2ed",
+            "theirs": "9523f07a5ccd1034"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "related-posts-row",
+          "name": "Related Posts Row",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "46165b7014649112",
+            "ours": "46165b7014649112",
+            "theirs": "1653045bfdc5fc01"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-17.js",
+      "counts": {
+        "base": 38,
+        "ours": 38,
+        "theirs": 38
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "social-post-style-testimonials",
+          "name": "Social Post Style Testimonials",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "941b5ce5f08b4ec5",
+            "ours": "941b5ce5f08b4ec5",
+            "theirs": "a1f2bf198337fcbd"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "company-milestones-counter-strip",
+          "name": "Company Milestones Counter Strip",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "2af32085ae91ae6d",
+            "ours": "2af32085ae91ae6d",
+            "theirs": "b9648a97646f7181"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "team-member-bio-dialog",
+          "name": "Team Member Bio Dialog",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "5ed4a6afd9ae3e11",
+            "ours": "5ed4a6afd9ae3e11",
+            "theirs": "73e62d5cec70f393"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "h"
+            ]
+          }
+        },
+        {
+          "id": "careers-job-listings",
+          "name": "Careers Job Listings",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "a0ea52f0ac6d000f",
+            "ours": "a0ea52f0ac6d000f",
+            "theirs": "a0449b068af5a49b"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "faq-category-tabs",
+          "name": "FAQ Category Tabs",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "a9e227ef5faa924d",
+            "ours": "a9e227ef5faa924d",
+            "theirs": "653757d03eb1cb06"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "faq-with-sidebar-navigation",
+          "name": "FAQ with Sidebar Navigation",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "faff8bb29f67ffb3",
+            "ours": "faff8bb29f67ffb3",
+            "theirs": "26b26ab1a3c05e02"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "faq-card-grid-with-answer-dialog",
+          "name": "FAQ Card Grid with Answer Dialog",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "aa35076af019d224",
+            "ours": "aa35076af019d224",
+            "theirs": "85f2eb3726e98aeb"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "h"
+            ]
+          }
+        },
+        {
+          "id": "show-differences-only-toggle",
+          "name": "Show Differences Only Toggle",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "4ae98ad8da58de02",
+            "ours": "4ae98ad8da58de02",
+            "theirs": "6853e8748d634409"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "product-spec-compare-cards",
+          "name": "Product Spec Compare Cards",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "9ec7233aeb892193",
+            "ours": "9ec7233aeb892193",
+            "theirs": "5a10db9fed5a37e4"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "integrations-orbit",
+          "name": "Integrations Orbit",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "9a9bee3f26570855",
+            "ours": "9a9bee3f26570855",
+            "theirs": "d7f159dc342864ef"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-18.js",
+      "counts": {
+        "base": 46,
+        "ours": 46,
+        "theirs": 46
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "hold-to-confirm-button",
+          "name": "Hold to Confirm Button",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "f434053a83c67fd1",
+            "ours": "f434053a83c67fd1",
+            "theirs": "73e52c6cd77fbfc7"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "copy-to-clipboard-button",
+          "name": "Copy to Clipboard Button",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "cefb40a6670e3a6e",
+            "ours": "cefb40a6670e3a6e",
+            "theirs": "c780191e05ce2cdd"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "stacked-shadow-button",
+          "name": "Stacked Shadow Button",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "3a7a4281e106f8cc",
+            "ours": "3a7a4281e106f8cc",
+            "theirs": "7115cb425d9e9687"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "gradient-pill-button-group",
+          "name": "Gradient Pill Button Group",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "299dccb1cab7c5d9",
+            "ours": "299dccb1cab7c5d9",
+            "theirs": "5a6428263b85a022"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "download-progress-button",
+          "name": "Download Progress Button",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "de43405eb3066840",
+            "ours": "de43405eb3066840",
+            "theirs": "625256a139dcd939"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "confetti-burst-button",
+          "name": "Confetti Burst Button",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "8b6fbda4fe41ffeb",
+            "ours": "8b6fbda4fe41ffeb",
+            "theirs": "33f72874f7d2052f"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "gradient-text-scroll-fill",
+          "name": "Gradient Text Scroll Fill",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "76016c990b7287fc",
+            "ours": "76016c990b7287fc",
+            "theirs": "aa1a21cd3185c331"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "image-reveal-link-list",
+          "name": "Image Reveal Link List",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "d6202c809da43734",
+            "ours": "d6202c809da43734",
+            "theirs": "e8041a3a60e019df"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css",
+              "js"
+            ]
+          }
+        },
+        {
+          "id": "directional-hover-fill-card",
+          "name": "Directional Hover Fill Card",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "7e81bafcd93651b2",
+            "ours": "7e81bafcd93651b2",
+            "theirs": "abe33afe15444968"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "underline-grow-list-links",
+          "name": "Underline Grow List Links",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "b884250f161b5a8b",
+            "ours": "b884250f161b5a8b",
+            "theirs": "3274784f0f86a7ac"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "pixelate-reveal-image",
+          "name": "Pixelate Reveal Image",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "440b2af7b1cb312c",
+            "ours": "440b2af7b1cb312c",
+            "theirs": "13cf7d93eb5bf4f2"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "interactive-dot-grid",
+          "name": "Interactive Dot Grid",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "2458e88e59a46225",
+            "ours": "2458e88e59a46225",
+            "theirs": "a0f590bd31bea6df"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "blend-mode-cursor",
+          "name": "Blend Mode Cursor",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "99e2209d5a30a2a3",
+            "ours": "99e2209d5a30a2a3",
+            "theirs": "2220b1ed4d0921d9"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css",
+              "js"
+            ]
+          }
+        },
+        {
+          "id": "crosshair-coordinates-cursor",
+          "name": "Crosshair Coordinates Cursor",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "a5e9fca8a3c460e7",
+            "ours": "a5e9fca8a3c460e7",
+            "theirs": "64b005b5c4c073f6"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-19.js",
+      "counts": {
+        "base": 37,
+        "ours": 37,
+        "theirs": 37
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "inline-sentence-form",
+          "name": "Inline Sentence Form",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "4d9896112321b7fd",
+            "ours": "4d9896112321b7fd",
+            "theirs": "11ab4d20ff6a8634"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "emoji-feedback-form",
+          "name": "Emoji Feedback Form",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "0819170bc179b714",
+            "ours": "0819170bc179b714",
+            "theirs": "c62280b6d76c713e"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "character-counter-textarea",
+          "name": "Character Counter Textarea",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "3059eeb7964b8108",
+            "ours": "3059eeb7964b8108",
+            "theirs": "4ad4c22627620bfa"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "segmented-budget-picker",
+          "name": "Segmented Budget Picker",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "09443dffc6470236",
+            "ours": "09443dffc6470236",
+            "theirs": "43c040e03f9d9962"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "lock-unlock-toggle",
+          "name": "Lock Unlock Toggle",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "7a15aa45ee462d90",
+            "ours": "7a15aa45ee462d90",
+            "theirs": "3f2c8dbab4fd46f3"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "mute-speaker-toggle",
+          "name": "Mute Speaker Toggle",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "4483e500b01925fb",
+            "ours": "4483e500b01925fb",
+            "theirs": "c57c4d1e0540a264"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "plan-feature-toggle-cards",
+          "name": "Plan Feature Toggle Cards",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "efc51752ca95d27a",
+            "ours": "efc51752ca95d27a",
+            "theirs": "8e3d0c6b20b111d3"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "rocker-switch",
+          "name": "Rocker Switch",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "bf0bf0a1d315e952",
+            "ours": "bf0bf0a1d315e952",
+            "theirs": "cafa8a28ee2db1b6"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "search-with-recent-searches",
+          "name": "Search with Recent Searches",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "6cc4f15631ad1070",
+            "ours": "6cc4f15631ad1070",
+            "theirs": "362155ad6d76fe8e"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "table-of-contents-progress-nav",
+          "name": "Table of Contents Progress Nav",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "79a33fb60cd61a7f",
+            "ours": "79a33fb60cd61a7f",
+            "theirs": "8faeb2b5f4f315f3"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "split-navbar-centered-logo",
+          "name": "Split Navbar Centered Logo",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "801888fd04ab86f5",
+            "ours": "801888fd04ab86f5",
+            "theirs": "985b2b24c6547806"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "progress-bar-pagination",
+          "name": "Progress Bar Pagination",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "219be990bd43b236",
+            "ours": "219be990bd43b236",
+            "theirs": "ed87f8f78cef158e"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "keyboard-shortcut-tooltip",
+          "name": "Keyboard Shortcut Tooltip",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "2ad1ea02392e9a28",
+            "ours": "2ad1ea02392e9a28",
+            "theirs": "16a875f0dedbc831"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "rich-profile-hover-card",
+          "name": "Rich Profile Hover Card",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "7ba773c20c4fd8dd",
+            "ours": "7ba773c20c4fd8dd",
+            "theirs": "3b26b1135940c0ec"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "network-status-toast",
+          "name": "Network Status Toast",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "0114753b98d3c369",
+            "ours": "0114753b98d3c369",
+            "theirs": "327df980ba643e9e"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "avatar-group-with-tooltip-names",
+          "name": "Avatar Group with Tooltip Names",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "729f6d3777e98635",
+            "ours": "729f6d3777e98635",
+            "theirs": "9014907ca2b0a67f"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "battery-level-meter",
+          "name": "Battery Level Meter",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "a0edcabb170ab2ed",
+            "ours": "a0edcabb170ab2ed",
+            "theirs": "39a72190ac0c27ca"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-20.js",
+      "counts": {
+        "base": 34,
+        "ours": 34,
+        "theirs": 34
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "feature-accordion-with-image-swap",
+          "name": "Feature Accordion with Image Swap",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "7ddf167d78e14d04",
+            "ours": "7ddf167d78e14d04",
+            "theirs": "85a9f81740df02bc"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "integration-logos-grid-with-search",
+          "name": "Integration Logos Grid with Search",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "a9583c94c28e81ac",
+            "ours": "a9583c94c28e81ac",
+            "theirs": "8dbb3222d307da04"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "bento-grid-with-live-widgets",
+          "name": "Bento Grid with Live Widgets",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "82f6981fac19e2b2",
+            "ours": "82f6981fac19e2b2",
+            "theirs": "b711cd0a34eb77c6"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "photo-bento-gallery",
+          "name": "Photo Bento Gallery",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "21bf9b28f061d26a",
+            "ours": "21bf9b28f061d26a",
+            "theirs": "284a1929627ac748"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "faq-with-expand-all",
+          "name": "FAQ with Expand All",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "6380728ecdcd641c",
+            "ours": "6380728ecdcd641c",
+            "theirs": "af5a4fe6592c9d3d"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "giant-wordmark-footer",
+          "name": "Giant Wordmark Footer",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "82cdf2c6b90e3061",
+            "ours": "82cdf2c6b90e3061",
+            "theirs": "6c5ec5d12b9709bd"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "sticky-image-scrolling-steps",
+          "name": "Sticky Image Scrolling Steps",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "2b77ca396ae2e06b",
+            "ours": "2b77ca396ae2e06b",
+            "theirs": "87a0c166eeb5f248"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "logo-strip-with-caption",
+          "name": "Logo Strip with Caption",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "915519f497084512",
+            "ours": "915519f497084512",
+            "theirs": "19397173c425d5e7"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "video-feature-row",
+          "name": "Video Feature Row",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "35f190b151d57b0c",
+            "ours": "35f190b151d57b0c",
+            "theirs": "f45799f9b0074039"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "hiring-banner-card",
+          "name": "Hiring Banner Card",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "05ea6dacd148df1a",
+            "ours": "05ea6dacd148df1a",
+            "theirs": "fdbb7accdba04aa2"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "newsletter-archive-list",
+          "name": "Newsletter Archive List",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "95c6aeaf43601d22",
+            "ours": "95c6aeaf43601d22",
+            "theirs": "3928c4aa8278031c"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "impact-numbers-with-icons",
+          "name": "Impact Numbers with Icons",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "0f445d34bc0b90bc",
+            "ours": "0f445d34bc0b90bc",
+            "theirs": "f3700eac4c28cc29"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "plan-comparison-slider-cards",
+          "name": "Plan Comparison Slider Cards",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "10348d541e4d8bb6",
+            "ours": "10348d541e4d8bb6",
+            "theirs": "b9d0d3f208a5e8b4"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-21.js",
+      "counts": {
+        "base": 39,
+        "ours": 39,
+        "theirs": 39
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "recently-viewed-products-strip",
+          "name": "Recently Viewed Products Strip",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "ea0deeb0427f0ab5",
+            "ours": "ea0deeb0427f0ab5",
+            "theirs": "277a6bc91dc27aa4"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "product-card-with-hover-second-image",
+          "name": "Product Card with Hover Second Image",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "6fde43f268e62401",
+            "ours": "6fde43f268e62401",
+            "theirs": "ec3e115106430f63"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "passwordless-email-code-login",
+          "name": "Passwordless Email Code Login",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "64f189891d0717e3",
+            "ours": "64f189891d0717e3",
+            "theirs": "8cb62213ddd022cd"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "ai-chat-suggested-prompts",
+          "name": "AI Chat Suggested Prompts",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "34937f2404021908",
+            "ours": "34937f2404021908",
+            "theirs": "269468738dc066fc"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "support-chat-rating-prompt",
+          "name": "Support Chat Rating Prompt",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "ea30ae44e870f81c",
+            "ours": "ea30ae44e870f81c",
+            "theirs": "6039e289faa19249"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "upvote-feature-request-list",
+          "name": "Upvote Feature Request List",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "51b9a3e749ca418d",
+            "ours": "51b9a3e749ca418d",
+            "theirs": "467f68f54be94203"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "countdown-event-date-card",
+          "name": "Countdown Event Date Card",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "cfb1b6e371a51dcb",
+            "ours": "cfb1b6e371a51dcb",
+            "theirs": "2614f388360cec91"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "mini-audio-player-bar",
+          "name": "Mini Audio Player Bar",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "fa0fa4ef9b76a09e",
+            "ours": "fa0fa4ef9b76a09e",
+            "theirs": "e12a86951d22c2d8"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "profile-completion-card",
+          "name": "Profile Completion Card",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "96c511ffe0db95cc",
+            "ours": "96c511ffe0db95cc",
+            "theirs": "4456f4c4f737d18c"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "goal-picker-onboarding-step",
+          "name": "Goal Picker Onboarding Step",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "7245e4c3314be9e6",
+            "ours": "7245e4c3314be9e6",
+            "theirs": "e4ada43e8e51f8c2"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    },
+    {
+      "file": "recipes-22.js",
+      "counts": {
+        "base": 19,
+        "ours": 19,
+        "theirs": 19
+      },
+      "preambleChanged": {
+        "ours": false,
+        "theirs": false
+      },
+      "components": [
+        {
+          "id": "comet-tail-cursor",
+          "name": "Comet Tail Cursor",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "be6448498a12e6e5",
+            "ours": "be6448498a12e6e5",
+            "theirs": "e2347605f89dc94a"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "text-label-follow-cursor",
+          "name": "Text Label Follow Cursor",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "e68b4da82d3ab167",
+            "ours": "e68b4da82d3ab167",
+            "theirs": "17b95afdb94f85b5"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "magnetic-grid-cursor",
+          "name": "Magnetic Grid Cursor",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "029381312453d160",
+            "ours": "029381312453d160",
+            "theirs": "703605a41977df5f"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        },
+        {
+          "id": "scroll-velocity-skew",
+          "name": "Scroll Velocity Skew",
+          "status": "theirs-only",
+          "take": "theirs",
+          "fingerprint": {
+            "base": "ff7e79d4c25f7cab",
+            "ours": "ff7e79d4c25f7cab",
+            "theirs": "bb0d5bd454511f01"
+          },
+          "fields": {
+            "ours": [],
+            "theirs": [
+              "css"
+            ]
+          }
+        }
+      ],
+      "unresolved": [],
+      "addedOnTheirsOnly": []
+    }
+  ]
+}

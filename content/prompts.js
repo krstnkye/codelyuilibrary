@@ -339,6 +339,62 @@
       variables: [{ key: 'subject', label: 'Core subject', example: 'modular website sections represented as physical tiles' }, { key: 'brand', label: 'Brand direction', example: 'premium charcoal, lime and violet with soft studio light' }, { key: 'formats', label: 'Required formats', example: '16:9 hero, 4:5 social post and 1:1 thumbnail' }],
       prompt: 'Plan a consistent image set around {{subject}} with this brand direction: {{brand}}. Required formats: {{formats}}.\nDefine the visual constants shared by every image: palette, lighting, material, lens, background and level of detail. Then write 5 distinct prompts that vary composition or use case while preserving those constants. For each, state crop-safe areas and the intended format. No logos, watermarks, fake interface text or invented people presented as real customers.',
       related: []
+    },
+    {
+      id: 'gradient-hero-system', title: 'Design a gradient system for a hero section', category: 'Creative Studio', use: 'Codely Gradient Maker or any AI tool',
+      summary: 'Creates a cohesive set of gradient tokens for a hero section: primary gradient, hover state, text overlay and fallback solid.',
+      tags: ['gradient', 'hero', 'design system', 'creative studio'],
+      variables: [{ key: 'brand_colors', label: 'Brand colours', example: '#B9F36B lime, #A78BFA violet, #151719 charcoal' }, { key: 'mood', label: 'Visual mood', example: 'energetic, modern, slightly futuristic' }, { key: 'section', label: 'Where it goes', example: 'above-the-fold hero with a headline and CTA button' }],
+      prompt: 'Design a gradient system for {{section}} using these brand colours: {{brand_colors}}. The mood is {{mood}}.\n\nProvide:\n1. Primary gradient (CSS linear-gradient or radial-gradient) for the hero background\n2. A subtle hover/active variant with 10-15% shift\n3. A text-overlay gradient (transparent to background) for readability over images\n4. A fallback solid colour for email clients and older browsers\n5. A mesh gradient concept using the same palette (describe colour stops and positions)\n\nFor each, give the exact CSS. Ensure text on the gradient meets WCAG AA contrast (4.5:1 minimum). Note which Codely Gradient Maker preset is closest. Keep all gradients consistent so they look like one design system.',
+      related: []
+    },
+    {
+      id: 'background-layer-recipe', title: 'Build a layered background composition', category: 'Creative Studio', use: 'Codely Background Maker or any AI tool',
+      summary: 'Creates a multi-layer background recipe combining patterns, particles, gradients and interactive effects.',
+      tags: ['background', 'layers', 'particles', 'pattern', 'creative studio'],
+      variables: [{ key: 'style', label: 'Visual style', example: 'dark cosmic with floating particles and a subtle grid' }, { key: 'section_type', label: 'Section type', example: 'full-screen landing hero' }, { key: 'performance', label: 'Performance target', example: 'must run smoothly on mobile, no WebGL required' }],
+      prompt: 'Design a layered background for a {{section_type}} in this style: {{style}}. Performance: {{performance}}.\n\nCompose 3 to 5 layers from bottom to top:\n- For each layer: name the generator type (gradient, pattern, particles, grid, noise, aurora, starfield, dots, waves, etc.)\n- Give exact parameters: colours, opacity, blend mode, speed (if animated), density, size\n- Explain how the layers interact visually\n- Note which layers are static vs animated\n- Respect prefers-reduced-motion: describe what each animated layer does when motion is off\n\nAfter the layer stack, give the equivalent CSS for a no-JavaScript fallback. Mention which Codely Background Maker generators match each layer.',
+      related: []
+    },
+    {
+      id: 'motion-entrance-choreography', title: 'Choreograph entrance animations for a page', category: 'Creative Studio', use: 'Codely Motion Studio or any AI tool',
+      summary: 'Plans staggered entrance animations for a complete page section with timing, easing and reduced-motion alternatives.',
+      tags: ['motion', 'animation', 'entrance', 'choreography', 'creative studio'],
+      variables: [{ key: 'elements', label: 'Elements to animate', example: 'badge, headline, paragraph, two buttons, feature cards grid' }, { key: 'personality', label: 'Motion personality', example: 'confident and snappy, not playful' }, { key: 'duration_budget', label: 'Total duration budget', example: 'all entrances complete within 1.2 seconds' }],
+      prompt: 'Choreograph entrance animations for these elements: {{elements}}. Motion personality: {{personality}}. Time budget: {{duration_budget}}.\n\nFor each element:\n1. Animation type (fade, slide, scale, blur, clip, or combination)\n2. Direction and distance (e.g. slide up 24px)\n3. Duration in ms\n4. Delay from page load in ms\n5. Easing function (use named curves: ease-out-expo, ease-out-cubic, spring, etc.)\n6. The CSS @keyframes or Web Animations API code\n\nRules:\n- Stagger related elements 60-120ms apart\n- Never animate width, height or layout properties\n- Give a prefers-reduced-motion alternative (opacity fade only, 200ms, no transform)\n- Note which Codely Motion Studio presets are closest\n- End with a timing diagram showing all elements on a timeline.',
+      related: []
+    },
+    {
+      id: 'motion-system-profile', title: 'Create a motion design system profile', category: 'Creative Studio', use: 'Codely Motion Director or any AI tool',
+      summary: 'Defines a complete motion language for a project: entrance, exit, hover, scroll, page transitions and tokens.',
+      tags: ['motion system', 'design system', 'tokens', 'transitions', 'creative studio'],
+      variables: [{ key: 'brand', label: 'Brand or project', example: 'a premium SaaS dashboard for finance teams' }, { key: 'personality', label: 'Motion personality', example: 'professional, precise, calm with subtle delight moments' }, { key: 'framework', label: 'Target framework', example: 'React with CSS modules' }],
+      prompt: 'Create a complete motion design system profile for {{brand}}. Personality: {{personality}}. Target: {{framework}}.\n\nDefine these token categories:\n1. Durations: instant, fast, normal, slow, deliberate (in ms)\n2. Easings: default, enter, exit, bounce (as cubic-bezier values)\n3. Entrance presets: fade, slide-up, scale, blur-in (CSS + JS)\n4. Exit presets: matching exits for each entrance\n5. Hover effects: subtle, moderate, expressive\n6. Scroll-triggered reveals: threshold, stagger, parallax intensity\n7. Page transitions: cross-fade, slide, morph (View Transitions API)\n8. Loading states: skeleton shimmer, spinner, progress\n\nFor each category, give the CSS custom properties and a one-line usage guide. Include a @media (prefers-reduced-motion: reduce) override that respects the user while keeping the interface informative. Note which Codely Motion Director profile (Minimal, Subtle, Balanced, Expressive, Dynamic, Cinematic, Experimental) is closest.',
+      related: []
+    },
+    {
+      id: 'experience-blueprint-brief', title: 'Write an immersive web experience brief', category: 'Creative Studio', use: 'Codely 2050 or any AI tool',
+      summary: 'Structures a creative brief for an immersive web experience: concept, technology, sections, palette and performance plan.',
+      tags: ['2050', 'immersive', 'experience', 'brief', 'creative studio'],
+      variables: [{ key: 'concept', label: 'Experience concept', example: 'an interactive portfolio that feels like exploring a physical gallery' }, { key: 'technology', label: 'Technology comfort', example: 'CSS 3D transforms and Canvas 2D, no WebGL' }, { key: 'audience', label: 'Audience', example: 'creative directors reviewing work on desktop and tablet' }],
+      prompt: 'Write a creative brief for this immersive web experience: {{concept}}. Technology: {{technology}}. Audience: {{audience}}.\n\nStructure the brief as:\n1. Concept summary (2-3 sentences, the feeling not just the feature)\n2. Design universe (which Codely 2050 universe fits: Cinematic Realities, Spatial Futures, Synthetic Life, Liquid Dimensions, Cosmic Architecture, Post-Digital Editorial, Machine Intelligence, Beyond Minimalism, Digital Dreamscapes, or Future Nostalgia)\n3. Core sections (3-6 sections with name, description, primary interaction)\n4. Colour palette: 5 hex values with roles (background, primary, accent, text, highlight)\n5. Typography: heading and body font pairing with reasoning\n6. Technology plan: which APIs and techniques for each section\n7. Performance budget: target load time, largest contentful paint, total JS size\n8. Accessibility: keyboard navigation plan, reduced-motion alternatives, screen-reader landmarks\n9. Progressive enhancement: what works without JavaScript\n\nMention the closest Codely 2050 experience blueprint for reference.',
+      related: []
+    },
+    {
+      id: 'design-token-audit', title: 'Audit and improve a design token set', category: 'Creative Studio', use: 'Codely Design Atlas or any AI tool',
+      summary: 'Reviews an existing design token set for consistency, accessibility, naming and coverage, then suggests improvements.',
+      tags: ['design tokens', 'audit', 'accessibility', 'design system', 'creative studio'],
+      variables: [{ key: 'tokens', label: 'Current tokens', example: '--primary: #3B82F6; --bg: #0B1220; --text: #F4F1EA; --radius: 8px' }, { key: 'product', label: 'Product type', example: 'a developer documentation site' }, { key: 'issues', label: 'Known issues', example: 'text is hard to read on some surfaces, too many one-off colours' }],
+      prompt: 'Audit this design token set for {{product}}: {{tokens}}. Known issues: {{issues}}.\n\nCheck:\n1. Colour contrast: test every foreground/background pair against WCAG AA and AAA\n2. Naming: are tokens semantic (--color-text-primary) or presentational (--blue-500)? Recommend the better pattern\n3. Scale consistency: are spacing, radius and type sizes on a consistent scale?\n4. Coverage gaps: which common tokens are missing (focus ring, disabled state, border, shadow, overlay)?\n5. Dark/light: can the set support a theme switch? What needs to change?\n\nFor each issue, state the problem, the fix, and the new token value. End with the complete improved token set as CSS custom properties and as a JSON object for Codely Design Atlas import.',
+      related: []
+    },
+    {
+      id: 'scroll-storytelling-plan', title: 'Plan a scroll-driven storytelling page', category: 'Creative Studio', use: 'Codely Motion Studio + 2050 or any AI tool',
+      summary: 'Maps a narrative to scroll-triggered sections with parallax, reveals, sticky elements and progress indicators.',
+      tags: ['scroll', 'storytelling', 'parallax', 'narrative', 'creative studio'],
+      variables: [{ key: 'story', label: 'The story or message', example: 'how a coffee bean travels from farm to cup' }, { key: 'sections', label: 'Number of sections', example: '5 to 7 sections' }, { key: 'style', label: 'Visual style', example: 'warm editorial photography with minimal typography' }],
+      prompt: 'Plan a scroll-driven storytelling page for: {{story}}. Sections: {{sections}}. Style: {{style}}.\n\nFor each section:\n1. Scroll position (0% to 100% of page)\n2. Content: headline, body text, visual element\n3. Scroll trigger: what animates in and at what scroll percentage\n4. Parallax layers: which elements move at different speeds (and their rates)\n5. Sticky elements: what pins and for how long\n6. Transition to next section: how one section flows into the next\n\nAlso provide:\n- A progress indicator design (scroll bar, dots, or chapter titles)\n- Performance plan: intersection observer thresholds, will-change hints, image loading strategy\n- Reduced-motion version: how the same story reads without animation\n- CSS scroll-timeline code for the primary scroll-linked animation\n- Note which Codely Motion Studio presets and 2050 universe fit.',
+      related: []
     }
   ];
 })(typeof window !== 'undefined' ? window : this);

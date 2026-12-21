@@ -1,0 +1,13 @@
+diff --git a/core/sandbox.js b/core/sandbox.js
+index 25aaa3e..7771d51 100644
+--- a/core/sandbox.js
++++ b/core/sandbox.js
+@@ -46,7 +46,7 @@
+       '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">\n' +
+       '<meta name="viewport" content="width=device-width,initial-scale=1">\n' +
+       '<script>' + bridge(token) + '<\/script>\n' +
+-      '<style>*{box-sizing:border-box;margin:0}html{color-scheme:' + (opts.theme === 'light' ? 'light' : 'dark') + '}body{background:' + bg + ';color:' + fg + ';font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:auto;padding:24px}body.full{display:block;padding:0}</style>\n' +
++      '<style>*{box-sizing:border-box;margin:0}html{color-scheme:' + (opts.theme === 'light' ? 'light' : 'dark') + '}body{background:' + bg + ';color:' + fg + ';font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;align-items:safe center;justify-content:safe center;overflow:auto;padding:24px}@media (max-width:319px){body{padding:8px}}body.full{display:block;padding:0}</style>\n' +
+       '<style>' + safeStyle(opts.css) + '</style>\n</head>\n<body class="' + layout + '">\n' + (opts.html || '') + '\n';
+     var jsLine = head.split('\n').length; /* user JS starts on the next line */
+     var doc = head + '<script>\n' + safeScript(opts.js) + '\n<\/script>\n' +

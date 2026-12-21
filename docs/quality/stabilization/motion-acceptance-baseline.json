@@ -1,0 +1,1626 @@
+{
+ "schema": "codely-motion-acceptance/1",
+ "certification": "automated-only",
+ "generatedAt": "2026-12-17T05:48:21.312Z",
+ "results": [
+  {
+   "id": "animated-border-glow-card",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "animated-border-pulse",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "animated-counter-display",
+   "selector": "",
+   "animations": 0,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/0 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/0 animations paused"
+    },
+    "anim-speed": {
+     "pass": false,
+     "detail": "0/0 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "animated-counter-number",
+   "selector": "",
+   "animations": 0,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/0 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/0 animations paused"
+    },
+    "anim-speed": {
+     "pass": false,
+     "detail": "0/0 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "animated-dots-background",
+   "selector": "",
+   "animations": 2,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/2 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/2 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "2/2 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "animated-gradient-line",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "animated-pulse-dot-badge",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "animated-submit-button",
+   "selector": "",
+   "animations": 0,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/0 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/0 animations paused"
+    },
+    "anim-speed": {
+     "pass": false,
+     "detail": "0/0 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "async-submit-button",
+   "selector": "",
+   "animations": 0,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/0 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/0 animations paused"
+    },
+    "anim-speed": {
+     "pass": false,
+     "detail": "0/0 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "aurora-borealis-background",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "aurora-gradient-bands",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "bottom-loader-scroll",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "bouncing-dot-spinner",
+   "selector": "",
+   "animations": 3,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/3 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/3 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "3/3 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "brand-accent-spinner",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "card-content-skeleton",
+   "selector": "",
+   "animations": 4,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/4 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/4 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "4/4 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "card-shimmer-skeleton",
+   "selector": "",
+   "animations": 5,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/5 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/5 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "5/5 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "chat-composing-dots",
+   "selector": "",
+   "animations": 3,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/3 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/3 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "3/3 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "chat-typing-dots-indicator",
+   "selector": "",
+   "animations": 3,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/3 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/3 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "3/3 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "circular-spinner-with-label",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "content-fade-transition",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "content-skeleton-loader",
+   "selector": "",
+   "animations": 3,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/3 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/3 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "3/3 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "cursor-sparkle-trail",
+   "selector": "",
+   "animations": 0,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/0 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/0 animations paused"
+    },
+    "anim-speed": {
+     "pass": false,
+     "detail": "0/0 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "deal-countdown-strip",
+   "selector": "",
+   "animations": 0,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/0 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/0 animations paused"
+    },
+    "anim-speed": {
+     "pass": false,
+     "detail": "0/0 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "endless-scroll-loader",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "fade-in-up-section",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "fade-up-stagger-group",
+   "selector": "",
+   "animations": 3,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/3 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/3 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "3/3 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "floating-orbs-animation",
+   "selector": "",
+   "animations": 3,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/3 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/3 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "3/3 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "floating-particle-dots",
+   "selector": "",
+   "animations": 5,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "1/5 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/5 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "5/5 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "ghost-content-card",
+   "selector": "",
+   "animations": 3,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/3 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/3 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "3/3 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "gradient-border-feature-card",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "gradient-border-info-card",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "gradient-mesh-hero-section",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "gradient-text-heading",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "gradient-wave-background",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "guided-feature-callout",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "infinite-scroll-content",
+   "selector": "",
+   "animations": 3,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/3 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/3 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "3/3 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "integrations-orbit",
+   "selector": ".clh-orbit",
+   "animations": 2,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/2 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/2 animations paused"
+    },
+    "anim-speed": {
+     "pass": false,
+     "detail": "0/2 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "lazy-image-placeholder",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "left-entrance-panel",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "left-entry-slide",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "like-heart-animation",
+   "selector": "",
+   "animations": 0,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/0 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/0 animations paused"
+    },
+    "anim-speed": {
+     "pass": false,
+     "detail": "0/0 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "mesh-gradient-blob",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "online-now-counter",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "online-users-pulse",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "placeholder-card-shell",
+   "selector": "",
+   "animations": 4,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/4 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/4 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "4/4 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "processing-state-button",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "progress-bar-indeterminate",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "progress-bar-loader",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "pulse-dot-loader",
+   "selector": "",
+   "animations": 3,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/3 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/3 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "3/3 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "pulsing-dot-loader",
+   "selector": "",
+   "animations": 3,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/3 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/3 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "3/3 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "pulsing-fresh-badge",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "pulsing-glow-orb",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "rainbow-rim-card",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "realtime-user-pulse",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "ripple-effect-button",
+   "selector": "",
+   "animations": 0,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/0 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/0 animations paused"
+    },
+    "anim-speed": {
+     "pass": false,
+     "detail": "0/0 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "rotate-in-card",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "rotating-words-headline",
+   "selector": "",
+   "animations": 0,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/0 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/0 animations paused"
+    },
+    "anim-speed": {
+     "pass": false,
+     "detail": "0/0 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "scale-bounce-entrance",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "scale-fade-in-card",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "sequential-fade-in-grid",
+   "selector": "",
+   "animations": 6,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/6 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/6 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "6/6 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "shimmer-loading-button",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "shimmer-placeholder-card",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "skeleton-text-block",
+   "selector": "",
+   "animations": 3,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/3 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/3 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "3/3 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "skeleton-text-lines",
+   "selector": "",
+   "animations": 4,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/4 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/4 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "4/4 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "slide-in-from-left",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "slide-up-reveal-card",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "spinner-ring-loader",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "stacked-alert-toasts",
+   "selector": "",
+   "animations": 0,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/0 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/0 animations paused"
+    },
+    "anim-speed": {
+     "pass": false,
+     "detail": "0/0 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "stagger-fade-grid",
+   "selector": "",
+   "animations": 6,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/6 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/6 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "6/6 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "stagger-fade-in-cards",
+   "selector": "",
+   "animations": 3,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/3 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/3 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "3/3 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "submit-processing-button",
+   "selector": "",
+   "animations": 0,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/0 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/0 animations paused"
+    },
+    "anim-speed": {
+     "pass": false,
+     "detail": "0/0 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "success-toast-notification",
+   "selector": "",
+   "animations": 0,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/0 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/0 animations paused"
+    },
+    "anim-speed": {
+     "pass": false,
+     "detail": "0/0 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "table-row-skeleton",
+   "selector": "",
+   "animations": 9,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/9 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/9 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "9/9 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "three-dot-loader",
+   "selector": "",
+   "animations": 3,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/3 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/3 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "3/3 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "ticket-availability-timer",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "trail-sparkle-effect",
+   "selector": "",
+   "animations": 0,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/0 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/0 animations paused"
+    },
+    "anim-speed": {
+     "pass": false,
+     "detail": "0/0 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "typewriter-heading",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "typewriter-heading-effect",
+   "selector": "",
+   "animations": 2,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/2 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/2 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "2/2 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "typewriter-label-text",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "typewriter-text-effect",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "typing-animation-headline",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "typing-indicator-dots",
+   "selector": "",
+   "animations": 3,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/3 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/3 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "3/3 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "zoom-bounce-entrance",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "zoom-in-bounce-effect",
+   "selector": "",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": false,
+     "detail": "0/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": false,
+     "detail": "0/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "pulse-button",
+   "selector": ".cl-pulse",
+   "animations": 1,
+   "controls": {
+    "anim-delay": {
+     "pass": true,
+     "detail": "1/1 animations delayed by +1500ms"
+    },
+    "anim-play": {
+     "pass": true,
+     "detail": "1/1 animations paused"
+    },
+    "anim-speed": {
+     "pass": true,
+     "detail": "1/1 animations at 2x duration"
+    }
+   }
+  },
+  {
+   "id": "animated-gradient-border",
+   "error": "unknown id"
+  }
+ ]
+}

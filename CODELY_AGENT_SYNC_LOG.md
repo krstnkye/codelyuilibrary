@@ -162,3 +162,15 @@ Codex 02 follow-up fetch advanced `codex/agent02-core-application-repairs` from 
 | Current inventory | 809 recipes / 57 categories at this main-derived checkpoint. The independently reconciled 2,186-ID inventory is not yet integrated and must remain a separate reviewed batch. |
 | Protected state | Main, frozen beta, beta activation, founder data and production unchanged. |
 | Next continuation | Commit and publish this focused checkpoint, then reconcile the 2,186-ID source and execute all 11 URC workflow gates on one exact SHA. |
+
+## 2026-12-21 — URC-01 provisional source integration checkpoint
+
+| Field | Value |
+|---|---|
+| Integration branch/base | `codex/urc-01-integration` from accepted main `b5ad3e8aa39175e673e88fc6126be33a44b7a572`; provisional source merged from `dbb15f6bb1a8803bf183bbde29c2e25215b6026e` after the focused remediation and QA recovery checkpoints |
+| Preserved work | Accepted beta infrastructure and synchronization safeguards, founder-homepage/authentication corrections, URC remediation, Codex 03 acceptance tools, Project Core, search intelligence, customization/export parity, and Phase 11 quality evidence |
+| Inventory | 2,186 component IDs across 57 categories; all canonical IDs retained; generated registry and Knowledge Core rebuilt from recipe sources |
+| Validation before merge commit | Unit tests 249/249; lint 522 files/2,186 recipes; repository and Knowledge checks report 0 errors; 937 component review warnings remain disclosed |
+| Conflict resolution | Shared application files were reconciled semantically. Beta/data-environment safeguards, Tailwind export parity, motion runtime controls, responsive Admin Console repair, post-login sidebar state, and accessibility relationships were combined rather than replaced. |
+| Protected state | `main`, protected branches, frozen beta, founder data, beta activation and production remain unchanged. |
+| Remaining acceptance | Run the exact committed candidate through direct browser gates, beta runtime, workflow evidence/verdict, maintained browser suites, CI, and Codex 03 independent acceptance. Automated evidence is not release acceptance. |

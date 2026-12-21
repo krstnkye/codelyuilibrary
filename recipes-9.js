@@ -96,7 +96,8 @@ css:`.cl9-integ{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-item
 .cl9-integ-grid a:focus-visible{outline:2px solid #B9F36B;outline-offset:2px}
 .cl9-integ-grid span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#151719;font:700 14px/1 "Space Grotesk",sans-serif}
 @media (max-width:760px){.cl9-integ{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.cl9-integ-grid a{transition:none}.cl9-integ-grid a:hover{transform:none}}`,
+@media (prefers-reduced-motion:reduce){.cl9-integ-grid a{transition:none}.cl9-integ-grid a:hover{transform:none}}
+@media (max-width:319px){:where(body) .cl9-integ{grid-template-columns:minmax(0,1fr);padding:40px 14px}.cl9-integ-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}`,
 js:``});
 
 /* ================= AUTHENTICATION ================= */

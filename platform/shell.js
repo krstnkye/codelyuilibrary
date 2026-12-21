@@ -14,7 +14,8 @@
   function $$(s, p) { return [].slice.call((p || document).querySelectorAll(s)); }
   function el(tag, attrs, html) {
     var e = document.createElement(tag);
-    if (attrs) Object.keys(attrs).forEach(function (k) { if (attrs[k] === false || attrs[k] == null) return; if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k] === true ? '' : attrs[k]); });
+    if (typeof attrs === 'string') { e.className = attrs; }
+    else if (attrs) Object.keys(attrs).forEach(function (k) { if (attrs[k] === false || attrs[k] == null) return; if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k] === true ? '' : attrs[k]); });
     if (html != null) e.innerHTML = html;
     return e;
   }
@@ -27,7 +28,7 @@
   var P = {
     search: '<circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/>', copy: '<rect x="6" y="6" width="10" height="10" rx="2"/><path d="M4 13V5a1 1 0 0 1 1-1h8"/>',
     star: '<path d="M10 2.8l2.1 4.4 4.8.6-3.5 3.3.9 4.8L10 13.6l-4.3 2.3.9-4.8L3.1 7.8l4.8-.6z"/>', eye: '<path d="M1.5 10S4.5 4 10 4s8.5 6 8.5 6-3 6-8.5 6S1.5 10 1.5 10z"/><circle cx="10" cy="10" r="2.5"/>',
-    download: '<path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 16.5h12"/>', play: '<path d="M6 4l10 6-10 6z"/>', plus: '<path d="M10 4v12M4 10h12"/>',
+    download: '<path d="M10 3v10M5.5 8.5L10 13l4.5-4.5M4 16.5h12"/>', play: '<path d="M6 4l10 6-10 6z"/>', pause: '<rect x="5" y="4" width="3" height="12" rx="1"/><rect x="12" y="4" width="3" height="12" rx="1"/>', plus: '<path d="M10 4v12M4 10h12"/>',
     folder: '<path d="M2.5 5.5a1 1 0 0 1 1-1h4l2 2h7a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/>', layers: '<path d="M10 2.5l7.5 4-7.5 4-7.5-4z"/><path d="M2.5 10.5l7.5 4 7.5-4"/>',
     spark: '<path d="M10 2.5l1.6 4.4 4.4 1.6-4.4 1.6L10 14.5l-1.6-4.4L4 8.5l4.4-1.6z"/><path d="M15.5 13.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
     sun: '<circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/>', moon: '<path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9z"/>',
@@ -61,21 +62,33 @@
   }
   CX.notify = notify;
 
+  function recordRecentCopy(componentId) {
+    if (!componentId || !window.CodelyActivity) return;
+    var current = [];
+    try { current = JSON.parse(localStorage.getItem('codely-recent') || '[]'); } catch (e) {}
+    try { localStorage.setItem('codely-recent', JSON.stringify(CodelyActivity.recordCopy(current, componentId, true, 20))); } catch (e2) {}
+  }
+  CX.recordRecentCopy = recordRecentCopy;
+
   /* ---------------- dialogs (focus-trapped) ---------------- */
   var dialogStack = [];
   function dialog(opts) {
     var prev = document.activeElement;
+    var inerted = [];
     var scrim = el('div', { class: 'cx-scrim cxp' });
     var d = el('div', { class: 'cx-dialog ' + (opts.size || ''), role: opts.role || 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'cxd-t' + dialogStack.length });
     d.innerHTML = '<div class="cx-dialog-h"><h2 id="cxd-t' + dialogStack.length + '">' + esc(opts.title || '') + '</h2><button type="button" class="cx-iconbtn" data-close aria-label="Close">' + icon('close') + '</button></div><div class="cx-dialog-b"></div>' + (opts.footer !== false ? '<div class="cx-dialog-f"></div>' : '');
     var body = $('.cx-dialog-b', d), foot = $('.cx-dialog-f', d);
     if (typeof opts.body === 'string') body.innerHTML = opts.body; else if (opts.body) body.appendChild(opts.body);
     scrim.appendChild(d); document.body.appendChild(scrim);
+    [].forEach.call(document.body.children, function (node) { if (node !== scrim && !node.inert) { node.inert = true; inerted.push(node); } });
     var api = { el: d, body: body, foot: foot, close: close };
     function close(val) {
       if (api.closed) return; api.closed = true;
       document.removeEventListener('keydown', onKey, true);
+      document.removeEventListener('focusin', onFocus, true);
       scrim.remove(); dialogStack.pop();
+      inerted.forEach(function (node) { if (node.isConnected) node.inert = false; });
       if (prev && prev.focus) try { prev.focus(); } catch (e) {}
       if (opts.onClose) opts.onClose(val);
     }
@@ -88,7 +101,13 @@
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
+    function onFocus(e) {
+      if (dialogStack[dialogStack.length - 1] !== api || d.contains(e.target)) return;
+      var first = $('[autofocus]', d) || $('input,textarea,select', body) || $('.cx-dialog-f .btn:last-child', d) || $('[data-close]', d);
+      if (first) first.focus();
+    }
     document.addEventListener('keydown', onKey, true);
+    document.addEventListener('focusin', onFocus, true);
     scrim.addEventListener('mousedown', function (e) { if (e.target === scrim && opts.dismissable !== false) close(); });
     $('[data-close]', d).onclick = function () { close(); };
     (opts.actions || []).forEach(function (a) {
@@ -97,7 +116,9 @@
       foot.appendChild(b);
     });
     dialogStack.push(api);
-    setTimeout(function () { var f = $('[autofocus]', d) || $('input,textarea,select', body) || $('.cx-dialog-f .btn:last-child', d) || $('[data-close]', d); if (f) f.focus(); }, 30);
+    function focusInitial() { var f = $('[autofocus]', d) || $('input,textarea,select', body) || $('.cx-dialog-f .btn:last-child', d) || $('[data-close]', d); if (f) f.focus(); }
+    focusInitial();
+    setTimeout(function () { if (!api.closed && !d.contains(document.activeElement)) focusInitial(); }, 0);
     return api;
   }
   function confirmDialog(title, message, okLabel, danger) {
@@ -195,16 +216,32 @@
   CX.highlight = highlight;
 
   /* Code viewer with file tabs, copy and download. files: [{path, content}] */
+  var codeViewerSeq = 0;
   function codeViewer(files, opts) {
     opts = opts || {};
-    var wrap = el('div', { class: 'cx-code' }), cur = 0;
+    var wrap = el('div', { class: 'cx-code' }), cur = 0, viewerId = 'cx-code-' + (++codeViewerSeq);
+    function selectFile(index, focusTab) {
+      cur = index;
+      render();
+      if (focusTab) $('[data-i="' + cur + '"]', wrap).focus();
+    }
     function render() {
       var f = files[cur] || { path: '', content: '' };
-      wrap.innerHTML = '<div class="cx-code-h"><div role="tablist" aria-label="Files" class="cx-row">' + files.map(function (x, i) { return '<button type="button" role="tab" class="cx-file" aria-selected="' + (i === cur) + '" data-i="' + i + '">' + esc(x.path) + '</button>'; }).join('') + '</div><span class="grow"></span>' +
+      wrap.innerHTML = '<div class="cx-code-h"><div role="tablist" aria-label="Files" class="cx-row">' + files.map(function (x, i) { return '<button type="button" role="tab" class="cx-file" id="' + viewerId + '-tab-' + i + '" aria-controls="' + viewerId + '-panel" aria-selected="' + (i === cur) + '" tabindex="' + (i === cur ? '0' : '-1') + '" data-i="' + i + '">' + esc(x.path) + '</button>'; }).join('') + '</div><span class="grow"></span>' +
         '<button type="button" class="btn" data-dl>' + icon('download') + 'File</button><button type="button" class="btn" data-cp>' + icon('copy') + 'Copy</button></div>' +
-        '<pre tabindex="0" aria-label="' + esc(f.path) + ' code"><code>' + highlight(f.content) + '</code></pre>';
-      $$('[data-i]', wrap).forEach(function (b) { b.onclick = function () { cur = +b.getAttribute('data-i'); render(); $('[data-i="' + cur + '"]', wrap).focus(); }; });
-      $('[data-cp]', wrap).onclick = function () { copy(f.content, f.path); if (opts.onCopy) opts.onCopy(f); };
+        '<pre id="' + viewerId + '-panel" role="tabpanel" tabindex="0" aria-labelledby="' + viewerId + '-tab-' + cur + '" aria-label="' + esc(f.path) + ' code"><code>' + highlight(f.content) + '</code></pre>';
+      $$('[data-i]', wrap).forEach(function (b) {
+        b.onclick = function () { selectFile(+b.getAttribute('data-i'), true); };
+        b.onkeydown = function (e) {
+          var tabs = $$('[data-i]', wrap), i = tabs.indexOf(b), next = -1;
+          if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          if (next >= 0) { e.preventDefault(); selectFile(next, true); }
+        };
+      });
+      $('[data-cp]', wrap).onclick = function () { copy(f.content, f.path).then(function (done) { if (done && opts.onCopy) opts.onCopy(f); }); };
       $('[data-dl]', wrap).onclick = function () { download(f.path.split('/').pop(), f.content); };
     }
     render();
@@ -275,6 +312,7 @@
           errbar.innerHTML = icon('warn') + '<span>' + esc(data.message) + (data.jsLine > 0 ? ' (JS line ' + data.jsLine + ')' : '') + '</span>';
           if (opts.onError) opts.onError(data);
         }
+        if (kind === 'escape' && opts.onEscape) opts.onEscape();
         if (opts.onMessage) opts.onMessage(kind, data);
       });
     }
@@ -284,7 +322,7 @@
     var ex = $('[data-expand]', s);
     if (ex) ex.onclick = function () {
       var d = dialog({ title: opts.title || 'Preview', size: 'full', footer: false });
-      var big = stage({ getCode: opts.getCode, layout: opts.layout, title: opts.title, noExpand: true, theme: state.theme, device: 'fit' });
+      var big = stage({ getCode: opts.getCode, layout: opts.layout, title: opts.title, noExpand: true, theme: state.theme, device: 'fit', onEscape: d.close });
       big.querySelector('.cx-viewport').classList.add('full');
       d.body.appendChild(big); big.refresh();
     };
@@ -322,10 +360,15 @@
     f.forEach(function (x) { counts[x.impact]++; });
     var html = '<div class="cx-sevbar" aria-label="Summary">' + CodelyA11y.IMPACTS.map(function (k) { return '<span class="cx-sev cx-finding" data-impact="' + k + '" style="border-left-width:3px"><span class="cx-imp">' + k + '</span><b>' + counts[k] + '</b></span>'; }).join('') + '</div>';
     if (!f.length) html += '<div class="cx-empty" style="padding:20px;margin-top:10px"><h3>No automatic issues found</h3><p>That does not mean the component is fully accessible. Tab through it, check the focus order and try it with a screen reader.</p></div>';
-    else html += '<div class="cx-findings cx-mt-s">' + f.map(function (x) {
-      return '<div class="cx-finding" data-impact="' + x.impact + '"><span class="cx-imp">' + x.impact + (x.count > 1 ? ' · ' + x.count + ' places' : '') + '</span><b>' + esc(x.message) + '</b><p>' + esc(x.help) + '</p>' + (x.snippet ? '<code>' + esc(x.snippet) + '</code>' : (x.selector ? '<code>' + esc(x.selector) + '</code>' : '')) + '</div>';
+    else html += '<div class="cx-findings cx-mt-s">' + f.map(function (x, i) {
+      var g = CodelyA11y.guidance(x);
+      return '<div class="cx-finding" data-impact="' + x.impact + '"><span class="cx-imp">' + x.impact + (x.count > 1 ? ' · ' + x.count + ' places' : '') + '</span><b>' + esc(x.message) + '</b>' +
+        '<p><strong>Affected:</strong> <code>' + esc(g.affected) + '</code></p><p><strong>Why it matters:</strong> ' + esc(g.why) + '</p><p><strong>Recommended correction:</strong> ' + esc(g.fix) + '</p>' +
+        '<p><strong>Example:</strong></p><code>' + esc(g.example) + '</code><p><strong>Verify:</strong> ' + esc(g.verify) + '</p>' +
+        '<button type="button" class="btn xs" data-fix-prompt="' + i + '">' + icon('copy') + 'Copy fix prompt</button></div>';
     }).join('') + '</div>';
     out.innerHTML = html;
+    $$('[data-fix-prompt]', out).forEach(function (button) { button.onclick = function () { var item = f[+button.getAttribute('data-fix-prompt')]; copy(CodelyA11y.guidance(item).prompt, 'Fix prompt'); }; });
     if (counts.critical || counts.serious) CX.mascotEvent('confused');
   }
   CX.a11yPanel = a11yPanel;
@@ -366,7 +409,7 @@
   }
   function syncLegacyFavs() { var ct = document.getElementById('fav-ct'); if (ct) ct.textContent = CX.store.favorites().length; }
   function quickPreview(rec) {
-    var d = dialog({ title: rec.name, size: 'wide', actions: [{ label: 'Copy HTML/CSS/JS', fn: function () { copy(CodelyConvert.allInOne(CX.codeFor(rec)), 'Code'); CX.store.bump(rec.id, 'copy'); return false; } }, { label: 'Open full page', kind: 'pri', fn: function () { location.hash = '#component/' + rec.slug; } }] });
+    var d = dialog({ title: rec.name, size: 'wide', actions: [{ label: 'Copy HTML/CSS/JS', fn: function () { copy(CodelyConvert.allInOne(CX.codeFor(rec)), 'Code').then(function (done) { if (done) { CX.store.bump(rec.id, 'copy'); recordRecentCopy(rec.id); } }); return false; } }, { label: 'Open full page', kind: 'pri', fn: function () { location.hash = '#component/' + rec.slug; } }] });
     d.body.innerHTML = '<p class="cx-muted" style="margin:0 0 12px">' + esc(rec.description) + '</p>';
     var st = stage({ getCode: function () { return CX.codeFor(rec); }, layout: rec.layout, title: 'Preview of ' + rec.name, noExpand: true, compact: true, height: 380 });
     d.body.appendChild(st); st.refresh();
@@ -397,7 +440,7 @@
 
   /* ---------------- command palette ---------------- */
   var PAGES = [
-    ['Home', '#home', 'home'], ['Components', '#components', 'grid'], ['Sections', '#sections', 'layers'], ['Templates', '#templates', 'layers'], ['Animations', '#animations', 'spark'],
+    ['Home', '#home', 'home'], ['Codely Studio', '#create/studio', 'spark'], ['Gradient Maker', '#create/gradient', 'palette'], ['Background Maker', '#create/background', 'layers'], ['Motion Studio', '#create/motion', 'spark'], ['Motion Director', '#create/director', 'spark'], ['Codely 2050', '#create/2050', 'spark'], ['Design Atlas', '#create/atlas', 'palette'], ['Reference Studio', '#create/reference', 'book'], ['Unified Studio', '#create/unified', 'spark'], ['Workflow Packs', '#create/packs', 'layers'], ['My Studio designs', '#create/saved', 'folder'], ['Components', '#components', 'grid'], ['Sections', '#sections', 'layers'], ['Templates', '#templates', 'layers'], ['Animations', '#animations', 'spark'],
     ['Create a website or funnel', '#create', 'plus'], ['Playground', '#playground', 'code'], ['AI Studio', '#ai', 'spark'], ['Learn', '#learn', 'book'], ['Accessibility checker', '#a11y', 'a11y'], ['Dashboard', '#dashboard', 'home'],
     ['Projects', '#projects', 'folder'], ['Collections', '#collections', 'layers'], ['Favorites', '#favorites', 'star'], ['Brand kits', '#brand-kits', 'palette'], ['Settings', '#settings', 'gear'],
     ['About Codely', '#about', 'user'], ['Code Library (classic)', '#library', 'list'], ['Explorer (lab)', '#explore', 'grid'], ['Find My Component', '#finder', 'search'],
@@ -407,9 +450,9 @@
     if ($('.cx-palette')) return;
     var prev = document.activeElement;
     var scrim = el('div', { class: 'cx-scrim cxp', style: 'z-index:var(--z-palette)' });
-    scrim.innerHTML = '<div class="cx-palette" role="dialog" aria-modal="true" aria-label="Command menu"><div class="cx-pal-in">' + icon('search') + '<input type="text" role="combobox" aria-expanded="true" aria-controls="cx-pal-list" aria-autocomplete="list" placeholder="Search components, pages, lessons, actions…" autocomplete="off" spellcheck="false"><span class="cx-kbd">Esc</span></div><div class="cx-pal-list" id="cx-pal-list" role="listbox"></div><div class="cx-pal-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div></div>';
+    scrim.innerHTML = '<div class="cx-palette" role="dialog" aria-modal="true" aria-label="Command menu"><div class="cx-pal-in">' + icon('search') + '<input type="text" role="combobox" aria-expanded="true" aria-controls="cx-pal-list" aria-autocomplete="list" aria-describedby="cx-pal-status" placeholder="Search components, pages, lessons, actions…" autocomplete="off" spellcheck="false"><span class="cx-kbd">Esc</span></div><div class="cx-sr" id="cx-pal-status" role="status" aria-live="polite" aria-atomic="true"></div><div class="cx-pal-list" id="cx-pal-list" role="listbox" aria-label="Command results"></div><div class="cx-pal-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div></div>';
     document.body.appendChild(scrim);
-    var input = $('input', scrim), list = $('.cx-pal-list', scrim), items = [], sel = 0;
+    var input = $('input', scrim), list = $('.cx-pal-list', scrim), status = $('#cx-pal-status', scrim), items = [], sel = 0;
     var ACTIONS = [
       ['Switch theme', function () { var i = THEMES.map(function (t) { return t.k; }).indexOf(document.documentElement.getAttribute('data-theme')); applyTheme(THEMES[(i + 1) % THEMES.length].k); }, 'moon'],
       ['Create a website or funnel', function () { location.hash = '#create'; }, 'plus'],
@@ -420,6 +463,7 @@
     ];
     function close() { scrim.remove(); document.removeEventListener('keydown', key, true); if (prev && prev.focus) prev.focus(); }
     function build() {
+      input.removeAttribute('aria-activedescendant');
       var q = input.value.trim(), ql = q.toLowerCase(), groups = [];
       var pages = PAGES.filter(function (p) { return !q || p[0].toLowerCase().indexOf(ql) !== -1; }).slice(0, q ? 6 : 8);
       if (pages.length) groups.push(['Pages', pages.map(function (p) { return { label: p[0], ic: p[2], go: function () { location.hash = p[1]; } }; })]);
@@ -435,14 +479,19 @@
       groups.forEach(function (g) { html += '<div class="cx-pal-g" role="presentation">' + g[0] + '</div>'; g[1].forEach(function (it) { html += '<div class="cx-pal-item" role="option" id="cx-pal-' + items.length + '" data-i="' + items.length + '" aria-selected="false">' + icon(it.ic) + '<span>' + esc(it.label) + '</span>' + (it.hint ? '<small>' + esc(it.hint) + '</small>' : '') + '</div>'; items.push(it); }); });
       if (!items.length) html = '<div class="cx-empty" style="margin:10px;padding:24px"><p>No matches for "' + esc(q) + '". Try "button", "pricing" or "playground".</p></div>';
       list.innerHTML = html; sel = 0; mark();
+      status.textContent = items.length ? items.length + ' results available.' : 'No command results for ' + q + '.';
       $$('.cx-pal-item', list).forEach(function (n) { n.onclick = function () { run(+n.getAttribute('data-i')); }; n.onmousemove = function () { sel = +n.getAttribute('data-i'); mark(); }; });
     }
-    function mark() { $$('.cx-pal-item', list).forEach(function (n, i) { n.setAttribute('aria-selected', String(i === sel)); if (i === sel) { input.setAttribute('aria-activedescendant', n.id); n.scrollIntoView({ block: 'nearest' }); } }); }
+    function mark() {
+      var options = $$('.cx-pal-item', list), active = options[sel];
+      if (!active) input.removeAttribute('aria-activedescendant');
+      options.forEach(function (n, i) { n.setAttribute('aria-selected', String(i === sel)); if (i === sel) { input.setAttribute('aria-activedescendant', n.id); n.scrollIntoView({ block: 'nearest' }); } });
+    }
     function run(i) { var it = items[i]; if (!it) return; close(); it.go(); }
     function key(e) {
       if (e.key === 'Escape') { e.preventDefault(); close(); }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); mark(); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); mark(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); if (items.length) sel = Math.min(items.length - 1, sel + 1); mark(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (items.length) sel = Math.max(0, sel - 1); mark(); }
       else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
       else if (e.key === 'Tab') { e.preventDefault(); input.focus(); }
     }
@@ -503,8 +552,16 @@
     var qs = Object.keys(q).filter(function (k) { return q[k] !== '' && q[k] != null && q[k] !== false; }).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(q[k]); }).join('&');
     history.replaceState(null, '', '#' + path + (qs ? '?' + qs : ''));
   };
+  var AUTH_VIEWS = { login: 1, signup: 1, 'set-password': 1, 'admin/login': 1 };
   CX.tryRoute = function (hash, app) {
+    /* A pending logout is not authorization state, but every initialized route must
+       preserve concealment until the server confirms revocation. */
+    if (CX.auth && CX.auth.guardPendingSignOut && CX.auth.guardPendingSignOut()) return true;
     var r = parse(hash || location.hash || '#home');
+    if (!AUTH_VIEWS[r.path] && !AUTH_VIEWS[r.view] && CX.auth && CX.auth.loaded && !CX.auth.user && !CX.auth.offline) {
+      location.hash = '#login';
+      return true;
+    }
     var handler = views[r.path] ? r.path : views[r.view] ? r.view : null;
     if (!handler) {
       var legacyView = r.view.split('-')[0];
@@ -516,7 +573,8 @@
     if (LAB && LAB.beforeRoute) try { LAB.beforeRoute(r.path); } catch (e) {}
     app.innerHTML = '';
     app.classList.remove('lab-view');
-    $$('.sb a.nl').forEach(function (a) { var v = a.getAttribute('data-v'); a.classList.toggle('on', v === r.path || v === r.view); if (v === r.path || v === r.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var exact = $$('.sb a.nl').some(function (a) { return a.getAttribute('data-v') === r.path; });
+    $$('.sb a.nl').forEach(function (a) { var v = a.getAttribute('data-v'), on = exact ? v === r.path : v === r.view; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $$('.cx-topnav a').forEach(function (a) { if (a.getAttribute('data-nav') === r.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     var sb = $('#sb'); if (sb) sb.classList.remove('on');
     var root = el('div', { class: 'cxp' });

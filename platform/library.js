@@ -95,8 +95,7 @@
     var fg = $('[data-featured]', root); featured.forEach(function (r) { fg.appendChild(CX.card(r)); });
     $('[data-search]', root).onsubmit = function (e) {
       e.preventDefault(); var v = $('#cx-home-q', root).value.trim(); if (!v) { location.hash = '#components'; return; }
-      var words = v.split(/\s+/).length;
-      location.hash = words > 3 ? '#ai?mode=generate&run=1&prompt=' + encodeURIComponent(v) : '#components?q=' + encodeURIComponent(v);
+      location.hash = '#components?q=' + encodeURIComponent(v);
     };
     var ad = $('[data-ai-demo]', root);
     ad.innerHTML = '<div class="cx-stack"><div class="cx-disclose">' + icon('spark') + 'Example request in demo mode</div><p style="margin:0;font-family:var(--font-code);font-size:13px">"a glowing blue pricing table with three plans"</p><div class="cx-row"><span class="cx-badge pri">title</span><span class="cx-badge">code</span><span class="cx-badge">variants</span><span class="cx-badge">properties</span><span class="cx-badge vio">accessibility</span><span class="cx-badge warn">warnings</span></div><a class="btn sm" href="#ai?mode=generate&prompt=' + encodeURIComponent('a glowing blue pricing table with three plans') + '">Run this example</a></div>';
@@ -148,8 +147,11 @@
       var gname = st.group ? (reg.groups.filter(function (g) { return g.k === st.group; })[0] || {}).n : '';
       $('[data-count]', root).textContent = res.length + ' component' + (res.length === 1 ? '' : 's') + (gname ? ' in ' + gname : '') + (st.q ? ' matching "' + st.q + '"' : '');
       if (!res.length) {
+        var alternatives = st.q && window.CodelySearch ? CodelySearch.suggest(reg.list, st.q, { limit: 3 }) : [];
         box.className = 'cx-results';
-        box.innerHTML = '<div class="cx-empty"><div data-m></div><h3>' + 'No components match' + '</h3><p>' + 'Try fewer words, another category, or clear the filters. You can also describe it in AI Studio.' + '</p><div class="cx-row"><button type="button" class="btn sm" data-clear>Clear filters</button><a class="btn sm pri" href="#ai?mode=generate&prompt=' + encodeURIComponent(st.q) + '">' + icon('spark') + 'Describe it in AI Studio</a></div></div>';
+        box.innerHTML = '<div class="cx-empty"><div data-m></div><h3>No components match</h3><p>Nothing in the approved registry satisfies the full request. Try fewer words, another category, or clear the filters.</p>' +
+          (alternatives.length ? '<div class="cx-mt-s"><strong>Related alternatives</strong><p>These match part of your request; they are not exact results.</p><div class="cx-row">' + alternatives.map(function (item) { return '<a class="btn sm" href="#component/' + esc(item.record.slug) + '">' + esc(item.record.name) + '</a>'; }).join('') + '</div></div>' : '') +
+          '<div class="cx-row cx-mt-s"><button type="button" class="btn sm" data-clear>Clear filters</button><a class="btn sm pri" href="#ai?mode=generate&prompt=' + encodeURIComponent(st.q) + '">' + icon('spark') + 'Describe it in AI Studio</a></div></div>';
         $('[data-m]', box).appendChild(CX.mascot('sleeping', 80));
         $('[data-clear]', box).onclick = function () { st = { q: '', group: preset.group || '', tag: '', fw: '', lvl: '', sort: '', view: st.view, n: PAGE }; $('#cx-xq', root).value = ''; ['#cx-f-fw', '#cx-f-lvl', '#cx-sort'].forEach(function (s) { $(s, root).value = ''; }); $$('[data-tag]', root).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); counts(); update(); };
       } else res.slice(0, st.n).forEach(function (rec) { box.appendChild(CX.card(rec)); });
@@ -243,7 +245,7 @@
       '<a class="btn" href="#playground/' + rec.slug + '">' + icon('code') + 'Open in Playground</a><a class="btn" href="#prompts/ui-component-from-brief?component=' + rec.id + '">' + icon('book') + 'Implementation brief</a><a class="btn vio" href="#ai?mode=remix&component=' + rec.id + '">' + icon('spark') + 'Modify in AI Studio</a></div></div>' +
       '<div class="cx-split"><div data-stage></div><aside class="cx-stack"><div class="cx-card"><h2 style="font-size:16px;margin-bottom:10px">Variants</h2><div class="cx-variants" role="group" aria-label="Variants">' + VARIANTS.map(function (v) { return '<button type="button" class="cx-chip" data-var="' + v.k + '" aria-pressed="' + (v.k === variant) + '">' + esc(v.n) + '</button>'; }).join('') + '</div>' + (kit ? '' : '<p class="cx-hint cx-mt-s">Set an active <a href="#brand-kits">brand kit</a> to get a variant in your brand.</p>') + '</div>' +
       '<div class="cx-card"><div class="cx-row" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:16px">Customize</h2><button type="button" class="btn xs" data-resetc>' + icon('reset') + 'Reset</button></div><div class="cx-ctrls" data-ctrls></div><p class="cx-hint" style="margin:10px 0 0">Changes update the preview and supported downloads. Edit text and layout in Playground.</p></div></aside></div>' +
-      '<section class="cx-section" aria-labelledby="cx-code-h"><div class="cx-row" style="justify-content:space-between"><h2 id="cx-code-h">Code</h2><div class="cx-row"><button type="button" class="btn sm" data-guide>' + icon('book') + 'Platform paste guide</button><button type="button" class="btn sm" data-copyall>' + icon('copy') + 'Copy all current files</button><button type="button" class="btn sm pri" data-zip>' + icon('download') + 'Download ZIP (all formats)</button></div></div><div class="cx-tabs cx-mt-s" role="tablist" aria-label="Code format" data-fmts></div><div class="cx-mt-s" data-code></div><div class="cx-info cx-mt-s" data-install></div></section>' +
+      '<section class="cx-section" aria-labelledby="cx-code-h"><div class="cx-row" style="justify-content:space-between"><h2 id="cx-code-h">Code</h2><div class="cx-row"><button type="button" class="btn sm" data-guide>' + icon('book') + 'Platform paste guide</button><button type="button" class="btn sm" data-copyall>' + icon('copy') + 'Copy all current files</button><button type="button" class="btn sm pri" data-zip>' + icon('download') + 'Download ZIP (all formats)</button></div></div><div class="cx-tabs cx-mt-s" role="tablist" aria-label="Code format" data-fmts></div><div class="cx-mt-s" id="cx-format-panel" role="tabpanel" data-code></div><div class="cx-info cx-mt-s" data-install></div></section>' +
       '<section class="cx-section" aria-labelledby="cx-a11y-h"><h2 id="cx-a11y-h">Accessibility</h2><div class="cx-info"><div class="cx-card"><h3>Notes</h3><ul>' + rec.accessibility.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div><div class="cx-card" data-a11y><h3>Automated check</h3></div></div></section>' +
       '<section class="cx-section" aria-labelledby="cx-meta-h"><h2 id="cx-meta-h">Details</h2><div class="cx-info"><div class="cx-card"><h3>Dependencies</h3><ul>' + (rec.dependencies.length ? rec.dependencies.map(function (d) { return '<li>' + esc(d.name) + (d.optional ? ' (optional)' : '') + '</li>'; }).join('') : '<li>None. Plain HTML, CSS' + (rec.code.js ? ' and JavaScript' : '') + '.</li>') + '</ul></div>' +
       '<div class="cx-card"><h3>Browser support</h3><p class="cx-muted" style="margin:0 0 6px;font-size:14px">' + esc(rec.compat.baseline) + '</p><ul>' + rec.compat.features.map(function (f) { return '<li><b style="color:var(--c-text)">' + esc(f.feature) + ':</b> ' + esc(f.support) + '</li>'; }).join('') + '</ul></div>' +
@@ -283,15 +285,23 @@
 
     /* code tabs: only formats with real code */
     var formats = CodelyConvert.formats(rec), curFmt = formats[0], viewer = null;
-    $('[data-fmts]', root).innerHTML = formats.map(function (f) { return '<button type="button" role="tab" class="cx-tab" data-f="' + f + '" aria-selected="' + (f === curFmt) + '">' + FW_LABEL[f] + '</button>'; }).join('');
+    $('[data-fmts]', root).innerHTML = formats.map(function (f) { return '<button type="button" role="tab" class="cx-tab" id="cx-format-' + f + '" aria-controls="cx-format-panel" tabindex="' + (f === curFmt ? '0' : '-1') + '" data-f="' + f + '" aria-selected="' + (f === curFmt) + '">' + FW_LABEL[f] + '</button>'; }).join('');
+    function selectFormat(b, focusTab) {
+      curFmt = b.getAttribute('data-f');
+      $$('[data-f]', root).forEach(function (x) { var active = x === b; x.setAttribute('aria-selected', String(active)); x.tabIndex = active ? 0 : -1; });
+      $('[data-code]', root).setAttribute('aria-labelledby', b.id);
+      renderCode();
+      if (focusTab) b.focus();
+    }
     $$('[data-f]', root).forEach(function (b) {
-      b.onclick = function () { curFmt = b.getAttribute('data-f'); $$('[data-f]', root).forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); }); renderCode(); };
-      b.onkeydown = function (e) { var tabs = $$('[data-f]', root), i = tabs.indexOf(b); if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; n.focus(); n.click(); } };
+      b.onclick = function () { selectFormat(b, false); };
+      b.onkeydown = function (e) { var tabs = $$('[data-f]', root), i = tabs.indexOf(b), n = null; if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length]; else if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length]; else if (e.key === 'Home') n = tabs[0]; else if (e.key === 'End') n = tabs[tabs.length - 1]; if (n) { e.preventDefault(); selectFormat(n, true); } };
     });
+    $('[data-code]', root).setAttribute('aria-labelledby', 'cx-format-' + curFmt);
     function built() { return CodelyConvert.build(curFmt, fmt(CX.exportCode(rec, current()))); }
     function renderCode() {
       var out = built();
-      if (!viewer) { viewer = CX.codeViewer(out.files, { onCopy: function () { CX.store.bump(rec.id, 'copy'); } }); $('[data-code]', root).appendChild(viewer); }
+      if (!viewer) { viewer = CX.codeViewer(out.files, { onCopy: function () { CX.store.bump(rec.id, 'copy'); CX.recordRecentCopy(rec.id); } }); $('[data-code]', root).appendChild(viewer); }
       else viewer.setFiles(out.files);
       $('[data-install]', root).innerHTML = '<div class="cx-card"><h3>Install</h3><p class="cx-muted" style="font-size:14px;margin:0 0 6px">' + (out.dependencies.length ? 'Needs: ' + out.dependencies.map(function (d) { return '<code>' + esc(d) + '</code>'; }).join(' ') : 'No dependencies.') + '</p><pre class="cx-mono" style="white-space:pre-wrap;margin:0;padding:10px;border-radius:8px;background:var(--c-bg-2);border:1px solid var(--c-border)">' + esc(out.install) + '</pre></div>' +
         '<div class="cx-card"><h3>Where it goes</h3><p class="cx-muted" style="font-size:14px;margin:0">' + esc(out.placement) + '</p></div>' +

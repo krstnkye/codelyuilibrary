@@ -11,13 +11,13 @@
   var SVG_EYE_OFF = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l14 14"/><path d="M8.2 5.3A8.6 8.6 0 0 1 10 5c5.5 0 8.5 5 8.5 5a14 14 0 0 1-2.3 2.9M5.6 6.6C3.1 8 1.5 10 1.5 10s3 6 8.5 6a8 8 0 0 0 3.5-.8"/><path d="M8.3 8.4a2.5 2.5 0 0 0 3.3 3.3"/></svg>';
 
   /* ---------------- client for /api/auth ---------------- */
-  var auth = CX.auth = { user: null, csrf: '', loaded: false, offline: false, signup: true, listeners: [] };
+  var auth = CX.auth = { user: null, csrf: '', loaded: false, offline: false, signup: true, dataEnvironment: null, listeners: [] };
   auth.onChange = function (fn) { auth.listeners.push(fn); };
   function changed() { auth.listeners.forEach(function (fn) { try { fn(auth.user); } catch (e) { console.error(e); } }); }
   auth.refresh = function () {
     return fetch('/api/auth/session', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
-      .then(function (j) { auth.user = j.user; auth.csrf = j.csrfToken; auth.signup = j.signup !== false; auth.loaded = true; auth.offline = false; changed(); return auth.user; })
+      .then(function (j) { auth.user = j.user; auth.csrf = j.csrfToken; auth.signup = j.signup !== false; auth.dataEnvironment = j.dataEnvironment || null; auth.loaded = true; auth.offline = false; changed(); return auth.user; })
       .catch(function () { auth.user = null; auth.loaded = true; auth.offline = true; changed(); return null; });
   };
   auth.ready = function () { return auth.loaded ? Promise.resolve(auth.user) : auth.refresh(); };
@@ -36,14 +36,137 @@
     }, function () { var e = new Error('Cannot reach the Codely server. Start it with npm start, then reload.'); e.status = 0; throw e; });
   };
   /* The app is only served to signed-in members. When the session ends, reload: the server then sends
-     the sign-in page instead of the app, and nothing from the app stays on screen. */
-  function leave() { auth.user = null; try { location.replace('/#login'); } catch (e) {} location.reload(); }
+     the sign-in page instead of the app, and nothing from the app stays on screen.
+     Guard against a reload loop: if we already tried leaving recently, do not reload again. */
+  var leaveGuard = 0;
+  function leave() {
+    auth.user = null;
+    var now = Date.now();
+    if (now - leaveGuard < 5000) return;
+    leaveGuard = now;
+    var app = document.getElementById('app');
+    if (app) app.innerHTML = '';
+    var sb = document.getElementById('sb');
+    if (sb) sb.style.display = 'none';
+    try { sessionStorage.removeItem('codely-signin-cue'); } catch (e) {}
+    try { localStorage.removeItem('codely-workspace-draft'); } catch (e) {}
+    try { location.replace('/#login'); } catch (e) {}
+    location.reload();
+  }
+  function concealApp() {
+    var app = document.getElementById('app');
+    if (app) app.innerHTML = '';
+    var sb = document.getElementById('sb');
+    if (sb) sb.style.display = 'none';
+  }
+  /* Durable pending sign-out (candidate, awaiting Codex 01 review).
+     The pending marker is a flag and a timestamp only, never a credential.
+     - The sessionStorage key (existing) keeps per-tab behaviour.
+     - The localStorage key survives a browser restart and reaches every tab through
+       the storage event, so all open tabs conceal content together.
+     A tab reports success only after the server confirms there is no session:
+     /api/auth/logout succeeded, or /api/auth/session answered with no user.
+     A network failure is never treated as signed out. */
+  var PENDING = 'codely-signout-pending';
+  function setPending() {
+    try { sessionStorage.setItem(PENDING, '1'); } catch (e) {}
+    try { localStorage.setItem(PENDING, JSON.stringify({ at: Date.now() })); } catch (e) {}
+  }
+  function clearPending() {
+    try { sessionStorage.removeItem(PENDING); } catch (e) {}
+    try { localStorage.removeItem(PENDING); } catch (e) {}
+  }
+  function storedPending() {
+    try { if (sessionStorage.getItem(PENDING) === '1') return true; } catch (e) {}
+    try { return !!localStorage.getItem(PENDING); } catch (e) { return false; }
+  }
+  function localPending() { try { return !!localStorage.getItem(PENDING); } catch (e) { return false; } }
+  var retryTimer = null, retryDelay = 5000, revoking = false;
+  function confirmedSignedOut() {
+    auth.signOutPending = false; clearPending();
+    if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+    try { sessionStorage.clear(); } catch (e) {}
+    leave();
+  }
+  /* Ask the server: revoke if a session is still there, confirm if it is gone. */
+  function revokePending() {
+    if (revoking || (!storedPending() && !auth.signOutPending)) return Promise.resolve();
+    revoking = true;
+    return auth.refresh().then(function (u) {
+      if (!u && !auth.offline) return confirmedSignedOut();
+      if (auth.offline) throw new Error('The server could not be reached. Your session may still be active.');
+      return auth.post('/api/auth/logout', {}).then(confirmedSignedOut);
+    }).then(function () { revoking = false; }, function (e) {
+      revoking = false;
+      var msg = $('[data-signout-status]', document); if (msg) msg.textContent = (e && e.message) || 'Sign-out is still pending.';
+      var b = $('[data-retry-signout]', document); if (b) { b.disabled = false; b.textContent = 'Retry sign out'; }
+      scheduleRetry();
+    });
+  }
+  function scheduleRetry() {
+    if (retryTimer) clearTimeout(retryTimer);
+    retryTimer = setTimeout(function () { retryTimer = null; revokePending(); }, retryDelay);
+    retryDelay = Math.min(retryDelay * 2, 60000);
+  }
+  function showSignOutRetry(errorMsg) {
+    concealApp();
+    var app = document.getElementById('app');
+    auth.signOutPending = true;
+    if (!storedPending()) setPending();
+    if (!app) return;
+    /* Route guards, visibility checks and cross-tab storage events can all reach
+       this function while the same sign-out is pending. Preserve the existing
+       controls so a keyboard or pointer activation cannot lose its target. */
+    var existing = $('[data-retry-signout]', app);
+    if (existing) {
+      var currentStatus = $('[data-signout-status]', app);
+      if (currentStatus && errorMsg) currentStatus.textContent = errorMsg;
+      scheduleRetry();
+      return;
+    }
+    app.innerHTML = '<div style="max-width:400px;margin:120px auto;padding:24px;text-align:center;font-family:var(--font-body,Inter,sans-serif);color:var(--c-text,#F5F5F0)">' +
+      '<h2 style="margin:0 0 12px">Sign-out interrupted</h2>' +
+      '<p data-signout-status role="status" style="color:var(--c-muted,#999);margin:0 0 20px">' + U.esc(errorMsg || 'The server could not be reached. Your session may still be active.') + '</p>' +
+      '<p style="color:var(--c-muted,#999);margin:0 0 20px;font-size:13px">Protected content is hidden while sign-out is pending. Codely retries automatically when your connection is restored.</p>' +
+      '<button type="button" class="btn pri" data-retry-signout>Retry sign out</button>' +
+      '</div>';
+    var retry = $('[data-retry-signout]', app);
+    if (retry) retry.onclick = function () {
+      retry.disabled = true; retry.textContent = 'Signing out…';
+      retryDelay = 5000; revokePending();
+    };
+    scheduleRetry();
+  }
+  window.addEventListener('online', function () { if (storedPending()) { retryDelay = 5000; revokePending(); } });
+  /* Another tab started or finished a sign-out. */
+  window.addEventListener('storage', function (e) {
+    if (e.key !== PENDING && e.key !== null) return;
+    if (localPending()) { if (!auth.signOutPending) showSignOutRetry('Signing out in another tab…'); return; }
+    if (!auth.signOutPending) return;
+    /* Cleared elsewhere: believe it only after the server agrees. */
+    auth.refresh().then(function (u) {
+      if (!u && !auth.offline) confirmedSignedOut();
+      else if (u && !localPending()) { auth.signOutPending = false; try { sessionStorage.removeItem(PENDING); } catch (e) {} location.reload(); }
+    });
+  });
   auth.signOut = function () {
-    return auth.post('/api/auth/logout', {}).then(leave, function (e) { CX.notify(e.message, 'error'); });
+    concealApp();
+    auth.signOutPending = true;
+    setPending();
+    return auth.post('/api/auth/logout', {}).then(confirmedSignedOut, function (e) {
+      showSignOutRetry(e.message);
+    });
   };
 
   /* Only allow in-app routes as the place to return to after signing in. */
   function safeNext(n) { n = String(n || ''); return /^[a-z0-9][a-z0-9\/_-]{0,80}$/i.test(n) && !/^(login|signup|set-password|admin\/login)$/.test(n) ? n : ''; }
+  function resetSidebarAfterLogin() {
+    document.documentElement.classList.add('sb-collapsed');
+    try { localStorage.setItem('codely-sb-collapsed', '1'); } catch (e) {}
+    var sidebar = document.getElementById('sb'), burger = document.getElementById('burger');
+    if (sidebar) sidebar.classList.remove('on');
+    if (burger) { burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Show sidebar'); burger.title = 'Show sidebar'; }
+  }
 
   /* ---------------- shared form pieces ---------------- */
   function field(id, label, type, attrs, hint) {
@@ -177,10 +300,11 @@
         busy(form, true, 'Signing in…');
         auth.post(admin ? '/api/auth/admin/login' : '/api/auth/login', { email: email, password: pw }).then(function (j) {
           $('#au-pass', form).value = '';
-          auth.user = j.user; changed();
+          auth.user = j.user; clearPending(); changed();
           if (j.user.mustChangePassword) { location.hash = '#set-password' + (next ? '?next=' + encodeURIComponent(next) : ''); return; }
           CX.notify(admin ? 'Signed in to the admin console.' : 'Welcome back' + (j.user.name ? ', ' + j.user.name : '') + '.');
-          location.hash = '#' + (admin ? 'admin' : (next || 'components'));
+          if (!admin) resetSidebarAfterLogin();
+          location.hash = '#' + (admin ? 'admin' : 'home');
         }, function (err) {
           busy(form, false); $('#au-pass', form).value = '';
           showError(form, err.message, err.field === 'email' ? 'au-email' : '');
@@ -523,13 +647,28 @@
     auth.onChange(draw); draw();
   }
   var baseInit = CX.init;
+  var watchPending = false;
+  function isSignOutPending() { return auth.signOutPending || storedPending(); }
+  auth.guardPendingSignOut = function () {
+    if (!isSignOutPending()) return false;
+    showSignOutRetry('Finishing an interrupted sign-out…');
+    revokePending();
+    return true;
+  };
   function watch() {
-    auth.refresh().then(function (u) { if (!u && !auth.offline) leave(); });
+    if (watchPending) return;
+    if (isSignOutPending()) { showSignOutRetry('Sign-out was interrupted. Your session may still be active.'); return; }
+    watchPending = true;
+    auth.refresh().then(function (u) {
+      watchPending = false;
+      if (!u && !auth.offline) leave();
+    }, function () { watchPending = false; });
   }
   CX.init = function (capi) {
+    if (auth.guardPendingSignOut()) return;
     baseInit(capi); mountTopbar(); mountSidebar(); watch();
     setInterval(watch, 60000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) watch(); });
-    window.addEventListener('pageshow', function (e) { if (e.persisted) watch(); }); // back button after signing out
+    window.addEventListener('pageshow', function (e) { if (e.persisted) watch(); });
   };
 })();

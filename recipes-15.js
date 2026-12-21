@@ -355,7 +355,8 @@ css:`.clf-cats{max-width:1000px;margin:0 auto;padding:40px 20px;font:14px Inter,
 .clf-cats a:hover i{transform:translateX(4px)}
 .clf-cats a:focus-visible{outline:3px solid #F5F5F0;outline-offset:3px}
 @media (max-width:720px){.clf-cats ul{grid-template-columns:1fr 1fr}}
-@media (prefers-reduced-motion:reduce){.clf-cats a,.clf-cats a::before,.clf-cats i{transition:none}}`,
+@media (prefers-reduced-motion:reduce){.clf-cats a,.clf-cats a::before,.clf-cats i{transition:none}}
+@media (max-width:319px){:where(body) .clf-cats{padding:32px 14px}.clf-cats ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.clf-cats a{padding:12px}.clf-cats b{font-size:15px;overflow-wrap:break-word}}`,
 js:``});
 
 R({c:'ecommerce', n:'Flash Sale Product Strip', d:'A horizontal scroller of deal cards with a shared countdown, discount badges and "sold" progress bars.', l:'Medium', s:'.clf-flash', p:'full', tags:['sale','countdown','deals'],

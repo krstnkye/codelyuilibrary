@@ -165,11 +165,15 @@
       fonts[key] = String(inputFonts[key] || '').replace(/[^A-Za-z0-9 -]/g, '').slice(0, 60);
     });
     var radius = Number(value.radius); if (!isFinite(radius)) radius = 12;
-    return {
+    var out = {
       name: text(value.name || 'Project design system', LIMITS.name, 'designSystem.name', true), colors: colors, fonts: fonts,
       radius: Math.max(0, Math.min(40, Math.round(radius))), spacing: ['compact', 'comfortable', 'spacious'].indexOf(value.spacing) === -1 ? 'comfortable' : value.spacing,
       shadow: ['none', 'soft', 'strong', 'glow'].indexOf(value.shadow) === -1 ? 'soft' : value.shadow, mode: ['dark', 'light', 'both'].indexOf(value.mode) === -1 ? 'dark' : value.mode
     };
+    if (value.direction != null) out.direction = text(String(value.direction), 80, 'designSystem.direction', false);
+    var md = Number(value.motionDuration); if (isFinite(md) && md > 0) out.motionDuration = Math.max(0, Math.min(10000, Math.round(md)));
+    if (typeof value.motionEasing === 'string' && value.motionEasing) out.motionEasing = text(value.motionEasing, 120, 'designSystem.motionEasing', false);
+    return out;
   }
 
   function normalize(input) {

@@ -20,11 +20,18 @@
     check: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>'
   };
 
+  /* The server confirmed there is no session (or a new sign-in succeeded): a pending
+     sign-out marker left by the app (platform/account.js) is now satisfied. */
+  function clearSignOutPending() {
+    try { localStorage.removeItem('codely-signout-pending'); } catch (e) {}
+    try { sessionStorage.removeItem('codely-signout-pending'); } catch (e) {}
+  }
+
   /* ---------------- server calls ---------------- */
   function refresh() {
     return fetch('/api/auth/session', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(function (j) { state.user = j.user; state.csrf = j.csrfToken; state.signup = j.signup !== false; state.offline = false; })
+      .then(function (j) { state.user = j.user; state.csrf = j.csrfToken; state.signup = j.signup !== false; state.offline = false; if (!j.user) clearSignOutPending(); })
       .catch(function () { state.offline = true; });
   }
   function post(url, body, retried) {
@@ -40,7 +47,11 @@
   }
   /* Only in-app routes may be the place to go after signing in. */
   function safeNext(n) { n = String(n || ''); return /^[a-z0-9][a-z0-9\/_-]{0,80}$/i.test(n) && !/^(login|signup|set-password|admin\/login)$/.test(n) ? n : ''; }
-  function enterApp(hash) { location.replace('/#' + (hash || 'components')); location.reload(); }
+  function enterApp(hash) {
+    if (!hash) { try { localStorage.setItem('codely-sb-collapsed', '1'); } catch (e) {} }
+    try { sessionStorage.setItem('codely-signin-cue', String(Date.now())); } catch (e2) {}
+    location.replace('/#' + (hash || 'home')); location.reload();
+  }
 
   /* ---------------- shared pieces ---------------- */
   function field(id, label, type, attrs, hint) {
@@ -117,9 +128,9 @@
       if (!pw) return showError(form, 'Enter your password.', 'au-pass');
       busy(form, true, 'Signing in…');
       post(admin ? '/api/auth/admin/login' : '/api/auth/login', { email: email, password: pw }).then(function (j) {
-        $('#au-pass', form).value = ''; state.user = j.user;
+        $('#au-pass', form).value = ''; state.user = j.user; clearSignOutPending();
         if (j.user.mustChangePassword) { location.hash = '#set-password' + (next ? '?next=' + encodeURIComponent(next) : ''); return; }
-        enterApp(admin ? 'admin' : next);
+        enterApp('');
       }, function (err) {
         busy(form, false); $('#au-pass', form).value = '';
         showError(form, err.message, err.field === 'email' ? 'au-email' : '');
@@ -184,7 +195,7 @@
     var m = /(?:^|&)next=([^&]*)/.exec(qi === -1 ? '' : h.slice(qi + 1)); if (m) try { next = safeNext(decodeURIComponent(m[1])); } catch (e) {}
     if (!next && path && !/^(login|signup|set-password|admin\/login)$/.test(path)) next = safeNext(path); // came here from a link into the app
     if (state.user && state.user.mustChangePassword) return setPassword(next);
-    if (state.user) return enterApp(next || (state.user.role === 'admin' ? 'admin' : ''));
+    if (state.user) return enterApp(next || '');
     if (path === 'signup') return requestAccess();
     if (path === 'admin/login' || path === 'admin') return signIn(true, '');
     return signIn(false, next);

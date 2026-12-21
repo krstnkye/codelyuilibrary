@@ -24,7 +24,9 @@ const provider = createProvider({ env: env });
 const AIContract = require('./core/ai-contract.js');
 const { createAuth } = require('./server/auth.js');
 const dataDir = path.resolve(env.CODELY_DATA_DIR || path.join(__dirname, '.data'));
-const auth = createAuth({ dataDir: dataDir, env: env, json: json, beta: !!beta });
+const { resolveDataEnvironment, publicEnvironment } = require('./server/data-environment.js');
+const dataEnvironment = resolveDataEnvironment({ dataDir: dataDir, env: env });
+const auth = createAuth({ dataDir: dataDir, env: env, json: json, beta: !!beta, dataEnvironment: publicEnvironment(dataEnvironment) });
 const { createProjects } = require('./server/projects.js');
 const projects = createProjects({ dataDir: dataDir, auth: auth, json: json });
 const { createClientWorkspaces } = require('./server/client-workspaces.js');
@@ -223,8 +225,20 @@ if (require.main === module) {
     const shown = host === '0.0.0.0' || host === '127.0.0.1' || host === '::1' ? 'localhost' : host;
     console.log('Codely is running at http://' + shown + ':' + port);
     if (beta) console.log('Controlled beta: ' + betaInventory.configuredTesters + ' invitations, ' + betaInventory.administrators + ' administrator(s), open ' + beta.publicConfig.start + ' to ' + beta.publicConfig.gateEnd + (beta.feedbackUrl ? '' : '. WARNING: feedback URL is not configured'));
+    console.log('Data environment: ' + dataEnvironment.label + ' (' + dataEnvironment.id + ')');
+    if (beta) console.log('Controlled beta: ' + betaInventory.configuredTesters + ' invitations, ' + betaInventory.administrators + ' administrator(s), open ' + beta.publicConfig.start + ' to ' + beta.publicConfig.gateEnd + (beta.feedbackUrl ? '' : '. WARNING: feedback URL is not configured'));
     if (port !== 8080) console.log('Note: Codely normally runs on port 8080. This run uses port ' + port + ' because it was asked for.');
     console.log(s.configured ? 'AI Studio: connected to ' + s.provider + ' (' + s.model + ')' : 'AI Studio: demo mode (' + s.reason + ')');
+    if (process.env.NODE_ENV !== 'production') {
+      let rev = '(unknown)';
+      try { rev = require('child_process').execSync('git rev-parse --short HEAD', { cwd: root, timeout: 3000 }).toString().trim(); } catch (e) {}
+      console.log('--- DEV DIAGNOSTIC ---');
+      console.log('Source directory: ' + root);
+      console.log('Build revision:  ' + rev);
+      console.log('Server PID:      ' + process.pid);
+      console.log('Started at:      ' + new Date().toISOString());
+      console.log('----------------------');
+    }
   });
 }
-module.exports = { beta: beta, server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, projects: projects, clientWorkspaces: clientWorkspaces, handle: handle };
+module.exports = { beta: beta, server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, projects: projects, clientWorkspaces: clientWorkspaces, dataEnvironment: publicEnvironment(dataEnvironment), handle: handle };

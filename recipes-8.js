@@ -34,7 +34,8 @@ R({c:'pagination',n:'Dots Pagination',d:'Minimal dot indicators that stretch on 
 h:`<div class="cl-dpag" role="tablist" aria-label="Pages"><button aria-label="Page 1" aria-selected="true"></button><button aria-label="Page 2" aria-selected="false"></button><button aria-label="Page 3" aria-selected="false"></button><button aria-label="Page 4" aria-selected="false"></button></div>`,
 css:`.cl-dpag{display:flex;gap:8px}
 .cl-dpag button{width:10px;height:10px;padding:0;border-radius:999px;border:0;background:#343A3F;cursor:pointer;transition:width .3s,background .3s}
-.cl-dpag button[aria-selected=true]{width:30px;background:#B9F36B}`,
+.cl-dpag button[aria-selected=true]{width:30px;background:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-dpag,.cl-dpag *,.cl-dpag::before,.cl-dpag::after,.cl-dpag *::before,.cl-dpag *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.cl-dpag').forEach(function(w){var bs=w.querySelectorAll('button');bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.setAttribute('aria-selected',x===b)})}})})})();`});
 
 R({c:'pagination',n:'Load More Button',d:'“Load more” button that reveals extra items with a loading spinner.',l:'Medium',s:'.cl-lmore',
@@ -54,7 +55,8 @@ h:`<form class="cl-xsrch" role="search" onsubmit="event.preventDefault()"><input
 css:`.cl-xsrch{position:relative;display:flex;align-items:center}
 .cl-xsrch input{width:46px;height:46px;padding:0 46px 0 16px;border-radius:999px;border:1px solid #343A3F;background:#22272B;color:#F5F5F0;font:inherit;transition:width .35s cubic-bezier(.4,1.2,.6,1);cursor:pointer}
 .cl-xsrch input:focus,.cl-xsrch input:not(:placeholder-shown){width:280px;outline:none;border-color:#B9F36B;cursor:text}
-.cl-xsrch button{position:absolute;right:0;width:46px;height:46px;border:0;background:none;color:#B9F36B;font-size:22px;pointer-events:none}`});
+.cl-xsrch button{position:absolute;right:0;width:46px;height:46px;border:0;background:none;color:#B9F36B;font-size:22px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.cl-xsrch,.cl-xsrch *,.cl-xsrch::before,.cl-xsrch::after,.cl-xsrch *::before,.cl-xsrch *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'search',n:'Command Palette',d:'⌘K / Ctrl+K command palette with fuzzy filter and keyboard navigation.',l:'Advanced',s:'.cl-cmdk',
 h:`<button class="cl-cmdk-open">Open palette <kbd>Ctrl K</kbd></button>
@@ -88,7 +90,8 @@ css:`.cl-lfg{width:480px;max-width:100%;color:#F5F5F0}
 .cl-lfg .f button.on{background:#B9F36B;color:#151719;border-color:#B9F36B}
 .cl-lfg .g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .cl-lfg .g div{padding:26px 10px;border-radius:12px;background:#22272B;border:1px solid #343A3F;text-align:center;font-size:14px;transition:opacity .3s,transform .3s}
-.cl-lfg .g div.out{opacity:0;transform:scale(.85);position:absolute;pointer-events:none}`,
+.cl-lfg .g div.out{opacity:0;transform:scale(.85);position:absolute;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.cl-lfg,.cl-lfg *,.cl-lfg::before,.cl-lfg::after,.cl-lfg *::before,.cl-lfg *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.cl-lfg').forEach(function(w){var bs=w.querySelectorAll('.f button');bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;w.querySelectorAll('.g div').forEach(function(c){c.classList.toggle('out',f!=='all'&&c.dataset.c!==f)})}})})})();`});
 
 R({c:'search',n:'Search with Suggestions',d:'Autocomplete search box with a dropdown of matching suggestions and highlighted text.',l:'Medium',s:'.cl-sugg',
@@ -144,7 +147,8 @@ css:`.cl-orbit{position:relative;width:240px;height:240px}
 .cl-orbit i:nth-of-type(1){inset:70px}.cl-orbit i:nth-of-type(2){inset:35px;animation-duration:10s}.cl-orbit i:nth-of-type(3){inset:0;animation-duration:16s}
 .cl-orbit s{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#A78BFA}
 .cl-orbit i:nth-of-type(2) s{background:#F5C76B;width:16px;height:16px;top:-8px}.cl-orbit i:nth-of-type(3) s{background:#7dd3fc}
-@keyframes cl-orb{to{transform:rotate(360deg)}}`});
+@keyframes cl-orb{to{transform:rotate(360deg)}}
+@media (max-width:319px){:where(body) .cl-orbit{transform:scale(.75);margin:-30px}}`});
 
 R({c:'decor',n:'CSS Robot Mascot',d:'A tiny blinking robot drawn entirely in CSS. Fun for 404 pages or empty states.',l:'Medium',s:'.cl-robo',
 h:`<div class="cl-robo" aria-hidden="true"><div class="ant"></div><div class="head"><i></i><i></i><span></span></div><div class="body"></div></div>`,
@@ -221,7 +225,8 @@ R({c:'loading',n:'Page Load Progress Bar',d:'Thin top-of-page loading bar like Y
 h:`<div class="cl-tlbar" role="progressbar" aria-label="Page loading"></div><div class="cl-tlbar-demo"><button>Replay</button></div>`,
 css:`.cl-tlbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#B9F36B,#A78BFA);box-shadow:0 0 10px #B9F36B;z-index:9999;transition:width .4s ease,opacity .4s}
 .cl-tlbar-demo{min-height:200px;display:grid;place-items:center;background:#151719}
-.cl-tlbar-demo button{padding:10px 18px;border-radius:10px;border:1px solid #343A3F;background:#22272B;color:#F5F5F0;font:inherit;cursor:pointer}`,
+.cl-tlbar-demo button{padding:10px 18px;border-radius:10px;border:1px solid #343A3F;background:#22272B;color:#F5F5F0;font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cl-tlbar,.cl-tlbar *,.cl-tlbar::before,.cl-tlbar::after,.cl-tlbar *::before,.cl-tlbar *::after,.cl-tlbar-demo,.cl-tlbar-demo *,.cl-tlbar-demo::before,.cl-tlbar-demo::after,.cl-tlbar-demo *::before,.cl-tlbar-demo *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var b=document.querySelector('.cl-tlbar');if(!b)return;function run(){b.style.transition='none';b.style.width='0';b.style.opacity=1;void b.offsetWidth;b.style.transition='';var w=0,t=setInterval(function(){w+=(90-w)*.1;b.style.width=w+'%'},120);
 setTimeout(function(){clearInterval(t);b.style.width='100%';setTimeout(function(){b.style.opacity=0},400)},1500)}run();var r=document.querySelector('.cl-tlbar-demo button');if(r)r.onclick=run})();`});
 
@@ -253,7 +258,8 @@ h:`<div class="cl-stag"><p>Scroll down ↓</p><ul><li>Fast setup</li><li>Brand c
 css:`.cl-stag{min-height:900px;padding:40px 24px;background:#151719;color:#92999F}
 .cl-stag ul{list-style:none;padding:0;margin:420px 0 0;display:grid;gap:10px;max-width:360px}
 .cl-stag li{padding:16px;border-radius:12px;background:#22272B;border:1px solid #343A3F;color:#F5F5F0;opacity:0;transform:translateX(-30px);transition:opacity .5s,transform .5s}
-.cl-stag li.in{opacity:1;transform:none}`,
+.cl-stag li.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.cl-stag,.cl-stag *,.cl-stag::before,.cl-stag::after,.cl-stag *::before,.cl-stag *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('li').forEach(function(l,i){setTimeout(function(){l.classList.add('in')},i*120)});io.unobserve(e.target)}})},{threshold:.2});document.querySelectorAll('.cl-stag ul').forEach(function(u){io.observe(u)})})();`});
 
 R({c:'scroll',n:'Horizontal Scroll Section',d:'Vertical scrolling moves a row of panels sideways (sticky scroll-jacking lite).',l:'Advanced',s:'.cl-hscr',p:'full',
@@ -310,7 +316,8 @@ css:`.cl-mega{position:relative;display:flex;align-items:center;gap:30px;padding
 .cl-mega .promo{display:grid;align-content:end;gap:2px;padding:18px;border-radius:12px;background:linear-gradient(135deg,rgba(185,243,107,.25),rgba(167,139,250,.25));color:#F5F5F0;text-decoration:none}
 .cl-mega .promo small{color:#B9F36B;font-weight:700}.cl-mega .promo span{color:#92999F;font-size:13px}
 .cl-mega-sp{height:260px;background:#151719}
-@media(max-width:640px){.cl-mega .pn{grid-template-columns:1fr}}`,
+@media(max-width:640px){.cl-mega .pn{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.cl-mega,.cl-mega *,.cl-mega::before,.cl-mega::after,.cl-mega *::before,.cl-mega *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.cl-mega .has>button').forEach(function(b){b.onclick=function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')};document.addEventListener('keydown',function(e){if(e.key==='Escape')b.setAttribute('aria-expanded','false')})})})();`});
 
 R({c:'navigation',n:'Collapsible Sidebar Layout',d:'App sidebar with icons and labels that collapses to icons only.',l:'Medium',s:'.cl-csb',p:'full',
@@ -324,7 +331,8 @@ css:`.cl-csb{display:flex;min-height:340px;background:#151719;color:#F5F5F0}
 .cl-csb aside a i{font-style:normal;flex:none;width:20px;text-align:center}
 .cl-csb aside a.on,.cl-csb aside a:hover{background:#2B3136;color:#F5F5F0}.cl-csb aside a.on{box-shadow:inset 3px 0 #B9F36B}
 .cl-csb span{transition:opacity .2s}.cl-csb.mini span{opacity:0}
-.cl-csb main{flex:1;padding:24px}.cl-csb main p{color:#92999F}`,
+.cl-csb main{flex:1;padding:24px}.cl-csb main p{color:#92999F}
+@media (prefers-reduced-motion:reduce){.cl-csb,.cl-csb *,.cl-csb::before,.cl-csb::after,.cl-csb *::before,.cl-csb *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:`(function(){document.querySelectorAll('.cl-csb').forEach(function(w){var b=w.querySelector('.tg');b.onclick=function(){var m=w.classList.toggle('mini');b.setAttribute('aria-expanded',!m);b.setAttribute('aria-label',m?'Expand sidebar':'Collapse sidebar')}})})();`});
 
 R({c:'navigation',n:'Bottom Mobile Tab Bar',d:'App-style bottom navigation for mobile with an active indicator.',l:'Easy',s:'.cl-btab',
@@ -333,7 +341,9 @@ css:`.cl-btab{display:flex;width:360px;max-width:100%;padding:8px;border-radius:
 .cl-btab a{flex:1;display:grid;justify-items:center;gap:2px;padding:6px 0;color:#92999F;font-size:11px;text-decoration:none;position:relative}
 .cl-btab i{font-style:normal;font-size:20px;filter:grayscale(1);transition:.2s}
 .cl-btab a.on{color:#B9F36B}.cl-btab a.on i{filter:none;transform:translateY(-2px)}
-.cl-btab a.on::after{content:"";position:absolute;bottom:-4px;width:5px;height:5px;border-radius:50%;background:#B9F36B}`,
+.cl-btab a.on::after{content:"";position:absolute;bottom:-4px;width:5px;height:5px;border-radius:50%;background:#B9F36B}
+@media (prefers-reduced-motion:reduce){.cl-btab,.cl-btab *,.cl-btab::before,.cl-btab::after,.cl-btab *::before,.cl-btab *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.cl-btab{max-width:100%}.cl-btab,.cl-btab *{box-sizing:border-box}}`,
 js:`(function(){document.querySelectorAll('.cl-btab').forEach(function(n){n.querySelectorAll('a').forEach(function(a){a.onclick=function(e){e.preventDefault();n.querySelectorAll('a').forEach(function(x){x.classList.toggle('on',x===a);x.toggleAttribute('aria-current',x===a)})}})})})();`});
 
 /* ================= BUTTONS / TEXT / HOVER / CARDS / MODALS (new) ================= */
@@ -341,7 +351,8 @@ R({c:'buttons',n:'Glass Button',d:'Frosted translucent button that looks great o
 h:`<div class="cl-gbtn-bg"><a href="#" class="cl-gbtn">Explore Collection</a></div>`,
 css:`.cl-gbtn-bg{padding:40px;border-radius:20px;background:linear-gradient(135deg,#A78BFA,#B9F36B)}
 .cl-gbtn{display:inline-block;padding:14px 28px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-weight:700;text-decoration:none;transition:background .2s,transform .2s;text-shadow:0 1px 2px rgba(0,0,0,.2)}
-.cl-gbtn:hover{background:rgba(255,255,255,.3);transform:translateY(-2px)}`});
+.cl-gbtn:hover{background:rgba(255,255,255,.3);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.cl-gbtn,.cl-gbtn *,.cl-gbtn::before,.cl-gbtn::after,.cl-gbtn *::before,.cl-gbtn *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'buttons',n:'Animated Gradient Border Button',d:'Button with a rotating conic-gradient border.',l:'Medium',s:'.cl-rgb',
 h:`<a href="#" class="cl-rgb"><span>Start building</span></a>`,
@@ -367,14 +378,16 @@ css:`.cl-gah{font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.1;back
 
 R({c:'text',n:'Scramble Text Reveal',d:'Letters scramble through random characters before settling on the real text.',l:'Medium',s:'.cl-scr',
 h:`<h2 class="cl-scr" data-text="ACCESS GRANTED">ACCESS GRANTED</h2>`,
-css:`.cl-scr{font:800 clamp(26px,5vw,44px) 'JetBrains Mono',monospace;color:#B9F36B;letter-spacing:.05em;margin:0;cursor:pointer}`,
-js:`(function(){var ch='!<>-_\\\\/[]{}=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ';document.querySelectorAll('.cl-scr').forEach(function(el){var tx=el.dataset.text;function run(){var f=0;var t=setInterval(function(){el.textContent=tx.split('').map(function(c,i){return i<f/3||c===' '?c:ch[Math.random()*ch.length|0]}).join('');if(f/3>=tx.length)clearInterval(t);f++},30)}run();el.addEventListener('mouseenter',run)})})();`});
+css:`.cl-scr{font:800 clamp(26px,5vw,44px) 'JetBrains Mono',monospace;color:#B9F36B;letter-spacing:.05em;margin:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cl-scr,.cl-scr *,.cl-scr::before,.cl-scr::after,.cl-scr *::before,.cl-scr *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`(function(){var ch='!<>-_\\\\/[]{}=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ';document.querySelectorAll('.cl-scr').forEach(function(el){var tx=el.dataset.text;function run(){if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){el.textContent=tx;return}var f=0;var t=setInterval(function(){el.textContent=tx.split('').map(function(c,i){return i<f/3||c===' '?c:ch[Math.random()*ch.length|0]}).join('');if(f/3>=tx.length)clearInterval(t);f++},30)}run();el.addEventListener('mouseenter',run)})})();`});
 
 R({c:'text',n:'Outline Fill on Hover Text',d:'Big outlined text that fills with colour from left to right on hover.',l:'Easy',s:'.cl-ofh',
 h:`<a href="#" class="cl-ofh" data-text="CONTACT">CONTACT</a>`,
 css:`.cl-ofh{position:relative;font-size:clamp(40px,9vw,90px);font-weight:900;color:transparent;-webkit-text-stroke:1.5px #92999F;text-decoration:none;line-height:1}
 .cl-ofh::before{content:attr(data-text);position:absolute;inset:0;color:#B9F36B;-webkit-text-stroke:0;width:0;overflow:hidden;white-space:nowrap;transition:width .5s ease}
-.cl-ofh:hover::before,.cl-ofh:focus-visible::before{width:100%}`});
+.cl-ofh:hover::before,.cl-ofh:focus-visible::before{width:100%}
+@media (prefers-reduced-motion:reduce){.cl-ofh,.cl-ofh *,.cl-ofh::before,.cl-ofh::after,.cl-ofh *::before,.cl-ofh *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'hover',n:'Image Zoom with Caption Slide',d:'Image zooms gently while a caption panel slides up from the bottom.',l:'Easy',s:'.cl-izc',
 h:`<figure class="cl-izc"><img src="{{IMG}}" alt="Workspace"><figcaption><b>Workspace Pack</b><span>12 templates</span></figcaption></figure>`,
@@ -382,12 +395,14 @@ css:`.cl-izc{position:relative;width:320px;margin:0;border-radius:16px;overflow:
 .cl-izc img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
 .cl-izc figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(21,23,25,.95));color:#F5F5F0;transform:translateY(100%);transition:transform .4s}
 .cl-izc b{display:block}.cl-izc span{color:#B9F36B;font-size:13px}
-.cl-izc:hover img{transform:scale(1.08)}.cl-izc:hover figcaption{transform:none}`});
+.cl-izc:hover img{transform:scale(1.08)}.cl-izc:hover figcaption{transform:none}
+@media (prefers-reduced-motion:reduce){.cl-izc,.cl-izc *,.cl-izc::before,.cl-izc::after,.cl-izc *::before,.cl-izc *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'hover',n:'Border Draw on Hover',d:'Border lines draw themselves around the box on hover.',l:'Medium',s:'.cl-bdraw',
 h:`<a href="#" class="cl-bdraw">Hover to draw</a>`,
 css:`.cl-bdraw{position:relative;display:inline-block;padding:18px 34px;color:#F5F5F0;text-decoration:none;font-weight:700;background:linear-gradient(#B9F36B,#B9F36B) top left/0 2px no-repeat,linear-gradient(#B9F36B,#B9F36B) top right/2px 0 no-repeat,linear-gradient(#B9F36B,#B9F36B) bottom right/0 2px no-repeat,linear-gradient(#B9F36B,#B9F36B) bottom left/2px 0 no-repeat;transition:background-size .2s linear}
-.cl-bdraw:hover,.cl-bdraw:focus-visible{background-size:100% 2px,2px 100%,100% 2px,2px 100%;transition-duration:.25s}`});
+.cl-bdraw:hover,.cl-bdraw:focus-visible{background-size:100% 2px,2px 100%,100% 2px,2px 100%;transition-duration:.25s}
+@media (prefers-reduced-motion:reduce){.cl-bdraw,.cl-bdraw *,.cl-bdraw::before,.cl-bdraw::after,.cl-bdraw *::before,.cl-bdraw *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'cards',n:'Flip Card 3D',d:'Card flips over in 3D on hover to reveal details on the back.',l:'Medium',s:'.cl-flip',
 h:`<div class="cl-flip" tabindex="0"><div class="in"><div class="f"><b>🚀</b><h4>Launch Pack</h4></div><div class="b"><p>Everything you need for launch day: countdowns, banners, and urgency.</p><a href="#">View pack</a></div></div></div>`,
@@ -397,7 +412,8 @@ css:`.cl-flip{width:240px;height:280px;perspective:1000px}
 .cl-flip .f,.cl-flip .b{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-content:center;text-align:center;padding:22px}
 .cl-flip .f{background:#22272B;border:1px solid #343A3F;color:#F5F5F0}.cl-flip .f b{font-size:48px}
 .cl-flip .b{background:#B9F36B;color:#151719;transform:rotateY(180deg)}
-.cl-flip .b a{margin-top:12px;color:#151719;font-weight:700}`});
+.cl-flip .b a{margin-top:12px;color:#151719;font-weight:700}
+@media (prefers-reduced-motion:reduce){.cl-flip,.cl-flip *,.cl-flip::before,.cl-flip::after,.cl-flip *::before,.cl-flip *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'cards',n:'Glow Border Product Card',d:'Product card with an animated glowing gradient edge on hover.',l:'Medium',s:'.cl-gbc',
 h:`<article class="cl-gbc"><img src="{{IMG}}" alt=""><div><h4>Pro UI Kit</h4><p>250+ components</p><b>$49</b></div></article>`,
@@ -410,7 +426,7 @@ css:`.cl-gbc{position:relative;width:260px;border-radius:18px;background:#22272B
 @keyframes cl-gbc{to{background-position:200% 200%}}`});
 
 R({c:'modals',n:'Slide-in Side Drawer',d:'Off-canvas drawer that slides in from the right with a backdrop. Escape closes.',l:'Medium',s:'.cl-sdr',
-h:`<button class="cl-sdr-open">Open cart</button><div class="cl-sdr" aria-hidden="true"><div class="bk"></div><aside role="dialog" aria-modal="true" aria-label="Your cart"><header><h4>Your cart</h4><button class="x" aria-label="Close">×</button></header><p>2 items &middot; $96</p><a href="#">Checkout</a></aside></div>`,
+h:`<button class="cl-sdr-open">Open cart</button><div class="cl-sdr" aria-hidden="true" inert><div class="bk"></div><aside role="dialog" aria-modal="true" aria-label="Your cart"><header><h4>Your cart</h4><button class="x" aria-label="Close">×</button></header><p>2 items &middot; $96</p><a href="#">Checkout</a></aside></div>`,
 css:`.cl-sdr-open{padding:12px 20px;border-radius:10px;border:0;background:#B9F36B;color:#151719;font:inherit;font-weight:700;cursor:pointer}
 .cl-sdr{position:fixed;inset:0;z-index:9999;pointer-events:none}
 .cl-sdr .bk{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .3s}
@@ -418,8 +434,9 @@ css:`.cl-sdr-open{padding:12px 20px;border-radius:10px;border:0;background:#B9F3
 .cl-sdr.on{pointer-events:auto}.cl-sdr.on .bk{opacity:1}.cl-sdr.on aside{transform:none}
 .cl-sdr header{display:flex;justify-content:space-between;align-items:center}.cl-sdr h4{margin:0;font-size:18px}
 .cl-sdr .x{border:0;background:none;color:#92999F;font-size:26px;cursor:pointer}
-.cl-sdr p{color:#92999F}.cl-sdr a{display:block;text-align:center;padding:13px;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;text-decoration:none}`,
-js:`(function(){var d=document.querySelector('.cl-sdr'),o=document.querySelector('.cl-sdr-open');if(!d)return;function set(v){d.classList.toggle('on',v);d.setAttribute('aria-hidden',!v);if(v)d.querySelector('.x').focus();else o.focus()}
+.cl-sdr p{color:#92999F}.cl-sdr a{display:block;text-align:center;padding:13px;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.cl-sdr,.cl-sdr *,.cl-sdr::before,.cl-sdr::after,.cl-sdr *::before,.cl-sdr *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
+js:`(function(){var d=document.querySelector('.cl-sdr'),o=document.querySelector('.cl-sdr-open');if(!d)return;function set(v){d.classList.toggle('on',v);d.setAttribute('aria-hidden',!v);if(v)d.removeAttribute('inert');else d.setAttribute('inert','');if(v)d.querySelector('.x').focus();else o.focus()}
 o.onclick=function(){set(true)};d.querySelector('.x').onclick=function(){set(false)};d.querySelector('.bk').onclick=function(){set(false)};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))set(false)})})();`});
 
 R({c:'modals',n:'Exit Intent Discount Popup',d:'Popup that appears when the mouse leaves toward the top of the window, once per visit.',l:'Medium',s:'.cl-exit',

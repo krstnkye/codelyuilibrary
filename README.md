@@ -69,6 +69,7 @@ The app is members-only. Member requests, password hashes, paid-access end dates
 - `codely-brand/` — reusable logo and mascot source assets.
 - `serve.js` — local server for the app and the AI Studio endpoint (`createServer(folder)` is used by `tools/server-check.js`).
 - `core/`, `platform/`, `content/`, `platform.css` — platform modules and views (library, workspace, AI Studio, Learn).
+- `core/color.js`, `core/paint.js`, `core/gradient.js`, `core/bg-engines.js`, `core/background.js`, `content/*-presets.js`, `platform/studio-*.js`, `platform-studio.css` — Codely Studio (Gradient Maker and Background Maker, routes `#create…`). See `docs/CODELY_STUDIO.md`.
 - `server/ai-provider.js` — server-side AI provider; `tests/` — unit, server, lint and browser tests.
 
 ## Commands
@@ -79,6 +80,7 @@ The app is members-only. Member requests, password hashes, paid-access end dates
 | `npm test` | Unit and server tests (Node's built-in test runner). No browser needed. |
 | `npm run lint` | Checks that every JS file parses, recipe names are unique, recipe JS runs, and no file contains an API key. |
 | `npm run check` | Factory, runtime, ecosystem and dev-server checks. |
+| `npm run e2e:studio` | Browser checks for Codely Studio (same setup as `npm run e2e`). |
 | `npm run e2e` | Browser test of the main flows. First run `npx playwright install chromium`, or set `CHROME_PATH` to your Chrome. |
 | `npm run beta:init -- <private-folder>` | Creates an empty purpose-marked beta data directory outside the repository. |
 | `npm run beta:invite -- <count> <private-folder>` | Generates private beta invitation codes and server-side hashes outside the repository. |

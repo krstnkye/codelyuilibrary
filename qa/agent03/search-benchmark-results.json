@@ -1,0 +1,3586 @@
+{
+  "summary": {
+    "queries": 107,
+    "verifiedExpectedQueries": 1,
+    "exactNamePass": 1,
+    "exactNameFail": 0,
+    "medianLatencyMs": 0.141,
+    "p95LatencyMs": 1.101,
+    "maxLatencyMs": 4.333,
+    "humanJudgmentRequired": 106
+  },
+  "rows": [
+    {
+      "query": "Luxury animated hero for a fashion website",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 4.333,
+      "top": [
+        {
+          "id": "staggered-section-entrance",
+          "name": "Staggered Section Entrance",
+          "score": 10.45
+        },
+        {
+          "id": "animated-gradient-hero",
+          "name": "Animated Gradient Hero",
+          "score": 8.5
+        },
+        {
+          "id": "typewriter-hero",
+          "name": "Typewriter Hero",
+          "score": 8.21
+        },
+        {
+          "id": "aurora-hero",
+          "name": "Aurora Hero",
+          "score": 8.1
+        },
+        {
+          "id": "kinetic-marquee-hero",
+          "name": "Kinetic Marquee Hero",
+          "score": 8.04
+        }
+      ]
+    },
+    {
+      "query": "Responsive navigation with no external dependencies",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 1.884,
+      "top": [
+        {
+          "id": "no-favorites-yet-state",
+          "name": "No Favorites Yet State",
+          "score": 7.14
+        },
+        {
+          "id": "definition-list-q-a",
+          "name": "Definition List Q&A",
+          "score": 6.72
+        },
+        {
+          "id": "navbar-with-active-pill-indicator",
+          "name": "Navbar with Active Pill Indicator",
+          "score": 6.38
+        },
+        {
+          "id": "floating-dock-navbar",
+          "name": "Floating Dock Navbar",
+          "score": 6.29
+        },
+        {
+          "id": "segmented-top-tabs-with-badges",
+          "name": "Segmented Top Tabs with Badges",
+          "score": 6.27
+        }
+      ]
+    },
+    {
+      "query": "Minimal SaaS pricing cards",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.348,
+      "top": [
+        {
+          "id": "pricing-cards-with-currency-switcher",
+          "name": "Pricing Cards with Currency Switcher",
+          "score": 15.29
+        },
+        {
+          "id": "single-offer-price-card",
+          "name": "Single Offer Price Card",
+          "score": 13.2
+        },
+        {
+          "id": "lifetime-deal-price-card",
+          "name": "Lifetime Deal Price Card",
+          "score": 13.11
+        },
+        {
+          "id": "horizontal-plan-picker",
+          "name": "Horizontal Plan Picker",
+          "score": 12.84
+        },
+        {
+          "id": "cta-card-overlapping-footer",
+          "name": "CTA Card Overlapping Footer",
+          "score": 12.38
+        }
+      ]
+    },
+    {
+      "query": "Cursor effect with interactive typography",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.764,
+      "top": [
+        {
+          "id": "sparkle-trail-cursor",
+          "name": "Sparkle Trail Cursor",
+          "score": 11.27
+        },
+        {
+          "id": "click-shockwave-cursor",
+          "name": "Click Shockwave Cursor",
+          "score": 11.24
+        },
+        {
+          "id": "blend-mode-cursor",
+          "name": "Blend Mode Cursor",
+          "score": 11.22
+        },
+        {
+          "id": "spotlight-reveal-cursor",
+          "name": "Spotlight Reveal Cursor",
+          "score": 11.19
+        },
+        {
+          "id": "cursor-label-bubble",
+          "name": "Cursor Label Bubble",
+          "score": 11.19
+        }
+      ]
+    },
+    {
+      "query": "Components suitable for a Systeme.io landing page",
+      "kind": "platform",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 2.439,
+      "top": [
+        {
+          "id": "page-fade-in",
+          "name": "Page Fade-In",
+          "score": 9.02
+        },
+        {
+          "id": "page-load-progress-bar",
+          "name": "Page Load Progress Bar",
+          "score": 9.01
+        },
+        {
+          "id": "skeleton-article-page",
+          "name": "Skeleton Article Page",
+          "score": 8.39
+        },
+        {
+          "id": "top-loading-bar",
+          "name": "Top Loading Bar",
+          "score": 8.01
+        },
+        {
+          "id": "staggered-section-entrance",
+          "name": "Staggered Section Entrance",
+          "score": 7.65
+        }
+      ]
+    },
+    {
+      "query": "Accessible accordion without motion",
+      "kind": "accessibility",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.128,
+      "top": [
+        {
+          "id": "faq-accordion",
+          "name": "FAQ Accordion",
+          "score": 15.94
+        },
+        {
+          "id": "faq-card-grid-with-answer-dialog",
+          "name": "FAQ Card Grid with Answer Dialog",
+          "score": 14.74
+        },
+        {
+          "id": "faq-with-expand-all",
+          "name": "FAQ with Expand All",
+          "score": 13.12
+        },
+        {
+          "id": "numbered-accordion",
+          "name": "Numbered Accordion",
+          "score": 10.99
+        },
+        {
+          "id": "searchable-faq-accordion",
+          "name": "Searchable FAQ Accordion",
+          "score": 10.94
+        }
+      ]
+    },
+    {
+      "query": "Dark glass dashboard with charts",
+      "kind": "aesthetic",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.213,
+      "top": [
+        {
+          "id": "area-chart-with-gradient-fill",
+          "name": "Area Chart with Gradient Fill",
+          "score": 11.23
+        },
+        {
+          "id": "svg-line-chart-with-tooltip",
+          "name": "SVG Line Chart with Tooltip",
+          "score": 11.18
+        },
+        {
+          "id": "donut-chart-with-legend",
+          "name": "Donut Chart with Legend",
+          "score": 11.13
+        },
+        {
+          "id": "animated-css-bar-chart",
+          "name": "Animated CSS Bar Chart",
+          "score": 10.99
+        },
+        {
+          "id": "contribution-heatmap",
+          "name": "Contribution Heatmap",
+          "score": 10.9
+        }
+      ]
+    },
+    {
+      "query": "React testimonial carousel",
+      "kind": "framework",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.139,
+      "top": [
+        {
+          "id": "review-card-carousel-with-arrows",
+          "name": "Review Card Carousel with Arrows",
+          "score": 16.4
+        },
+        {
+          "id": "fading-quote-carousel",
+          "name": "Fading Quote Carousel",
+          "score": 16.17
+        },
+        {
+          "id": "testimonial-slider",
+          "name": "Testimonial Slider",
+          "score": 14.87
+        },
+        {
+          "id": "code-language-tabs",
+          "name": "Code Language Tabs",
+          "score": 13
+        },
+        {
+          "id": "testimonial-card",
+          "name": "Testimonial Card",
+          "score": 12.11
+        }
+      ]
+    },
+    {
+      "query": "CSS-only loading spinner",
+      "kind": "exact-constraint",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.957,
+      "top": [
+        {
+          "id": "ring-spinner",
+          "name": "Ring Spinner",
+          "score": 20.25
+        },
+        {
+          "id": "square-grid-pulse-loader",
+          "name": "Square Grid Pulse Loader",
+          "score": 19.11
+        },
+        {
+          "id": "dna-helix-loader",
+          "name": "DNA Helix Loader",
+          "score": 18.97
+        },
+        {
+          "id": "pulse-logo-loader",
+          "name": "Pulse Logo Loader",
+          "score": 12.15
+        },
+        {
+          "id": "shimmer-text-loader",
+          "name": "Shimmer Text Loader",
+          "score": 12.15
+        }
+      ]
+    },
+    {
+      "query": "Mobile sign in form with password reveal",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.645,
+      "top": [
+        {
+          "id": "sign-up-with-password-strength",
+          "name": "Sign-Up with Password Strength",
+          "score": 19.59
+        },
+        {
+          "id": "sign-in-card",
+          "name": "Sign-In Card",
+          "score": 17.7
+        },
+        {
+          "id": "password-show-hide",
+          "name": "Password Show / Hide",
+          "score": 17.67
+        },
+        {
+          "id": "set-new-password-form",
+          "name": "Set New Password Form",
+          "score": 15.47
+        },
+        {
+          "id": "forgot-password-request",
+          "name": "Forgot Password Request",
+          "score": 11.89
+        }
+      ]
+    },
+    {
+      "query": "Animated hero with reduced motion fallback",
+      "kind": "accessibility",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 1.042,
+      "top": [
+        {
+          "id": "orbit-dots-loader",
+          "name": "Orbit Dots Loader",
+          "score": 26.63
+        },
+        {
+          "id": "confetti-burst-button",
+          "name": "Confetti Burst Button",
+          "score": 14.51
+        },
+        {
+          "id": "staggered-section-entrance",
+          "name": "Staggered Section Entrance",
+          "score": 10.45
+        },
+        {
+          "id": "scroll-driven-progress-ring",
+          "name": "Scroll-Driven Progress Ring",
+          "score": 9.58
+        },
+        {
+          "id": "animated-gradient-hero",
+          "name": "Animated Gradient Hero",
+          "score": 8.5
+        }
+      ]
+    },
+    {
+      "query": "No-dependency ecommerce product card",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.808,
+      "top": [
+        {
+          "id": "product-card-with-hover-second-image",
+          "name": "Product Card with Hover Second Image",
+          "score": 16.6
+        },
+        {
+          "id": "quick-add-product-card",
+          "name": "Quick-Add Product Card",
+          "score": 16.16
+        },
+        {
+          "id": "product-card-with-badge",
+          "name": "Product Card with Badge",
+          "score": 15.92
+        },
+        {
+          "id": "product-quick-view-modal",
+          "name": "Product Quick View Modal",
+          "score": 14.35
+        },
+        {
+          "id": "shop-by-category-tiles",
+          "name": "Shop by Category Tiles",
+          "score": 12.6
+        }
+      ]
+    },
+    {
+      "query": "Soft pastel portfolio sections",
+      "kind": "aesthetic",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 1.119,
+      "top": [
+        {
+          "id": "filterable-photo-gallery",
+          "name": "Filterable Photo Gallery",
+          "score": 11.76
+        },
+        {
+          "id": "agency-hero-with-service-ticker",
+          "name": "Agency Hero with Service Ticker",
+          "score": 11.44
+        },
+        {
+          "id": "bento-profile-card-grid",
+          "name": "Bento Profile Card Grid",
+          "score": 9.77
+        },
+        {
+          "id": "split-screen-scroll-layout",
+          "name": "Split Screen Scroll Layout",
+          "score": 8
+        },
+        {
+          "id": "text-label-follow-cursor",
+          "name": "Text Label Follow Cursor",
+          "score": 7.73
+        }
+      ]
+    },
+    {
+      "query": "Brutalist landing page call to action",
+      "kind": "aesthetic",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.593,
+      "top": [
+        {
+          "id": "electric-blue-button",
+          "name": "Electric Blue Button",
+          "score": 13.27
+        },
+        {
+          "id": "pulse-button",
+          "name": "Pulse Button",
+          "score": 11.72
+        },
+        {
+          "id": "stacked-shadow-button",
+          "name": "Stacked Shadow Button",
+          "score": 9.98
+        },
+        {
+          "id": "page-fade-in",
+          "name": "Page Fade-In",
+          "score": 9.02
+        },
+        {
+          "id": "page-load-progress-bar",
+          "name": "Page Load Progress Bar",
+          "score": 9.01
+        }
+      ]
+    },
+    {
+      "query": "Animated FAQ for a startup",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.634,
+      "top": [
+        {
+          "id": "chat-style-faq",
+          "name": "Chat-Style FAQ",
+          "score": 15.2
+        },
+        {
+          "id": "still-have-questions-cta",
+          "name": "Still Have Questions CTA",
+          "score": 14.18
+        },
+        {
+          "id": "searchable-faq",
+          "name": "Searchable FAQ",
+          "score": 13.79
+        },
+        {
+          "id": "two-column-faq-section",
+          "name": "Two-Column FAQ Section",
+          "score": 13.52
+        },
+        {
+          "id": "faq-with-contact-card-sidebar",
+          "name": "FAQ with Contact Card Sidebar",
+          "score": 13.23
+        }
+      ]
+    },
+    {
+      "query": "Team member grid with social links",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.51,
+      "top": [
+        {
+          "id": "team-member-grid",
+          "name": "Team Member Grid",
+          "score": 23.51
+        },
+        {
+          "id": "team-grid-with-hover-socials",
+          "name": "Team Grid with Hover Socials",
+          "score": 21.96
+        },
+        {
+          "id": "team-member-bio-dialog",
+          "name": "Team Member Bio Dialog",
+          "score": 16.68
+        },
+        {
+          "id": "invite-team-members-panel",
+          "name": "Invite Team Members Panel",
+          "score": 13.5
+        },
+        {
+          "id": "team-profile-card",
+          "name": "Team Profile Card",
+          "score": 13.11
+        }
+      ]
+    },
+    {
+      "query": "Accessible modal with keyboard focus",
+      "kind": "accessibility",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.247,
+      "top": [
+        {
+          "id": "keyboard-shortcuts-sheet",
+          "name": "Keyboard Shortcuts Sheet",
+          "score": 16.57
+        },
+        {
+          "id": "native-confirm-dialog",
+          "name": "Native Confirm Dialog",
+          "score": 15.25
+        },
+        {
+          "id": "css-tooltip",
+          "name": "CSS Tooltip",
+          "score": 14.02
+        },
+        {
+          "id": "full-screen-takeover-modal",
+          "name": "Full-Screen Takeover Modal",
+          "score": 13.96
+        },
+        {
+          "id": "click-to-open-modal",
+          "name": "Click-to-Open Modal",
+          "score": 13.12
+        }
+      ]
+    },
+    {
+      "query": "Next.js hero section",
+      "kind": "framework",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.737,
+      "top": [
+        {
+          "id": "numbered-pagination",
+          "name": "Numbered Pagination",
+          "score": 10.8
+        },
+        {
+          "id": "staggered-section-entrance",
+          "name": "Staggered Section Entrance",
+          "score": 8.37
+        },
+        {
+          "id": "typewriter-hero",
+          "name": "Typewriter Hero",
+          "score": 8.34
+        },
+        {
+          "id": "minimal-serif-editorial-hero",
+          "name": "Minimal Serif Editorial Hero",
+          "score": 8.32
+        },
+        {
+          "id": "centered-badge-hero",
+          "name": "Centered Badge Hero",
+          "score": 8.28
+        }
+      ]
+    },
+    {
+      "query": "TypeScript data table with sorting",
+      "kind": "framework",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 1.101,
+      "top": [
+        {
+          "id": "sortable-data-table",
+          "name": "Sortable Data Table",
+          "score": 12.57
+        },
+        {
+          "id": "table-with-column-visibility-menu",
+          "name": "Table with Column Visibility Menu",
+          "score": 12.42
+        },
+        {
+          "id": "stacked-mobile-table",
+          "name": "Stacked Mobile Table",
+          "score": 11.9
+        },
+        {
+          "id": "skeleton-data-table",
+          "name": "Skeleton Data Table",
+          "score": 11.87
+        },
+        {
+          "id": "inline-editable-table",
+          "name": "Inline Editable Table",
+          "score": 10.95
+        }
+      ]
+    },
+    {
+      "query": "Animated background for a music page",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.555,
+      "top": [
+        {
+          "id": "glass-music-now-playing-widget",
+          "name": "Glass Music Now Playing Widget",
+          "score": 13.97
+        },
+        {
+          "id": "music-playlist-player",
+          "name": "Music Playlist Player",
+          "score": 11.54
+        },
+        {
+          "id": "css-robot-mascot",
+          "name": "CSS Robot Mascot",
+          "score": 9.81
+        },
+        {
+          "id": "page-fade-in",
+          "name": "Page Fade-In",
+          "score": 8.81
+        },
+        {
+          "id": "animated-gradient",
+          "name": "Animated Gradient",
+          "score": 8.32
+        }
+      ]
+    },
+    {
+      "query": "Blue neon button",
+      "kind": "exact-name",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.601,
+      "top": [
+        {
+          "id": "neon-glow-button",
+          "name": "Neon Glow Button",
+          "score": 15.93
+        },
+        {
+          "id": "neon-flicker-text",
+          "name": "Neon Flicker Text",
+          "score": 13.07
+        },
+        {
+          "id": "electric-blue-button",
+          "name": "Electric Blue Button",
+          "score": 12.67
+        },
+        {
+          "id": "glow-frame-image",
+          "name": "Glow Frame Image",
+          "score": 11.36
+        },
+        {
+          "id": "glow-focus-input",
+          "name": "Glow Focus Input",
+          "score": 3.65
+        }
+      ]
+    },
+    {
+      "query": "Glassmorphism login card",
+      "kind": "synonym",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.479,
+      "top": [
+        {
+          "id": "login-and-register-tabs-card",
+          "name": "Login and Register Tabs Card",
+          "score": 17.43
+        },
+        {
+          "id": "split-screen-login-page",
+          "name": "Split-Screen Login Page",
+          "score": 15
+        },
+        {
+          "id": "glassmorphism-card",
+          "name": "Glassmorphism Card",
+          "score": 14.83
+        },
+        {
+          "id": "magic-link-login",
+          "name": "Magic Link Login",
+          "score": 13.96
+        },
+        {
+          "id": "passwordless-email-code-login",
+          "name": "Passwordless Email Code Login",
+          "score": 13.75
+        }
+      ]
+    },
+    {
+      "query": "Skeleton loading state",
+      "kind": "synonym",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.118,
+      "top": [
+        {
+          "id": "dashboard-skeleton-layout",
+          "name": "Dashboard Skeleton Layout",
+          "score": 21.21
+        },
+        {
+          "id": "skeleton-shimmer",
+          "name": "Skeleton Shimmer",
+          "score": 17.74
+        },
+        {
+          "id": "skeleton-list-rows",
+          "name": "Skeleton List Rows",
+          "score": 17.54
+        },
+        {
+          "id": "skeleton-article-page",
+          "name": "Skeleton Article Page",
+          "score": 17.43
+        },
+        {
+          "id": "skeleton-card-loader",
+          "name": "Skeleton Card Loader",
+          "score": 17.08
+        }
+      ]
+    },
+    {
+      "query": "Empty state for a new inbox",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.106,
+      "top": [
+        {
+          "id": "empty-inbox-state",
+          "name": "Empty Inbox State",
+          "score": 21.31
+        },
+        {
+          "id": "all-caught-up-notifications-state",
+          "name": "All Caught Up Notifications State",
+          "score": 20.63
+        },
+        {
+          "id": "empty-cart-state",
+          "name": "Empty Cart State",
+          "score": 13.92
+        },
+        {
+          "id": "no-favorites-yet-state",
+          "name": "No Favorites Yet State",
+          "score": 13.87
+        },
+        {
+          "id": "permission-denied-state",
+          "name": "Permission Denied State",
+          "score": 13.83
+        }
+      ]
+    },
+    {
+      "query": "Responsive mobile drawer",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.737,
+      "top": [
+        {
+          "id": "draggable-bottom-drawer",
+          "name": "Draggable Bottom Drawer",
+          "score": 15.4
+        },
+        {
+          "id": "off-canvas-menu-with-overlay",
+          "name": "Off-Canvas Menu with Overlay",
+          "score": 12.52
+        },
+        {
+          "id": "slide-out-cart-drawer",
+          "name": "Slide-Out Cart Drawer",
+          "score": 9.94
+        },
+        {
+          "id": "right-drawer-with-form",
+          "name": "Right Drawer with Form",
+          "score": 9.71
+        },
+        {
+          "id": "slide-in-side-drawer",
+          "name": "Slide-in Side Drawer",
+          "score": 9.17
+        }
+      ]
+    },
+    {
+      "query": "Pricing table with three plans",
+      "kind": "exact-constraint",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.186,
+      "top": [
+        {
+          "id": "pricing-cards-with-currency-switcher",
+          "name": "Pricing Cards with Currency Switcher",
+          "score": 23.29
+        },
+        {
+          "id": "three-tier-pricing-table",
+          "name": "Three-Tier Pricing Table",
+          "score": 21.41
+        },
+        {
+          "id": "horizontal-plan-picker",
+          "name": "Horizontal Plan Picker",
+          "score": 19.12
+        },
+        {
+          "id": "feature-comparison-matrix",
+          "name": "Feature Comparison Matrix",
+          "score": 16.13
+        },
+        {
+          "id": "plan-comparison-slider-cards",
+          "name": "Plan Comparison Slider Cards",
+          "score": 16.1
+        }
+      ]
+    },
+    {
+      "query": "Stats cards for analytics",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.325,
+      "top": [
+        {
+          "id": "analytics-stat-dashboard",
+          "name": "Analytics Stat Dashboard",
+          "score": 15.07
+        },
+        {
+          "id": "trend-stat-cards",
+          "name": "Trend Stat Cards",
+          "score": 9.44
+        },
+        {
+          "id": "stat-cards-with-mini-bars",
+          "name": "Stat Cards with Mini Bars",
+          "score": 9.33
+        },
+        {
+          "id": "kpi-dashboard-cards",
+          "name": "KPI Dashboard Cards",
+          "score": 8.95
+        },
+        {
+          "id": "frosted-stat-tiles",
+          "name": "Frosted Stat Tiles",
+          "score": 8.43
+        }
+      ]
+    },
+    {
+      "query": "Progress indicator with labels",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.298,
+      "top": [
+        {
+          "id": "step-indicator",
+          "name": "Step Indicator",
+          "score": 11.83
+        },
+        {
+          "id": "multi-step-signup-flow",
+          "name": "Multi-Step Signup Flow",
+          "score": 9.12
+        },
+        {
+          "id": "typing-indicator-bubble",
+          "name": "Typing Indicator Bubble",
+          "score": 8.41
+        },
+        {
+          "id": "animated-progress-bar",
+          "name": "Animated Progress Bar",
+          "score": 7.88
+        },
+        {
+          "id": "download-progress-button",
+          "name": "Download Progress Button",
+          "score": 7.74
+        }
+      ]
+    },
+    {
+      "query": "Timeline for company history",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.06,
+      "top": [
+        {
+          "id": "order-history-list",
+          "name": "Order History List",
+          "score": 10.3
+        },
+        {
+          "id": "company-values-grid",
+          "name": "Company Values Grid",
+          "score": 10.28
+        },
+        {
+          "id": "company-milestones-counter-strip",
+          "name": "Company Milestones Counter Strip",
+          "score": 9.53
+        },
+        {
+          "id": "search-with-recent-searches",
+          "name": "Search with Recent Searches",
+          "score": 8.47
+        },
+        {
+          "id": "vertical-timeline",
+          "name": "Vertical Timeline",
+          "score": 7.96
+        }
+      ]
+    },
+    {
+      "query": "Blog article header",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.18,
+      "top": [
+        {
+          "id": "article-reading-time-header",
+          "name": "Article Reading Time Header",
+          "score": 16.74
+        },
+        {
+          "id": "related-posts-row",
+          "name": "Related Posts Row",
+          "score": 12.24
+        },
+        {
+          "id": "long-form-article-layout",
+          "name": "Long-Form Article Layout",
+          "score": 11.22
+        },
+        {
+          "id": "featured-article-hero-with-sidebar",
+          "name": "Featured Article Hero with Sidebar",
+          "score": 11.15
+        },
+        {
+          "id": "blog-post-card-grid",
+          "name": "Blog Post Card Grid",
+          "score": 11.11
+        }
+      ]
+    },
+    {
+      "query": "Video gallery with thumbnails",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.323,
+      "top": [
+        {
+          "id": "product-image-gallery",
+          "name": "Product Image Gallery",
+          "score": 18.08
+        },
+        {
+          "id": "video-thumbnail-overlay",
+          "name": "Video Thumbnail Overlay",
+          "score": 16.02
+        },
+        {
+          "id": "filterable-photo-gallery",
+          "name": "Filterable Photo Gallery",
+          "score": 14.58
+        },
+        {
+          "id": "video-lightbox",
+          "name": "Video Lightbox",
+          "score": 13.99
+        },
+        {
+          "id": "video-feature-row",
+          "name": "Video Feature Row",
+          "score": 13.42
+        }
+      ]
+    },
+    {
+      "query": "Image comparison slider",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.258,
+      "top": [
+        {
+          "id": "image-comparison-toggle",
+          "name": "Image Comparison Toggle",
+          "score": 15.95
+        },
+        {
+          "id": "plan-comparison-slider-cards",
+          "name": "Plan Comparison Slider Cards",
+          "score": 14.06
+        },
+        {
+          "id": "before-after-slider",
+          "name": "Before / After Slider",
+          "score": 11.38
+        },
+        {
+          "id": "testimonial-slider",
+          "name": "Testimonial Slider",
+          "score": 10.1
+        },
+        {
+          "id": "avatar-upload-with-zoom",
+          "name": "Avatar Upload with Zoom",
+          "score": 8.27
+        }
+      ]
+    },
+    {
+      "query": "Cookie consent banner",
+      "kind": "exact-name",
+      "verifiedExpected": true,
+      "exactPass": true,
+      "latencyMs": 0.046,
+      "top": [
+        {
+          "id": "cookie-consent-banner",
+          "name": "Cookie Consent Banner",
+          "score": 24.34
+        },
+        {
+          "id": "bottom-cookie-banner-with-choices",
+          "name": "Bottom Cookie Banner with Choices",
+          "score": 23.85
+        },
+        {
+          "id": "centered-cookie-consent-modal",
+          "name": "Centered Cookie Consent Modal",
+          "score": 17.67
+        },
+        {
+          "id": "floating-cookie-settings-button",
+          "name": "Floating Cookie Settings Button",
+          "score": 16.9
+        },
+        {
+          "id": "compact-corner-cookie-card",
+          "name": "Compact Corner Cookie Card",
+          "score": 16.53
+        }
+      ]
+    },
+    {
+      "query": "Accessible tooltip",
+      "kind": "accessibility",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.053,
+      "top": [
+        {
+          "id": "animated-bounce-tooltip",
+          "name": "Animated Bounce Tooltip",
+          "score": 8.16
+        },
+        {
+          "id": "css-tooltip",
+          "name": "CSS Tooltip",
+          "score": 8.15
+        },
+        {
+          "id": "four-direction-tooltips",
+          "name": "Four-Direction Tooltips",
+          "score": 8.03
+        },
+        {
+          "id": "keyboard-shortcut-tooltip",
+          "name": "Keyboard Shortcut Tooltip",
+          "score": 7.94
+        },
+        {
+          "id": "hover-tooltip",
+          "name": "Hover Tooltip",
+          "score": 7.71
+        }
+      ]
+    },
+    {
+      "query": "Animated counter with prefers-reduced-motion",
+      "kind": "accessibility",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.474,
+      "top": [
+        {
+          "id": "confetti-burst-button",
+          "name": "Confetti Burst Button",
+          "score": 22.65
+        },
+        {
+          "id": "orbit-dots-loader",
+          "name": "Orbit Dots Loader",
+          "score": 18.12
+        },
+        {
+          "id": "counter-badge-bounce-in",
+          "name": "Counter Badge Bounce In",
+          "score": 10.36
+        },
+        {
+          "id": "counter-badge-slide-in",
+          "name": "Counter Badge Slide-In",
+          "score": 10.25
+        },
+        {
+          "id": "live-visitor-counter",
+          "name": "Live Visitor Counter",
+          "score": 8.79
+        }
+      ]
+    },
+    {
+      "query": "Footer with four columns",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.11,
+      "top": [
+        {
+          "id": "four-column-footer",
+          "name": "Four-Column Footer",
+          "score": 21.72
+        },
+        {
+          "id": "giant-wordmark-footer",
+          "name": "Giant Wordmark Footer",
+          "score": 11.12
+        },
+        {
+          "id": "four-direction-tooltips",
+          "name": "Four-Direction Tooltips",
+          "score": 8.38
+        },
+        {
+          "id": "newsletter-footer",
+          "name": "Newsletter Footer",
+          "score": 7.57
+        },
+        {
+          "id": "centered-simple-footer",
+          "name": "Centered Simple Footer",
+          "score": 7.56
+        }
+      ]
+    },
+    {
+      "query": "Sidebar navigation for a dashboard",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.312,
+      "top": [
+        {
+          "id": "collapsible-sidebar-layout",
+          "name": "Collapsible Sidebar Layout",
+          "score": 12.52
+        },
+        {
+          "id": "dashboard-sidebar-layout",
+          "name": "Dashboard Sidebar Layout",
+          "score": 11.33
+        },
+        {
+          "id": "vertical-icon-rail",
+          "name": "Vertical Icon Rail",
+          "score": 10.97
+        },
+        {
+          "id": "faq-with-sidebar-navigation",
+          "name": "FAQ with Sidebar Navigation",
+          "score": 10.56
+        },
+        {
+          "id": "dashboard-skeleton-layout",
+          "name": "Dashboard Skeleton Layout",
+          "score": 9.2
+        }
+      ]
+    },
+    {
+      "query": "Chat interface with message bubbles",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.083,
+      "top": [
+        {
+          "id": "chat-bubbles-set",
+          "name": "Chat Bubbles Set",
+          "score": 21.84
+        },
+        {
+          "id": "voice-message-bubble",
+          "name": "Voice Message Bubble",
+          "score": 21.75
+        },
+        {
+          "id": "chat-message-thread",
+          "name": "Chat Message Thread",
+          "score": 20.78
+        },
+        {
+          "id": "ai-chat-interface",
+          "name": "AI Chat Interface",
+          "score": 17.55
+        },
+        {
+          "id": "typing-indicator-bubble",
+          "name": "Typing Indicator Bubble",
+          "score": 15.2
+        }
+      ]
+    },
+    {
+      "query": "Community page member cards",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.338,
+      "top": [
+        {
+          "id": "team-member-bio-dialog",
+          "name": "Team Member Bio Dialog",
+          "score": 10.03
+        },
+        {
+          "id": "team-member-grid",
+          "name": "Team Member Grid",
+          "score": 9.75
+        },
+        {
+          "id": "event-rsvp-card-with-attendees",
+          "name": "Event RSVP Card with Attendees",
+          "score": 9.65
+        },
+        {
+          "id": "who-to-follow-card",
+          "name": "Who to Follow Card",
+          "score": 9.38
+        },
+        {
+          "id": "live-poll-card",
+          "name": "Live Poll Card",
+          "score": 9.34
+        }
+      ]
+    },
+    {
+      "query": "Calendar date picker",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.075,
+      "top": [
+        {
+          "id": "inline-date-picker",
+          "name": "Inline Date Picker",
+          "score": 21.6
+        },
+        {
+          "id": "date-range-picker",
+          "name": "Date Range Picker",
+          "score": 21.56
+        },
+        {
+          "id": "appointment-time-slot-picker",
+          "name": "Appointment Time Slot Picker",
+          "score": 21.03
+        },
+        {
+          "id": "countdown-event-date-card",
+          "name": "Countdown Event Date Card",
+          "score": 15.1
+        },
+        {
+          "id": "week-strip-date-selector",
+          "name": "Week Strip Date Selector",
+          "score": 14.84
+        }
+      ]
+    },
+    {
+      "query": "Search results with filters",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.075,
+      "top": [
+        {
+          "id": "faceted-search-sidebar",
+          "name": "Faceted Search Sidebar",
+          "score": 19.39
+        },
+        {
+          "id": "grouped-command-menu",
+          "name": "Grouped Command Menu",
+          "score": 16.6
+        },
+        {
+          "id": "filtered-to-zero-results-state",
+          "name": "Filtered to Zero Results State",
+          "score": 14.07
+        },
+        {
+          "id": "no-search-results-state",
+          "name": "No Search Results State",
+          "score": 13.87
+        },
+        {
+          "id": "tag-token-search-input",
+          "name": "Tag Token Search Input",
+          "score": 13.39
+        }
+      ]
+    },
+    {
+      "query": "Onboarding steps with progress",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.184,
+      "top": [
+        {
+          "id": "segmented-step-progress",
+          "name": "Segmented Step Progress",
+          "score": 16.89
+        },
+        {
+          "id": "goal-picker-onboarding-step",
+          "name": "Goal Picker Onboarding Step",
+          "score": 16.01
+        },
+        {
+          "id": "onboarding-checklist-widget",
+          "name": "Onboarding Checklist Widget",
+          "score": 15.05
+        },
+        {
+          "id": "onboarding-steps-modal",
+          "name": "Onboarding Steps Modal",
+          "score": 12.05
+        },
+        {
+          "id": "step-indicator",
+          "name": "Step Indicator",
+          "score": 10.87
+        }
+      ]
+    },
+    {
+      "query": "Checkout form with order summary",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.309,
+      "top": [
+        {
+          "id": "order-summary-card",
+          "name": "Order Summary Card",
+          "score": 21
+        },
+        {
+          "id": "one-page-checkout-form",
+          "name": "One-Page Checkout Form",
+          "score": 13.96
+        },
+        {
+          "id": "coupon-code-field",
+          "name": "Coupon Code Field",
+          "score": 13.5
+        },
+        {
+          "id": "payment-method-selector",
+          "name": "Payment Method Selector",
+          "score": 11.34
+        },
+        {
+          "id": "credit-card-live-preview-form",
+          "name": "Credit Card Live Preview Form",
+          "score": 10.05
+        }
+      ]
+    },
+    {
+      "query": "Product comparison table",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.136,
+      "top": [
+        {
+          "id": "product-spec-compare-cards",
+          "name": "Product Spec Compare Cards",
+          "score": 14.09
+        },
+        {
+          "id": "competitor-scorecard-bars",
+          "name": "Competitor Scorecard Bars",
+          "score": 13.55
+        },
+        {
+          "id": "pricing-comparison-table",
+          "name": "Pricing Comparison Table",
+          "score": 12.33
+        },
+        {
+          "id": "plan-comparison-slider-cards",
+          "name": "Plan Comparison Slider Cards",
+          "score": 11.48
+        },
+        {
+          "id": "us-vs-them-comparison",
+          "name": "Us vs Them Comparison",
+          "score": 11.39
+        }
+      ]
+    },
+    {
+      "query": "Notification toast stack",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.076,
+      "top": [
+        {
+          "id": "toast-notification-stack",
+          "name": "Toast Notification Stack",
+          "score": 25.42
+        },
+        {
+          "id": "notification-bell-dropdown",
+          "name": "Notification Bell Dropdown",
+          "score": 17.54
+        },
+        {
+          "id": "toast-position-playground",
+          "name": "Toast Position Playground",
+          "score": 16.71
+        },
+        {
+          "id": "undo-toast",
+          "name": "Undo Toast",
+          "score": 11.13
+        },
+        {
+          "id": "progress-toast-with-undo",
+          "name": "Progress Toast with Undo",
+          "score": 11.12
+        }
+      ]
+    },
+    {
+      "query": "Hover card with image",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.644,
+      "top": [
+        {
+          "id": "product-card-with-hover-second-image",
+          "name": "Product Card with Hover Second Image",
+          "score": 9.48
+        },
+        {
+          "id": "glow-border-product-card",
+          "name": "Glow Border Product Card",
+          "score": 8.86
+        },
+        {
+          "id": "glare-sweep-card",
+          "name": "Glare Sweep Card",
+          "score": 8.85
+        },
+        {
+          "id": "hover-card-preview",
+          "name": "Hover Card Preview",
+          "score": 8.73
+        },
+        {
+          "id": "quick-add-product-card",
+          "name": "Quick-Add Product Card",
+          "score": 8.3
+        }
+      ]
+    },
+    {
+      "query": "Decorative gradient divider",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 3.307,
+      "top": [
+        {
+          "id": "gradient-fade-line",
+          "name": "Gradient Fade Line",
+          "score": 10.14
+        },
+        {
+          "id": "glowing-scan-line",
+          "name": "Glowing Scan Line",
+          "score": 9.94
+        },
+        {
+          "id": "zigzag-edge",
+          "name": "Zigzag Edge",
+          "score": 9.73
+        },
+        {
+          "id": "animated-gradient-ring",
+          "name": "Animated Gradient Ring",
+          "score": 9.62
+        },
+        {
+          "id": "starfield-twinkle",
+          "name": "Starfield Twinkle",
+          "score": 9.18
+        }
+      ]
+    },
+    {
+      "query": "Animated marquee text",
+      "kind": "natural-language",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.138,
+      "top": [
+        {
+          "id": "kinetic-marquee-hero",
+          "name": "Kinetic Marquee Hero",
+          "score": 10.85
+        },
+        {
+          "id": "logo-marquee-strip",
+          "name": "Logo Marquee Strip",
+          "score": 10.58
+        },
+        {
+          "id": "infinite-logo-marquee",
+          "name": "Infinite Logo Marquee",
+          "score": 10.25
+        },
+        {
+          "id": "infinite-testimonial-marquee",
+          "name": "Infinite Testimonial Marquee",
+          "score": 9.87
+        },
+        {
+          "id": "cursor-highlight-animation",
+          "name": "Cursor Highlight Animation",
+          "score": 9.1
+        }
+      ]
+    },
+    {
+      "query": "Kinetic typography section",
+      "kind": "exact-name",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.079,
+      "top": [
+        {
+          "id": "kinetic-marquee-hero",
+          "name": "Kinetic Marquee Hero",
+          "score": 13.41
+        },
+        {
+          "id": "drop-cap-and-pull-quote-typography",
+          "name": "Drop Cap and Pull Quote Typography",
+          "score": 9.89
+        },
+        {
+          "id": "fluid-type-scale",
+          "name": "Fluid Type Scale",
+          "score": 8.16
+        },
+        {
+          "id": "print-friendly-article",
+          "name": "Print-Friendly Article",
+          "score": 7.7
+        },
+        {
+          "id": "angled-section",
+          "name": "Angled Section",
+          "score": 2.17
+        }
+      ]
+    },
+    {
+      "query": "Depth map image story",
+      "kind": "exact-name",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.04,
+      "top": [
+        {
+          "id": "animated-avatar-ring-story",
+          "name": "Animated Avatar Ring Story",
+          "score": 12.07
+        },
+        {
+          "id": "story-circles-row",
+          "name": "Story Circles Row",
+          "score": 10.74
+        },
+        {
+          "id": "gradient-ring-avatar",
+          "name": "Gradient Ring Avatar",
+          "score": 9.61
+        },
+        {
+          "id": "founder-story-split-section",
+          "name": "Founder Story Split Section",
+          "score": 8.82
+        },
+        {
+          "id": "contact-map-with-address-card",
+          "name": "Contact Map with Address Card",
+          "score": 8.68
+        }
+      ]
+    },
+    {
+      "query": "Sound garden interactive experience",
+      "kind": "exact-name",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.226,
+      "top": [
+        {
+          "id": "mute-speaker-toggle",
+          "name": "Mute Speaker Toggle",
+          "score": 11.57
+        },
+        {
+          "id": "-sound-on-vsl-banner",
+          "name": "\"Sound On\" VSL Banner",
+          "score": 10.42
+        },
+        {
+          "id": "interactive-dot-grid",
+          "name": "Interactive Dot Grid",
+          "score": 1.17
+        },
+        {
+          "id": "interactive-step-wizard",
+          "name": "Interactive Step Wizard",
+          "score": 1.14
+        },
+        {
+          "id": "styled-range-slider",
+          "name": "Styled Range Slider",
+          "score": 1.02
+        }
+      ]
+    },
+    {
+      "query": "Topology operations map",
+      "kind": "exact-name",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.08,
+      "top": [
+        {
+          "id": "contact-map-with-address-card",
+          "name": "Contact Map with Address Card",
+          "score": 8.68
+        },
+        {
+          "id": "animated-map-pin-drop",
+          "name": "Animated Map Pin Drop",
+          "score": 8.49
+        },
+        {
+          "id": "store-locator-with-map-pins",
+          "name": "Store Locator with Map Pins",
+          "score": 8.1
+        },
+        {
+          "id": "animated-topography-lines",
+          "name": "Animated Topography Lines",
+          "score": 7.22
+        },
+        {
+          "id": "delivery-radius-selector",
+          "name": "Delivery Radius Selector",
+          "score": 6.14
+        }
+      ]
+    },
+    {
+      "query": "Systeme.io compatible hero",
+      "kind": "platform",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.217,
+      "top": [
+        {
+          "id": "chat-date-separators-and-system-messages",
+          "name": "Chat Date Separators and System Messages",
+          "score": 6.41
+        },
+        {
+          "id": "staggered-section-entrance",
+          "name": "Staggered Section Entrance",
+          "score": 6.39
+        },
+        {
+          "id": "minimal-serif-editorial-hero",
+          "name": "Minimal Serif Editorial Hero",
+          "score": 6.36
+        },
+        {
+          "id": "typewriter-hero",
+          "name": "Typewriter Hero",
+          "score": 6.32
+        },
+        {
+          "id": "kinetic-marquee-hero",
+          "name": "Kinetic Marquee Hero",
+          "score": 6.3
+        }
+      ]
+    },
+    {
+      "query": "HTML component with inline CSS",
+      "kind": "framework",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.115,
+      "top": [
+        {
+          "id": "inline-opt-in-row",
+          "name": "Inline Opt-in Row",
+          "score": 8.11
+        },
+        {
+          "id": "inline-callout-set",
+          "name": "Inline Callout Set",
+          "score": 7.71
+        },
+        {
+          "id": "inline-banner-with-steps",
+          "name": "Inline Banner with Steps",
+          "score": 7.58
+        },
+        {
+          "id": "inline-newsletter-signup-card",
+          "name": "Inline Newsletter Signup Card",
+          "score": 7.21
+        },
+        {
+          "id": "inline-offer-ends-in",
+          "name": "Inline \"Offer Ends In\"",
+          "score": 7.01
+        }
+      ]
+    },
+    {
+      "query": "React component with no package dependency",
+      "kind": "framework",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.096,
+      "top": [
+        {
+          "id": "code-language-tabs",
+          "name": "Code Language Tabs",
+          "score": 7.1
+        },
+        {
+          "id": "no-favorites-yet-state",
+          "name": "No Favorites Yet State",
+          "score": 6.09
+        },
+        {
+          "id": "no-search-results-state",
+          "name": "No Search Results State",
+          "score": 6.01
+        },
+        {
+          "id": "definition-list-q-a",
+          "name": "Definition List Q&A",
+          "score": 5.75
+        },
+        {
+          "id": "faq-with-helpful-feedback",
+          "name": "FAQ with Helpful Feedback",
+          "score": 5.13
+        }
+      ]
+    },
+    {
+      "query": "Tailwind pricing cards",
+      "kind": "framework",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.079,
+      "top": [
+        {
+          "id": "pricing-cards-with-currency-switcher",
+          "name": "Pricing Cards with Currency Switcher",
+          "score": 15.29
+        },
+        {
+          "id": "single-offer-price-card",
+          "name": "Single Offer Price Card",
+          "score": 13.2
+        },
+        {
+          "id": "lifetime-deal-price-card",
+          "name": "Lifetime Deal Price Card",
+          "score": 13.11
+        },
+        {
+          "id": "horizontal-plan-picker",
+          "name": "Horizontal Plan Picker",
+          "score": 12.84
+        },
+        {
+          "id": "plan-comparison-slider-cards",
+          "name": "Plan Comparison Slider Cards",
+          "score": 11.35
+        }
+      ]
+    },
+    {
+      "query": "Next.js dashboard shell",
+      "kind": "framework",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.035,
+      "top": [
+        {
+          "id": "dashboard-sidebar-layout",
+          "name": "Dashboard Sidebar Layout",
+          "score": 11.74
+        },
+        {
+          "id": "numbered-pagination",
+          "name": "Numbered Pagination",
+          "score": 10.8
+        },
+        {
+          "id": "roadmap-columns",
+          "name": "Roadmap Columns",
+          "score": 8.4
+        },
+        {
+          "id": "billing-overview-card",
+          "name": "Billing Overview Card",
+          "score": 8.06
+        },
+        {
+          "id": "multi-step-form",
+          "name": "Multi-Step Form",
+          "score": 7.74
+        }
+      ]
+    },
+    {
+      "query": "TypeScript modal dialog",
+      "kind": "framework",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.039,
+      "top": [
+        {
+          "id": "native-confirm-dialog",
+          "name": "Native Confirm Dialog",
+          "score": 15.13
+        },
+        {
+          "id": "share-dialog-with-qr-code",
+          "name": "Share Dialog with QR Code",
+          "score": 15.13
+        },
+        {
+          "id": "image-crop-modal",
+          "name": "Image Crop Modal",
+          "score": 14.82
+        },
+        {
+          "id": "type-to-confirm-delete-modal",
+          "name": "Type-to-Confirm Delete Modal",
+          "score": 14.71
+        },
+        {
+          "id": "keyboard-shortcuts-sheet",
+          "name": "Keyboard Shortcuts Sheet",
+          "score": 13.48
+        }
+      ]
+    },
+    {
+      "query": "No match for quantum teleportation widget",
+      "kind": "no-match",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.061,
+      "top": [
+        {
+          "id": "glass-music-now-playing-widget",
+          "name": "Glass Music Now Playing Widget",
+          "score": 8.38
+        },
+        {
+          "id": "mini-calendar-widget",
+          "name": "Mini Calendar Widget",
+          "score": 8.29
+        },
+        {
+          "id": "bento-grid-with-live-widgets",
+          "name": "Bento Grid with Live Widgets",
+          "score": 8.23
+        },
+        {
+          "id": "live-chat-widget-launcher",
+          "name": "Live Chat Widget Launcher",
+          "score": 7.83
+        },
+        {
+          "id": "task-checklist-widget",
+          "name": "Task Checklist Widget",
+          "score": 7.68
+        }
+      ]
+    },
+    {
+      "query": "No match for unsupported framework xyz",
+      "kind": "no-match",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.044,
+      "top": [
+        {
+          "id": "browser-not-supported-notice",
+          "name": "Browser Not Supported Notice",
+          "score": 8.43
+        },
+        {
+          "id": "passkey-sign-in-prompt",
+          "name": "Passkey Sign-In Prompt",
+          "score": 6.93
+        },
+        {
+          "id": "set-new-password-form",
+          "name": "Set New Password Form",
+          "score": 6.56
+        },
+        {
+          "id": "feature-accordion-with-image-swap",
+          "name": "Feature Accordion with Image Swap",
+          "score": 6.18
+        },
+        {
+          "id": "no-favorites-yet-state",
+          "name": "No Favorites Yet State",
+          "score": 6.09
+        }
+      ]
+    },
+    {
+      "query": "Spelling variation navigaton",
+      "kind": "spelling",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.045,
+      "top": [
+        {
+          "id": "no-search-results-state",
+          "name": "No Search Results State",
+          "score": 7.73
+        },
+        {
+          "id": "error-shake-validation",
+          "name": "Error Shake Validation",
+          "score": 5.83
+        },
+        {
+          "id": "set-new-password-form",
+          "name": "Set New Password Form",
+          "score": 4.82
+        },
+        {
+          "id": "username-availability-checker",
+          "name": "Username Availability Checker",
+          "score": 4.74
+        },
+        {
+          "id": "inline-form-error",
+          "name": "Inline Form Error",
+          "score": 4.41
+        }
+      ]
+    },
+    {
+      "query": "Spelling variation accesible modal",
+      "kind": "spelling",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.066,
+      "top": [
+        {
+          "id": "inline-form-error",
+          "name": "Inline Form Error",
+          "score": 12.53
+        },
+        {
+          "id": "click-to-open-modal",
+          "name": "Click-to-Open Modal",
+          "score": 11.68
+        },
+        {
+          "id": "image-crop-modal",
+          "name": "Image Crop Modal",
+          "score": 11.49
+        },
+        {
+          "id": "native-confirm-dialog",
+          "name": "Native Confirm Dialog",
+          "score": 11.44
+        },
+        {
+          "id": "share-dialog-with-qr-code",
+          "name": "Share Dialog with QR Code",
+          "score": 11.44
+        }
+      ]
+    },
+    {
+      "query": "Luxury serif editorial landing page",
+      "kind": "aesthetic",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.083,
+      "top": [
+        {
+          "id": "minimal-serif-editorial-hero",
+          "name": "Minimal Serif Editorial Hero",
+          "score": 18.94
+        },
+        {
+          "id": "page-fade-in",
+          "name": "Page Fade-In",
+          "score": 9.02
+        },
+        {
+          "id": "page-load-progress-bar",
+          "name": "Page Load Progress Bar",
+          "score": 9.01
+        },
+        {
+          "id": "skeleton-article-page",
+          "name": "Skeleton Article Page",
+          "score": 8.39
+        },
+        {
+          "id": "top-loading-bar",
+          "name": "Top Loading Bar",
+          "score": 8.01
+        }
+      ]
+    },
+    {
+      "query": "Clean fintech dashboard",
+      "kind": "aesthetic",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.085,
+      "top": [
+        {
+          "id": "dot-matrix-pattern",
+          "name": "Dot Matrix Pattern",
+          "score": 6.48
+        },
+        {
+          "id": "ios-style-switch",
+          "name": "iOS Style Switch",
+          "score": 6.39
+        },
+        {
+          "id": "grid-lines-background",
+          "name": "Grid Lines Background",
+          "score": 6.3
+        },
+        {
+          "id": "logo-strip-with-caption",
+          "name": "Logo Strip with Caption",
+          "score": 5.54
+        },
+        {
+          "id": "split-screen-login-page",
+          "name": "Split-Screen Login Page",
+          "score": 5.29
+        }
+      ]
+    },
+    {
+      "query": "Playful kids education cards",
+      "kind": "aesthetic",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.233,
+      "top": [
+        {
+          "id": "jelly-wobble-button",
+          "name": "Jelly Wobble Button",
+          "score": 16.09
+        },
+        {
+          "id": "floating-bubbles-background",
+          "name": "Floating Bubbles Background",
+          "score": 8.7
+        },
+        {
+          "id": "zigzag-edge",
+          "name": "Zigzag Edge",
+          "score": 6.96
+        },
+        {
+          "id": "emoji-trail-cursor",
+          "name": "Emoji Trail Cursor",
+          "score": 6.25
+        },
+        {
+          "id": "floating-astronaut-404",
+          "name": "Floating Astronaut 404",
+          "score": 5.36
+        }
+      ]
+    },
+    {
+      "query": "Professional law firm contact form",
+      "kind": "business",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.379,
+      "top": [
+        {
+          "id": "one-page-checkout-form",
+          "name": "One-Page Checkout Form",
+          "score": 11.54
+        },
+        {
+          "id": "pricing-slider-calculator",
+          "name": "Pricing Slider Calculator",
+          "score": 9.05
+        },
+        {
+          "id": "conversation-list-sidebar",
+          "name": "Conversation List Sidebar",
+          "score": 8.31
+        },
+        {
+          "id": "contact-map-with-address-card",
+          "name": "Contact Map with Address Card",
+          "score": 7.96
+        },
+        {
+          "id": "glow-focus-input",
+          "name": "Glow Focus Input",
+          "score": 7.92
+        }
+      ]
+    },
+    {
+      "query": "Restaurant menu with reservation CTA",
+      "kind": "business",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.197,
+      "top": [
+        {
+          "id": "local-business-hero-with-hours",
+          "name": "Local Business Hero with Hours",
+          "score": 14.33
+        },
+        {
+          "id": "hover-dropdown-menu",
+          "name": "Hover Dropdown Menu",
+          "score": 14.16
+        },
+        {
+          "id": "mega-menu-with-promo-panel",
+          "name": "Mega Menu with Promo Panel",
+          "score": 12.47
+        },
+        {
+          "id": "mega-menu",
+          "name": "Mega Menu",
+          "score": 12.22
+        },
+        {
+          "id": "user-menu-dropdown",
+          "name": "User Menu Dropdown",
+          "score": 11.48
+        }
+      ]
+    },
+    {
+      "query": "Real estate property listing card",
+      "kind": "business",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 1.075,
+      "top": [
+        {
+          "id": "account-security-checklist",
+          "name": "Account Security Checklist",
+          "score": 8.23
+        },
+        {
+          "id": "testimonial-card",
+          "name": "Testimonial Card",
+          "score": 8.22
+        },
+        {
+          "id": "careers-job-listings",
+          "name": "Careers Job Listings",
+          "score": 8.13
+        },
+        {
+          "id": "skeleton-profile-card",
+          "name": "Skeleton Profile Card",
+          "score": 7.69
+        },
+        {
+          "id": "neumorphic-toggle",
+          "name": "Neumorphic Toggle",
+          "score": 7.64
+        }
+      ]
+    },
+    {
+      "query": "Healthcare appointment form",
+      "kind": "business",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.076,
+      "top": [
+        {
+          "id": "appointment-time-slot-picker",
+          "name": "Appointment Time Slot Picker",
+          "score": 11.68
+        },
+        {
+          "id": "glow-focus-input",
+          "name": "Glow Focus Input",
+          "score": 7.92
+        },
+        {
+          "id": "floating-label-input",
+          "name": "Floating Label Input",
+          "score": 7.9
+        },
+        {
+          "id": "voice-search-field",
+          "name": "Voice Search Field",
+          "score": 7.52
+        },
+        {
+          "id": "coupon-code-field",
+          "name": "Coupon Code Field",
+          "score": 7.27
+        }
+      ]
+    },
+    {
+      "query": "Nonprofit donation banner",
+      "kind": "business",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.059,
+      "top": [
+        {
+          "id": "impact-numbers-with-icons",
+          "name": "Impact Numbers with Icons",
+          "score": 9.34
+        },
+        {
+          "id": "promo-banner-with-action",
+          "name": "Promo Banner with Action",
+          "score": 8.01
+        },
+        {
+          "id": "inline-banner-with-steps",
+          "name": "Inline Banner with Steps",
+          "score": 7.96
+        },
+        {
+          "id": "cookie-consent-banner",
+          "name": "Cookie Consent Banner",
+          "score": 7.93
+        },
+        {
+          "id": "-sound-on-vsl-banner",
+          "name": "\"Sound On\" VSL Banner",
+          "score": 7.91
+        }
+      ]
+    },
+    {
+      "query": "Travel booking search panel",
+      "kind": "business",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.023,
+      "top": [
+        {
+          "id": "week-strip-date-selector",
+          "name": "Week Strip Date Selector",
+          "score": 9.36
+        },
+        {
+          "id": "glowing-scan-line",
+          "name": "Glowing Scan Line",
+          "score": 8.65
+        },
+        {
+          "id": "appointment-time-slot-picker",
+          "name": "Appointment Time Slot Picker",
+          "score": 8.09
+        },
+        {
+          "id": "emoji-picker-popover",
+          "name": "Emoji Picker Popover",
+          "score": 7.93
+        },
+        {
+          "id": "date-range-picker",
+          "name": "Date Range Picker",
+          "score": 7.63
+        }
+      ]
+    },
+    {
+      "query": "Crypto portfolio stats",
+      "kind": "business",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.064,
+      "top": [
+        {
+          "id": "filterable-photo-gallery",
+          "name": "Filterable Photo Gallery",
+          "score": 11.24
+        },
+        {
+          "id": "agency-hero-with-service-ticker",
+          "name": "Agency Hero with Service Ticker",
+          "score": 9.54
+        },
+        {
+          "id": "bento-profile-card-grid",
+          "name": "Bento Profile Card Grid",
+          "score": 9.28
+        },
+        {
+          "id": "text-label-follow-cursor",
+          "name": "Text Label Follow Cursor",
+          "score": 7.13
+        },
+        {
+          "id": "image-reveal-link-list",
+          "name": "Image Reveal Link List",
+          "score": 6.98
+        }
+      ]
+    },
+    {
+      "query": "Agency case study grid",
+      "kind": "business",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.033,
+      "top": [
+        {
+          "id": "case-study-metric-testimonial",
+          "name": "Case Study Metric Testimonial",
+          "score": 20.01
+        },
+        {
+          "id": "before-after-stat-compare",
+          "name": "Before / After Stat Compare",
+          "score": 15.66
+        },
+        {
+          "id": "testimonial-with-before-after-metrics",
+          "name": "Testimonial with Before After Metrics",
+          "score": 15.45
+        },
+        {
+          "id": "use-case-switcher",
+          "name": "Use Case Switcher",
+          "score": 13.25
+        },
+        {
+          "id": "agency-hero-with-service-ticker",
+          "name": "Agency Hero with Service Ticker",
+          "score": 10.86
+        }
+      ]
+    },
+    {
+      "query": "Creator profile with social links",
+      "kind": "business",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.039,
+      "top": [
+        {
+          "id": "team-profile-card",
+          "name": "Team Profile Card",
+          "score": 14.21
+        },
+        {
+          "id": "bento-profile-card-grid",
+          "name": "Bento Profile Card Grid",
+          "score": 12.96
+        },
+        {
+          "id": "profile-header-with-cover",
+          "name": "Profile Header with Cover",
+          "score": 11.91
+        },
+        {
+          "id": "avatar-stack-with-counter",
+          "name": "Avatar Stack with Counter",
+          "score": 9.26
+        },
+        {
+          "id": "user-menu-dropdown",
+          "name": "User Menu Dropdown",
+          "score": 9.04
+        }
+      ]
+    },
+    {
+      "query": "Course lesson navigation",
+      "kind": "business",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.032,
+      "top": [
+        {
+          "id": "course-launch-hero-with-curriculum-peek",
+          "name": "Course Launch Hero with Curriculum Peek",
+          "score": 11.48
+        },
+        {
+          "id": "pill-navigation",
+          "name": "Pill Navigation",
+          "score": 5.69
+        },
+        {
+          "id": "bottom-mobile-tab-bar",
+          "name": "Bottom Mobile Tab Bar",
+          "score": 5.57
+        },
+        {
+          "id": "breadcrumb-trail",
+          "name": "Breadcrumb Trail",
+          "score": 5.53
+        },
+        {
+          "id": "sliding-underline-nav",
+          "name": "Sliding Underline Nav",
+          "score": 5.51
+        }
+      ]
+    },
+    {
+      "query": "Large heading with readable contrast",
+      "kind": "accessibility",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.083,
+      "top": [
+        {
+          "id": "two-column-faq-section",
+          "name": "Two-Column FAQ Section",
+          "score": 10.85
+        },
+        {
+          "id": "scroll-velocity-skew",
+          "name": "Scroll Velocity Skew",
+          "score": 6.77
+        },
+        {
+          "id": "numbered-benefits-list",
+          "name": "Numbered Benefits List",
+          "score": 6.68
+        },
+        {
+          "id": "print-friendly-article",
+          "name": "Print-Friendly Article",
+          "score": 6.22
+        },
+        {
+          "id": "date-range-filter-toolbar",
+          "name": "Date Range Filter Toolbar",
+          "score": 6.02
+        }
+      ]
+    },
+    {
+      "query": "Form with explicit labels and errors",
+      "kind": "accessibility",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.081,
+      "top": [
+        {
+          "id": "inline-form-error",
+          "name": "Inline Form Error",
+          "score": 15.03
+        },
+        {
+          "id": "error-shake-validation",
+          "name": "Error Shake Validation",
+          "score": 13.64
+        },
+        {
+          "id": "coupon-code-field",
+          "name": "Coupon Code Field",
+          "score": 13.27
+        },
+        {
+          "id": "floating-label-input",
+          "name": "Floating Label Input",
+          "score": 11.22
+        },
+        {
+          "id": "maintenance-mode-page",
+          "name": "Maintenance Mode Page",
+          "score": 11.17
+        }
+      ]
+    },
+    {
+      "query": "Keyboard-only dropdown",
+      "kind": "accessibility",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.11,
+      "top": [
+        {
+          "id": "hover-dropdown-menu",
+          "name": "Hover Dropdown Menu",
+          "score": 14.31
+        },
+        {
+          "id": "mini-cart-dropdown",
+          "name": "Mini Cart Dropdown",
+          "score": 8.13
+        },
+        {
+          "id": "sort-dropdown",
+          "name": "Sort Dropdown",
+          "score": 7.82
+        },
+        {
+          "id": "notification-bell-dropdown",
+          "name": "Notification Bell Dropdown",
+          "score": 7.8
+        },
+        {
+          "id": "keyboard-shortcut-tooltip",
+          "name": "Keyboard Shortcut Tooltip",
+          "score": 7.76
+        }
+      ]
+    },
+    {
+      "query": "Screen reader friendly tabs",
+      "kind": "accessibility",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.027,
+      "top": [
+        {
+          "id": "content-tabs",
+          "name": "Content Tabs",
+          "score": 12.39
+        },
+        {
+          "id": "payment-failed-screen",
+          "name": "Payment Failed Screen",
+          "score": 10.54
+        },
+        {
+          "id": "searchable-faq-accordion",
+          "name": "Searchable FAQ Accordion",
+          "score": 10.28
+        },
+        {
+          "id": "faq-category-tabs",
+          "name": "FAQ Category Tabs",
+          "score": 10.18
+        },
+        {
+          "id": "session-expired-screen",
+          "name": "Session Expired Screen",
+          "score": 9.86
+        }
+      ]
+    },
+    {
+      "query": "Reduced motion loading state",
+      "kind": "accessibility",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.023,
+      "top": [
+        {
+          "id": "orbit-dots-loader",
+          "name": "Orbit Dots Loader",
+          "score": 23.65
+        },
+        {
+          "id": "loading-state-button",
+          "name": "Loading State Button",
+          "score": 14.61
+        },
+        {
+          "id": "confetti-burst-button",
+          "name": "Confetti Burst Button",
+          "score": 14.51
+        },
+        {
+          "id": "ring-spinner",
+          "name": "Ring Spinner",
+          "score": 13.54
+        },
+        {
+          "id": "upload-cloud-loader",
+          "name": "Upload Cloud Loader",
+          "score": 13.08
+        }
+      ]
+    },
+    {
+      "query": "Responsive 320px hero",
+      "kind": "responsive",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.141,
+      "top": [
+        {
+          "id": "staggered-section-entrance",
+          "name": "Staggered Section Entrance",
+          "score": 7.49
+        },
+        {
+          "id": "typewriter-hero",
+          "name": "Typewriter Hero",
+          "score": 7.4
+        },
+        {
+          "id": "aurora-hero",
+          "name": "Aurora Hero",
+          "score": 7.29
+        },
+        {
+          "id": "kinetic-marquee-hero",
+          "name": "Kinetic Marquee Hero",
+          "score": 7.29
+        },
+        {
+          "id": "bento-hero-grid",
+          "name": "Bento Hero Grid",
+          "score": 7.29
+        }
+      ]
+    },
+    {
+      "query": "Responsive tablet navigation",
+      "kind": "responsive",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.11,
+      "top": [
+        {
+          "id": "responsive-visibility-utilities",
+          "name": "Responsive Visibility Utilities",
+          "score": 9.54
+        },
+        {
+          "id": "navbar-with-active-pill-indicator",
+          "name": "Navbar with Active Pill Indicator",
+          "score": 6.38
+        },
+        {
+          "id": "floating-dock-navbar",
+          "name": "Floating Dock Navbar",
+          "score": 6.29
+        },
+        {
+          "id": "segmented-top-tabs-with-badges",
+          "name": "Segmented Top Tabs with Badges",
+          "score": 6.27
+        },
+        {
+          "id": "morphing-hamburger-fullscreen-nav",
+          "name": "Morphing Hamburger Fullscreen Nav",
+          "score": 6.24
+        }
+      ]
+    },
+    {
+      "query": "Wide desktop dashboard layout",
+      "kind": "responsive",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.054,
+      "top": [
+        {
+          "id": "responsive-visibility-utilities",
+          "name": "Responsive Visibility Utilities",
+          "score": 11.67
+        },
+        {
+          "id": "dashboard-sidebar-layout",
+          "name": "Dashboard Sidebar Layout",
+          "score": 11.66
+        },
+        {
+          "id": "fluid-type-scale",
+          "name": "Fluid Type Scale",
+          "score": 11.47
+        },
+        {
+          "id": "full-bleed-breakout-grid",
+          "name": "Full-Bleed Breakout Grid",
+          "score": 11.36
+        },
+        {
+          "id": "asymmetric-feature-grid",
+          "name": "Asymmetric Feature Grid",
+          "score": 10.96
+        }
+      ]
+    },
+    {
+      "query": "Mobile pricing cards stack",
+      "kind": "responsive",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.069,
+      "top": [
+        {
+          "id": "plan-comparison-slider-cards",
+          "name": "Plan Comparison Slider Cards",
+          "score": 16.56
+        },
+        {
+          "id": "pricing-cards-with-currency-switcher",
+          "name": "Pricing Cards with Currency Switcher",
+          "score": 15.29
+        },
+        {
+          "id": "mobile-plan-comparison-switcher",
+          "name": "Mobile Plan Comparison Switcher",
+          "score": 13.64
+        },
+        {
+          "id": "single-offer-price-card",
+          "name": "Single Offer Price Card",
+          "score": 13.2
+        },
+        {
+          "id": "lifetime-deal-price-card",
+          "name": "Lifetime Deal Price Card",
+          "score": 13.11
+        }
+      ]
+    },
+    {
+      "query": "Fluid typography section",
+      "kind": "responsive",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.075,
+      "top": [
+        {
+          "id": "fluid-type-scale",
+          "name": "Fluid Type Scale",
+          "score": 19.09
+        },
+        {
+          "id": "drop-cap-and-pull-quote-typography",
+          "name": "Drop Cap and Pull Quote Typography",
+          "score": 9.89
+        },
+        {
+          "id": "print-friendly-article",
+          "name": "Print-Friendly Article",
+          "score": 7.7
+        },
+        {
+          "id": "angled-section",
+          "name": "Angled Section",
+          "score": 2.17
+        },
+        {
+          "id": "glow-spotlight-section",
+          "name": "Glow Spotlight Section",
+          "score": 2.17
+        }
+      ]
+    },
+    {
+      "query": "Animated but battery-conscious component",
+      "kind": "performance",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.157,
+      "top": [
+        {
+          "id": "battery-level-meter",
+          "name": "Battery Level Meter",
+          "score": 12.26
+        },
+        {
+          "id": "zoom-blur-entrance",
+          "name": "Zoom Blur Entrance",
+          "score": 4.35
+        },
+        {
+          "id": "cursor-highlight-animation",
+          "name": "Cursor Highlight Animation",
+          "score": 4.32
+        },
+        {
+          "id": "typewriter-paragraph-reveal",
+          "name": "Typewriter Paragraph Reveal",
+          "score": 4.28
+        },
+        {
+          "id": "animated-map-pin-drop",
+          "name": "Animated Map Pin Drop",
+          "score": 4.26
+        }
+      ]
+    },
+    {
+      "query": "Lazy image gallery",
+      "kind": "performance",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.052,
+      "top": [
+        {
+          "id": "photo-bento-gallery",
+          "name": "Photo Bento Gallery",
+          "score": 13.47
+        },
+        {
+          "id": "blur-up-image-loader",
+          "name": "Blur-Up Image Loader",
+          "score": 13.34
+        },
+        {
+          "id": "product-image-gallery",
+          "name": "Product Image Gallery",
+          "score": 12.7
+        },
+        {
+          "id": "filterable-photo-gallery",
+          "name": "Filterable Photo Gallery",
+          "score": 11.79
+        },
+        {
+          "id": "horizontal-snap-gallery",
+          "name": "Horizontal Snap Gallery",
+          "score": 11.28
+        }
+      ]
+    },
+    {
+      "query": "Small bundle button component",
+      "kind": "performance",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.109,
+      "top": [
+        {
+          "id": "product-bundle-builder",
+          "name": "Product Bundle Builder",
+          "score": 14.24
+        },
+        {
+          "id": "frequently-bought-together",
+          "name": "Frequently Bought Together",
+          "score": 11.07
+        },
+        {
+          "id": "floating-cookie-settings-button",
+          "name": "Floating Cookie Settings Button",
+          "score": 3.54
+        },
+        {
+          "id": "story-circles-row",
+          "name": "Story Circles Row",
+          "score": 3.31
+        },
+        {
+          "id": "account-switcher-menu",
+          "name": "Account Switcher Menu",
+          "score": 3.27
+        }
+      ]
+    },
+    {
+      "query": "Fast search for exact component name",
+      "kind": "performance",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.018,
+      "top": [
+        {
+          "id": "type-to-confirm-delete-modal",
+          "name": "Type-to-Confirm Delete Modal",
+          "score": 11.8
+        },
+        {
+          "id": "scroll-velocity-skew",
+          "name": "Scroll Velocity Skew",
+          "score": 7.83
+        },
+        {
+          "id": "search-with-suggestions",
+          "name": "Search with Suggestions",
+          "score": 7.44
+        },
+        {
+          "id": "expanding-search-bar",
+          "name": "Expanding Search Bar",
+          "score": 7.43
+        },
+        {
+          "id": "search-with-recent-searches",
+          "name": "Search with Recent Searches",
+          "score": 7.38
+        }
+      ]
+    },
+    {
+      "query": "Preview with no external network requests",
+      "kind": "security",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.04,
+      "top": [
+        {
+          "id": "image-upload-with-previews",
+          "name": "Image Upload with Previews",
+          "score": 12.03
+        },
+        {
+          "id": "network-status-toast",
+          "name": "Network Status Toast",
+          "score": 11.83
+        },
+        {
+          "id": "upvote-feature-request-list",
+          "name": "Upvote Feature Request List",
+          "score": 9.1
+        },
+        {
+          "id": "forgot-password-request",
+          "name": "Forgot Password Request",
+          "score": 8.62
+        },
+        {
+          "id": "429-too-many-requests-page",
+          "name": "429 Too Many Requests Page",
+          "score": 8.56
+        }
+      ]
+    },
+    {
+      "query": "Safe code export without secrets",
+      "kind": "security",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.342,
+      "top": [
+        {
+          "id": "magnetic-button",
+          "name": "Magnetic Button",
+          "score": 8.77
+        },
+        {
+          "id": "soft-bounce-button",
+          "name": "Soft Bounce Button",
+          "score": 7.59
+        },
+        {
+          "id": "comparison-card",
+          "name": "Comparison Card",
+          "score": 7.54
+        },
+        {
+          "id": "code-language-tabs",
+          "name": "Code Language Tabs",
+          "score": 6.95
+        },
+        {
+          "id": "typing-code-block",
+          "name": "Typing Code Block",
+          "score": 6.95
+        }
+      ]
+    },
+    {
+      "query": "Private account project list",
+      "kind": "security",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.541,
+      "top": [
+        {
+          "id": "order-history-list",
+          "name": "Order History List",
+          "score": 10.53
+        },
+        {
+          "id": "account-switcher-menu",
+          "name": "Account Switcher Menu",
+          "score": 8.52
+        },
+        {
+          "id": "who-to-follow-card",
+          "name": "Who to Follow Card",
+          "score": 8.49
+        },
+        {
+          "id": "first-project-empty-state",
+          "name": "First Project Empty State",
+          "score": 8.08
+        },
+        {
+          "id": "account-security-checklist",
+          "name": "Account Security Checklist",
+          "score": 7.61
+        }
+      ]
+    },
+    {
+      "query": "AI result grounded in approved source",
+      "kind": "ai",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.41,
+      "top": [
+        {
+          "id": "grouped-command-menu",
+          "name": "Grouped Command Menu",
+          "score": 10.41
+        },
+        {
+          "id": "ai-chat-suggested-prompts",
+          "name": "AI Chat Suggested Prompts",
+          "score": 9.67
+        },
+        {
+          "id": "ai-chat-interface",
+          "name": "AI Chat Interface",
+          "score": 9.38
+        },
+        {
+          "id": "typing-dots-text-loader",
+          "name": "Typing Dots Text Loader",
+          "score": 9.02
+        },
+        {
+          "id": "progress-steps-loader",
+          "name": "Progress Steps Loader",
+          "score": 7.97
+        }
+      ]
+    },
+    {
+      "query": "AI clarification for vague request",
+      "kind": "ai",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.237,
+      "top": [
+        {
+          "id": "ai-chat-suggested-prompts",
+          "name": "AI Chat Suggested Prompts",
+          "score": 9.67
+        },
+        {
+          "id": "ai-chat-interface",
+          "name": "AI Chat Interface",
+          "score": 9.38
+        },
+        {
+          "id": "upvote-feature-request-list",
+          "name": "Upvote Feature Request List",
+          "score": 9.1
+        },
+        {
+          "id": "typing-dots-text-loader",
+          "name": "Typing Dots Text Loader",
+          "score": 9.02
+        },
+        {
+          "id": "forgot-password-request",
+          "name": "Forgot Password Request",
+          "score": 8.62
+        }
+      ]
+    },
+    {
+      "query": "AI cancellation during tool call",
+      "kind": "ai",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.333,
+      "top": [
+        {
+          "id": "ai-chat-suggested-prompts",
+          "name": "AI Chat Suggested Prompts",
+          "score": 9.67
+        },
+        {
+          "id": "ai-chat-interface",
+          "name": "AI Chat Interface",
+          "score": 9.38
+        },
+        {
+          "id": "crosshair-coordinates-cursor",
+          "name": "Crosshair Coordinates Cursor",
+          "score": 9.33
+        },
+        {
+          "id": "typing-dots-text-loader",
+          "name": "Typing Dots Text Loader",
+          "score": 9.02
+        },
+        {
+          "id": "progress-steps-loader",
+          "name": "Progress Steps Loader",
+          "score": 7.97
+        }
+      ]
+    },
+    {
+      "query": "AI provider outage message",
+      "kind": "ai",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.516,
+      "top": [
+        {
+          "id": "ai-chat-suggested-prompts",
+          "name": "AI Chat Suggested Prompts",
+          "score": 9.67
+        },
+        {
+          "id": "ai-chat-interface",
+          "name": "AI Chat Interface",
+          "score": 9.38
+        },
+        {
+          "id": "typing-dots-text-loader",
+          "name": "Typing Dots Text Loader",
+          "score": 9.02
+        },
+        {
+          "id": "progress-steps-loader",
+          "name": "Progress Steps Loader",
+          "score": 7.97
+        },
+        {
+          "id": "chat-message-thread",
+          "name": "Chat Message Thread",
+          "score": 6.74
+        }
+      ]
+    },
+    {
+      "query": "Variant that matches a brand kit",
+      "kind": "ai",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.261,
+      "top": [
+        {
+          "id": "variant-selector-with-stock-levels",
+          "name": "Variant Selector with Stock Levels",
+          "score": 9.06
+        },
+        {
+          "id": "size-and-colour-picker",
+          "name": "Size and Colour Picker",
+          "score": 7.35
+        },
+        {
+          "id": "colour-swatch-product-preview",
+          "name": "Colour Swatch Product Preview",
+          "score": 7.01
+        },
+        {
+          "id": "four-direction-tooltips",
+          "name": "Four-Direction Tooltips",
+          "score": 6.2
+        },
+        {
+          "id": "typing-indicator-bubble",
+          "name": "Typing Indicator Bubble",
+          "score": 5.85
+        }
+      ]
+    },
+    {
+      "query": "Component with provenance and license metadata",
+      "kind": "metadata",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.401,
+      "top": [
+        {
+          "id": "version-tag-badges",
+          "name": "Version Tag Badges",
+          "score": 7.93
+        }
+      ]
+    },
+    {
+      "query": "Component with accurate dependency list",
+      "kind": "metadata",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.478,
+      "top": [
+        {
+          "id": "underline-grow-list-links",
+          "name": "Underline Grow List Links",
+          "score": 5.2
+        },
+        {
+          "id": "video-chapter-list",
+          "name": "Video Chapter List",
+          "score": 5.12
+        },
+        {
+          "id": "newsletter-archive-list",
+          "name": "Newsletter Archive List",
+          "score": 5.05
+        },
+        {
+          "id": "settings-toggle-list",
+          "name": "Settings Toggle List",
+          "score": 4.96
+        },
+        {
+          "id": "definition-list-q-a",
+          "name": "Definition List Q&A",
+          "score": 4.87
+        }
+      ]
+    },
+    {
+      "query": "Component with framework compatibility",
+      "kind": "metadata",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.345,
+      "top": []
+    },
+    {
+      "query": "Component with platform compatibility",
+      "kind": "metadata",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.092,
+      "top": [
+        {
+          "id": "review-platform-ratings-strip",
+          "name": "Review Platform Ratings Strip",
+          "score": 10.84
+        }
+      ]
+    },
+    {
+      "query": "Component with accessibility notes",
+      "kind": "metadata",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.047,
+      "top": [
+        {
+          "id": "audio-testimonial-card",
+          "name": "Audio Testimonial Card",
+          "score": 12.98
+        },
+        {
+          "id": "release-notes-timeline",
+          "name": "Release Notes Timeline",
+          "score": 7.26
+        },
+        {
+          "id": "article-footnotes-with-popovers",
+          "name": "Article Footnotes with Popovers",
+          "score": 6.64
+        },
+        {
+          "id": "inline-callout-set",
+          "name": "Inline Callout Set",
+          "score": 5.98
+        },
+        {
+          "id": "pricing-with-seat-calculator",
+          "name": "Pricing with Seat Calculator",
+          "score": 5.73
+        }
+      ]
+    },
+    {
+      "query": "Component with responsive status",
+      "kind": "metadata",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.952,
+      "top": [
+        {
+          "id": "animated-status-pills",
+          "name": "Animated Status Pills",
+          "score": 8.38
+        },
+        {
+          "id": "invoices-status-board",
+          "name": "Invoices Status Board",
+          "score": 8.22
+        },
+        {
+          "id": "delivery-status-stepper",
+          "name": "Delivery Status Stepper",
+          "score": 7.86
+        },
+        {
+          "id": "progress-steps-loader",
+          "name": "Progress Steps Loader",
+          "score": 7.7
+        },
+        {
+          "id": "system-status-widget",
+          "name": "System Status Widget",
+          "score": 7.14
+        }
+      ]
+    },
+    {
+      "query": "Component with reduced-motion review",
+      "kind": "metadata",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.113,
+      "top": [
+        {
+          "id": "confetti-burst-button",
+          "name": "Confetti Burst Button",
+          "score": 14.51
+        },
+        {
+          "id": "orbit-dots-loader",
+          "name": "Orbit Dots Loader",
+          "score": 14.23
+        },
+        {
+          "id": "review-card-carousel-with-arrows",
+          "name": "Review Card Carousel with Arrows",
+          "score": 10.8
+        },
+        {
+          "id": "review-platform-ratings-strip",
+          "name": "Review Platform Ratings Strip",
+          "score": 10.79
+        },
+        {
+          "id": "review-wall-grid",
+          "name": "Review Wall Grid",
+          "score": 10.58
+        }
+      ]
+    },
+    {
+      "query": "Component with related prompts",
+      "kind": "metadata",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.041,
+      "top": [
+        {
+          "id": "related-posts-row",
+          "name": "Related Posts Row",
+          "score": 10.46
+        },
+        {
+          "id": "ai-chat-suggested-prompts",
+          "name": "AI Chat Suggested Prompts",
+          "score": 8.78
+        },
+        {
+          "id": "passkey-sign-in-prompt",
+          "name": "Passkey Sign-In Prompt",
+          "score": 8.39
+        },
+        {
+          "id": "terminal-prompt-headline",
+          "name": "Terminal Prompt Headline",
+          "score": 8
+        },
+        {
+          "id": "support-chat-rating-prompt",
+          "name": "Support Chat Rating Prompt",
+          "score": 7.92
+        }
+      ]
+    },
+    {
+      "query": "Component with related variants",
+      "kind": "metadata",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.043,
+      "top": [
+        {
+          "id": "related-posts-row",
+          "name": "Related Posts Row",
+          "score": 10.46
+        },
+        {
+          "id": "variant-selector-with-stock-levels",
+          "name": "Variant Selector with Stock Levels",
+          "score": 9.06
+        },
+        {
+          "id": "size-and-colour-picker",
+          "name": "Size and Colour Picker",
+          "score": 7.35
+        },
+        {
+          "id": "colour-swatch-product-preview",
+          "name": "Colour Swatch Product Preview",
+          "score": 7.01
+        },
+        {
+          "id": "split-action-button",
+          "name": "Split Action Button",
+          "score": 6.8
+        }
+      ]
+    },
+    {
+      "query": "Component name exact match soft bounce button",
+      "kind": "exact-name",
+      "verifiedExpected": false,
+      "exactPass": null,
+      "latencyMs": 0.736,
+      "top": [
+        {
+          "id": "soft-bounce-button",
+          "name": "Soft Bounce Button",
+          "score": 17.81
+        },
+        {
+          "id": "type-to-confirm-delete-modal",
+          "name": "Type-to-Confirm Delete Modal",
+          "score": 13.19
+        },
+        {
+          "id": "animated-map-pin-drop",
+          "name": "Animated Map Pin Drop",
+          "score": 10.51
+        },
+        {
+          "id": "skeleton-profile-card",
+          "name": "Skeleton Profile Card",
+          "score": 9.59
+        },
+        {
+          "id": "counter-badge-bounce-in",
+          "name": "Counter Badge Bounce In",
+          "score": 9.33
+        }
+      ]
+    }
+  ]
+}

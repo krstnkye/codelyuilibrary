@@ -2,10 +2,11 @@
    Turns the raw R({...}) recipes into normalized, searchable component records.
    Works in the browser (window.CodelyRegistry) and in Node (require) for tests. */
 (function (root, factory) {
-  var m = factory();
+  var search = typeof module === 'object' && module.exports ? require('./search-intelligence.js') : root.CodelySearch;
+  var m = factory(search);
   if (typeof module === 'object' && module.exports) module.exports = m;
   else root.CodelyRegistry = m;
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, function (Search) {
   'use strict';
 
   var AUTHOR = 'Codely Team';
@@ -64,8 +65,10 @@
   ];
 
   function slugify(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
-  /* Must match app.js rid(): existing favourites/collections are keyed by it. */
-  function rid(r) { return r.n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''); }
+  /* Canonical public component ID. Strip punctuation-created dashes from both
+     ends so quoted, emoji-prefixed and em-dash-wrapped names keep the IDs used
+     by the registry, routes, saved collections and exports. */
+  function rid(r) { return r.n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
 
   function deriveTags(r) {
     var css = r.css || '', js = r.js || '', h = r.h || '', t = [];
@@ -208,6 +211,23 @@
   function query(reg, q) {
     q = q || {};
     var terms = tokenize(q.q);
+    if (Search && q.q) {
+      var ranked = Search.rank(reg.list, q.q, {
+        group: q.group, category: q.category, tag: q.tag, framework: q.framework,
+        difficulty: q.difficulty, section: q.section, animation: q.animation,
+        limit: reg.list.length
+      });
+      var records = ranked.map(function (item) { return item.record; });
+      if (q.tier) records = records.filter(function (record) { return record.tier === q.tier; });
+      if (q.sort === 'az') records.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      else if (q.sort === 'za') records.sort(function (a, b) { return b.name.localeCompare(a.name); });
+      else if (q.sort === 'newest') records.sort(function (a, b) { return b.createdAt.localeCompare(a.createdAt) || b.order - a.order; });
+      else if (q.sort === 'popular') {
+        var popularity = q.popularity || {};
+        records.sort(function (a, b) { return ((popularity[b.id] || 0) + (b.featured ? 0.5 : 0)) - ((popularity[a.id] || 0) + (a.featured ? 0.5 : 0)) || a.order - b.order; });
+      }
+      return records;
+    }
     var out = [];
     reg.list.forEach(function (rec) {
       if (q.group && rec.group !== q.group) return;

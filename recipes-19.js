@@ -49,7 +49,8 @@ css:`.clj-emo{width:min(420px,100%);box-sizing:border-box;padding:22px;border-ra
 .clj-emo:has(input:checked) .more{max-height:240px;opacity:1;margin-top:18px}
 .clj-emo textarea{padding:10px;border-radius:10px;border:1px solid #343A3F;background:#151719;color:#F5F5F0;font:inherit;resize:vertical}
 .clj-emo textarea:focus{outline:2px solid #B9F36B;border-color:transparent}
-.clj-emo button{justify-self:start;padding:10px 18px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;cursor:pointer}`,
+.clj-emo button{justify-self:start;padding:10px 18px;border:0;border-radius:10px;background:#B9F36B;color:#151719;font-weight:700;cursor:pointer}
+@media (max-width:319px){:where(body) .clj-emo{padding:14px}.clj-emo fieldset{min-width:0}.clj-emo .row{flex-wrap:wrap;justify-content:center;gap:8px 6px}.clj-emo .row span{font-size:26px}}`,
 js:`(function(){var f=document.querySelector('.clj-emo');if(f)f.addEventListener('submit',function(e){e.preventDefault();});})();`});
 
 R({c:'forms', n:'Credit Card Live Preview Form', d:'A payment form with a card mockup that updates live as you type the number, name and expiry. Detects Visa/Mastercard/Amex from the first digits.', l:'Advanced', s:'.clj-cc', p:'center', tags:['payment','card','checkout'],
@@ -552,7 +553,8 @@ css:`.clj-hcard{margin:120px 0 0;font:16px Inter,system-ui,sans-serif;color:#929
 .clj-hcard .wrap:hover .card,.clj-hcard a:focus-visible+.card{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .clj-hcard .av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#B9F36B,#A78BFA);color:#151719;font-weight:800;margin-bottom:4px}
 .clj-hcard strong{color:#F5F5F0}.clj-hcard small{font-size:12px}.clj-hcard em{font-style:normal;color:#F5F5F0;font-size:13px;margin:4px 0}
-.clj-hcard .st{font-size:12px}.clj-hcard .st b{color:#F5F5F0}`,
+.clj-hcard .st{font-size:12px}.clj-hcard .st b{color:#F5F5F0}
+@media (max-width:319px){:where(body) .clj-hcard{position:relative}.clj-hcard .wrap{position:static}.clj-hcard .card{box-sizing:border-box;width:min(250px,100%)}}`,
 js:``});
 
 R({c:'tooltips', n:'Onboarding Hint Beacon', d:'A pulsing beacon dot that opens a small hint popover with "Got it" — for pointing out new features.', l:'Easy', s:'.clj-beacon', p:'center', tags:['beacon','hint','new feature'],

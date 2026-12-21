@@ -1,0 +1,1237 @@
+{
+ "root": "C:\\Users\\kianj\\OneDrive\\Documents\\Director\\codely-p111-after",
+ "head": "08540c8",
+ "widths": [
+  228,
+  268,
+  270,
+  278,
+  320,
+  390,
+  768,
+  1440
+ ],
+ "results": [
+  {
+   "id": "leaderboard-table",
+   "layout": "center",
+   "schema": [
+    "accent:color=#B9F36B",
+    "color:#C9CDD1:color=#C9CDD1",
+    "color:#F5F5F0:color=#F5F5F0",
+    "color:#7A828A:color=#7A828A",
+    "color:#22272B:color=#22272B",
+    "font-family:select="
+   ],
+   "customisedControl": "accent",
+   "customisedChanged": true,
+   "exportHasNarrowTier": false,
+   "gallery": {
+    "overflow": 7,
+    "geom": "69ffd7f6a1df"
+   },
+   "playground": {
+    "228": {
+     "overflow": 57,
+     "geom": "fe4e83a4340c"
+    },
+    "268": {
+     "overflow": 17,
+     "geom": "53c2ce0ec3ae"
+    },
+    "270": {
+     "overflow": 15,
+     "geom": "dde19c3b1337"
+    },
+    "278": {
+     "overflow": 7,
+     "geom": "8abbf9bff4dd"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "62794940b532"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "e293d1c67070"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "ec4fc37d336d"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "7d35adfe92b2"
+    }
+   },
+   "customised": {
+    "228": {
+     "overflow": 57,
+     "geom": "fe4e83a4340c"
+    },
+    "268": {
+     "overflow": 17,
+     "geom": "53c2ce0ec3ae"
+    },
+    "270": {
+     "overflow": 15,
+     "geom": "dde19c3b1337"
+    },
+    "278": {
+     "overflow": 7,
+     "geom": "8abbf9bff4dd"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "62794940b532"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "e293d1c67070"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "ec4fc37d336d"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "7d35adfe92b2"
+    }
+   },
+   "export": {
+    "228": {
+     "overflow": 41,
+     "geom": "c59e3606a12c"
+    },
+    "268": {
+     "overflow": 1,
+     "geom": "ba770745ffe6"
+    },
+    "270": {
+     "overflow": 0,
+     "geom": "2fa5e676c70a"
+    },
+    "278": {
+     "overflow": 0,
+     "geom": "9c26c61b9883"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "7cac4ad4c9b7"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "748eb9b03ccf"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "6167feceb375"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "6167feceb375"
+    }
+   }
+  },
+  {
+   "id": "threaded-comment-section",
+   "layout": "center",
+   "schema": [
+    "accent:color=#B9F36B",
+    "ink:color=#151719",
+    "color:#C9CDD1:color=#C9CDD1",
+    "color:#F5F5F0:color=#F5F5F0",
+    "color:#7A828A:color=#7A828A",
+    "color:#92999F:color=#92999F",
+    "font-family:select="
+   ],
+   "customisedControl": "accent",
+   "customisedChanged": true,
+   "exportHasNarrowTier": false,
+   "gallery": {
+    "overflow": 10,
+    "geom": "a7ad4d1f6a66"
+   },
+   "playground": {
+    "228": {
+     "overflow": 60,
+     "geom": "7d9c8a7cc972"
+    },
+    "268": {
+     "overflow": 20,
+     "geom": "51d1c63d9d82"
+    },
+    "270": {
+     "overflow": 18,
+     "geom": "48126a18a96c"
+    },
+    "278": {
+     "overflow": 10,
+     "geom": "488fe6c012af"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "8ecc1ae9aabe"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "ec6d8ae210b6"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "6e42079dab99"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "8b5d6cd30876"
+    }
+   },
+   "customised": {
+    "228": {
+     "overflow": 60,
+     "geom": "7d9c8a7cc972"
+    },
+    "268": {
+     "overflow": 20,
+     "geom": "51d1c63d9d82"
+    },
+    "270": {
+     "overflow": 18,
+     "geom": "48126a18a96c"
+    },
+    "278": {
+     "overflow": 10,
+     "geom": "488fe6c012af"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "8ecc1ae9aabe"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "ec6d8ae210b6"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "6e42079dab99"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "8b5d6cd30876"
+    }
+   },
+   "export": {
+    "228": {
+     "overflow": 44,
+     "geom": "d07f25dd8767"
+    },
+    "268": {
+     "overflow": 4,
+     "geom": "ce9c0d527a8a"
+    },
+    "270": {
+     "overflow": 2,
+     "geom": "c619c0ef6d6d"
+    },
+    "278": {
+     "overflow": 0,
+     "geom": "72e5a672cbfe"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "60c75e824e78"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "c60ff97cfef5"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "3fcc520fa498"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "3fcc520fa498"
+    }
+   }
+  },
+  {
+   "id": "agenda-list-view",
+   "layout": "center",
+   "schema": [
+    "accent:color=#B9F36B",
+    "ink:color=#151719",
+    "color:#22272B:color=#22272B",
+    "color:#343A3F:color=#343A3F",
+    "color:#F5F5F0:color=#F5F5F0",
+    "color:#92999F:color=#92999F",
+    "font-family:select=",
+    "padding:range=8",
+    "border-radius:range=18",
+    "border-width:range=1"
+   ],
+   "customisedControl": "accent",
+   "customisedChanged": true,
+   "exportHasNarrowTier": false,
+   "gallery": {
+    "overflow": 4,
+    "geom": "971588661cc1"
+   },
+   "playground": {
+    "228": {
+     "overflow": 54,
+     "geom": "74a03f469e95"
+    },
+    "268": {
+     "overflow": 14,
+     "geom": "3e7ccdd1fed8"
+    },
+    "270": {
+     "overflow": 12,
+     "geom": "0a546570970f"
+    },
+    "278": {
+     "overflow": 4,
+     "geom": "971588661cc1"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "492b8541aa6e"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "d7959380efd3"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "620a3b7a48cf"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "a9e85efc5794"
+    }
+   },
+   "customised": {
+    "228": {
+     "overflow": 54,
+     "geom": "74a03f469e95"
+    },
+    "268": {
+     "overflow": 14,
+     "geom": "3e7ccdd1fed8"
+    },
+    "270": {
+     "overflow": 12,
+     "geom": "0a546570970f"
+    },
+    "278": {
+     "overflow": 4,
+     "geom": "971588661cc1"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "492b8541aa6e"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "d7959380efd3"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "620a3b7a48cf"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "a9e85efc5794"
+    }
+   },
+   "export": {
+    "228": {
+     "overflow": 38,
+     "geom": "5c296b4daaf0"
+    },
+    "268": {
+     "overflow": 0,
+     "geom": "0215657a9b89"
+    },
+    "270": {
+     "overflow": 0,
+     "geom": "8049242eb936"
+    },
+    "278": {
+     "overflow": 0,
+     "geom": "8aff152442db"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "fa06eebb3d18"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "9ebb310453d2"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "c421ee25fb4d"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "c421ee25fb4d"
+    }
+   }
+  },
+  {
+   "id": "rich-profile-hover-card",
+   "layout": "center",
+   "schema": [
+    "accent:color=#B9F36B",
+    "ink:color=#151719",
+    "color:#92999F:color=#92999F",
+    "color:#A78BFA:color=#A78BFA",
+    "color:#2B3136:color=#2B3136",
+    "color:#343A3F:color=#343A3F",
+    "font-family:select=",
+    "trans-speed:range=1"
+   ],
+   "customisedControl": "accent",
+   "customisedChanged": true,
+   "exportHasNarrowTier": true,
+   "gallery": {
+    "overflow": 9,
+    "geom": "a339d4efea20"
+   },
+   "playground": {
+    "228": {
+     "overflow": 10,
+     "geom": "34a3d3557489"
+    },
+    "268": {
+     "overflow": 14,
+     "geom": "706dd11bd96e"
+    },
+    "270": {
+     "overflow": 13,
+     "geom": "ac31dfc07d72"
+    },
+    "278": {
+     "overflow": 9,
+     "geom": "f70ac0cf16cc"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "2deecfe3f308"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "daacf2bbd965"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "61aaf4097d82"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "947336d94f77"
+    }
+   },
+   "customised": {
+    "228": {
+     "overflow": 10,
+     "geom": "34a3d3557489"
+    },
+    "268": {
+     "overflow": 14,
+     "geom": "706dd11bd96e"
+    },
+    "270": {
+     "overflow": 13,
+     "geom": "ac31dfc07d72"
+    },
+    "278": {
+     "overflow": 9,
+     "geom": "f70ac0cf16cc"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "2deecfe3f308"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "daacf2bbd965"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "61aaf4097d82"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "947336d94f77"
+    }
+   },
+   "export": {
+    "228": {
+     "overflow": 35,
+     "geom": "e6574df24569"
+    },
+    "268": {
+     "overflow": 15,
+     "geom": "2cc4ae7d9892"
+    },
+    "270": {
+     "overflow": 14,
+     "geom": "b05e7b69302f"
+    },
+    "278": {
+     "overflow": 10,
+     "geom": "8de566d242cb"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "76c840cbd1aa"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "134a6494f007"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "1661b550278e"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "d664e6c27808"
+    }
+   }
+  },
+  {
+   "id": "certificate-of-completion",
+   "layout": "center",
+   "schema": [
+    "color:#C9A04E:color=#C9A04E",
+    "color:#E8D5A3:color=#E8D5A3"
+   ],
+   "customisedControl": "color:#C9A04E",
+   "customisedChanged": true,
+   "exportHasNarrowTier": false,
+   "gallery": {
+    "overflow": 14,
+    "geom": "d9a3b1fd32fb"
+   },
+   "playground": {
+    "228": {
+     "overflow": 64,
+     "geom": "171f8722a8ee"
+    },
+    "268": {
+     "overflow": 24,
+     "geom": "53660a6a0eee"
+    },
+    "270": {
+     "overflow": 22,
+     "geom": "18a2a3484524"
+    },
+    "278": {
+     "overflow": 14,
+     "geom": "d9a3b1fd32fb"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "db4b6309ab63"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "4e041a8809e4"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "06214c50a373"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "75c6626c10eb"
+    }
+   },
+   "customised": {
+    "228": {
+     "overflow": 64,
+     "geom": "171f8722a8ee"
+    },
+    "268": {
+     "overflow": 24,
+     "geom": "53660a6a0eee"
+    },
+    "270": {
+     "overflow": 22,
+     "geom": "18a2a3484524"
+    },
+    "278": {
+     "overflow": 14,
+     "geom": "d9a3b1fd32fb"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "db4b6309ab63"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "4e041a8809e4"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "06214c50a373"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "75c6626c10eb"
+    }
+   },
+   "export": {
+    "228": {
+     "overflow": 31,
+     "geom": "4fc3b9c90173"
+    },
+    "268": {
+     "overflow": 0,
+     "geom": "5e0515399d1c"
+    },
+    "270": {
+     "overflow": 0,
+     "geom": "0ccb6baedb5a"
+    },
+    "278": {
+     "overflow": 0,
+     "geom": "85b0528de6d3"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "c5922d07ee72"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "b55eb3fd07da"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "9d06cbc59a55"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "78d6b37c1f0d"
+    }
+   }
+  },
+  {
+   "id": "underline-tab-nav",
+   "layout": "center",
+   "schema": [
+    "accent:color=#B9F36B",
+    "color:#2A2D32:color=#2A2D32"
+   ],
+   "customisedControl": "accent",
+   "customisedChanged": true,
+   "exportHasNarrowTier": false,
+   "gallery": {
+    "overflow": 2,
+    "geom": "653e72ab38f3"
+   },
+   "playground": {
+    "228": {
+     "overflow": 49,
+     "geom": "875331cb6d8a"
+    },
+    "268": {
+     "overflow": 10,
+     "geom": "5978028dccd3"
+    },
+    "270": {
+     "overflow": 8,
+     "geom": "e035126efc9f"
+    },
+    "278": {
+     "overflow": 2,
+     "geom": "785a667be1e0"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "baba1fdc43af"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "ea72caaf8255"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "735c14cc75e4"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "ef99ef20f09a"
+    }
+   },
+   "customised": {
+    "228": {
+     "overflow": 49,
+     "geom": "875331cb6d8a"
+    },
+    "268": {
+     "overflow": 10,
+     "geom": "5978028dccd3"
+    },
+    "270": {
+     "overflow": 8,
+     "geom": "e035126efc9f"
+    },
+    "278": {
+     "overflow": 2,
+     "geom": "785a667be1e0"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "baba1fdc43af"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "ea72caaf8255"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "735c14cc75e4"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "ef99ef20f09a"
+    }
+   },
+   "export": {
+    "228": {
+     "overflow": 33,
+     "geom": "4f54f9a464eb"
+    },
+    "268": {
+     "overflow": 0,
+     "geom": "50b0f54e1fb7"
+    },
+    "270": {
+     "overflow": 0,
+     "geom": "98be32d8a633"
+    },
+    "278": {
+     "overflow": 0,
+     "geom": "2e6da928c37e"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "56494068d319"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "2382c9140d39"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "781a35dc3c46"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "7378080dce79"
+    }
+   }
+  },
+  {
+   "id": "user-menu-dropdown",
+   "layout": "center",
+   "schema": [
+    "color:#F5F5F0:color=#F5F5F0",
+    "color:#343A3F:color=#343A3F",
+    "color:#22272B:color=#22272B",
+    "color:#2B3136:color=#2B3136",
+    "font-family:select=",
+    "trans-speed:range=1"
+   ],
+   "customisedControl": "color:#F5F5F0",
+   "customisedChanged": true,
+   "exportHasNarrowTier": false,
+   "gallery": {
+    "overflow": 0,
+    "geom": "7ffe782390d9"
+   },
+   "playground": {
+    "228": {
+     "overflow": 0,
+     "geom": "87084304a52a"
+    },
+    "268": {
+     "overflow": 0,
+     "geom": "a7ed7f9846b6"
+    },
+    "270": {
+     "overflow": 0,
+     "geom": "d669b4b4678e"
+    },
+    "278": {
+     "overflow": 0,
+     "geom": "7189d1a6ed92"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "9d4dee2b5bf2"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "0c54f52497f4"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "fb6a869ddc25"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "744163ca2818"
+    }
+   },
+   "customised": {
+    "228": {
+     "overflow": 0,
+     "geom": "87084304a52a"
+    },
+    "268": {
+     "overflow": 0,
+     "geom": "a7ed7f9846b6"
+    },
+    "270": {
+     "overflow": 0,
+     "geom": "d669b4b4678e"
+    },
+    "278": {
+     "overflow": 0,
+     "geom": "7189d1a6ed92"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "9d4dee2b5bf2"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "0c54f52497f4"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "fb6a869ddc25"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "744163ca2818"
+    }
+   },
+   "export": {
+    "228": {
+     "overflow": 0,
+     "geom": "d91dd8a32ebe"
+    },
+    "268": {
+     "overflow": 0,
+     "geom": "ededb35fbf94"
+    },
+    "270": {
+     "overflow": 0,
+     "geom": "238db12034c3"
+    },
+    "278": {
+     "overflow": 0,
+     "geom": "c31a6b585701"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "1a473c7232d0"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "c236533436d8"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "1236de54bab1"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "819365878503"
+    }
+   }
+  },
+  {
+   "id": "social-post-card",
+   "layout": "center",
+   "schema": [
+    "accent:color=#B9F36B",
+    "ink:color=#151719",
+    "color:#22272B:color=#22272B",
+    "color:#343A3F:color=#343A3F",
+    "color:#F5F5F0:color=#F5F5F0",
+    "color:#A78BFA:color=#A78BFA",
+    "font-family:select=",
+    "padding:range=18",
+    "border-radius:range=18",
+    "border-width:range=1",
+    "anim-speed:range=1",
+    "anim-delay:range=0",
+    "anim-play:select=running",
+    "trans-speed:range=1"
+   ],
+   "customisedControl": "accent",
+   "customisedChanged": true,
+   "exportHasNarrowTier": false,
+   "gallery": {
+    "overflow": 7,
+    "geom": "d3b5dc639b05"
+   },
+   "playground": {
+    "228": {
+     "overflow": 57,
+     "geom": "0a445988a9ac"
+    },
+    "268": {
+     "overflow": 17,
+     "geom": "cb1a156e25d3"
+    },
+    "270": {
+     "overflow": 15,
+     "geom": "20292e728a6d"
+    },
+    "278": {
+     "overflow": 7,
+     "geom": "19949f9300c2"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "1557f48b85cf"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "8ca93157ac16"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "f7c38a1abd53"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "ceecd35ac5b2"
+    }
+   },
+   "customised": {
+    "228": {
+     "overflow": 57,
+     "geom": "0a445988a9ac"
+    },
+    "268": {
+     "overflow": 17,
+     "geom": "cb1a156e25d3"
+    },
+    "270": {
+     "overflow": 15,
+     "geom": "20292e728a6d"
+    },
+    "278": {
+     "overflow": 7,
+     "geom": "19949f9300c2"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "1557f48b85cf"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "8ca93157ac16"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "f7c38a1abd53"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "ceecd35ac5b2"
+    }
+   },
+   "export": {
+    "228": {
+     "overflow": 41,
+     "geom": "3d64f966ad29"
+    },
+    "268": {
+     "overflow": 1,
+     "geom": "bc0e4e9aa9ee"
+    },
+    "270": {
+     "overflow": 0,
+     "geom": "8a0adf4323d3"
+    },
+    "278": {
+     "overflow": 0,
+     "geom": "ac1cf6e9e2a3"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "f1b221d50a4c"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "0726ff778d12"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "e448a7340238"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "e448a7340238"
+    }
+   }
+  },
+  {
+   "id": "emoji-feedback-form",
+   "layout": "center",
+   "schema": [
+    "accent:color=#B9F36B",
+    "ink:color=#151719",
+    "color:#22272B:color=#22272B",
+    "color:#343A3F:color=#343A3F",
+    "color:#F5F5F0:color=#F5F5F0",
+    "color:#92999F:color=#92999F",
+    "font-family:select=",
+    "padding:range=22",
+    "border-radius:range=16",
+    "border-width:range=1",
+    "trans-speed:range=1"
+   ],
+   "customisedControl": "accent",
+   "customisedChanged": true,
+   "exportHasNarrowTier": false,
+   "gallery": {
+    "overflow": 13,
+    "geom": "75bfa25973c6"
+   },
+   "playground": {
+    "228": {
+     "overflow": 63,
+     "geom": "1665c2d8f099"
+    },
+    "268": {
+     "overflow": 23,
+     "geom": "bbbb573b1291"
+    },
+    "270": {
+     "overflow": 21,
+     "geom": "d10ab550dc06"
+    },
+    "278": {
+     "overflow": 13,
+     "geom": "a5ef05dd7451"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "15989c386f28"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "fcaddefbd925"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "24f744e91d63"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "6cd6c263ebd3"
+    }
+   },
+   "customised": {
+    "228": {
+     "overflow": 63,
+     "geom": "1665c2d8f099"
+    },
+    "268": {
+     "overflow": 23,
+     "geom": "bbbb573b1291"
+    },
+    "270": {
+     "overflow": 21,
+     "geom": "d10ab550dc06"
+    },
+    "278": {
+     "overflow": 13,
+     "geom": "a5ef05dd7451"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "15989c386f28"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "fcaddefbd925"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "24f744e91d63"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "6cd6c263ebd3"
+    }
+   },
+   "export": {
+    "228": {
+     "overflow": 47,
+     "geom": "a1cffd7b9533"
+    },
+    "268": {
+     "overflow": 7,
+     "geom": "f1e3486cc21f"
+    },
+    "270": {
+     "overflow": 5,
+     "geom": "d90a6d5586e7"
+    },
+    "278": {
+     "overflow": 0,
+     "geom": "4becc32d4ae5"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "6116023f1761"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "5a21579aedc9"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "7df2a67030b8"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "7df2a67030b8"
+    }
+   }
+  },
+  {
+   "id": "collapsible-print-preview",
+   "layout": "center",
+   "schema": [
+    "ink:color=#151719",
+    "color:#F5F5F0:color=#F5F5F0",
+    "font-family:select=",
+    "border-radius:range=10",
+    "border-width:range=1"
+   ],
+   "customisedControl": "ink",
+   "customisedChanged": true,
+   "exportHasNarrowTier": false,
+   "gallery": {
+    "overflow": 0,
+    "geom": "00ed6a472b6d"
+   },
+   "playground": {
+    "228": {
+     "overflow": 0,
+     "geom": "73c254dcc906"
+    },
+    "268": {
+     "overflow": 0,
+     "geom": "7cacc7b4976b"
+    },
+    "270": {
+     "overflow": 0,
+     "geom": "5f5cfd32188e"
+    },
+    "278": {
+     "overflow": 0,
+     "geom": "3f7cf706e6b5"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "14cc2cc9d985"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "6e532eb8afd1"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "ff4d89db4c68"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "1c05e7b5b80f"
+    }
+   },
+   "customised": {
+    "228": {
+     "overflow": 0,
+     "geom": "73c254dcc906"
+    },
+    "268": {
+     "overflow": 0,
+     "geom": "7cacc7b4976b"
+    },
+    "270": {
+     "overflow": 0,
+     "geom": "5f5cfd32188e"
+    },
+    "278": {
+     "overflow": 0,
+     "geom": "3f7cf706e6b5"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "14cc2cc9d985"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "6e532eb8afd1"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "ff4d89db4c68"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "1c05e7b5b80f"
+    }
+   },
+   "export": {
+    "228": {
+     "overflow": 0,
+     "geom": "d993caf845f8"
+    },
+    "268": {
+     "overflow": 0,
+     "geom": "e72f05f030fd"
+    },
+    "270": {
+     "overflow": 0,
+     "geom": "ab5cd0518427"
+    },
+    "278": {
+     "overflow": 0,
+     "geom": "19083bfc59d1"
+    },
+    "320": {
+     "overflow": 0,
+     "geom": "51d1a31385c3"
+    },
+    "390": {
+     "overflow": 0,
+     "geom": "684a0decfc9e"
+    },
+    "768": {
+     "overflow": 0,
+     "geom": "a7a1c6bc1a42"
+    },
+    "1440": {
+     "overflow": 0,
+     "geom": "d6a54cb82193"
+    }
+   }
+  }
+ ]
+}

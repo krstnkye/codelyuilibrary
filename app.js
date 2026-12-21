@@ -121,7 +121,7 @@ var COLS=[
 function $(s,p){return(p||document).querySelector(s)}
 function $$(s,p){return[].slice.call((p||document).querySelectorAll(s))}
 function el(tag,cl,html){var e=document.createElement(tag);if(cl)e.className=cl;if(html!=null)e.innerHTML=html;return e}
-function rid(r){return r.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')}
+function rid(r){return window.CodelyRegistry?CodelyRegistry.rid(r):r.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function hasCss(r){return r._hasCss!=null?r._hasCss:!!r.css}
 function hasJs(r){return r._hasJs!=null?r._hasJs:!!r.js}
@@ -279,6 +279,11 @@ function pfIcon(p,cls,style){
 window.CodelyPlatformIcon=pfIcon;
 /* ===== DUOTONE NAV ICONS (lime + violet) ===== */
 var NAV_IC={
+  create:'<rect class="a" x="2.5" y="2.5" width="13" height="13" rx="3"/><path class="b" d="M5.5 12.5l3-3 2 2 2.5-3"/><circle class="f" cx="6.6" cy="6.6" r="1.3"/>',
+  grad:'<rect class="a" x="2.5" y="2.5" width="13" height="13" rx="3"/><path class="b" d="M5.2 12.8l7.6-7.6M5.2 9.2l4-4M8.8 12.8l4-4"/>',
+  mot:'<path class="a" d="M3 9.5l3.5-5L10 7l4-4.5L15 9"/><path class="b" d="M3 12.5l3.5-3L10 12l5-4.5"/><circle class="f" cx="14" cy="14" r="1.3"/>',
+  dir:'<path class="a" d="M2 4h6M2 9h14M2 14h10"/><circle class="f" cx="14" cy="4" r="1.5"/><circle class="f" cx="14" cy="14" r="1.3"/>',
+  bgl:'<path class="a" d="M9 2.5l6.5 3.3L9 9.1 2.5 5.8z"/><path class="b" d="M2.5 9.2L9 12.5l6.5-3.3"/><circle class="f" cx="13.9" cy="13.9" r="1.4"/>',
   home:'<path class="a" d="M2.5 8L9 2.8 15.5 8v6.6a1.4 1.4 0 0 1-1.4 1.4H3.9a1.4 1.4 0 0 1-1.4-1.4z"/><path class="b" d="M7 16v-4.2h4V16"/><circle class="f" cx="13.6" cy="4.4" r="1.3"/>',
   lib:'<rect class="a" x="2.5" y="2.5" width="13" height="13" rx="3"/><path class="b" d="M7.2 7.2L5.4 9l1.8 1.8M10.8 7.2L12.6 9l-1.8 1.8"/>',
   col:'<path class="a" d="M9 2.5l6.5 3.3L9 9.1 2.5 5.8z"/><path class="b" d="M2.5 9.2L9 12.5l6.5-3.3M2.5 12.4L9 15.7l6.5-3.3"/>',
@@ -291,7 +296,9 @@ var NAV_IC={
   doc:'<path class="b" d="M9 15.6S2.3 11.8 2.3 6.9A3.6 3.6 0 0 1 9 5a3.6 3.6 0 0 1 6.7 1.9c0 4.9-6.7 8.7-6.7 8.7z"/><path class="a" d="M4 9.2h2.6l1.2-2.2 1.8 4 1.2-1.8H14"/>',
   brand:'<path class="a" d="M9 2.3a6.7 6.7 0 0 0 0 13.4c1 0 1.5-.6 1.5-1.3 0-.9-.8-1.2-.8-2 0-.8.6-1.4 1.4-1.4h1.7a2.9 2.9 0 0 0 2.9-2.9C15.7 4.9 12.7 2.3 9 2.3z"/><circle class="g2" cx="5.6" cy="8.4" r="1.1"/><circle class="g" cx="7.6" cy="5.4" r="1.1"/><circle class="g2" cx="11.2" cy="5.6" r="1.1"/>',
   star:'<path class="a" d="M9 2.2l2 4.2 4.6.6-3.4 3.2.9 4.6L9 12.6l-4.1 2.2.9-4.6L2.4 7l4.6-.6z"/><path class="f" d="M15.2 1.6l.45 1 1 .45-1 .45-.45 1-.45-1-1-.45 1-.45z"/>',
-  clock:'<circle class="b" cx="9" cy="9" r="6.6"/><path class="a" d="M9 5.2V9l2.6 1.6"/><path class="a" d="M1.4 5.5A8 8 0 0 1 4 2.3"/>'
+  clock:'<circle class="b" cx="9" cy="9" r="6.6"/><path class="a" d="M9 5.2V9l2.6 1.6"/><path class="a" d="M1.4 5.5A8 8 0 0 1 4 2.3"/>',
+  c2050:'<path class="a" d="M9 2l5.5 3.2v6.4L9 14.8 3.5 11.6V5.2z"/><path class="b" d="M9 8.8L3.5 5.2M9 8.8v6M9 8.8l5.5-3.6"/><circle class="f" cx="9" cy="8.8" r="1.4"/>',
+  atlas:'<circle class="b" cx="9" cy="9" r="6.6"/><path class="a" d="M4.2 5h9.6M4.2 9h9.6M4.2 13h9.6"/><circle class="f" cx="6" cy="5" r="1.2"/><circle class="f" cx="12" cy="9" r="1.2"/><circle class="f" cx="8" cy="13" r="1.2"/>'
 };
 function navIcon(k,tone){
   return '<span class="ni'+(tone?' ni-'+tone:'')+'" aria-hidden="true"><svg viewBox="0 0 18 18">'+(NAV_IC[k]||'')+'</svg></span>';
@@ -305,6 +312,17 @@ function buildSidebar(){
   h+='<a href="#sections" class="nl" data-v="sections">'+navIcon('lib')+'Sections</a>';
   h+='<a href="#templates" class="nl" data-v="templates">'+navIcon('col','v')+'Templates</a>';
   h+='<a href="#animations" class="nl" data-v="animations">'+navIcon('studio')+'Animations</a>';
+  h+='<h6>CREATE</h6>';
+  h+='<a href="#create/studio" class="nl" data-v="create/studio">'+navIcon('create')+'Codely Studio</a>';
+  h+='<a href="#create/gradient" class="nl" data-v="create/gradient">'+navIcon('grad','v')+'Gradient Maker</a>';
+  h+='<a href="#create/background" class="nl" data-v="create/background">'+navIcon('bgl')+'Background Maker</a>';
+  h+='<a href="#create/motion" class="nl" data-v="create/motion">'+navIcon('mot')+'Motion Studio</a>';
+  h+='<a href="#create/director" class="nl" data-v="create/director">'+navIcon('dir')+'Motion Director</a>';
+h+='<a href="#create/2050" class="nl" data-v="create/2050">'+navIcon('c2050')+'Codely 2050</a>';
+  h+='<a href="#create/atlas" class="nl" data-v="create/atlas">'+navIcon('atlas')+'Design Atlas</a>';
+  h+='<a href="#create/reference" class="nl" data-v="create/reference">'+navIcon('lib')+'Reference Studio</a>';
+  h+='<a href="#create/unified" class="nl" data-v="create/unified">'+navIcon('create')+'Unified Studio</a>';
+  h+='<a href="#create/packs" class="nl" data-v="create/packs">'+navIcon('col','v')+'Workflow Packs</a>';
   h+='<h6>BUILD</h6>';
   h+='<a href="#playground" class="nl" data-v="playground">'+navIcon('play','v')+'Playground</a>';
   h+='<a href="#ai" class="nl" data-v="ai">'+navIcon('finder')+'AI Studio</a>';
@@ -318,7 +336,7 @@ function buildSidebar(){
   h+='<a href="#favorites" class="nl" data-v="favorites">'+navIcon('star')+'Favorites<span class="ct" id="fav-ct">'+favs.length+'</span></a>';
   h+='<a href="#brand-kits" class="nl" data-v="brand-kits">'+navIcon('brand','v')+'Brand Kits</a>';
   h+='<a href="#settings" class="nl" data-v="settings">'+navIcon('doc')+'Settings</a>';
-  h+='<h6>PLATFORMS</h6>';
+  h+='<h6>PLATFORM GUIDES</h6>';
   PFS.forEach(function(p){
     if(p.k==='generic')return;
     h+='<a href="#platform-'+p.k+'" class="nl" data-v="platform-'+p.k+'">'+pfIcon(p)+p.n+'</a>';
@@ -355,6 +373,8 @@ function route(){
   var h=location.hash.slice(1)||'home';
   /* Platform layer (platform/*.js) handles the new routes and the 404 page; legacy routes continue below. */
   if(window.CX&&window.CX.tryRoute&&window.CX.tryRoute(location.hash,$('#app')))return;
+  /* Client-side auth guard for legacy routes: if the platform auth state shows no user, redirect. */
+  if(window.CX&&window.CX.auth&&window.CX.auth.loaded&&!window.CX.auth.user&&!window.CX.auth.offline&&h!=='login'&&h!=='signup'){location.hash='#login';return}
   var parts=h.split('/');
   var view=parts[0];
   var sub=parts.slice(1).join('/');
@@ -551,14 +571,37 @@ function renderSearch(app){
   var q=($('#q').value||'').toLowerCase().trim();
   var sec=el('div','page');
   if(!q){sec.innerHTML='<div class="empty">Type something to search...</div>';app.appendChild(sec);return}
-  var results=R.filter(function(r){
-    return r.n.toLowerCase().indexOf(q)!==-1||r.d.toLowerCase().indexOf(q)!==-1||r.c.indexOf(q)!==-1;
-  });
-  sec.innerHTML='<div class="page-h"><h1>Search: "'+esc(q)+'"</h1><p style="color:var(--mute)">'+results.length+' result'+(results.length!==1?'s':'')+'</p></div>';
-  if(!results.length){sec.innerHTML+='<div class="empty">No recipes found. Try a different keyword.</div>';app.appendChild(sec);return}
+  var results;
+  if(window.CodelyRegistry&&window.CX&&CX.reg)results=CodelyRegistry.query(CX.reg,{q:q}).map(function(rec){return rec.raw});
+  else results=R.filter(function(r){return r.n.toLowerCase().indexOf(q)!==-1||r.d.toLowerCase().indexOf(q)!==-1||r.c.indexOf(q)!==-1});
+  /* Search ranking returns at most 100 matches; say so instead of presenting 100 as the full count. */
+  var capped=results.length>=100;
+  sec.innerHTML='<div class="page-h"><h1>Search: "'+esc(q)+'"</h1><p style="color:var(--mute)" data-search-count>'+(capped?'Top '+results.length+' matches. Add words to narrow the search.':results.length+' result'+(results.length!==1?'s':''))+'</p></div>';
+  if(!results.length){sec.innerHTML+='<div class="empty">No approved recipes match the full request. Try fewer words or <a href="#components?q='+encodeURIComponent(q)+'">review related alternatives</a>.</div>';app.appendChild(sec);return}
+  /* Bounded rendering: building every card at once blocked the main thread for over a second.
+     Render a page of cards, in ranked order, and append the next page on request. */
+  var PAGE=24,shown=0;
   var grid=el('div','rgrid');
-  results.forEach(function(r){grid.appendChild(recipeCard(r))});
+  var foot=el('div','search-more');
+  foot.style.cssText='display:flex;flex-direction:column;align-items:center;gap:8px;margin:24px 0';
+  var status=el('p','');status.setAttribute('aria-live','polite');status.style.color='var(--mute)';
+  var moreBtn=el('button','btn');moreBtn.type='button';moreBtn.setAttribute('data-search-more','');
+  function page(focusNew){
+    var next=results.slice(shown,shown+PAGE);
+    next.forEach(function(r){grid.appendChild(recipeCard(r))});
+    var first=grid.children[shown];
+    shown+=next.length;
+    status.textContent='Showing '+shown+' of '+results.length;
+    var left=results.length-shown;
+    moreBtn.hidden=left<=0;
+    moreBtn.textContent='Show '+Math.min(PAGE,left)+' more';
+    if(focusNew&&first){var b=first.querySelector('[data-open]');if(b)b.focus()}
+  }
+  moreBtn.addEventListener('click',function(){page(true);lazyPreviews()});
+  page(false);
+  foot.appendChild(status);foot.appendChild(moreBtn);
   sec.appendChild(grid);
+  sec.appendChild(foot);
   app.appendChild(sec);
 }
 
@@ -566,7 +609,8 @@ function renderPlatform(pfk,app){
   var pf=PF_MAP[pfk];
   if(!pf){app.innerHTML='<div class="page"><div class="empty">Platform not found.</div></div>';return}
   var sec=el('div','page');
-  sec.innerHTML='<div class="page-h"><div style="display:flex;align-items:center;gap:14px">'+pfIcon(pf,'pf-lg')+'<div><h1>'+pf.n+'</h1><p style="color:var(--mute);margin-top:2px">How to use Codely recipes on '+pf.n+'</p></div></div></div>';
+  sec.innerHTML='<div class="page-h"><div style="display:flex;align-items:center;gap:14px">'+pfIcon(pf,'pf-lg')+'<div><span class="badge">Manual implementation guide</span><h1>'+pf.n+'</h1><p style="color:var(--mute);margin-top:2px">Code export and platform-specific paste instructions</p></div></div></div>'
+    +'<div class="note"><strong>No native connection.</strong> Codely does not connect to or publish directly to '+pf.n+'. Complete website and funnel publishing to this platform is unsupported. Verify plan requirements and platform policies before adding custom code.</div>';
   var steps=PF_STEPS[pfk]||PF_STEPS.generic;
   var box=el('div','box');
   box.innerHTML='<h3 style="margin-bottom:12px">Where to paste your code</h3>';
@@ -576,11 +620,11 @@ function renderPlatform(pfk,app){
   sec.appendChild(box);
 
   var tips=el('div','tips');
-  tips.innerHTML='<div class="note g"><strong>Pro tip:</strong> When selecting a recipe, choose "'+pf.n+'" as the platform in the generator drawer to get platform-specific code and instructions.</div>';
+  tips.innerHTML='<div class="note g"><strong>Manual workflow:</strong> When selecting a recipe, choose "'+pf.n+'" as the export target to get code and paste instructions. This does not create a platform connection.</div>';
   sec.appendChild(tips);
 
   /* all recipes */
-  sec.innerHTML+='<div class="sec-h"><h2>All Recipes</h2><p style="color:var(--mute)">Every recipe works on '+pf.n+'</p></div>';
+  sec.innerHTML+='<div class="sec-h"><h2>Available Recipes</h2><p style="color:var(--mute)">Review each recipe\'s source and requirements for compatibility with '+pf.n+'.</p></div>';
   var grid=el('div','rgrid');
   R.slice(0,12).forEach(function(r){grid.appendChild(recipeCard(r))});
   sec.appendChild(grid);
@@ -638,9 +682,10 @@ function renderSaved(app){
 }
 
 function renderRecent(app){
+  recent=lsGet('codely-recent',[]);
   var sec=el('div','page');
-  sec.innerHTML='<div class="page-h"><h1>Recently Used</h1><p style="color:var(--mute)">Your last '+recent.length+' opened recipes</p></div>';
-  if(!recent.length){sec.innerHTML+='<div class="empty">No recently used recipes yet. Open a recipe to see it here.</div>';app.appendChild(sec);return}
+  sec.innerHTML='<div class="page-h"><h1>Recently Used</h1><p style="color:var(--mute)">Recipes whose code you successfully copied on this device</p></div>';
+  if(!recent.length){sec.innerHTML+='<div class="empty">No recently used recipes yet. Copy a recipe\'s code to see it here.</div>';app.appendChild(sec);return}
   var grid=el('div','rgrid');
   recent.forEach(function(id){var r=byId[id];if(r)grid.appendChild(recipeCard(r))});
   sec.appendChild(grid);
@@ -735,11 +780,14 @@ function runChecker(){
 function renderDoctor(app){
   var sec=el('div','page');
   sec.innerHTML='<div class="tool-h"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9" stroke-width="2.5"/><line x1="15" y1="9" x2="15.01" y2="9" stroke-width="2.5"/></svg></div><div><h1>Code Doctor</h1><p style="color:var(--mute)">Describe your issue and paste your code for a fix</p></div></div>';
-  sec.innerHTML+='<div class="tri"><div class="fld"><label>What\'s the issue?</label><select id="dr-issue"><option value="">I don\'t know / just check everything</option><option value="nothing">Nothing shows up</option><option value="styles">Styles not applying</option><option value="animation">Animation not playing</option><option value="js">JavaScript not working</option><option value="mobile">Layout broken on mobile</option><option value="image">Image not showing</option></select></div>'
+  var categories=window.CodelyCodeDoctor?CodelyCodeDoctor.CATEGORIES:[];
+  sec.innerHTML+='<div class="tri"><div class="fld"><label for="dr-issue">Issue category</label><select id="dr-issue">'+categories.map(function(item){return'<option value="'+item.id+'">'+esc(item.label)+'</option>'}).join('')+'</select></div>'
+    +'<div class="fld" id="dr-other-wrap" hidden><label for="dr-other">Describe the other issue</label><textarea id="dr-other" rows="3" placeholder="What did you expect, what happened, and any error message?"></textarea></div>'
     +'<div class="fld"><label>Your code</label><textarea class="code" id="dr-code" rows="10" placeholder="Paste your full code here (HTML, CSS, JS — all together is fine)..."></textarea></div></div>'
     +'<button class="btn pri" id="dr-run" style="margin-top:12px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2z"/><path d="M5 10s1 1.5 3 1.5 3-1.5 3-1.5"/></svg>Fix My Code</button>'
     +'<div id="dr-results"></div>';
   app.appendChild(sec);
+  $('#dr-issue').onchange=function(){var show=this.value==='other';$('#dr-other-wrap').hidden=!show;$('#dr-other').required=show;if(show)$('#dr-other').focus()};
   $('#dr-run').onclick=function(){runDoctor()};
 }
 
@@ -748,65 +796,12 @@ function runDoctor(){
   var issue=$('#dr-issue').value;
   var out=$('#dr-results');
   if(!code.trim()){out.innerHTML='<div class="res tip">Paste your code above first.</div>';return}
-  var fixes=[];var fixed=code;
-  /* smart quotes */
-  if(/[“”‘’]/.test(fixed)){
-    fixed=fixed.replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
-    fixes.push('Replaced smart quotes with straight quotes.');
-  }
-  /* move style/script from wrong place */
-  if(/<style[\s>][\s\S]*?<\/style>/i.test(code)){
-    fixes.push('Found inline &lt;style&gt; block — keep CSS separate if your builder has a CSS field.');
-  }
-  /* brace balance */
-  var ob=(fixed.match(/\{/g)||[]).length,cb=(fixed.match(/\}/g)||[]).length;
-  if(ob>cb){fixed+='\n'+('}'.repeat(ob-cb));fixes.push('Added '+(ob-cb)+' missing closing brace(s).');}
-  /* issue-specific */
-  if(issue==='styles'||issue===''){
-    if(fixed.indexOf('!important')===-1&&fixed.indexOf('{')){
-      fixes.push('Tip: If styles aren\'t applying, try adding <code>!important</code> to your CSS rules. Many builders have high-specificity default styles.');
-    }
-  }
-  if(issue==='mobile'){
-    if(fixed.indexOf('max-width:100%')===-1&&fixed.indexOf('img')!==-1){
-      fixes.push('Added <code>max-width:100%</code> to images for mobile responsiveness.');
-    }
-    if(fixed.indexOf('box-sizing')===-1){
-      fixes.push('Tip: Add <code>box-sizing:border-box</code> to prevent layout overflow on mobile.');
-    }
-  }
-  if(issue==='image'){
-    if(/src=["']http:\/\//i.test(fixed)){
-      fixed=fixed.replace(/src=(["'])http:\/\//gi,'src=$1https://');
-      fixes.push('Changed http:// to https:// for images.');
-    }
-    if(/drive\.google\.com\/file/.test(fixed)){
-      fixes.push('Google Drive link detected. Use the format: <code>https://drive.google.com/uc?export=view&amp;id=YOUR_FILE_ID</code>');
-    }
-    if(/dropbox\.com.*dl=0/.test(fixed)){
-      fixed=fixed.replace(/dl=0/g,'raw=1');
-      fixes.push('Fixed Dropbox link: changed <code>dl=0</code> to <code>raw=1</code> for direct image access.');
-    }
-  }
-  if(issue==='js'||issue===''){
-    if(fixed.indexOf('document.querySelector')!==-1&&fixed.indexOf('DOMContentLoaded')===-1&&fixed.indexOf('readyState')===-1){
-      fixes.push('Tip: Wrap your JS in a DOMContentLoaded listener so elements are ready when the script runs.');
-    }
-  }
-  if(issue==='animation'){
-    if(/@keyframes/.test(fixed)){
-      var kf=fixed.match(/@keyframes\s+([\w-]+)/g)||[];
-      var used=fixed.match(/animation[^:]*:\s*([\w-]+)/g)||[];
-      fixes.push('Found '+kf.length+' @keyframes definition(s) and '+used.length+' animation usage(s). Make sure names match.');
-    }else{
-      fixes.push('No @keyframes found. CSS animations need both the animation property and a @keyframes rule.');
-    }
-  }
-
-  if(!fixes.length)fixes.push('No auto-fixable issues found. The code looks structurally sound.');
-  out.innerHTML='<div class="res ok"><strong>Doctor\'s Report</strong></div>'
-    +fixes.map(function(f){return'<div class="res fix">'+f+'</div>'}).join('')
-    +'<label style="margin-top:16px;display:block">Fixed code:</label><pre class="code" style="max-height:300px;overflow:auto">'+hl(fixed)+'</pre>';
+  try{
+    var result=CodelyCodeDoctor.analyze(code,issue,$('#dr-other').value);
+    out.innerHTML='<div class="res ok"><strong>Deterministic Code Doctor report</strong><br><small>No submitted code was executed. Framework and integration issues may require manual verification.</small></div>'
+      +result.findings.map(function(f){return'<div class="res '+(f.kind==='fixed'?'fix':'tip')+'">'+esc(f.message)+'</div>'}).join('')
+      +'<label style="margin-top:16px;display:block">'+(result.changed?'Corrected':'Reviewed')+' code:</label><pre class="code" style="max-height:300px;overflow:auto">'+hl(result.fixed)+'</pre>';
+  }catch(error){out.innerHTML='<div class="res warn">'+esc(error.message)+'</div>'}
 }
 
 /* ===== BRAND KIT ===== */
@@ -832,6 +827,21 @@ function renderBrand(app){
 }
 
 /* ===== GENERATOR DRAWER ===== */
+var drawerCloseTimer=null,chatCloseTimer=null,chatReturnFocus=null;
+function showLegacyPanel(node,timer){
+  clearTimeout(timer);
+  node.hidden=false;
+  node.removeAttribute('inert');
+  node.setAttribute('aria-hidden','false');
+}
+function hideLegacyPanel(node,delay,onHidden){
+  node.setAttribute('aria-hidden','true');
+  node.setAttribute('inert','');
+  return setTimeout(function(){
+    if(!node.classList.contains('on'))node.hidden=true;
+    if(onHidden)onHidden();
+  },delay);
+}
 function openDrawer(r){
   if(r&&r._loaded===false&&window.CL_STORE){
     var loadingId=rid(r);
@@ -842,12 +852,6 @@ function openDrawer(r){
     return;
   }
   drawerRecipe=r;lastRecipe=r;
-  var id=rid(r);
-  /* add to recent */
-  recent=recent.filter(function(x){return x!==id});
-  recent.unshift(id);if(recent.length>20)recent.pop();
-  lsSet('codely-recent',recent);
-
   $('#d-title').textContent=r.n;
   $('#d-sub').textContent=(CAT_MAP[r.c]?CAT_MAP[r.c].n:r.c)+' · '+r.l;
   /* platform buttons */
@@ -875,15 +879,23 @@ function openDrawer(r){
   updateSteps();
   updateDrawerFav();
   /* open */
-  $('#scrim').classList.add('on');
-  $('#drawer').classList.add('on');
+  var scrim=$('#scrim'),drawer=$('#drawer');
+  clearTimeout(drawerCloseTimer);
+  scrim.hidden=false;scrim.setAttribute('aria-hidden','false');
+  showLegacyPanel(drawer,drawerCloseTimer);
+  scrim.classList.add('on');drawer.classList.add('on');
   document.body.style.overflow='hidden';
+  if(window.CL_LAB&&CL_LAB.trapOpen)CL_LAB.trapOpen(drawer);
+  else $('#d-close').focus();
 }
 
 function closeDrawer(){
-  $('#scrim').classList.remove('on');
-  $('#drawer').classList.remove('on');
+  var scrim=$('#scrim'),drawer=$('#drawer');
+  scrim.classList.remove('on');scrim.setAttribute('aria-hidden','true');
+  drawer.classList.remove('on');
+  drawerCloseTimer=hideLegacyPanel(drawer,340,function(){scrim.hidden=true});
   document.body.style.overflow='';
+  if(window.CL_LAB&&CL_LAB.trapClose)CL_LAB.trapClose();
   drawerRecipe=null;
   if(location.hash.indexOf('#component/')===0){
     history.replaceState(null,'',location.pathname+location.search+'#explore');
@@ -924,7 +936,7 @@ function updateDrawerCode(){
       btn.onclick=function(){
         var t=btn.getAttribute('data-sep');
         var c=genCode(drawerRecipe,currentMode,sel,acc,brand.ink,t);
-        copyText(t==='css'?fmtCSS(c):t==='js'?fmtJS(c):c);
+        copyText(t==='css'?fmtCSS(c):t==='js'?fmtJS(c):c,rid(drawerRecipe));
       };
     });
   }else{sep.innerHTML=''}
@@ -934,7 +946,7 @@ function updateSteps(){
   var steps=PF_STEPS[currentPf]||PF_STEPS.generic;
   var pf=PF_MAP[currentPf];
   var wrap=$('#d-steps');
-  wrap.innerHTML='<label class="lab">WHERE TO PASTE THIS — '+(pf?pf.n.toUpperCase():'YOUR PLATFORM')+'</label><div class="steps">'+steps.map(function(s){return'<div class="step"><strong>'+s.t+'</strong><p>'+s.s+'</p></div>'}).join('')+'</div>';
+  wrap.innerHTML='<label class="lab">MANUAL PASTE GUIDE — '+(pf?pf.n.toUpperCase():'YOUR TARGET')+'</label><p class="mini-note">Code export only. Codely does not connect to or publish directly to this platform.</p><div class="steps">'+steps.map(function(s){return'<div class="step"><strong>'+s.t+'</strong><p>'+s.s+'</p></div>'}).join('')+'</div>';
 }
 
 function updateDrawerFav(){
@@ -946,8 +958,8 @@ function updateDrawerFav(){
 }
 
 /* ===== CHAT ===== */
-function openChat(){$('#chat').classList.add('on');$('#fab').style.display='none';chatStatusLabel();if(!chatHistory.length)chatWelcome();setTimeout(function(){var i=$('#chin');if(i)i.focus()},60)}
-function closeChat(){$('#chat').classList.remove('on');$('#fab').style.display=''}
+function openChat(){var chat=$('#chat');chatReturnFocus=document.activeElement;clearTimeout(chatCloseTimer);showLegacyPanel(chat,chatCloseTimer);chat.classList.add('on');$('#fab').style.display='none';chatStatusLabel();if(!chatHistory.length)chatWelcome();setTimeout(function(){var i=$('#chin');if(i)i.focus()},60)}
+function closeChat(){var chat=$('#chat');chat.classList.remove('on');chatCloseTimer=hideLegacyPanel(chat,280);$('#fab').style.display='';if(chatReturnFocus&&chatReturnFocus.isConnected)chatReturnFocus.focus();chatReturnFocus=null}
 
 function chatWelcome(){
   var chb=$('#chb');
@@ -1175,19 +1187,27 @@ function loadPreviewIframe(iframe){
 }
 
 /* ===== COPY ===== */
-function copyText(text){
+function recordRecentCopy(id,confirmed){
+  if(!id||!window.CodelyActivity)return;
+  recent=window.CodelyActivity.recordCopy(lsGet('codely-recent',[]),id,confirmed,20);
+  if(confirmed)lsSet('codely-recent',recent);
+}
+function copyText(text,componentId){
   try{
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){toast('Copied!')}).catch(function(){fallbackCopy(text)});
-    }else{fallbackCopy(text)}
-  }catch(e){fallbackCopy(text)}
+      return navigator.clipboard.writeText(text).then(function(){toast('Copied!');recordRecentCopy(componentId,true);return true}).catch(function(){var ok=fallbackCopy(text);recordRecentCopy(componentId,ok);return ok});
+    }
+    var ok=fallbackCopy(text);recordRecentCopy(componentId,ok);return Promise.resolve(ok);
+  }catch(e){var fallbackOk=fallbackCopy(text);recordRecentCopy(componentId,fallbackOk);return Promise.resolve(fallbackOk)}
 }
 function fallbackCopy(text){
   var ta=document.createElement('textarea');
   ta.value=text;ta.style.cssText='position:fixed;left:-9999px';
   document.body.appendChild(ta);ta.select();
-  try{document.execCommand('copy');toast('Copied!')}catch(e){toast('Copy failed — select manually')}
+  var ok=false;
+  try{ok=!!document.execCommand('copy');if(ok)toast('Copied!');else toast('Copy failed — select manually')}catch(e){toast('Copy failed — select manually')}
   document.body.removeChild(ta);
+  return ok;
 }
 
 /* ===== EVENT DELEGATION ===== */
@@ -1201,7 +1221,7 @@ document.addEventListener('click',function(e){
   if(labCard&&!t.closest('[data-fav]')){var lr=byId[labCard.getAttribute('data-id')];if(lr)openDrawer(lr);return}
   /* copy button (lab) */
   var copyBtn=t.closest('[data-copy]');
-  if(copyBtn){var LAB=window.CL_LAB;if(LAB&&LAB.onCopy)LAB.onCopy(copyBtn);return}
+  if(copyBtn)return;
   /* fav star */
   var favBtn=t.closest('[data-fav]');
   if(favBtn){
@@ -1277,7 +1297,7 @@ $('#d-copy').addEventListener('click',function(){
   var acc=$('#d-color').value||brand.acc;
   var sel=(currentMode==='target')?$('#d-target').value.trim():'';
   var code=genCode(drawerRecipe,currentMode,sel,acc,brand.ink,currentTab);
-  copyText(code);
+  copyText(code,rid(drawerRecipe)).then(function(done){if(done&&window.CL_LAB&&window.CL_LAB.onCopy)window.CL_LAB.onCopy($('#d-copy'))});
 });
 
 $('#d-remix').addEventListener('click',function(){
@@ -1320,7 +1340,7 @@ $('#chb').addEventListener('click',function(e){
   if(rt){rt.disabled=true;chatSend(agentLastMsg,true);return}
   var cc=e.target.closest('[data-agent-copycomp]');
   if(cc){var rec=window.CX&&CX.reg&&CX.reg.byId[cc.getAttribute('data-agent-copycomp')];
-    if(rec&&window.CodelyConvert)copyText(CodelyConvert.allInOne(rec.code));else toast('Open the component to copy its code');return}
+    if(rec&&window.CodelyConvert)copyText(CodelyConvert.allInOne(rec.code),rec.id);else toast('Open the component to copy its code');return}
   var sm=e.target.closest('[data-agent-similar]');
   if(sm){chatSend('Show me components similar to '+sm.getAttribute('data-name')+' (id '+sm.getAttribute('data-agent-similar')+')');return}
   var a=e.target.closest('a[data-agent-link]');
@@ -1444,7 +1464,9 @@ function enhanceSelect(sel){
   wrap.appendChild(sel);
   sel.classList.add('csel-native');sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
   var lbl=sel.getAttribute('aria-label')||'';
-  if(!lbl){var f=sel.closest('.fld,label');var l=f&&f.querySelector('label');if(l&&l!==sel)lbl=l.textContent.trim()}
+  if(!lbl&&sel.getAttribute('aria-labelledby'))lbl=sel.getAttribute('aria-labelledby').split(/\s+/).map(function(x){var n=document.getElementById(x);return n?n.textContent.trim():''}).filter(Boolean).join(' ');
+  if(!lbl&&sel.labels&&sel.labels.length){var copy=sel.labels[0].cloneNode(true);copy.querySelectorAll('select,input,textarea,button').forEach(function(n){n.remove()});lbl=copy.textContent.trim()}
+  if(!lbl){var f=sel.closest('.fld,.cx-field');var l=f&&f.querySelector('label');if(l&&l!==sel)lbl=l.textContent.trim()}
   var btn=document.createElement('button');
   btn.type='button';btn.className='csel-btn';
   btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',id);
@@ -1471,7 +1493,7 @@ function enhanceSelect(sel){
     }).join('');
   }
   function setActive(i){
-    var opts=list.querySelectorAll('.csel-opt');if(!opts.length)return;
+    var opts=list.querySelectorAll('.csel-opt');if(!opts.length){active=-1;list.removeAttribute('aria-activedescendant');return}
     active=Math.max(0,Math.min(opts.length-1,i));
     opts.forEach(function(o,k){o.classList.toggle('act',k===active)});
     list.setAttribute('aria-activedescendant',id+'-'+active);
@@ -1488,7 +1510,7 @@ function enhanceSelect(sel){
   }
   function close(focusBtn){
     if(!wrap.classList.contains('open'))return;
-    wrap.classList.remove('open');btn.setAttribute('aria-expanded','false');
+    wrap.classList.remove('open');btn.setAttribute('aria-expanded','false');list.removeAttribute('aria-activedescendant');active=-1;
     if(focusBtn)btn.focus();
   }
   wrap._close=close;

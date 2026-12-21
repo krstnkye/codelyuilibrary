@@ -1,0 +1,883 @@
+{
+ "appWidth": 320,
+ "cardFrame": [
+  278,
+  189
+ ],
+ "root": "C:\\Users\\kianj\\OneDrive\\Documents\\Director\\codely-phase11.1",
+ "results": [
+  {
+   "id": "user-menu-dropdown",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "sweep": {
+    "200": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "214": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "228": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "230": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "250": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "268": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "270": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "278": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "300": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "319": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "320": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "360": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "390": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "480": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "768": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1024": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1440": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    }
+   }
+  },
+  {
+   "id": "leaderboard-table",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "sweep": {
+    "200": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "214": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "228": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "230": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "250": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "268": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "270": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "278": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "300": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "319": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "320": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "360": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "390": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "480": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "768": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1024": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1440": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    }
+   }
+  },
+  {
+   "id": "threaded-comment-section",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "sweep": {
+    "200": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "214": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "228": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "230": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "250": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "268": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "270": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "278": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "300": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "319": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "320": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "360": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "390": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "480": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "768": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1024": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1440": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    }
+   }
+  },
+  {
+   "id": "agenda-list-view",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "sweep": {
+    "200": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "214": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "228": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "230": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "250": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "268": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "270": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "278": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "300": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "319": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "320": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "360": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "390": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "480": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "768": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1024": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1440": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    }
+   }
+  },
+  {
+   "id": "rich-profile-hover-card",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "sweep": {
+    "200": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "214": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "228": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "230": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "250": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "268": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "270": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "278": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "300": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "319": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "320": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "360": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "390": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "480": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "768": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1024": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1440": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    }
+   }
+  },
+  {
+   "id": "certificate-of-completion",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "sweep": {
+    "200": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "214": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "228": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "230": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "250": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "268": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "270": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "278": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "300": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "319": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "320": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "360": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "390": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "480": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "768": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1024": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1440": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    }
+   }
+  },
+  {
+   "id": "underline-tab-nav",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "sweep": {
+    "200": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "214": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "228": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "230": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "250": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "268": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "270": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "278": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "300": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "319": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "320": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "360": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "390": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "480": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "768": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1024": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1440": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    }
+   }
+  },
+  {
+   "id": "social-post-card",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "sweep": {
+    "200": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "214": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "228": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "230": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "250": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "268": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "270": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "278": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "300": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "319": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "320": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "360": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "390": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "480": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "768": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1024": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1440": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    }
+   }
+  },
+  {
+   "id": "emoji-feedback-form",
+   "layout": "center",
+   "card": {
+    "vw": 278,
+    "overflow": 0,
+    "leftCut": 0,
+    "offenders": []
+   },
+   "sweep": {
+    "200": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "214": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "228": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "230": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "250": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "268": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "270": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "278": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "300": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "319": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "320": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "360": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "390": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "480": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "768": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1024": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    },
+    "1440": {
+     "overflow": 0,
+     "leftCut": 0,
+     "offenders": []
+    }
+   }
+  }
+ ]
+}

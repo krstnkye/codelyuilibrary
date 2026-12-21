@@ -8,6 +8,8 @@
      - the product registry (data/product-registry.json)
      - the map of Codely pages (server/knowledge/pages.js)
      - the approved resource registry, validated Smart Block examples and valid Codely 2050 blueprints
+     - Codely Studio capabilities, generators and preset collections (core/background.js,
+       content/gradient-presets.js, content/background-presets.js, core/motion.js): docs only, never counted as components
    Never read: .env, server code, git data, factory/drafts (unapproved), user data.
    The knowledge is rebuilt automatically when any of those files change (see createKnowledge). */
 'use strict';
@@ -21,7 +23,41 @@ const { PAGES } = require('./pages.js');
 const Search = require('./search.js');
 const Resources = require('./resources.js');
 
-const SOURCE_PATTERNS = [/^recipes-\d+\.js$/, /^content[\\/](tailwind|learn|prompts)\.js$/, /^data[\\/](product|resource)-registry\.json$/, /^examples[\\/]platform-engine-example\.js$/, /^codely2050[\\/]src[\\/].+\.js$/, /^app\.js$/, /^lab\.js$/];
+const SOURCE_PATTERNS = [/^recipes-\d+\.js$/, /^content[\\/](tailwind|learn|prompts)\.js$/, /^data[\\/](product|resource)-registry\.json$/, /^examples[\\/]platform-engine-example\.js$/, /^codely2050[\\/]src[\\/].+\.js$/, /^content[\\/](gradient|background|motion)-presets\.js$/, /^core[\\/](background|gradient|motion)\.js$/, /^app\.js$/, /^lab\.js$/];
+
+/* Codely Studio: evaluate the browser modules in an isolated context (no DOM is touched at load time). */
+function loadStudio(root) {
+  const files = ['core/color.js', 'core/paint.js', 'core/gradient.js', 'core/bg-engines.js', 'core/background.js', 'core/motion.js', 'content/gradient-presets.js', 'content/background-presets.js'];
+  if (!files.every(function (f) { return fs.existsSync(path.join(root, f)); })) return null;
+  const ctx = {}; ctx.self = ctx; ctx.window = ctx; ctx.Math = Math; ctx.JSON = JSON;
+  vm.createContext(ctx);
+  try { files.forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f, timeout: 2000 }); }); }
+  catch (e) { return null; }
+  return { B: ctx.CodelyBackground, G: ctx.CodelyGradient, M: ctx.CodelyMotion || null, gp: ctx.CODELY_GRADIENT_PRESETS || [], gc: ctx.CODELY_GRADIENT_COLLECTIONS || [], bp: ctx.CODELY_BG_PRESETS || [], bc: ctx.CODELY_BG_COLLECTIONS || [] };
+}
+function studioDocs(root) {
+  const S = loadStudio(root); if (!S || !S.B || !S.G) return [];
+  const slug = function (s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  const out = [];
+  out.push({ id: 'studio:overview', kind: 'studio', title: 'Codely Studio', summary: 'Visual tools to design gradients, backgrounds and motion, then export clean code or images. Runs in the browser without an AI API; saved designs stay in the browser (not official components).', body: 'Tools: Gradient Maker (#create/gradient), Background Maker (#create/background), Motion Studio (#create/motion), Motion Director (#create/director), My designs vault (#create/saved). Exports: CSS, HTML, JavaScript, React, Tailwind (when expressible), CSS variables, SVG (linear, radial, CSS mesh), standalone page, config JSON, PNG, JPEG, WebP up to 4K, Factory draft JSON, Open in Playground. No video or GIF export. Reduced motion respected; canvases pause when hidden.', href: '#create' });
+  out.push({ id: 'studio:gradient-maker', kind: 'studio', title: 'Gradient Maker', summary: 'Linear, radial, conic and mesh gradients (plus repeating) with a draggable stop editor, angle wheel, advanced colour picker (HEX, RGB, HSL, HSV, OKLCH, OKLAB, alpha, eyedropper), motion, image-to-gradient and ' + S.gp.length + ' presets.', body: 'Types: ' + S.G.TYPES.join(', ') + '. Styles: ' + Object.keys(S.G.STYLES).map(function (k) { return S.G.STYLES[k]; }).join(', ') + '. Generators: ' + Object.keys(S.G.GEN_KINDS).map(function (k) { return S.G.GEN_KINDS[k]; }).join(', ') + '. Animations: ' + Object.keys(S.G.ANIMS).map(function (k) { return S.G.ANIMS[k]; }).join(', ') + '. Interpolation: ' + S.G.INTERP.join(', ') + ' (baked into sRGB stops). Mesh: layered radial CSS approximation or true canvas point blend. Apply to text, buttons, borders or a Codely component.', href: '#create/gradient' });
+  out.push({ id: 'studio:background-maker', kind: 'studio', title: 'Background Maker', summary: S.B.GENS.length + ' generators combined in up to ' + S.B.LIMITS.layers + ' layers (max ' + S.B.LIMITS.canvas + ' canvas layers) with opacity, blend modes, locks, randomizer with seeds, content overlays and a contrast checker.', body: 'Categories: ' + S.B.CATS.map(function (c) { return c[1]; }).join(', ') + '. ' + S.bp.length + ' layered presets in ' + S.bc.length + ' collections.', href: '#create/background' });
+  S.B.CATS.forEach(function (c) {
+    const gens = S.B.GENS.filter(function (g) { return g.cat === c[0]; });
+    out.push({ id: 'studio:generators:' + c[0], kind: 'studio', title: c[1] + ' background generators', summary: gens.length + ' Background Maker generators: ' + gens.map(function (g) { return g.name; }).join(', ') + '.', body: gens.map(function (g) { return g.name + ' (' + g.method + (g.anim ? ', animated' : '') + (g.inter ? ', interactive' : '') + '): ' + g.desc; }).join(' '), href: '#create/background?tab=add' });
+  });
+  S.gc.forEach(function (c) { const list = S.gp.filter(function (p) { return p.cat === c; }); out.push({ id: 'studio:gradient-presets:' + slug(c), kind: 'studio', title: c + ' gradient presets', summary: list.length + ' Gradient Maker presets: ' + list.map(function (p) { return p.n; }).join(', ') + '.', body: list.map(function (p) { return p.n + ' ' + p.t + ' ' + p.s.join(' '); }).join(' '), href: '#create/gradient?tab=presets' }); });
+  S.bc.forEach(function (c) { const list = S.bp.filter(function (p) { return p.col === c; }); out.push({ id: 'studio:background-presets:' + slug(c), kind: 'studio', title: c + ' background presets', summary: list.length + ' Background Maker presets: ' + list.map(function (p) { return p.n; }).join(', ') + '.', body: list.map(function (p) { return p.n + ': ' + p.l.map(function (l) { return S.B.BY[l[0]] ? S.B.BY[l[0]].name : l[0]; }).join(' + '); }).join('. '), href: '#create/background?tab=presets' }); });
+  if (S.M) {
+    out.push({ id: 'studio:motion-studio', kind: 'studio', title: 'Motion Studio', summary: S.M.PRESETS.length + ' motion presets with a visual timeline, keyframe editor and live preview. Export CSS animations, CSS transitions, Web Animations API JavaScript, or standalone HTML. Every preset respects prefers-reduced-motion.', body: 'Triggers: ' + S.M.TRIGGERS.join(', ') + '. Categories: ' + S.M.CATS.map(function (c) { return c[1]; }).join(', ') + '. Scenes: ' + Object.keys(S.M.SCENES).join(', ') + '. Generators: ' + Object.keys(S.M.GENS).join(', ') + '. Easings: ' + Object.keys(S.M.EASINGS).join(', ') + '. Export formats: CSS animations, CSS transitions, Web Animations API JavaScript, standalone HTML page, config JSON.', href: '#create/motion' });
+    out.push({ id: 'studio:motion-director', kind: 'studio', title: 'Motion Director', summary: S.M.PROFILES.length + ' motion personality profiles that generate a complete motion system: CSS tokens, a reveal and parallax runtime, page transitions via View Transitions, and a Markdown guide.', body: 'Profiles: ' + S.M.PROFILES.map(function (p) { return p.n; }).join(', ') + '. Reveals: ' + Object.keys(S.M.REVEALS).join(', ') + '. Hero choreographies: ' + Object.keys(S.M.HEROES).join(', ') + '. Hover styles: ' + Object.keys(S.M.HOVERS).join(', ') + '. Page transitions: ' + Object.keys(S.M.PAGE_KINDS).join(', ') + '.', href: '#create/director' });
+    S.M.CATS.forEach(function (c) {
+      const list = S.M.PRESETS.filter(function (p) { return p.cat === c[0]; });
+      if (list.length) out.push({ id: 'studio:motion-presets:' + c[0], kind: 'studio', title: c[1] + ' motion presets', summary: list.length + ' Motion Studio presets: ' + list.map(function (p) { return p.n; }).join(', ') + '.', body: list.map(function (p) { return p.n + ': ' + p.desc; }).join(' '), href: '#create/motion?tab=presets' });
+    });
+  }
+  return out;
+}
 
 function hash(s) { return crypto.createHash('sha256').update(s).digest('hex').slice(0, 16); }
 
@@ -70,6 +106,7 @@ function buildKnowledge(rootDirectory) {
       group: r.group, groupName: r.groupName, tags: r.tags, difficulty: r.difficulty, frameworks: r.frameworks,
       dependencies: r.dependencies.map(function (d) { return d.name; }), layout: r.layout, isSection: r.isSection,
       isAnimation: r.isAnimation, accessibility: r.accessibility, compat: r.compat.baseline,
+      order: r.order,
       sourceFile: r.raw.__sourceFile || '', addedAt: r.createdAt, updatedAt: r.updatedAt,
       size: { html: (r.code.html || '').length, css: (r.code.css || '').length, js: (r.code.js || '').length, tailwind: (r.code.tailwind || '').length },
       hash: hash(src), status: 'published'
@@ -96,6 +133,7 @@ function buildKnowledge(rootDirectory) {
   prompts.forEach(function (p) {
     docs.push({ id: 'prompt:' + p.id, kind: 'prompt', title: p.title, summary: p.summary, body: [p.category, p.use, (p.tags || []).join(' '), p.prompt].join(' '), href: p.href });
   });
+  studioDocs(root).forEach(function (d) { docs.push(d); });
   PAGES.forEach(function (p) { docs.push({ id: 'page:' + p.href, kind: 'page', title: p.title, summary: p.summary, body: p.keywords || '', href: p.href }); });
 
   const componentById = {};
@@ -111,6 +149,7 @@ function buildKnowledge(rootDirectory) {
     withJavaScript: components.filter(function (c) { return c.size.js > 0; }).length,
     lessons: docs.filter(function (d) { return d.kind === 'lesson'; }).length,
     prompts: prompts.length,
+    studioDocs: docs.filter(function (d) { return d.kind === 'studio'; }).length,
     resources: resourceRegistry.resources.length,
     resourceTypes: resourceRegistry.types,
     resourceDiagnostics: resourceRegistry.diagnostics.length,

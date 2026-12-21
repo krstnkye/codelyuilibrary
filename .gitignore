@@ -1,5 +1,6 @@
 .env
 node_modules/
+work/quality/
 *.log
 .data/
 work/agent03/

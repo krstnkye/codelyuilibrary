@@ -31,7 +31,27 @@
     "test": "node --test",
     "lint": "node tests/lint.js",
     "e2e": "node tests/e2e.js",
-    "e2e:home": "node tests/e2e-homepage.js"
+    "e2e:home": "node tests/e2e-homepage.js",
+    "e2e:studio": "node tests/e2e-studio.js",
+    "e2e:auth": "node tests/e2e-auth.js",
+    "e2e:quality": "node tests/e2e-quality.js",
+    "qa:registry": "node qa/agent03/registry-gates.cjs",
+    "qa:motion": "node qa/agent03/reduced-motion-audit.cjs",
+    "qa:search": "node qa/agent03/search-benchmark.cjs",
+    "qa:search-gold": "node qa/agent03/search-gold.cjs",
+    "qa:search-score": "node qa/agent03/search-score.cjs",
+    "qa:motion-regression": "node qa/agent03/motion-regression.cjs",
+    "qa:routes": "node qa/agent03/route-audit.cjs",
+    "qa:tier-a": "npm test && npm run lint && npm run check && npm run qa:registry",
+    "qa:tier-b": "node --test qa/agent03/contracts.cjs qa/agent03/http.cjs",
+    "qa:tier-c": "npm run e2e && node qa/agent03/browser.cjs",
+    "qa:tier-d": "node --test tests/persistence-foundation.test.js",
+    "quality": "node tools/quality/engine.js",
+    "quality:static": "node tools/quality/engine.js --static-only",
+    "quality:pilot": "node tools/quality/engine.js --sample 60 --workers 2",
+    "quality:compare": "node tools/quality/compare.js",
+    "quality:handoffs": "node tools/quality/handoff-verify.js",
+    "e2e:stabilization": "node tests/e2e-stabilization.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0"

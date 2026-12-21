@@ -1,10 +1,14 @@
 # Codely master reconciliation matrix
 
-Updated: 2026-12-12
+Updated: 2026-12-13
 
 Candidate branch: `codex/codely-master-recovery`
 
 Sources inspected:
+
+- Founder environment stabilization: `bd029c9` and `4f8daba`, integrated as `e6e7b68` and `be48ab9`; private account data and backups remain outside Git.
+- Agent 03 permanent QA foundation: published source through `8beb9c3940b849101257cb38baf375e8f3461eb9`, integrated selectively as `5eb9312`, `bbb7411` and `999c092`.
+- Agent 02 Milestone 3.6 frontend sync: runtime `9f54585` and documentation `1c8cf18`, integrated as `63ba88c` and `48775de` without merging the branch's unfinished PostgreSQL ancestors.
 
 - Agent 01: `08a264d65a8f67f984ad761098f1ebf15a1b17a1`
 - Agent 02: `01ffb331b6c372bf5f47fa1d1e4fef48e4421ead`
@@ -66,3 +70,11 @@ Agent 03 checkpoints `70e497f`, `b2c553e` and `0526c45` and their Cloud archives
 Agent 03's reported QA Git commit `6770902c03d48eaa027b04da2457ab20df3f5585` remains absent from the authoritative remote and accessible Git object databases. Its four essential QA files and eight historical reports were recovered from the founder-supplied archive and integrated semantically at `ae74a9a`; the independent contracts/HTTP suite passes 29/29. The archive explicitly records that its patch was reconstructed from pasted source, so it is evidence-equivalent at the file level, not a recovered original Git commit.
 
 Agent 02 adapted `qa/agent03/browser.cjs` without weakening its requirements. The current master passes all 19 Creator and AI-2 gates with 0 failed, blocked or untested, while the maintained browser suite also passes.
+
+Agent 02's final accessibility range (`86bceb9`, `db89e55`) is integrated as `7ce1449`, `15debf2`. It adds two reduced-motion requirements to the adapted harness, bringing it to 21 checks. The master passes all 21 twice consecutively, preserves normal animation timeline progression, validates reduced motion in component, AI Studio and Creator previews/exports, and reduces the component audit from 69 warnings to zero. Agent 02's documentation-only frontend audit `8a4c5e5` is preserved as `4be3ac3`.
+
+## Knowledge Core correction integration
+
+| Contribution | Classification | Integrated result | Verification |
+|---|---|---|---|
+| `codex/agent01-knowledge-core-corrections` / `c689321` | Integrated without product-code overlap | Four complete v2 prompt/Blueprint experiences, 953 approved resources and zero Knowledge warnings; Agent 02 recipes, platform UI and browser harnesses unchanged | 124/124 automated, 29/29 contracts/HTTP, 19/19 adapted browser, maintained browser suite, plus independent Agent 03 read-only review with no confirmed defect |

@@ -120,6 +120,13 @@ function loadRegistry(rootDirectory) {
     });
   }
 
+  const accessibilitySource = path.join(root, "recipe-accessibility.js");
+  if (fs.existsSync(accessibilitySource)) {
+    vm.runInContext(fs.readFileSync(accessibilitySource, "utf8"), context, {
+      filename: "recipe-accessibility.js"
+    });
+  }
+
   const categories = loadBaseCategories(root);
   for (const category of context.CL_CATS || []) {
     if (!categories.some((item) => item.k === category.k)) categories.push(category);

@@ -3,6 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { ROOT, loadRecipes } = require('./helpers.js');
+const Registry = require('../core/registry.js');
 let problems = 0;
 function bad(msg) { problems++; console.error('✗ ' + msg); }
 function walk(dir) {
@@ -22,7 +23,7 @@ files.filter(function (f) { return !/[\\/](server|tests)[\\/]/.test(f); }).forEa
 });
 const { list } = loadRecipes(), seen = {};
 list.forEach(function (r) {
-  const id = r.n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+  const id = Registry.rid(r);
   if (seen[id]) bad('duplicate recipe name: ' + r.n); seen[id] = 1;
   if (r.js && r.js.trim()) try { new vm.Script(r.js); } catch (e) { bad('recipe "' + r.n + '" JS does not run at top level: ' + e.message); }
 });
