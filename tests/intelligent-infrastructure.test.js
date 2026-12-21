@@ -49,7 +49,7 @@ test('Agent Pack contains verified source, truthful contracts, hashes and author
     authorizedAssets: [{ id: 'brand-logo', path: 'assets/brand-logo.svg', content: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"></svg>' }]
   });
   const extracted = zipEntries(pack.zip), names = Object.keys(extracted);
-  AgentPack.REQUIRED.concat(['agent-pack.json', 'index.html', 'assets/style.css', 'assets/script.js', 'assets/brand-logo.svg']).forEach(function (name) { assert.ok(extracted[name], name); });
+  AgentPack.REQUIRED.concat(['agent-pack.json', 'index.html', 'assets/style.css', 'assets/script.js', 'assets/brand-logo.svg', 'PROJECT_SETUP.md']).forEach(function (name) { assert.ok(extracted[name], name); });
   assert.equal(names.length, pack.files.length, 'the actual ZIP contains every declared file once');
   const manifest = JSON.parse(extracted['agent-pack.json'].toString('utf8'));
   assert.equal(manifest.format, 'codely-agent-pack'); assert.equal(manifest.fullStack, false); assert.equal(manifest.sourceIncluded, true); assert.equal(manifest.projectBrainIncluded, false);
