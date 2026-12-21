@@ -4,6 +4,13 @@ This is the live multi-agent checkpoint. Historical expansion results remain in 
 
 Updated: 2026-12-20
 
+## 2026-12-21 — Genome v2 + Codely 2050 rehearsal
+
+- Combined the two published feature lines from their exact shared base without replaying common commits. Final Genome integration was applied first, followed by only the three Codely 2050 post-divergence commits.
+- Retained the safer existing founder-path portability test when the older Codely 2050 patch became empty after semantic conflict resolution.
+- Focused validation passed 40/40; all three Codely 2050 demos passed 100/100 browser checks; the full serial suite passed 288/288; the maintained application browser suite and dedicated Codely 2050 browser suite passed. Lint and repository/Knowledge validation passed with the 2,186-ID / 57-category inventory unchanged.
+- This remains an isolated rehearsal pending full regression and independent acceptance. Audio, component remediation, beta, founder data and production are unchanged.
+
 ## Development workflow
 
 - Shared protocol and synchronization tooling on `codex/codely-development-protocol` from `5761fca`. Local Linux evidence: 124 unit tests, 136 maintained browser assertions, lint, repository checks, loopback health and disposable sign-in on port 8080. Dirty and divergent worktree safeguards and occupied-port preservation passed. GitHub CI and merged-main status are tracked in the pull request. The Git state below records historical checkpoints. See [AGENT_PROTOCOL.md](docs/AGENT_PROTOCOL.md).
