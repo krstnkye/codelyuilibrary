@@ -6,6 +6,7 @@ Updated: 2026-12-20
 
 ## Active agents
 
+- **URC-01 integration preparation** — `codex/urc01-integration-preparation`, based on independently accepted `d9b59e2195649b9cc027289cb2eb7336ae009466`. Codex 01 owns the additive integration preflight, its focused tests, the URC-01 integration preparation report, and matching coordination-record updates. No application runtime, component recipe, founder data, beta activation, deployment configuration, or protected branch is in scope.
 - **Development protocol and tooling** — `codex/codely-development-protocol`, based on `5761fca`. Scope: agent instructions, developer commands in `package.json`, isolated tooling, CI and coordination docs. No runtime source or dependency versions changed. Review via pull request.
 - **Beta infrastructure recovery** — `codex/beta-infrastructure-recovery` / `fffb21b`, based on `f31e527`, integrated into `main` at `8707055`. Implementation, validation and synchronization are complete. Beta remains inactive, current authentication is preserved, and deployment/founder data remain out of scope. Shared runtime files are released.
 

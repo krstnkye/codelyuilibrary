@@ -2,6 +2,12 @@
 
 Updated: 2026-12-20
 
+## URC-01 integration preparation
+
+Branch `codex/urc01-integration-preparation` starts from exact accepted candidate `d9b59e2195649b9cc027289cb2eb7336ae009466`. Run `npm run integration:preflight -- --base origin/main --candidate HEAD --expected d9b59e2195649b9cc027289cb2eb7336ae009466 --canonical origin/main --expected-components 2186 --expected-categories 57 --exclude 61dc65111d76bb1da8dfb76980aaa862c3b10af2` in a clean fetched checkout. A passing report prepares but does not authorize protected-main integration.
+
+Current exact sequence: obtain explicit main-integration authorization; fetch again; verify the base has not moved; run the preflight and applicable validation; use the protected-branch/PR workflow without force-push; verify CI on the final SHA. Founder-local evidence must be gathered separately when the authorized computer is available. Beta stays inactive and production stays on HOLD.
+
 ## Controlled private-beta recovery
 
 The implementation checkpoint is `codex/beta-infrastructure-recovery` / `fffb21b`, based on `f31e527`, and its validated handoff was integrated into `main` at `8707055`. It semantically adapts the old `8c333b1`, `adbbfdc` and `75b6eff` beta work instead of merging the divergent branch.

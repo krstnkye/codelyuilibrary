@@ -1,5 +1,18 @@
 # Codely Agent Synchronization Log
 
+## 2026-12-21 — URC-01 integration preparation
+
+| Field | Value |
+|---|---|
+| Protected base | `origin/main` / `b5ad3e8aa39175e673e88fc6126be33a44b7a572` |
+| Accepted application candidate | `origin/codex/urc-01-integration` / `d9b59e2195649b9cc027289cb2eb7336ae009466` |
+| Independent QA | `origin/qa/agent03-urc01-acceptance` / `3516e8c7f0305b804588265cbe76619d6b3d8cec` observed; QA history remains separate from application history |
+| Ancestry | Candidate is 126 commits ahead and zero behind `main`; fast-forward eligible at inspection time |
+| Inventory | 2,186 unique candidate IDs, 57 categories; main IDs preserved by preflight |
+| Deferred checkpoint | Audio `61dc65111d76bb1da8dfb76980aaa862c3b10af2` is not an ancestor of the candidate and remains excluded |
+| Integration state | Preparation only; `main`, beta and production unchanged |
+| Next action | Explicit authorization, fresh fetch/preflight, protected-branch integration, exact-SHA CI and renewed independent verification when application bytes change |
+
 ## 2026-12-19 — next unified rehearsal checkpoint
 
 | Field | Value |

@@ -4,6 +4,14 @@ This is the live multi-agent checkpoint. Historical expansion results remain in 
 
 Updated: 2026-12-20
 
+## 2026-12-21 — URC-01 integration preparation
+
+- `origin/main` remains `b5ad3e8aa39175e673e88fc6126be33a44b7a572`; the independently tested candidate `d9b59e2195649b9cc027289cb2eb7336ae009466` is a clean 126-commit fast-forward and retains 2,186 component IDs across 57 categories.
+- `tools/integration-preflight.js` adds a read-only, fail-closed release check for exact SHA, fast-forward ancestry, unique inventory, canonical-ID preservation and explicitly excluded commits. It does not merge, push, activate beta, migrate data or access founder records.
+- Agent 03's latest observed QA head is `3516e8c7f0305b804588265cbe76619d6b3d8cec`. Its certification expansion covers 141 distinct components without granting full certification; the remaining selector, overflow, accessibility, interaction and strict-TSX findings stay open.
+- Design Genome v2 is a direct four-commit descendant of URC-01. Codely 2050 is the six-commit superset containing the same Genome sequence. The divergent audio checkpoint remains separately deferred.
+- Protected-main integration, controlled-beta activation and production deployment remain unperformed. Exact integration and rollback steps are in `docs/URC01_INTEGRATION_PREPARATION.md`.
+
 ## Development workflow
 
 - Shared protocol and synchronization tooling on `codex/codely-development-protocol` from `5761fca`. Local Linux evidence: 124 unit tests, 136 maintained browser assertions, lint, repository checks, loopback health and disposable sign-in on port 8080. Dirty and divergent worktree safeguards and occupied-port preservation passed. GitHub CI and merged-main status are tracked in the pull request. The Git state below records historical checkpoints. See [AGENT_PROTOCOL.md](docs/AGENT_PROTOCOL.md).
