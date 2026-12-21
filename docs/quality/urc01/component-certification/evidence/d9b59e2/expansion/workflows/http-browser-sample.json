@@ -1,0 +1,2354 @@
+{
+  "schemaVersion": 1,
+  "revision": "d9b59e2195649b9cc027289cb2eb7336ae009466",
+  "browser": "156.0.8078.79",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logicalCpus": 3,
+  "systemMemoryBytes": 10452434944,
+  "scope": {
+    "widths": [
+      390,
+      1440
+    ],
+    "repetitions": 3,
+    "themes": [
+      "light",
+      "dark",
+      "midnight"
+    ],
+    "network": "loopback only; remote requests recorded and blocked",
+    "directFile": "untested by this HTTP probe"
+  },
+  "rows": [
+    {
+      "id": "expandable-details-card",
+      "category": "cards",
+      "fingerprint": "f15aa669735e0ffd6fbc8f50fa97f3ab3fae5dfc896b3fbe2cae29d9951c373e",
+      "status": "measured",
+      "startup": [
+        297,
+        230,
+        256
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-expcard",
+              "w": 235,
+              "h": 63
+            },
+            "maxVisibleArea": 14783,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "expandable-details-card-390-light.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "keyboard reveal",
+                "status": "pass"
+              },
+              {
+                "name": "programmatically exposed expanded state",
+                "status": "fail",
+                "observed": null
+              },
+              {
+                "name": "pointer collapse",
+                "status": "pass"
+              }
+            ]
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-expcard",
+              "w": 235,
+              "h": 63
+            },
+            "maxVisibleArea": 14783,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "expandable-details-card-1440-dark.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "keyboard reveal",
+                "status": "pass"
+              },
+              {
+                "name": "programmatically exposed expanded state",
+                "status": "fail",
+                "observed": null
+              },
+              {
+                "name": "pointer collapse",
+                "status": "pass"
+              }
+            ]
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-expcard",
+              "w": 235,
+              "h": 63
+            },
+            "maxVisibleArea": 14783,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "expandable-details-card-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "53ad2a3fedc02cf5d9cfbbc42fc9b84aed5e00e6c019def8c719fcc7366802b7",
+        "entries": [
+          {
+            "path": "expandable-details-card/README.md",
+            "sha256": "009567b428f1d6a65a90f761f817d3676d04e27e8275b0717838f3b11d03a0bf",
+            "bytes": 3733
+          },
+          {
+            "path": "expandable-details-card/html/index.html",
+            "sha256": "5ceec983253352feabd589277a4d35a5aed4110ef75f80c05bfeffd5f2661793",
+            "bytes": 708
+          },
+          {
+            "path": "expandable-details-card/html/style.css",
+            "sha256": "1615e1a3e653548628b0410efd6ae648fb2bb7e56930e0352da92d0d4a9757de",
+            "bytes": 856
+          },
+          {
+            "path": "expandable-details-card/html/script.js",
+            "sha256": "913b5e20e341e44ddc94899bc5674b99a2b37bcbaf93a8243c549115fbc281ff",
+            "bytes": 296
+          },
+          {
+            "path": "expandable-details-card/react/ExpandableDetailsCard.jsx",
+            "sha256": "a05c92d35141bcaa656ae7175b4031259f2e025e6420c034aee5c883d5eab55c",
+            "bytes": 1197
+          },
+          {
+            "path": "expandable-details-card/react/ExpandableDetailsCard.css",
+            "sha256": "1615e1a3e653548628b0410efd6ae648fb2bb7e56930e0352da92d0d4a9757de",
+            "bytes": 856
+          },
+          {
+            "path": "expandable-details-card/tsx/ExpandableDetailsCard.tsx",
+            "sha256": "a61c45bafab3fe405d8a4d542d7a29681139c3b6d8b24e5151b4ecca1e28a601",
+            "bytes": 949
+          },
+          {
+            "path": "expandable-details-card/tsx/ExpandableDetailsCard.behavior.ts",
+            "sha256": "bb834bc2a64767620347c0b32fe12b8903ac5298cf9a5913c93b624e755f88d1",
+            "bytes": 536
+          },
+          {
+            "path": "expandable-details-card/tsx/ExpandableDetailsCard.css",
+            "sha256": "1615e1a3e653548628b0410efd6ae648fb2bb7e56930e0352da92d0d4a9757de",
+            "bytes": 856
+          },
+          {
+            "path": "expandable-details-card/next/components/ExpandableDetailsCard.tsx",
+            "sha256": "b1e1bb060439363b8ab3c212fdc519e20e3d804cc69854bd4645798568cd5b4f",
+            "bytes": 964
+          },
+          {
+            "path": "expandable-details-card/next/components/ExpandableDetailsCard.behavior.ts",
+            "sha256": "bb834bc2a64767620347c0b32fe12b8903ac5298cf9a5913c93b624e755f88d1",
+            "bytes": 536
+          },
+          {
+            "path": "expandable-details-card/next/components/ExpandableDetailsCard.css",
+            "sha256": "1615e1a3e653548628b0410efd6ae648fb2bb7e56930e0352da92d0d4a9757de",
+            "bytes": 856
+          },
+          {
+            "path": "expandable-details-card/next/app/expandable-details-card/page.tsx",
+            "sha256": "3aa5e8d8c607c5433551738580d336fc4e07992783f8766e4f13a3df8bfc5d0e",
+            "bytes": 242
+          },
+          {
+            "path": "expandable-details-card/systeme/expandable-details-card.systeme.html",
+            "sha256": "539787324a04025ad39d97d3893a2748481b03ace496a54d34e2198ad95645a4",
+            "bytes": 1954
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 23562,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 26460,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 17,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2326677,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.4,
+          0.8,
+          17.1,
+          16.3,
+          16.4,
+          16.6,
+          16.9,
+          16.7,
+          17.9,
+          16.3,
+          15.7,
+          16.7
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "searchable-faq-section",
+      "category": "faq",
+      "fingerprint": "346f9565469b16df4fa014fdbe09ce4f24cf222d24201ebe38095f97ea8ba324",
+      "status": "measured",
+      "startup": [
+        244,
+        295,
+        381
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-faqsearch",
+              "w": 292,
+              "h": 365
+            },
+            "maxVisibleArea": 106516,
+            "contrast": {
+              "sampled": 7,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "searchable-faq-section-390-light.png",
+          "interaction": {
+            "status": "pass",
+            "checks": [
+              {
+                "name": "visible results filtered",
+                "status": "pass",
+                "observed": [
+                  "How do I export a component?"
+                ]
+              },
+              {
+                "name": "Tab reaches matching question",
+                "status": "pass"
+              },
+              {
+                "name": "keyboard opens answer",
+                "status": "pass"
+              }
+            ]
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-faqsearch",
+              "w": 400,
+              "h": 313
+            },
+            "maxVisibleArea": 125118,
+            "contrast": {
+              "sampled": 7,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "searchable-faq-section-1440-dark.png",
+          "interaction": {
+            "status": "pass",
+            "checks": [
+              {
+                "name": "visible results filtered",
+                "status": "pass",
+                "observed": [
+                  "How do I export a component?"
+                ]
+              },
+              {
+                "name": "Tab reaches matching question",
+                "status": "pass"
+              },
+              {
+                "name": "keyboard opens answer",
+                "status": "pass"
+              }
+            ]
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-faqsearch",
+              "w": 292,
+              "h": 365
+            },
+            "maxVisibleArea": 106516,
+            "contrast": {
+              "sampled": 7,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "searchable-faq-section-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "798dc3db940b6dd5a1e5cc572970c6233b1f555179b179a969831b3fa65c0115",
+        "entries": [
+          {
+            "path": "searchable-faq-section/README.md",
+            "sha256": "eb2036b79b1b73e603730047ded361183705d94f9a0445f47d5283ceb08b7b3d",
+            "bytes": 3784
+          },
+          {
+            "path": "searchable-faq-section/html/index.html",
+            "sha256": "0a61cca712d8e8a3fe9f0f2085d6202f2c67d5168378297819e70ef69667b128",
+            "bytes": 1086
+          },
+          {
+            "path": "searchable-faq-section/html/style.css",
+            "sha256": "776cf3e16bd8fd65af47faa87fe20bbacf1fde9534bf3f6c49214b0da7c90709",
+            "bytes": 967
+          },
+          {
+            "path": "searchable-faq-section/html/script.js",
+            "sha256": "04b4a58aed353da8ffd2d0eec8b13cd4e10cb83e24c1b9e559d3d51207ef66cd",
+            "bytes": 270
+          },
+          {
+            "path": "searchable-faq-section/react/SearchableFAQSection.jsx",
+            "sha256": "443fb55c8f53ad5ccaa67b41e9c2a07468e714301358a7ee839a665ef4848bbc",
+            "bytes": 1554
+          },
+          {
+            "path": "searchable-faq-section/react/SearchableFAQSection.css",
+            "sha256": "776cf3e16bd8fd65af47faa87fe20bbacf1fde9534bf3f6c49214b0da7c90709",
+            "bytes": 967
+          },
+          {
+            "path": "searchable-faq-section/tsx/SearchableFAQSection.tsx",
+            "sha256": "00b94bfe5663d36bec9ed4ca3f69581ec345b5dddecea549062fe13539a40305",
+            "bytes": 1331
+          },
+          {
+            "path": "searchable-faq-section/tsx/SearchableFAQSection.behavior.ts",
+            "sha256": "dfeb3f29be41de16f65e8bc794a79a6ed02b803441dfe3a711782bac762a167f",
+            "bytes": 510
+          },
+          {
+            "path": "searchable-faq-section/tsx/SearchableFAQSection.css",
+            "sha256": "776cf3e16bd8fd65af47faa87fe20bbacf1fde9534bf3f6c49214b0da7c90709",
+            "bytes": 967
+          },
+          {
+            "path": "searchable-faq-section/next/components/SearchableFAQSection.tsx",
+            "sha256": "57e9544d5332a37ed06c34f11f6c60b0db10b1166c29758f6f15f7db7791d0d3",
+            "bytes": 1346
+          },
+          {
+            "path": "searchable-faq-section/next/components/SearchableFAQSection.behavior.ts",
+            "sha256": "dfeb3f29be41de16f65e8bc794a79a6ed02b803441dfe3a711782bac762a167f",
+            "bytes": 510
+          },
+          {
+            "path": "searchable-faq-section/next/components/SearchableFAQSection.css",
+            "sha256": "776cf3e16bd8fd65af47faa87fe20bbacf1fde9534bf3f6c49214b0da7c90709",
+            "bytes": 967
+          },
+          {
+            "path": "searchable-faq-section/next/app/searchable-faq-section/page.tsx",
+            "sha256": "0ecc1b0519301fa523edf46a7bf7e8d421b9d969f9cfae167640c0cd2de4af88",
+            "bytes": 238
+          },
+          {
+            "path": "searchable-faq-section/systeme/searchable-faq-section.systeme.html",
+            "sha256": "f38fe9216ba8b49fc1e66a32f62f9be470fd15735f998956a51fc9298e56685b",
+            "bytes": 2417
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 109208,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 168192,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 23,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2347347,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          3.7,
+          16.1,
+          16.5,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.9,
+          17.4,
+          15.7,
+          16.6,
+          20.6
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "chip-tag-creator-input",
+      "category": "forms",
+      "fingerprint": "2ccaea543cbe452ab4d14b40c03eefa7bb83f567721de37f797b41df3edb8cb3",
+      "status": "measured",
+      "startup": [
+        216,
+        213,
+        229
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-taginput",
+              "w": 292,
+              "h": 46
+            },
+            "maxVisibleArea": 13341,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "chip-tag-creator-input-390-light.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "keyboard adds tag and clears input",
+                "status": "pass"
+              },
+              {
+                "name": "remove control exposes purpose",
+                "status": "fail",
+                "observed": null
+              },
+              {
+                "name": "keyboard removes selected tag",
+                "status": "pass"
+              }
+            ]
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-taginput",
+              "w": 365,
+              "h": 46
+            },
+            "maxVisibleArea": 16686,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "chip-tag-creator-input-1440-dark.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "keyboard adds tag and clears input",
+                "status": "pass"
+              },
+              {
+                "name": "remove control exposes purpose",
+                "status": "fail",
+                "observed": null
+              },
+              {
+                "name": "keyboard removes selected tag",
+                "status": "pass"
+              }
+            ]
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-taginput",
+              "w": 292,
+              "h": 46
+            },
+            "maxVisibleArea": 13341,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "chip-tag-creator-input-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "5b877980f64be89d7772fc14f94f36e7968e862eb194de6887befacffe07d63e",
+        "entries": [
+          {
+            "path": "chip-tag-creator-input/README.md",
+            "sha256": "ada51c31c30e11785efdbef653c6886ef921865f0e6cbd9229cf4d6c0b8f3682",
+            "bytes": 3820
+          },
+          {
+            "path": "chip-tag-creator-input/html/index.html",
+            "sha256": "bf108cc523ab58827d5eb54e7f9419c6b1535dbe5bff7c0804a274dc872fe101",
+            "bytes": 628
+          },
+          {
+            "path": "chip-tag-creator-input/html/style.css",
+            "sha256": "c90f505f4b61723bb4f3cbbded586b1e600a9da6c1d14d823fd207a9c9a3a8c3",
+            "bytes": 757
+          },
+          {
+            "path": "chip-tag-creator-input/html/script.js",
+            "sha256": "4d23bbe41596d7c2e8d0687a9b2717902fbb5cfc3726575c46ed825fee2bccd1",
+            "bytes": 689
+          },
+          {
+            "path": "chip-tag-creator-input/react/ChipTagCreatorInput.jsx",
+            "sha256": "af8bee9556cd8e475046d593232b871b84f1ddeb39c088280980a5039dd11f08",
+            "bytes": 1509
+          },
+          {
+            "path": "chip-tag-creator-input/react/ChipTagCreatorInput.css",
+            "sha256": "c90f505f4b61723bb4f3cbbded586b1e600a9da6c1d14d823fd207a9c9a3a8c3",
+            "bytes": 757
+          },
+          {
+            "path": "chip-tag-creator-input/tsx/ChipTagCreatorInput.tsx",
+            "sha256": "f10f6e7070582e898aea13ba0c6a2b039d1614959d28a167f1a812c80c43524b",
+            "bytes": 866
+          },
+          {
+            "path": "chip-tag-creator-input/tsx/ChipTagCreatorInput.behavior.ts",
+            "sha256": "2aa47f679c9e82f4dd5bc9c31a8153c9bf5726da5893458cbb5bb9d018cdacd0",
+            "bytes": 929
+          },
+          {
+            "path": "chip-tag-creator-input/tsx/ChipTagCreatorInput.css",
+            "sha256": "c90f505f4b61723bb4f3cbbded586b1e600a9da6c1d14d823fd207a9c9a3a8c3",
+            "bytes": 757
+          },
+          {
+            "path": "chip-tag-creator-input/next/components/ChipTagCreatorInput.tsx",
+            "sha256": "e511c51bf3c3ab6276b403b2161bdcd2914cdc09b5a1ed9648f2225de8fb04cf",
+            "bytes": 881
+          },
+          {
+            "path": "chip-tag-creator-input/next/components/ChipTagCreatorInput.behavior.ts",
+            "sha256": "2aa47f679c9e82f4dd5bc9c31a8153c9bf5726da5893458cbb5bb9d018cdacd0",
+            "bytes": 929
+          },
+          {
+            "path": "chip-tag-creator-input/next/components/ChipTagCreatorInput.css",
+            "sha256": "c90f505f4b61723bb4f3cbbded586b1e600a9da6c1d14d823fd207a9c9a3a8c3",
+            "bytes": 757
+          },
+          {
+            "path": "chip-tag-creator-input/next/app/chip-tag-creator-input/page.tsx",
+            "sha256": "74b604cf515eb9e31a4c8eca689193a53aba995cf8aae9135c0b81846b589077",
+            "bytes": 235
+          },
+          {
+            "path": "chip-tag-creator-input/systeme/chip-tag-creator-input.systeme.html",
+            "sha256": "9cef2fc46b36ac77ede7857a4bf595b41d0925d6fcc93cbecdf909ce826cba80",
+            "bytes": 2168
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 15708,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 17556,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 17,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2356654,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          7.8,
+          16,
+          17.1,
+          17.3,
+          15.8,
+          16.6,
+          17.7,
+          15.6,
+          16.5,
+          16.8,
+          16.7,
+          16.7
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "sign-in-card",
+      "category": "auth",
+      "fingerprint": "310c509ec7225f78a458f9413a9da32cdcfeac526ba746bec97e2f0b9f568e80",
+      "status": "measured",
+      "startup": [
+        299,
+        203,
+        302
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "form.cl9-signin",
+              "w": 292,
+              "h": 512
+            },
+            "maxVisibleArea": 149591,
+            "contrast": {
+              "sampled": 10,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "sign-in-card-390-light.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "keyboard reveals password",
+                "status": "pass"
+              },
+              {
+                "name": "pointer hides password",
+                "status": "pass"
+              },
+              {
+                "name": "empty email has visible inline validation",
+                "status": "fail",
+                "observed": ""
+              }
+            ]
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "form.cl9-signin",
+              "w": 380,
+              "h": 491
+            },
+            "maxVisibleArea": 186693,
+            "contrast": {
+              "sampled": 10,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "sign-in-card-1440-dark.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "keyboard reveals password",
+                "status": "pass"
+              },
+              {
+                "name": "pointer hides password",
+                "status": "pass"
+              },
+              {
+                "name": "empty email has visible inline validation",
+                "status": "fail",
+                "observed": ""
+              }
+            ]
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "form.cl9-signin",
+              "w": 292,
+              "h": 512
+            },
+            "maxVisibleArea": 149591,
+            "contrast": {
+              "sampled": 10,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "sign-in-card-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "faeecc4af0060547f4a64b282b40831c63802ba1095ead8fbc43628c493c9d52",
+        "entries": [
+          {
+            "path": "sign-in-card/README.md",
+            "sha256": "e04f553d3b693808a235df821d193282d882103ccde0a457f24e638c2e9d0ca4",
+            "bytes": 4474
+          },
+          {
+            "path": "sign-in-card/html/index.html",
+            "sha256": "f03188696624012f3ec84a7c2838fd7fbc9928a48acb9b6b31270c85fff55534",
+            "bytes": 1461
+          },
+          {
+            "path": "sign-in-card/html/style.css",
+            "sha256": "f262a36d71e2e92beeaa43aefa308a82cf5d5bf0a5ab1622acbb28cec8ce7702",
+            "bytes": 2229
+          },
+          {
+            "path": "sign-in-card/html/script.js",
+            "sha256": "686480d714c88ea196ea0364425153ca9c4ce205f98a399e083dec398c3e4677",
+            "bytes": 1069
+          },
+          {
+            "path": "sign-in-card/react/SignInCard.jsx",
+            "sha256": "f1113a8ee0e0544be04b8ee5330fb02959dfeeba3e618b8d80ecb5bc99b09cff",
+            "bytes": 2807
+          },
+          {
+            "path": "sign-in-card/react/SignInCard.css",
+            "sha256": "f262a36d71e2e92beeaa43aefa308a82cf5d5bf0a5ab1622acbb28cec8ce7702",
+            "bytes": 2229
+          },
+          {
+            "path": "sign-in-card/tsx/SignInCard.tsx",
+            "sha256": "fe6ba6fde98e888959f5795af483b8727c14c9c78dcc0a03fdcf4b1918f0a2a6",
+            "bytes": 1759
+          },
+          {
+            "path": "sign-in-card/tsx/SignInCard.behavior.ts",
+            "sha256": "007deb2603e19aad633e0cfb5503955d646b02461e99da14072db91f1f75269b",
+            "bytes": 1309
+          },
+          {
+            "path": "sign-in-card/tsx/SignInCard.css",
+            "sha256": "f262a36d71e2e92beeaa43aefa308a82cf5d5bf0a5ab1622acbb28cec8ce7702",
+            "bytes": 2229
+          },
+          {
+            "path": "sign-in-card/next/components/SignInCard.tsx",
+            "sha256": "ac8a70debab85ffd86f66b02ccc081beddab40b108fcb5600efbdc916c0eaa57",
+            "bytes": 1774
+          },
+          {
+            "path": "sign-in-card/next/components/SignInCard.behavior.ts",
+            "sha256": "007deb2603e19aad633e0cfb5503955d646b02461e99da14072db91f1f75269b",
+            "bytes": 1309
+          },
+          {
+            "path": "sign-in-card/next/components/SignInCard.css",
+            "sha256": "f262a36d71e2e92beeaa43aefa308a82cf5d5bf0a5ab1622acbb28cec8ce7702",
+            "bytes": 2229
+          },
+          {
+            "path": "sign-in-card/next/app/sign-in-card/page.tsx",
+            "sha256": "e7dd11c97a84ae576378ee403f377ad5d76914a0edf99447759e3d6bc6173605",
+            "bytes": 198
+          },
+          {
+            "path": "sign-in-card/tailwind/sign-in-card.tailwind.html",
+            "sha256": "4888299ae96e1122b757449fabdf3294c0785fb91c1145f3923c04d705037ab9",
+            "bytes": 2189
+          },
+          {
+            "path": "sign-in-card/tailwind/sign-in-card.js",
+            "sha256": "686480d714c88ea196ea0364425153ca9c4ce205f98a399e083dec398c3e4677",
+            "bytes": 1069
+          },
+          {
+            "path": "sign-in-card/systeme/sign-in-card.systeme.html",
+            "sha256": "c5cd6f8e56d9a7b5ae89c2446603b967aae06d144992fd95002e3dfaccd05eed",
+            "bytes": 4847
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": true,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 50,
+            "visibleArea": 185192,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 212341,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 31,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2490719,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.2,
+          7.8,
+          17.6,
+          15.8,
+          16.6,
+          16.5,
+          17,
+          16.7,
+          16.4,
+          16.7,
+          16.8,
+          16.5
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "no-search-results-state",
+      "category": "empty",
+      "fingerprint": "dc16980f5789964318064fdcca44ef12c8b5db98511e580f9da34349c66fcfbc",
+      "status": "measured",
+      "startup": [
+        336,
+        264,
+        301
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "section.cl9-nores",
+              "w": 292,
+              "h": 330
+            },
+            "maxVisibleArea": 96214,
+            "contrast": {
+              "sampled": 7,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "no-search-results-state-390-light.png",
+          "interaction": {
+            "status": "pass",
+            "checks": [
+              {
+                "name": "keyboard suggestion updates query",
+                "status": "pass",
+                "observed": "dashboard"
+              },
+              {
+                "name": "updated state visible",
+                "status": "pass"
+              }
+            ]
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "section.cl9-nores",
+              "w": 460,
+              "h": 243
+            },
+            "maxVisibleArea": 111665,
+            "contrast": {
+              "sampled": 7,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "no-search-results-state-1440-dark.png",
+          "interaction": {
+            "status": "pass",
+            "checks": [
+              {
+                "name": "keyboard suggestion updates query",
+                "status": "pass",
+                "observed": "dashboard"
+              },
+              {
+                "name": "updated state visible",
+                "status": "pass"
+              }
+            ]
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "section.cl9-nores",
+              "w": 292,
+              "h": 330
+            },
+            "maxVisibleArea": 96214,
+            "contrast": {
+              "sampled": 7,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "no-search-results-state-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "719153202cae3e255375c46dc187754b427bbfe41e47368950f2dc9f205ecef8",
+        "entries": [
+          {
+            "path": "no-search-results-state/README.md",
+            "sha256": "fa5d7135d3b03974427ead1868a053be53fb36d9fe9f7e9f508de498d0ee4656",
+            "bytes": 4539
+          },
+          {
+            "path": "no-search-results-state/html/index.html",
+            "sha256": "865d116b9d628073a6642e39a115658ca38a5859ac19942bdc8478249ba0f77d",
+            "bytes": 741
+          },
+          {
+            "path": "no-search-results-state/html/style.css",
+            "sha256": "35088b60b1d27a5636b5fc8e822f8481f64f6d16c5c564c389303f51bf9fe0f0",
+            "bytes": 998
+          },
+          {
+            "path": "no-search-results-state/html/script.js",
+            "sha256": "49a0f4f6575571b71d9b604dd4948d133de37264c9fe7fca3b3e2b644ef991c3",
+            "bytes": 429
+          },
+          {
+            "path": "no-search-results-state/react/NoSearchResultsState.jsx",
+            "sha256": "320b273252fc2766ecbceb25a31da58df5944ecea87c0620202d3aaa1cbc3b6f",
+            "bytes": 1371
+          },
+          {
+            "path": "no-search-results-state/react/NoSearchResultsState.css",
+            "sha256": "35088b60b1d27a5636b5fc8e822f8481f64f6d16c5c564c389303f51bf9fe0f0",
+            "bytes": 998
+          },
+          {
+            "path": "no-search-results-state/tsx/NoSearchResultsState.tsx",
+            "sha256": "e298e74573252d6c883393a240e8541aaa58f8506424fd45b74be6aff0b7c32b",
+            "bytes": 983
+          },
+          {
+            "path": "no-search-results-state/tsx/NoSearchResultsState.behavior.ts",
+            "sha256": "5fc908985bc91bb588f0ea987c2c58ecee88c079b46ba8747b4edcd435c447aa",
+            "bytes": 669
+          },
+          {
+            "path": "no-search-results-state/tsx/NoSearchResultsState.css",
+            "sha256": "35088b60b1d27a5636b5fc8e822f8481f64f6d16c5c564c389303f51bf9fe0f0",
+            "bytes": 998
+          },
+          {
+            "path": "no-search-results-state/next/components/NoSearchResultsState.tsx",
+            "sha256": "2bf633b8cacbb8778f8d43a7f287a6c79c689702087e5d9d5bbd7144cc8744ac",
+            "bytes": 998
+          },
+          {
+            "path": "no-search-results-state/next/components/NoSearchResultsState.behavior.ts",
+            "sha256": "5fc908985bc91bb588f0ea987c2c58ecee88c079b46ba8747b4edcd435c447aa",
+            "bytes": 669
+          },
+          {
+            "path": "no-search-results-state/next/components/NoSearchResultsState.css",
+            "sha256": "35088b60b1d27a5636b5fc8e822f8481f64f6d16c5c564c389303f51bf9fe0f0",
+            "bytes": 998
+          },
+          {
+            "path": "no-search-results-state/next/app/no-search-results-state/page.tsx",
+            "sha256": "e0a4aad2feb5513613cc6fa839f916fe303f2b1b7203027996b574340ff0a0b4",
+            "bytes": 239
+          },
+          {
+            "path": "no-search-results-state/tailwind/no-search-results-state.tailwind.html",
+            "sha256": "3f0aa9789a447628979612dd9462ad804237dcbdc7d2d2c85d4b038b27ffbf2f",
+            "bytes": 987
+          },
+          {
+            "path": "no-search-results-state/tailwind/no-search-results-state.js",
+            "sha256": "49a0f4f6575571b71d9b604dd4948d133de37264c9fe7fca3b3e2b644ef991c3",
+            "bytes": 429
+          },
+          {
+            "path": "no-search-results-state/systeme/no-search-results-state.systeme.html",
+            "sha256": "9efecaf2851387d372ae1d902e49c66099112da8a42cb8b8b8eb3a316d3d0ce6",
+            "bytes": 2258
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": true,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 40,
+            "visibleArea": 93590,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 124460,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 19,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2326850,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.1,
+          8.4,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          17.4,
+          16,
+          18.4,
+          14.8,
+          16.8,
+          16.6
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "full-screen-image-overlay",
+      "category": "modals",
+      "fingerprint": "81dca85af97e8c49a01e36da4999d398f6b3cb4e3d6b56734d023e8193ab610d",
+      "status": "measured",
+      "startup": [
+        481,
+        290,
+        237
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-imgoverlay",
+              "w": 217,
+              "h": 341
+            },
+            "maxVisibleArea": 74098,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "full-screen-image-overlay-390-light.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "Escape dismisses overlay",
+                "status": "fail"
+              },
+              {
+                "name": "pointer Close dismisses overlay",
+                "status": "fail"
+              }
+            ]
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-imgoverlay",
+              "w": 217,
+              "h": 341
+            },
+            "maxVisibleArea": 74098,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "full-screen-image-overlay-1440-dark.png",
+          "interaction": {
+            "status": "fail",
+            "checks": [
+              {
+                "name": "Escape dismisses overlay",
+                "status": "fail"
+              },
+              {
+                "name": "pointer Close dismisses overlay",
+                "status": "fail"
+              }
+            ]
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-imgoverlay",
+              "w": 217,
+              "h": 341
+            },
+            "maxVisibleArea": 74098,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "full-screen-image-overlay-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "3f1864d65e699df14aee37a0b95f112aee74adde96f8df324b070121b1d21503",
+        "entries": [
+          {
+            "path": "full-screen-image-overlay/README.md",
+            "sha256": "deffe717b6b5dba1c3dec8b9eba985ea73d4495084081c870892ddd7c42d23c4",
+            "bytes": 3227
+          },
+          {
+            "path": "full-screen-image-overlay/html/index.html",
+            "sha256": "2aeb9fd83c8981fec86acf3b54fd5a979c0a31a45f4d67549ddb507b474b762b",
+            "bytes": 575
+          },
+          {
+            "path": "full-screen-image-overlay/html/style.css",
+            "sha256": "d1913d2c68126710f8f73a2e7b16246e0ebcaae38b201e3ac12ba0b54c4224d2",
+            "bytes": 710
+          },
+          {
+            "path": "full-screen-image-overlay/react/FullScreenImageOverlay.jsx",
+            "sha256": "296f84c55f777c6273c8de85f36341e8324bd1b86156be98c969dfba509c4b6b",
+            "bytes": 478
+          },
+          {
+            "path": "full-screen-image-overlay/react/FullScreenImageOverlay.css",
+            "sha256": "d1913d2c68126710f8f73a2e7b16246e0ebcaae38b201e3ac12ba0b54c4224d2",
+            "bytes": 710
+          },
+          {
+            "path": "full-screen-image-overlay/tsx/FullScreenImageOverlay.tsx",
+            "sha256": "b1578ec0e9baf3617218a3ba16d5b4ae567f692f8ec545b48ce4c71195ab4770",
+            "bytes": 491
+          },
+          {
+            "path": "full-screen-image-overlay/tsx/FullScreenImageOverlay.css",
+            "sha256": "d1913d2c68126710f8f73a2e7b16246e0ebcaae38b201e3ac12ba0b54c4224d2",
+            "bytes": 710
+          },
+          {
+            "path": "full-screen-image-overlay/next/components/FullScreenImageOverlay.tsx",
+            "sha256": "b1578ec0e9baf3617218a3ba16d5b4ae567f692f8ec545b48ce4c71195ab4770",
+            "bytes": 491
+          },
+          {
+            "path": "full-screen-image-overlay/next/components/FullScreenImageOverlay.css",
+            "sha256": "d1913d2c68126710f8f73a2e7b16246e0ebcaae38b201e3ac12ba0b54c4224d2",
+            "bytes": 710
+          },
+          {
+            "path": "full-screen-image-overlay/next/app/full-screen-image-overlay/page.tsx",
+            "sha256": "d0f41f33412625712716b3d5387912b5f245fee8a0066b655534650fb3a25c46",
+            "bytes": 247
+          },
+          {
+            "path": "full-screen-image-overlay/systeme/full-screen-image-overlay.systeme.html",
+            "sha256": "a2e84f69c8c350e327766d5257eb879b6db0110fedaabb7bd96c757a263ed05d",
+            "bytes": 1260
+          }
+        ],
+        "customized": false,
+        "htmlCustomization": null,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 127534,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 485584,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 17,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2317685,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.4,
+          17.3,
+          16.1,
+          16.7,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          17.4,
+          15.9
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "receipt-confirmation-slip",
+      "category": "print",
+      "fingerprint": "cc3e72e301acd8910e29a853d5ba8282c576dca2ec7fab6723596637abeb9746",
+      "status": "measured",
+      "startup": [
+        246,
+        225,
+        243
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-receipt",
+              "w": 274,
+              "h": 391
+            },
+            "maxVisibleArea": 107137,
+            "contrast": {
+              "sampled": 12,
+              "low": [
+                {
+                  "el": "p",
+                  "text": "123 Main Street",
+                  "ratio": 3.54
+                },
+                {
+                  "el": "p",
+                  "text": "Dec 13, 2026 · 2:34 PM",
+                  "ratio": 3.54
+                },
+                {
+                  "el": "p.cl-receipt-thanks",
+                  "text": "Thank you for your purchase!",
+                  "ratio": 3.54
+                }
+              ],
+              "lowCount": 3
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "receipt-confirmation-slip-390-light.png",
+          "interaction": {
+            "status": "not-tested"
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-receipt",
+              "w": 274,
+              "h": 391
+            },
+            "maxVisibleArea": 107137,
+            "contrast": {
+              "sampled": 12,
+              "low": [
+                {
+                  "el": "p",
+                  "text": "123 Main Street",
+                  "ratio": 3.54
+                },
+                {
+                  "el": "p",
+                  "text": "Dec 13, 2026 · 2:34 PM",
+                  "ratio": 3.54
+                },
+                {
+                  "el": "p.cl-receipt-thanks",
+                  "text": "Thank you for your purchase!",
+                  "ratio": 3.54
+                }
+              ],
+              "lowCount": 3
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "receipt-confirmation-slip-1440-dark.png",
+          "interaction": {
+            "status": "not-tested"
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-receipt",
+              "w": 274,
+              "h": 391
+            },
+            "maxVisibleArea": 107137,
+            "contrast": {
+              "sampled": 12,
+              "low": [
+                {
+                  "el": "p",
+                  "text": "123 Main Street",
+                  "ratio": 3.54
+                },
+                {
+                  "el": "p",
+                  "text": "Dec 13, 2026 · 2:34 PM",
+                  "ratio": 3.54
+                },
+                {
+                  "el": "p.cl-receipt-thanks",
+                  "text": "Thank you for your purchase!",
+                  "ratio": 3.54
+                }
+              ],
+              "lowCount": 3
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "receipt-confirmation-slip-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "9037d4fa71e5080fece1601a77806e2fc2db8a3085f1e05dd6b27cdaa5968b6c",
+        "entries": [
+          {
+            "path": "receipt-confirmation-slip/README.md",
+            "sha256": "97e0f8d086631d2296034f189a6adf91212ae241adf7bcbb41fd5add34069b38",
+            "bytes": 3303
+          },
+          {
+            "path": "receipt-confirmation-slip/html/index.html",
+            "sha256": "678a507b31ea84874b94fc4dce22a406056c00d89af12a6dd9197a878b7a9159",
+            "bytes": 820
+          },
+          {
+            "path": "receipt-confirmation-slip/html/style.css",
+            "sha256": "d2260e8e8b5d039f0aabebefbe580fe435bb3ba139d0311216cc93bfe876cea7",
+            "bytes": 890
+          },
+          {
+            "path": "receipt-confirmation-slip/react/ReceiptConfirmationSlip.jsx",
+            "sha256": "3517696d269ca813b7af557477381f1ef34aadf08f744129943be867d363ef5b",
+            "bytes": 733
+          },
+          {
+            "path": "receipt-confirmation-slip/react/ReceiptConfirmationSlip.css",
+            "sha256": "d2260e8e8b5d039f0aabebefbe580fe435bb3ba139d0311216cc93bfe876cea7",
+            "bytes": 890
+          },
+          {
+            "path": "receipt-confirmation-slip/tsx/ReceiptConfirmationSlip.tsx",
+            "sha256": "4a10cacd8a9f7abd4470181ec902c7cf9bd48c85f1c01de69213e22d4a6e6dd7",
+            "bytes": 746
+          },
+          {
+            "path": "receipt-confirmation-slip/tsx/ReceiptConfirmationSlip.css",
+            "sha256": "d2260e8e8b5d039f0aabebefbe580fe435bb3ba139d0311216cc93bfe876cea7",
+            "bytes": 890
+          },
+          {
+            "path": "receipt-confirmation-slip/next/components/ReceiptConfirmationSlip.tsx",
+            "sha256": "4a10cacd8a9f7abd4470181ec902c7cf9bd48c85f1c01de69213e22d4a6e6dd7",
+            "bytes": 746
+          },
+          {
+            "path": "receipt-confirmation-slip/next/components/ReceiptConfirmationSlip.css",
+            "sha256": "d2260e8e8b5d039f0aabebefbe580fe435bb3ba139d0311216cc93bfe876cea7",
+            "bytes": 890
+          },
+          {
+            "path": "receipt-confirmation-slip/next/app/receipt-confirmation-slip/page.tsx",
+            "sha256": "85514143e0c57219dd927789820ac3890bf322b9800c6c1b364212e468d221e0",
+            "bytes": 250
+          },
+          {
+            "path": "receipt-confirmation-slip/systeme/receipt-confirmation-slip.systeme.html",
+            "sha256": "aad631327cf56565747fd3d652de30184b7487e14b7666e26a406b6a75dd3316",
+            "bytes": 1685
+          }
+        ],
+        "customized": false,
+        "htmlCustomization": null,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 134938,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 136381,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 29,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2317029,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.2,
+          12.7,
+          16.4,
+          16.8,
+          16.8,
+          16.7,
+          16.6,
+          16.6,
+          16.6,
+          17.3,
+          16.4,
+          18.6
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "magic-link-login",
+      "category": "auth",
+      "fingerprint": "c6955dcdf6ed719ec4771d97c7801f184ff8b5c11ef6e09c1b6a95f4f5a40ff7",
+      "status": "measured",
+      "startup": [
+        412,
+        261,
+        234
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl9-magic",
+              "w": 292,
+              "h": 247
+            },
+            "maxVisibleArea": 72074,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "magic-link-login-390-light.png",
+          "interaction": {
+            "status": "not-tested"
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl9-magic",
+              "w": 420,
+              "h": 247
+            },
+            "maxVisibleArea": 103668,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "magic-link-login-1440-dark.png",
+          "interaction": {
+            "status": "not-tested"
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl9-magic",
+              "w": 292,
+              "h": 247
+            },
+            "maxVisibleArea": 72074,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "magic-link-login-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "1fd93e2ebe8adadbd7cc5213f9d30540176b6988f0bb29b4e25bdf9cddfef6ee",
+        "entries": [
+          {
+            "path": "magic-link-login/README.md",
+            "sha256": "b071a1d1e43e3512efc4eab5647a623a1c0f9d695465c5fb0756ad9731dca0f2",
+            "bytes": 4578
+          },
+          {
+            "path": "magic-link-login/html/index.html",
+            "sha256": "e3c612f390186a54a8d97ce8ca18fa4e2687bc39dda803b80d3e0120b56ca956",
+            "bytes": 1125
+          },
+          {
+            "path": "magic-link-login/html/style.css",
+            "sha256": "8e8be2dca4cf45be20e2cf6e2d73529c1b67c9eb4b8367c1ef192d78129cdfea",
+            "bytes": 1538
+          },
+          {
+            "path": "magic-link-login/html/script.js",
+            "sha256": "ff4b4b8f1151a45500d34f78b0838933a6e08fb74ac4b3f27834edb986d18fcd",
+            "bytes": 1128
+          },
+          {
+            "path": "magic-link-login/react/MagicLinkLogin.jsx",
+            "sha256": "0e8245199728339fd81fa13823aab34f3055606ebd44accbfd36b59bc32351d9",
+            "bytes": 2473
+          },
+          {
+            "path": "magic-link-login/react/MagicLinkLogin.css",
+            "sha256": "8e8be2dca4cf45be20e2cf6e2d73529c1b67c9eb4b8367c1ef192d78129cdfea",
+            "bytes": 1538
+          },
+          {
+            "path": "magic-link-login/tsx/MagicLinkLogin.tsx",
+            "sha256": "16051d79922b11b40f7f8bb78ee0433af08e1596b25df14a1a119307ee7b07fa",
+            "bytes": 1374
+          },
+          {
+            "path": "magic-link-login/tsx/MagicLinkLogin.behavior.ts",
+            "sha256": "9bfee1727ff61d8e8bc467259edec0f5db5933ef73dc64f26b1d620391a7e51e",
+            "bytes": 1368
+          },
+          {
+            "path": "magic-link-login/tsx/MagicLinkLogin.css",
+            "sha256": "8e8be2dca4cf45be20e2cf6e2d73529c1b67c9eb4b8367c1ef192d78129cdfea",
+            "bytes": 1538
+          },
+          {
+            "path": "magic-link-login/next/components/MagicLinkLogin.tsx",
+            "sha256": "a6a5edb10ce19d45b1bbf588c22dd3b20de7c400f61edd2f6170dd0386c82743",
+            "bytes": 1389
+          },
+          {
+            "path": "magic-link-login/next/components/MagicLinkLogin.behavior.ts",
+            "sha256": "9bfee1727ff61d8e8bc467259edec0f5db5933ef73dc64f26b1d620391a7e51e",
+            "bytes": 1368
+          },
+          {
+            "path": "magic-link-login/next/components/MagicLinkLogin.css",
+            "sha256": "8e8be2dca4cf45be20e2cf6e2d73529c1b67c9eb4b8367c1ef192d78129cdfea",
+            "bytes": 1538
+          },
+          {
+            "path": "magic-link-login/next/app/magic-link-login/page.tsx",
+            "sha256": "6fefd2a0936eeba9abde5b468d3448a02faa81bdb471f3650b97fb6158f4247d",
+            "bytes": 214
+          },
+          {
+            "path": "magic-link-login/tailwind/magic-link-login.tailwind.html",
+            "sha256": "1b9e3633c1fdf9a049cc9f148b5029ab55a4faf56e6c5c5fd7f08dea63f12a6d",
+            "bytes": 1576
+          },
+          {
+            "path": "magic-link-login/tailwind/magic-link-login.js",
+            "sha256": "ff4b4b8f1151a45500d34f78b0838933a6e08fb74ac4b3f27834edb986d18fcd",
+            "bytes": 1128
+          },
+          {
+            "path": "magic-link-login/systeme/magic-link-login.systeme.html",
+            "sha256": "22472d9e4415d8bfb4034bff264aced02b62310fdafd21402cd85f766d0b4a26",
+            "bytes": 3869
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": true,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 50,
+            "visibleArea": 94479,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 118223,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 26,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2478150,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          13,
+          16.7,
+          16.5,
+          17.1,
+          16.3,
+          16.9,
+          16.4,
+          16.8,
+          16.6,
+          18.7,
+          14.6,
+          16.6
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "analytics-stat-dashboard",
+      "category": "dashboards",
+      "fingerprint": "0728bfb2b4d7afe67be260131f8b1959861896964ce4fff7e339b007a965a737",
+      "status": "measured",
+      "startup": [
+        231,
+        322,
+        234
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "section.cl9-dash",
+              "w": 340,
+              "h": 515
+            },
+            "maxVisibleArea": 175249,
+            "contrast": {
+              "sampled": 11,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "analytics-stat-dashboard-390-light.png",
+          "interaction": {
+            "status": "not-tested"
+          }
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "section.cl9-dash",
+              "w": 838,
+              "h": 580
+            },
+            "maxVisibleArea": 486119,
+            "contrast": {
+              "sampled": 11,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "analytics-stat-dashboard-1440-dark.png",
+          "interaction": {
+            "status": "not-tested"
+          }
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "section.cl9-dash",
+              "w": 340,
+              "h": 515
+            },
+            "maxVisibleArea": 175249,
+            "contrast": {
+              "sampled": 11,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "analytics-stat-dashboard-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "6b8751d6937a5566997fddd6d3c125c88bb0fc4acb145bc7a8385a30caf21dda",
+        "entries": [
+          {
+            "path": "analytics-stat-dashboard/README.md",
+            "sha256": "fe3dafef8a511a48baec9e24bfd16f509565f82c2375a01791a9d6b06639cfe6",
+            "bytes": 3986
+          },
+          {
+            "path": "analytics-stat-dashboard/html/index.html",
+            "sha256": "e4fa45731329e8f8b656f47a2b29b359b7fbb80ec1eb2f508c3f53fc3b43e244",
+            "bytes": 1354
+          },
+          {
+            "path": "analytics-stat-dashboard/html/style.css",
+            "sha256": "cb70250926d8ecb655bdad7c013c32d829023f3458a7f69259753f1fdff5c494",
+            "bytes": 1588
+          },
+          {
+            "path": "analytics-stat-dashboard/react/AnalyticsStatDashboard.jsx",
+            "sha256": "912a3893baab9dec3f3fdf07880010a623a06a8712ce85be168c386d4206e98f",
+            "bytes": 1291
+          },
+          {
+            "path": "analytics-stat-dashboard/react/AnalyticsStatDashboard.css",
+            "sha256": "cb70250926d8ecb655bdad7c013c32d829023f3458a7f69259753f1fdff5c494",
+            "bytes": 1588
+          },
+          {
+            "path": "analytics-stat-dashboard/tsx/AnalyticsStatDashboard.tsx",
+            "sha256": "2fd59dd25d7dcd7e35b30681a803fb3f6459ab9057caec70377d1c53a7ce6737",
+            "bytes": 1304
+          },
+          {
+            "path": "analytics-stat-dashboard/tsx/AnalyticsStatDashboard.css",
+            "sha256": "cb70250926d8ecb655bdad7c013c32d829023f3458a7f69259753f1fdff5c494",
+            "bytes": 1588
+          },
+          {
+            "path": "analytics-stat-dashboard/next/components/AnalyticsStatDashboard.tsx",
+            "sha256": "2fd59dd25d7dcd7e35b30681a803fb3f6459ab9057caec70377d1c53a7ce6737",
+            "bytes": 1304
+          },
+          {
+            "path": "analytics-stat-dashboard/next/components/AnalyticsStatDashboard.css",
+            "sha256": "cb70250926d8ecb655bdad7c013c32d829023f3458a7f69259753f1fdff5c494",
+            "bytes": 1588
+          },
+          {
+            "path": "analytics-stat-dashboard/next/app/analytics-stat-dashboard/page.tsx",
+            "sha256": "290981a168033573d70b9f74c908e2d5a045bc71e7b5596a00b4c914c3dff282",
+            "bytes": 246
+          },
+          {
+            "path": "analytics-stat-dashboard/tailwind/analytics-stat-dashboard.tailwind.html",
+            "sha256": "e5b6d132bba31d844877bc1364bc455c420dca82b3c5fbde9b3d1c1064d07a1b",
+            "bytes": 2307
+          },
+          {
+            "path": "analytics-stat-dashboard/systeme/analytics-stat-dashboard.systeme.html",
+            "sha256": "6224602dfbdfaaf8196700506935402b58d57ac0f46339dbad13f6b610d69dc4",
+            "bytes": 2889
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": true,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 195859,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 637844,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 41,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2376800,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.1,
+          6,
+          16.6,
+          16.8,
+          16.7,
+          16.5,
+          16.6,
+          16.7,
+          16.7,
+          16.9,
+          16.6,
+          16.5
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    }
+  ],
+  "creative": [],
+  "investigationThresholds": {
+    "previewStartupMs": 1500,
+    "iframeDecodedResourceBytes": 1000000,
+    "medianAnimationFrameMs": 34
+  },
+  "medianStartupById": {
+    "expandable-details-card": 256,
+    "searchable-faq-section": 295,
+    "chip-tag-creator-input": 216,
+    "sign-in-card": 299,
+    "no-search-results-state": 301,
+    "full-screen-image-overlay": 290,
+    "receipt-confirmation-slip": 243,
+    "magic-link-login": 261,
+    "analytics-stat-dashboard": 234
+  }
+}

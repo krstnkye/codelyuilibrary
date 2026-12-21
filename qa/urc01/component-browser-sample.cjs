@@ -9,18 +9,26 @@ const path = require('node:path');
 const { createHash, randomBytes } = require('node:crypto');
 const { performance } = require('node:perf_hooks');
 
-const [checkout, revision, out, idsArg, creativeArg] = process.argv.slice(2);
+const [checkout, revision, out, idsArg, ...options] = process.argv.slice(2);
+const creative = options.includes('--creative');
+const interactions = options.includes('--interactions');
+const preserveArchives = options.includes('--preserve-archives');
+const narrow = options.includes('--narrow');
+const profiles = [[390, 'light', 'no-preference'], [1440, 'dark', 'no-preference'], [390, 'midnight', 'reduce']];
+if (narrow) profiles.unshift([320, 'light', 'no-preference']);
+const { checkInteraction } = require('./component-interactions.cjs');
 assert.ok(checkout && /^[a-f0-9]{40}$/.test(revision) && out && idsArg,
-  'Usage: node component-browser-sample.cjs <clean checkout> <full SHA> <fresh evidence directory> <id,id,... or -> [--creative]');
+  'Usage: node component-browser-sample.cjs <clean checkout> <full SHA> <fresh evidence directory> <id,id,... or -> [--creative] [--interactions] [--preserve-archives] [--narrow]');
 const root = path.resolve(checkout);
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
 assert.equal(git('rev-parse', 'HEAD'), revision);
 assert.equal(git('status', '--porcelain'), '');
 assert.equal(fs.existsSync(path.join(root, '.env')), false);
 const ids = idsArg === '-' ? [] : [...new Set(idsArg.split(','))];
-assert.ok(ids.length || creativeArg === '--creative');
+assert.ok(ids.length || creative);
 assert.ok(ids.every(id => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)));
 fs.mkdirSync(out);
+if (preserveArchives) fs.mkdirSync(path.join(out, 'archives'));
 const { chromium } = require(path.join(root, 'node_modules/playwright'));
 const { readZip } = require(path.join(root, 'tools/quality/lib/zip-read.js'));
 const { loadInventory } = require(path.join(root, 'tools/quality/lib/inventory.js'));
@@ -49,7 +57,7 @@ const exportServer = http.createServer((req, res) => {
 const report = {
   schemaVersion: 1, revision, browser: null, node: process.version, platform: os.platform(), arch: os.arch(),
   cpu: os.cpus()[0]?.model, logicalCpus: os.cpus().length, systemMemoryBytes: os.totalmem(),
-  scope: { widths: [390, 1440], repetitions: 3, themes: ['light', 'dark', 'midnight'],
+  scope: { widths: [...new Set(profiles.map(([width]) => width))], repetitions: 3, themes: ['light', 'dark', 'midnight'],
     network: 'loopback only; remote requests recorded and blocked', directFile: 'untested by this HTTP probe' },
   rows: [], creative: [],
 };
@@ -184,7 +192,7 @@ async function run() {
           if (!row.previewFrameDetached) row.failures.push('Preview frame remained mounted after route exit');
           await visitResult.handle.dispose();
         }
-        for (const [width, theme, reducedMotion] of [[390, 'light', 'no-preference'], [1440, 'dark', 'no-preference'], [390, 'midnight', 'reduce']]) {
+        for (const [width, theme, reducedMotion] of profiles) {
           await page.setViewportSize({ width, height: 900 });
           await page.emulateMedia({ reducedMotion });
           await page.evaluate(theme => localStorage.setItem('codely-theme', theme), theme);
@@ -197,6 +205,9 @@ async function run() {
           await stage.screenshot({ path: path.join(out, file), timeout: 8000 });
           profile.screenshot = file;
           row.profiles.push(profile);
+          if (interactions && reducedMotion === 'no-preference') {
+            profile.interaction = await checkInteraction(id, frame);
+          }
           await handle.dispose();
         }
         const accent = page.locator('#cx-c-accent');
@@ -204,6 +215,7 @@ async function run() {
         if (customized) await accent.fill('#ff3366');
         const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-zip]').click()]);
         const bytes = fs.readFileSync(await download.path());
+        if (preserveArchives) fs.writeFileSync(path.join(out, 'archives', id + '.zip'), bytes);
         const entries = readZip(bytes);
         assert.ok(entries.every(entry => entry.crcOk), 'Archive CRC failure');
         archive = new Map(entries.map(entry => [entry.path, entry.content]));
@@ -230,8 +242,10 @@ async function run() {
             await standalone.setViewportSize({ width, height: 900 });
             const navigation = await standalone.goto(exportOrigin + '/' + index.path, { waitUntil: 'load' });
             const rendered = await standalone.evaluate(measureRender, {});
+            const interaction = interactions ? await checkInteraction(id, standalone) : null;
             row.export.profiles.push({ width, status: navigation.status(), overflowCssPx: Math.max(0, rendered.scrollWidth - rendered.vw),
-              visibleArea: rendered.maxVisibleArea, errors: errors.splice(0), failedAssets: missing.splice(0) });
+              visibleArea: rendered.maxVisibleArea, errors: errors.splice(0), failedAssets: missing.splice(0),
+              ...(interaction ? { interaction } : {}) });
           }
         } finally { await standalone.close(); archive = new Map(); }
         for (const profile of row.export.profiles) if (profile.status !== 200 || !profile.visibleArea || profile.errors.length || profile.failedAssets.length) row.failures.push('Standalone HTTP visual, runtime or asset check failed at ' + profile.width + 'px');
@@ -251,7 +265,7 @@ async function run() {
       row.blockedExternalOrigins = [...new Set(requests)].sort();
       await page.evaluate(() => { location.hash = 'home'; });
     }
-    if (creativeArg === '--creative') await measureCreative(page);
+    if (creative) await measureCreative(page);
   } finally { await browser.close(); }
 }
 

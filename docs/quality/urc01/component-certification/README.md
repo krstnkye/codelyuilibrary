@@ -1,5 +1,7 @@
 # Codely component quality certification
 
+See the [57-category and risk-batch expansion](EXPANSION.md) for the latest independent component evidence.
+
 ## Baseline and results
 
 Tested `d9b59e2195649b9cc027289cb2eb7336ae009466` in a clean checkout with synthetic accounts. Public production remains **HOLD**. The [beta decision gates](../CONTROLLED_BETA_GATES.md) govern launch independently of certification.

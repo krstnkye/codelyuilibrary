@@ -1,0 +1,566 @@
+{
+  "revision": "d9b59e2195649b9cc027289cb2eb7336ae009466",
+  "sourceEvidenceSha256": "17f3d5d43fc4f961636c2d220633f6e909299ccdff96ead6821525fd6b1603be",
+  "lockSha256": "7ee2163cc000aafb1159aab3d9a7a35c09ae6991ffd953f031a93ddc7aeab603",
+  "toolchain": {
+    "esbuild": "0.25.12",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.9.3",
+    "@types/react": "18.3.27",
+    "@types/react-dom": "18.3.7",
+    "tailwindcss": "3.4.17"
+  },
+  "browser": "156.0.8078.79",
+  "width": 390,
+  "rows": [
+    {
+      "id": "expandable-details-card",
+      "format": "react",
+      "archiveSha256": "53ad2a3fedc02cf5d9cfbbc42fc9b84aed5e00e6c019def8c719fcc7366802b7",
+      "files": [
+        "ExpandableDetailsCard.jsx",
+        "ExpandableDetailsCard.css"
+      ],
+      "bundled": true,
+      "visibleArea": 23562,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "expandable-details-card",
+      "format": "tsx",
+      "archiveSha256": "53ad2a3fedc02cf5d9cfbbc42fc9b84aed5e00e6c019def8c719fcc7366802b7",
+      "files": [
+        "ExpandableDetailsCard.tsx",
+        "ExpandableDetailsCard.behavior.ts",
+        "ExpandableDetailsCard.css"
+      ],
+      "bundled": true,
+      "visibleArea": 23562,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "expandable-details-card",
+      "format": "tailwind",
+      "archiveSha256": "53ad2a3fedc02cf5d9cfbbc42fc9b84aed5e00e6c019def8c719fcc7366802b7",
+      "files": [],
+      "status": "not-applicable"
+    },
+    {
+      "id": "expandable-details-card",
+      "format": "next",
+      "archiveSha256": "53ad2a3fedc02cf5d9cfbbc42fc9b84aed5e00e6c019def8c719fcc7366802b7",
+      "files": [
+        "components/ExpandableDetailsCard.tsx",
+        "components/ExpandableDetailsCard.behavior.ts",
+        "components/ExpandableDetailsCard.css",
+        "app/expandable-details-card/page.tsx"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "expandable-details-card",
+      "format": "systeme",
+      "archiveSha256": "53ad2a3fedc02cf5d9cfbbc42fc9b84aed5e00e6c019def8c719fcc7366802b7",
+      "files": [
+        "expandable-details-card.systeme.html"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "searchable-faq-section",
+      "format": "react",
+      "archiveSha256": "798dc3db940b6dd5a1e5cc572970c6233b1f555179b179a969831b3fa65c0115",
+      "files": [
+        "SearchableFAQSection.jsx",
+        "SearchableFAQSection.css"
+      ],
+      "bundled": true,
+      "visibleArea": 109208,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "searchable-faq-section",
+      "format": "tsx",
+      "archiveSha256": "798dc3db940b6dd5a1e5cc572970c6233b1f555179b179a969831b3fa65c0115",
+      "files": [
+        "SearchableFAQSection.tsx",
+        "SearchableFAQSection.behavior.ts",
+        "SearchableFAQSection.css"
+      ],
+      "bundled": true,
+      "visibleArea": 109208,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "searchable-faq-section",
+      "format": "tailwind",
+      "archiveSha256": "798dc3db940b6dd5a1e5cc572970c6233b1f555179b179a969831b3fa65c0115",
+      "files": [],
+      "status": "not-applicable"
+    },
+    {
+      "id": "searchable-faq-section",
+      "format": "next",
+      "archiveSha256": "798dc3db940b6dd5a1e5cc572970c6233b1f555179b179a969831b3fa65c0115",
+      "files": [
+        "components/SearchableFAQSection.tsx",
+        "components/SearchableFAQSection.behavior.ts",
+        "components/SearchableFAQSection.css",
+        "app/searchable-faq-section/page.tsx"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "searchable-faq-section",
+      "format": "systeme",
+      "archiveSha256": "798dc3db940b6dd5a1e5cc572970c6233b1f555179b179a969831b3fa65c0115",
+      "files": [
+        "searchable-faq-section.systeme.html"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "chip-tag-creator-input",
+      "format": "react",
+      "archiveSha256": "5b877980f64be89d7772fc14f94f36e7968e862eb194de6887befacffe07d63e",
+      "files": [
+        "ChipTagCreatorInput.jsx",
+        "ChipTagCreatorInput.css"
+      ],
+      "bundled": true,
+      "visibleArea": 15708,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "chip-tag-creator-input",
+      "format": "tsx",
+      "archiveSha256": "5b877980f64be89d7772fc14f94f36e7968e862eb194de6887befacffe07d63e",
+      "files": [
+        "ChipTagCreatorInput.tsx",
+        "ChipTagCreatorInput.behavior.ts",
+        "ChipTagCreatorInput.css"
+      ],
+      "bundled": true,
+      "visibleArea": 15708,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "chip-tag-creator-input",
+      "format": "tailwind",
+      "archiveSha256": "5b877980f64be89d7772fc14f94f36e7968e862eb194de6887befacffe07d63e",
+      "files": [],
+      "status": "not-applicable"
+    },
+    {
+      "id": "chip-tag-creator-input",
+      "format": "next",
+      "archiveSha256": "5b877980f64be89d7772fc14f94f36e7968e862eb194de6887befacffe07d63e",
+      "files": [
+        "components/ChipTagCreatorInput.tsx",
+        "components/ChipTagCreatorInput.behavior.ts",
+        "components/ChipTagCreatorInput.css",
+        "app/chip-tag-creator-input/page.tsx"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "chip-tag-creator-input",
+      "format": "systeme",
+      "archiveSha256": "5b877980f64be89d7772fc14f94f36e7968e862eb194de6887befacffe07d63e",
+      "files": [
+        "chip-tag-creator-input.systeme.html"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "sign-in-card",
+      "format": "react",
+      "archiveSha256": "faeecc4af0060547f4a64b282b40831c63802ba1095ead8fbc43628c493c9d52",
+      "files": [
+        "SignInCard.jsx",
+        "SignInCard.css"
+      ],
+      "bundled": true,
+      "visibleArea": 185192,
+      "overflowPx": 50,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "sign-in-card",
+      "format": "tsx",
+      "archiveSha256": "faeecc4af0060547f4a64b282b40831c63802ba1095ead8fbc43628c493c9d52",
+      "files": [
+        "SignInCard.tsx",
+        "SignInCard.behavior.ts",
+        "SignInCard.css"
+      ],
+      "status": "fail",
+      "failure": "SignInCard.tsx(22,127): error TS2322: Type 'string' is not assignable to type 'number'.\n\n\n2 !== 0\n"
+    },
+    {
+      "id": "sign-in-card",
+      "format": "tailwind",
+      "archiveSha256": "faeecc4af0060547f4a64b282b40831c63802ba1095ead8fbc43628c493c9d52",
+      "files": [
+        "sign-in-card.tailwind.html",
+        "sign-in-card.js"
+      ],
+      "bundled": true,
+      "visibleArea": 188544,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "sign-in-card",
+      "format": "next",
+      "archiveSha256": "faeecc4af0060547f4a64b282b40831c63802ba1095ead8fbc43628c493c9d52",
+      "files": [
+        "components/SignInCard.tsx",
+        "components/SignInCard.behavior.ts",
+        "components/SignInCard.css",
+        "app/sign-in-card/page.tsx"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "sign-in-card",
+      "format": "systeme",
+      "archiveSha256": "faeecc4af0060547f4a64b282b40831c63802ba1095ead8fbc43628c493c9d52",
+      "files": [
+        "sign-in-card.systeme.html"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "no-search-results-state",
+      "format": "react",
+      "archiveSha256": "719153202cae3e255375c46dc187754b427bbfe41e47368950f2dc9f205ecef8",
+      "files": [
+        "NoSearchResultsState.jsx",
+        "NoSearchResultsState.css"
+      ],
+      "bundled": true,
+      "visibleArea": 93590,
+      "overflowPx": 40,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "no-search-results-state",
+      "format": "tsx",
+      "archiveSha256": "719153202cae3e255375c46dc187754b427bbfe41e47368950f2dc9f205ecef8",
+      "files": [
+        "NoSearchResultsState.tsx",
+        "NoSearchResultsState.behavior.ts",
+        "NoSearchResultsState.css"
+      ],
+      "bundled": true,
+      "visibleArea": 93590,
+      "overflowPx": 40,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "no-search-results-state",
+      "format": "tailwind",
+      "archiveSha256": "719153202cae3e255375c46dc187754b427bbfe41e47368950f2dc9f205ecef8",
+      "files": [
+        "no-search-results-state.tailwind.html",
+        "no-search-results-state.js"
+      ],
+      "bundled": true,
+      "visibleArea": 91260,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "no-search-results-state",
+      "format": "next",
+      "archiveSha256": "719153202cae3e255375c46dc187754b427bbfe41e47368950f2dc9f205ecef8",
+      "files": [
+        "components/NoSearchResultsState.tsx",
+        "components/NoSearchResultsState.behavior.ts",
+        "components/NoSearchResultsState.css",
+        "app/no-search-results-state/page.tsx"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "no-search-results-state",
+      "format": "systeme",
+      "archiveSha256": "719153202cae3e255375c46dc187754b427bbfe41e47368950f2dc9f205ecef8",
+      "files": [
+        "no-search-results-state.systeme.html"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "full-screen-image-overlay",
+      "format": "react",
+      "archiveSha256": "3f1864d65e699df14aee37a0b95f112aee74adde96f8df324b070121b1d21503",
+      "files": [
+        "FullScreenImageOverlay.jsx",
+        "FullScreenImageOverlay.css"
+      ],
+      "bundled": true,
+      "visibleArea": 127534,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "full-screen-image-overlay",
+      "format": "tsx",
+      "archiveSha256": "3f1864d65e699df14aee37a0b95f112aee74adde96f8df324b070121b1d21503",
+      "files": [
+        "FullScreenImageOverlay.tsx",
+        "FullScreenImageOverlay.css"
+      ],
+      "bundled": true,
+      "visibleArea": 127534,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "full-screen-image-overlay",
+      "format": "tailwind",
+      "archiveSha256": "3f1864d65e699df14aee37a0b95f112aee74adde96f8df324b070121b1d21503",
+      "files": [],
+      "status": "not-applicable"
+    },
+    {
+      "id": "full-screen-image-overlay",
+      "format": "next",
+      "archiveSha256": "3f1864d65e699df14aee37a0b95f112aee74adde96f8df324b070121b1d21503",
+      "files": [
+        "components/FullScreenImageOverlay.tsx",
+        "components/FullScreenImageOverlay.css",
+        "app/full-screen-image-overlay/page.tsx"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "full-screen-image-overlay",
+      "format": "systeme",
+      "archiveSha256": "3f1864d65e699df14aee37a0b95f112aee74adde96f8df324b070121b1d21503",
+      "files": [
+        "full-screen-image-overlay.systeme.html"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "receipt-confirmation-slip",
+      "format": "react",
+      "archiveSha256": "9037d4fa71e5080fece1601a77806e2fc2db8a3085f1e05dd6b27cdaa5968b6c",
+      "files": [
+        "ReceiptConfirmationSlip.jsx",
+        "ReceiptConfirmationSlip.css"
+      ],
+      "bundled": true,
+      "visibleArea": 134938,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "receipt-confirmation-slip",
+      "format": "tsx",
+      "archiveSha256": "9037d4fa71e5080fece1601a77806e2fc2db8a3085f1e05dd6b27cdaa5968b6c",
+      "files": [
+        "ReceiptConfirmationSlip.tsx",
+        "ReceiptConfirmationSlip.css"
+      ],
+      "bundled": true,
+      "visibleArea": 134938,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "receipt-confirmation-slip",
+      "format": "tailwind",
+      "archiveSha256": "9037d4fa71e5080fece1601a77806e2fc2db8a3085f1e05dd6b27cdaa5968b6c",
+      "files": [],
+      "status": "not-applicable"
+    },
+    {
+      "id": "receipt-confirmation-slip",
+      "format": "next",
+      "archiveSha256": "9037d4fa71e5080fece1601a77806e2fc2db8a3085f1e05dd6b27cdaa5968b6c",
+      "files": [
+        "components/ReceiptConfirmationSlip.tsx",
+        "components/ReceiptConfirmationSlip.css",
+        "app/receipt-confirmation-slip/page.tsx"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "receipt-confirmation-slip",
+      "format": "systeme",
+      "archiveSha256": "9037d4fa71e5080fece1601a77806e2fc2db8a3085f1e05dd6b27cdaa5968b6c",
+      "files": [
+        "receipt-confirmation-slip.systeme.html"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "magic-link-login",
+      "format": "react",
+      "archiveSha256": "1fd93e2ebe8adadbd7cc5213f9d30540176b6988f0bb29b4e25bdf9cddfef6ee",
+      "files": [
+        "MagicLinkLogin.jsx",
+        "MagicLinkLogin.css"
+      ],
+      "bundled": true,
+      "visibleArea": 94479,
+      "overflowPx": 50,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "magic-link-login",
+      "format": "tsx",
+      "archiveSha256": "1fd93e2ebe8adadbd7cc5213f9d30540176b6988f0bb29b4e25bdf9cddfef6ee",
+      "files": [
+        "MagicLinkLogin.tsx",
+        "MagicLinkLogin.behavior.ts",
+        "MagicLinkLogin.css"
+      ],
+      "status": "fail",
+      "failure": "MagicLinkLogin.tsx(25,63): error TS2322: Type 'string' is not assignable to type 'number'.\n\n\n2 !== 0\n"
+    },
+    {
+      "id": "magic-link-login",
+      "format": "tailwind",
+      "archiveSha256": "1fd93e2ebe8adadbd7cc5213f9d30540176b6988f0bb29b4e25bdf9cddfef6ee",
+      "files": [
+        "magic-link-login.tailwind.html",
+        "magic-link-login.js"
+      ],
+      "bundled": true,
+      "visibleArea": 96915,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "magic-link-login",
+      "format": "next",
+      "archiveSha256": "1fd93e2ebe8adadbd7cc5213f9d30540176b6988f0bb29b4e25bdf9cddfef6ee",
+      "files": [
+        "components/MagicLinkLogin.tsx",
+        "components/MagicLinkLogin.behavior.ts",
+        "components/MagicLinkLogin.css",
+        "app/magic-link-login/page.tsx"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "magic-link-login",
+      "format": "systeme",
+      "archiveSha256": "1fd93e2ebe8adadbd7cc5213f9d30540176b6988f0bb29b4e25bdf9cddfef6ee",
+      "files": [
+        "magic-link-login.systeme.html"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "analytics-stat-dashboard",
+      "format": "react",
+      "archiveSha256": "6b8751d6937a5566997fddd6d3c125c88bb0fc4acb145bc7a8385a30caf21dda",
+      "files": [
+        "AnalyticsStatDashboard.jsx",
+        "AnalyticsStatDashboard.css"
+      ],
+      "bundled": true,
+      "visibleArea": 195859,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "analytics-stat-dashboard",
+      "format": "tsx",
+      "archiveSha256": "6b8751d6937a5566997fddd6d3c125c88bb0fc4acb145bc7a8385a30caf21dda",
+      "files": [
+        "AnalyticsStatDashboard.tsx",
+        "AnalyticsStatDashboard.css"
+      ],
+      "bundled": true,
+      "visibleArea": 195859,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "analytics-stat-dashboard",
+      "format": "tailwind",
+      "archiveSha256": "6b8751d6937a5566997fddd6d3c125c88bb0fc4acb145bc7a8385a30caf21dda",
+      "files": [
+        "analytics-stat-dashboard.tailwind.html"
+      ],
+      "bundled": true,
+      "visibleArea": 218400,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "analytics-stat-dashboard",
+      "format": "next",
+      "archiveSha256": "6b8751d6937a5566997fddd6d3c125c88bb0fc4acb145bc7a8385a30caf21dda",
+      "files": [
+        "components/AnalyticsStatDashboard.tsx",
+        "components/AnalyticsStatDashboard.css",
+        "app/analytics-stat-dashboard/page.tsx"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "analytics-stat-dashboard",
+      "format": "systeme",
+      "archiveSha256": "6b8751d6937a5566997fddd6d3c125c88bb0fc4acb145bc7a8385a30caf21dda",
+      "files": [
+        "analytics-stat-dashboard.systeme.html"
+      ],
+      "status": "archive-structure-only"
+    }
+  ]
+}
