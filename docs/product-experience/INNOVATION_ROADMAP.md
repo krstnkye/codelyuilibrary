@@ -126,8 +126,8 @@ Future Lab record (F1), one per experiment: creative purpose · technical feasib
 ## 7. Open decisions for the founder
 
 - **D1 — DECIDED 2026-12-21 by the founder:** one "Studio" sidebar entry with one hub. Implementation is N1, after URC-01 reaches main (spec in §8).
-- **D2 (carried):** persist motion and type inside the canonical project `designSystem` (additive Agent 01 schema change) or keep them in Brand Kits only. Recommendation: Brand Kits first (G2); schema change only when G3 starts.
-- **D3 (new):** make Design Atlas the editing surface for Brand Kits (one identity, two views) rather than a separate saved-design type. Recommended; G2 enables it.
+- **D2 — DECIDED 2026-12-21 by the founder:** per-project overrides in `designSystem`. Typography, motion and other applicable settings are kept inside each project's design configuration. Brand Kits provide reusable defaults; projects support independent overrides. Implemented: genome v2 inheritance API (link, override, reset, sync, resolve, detach), `core/project.js` preserves layers and inherits, `core/store.js` preserves layers in Brand Kits.
+- **D3 — DECIDED 2026-12-21 by the founder:** Design Atlas is the shared visual editor for Brand Kits and design identities. Brand Kits remain the organizational and reusable identity layer. Implemented: Atlas now loads/saves Brand Kits, edits motion (Director profiles), type scale, and exports Genome JSON.
 
 ## 8. N1 specification: one Studio entry (approved D1)
 

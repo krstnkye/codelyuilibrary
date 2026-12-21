@@ -12,13 +12,21 @@
    (core/motion.js), so one identity can move between Brand Kits, Creator, Atlas and Director.
    Bridges report what they cannot carry (`lossy`) instead of dropping it silently. */
 (function (root, factory) {
-  var m;
-  if (typeof module === 'object' && module.exports) { m = factory(require('./brand.js')); module.exports = m; }
-  else root.CodelyGenome = factory(root.CodelyBrand);
-})(typeof self !== 'undefined' ? self : this, function (Brand) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(function () { return require('./brand.js'); });
+  else root.CodelyGenome = factory(function () { return root.CodelyBrand; });
+})(typeof self !== 'undefined' ? self : this, function (brand) {
   'use strict';
+  /* CodelyBrand is looked up when needed, so this file can load before core/brand.js
+     (core/project.js and core/store.js use the layer cleaners below during validation). */
+  var Brand = {
+    get DEFAULTS() { return brand().DEFAULTS; },
+    checks: function (k) { return brand().checks(k); }, toCSS: function (k) { return brand().toCSS(k); },
+    hexToRgb: function (h) { return brand().hexToRgb(h); }, contrast: function (a, b) { return brand().contrast(a, b); }, rating: function (r) { return brand().rating(r); }
+  };
 
-  var SCHEMA = 'codely.design-genome', VERSION = 1, MAX_BYTES = 20000;
+  /* v2 (2026-12-21): adds optional surfaces and responsive layers and the inheritance helpers.
+     v1 documents are still read and upgraded without changing any value. */
+  var SCHEMA = 'codely.design-genome', VERSION = 2, READS = [1, 2], MAX_BYTES = 20000;
   var SPACING = ['compact', 'comfortable', 'spacious'], SHADOWS = ['none', 'soft', 'strong', 'glow'], MODES = ['dark', 'light', 'both'];
   var EASINGS = { standard: 'cubic-bezier(.2,0,0,1)', emphasized: 'cubic-bezier(.2,.8,.2,1)', 'ease-out': 'ease-out', linear: 'linear' };
   var REDUCED = ['none', 'fade'];
@@ -51,6 +59,43 @@
   }
   function clean(s, n) { return String(s == null ? '' : s).replace(/[^A-Za-z0-9 ._()&'-]/g, '').trim().slice(0, n); }
 
+  /* ---------- Optional layers (v2) ---------- */
+  var HEX6 = /^#[0-9a-fA-F]{6}$/;
+  /* Hero/section background in the shape Creator already stores in block.customization.background. */
+  function cleanSurfaces(v, err) {
+    if (!plain(v)) { err.push('surfaces must be an object.'); return null; }
+    var out = {};
+    Object.keys(v).forEach(function (k) {
+      if (k !== 'hero') { err.push('Unsupported surface ' + clean(k, 20) + '; this version stores the hero background only.'); return; }
+      var h = v.hero;
+      if (!plain(h) || h.type !== 'gradient' || !HEX6.test(h.from) || !HEX6.test(h.to)) { err.push('surfaces.hero must be { type: "gradient", from: "#RRGGBB", to: "#RRGGBB", angle }.'); return; }
+      out.hero = { type: 'gradient', from: h.from.toUpperCase(), to: h.to.toUpperCase(), angle: Math.round(num(h.angle, 135, 0, 360, err, 'surfaces.hero.angle')) };
+    });
+    return Object.keys(out).length ? out : null;
+  }
+  function cleanResponsive(v, err) {
+    if (!plain(v)) { err.push('responsive must be an object.'); return null; }
+    var min = Math.round(num(v.minViewport, 360, 280, 768, err, 'responsive.minViewport')), max = Math.round(num(v.maxViewport, 1440, 800, 2560, err, 'responsive.maxViewport'));
+    return { fluidType: v.fluidType == null ? true : !!v.fluidType, minViewport: min, maxViewport: Math.max(max, min + 200) };
+  }
+  /* Non-throwing cleaners for stores that keep layers next to an existing shape (Brand Kits, project
+     designSystem). Invalid values are dropped and listed in `dropped`, never guessed. */
+  function cleanLayers(v) {
+    var out = {}, dropped = [];
+    if (!plain(v)) return { layers: out, dropped: dropped };
+    var probe = { schema: SCHEMA, version: VERSION };
+    ['motion', 'type', 'surfaces', 'responsive'].forEach(function (k) { if (v[k] != null) probe[k] = v[k]; });
+    if (Object.keys(probe).length === 2) return { layers: out, dropped: dropped };
+    ['motion', 'type', 'surfaces', 'responsive'].forEach(function (k) {
+      if (probe[k] == null) return;
+      var one = { schema: SCHEMA, version: VERSION }; one[k] = probe[k];
+      var r = parse(one);
+      if (!r.ok) { dropped.push(k + ': ' + r.errors.join(' ')); return; }
+      if (r.genome[k]) out[k] = r.genome[k];
+    });
+    return { layers: out, dropped: dropped };
+  }
+
   /* Accepts a genome, a Brand Kit, a Creator direction or a project designSystem.
      Unknown keys are dropped; nothing in the input is ever executed. */
   function parse(input) {
@@ -62,7 +107,7 @@
     if (!plain(src)) return { ok: false, errors: ['Genome must be an object.'] };
     if (own(src, 'schema')) {
       if (src.schema !== SCHEMA) return { ok: false, errors: ['Unknown schema ' + clean(src.schema, 60) + '.'] };
-      if (src.version !== VERSION) return { ok: false, errors: ['Unsupported genome version ' + clean(src.version, 10) + '; this build reads version ' + VERSION + '.'] };
+      if (READS.indexOf(src.version) === -1) return { ok: false, errors: ['Unsupported genome version ' + clean(src.version, 10) + '; this build reads versions ' + READS.join(' and ') + '.'] };
       kind = 'genome';
     } else kind = own(src, 'direction') ? 'design-system' : own(src, 'activeKit') || own(src, 'id') ? 'brand-kit' : 'identity';
     var id = kind === 'genome' ? (plain(src.identity) ? src.identity : {}) : src;
@@ -80,7 +125,7 @@
       var f = String(id.fonts[k] || '').replace(/[^A-Za-z0-9 -]/g, '').slice(0, 60);
       if (f) fonts[k] = f;
     });
-    var m = kind === 'genome' && plain(src.motion) ? src.motion : {}, t = kind === 'genome' && plain(src.type) ? src.type : {};
+    var m = plain(src.motion) ? src.motion : {}, t = plain(src.type) ? src.type : {};
     var g = {
       schema: SCHEMA, version: VERSION,
       name: clean(src.name || (src.identity && src.identity.name), 80) || 'Untitled genome',
@@ -109,6 +154,10 @@
     if (m.ease != null && m.ease !== '') g.motion.ease = pick(m.ease, Object.keys(DIRECTOR_EASES), undefined, err, 'motion.ease');
     if (g.motion.profile === undefined) delete g.motion.profile;
     if (g.motion.ease === undefined) delete g.motion.ease;
+    var extra = src;
+    if (extra.surfaces != null) { var sf = cleanSurfaces(extra.surfaces, err); if (sf) g.surfaces = sf; }
+    if (extra.responsive != null) { var rs = cleanResponsive(extra.responsive, err); if (rs) g.responsive = rs; }
+    if (kind === 'genome' && src.version === 1) g.source.upgradedFrom = 1;
     return err.length ? { ok: false, errors: err, genome: g } : { ok: true, errors: [], genome: g };
   }
   function create(input) {
@@ -118,11 +167,22 @@
   }
 
   /* Back to the shapes the rest of Codely already stores. */
-  function toBrandKit(g) {
-    var i = g.identity;
-    return { name: g.name, mode: i.mode, colors: JSON.parse(JSON.stringify(i.colors)), fonts: JSON.parse(JSON.stringify(i.fonts)), radius: i.radius, spacing: i.spacing, shadow: i.shadow };
+  function copy(v) { return JSON.parse(JSON.stringify(v)); }
+  function layersOf(g, out) { ['motion', 'type', 'surfaces', 'responsive'].forEach(function (k) { if (g[k]) out[k] = copy(g[k]); }); return out; }
+  function toBrandKit(g, opts) {
+    var i = g.identity, k = { name: g.name, mode: i.mode, colors: copy(i.colors), fonts: copy(i.fonts), radius: i.radius, spacing: i.spacing, shadow: i.shadow };
+    return opts && opts.layers ? layersOf(g, k) : k;
   }
-  function toDesignSystem(g) { var k = toBrandKit(g); return { name: k.name, colors: k.colors, fonts: k.fonts, radius: k.radius, spacing: k.spacing, shadow: k.shadow, mode: k.mode }; }
+  /* With { layers: true } the result also carries motion/type/surfaces/responsive plus the legacy
+     motionDuration/motionEasing fields that Creator and Studio already read. */
+  function toDesignSystem(g, opts) {
+    var k = toBrandKit(g), d = { name: k.name, colors: k.colors, fonts: k.fonts, radius: k.radius, spacing: k.spacing, shadow: k.shadow, mode: k.mode };
+    if (!opts || !opts.layers) return d;
+    layersOf(g, d);
+    d.motionDuration = g.motion.duration; d.motionEasing = curve(g.motion);
+    return d;
+  }
+  function curve(m) { return m.ease ? DIRECTOR_EASES[m.ease] : EASINGS[m.easing]; }
 
   function typeScale(type) {
     var t = type || TYPE;
@@ -203,13 +263,13 @@
 
   function toCSS(g) {
     var m = g.motion, rm = reducedMotion(m), lines = [':root {'];
-    lines.push('  --motion-duration: ' + m.duration + 'ms;', '  --motion-easing: ' + (m.ease ? DIRECTOR_EASES[m.ease] : EASINGS[m.easing]) + ';', '  --motion-distance: ' + m.distance + 'px;', '  --motion-stagger: ' + m.stagger + 'ms;');
+    lines.push('  --motion-duration: ' + m.duration + 'ms;', '  --motion-easing: ' + curve(m) + ';', '  --motion-distance: ' + m.distance + 'px;', '  --motion-stagger: ' + m.stagger + 'ms;');
     lines.push('  --type-base: ' + g.type.base + 'px;', '  --type-line-height: ' + g.type.lineHeight + ';');
     typeScale(g.type).forEach(function (s) { lines.push('  --type-' + s.name + ': ' + s.rem + 'rem;'); });
     lines.push('}', '@media (prefers-reduced-motion: reduce) {', '  :root {', '    --motion-duration: ' + rm.duration + 'ms;', '    --motion-distance: 0px;', '    --motion-stagger: 0ms;', '  }', '}');
     return Brand.toCSS(toBrandKit(g)) + '\n/* ' + g.name + ' motion and type (Codely Design Genome v' + VERSION + ') */\n' + lines.join('\n') + '\n';
   }
-  function serialize(g) { return JSON.stringify({ schema: SCHEMA, version: VERSION, name: g.name, identity: g.identity, motion: g.motion, type: g.type }, null, 2) + '\n'; }
+  function serialize(g) { return JSON.stringify(layersOf(g, { schema: SCHEMA, version: VERSION, name: g.name, identity: g.identity }), null, 2) + '\n'; }
 
   /* ---------- Bridges to the Studio shapes (v1.1) ---------- */
 
@@ -274,11 +334,141 @@
     };
   }
 
+  /* ---------- Inheritance: Brand Kit defaults, project overrides (v2) ----------
+     A project designSystem keeps its effective values in the existing shape, so every current reader
+     (Creator, compiler, exports) keeps working. `inherits` records which kit it follows, which paths
+     the project overrode, and the kit value at the moment of each override (`baseline`), which is what
+     makes a later kit change detectable as a conflict. The kit itself is never modified. */
+  var LEAF = {
+    fonts: ['heading', 'body', 'code'], motion: ['duration', 'easing', 'ease', 'profile', 'distance', 'stagger', 'reduced'],
+    type: ['base', 'ratio', 'lineHeight'], responsive: ['fluidType', 'minViewport', 'maxViewport']
+  };
+  var TOP = ['radius', 'spacing', 'shadow', 'mode'];
+  var MAX_OVERRIDES = 120;
+  function validPath(p) {
+    if (typeof p !== 'string') return false;
+    var a = p.split('.');
+    if (a.length === 1) return TOP.indexOf(p) !== -1;
+    if (a.length !== 2) return false;
+    if (a[0] === 'colors') return /^[A-Za-z][A-Za-z0-9_-]{0,39}$/.test(a[1]);
+    if (a[0] === 'surfaces') return a[1] === 'hero';
+    return !!LEAF[a[0]] && LEAF[a[0]].indexOf(a[1]) !== -1;
+  }
+  function getPath(o, p) { var a = p.split('.'); return a.length === 1 ? o[p] : (plain(o[a[0]]) ? o[a[0]][a[1]] : undefined); }
+  function setPath(o, p, v) {
+    var a = p.split('.');
+    if (a.length === 1) { if (v === undefined) delete o[p]; else o[p] = v; return; }
+    if (v === undefined) { if (plain(o[a[0]])) { delete o[a[0]][a[1]]; if (!Object.keys(o[a[0]]).length && a[0] !== 'colors' && a[0] !== 'fonts') delete o[a[0]]; } return; }
+    if (!plain(o[a[0]])) o[a[0]] = {};
+    o[a[0]][a[1]] = v;
+  }
+  function same(a, b) { return JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b); }
+  function pathsOf(o) {
+    var out = [];
+    TOP.forEach(function (k) { if (o[k] !== undefined) out.push(k); });
+    Object.keys(plain(o.colors) ? o.colors : {}).forEach(function (k) { out.push('colors.' + k); });
+    Object.keys(LEAF).forEach(function (sec) { LEAF[sec].forEach(function (k) { if (plain(o[sec]) && o[sec][k] !== undefined) out.push(sec + '.' + k); }); });
+    if (plain(o.surfaces) && o.surfaces.hero) out.push('surfaces.hero');
+    return out.filter(validPath);
+  }
+  function union(a, b) { var seen = {}, out = []; a.concat(b).forEach(function (p) { if (!seen[p]) { seen[p] = 1; out.push(p); } }); return out; }
+  function legacy(ds) {
+    if (plain(ds.motion)) { ds.motionDuration = ds.motion.duration; ds.motionEasing = curve(ds.motion); }
+    return ds;
+  }
+  /* The inheritable view of a Brand Kit: its designSystem fields plus any valid layers it stores. */
+  function kitValues(kit) {
+    if (!plain(kit)) throw new Error('A Brand Kit object is required.');
+    var g = create(kit), d = toDesignSystem(g), l = cleanLayers(kit).layers;
+    Object.keys(l).forEach(function (k) { d[k] = l[k]; });
+    delete d.name;
+    return d;
+  }
+  function inheritsOf(ds) { return plain(ds && ds.inherits) ? ds.inherits : null; }
+
+  function link(kit, kitId, current) {
+    var base = kitValues(kit), cur = plain(current) ? current : {}, ds = copy(base);
+    ds.name = cur.name || kit.name || 'Project design system';
+    if (cur.direction != null) ds.direction = cur.direction;
+    ds.inherits = { kitId: clean(kitId || kit.id || '', 80), kitName: clean(kit.name, 80), overrides: [], baseline: {} };
+    return legacy(ds);
+  }
+  function override(ds, path, value, kit) {
+    if (!validPath(path)) throw new Error('Path ' + clean(path, 40) + ' cannot be overridden.');
+    var next = copy(ds), inh = inheritsOf(next);
+    if (!inh) throw new Error('This design system does not follow a Brand Kit; edit it directly.');
+    setPath(next, path, value);
+    var probe = parse({ schema: SCHEMA, version: VERSION, identity: { colors: next.colors, fonts: next.fonts, radius: next.radius, spacing: next.spacing, shadow: next.shadow, mode: next.mode }, motion: next.motion, type: next.type, surfaces: next.surfaces, responsive: next.responsive });
+    if (!probe.ok) throw new Error(probe.errors[0]);
+    if (inh.overrides.indexOf(path) === -1) {
+      if (inh.overrides.length >= MAX_OVERRIDES) throw new Error('A project can override at most ' + MAX_OVERRIDES + ' settings.');
+      inh.overrides.push(path);
+      inh.baseline[path] = kit ? (getPath(kitValues(kit), path) === undefined ? null : copy(getPath(kitValues(kit), path))) : null;
+    }
+    return legacy(next);
+  }
+  function reset(ds, path, kit) {
+    var next = copy(ds), inh = inheritsOf(next);
+    if (!inh) throw new Error('This design system does not follow a Brand Kit.');
+    var v = getPath(kitValues(kit), path);
+    setPath(next, path, v === undefined ? undefined : copy(v));
+    inh.overrides = inh.overrides.filter(function (p) { return p !== path; });
+    delete inh.baseline[path];
+    return legacy(next);
+  }
+  /* Bring a project up to date with its kit. Paths the project did not override follow the kit.
+     Overridden paths are kept; if the kit changed that path since the override, it is a conflict
+     for the user to settle with resolve(). If the kit now equals the project value, the override
+     is no longer needed and is removed. */
+  function sync(ds, kit) {
+    var next = copy(ds), inh = inheritsOf(next), base = kitValues(kit), out = { updated: [], kept: [], conflicts: [], redundant: [] };
+    if (!inh) throw new Error('This design system does not follow a Brand Kit.');
+    union(pathsOf(base), pathsOf(next)).forEach(function (p) {
+      var kv = getPath(base, p), pv = getPath(next, p);
+      if (inh.overrides.indexOf(p) !== -1) {
+        if (same(kv, pv)) { inh.overrides = inh.overrides.filter(function (x) { return x !== p; }); delete inh.baseline[p]; out.redundant.push(p); }
+        else if (!same(kv, inh.baseline[p])) out.conflicts.push({ path: p, project: pv === undefined ? null : pv, brandBefore: inh.baseline[p] === undefined ? null : inh.baseline[p], brandNow: kv === undefined ? null : kv });
+        else out.kept.push(p);
+      } else if (!same(kv, pv)) { setPath(next, p, kv === undefined ? undefined : copy(kv)); out.updated.push(p); }
+    });
+    inh.kitName = clean(kit.name, 80);
+    out.designSystem = legacy(next);
+    return out;
+  }
+  function resolve(ds, path, choice, kit) {
+    if (choice === 'brand') return reset(ds, path, kit);
+    if (choice !== 'project') throw new Error('Choose "project" or "brand".');
+    var next = copy(ds), inh = inheritsOf(next);
+    if (!inh || inh.overrides.indexOf(path) === -1) throw new Error('No override at ' + clean(path, 40) + '.');
+    var v = getPath(kitValues(kit), path); inh.baseline[path] = v === undefined ? null : copy(v);
+    return next;
+  }
+  function detach(ds) { var next = copy(ds); delete next.inherits; return next; }
+  /* Validation used by core/project.js for the stored `inherits` record. */
+  function cleanInherits(v) {
+    if (!plain(v)) return null;
+    var out = { kitId: clean(v.kitId, 80), kitName: clean(v.kitName, 80), overrides: [], baseline: {} };
+    (Array.isArray(v.overrides) ? v.overrides : []).forEach(function (p) { if (validPath(p) && out.overrides.indexOf(p) === -1 && out.overrides.length < MAX_OVERRIDES) out.overrides.push(p); });
+    var bl = plain(v.baseline) ? v.baseline : {};
+    out.overrides.forEach(function (p) {
+      var b = bl[p];
+      if (b == null) out.baseline[p] = null;
+      else if (typeof b === 'string') out.baseline[p] = b.slice(0, 120);
+      else if (typeof b === 'number' && isFinite(b)) out.baseline[p] = b;
+      else if (typeof b === 'boolean') out.baseline[p] = b;
+      else if (plain(b) && JSON.stringify(b).length < 400) { var r = cleanSurfaces({ hero: b }, []); out.baseline[p] = r ? r.hero : null; }
+      else out.baseline[p] = null;
+    });
+    return out.kitId ? out : null;
+  }
+
   /* One identity, every shape Codely stores. */
   function identities(g) { return { brandKit: toBrandKit(g), designSystem: toDesignSystem(g), atlas: toAtlas(g), director: toDirector(g) }; }
 
   return {
     PROFILES: PROFILES, DIRECTOR_EASES: DIRECTOR_EASES,
+    cleanLayers: cleanLayers, cleanInherits: cleanInherits, validPath: validPath, kitValues: kitValues,
+    link: link, override: override, reset: reset, sync: sync, resolve: resolve, detach: detach,
     fromAtlas: fromAtlas, toAtlas: toAtlas, fromDirector: fromDirector, toDirector: toDirector, identities: identities,
     SCHEMA: SCHEMA, VERSION: VERSION, EASINGS: EASINGS, RATIOS: RATIOS, NOTE: NOTE,
     parse: parse, create: create, toBrandKit: toBrandKit, toDesignSystem: toDesignSystem,
