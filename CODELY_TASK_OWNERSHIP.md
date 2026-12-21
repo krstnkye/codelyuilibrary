@@ -6,6 +6,7 @@ Updated: 2026-12-20
 
 ## Active agents
 
+- **Design Genome v2 + Codely 2050 integration rehearsal** — `codex/genome-2050-integration-rehearsal`, based on accepted URC-01 `d9b59e2195649b9cc027289cb2eb7336ae009466`. Codex 01 owns only the reviewed integration of published Genome commits through `66651f4` and the three Codely 2050 commits after shared base `d9fcbcf`, semantic conflict resolution, generated-artifact reconciliation, tests and handoff records. Audio, component remediation, protected branches, beta activation, founder data and deployment are out of scope.
 - **Development protocol and tooling** — `codex/codely-development-protocol`, based on `5761fca`. Scope: agent instructions, developer commands in `package.json`, isolated tooling, CI and coordination docs. No runtime source or dependency versions changed. Review via pull request.
 - **Beta infrastructure recovery** — `codex/beta-infrastructure-recovery` / `fffb21b`, based on `f31e527`, integrated into `main` at `8707055`. Implementation, validation and synchronization are complete. Beta remains inactive, current authentication is preserved, and deployment/founder data remain out of scope. Shared runtime files are released.
 
