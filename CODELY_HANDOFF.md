@@ -11,7 +11,7 @@ Review `codex/founder-local-readiness` at `77f9ad0abe2fe680b5f30653ec02be3713aba
 - The KEEYAHN checkout visible to the founder was an older Claude branch and port 8080 was idle. This explains why GitHub publication did not automatically appear on localhost.
 - The external founder marker/account fingerprint passed a read-only preflight with three records. No identity, credential, token, hash or private path is included in source evidence.
 - Do not run the founder launcher from this topic branch. After review, authorized integration to `main`, and an exact `CODELY_APPROVED_COMMIT`, back up the store and run `START_CODELY.ps1 -Sync -CheckOnly` before starting localhost:8080.
-- URC-01 candidate `d9b59e2` and QA evidence `f75ab7a` are visible remotely but were not integrated or activated by this batch.
+- URC-01 candidate `d9b59e2` and the latest fetched QA evidence `e3dbfae` are visible remotely but were not integrated or activated by this batch. The QA evidence keeps controlled beta **NOT READY** pending founder-localhost and remaining release gates.
 
 ## Controlled private-beta recovery
 

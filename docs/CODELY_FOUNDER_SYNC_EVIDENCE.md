@@ -29,7 +29,7 @@ Previously pushed changes could be absent from localhost because the visible wor
 
 This readiness work does not integrate or activate URC-01. After Agent 03 independently accepts an exact candidate and it is authorized into `main`, repeat `npm run doctor`, backup founder data, run `START_CODELY.ps1 -Sync -CheckOnly`, start the accepted commit, verify the session build/environment metadata, verify the reported component inventory and smoke-test the accepted functions. Production and beta remain inactive.
 
-The remote currently exposes candidate `d9b59e2` and an Agent 03 acceptance branch through `f75ab7a`. Those refs are evidence for the authorized integration owner; the founder workspace remains unchanged until the candidate is integrated into `main` under the established process.
+The remote currently exposes candidate `d9b59e2` and an Agent 03 acceptance branch through `e3dbfae`. Agent 03's current decision is controlled beta **NOT READY** pending founder-localhost and other documented gates. Those refs are evidence for the authorized integration owner; the founder workspace remains unchanged until the candidate is integrated into `main` under the established process.
 
 ## Executed synchronization evidence
 
