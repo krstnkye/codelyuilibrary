@@ -1,0 +1,1417 @@
+{
+  "schemaVersion": 1,
+  "revision": "fd218a95a05fb20946545964bfc59623906977fe",
+  "browser": "158.0.8127.88",
+  "node": "v22.23.5",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "logicalCpus": 4,
+  "systemMemoryBytes": 16868483072,
+  "scope": {
+    "widths": [
+      390,
+      1440
+    ],
+    "repetitions": 3,
+    "themes": [
+      "light",
+      "dark",
+      "midnight"
+    ],
+    "network": "loopback only; remote requests recorded and blocked",
+    "directFile": "untested by this HTTP probe"
+  },
+  "rows": [
+    {
+      "id": "highlighted-pricing-card",
+      "category": "cards",
+      "fingerprint": "eec881676a0b71c6a2792803321cdf8c292a5ca59969d68a9096c0716e51b9c6",
+      "status": "measured",
+      "startup": [
+        102,
+        97,
+        96
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-pricecard",
+              "w": 280,
+              "h": 361
+            },
+            "maxVisibleArea": 101080,
+            "contrast": {
+              "sampled": 8,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "highlighted-pricing-card-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-pricecard",
+              "w": 280,
+              "h": 361
+            },
+            "maxVisibleArea": 101080,
+            "contrast": {
+              "sampled": 8,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "highlighted-pricing-card-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-pricecard",
+              "w": 280,
+              "h": 361
+            },
+            "maxVisibleArea": 101080,
+            "contrast": {
+              "sampled": 8,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "highlighted-pricing-card-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "41a7297322bfed097d98d0cd68c1dcb7d98384cd9f979f5174a2b4b193253b9d",
+        "entries": [
+          {
+            "path": "highlighted-pricing-card/README.md",
+            "sha256": "217797e820e273b5b88e50a354ba4efa01ed5ba666ca4a104acce9799a2d70fa",
+            "bytes": 3965
+          },
+          {
+            "path": "highlighted-pricing-card/html/index.html",
+            "sha256": "b35b4642a181a7561c80bb5b48a0ea5a0e46b0721d7720ed2a4452bc7ffced1f",
+            "bytes": 509
+          },
+          {
+            "path": "highlighted-pricing-card/html/style.css",
+            "sha256": "c6abbd954bd85d7ff00ee817649372e6e731c588e619e26c3c2e255f020ed72a",
+            "bytes": 1045
+          },
+          {
+            "path": "highlighted-pricing-card/react/HighlightedPricingCard.jsx",
+            "sha256": "4163a9bf1566885ce22516d0ed2322bd0c149a1183e7f76d4134dc66cfca5623",
+            "bytes": 397
+          },
+          {
+            "path": "highlighted-pricing-card/react/HighlightedPricingCard.css",
+            "sha256": "c6abbd954bd85d7ff00ee817649372e6e731c588e619e26c3c2e255f020ed72a",
+            "bytes": 1045
+          },
+          {
+            "path": "highlighted-pricing-card/tsx/HighlightedPricingCard.tsx",
+            "sha256": "17a6a14c7b3ec13876f101dd7807a9c86fe19b9ab0b54b25530b04d26775319e",
+            "bytes": 410
+          },
+          {
+            "path": "highlighted-pricing-card/tsx/HighlightedPricingCard.css",
+            "sha256": "c6abbd954bd85d7ff00ee817649372e6e731c588e619e26c3c2e255f020ed72a",
+            "bytes": 1045
+          },
+          {
+            "path": "highlighted-pricing-card/next/components/HighlightedPricingCard.tsx",
+            "sha256": "17a6a14c7b3ec13876f101dd7807a9c86fe19b9ab0b54b25530b04d26775319e",
+            "bytes": 410
+          },
+          {
+            "path": "highlighted-pricing-card/next/components/HighlightedPricingCard.css",
+            "sha256": "c6abbd954bd85d7ff00ee817649372e6e731c588e619e26c3c2e255f020ed72a",
+            "bytes": 1045
+          },
+          {
+            "path": "highlighted-pricing-card/next/app/highlighted-pricing-card/page.tsx",
+            "sha256": "141437736102f63c31b4ce28fce3f8019838afca748163f016e90228c9e2ef77",
+            "bytes": 246
+          },
+          {
+            "path": "highlighted-pricing-card/tailwind/highlighted-pricing-card.tailwind.html",
+            "sha256": "5b8e53ca9b99cc6538ff5c6e5ab57b28200894e4e4826959735e814216071acf",
+            "bytes": 1093
+          },
+          {
+            "path": "highlighted-pricing-card/systeme/highlighted-pricing-card.systeme.html",
+            "sha256": "d473dbabeb6ef1132e1b4992cfde2686d9cea857ecacb083d0e4b0bfa7985093",
+            "bytes": 1529
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": true,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 112560,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 112560,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 20,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2353353,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.3,
+          12.2,
+          16.5,
+          16.7,
+          16.8,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          20.3,
+          13,
+          16.6
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "inline-date-picker",
+      "category": "calendar",
+      "fingerprint": "8c20f46776744ba1a788b1d52ed14c195ac44bbee7f464fddb7fa7acf932f87b",
+      "status": "measured",
+      "startup": [
+        83,
+        89,
+        78
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cle-dp",
+              "w": 292,
+              "h": 310
+            },
+            "maxVisibleArea": 90433,
+            "contrast": {
+              "sampled": 31,
+              "low": [
+                {
+                  "el": "button",
+                  "text": "10",
+                  "ratio": 1.89
+                },
+                {
+                  "el": "button",
+                  "text": "11",
+                  "ratio": 1.89
+                },
+                {
+                  "el": "button",
+                  "text": "12",
+                  "ratio": 1.89
+                },
+                {
+                  "el": "button",
+                  "text": "13",
+                  "ratio": 1.89
+                },
+                {
+                  "el": "button",
+                  "text": "14",
+                  "ratio": 1.89
+                }
+              ],
+              "lowCount": 11
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "inline-date-picker-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cle-dp",
+              "w": 320,
+              "h": 330
+            },
+            "maxVisibleArea": 105505,
+            "contrast": {
+              "sampled": 31,
+              "low": [
+                {
+                  "el": "button",
+                  "text": "10",
+                  "ratio": 1.89
+                },
+                {
+                  "el": "button",
+                  "text": "11",
+                  "ratio": 1.89
+                },
+                {
+                  "el": "button",
+                  "text": "12",
+                  "ratio": 1.89
+                },
+                {
+                  "el": "button",
+                  "text": "13",
+                  "ratio": 1.89
+                },
+                {
+                  "el": "button",
+                  "text": "14",
+                  "ratio": 1.89
+                }
+              ],
+              "lowCount": 11
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "inline-date-picker-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cle-dp",
+              "w": 292,
+              "h": 310
+            },
+            "maxVisibleArea": 90433,
+            "contrast": {
+              "sampled": 31,
+              "low": [
+                {
+                  "el": "button",
+                  "text": "10",
+                  "ratio": 1.89
+                },
+                {
+                  "el": "button",
+                  "text": "11",
+                  "ratio": 1.89
+                },
+                {
+                  "el": "button",
+                  "text": "12",
+                  "ratio": 1.89
+                },
+                {
+                  "el": "button",
+                  "text": "13",
+                  "ratio": 1.89
+                },
+                {
+                  "el": "button",
+                  "text": "14",
+                  "ratio": 1.89
+                }
+              ],
+              "lowCount": 11
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "inline-date-picker-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "f20b04fbc486843f29be47c0fea60afe68bd6f5718f03f74b0955873be43d428",
+        "entries": [
+          {
+            "path": "inline-date-picker/README.md",
+            "sha256": "f9c1199c234e981f44a89f417c810b4fce424ce43ae6217a48074c1058b86b14",
+            "bytes": 3745
+          },
+          {
+            "path": "inline-date-picker/html/index.html",
+            "sha256": "0c288aa0fe1f0f42340703fa6b5d17fec7ea72d7b81233c8fa37ffdd8f2067bc",
+            "bytes": 770
+          },
+          {
+            "path": "inline-date-picker/html/style.css",
+            "sha256": "b31074739cf68b8aef57899dcca5f33356d5ce5b5a96dc6ad3c3c61edd7c5845",
+            "bytes": 1432
+          },
+          {
+            "path": "inline-date-picker/html/script.js",
+            "sha256": "d5f7923072bf53263e7ce8ab06520b49a47dcce10cdf604605dc920d0a521bee",
+            "bytes": 2161
+          },
+          {
+            "path": "inline-date-picker/react/InlineDatePicker.jsx",
+            "sha256": "784fee2b360cd432aba92eebb0b32e80b8cc21c6ba0da1de1060b05fe45692fe",
+            "bytes": 3169
+          },
+          {
+            "path": "inline-date-picker/react/InlineDatePicker.css",
+            "sha256": "b31074739cf68b8aef57899dcca5f33356d5ce5b5a96dc6ad3c3c61edd7c5845",
+            "bytes": 1432
+          },
+          {
+            "path": "inline-date-picker/tsx/InlineDatePicker.tsx",
+            "sha256": "3ca2a01a16e43a55c85542269be683f53ea957f2a3f50d69698ca85b8a980ad8",
+            "bytes": 1021
+          },
+          {
+            "path": "inline-date-picker/tsx/InlineDatePicker.behavior.ts",
+            "sha256": "7a54625d65597ba24d269071c9a27bb255ffeee49ddd5b66f00619c2d12c8094",
+            "bytes": 2401
+          },
+          {
+            "path": "inline-date-picker/tsx/InlineDatePicker.css",
+            "sha256": "b31074739cf68b8aef57899dcca5f33356d5ce5b5a96dc6ad3c3c61edd7c5845",
+            "bytes": 1432
+          },
+          {
+            "path": "inline-date-picker/next/components/InlineDatePicker.tsx",
+            "sha256": "b120b59294b2225e0289e5ded1cc1300e1eaa444da444308aad8d91836e4d401",
+            "bytes": 1036
+          },
+          {
+            "path": "inline-date-picker/next/components/InlineDatePicker.behavior.ts",
+            "sha256": "7a54625d65597ba24d269071c9a27bb255ffeee49ddd5b66f00619c2d12c8094",
+            "bytes": 2401
+          },
+          {
+            "path": "inline-date-picker/next/components/InlineDatePicker.css",
+            "sha256": "b31074739cf68b8aef57899dcca5f33356d5ce5b5a96dc6ad3c3c61edd7c5845",
+            "bytes": 1432
+          },
+          {
+            "path": "inline-date-picker/next/app/inline-date-picker/page.tsx",
+            "sha256": "fda7828a42e44474098d88fbb7fc9b90c832fa4d07b8038d7de0e68b9febdc2a",
+            "bytes": 222
+          },
+          {
+            "path": "inline-date-picker/systeme/inline-date-picker.systeme.html",
+            "sha256": "8a7e3f5252469ed7cdc388e8f88a33e1477cae78f784c12ca55f78a1e0d1495d",
+            "bytes": 4477
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 105505,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 105505,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 57,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2413247,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          13.6,
+          16.8,
+          16.8,
+          16.5,
+          16.8,
+          16.8,
+          16.5,
+          16.7,
+          16.6,
+          16.5,
+          16.8,
+          16.6
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "definition-tooltip",
+      "category": "tooltips",
+      "fingerprint": "a517b50f7ae54b42b6c01d01ac5a375fdcf1b946bcd0f5584a7f4fada90722e0",
+      "status": "measured",
+      "startup": [
+        124,
+        74,
+        95
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "p.cl-defn",
+              "w": 292,
+              "h": 48
+            },
+            "maxVisibleArea": 15785,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "definition-tooltip-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "p.cl-defn",
+              "w": 453,
+              "h": 24
+            },
+            "maxVisibleArea": 16404,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "definition-tooltip-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "p.cl-defn",
+              "w": 292,
+              "h": 48
+            },
+            "maxVisibleArea": 15785,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "definition-tooltip-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "5bcae00cd4db1542cddc78f1bf2250e12d974aaeb600c4d72b3961ce869ff95b",
+        "entries": [
+          {
+            "path": "definition-tooltip/README.md",
+            "sha256": "61437e1dcb32a786f7983a07954a2f527fdebd13f4359d63bfb3184c0b8390e2",
+            "bytes": 3175
+          },
+          {
+            "path": "definition-tooltip/html/index.html",
+            "sha256": "65cfefe190ea030bce9abaea7298c6d27786b95bfab19c288cb65ba3c03c72af",
+            "bytes": 494
+          },
+          {
+            "path": "definition-tooltip/html/style.css",
+            "sha256": "00fce4aa75c40754ff313b907fdc5348f18ae90b710b43215507f759a82f3536",
+            "bytes": 1513
+          },
+          {
+            "path": "definition-tooltip/react/DefinitionTooltip.jsx",
+            "sha256": "8c56bd5ef524af9fe5550dbb329feafc49e89d39311330bfe76604edeeedbe51",
+            "bytes": 370
+          },
+          {
+            "path": "definition-tooltip/react/DefinitionTooltip.css",
+            "sha256": "00fce4aa75c40754ff313b907fdc5348f18ae90b710b43215507f759a82f3536",
+            "bytes": 1513
+          },
+          {
+            "path": "definition-tooltip/tsx/DefinitionTooltip.tsx",
+            "sha256": "f1e5071ceefb2e05002068c621610fe644047ab3846732c7799bc29dac91b339",
+            "bytes": 383
+          },
+          {
+            "path": "definition-tooltip/tsx/DefinitionTooltip.css",
+            "sha256": "00fce4aa75c40754ff313b907fdc5348f18ae90b710b43215507f759a82f3536",
+            "bytes": 1513
+          },
+          {
+            "path": "definition-tooltip/next/components/DefinitionTooltip.tsx",
+            "sha256": "f1e5071ceefb2e05002068c621610fe644047ab3846732c7799bc29dac91b339",
+            "bytes": 383
+          },
+          {
+            "path": "definition-tooltip/next/components/DefinitionTooltip.css",
+            "sha256": "00fce4aa75c40754ff313b907fdc5348f18ae90b710b43215507f759a82f3536",
+            "bytes": 1513
+          },
+          {
+            "path": "definition-tooltip/next/app/definition-tooltip/page.tsx",
+            "sha256": "3e52c49d33bcaead1f6b66b52b2a6b3b12505e972ad56b5a195f3a98124e5fd2",
+            "bytes": 225
+          },
+          {
+            "path": "definition-tooltip/systeme/definition-tooltip.systeme.html",
+            "sha256": "1e7c3af11fa7776bad7ed29444c792e10f9866f475f30a94e6e0add97ac31ed4",
+            "bytes": 1982
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 17952,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 18193,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 13,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2349890,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.2,
+          7.8,
+          16.6,
+          16.7,
+          16.9,
+          16.5,
+          16.4,
+          16.8,
+          16.6,
+          16.8,
+          16.8,
+          16.5
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "soft-bounce-button",
+      "category": "buttons",
+      "fingerprint": "69e7497b99e25ffe278fdc31e58b52d4fc7d6b2c7499966ff6a1b6e9b91a5c21",
+      "status": "measured",
+      "startup": [
+        155,
+        92,
+        89
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "a.cl-bounce",
+              "w": 157,
+              "h": 51
+            },
+            "maxVisibleArea": 7946,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 1,
+              "running": 1,
+              "longOrInfinite": 1
+            }
+          },
+          "screenshot": "soft-bounce-button-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "a.cl-bounce",
+              "w": 157,
+              "h": 51
+            },
+            "maxVisibleArea": 7946,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 1,
+              "running": 1,
+              "longOrInfinite": 1
+            }
+          },
+          "screenshot": "soft-bounce-button-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "a.cl-bounce",
+              "w": 157,
+              "h": 51
+            },
+            "maxVisibleArea": 7946,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "soft-bounce-button-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "ea84515a8c6b6b7033e81ca66ff2ccf6ec5e787e18fc2330cb2d3995e42f2a49",
+        "entries": [
+          {
+            "path": "soft-bounce-button/README.md",
+            "sha256": "b2b9409b049d486fc5e9a4abea040d6e83932578cf12fa82c3606c60e11ed44b",
+            "bytes": 3053
+          },
+          {
+            "path": "soft-bounce-button/html/index.html",
+            "sha256": "bd409e8297bc00afd741450e539107f9256e78d18d164ef310950caea691e8cd",
+            "bytes": 301
+          },
+          {
+            "path": "soft-bounce-button/html/style.css",
+            "sha256": "472357202ec76b8b4708ce5891430fb72268ad666165cea6e2ed839214bbaa54",
+            "bytes": 413
+          },
+          {
+            "path": "soft-bounce-button/react/SoftBounceButton.jsx",
+            "sha256": "9c9b6b2a851827f2769a7403b9022373b85f314aaf7c6b317fffc06f9325f9e6",
+            "bytes": 175
+          },
+          {
+            "path": "soft-bounce-button/react/SoftBounceButton.css",
+            "sha256": "472357202ec76b8b4708ce5891430fb72268ad666165cea6e2ed839214bbaa54",
+            "bytes": 413
+          },
+          {
+            "path": "soft-bounce-button/tsx/SoftBounceButton.tsx",
+            "sha256": "b790d5765374e2408d7f748c206a283a411cd708388e7e11173e4d78912dac0e",
+            "bytes": 188
+          },
+          {
+            "path": "soft-bounce-button/tsx/SoftBounceButton.css",
+            "sha256": "472357202ec76b8b4708ce5891430fb72268ad666165cea6e2ed839214bbaa54",
+            "bytes": 413
+          },
+          {
+            "path": "soft-bounce-button/next/components/SoftBounceButton.tsx",
+            "sha256": "b790d5765374e2408d7f748c206a283a411cd708388e7e11173e4d78912dac0e",
+            "bytes": 188
+          },
+          {
+            "path": "soft-bounce-button/next/components/SoftBounceButton.css",
+            "sha256": "472357202ec76b8b4708ce5891430fb72268ad666165cea6e2ed839214bbaa54",
+            "bytes": 413
+          },
+          {
+            "path": "soft-bounce-button/next/app/soft-bounce-button/page.tsx",
+            "sha256": "49a67675203b87258b2213c6c3353cc4fd8ac26ec3099d38f265abc05726ef40",
+            "bytes": 222
+          },
+          {
+            "path": "soft-bounce-button/systeme/soft-bounce-button.systeme.html",
+            "sha256": "ba3f2e688de062038ef05b41d7d8eb1d0a75fa6b465a4ff01b6b3e21bc2591cc",
+            "bytes": 689
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 7154,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 7154,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 11,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2347630,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.2,
+          16.1,
+          16.7,
+          17.8,
+          15.4,
+          16.8,
+          16.8,
+          16.5,
+          16.8,
+          16.6,
+          16.6,
+          16.8
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "social-share-row",
+      "category": "social",
+      "fingerprint": "1f30b75cf6852c8289adc72856b42a5c54358f9e28f871305d3fe4273893a5a7",
+      "status": "measured",
+      "startup": [
+        107,
+        94,
+        97
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-sharerow",
+              "w": 212,
+              "h": 34
+            },
+            "maxVisibleArea": 7204,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "social-share-row-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-sharerow",
+              "w": 212,
+              "h": 34
+            },
+            "maxVisibleArea": 7204,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "social-share-row-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-sharerow",
+              "w": 212,
+              "h": 34
+            },
+            "maxVisibleArea": 7204,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "social-share-row-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "5cacf063762238991ddb1afcbaf322ff97b4e3c716da3d520ffa44ff7093cbc8",
+        "entries": [
+          {
+            "path": "social-share-row/README.md",
+            "sha256": "71f5677e4d663fc3ccf68444f915d25499d0165462ebeca9c1604b406574d82b",
+            "bytes": 3054
+          },
+          {
+            "path": "social-share-row/html/index.html",
+            "sha256": "e3e006d6a4895c8d58fc739f1f661ab1e3f82dde431fbb370d39522e98dd900e",
+            "bytes": 767
+          },
+          {
+            "path": "social-share-row/html/style.css",
+            "sha256": "670bca784e92b7c2b7d67a1c890149abd79139719a6170a22ff07d576a795943",
+            "bytes": 482
+          },
+          {
+            "path": "social-share-row/react/SocialShareRow.jsx",
+            "sha256": "584c6985490f896f526b0edf4ae69744332b7a559bd966468958bfbbcbe88f7c",
+            "bytes": 687
+          },
+          {
+            "path": "social-share-row/react/SocialShareRow.css",
+            "sha256": "670bca784e92b7c2b7d67a1c890149abd79139719a6170a22ff07d576a795943",
+            "bytes": 482
+          },
+          {
+            "path": "social-share-row/tsx/SocialShareRow.tsx",
+            "sha256": "acd95bbbdb528e720baa952d053ac7befdcb9247a1cf3c000d0f3764ffe2cf29",
+            "bytes": 700
+          },
+          {
+            "path": "social-share-row/tsx/SocialShareRow.css",
+            "sha256": "670bca784e92b7c2b7d67a1c890149abd79139719a6170a22ff07d576a795943",
+            "bytes": 482
+          },
+          {
+            "path": "social-share-row/next/components/SocialShareRow.tsx",
+            "sha256": "acd95bbbdb528e720baa952d053ac7befdcb9247a1cf3c000d0f3764ffe2cf29",
+            "bytes": 700
+          },
+          {
+            "path": "social-share-row/next/components/SocialShareRow.css",
+            "sha256": "670bca784e92b7c2b7d67a1c890149abd79139719a6170a22ff07d576a795943",
+            "bytes": 482
+          },
+          {
+            "path": "social-share-row/next/app/social-share-row/page.tsx",
+            "sha256": "7d5e2cbbcc1d703d4eb88b271b0607dc5ee2d29112fc339b7711c35ab14d58c2",
+            "bytes": 214
+          },
+          {
+            "path": "social-share-row/systeme/social-share-row.systeme.html",
+            "sha256": "df998ce8e0c494e042244314e392a543032a0c3e911235b3d483def7e93a13c9",
+            "bytes": 1224
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 12716,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 48416,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 16,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2350064,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.1,
+          3,
+          16.8,
+          16.7,
+          16.7,
+          16.6,
+          16.6,
+          17.3,
+          16,
+          16.7,
+          16.7,
+          16.8
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "dot-grid-pattern-background",
+      "category": "backgrounds",
+      "fingerprint": "915e423c7009627a7ac8d3920ec0e6ecc8ea92084ff43e362dc01149ca771ed6",
+      "status": "measured",
+      "startup": [
+        85,
+        72,
+        90
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-dotbg",
+              "w": 292,
+              "h": 200
+            },
+            "maxVisibleArea": 58400,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "dot-grid-pattern-background-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-dotbg",
+              "w": 790,
+              "h": 200
+            },
+            "maxVisibleArea": 158000,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "dot-grid-pattern-background-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-dotbg",
+              "w": 292,
+              "h": 200
+            },
+            "maxVisibleArea": 58400,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "dot-grid-pattern-background-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "464a750eed0870fe5d74db5a44b601a5ff185a30a41311f73d2a2f048dedecf8",
+        "entries": [
+          {
+            "path": "dot-grid-pattern-background/README.md",
+            "sha256": "0a26acb3c183993f4776c36e07ae20add869f99c2becc0ebabe6ffe7c529fce3",
+            "bytes": 3269
+          },
+          {
+            "path": "dot-grid-pattern-background/html/index.html",
+            "sha256": "b56046e5a3f5f8aa71e4eb064fd28bce47ce15b90fdd54ac59d7b553e9f4d0ab",
+            "bytes": 326
+          },
+          {
+            "path": "dot-grid-pattern-background/html/style.css",
+            "sha256": "f72af15e8c3c8d9c0ea3ff064903d508ae16c861594de36a2a0b7a760a4f9146",
+            "bytes": 170
+          },
+          {
+            "path": "dot-grid-pattern-background/react/DotGridPatternBackground.jsx",
+            "sha256": "84f63911a9380da0a65a936f4077bae23cf5a41b45ad4fb4191f7bf4e855b4e9",
+            "bytes": 217
+          },
+          {
+            "path": "dot-grid-pattern-background/react/DotGridPatternBackground.css",
+            "sha256": "f72af15e8c3c8d9c0ea3ff064903d508ae16c861594de36a2a0b7a760a4f9146",
+            "bytes": 170
+          },
+          {
+            "path": "dot-grid-pattern-background/tsx/DotGridPatternBackground.tsx",
+            "sha256": "390bbbc88f3ae25c18c80b83029c92355be0197a887da72e5c4e82baf1fd1ac4",
+            "bytes": 230
+          },
+          {
+            "path": "dot-grid-pattern-background/tsx/DotGridPatternBackground.css",
+            "sha256": "f72af15e8c3c8d9c0ea3ff064903d508ae16c861594de36a2a0b7a760a4f9146",
+            "bytes": 170
+          },
+          {
+            "path": "dot-grid-pattern-background/next/components/DotGridPatternBackground.tsx",
+            "sha256": "390bbbc88f3ae25c18c80b83029c92355be0197a887da72e5c4e82baf1fd1ac4",
+            "bytes": 230
+          },
+          {
+            "path": "dot-grid-pattern-background/next/components/DotGridPatternBackground.css",
+            "sha256": "f72af15e8c3c8d9c0ea3ff064903d508ae16c861594de36a2a0b7a760a4f9146",
+            "bytes": 170
+          },
+          {
+            "path": "dot-grid-pattern-background/next/app/dot-grid-pattern-background/page.tsx",
+            "sha256": "144181452dc6e659ffcbab3be471ff18ba77c35882a83e158d9428e666f853af",
+            "bytes": 255
+          },
+          {
+            "path": "dot-grid-pattern-background/systeme/dot-grid-pattern-background.systeme.html",
+            "sha256": "a4ef9005d39f70ecd6de458b741cd61ab00fba3a8c5dcf08e687c24dde868c5d",
+            "bytes": 471
+          }
+        ],
+        "customized": false,
+        "htmlCustomization": null,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 74800,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 284800,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 11,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2339539,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.1,
+          10.4,
+          16.8,
+          16.5,
+          16.9,
+          16.6,
+          16.6,
+          16.8,
+          16.6,
+          17.7,
+          15.6,
+          16.7
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    }
+  ],
+  "creative": [],
+  "investigationThresholds": {
+    "previewStartupMs": 1500,
+    "iframeDecodedResourceBytes": 1000000,
+    "medianAnimationFrameMs": 34
+  },
+  "medianStartupById": {
+    "highlighted-pricing-card": 97,
+    "inline-date-picker": 83,
+    "definition-tooltip": 95,
+    "soft-bounce-button": 92,
+    "social-share-row": 97,
+    "dot-grid-pattern-background": 85
+  }
+}

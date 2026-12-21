@@ -91,3 +91,7 @@ The founder homepage retains its original two-column first fold while removing e
 ## Independent recovery and inventory follow-up
 
 - Recovery, inventory and acceptance evidence is recorded in [the Codex 03 QA handoff](docs/quality/recovery-inventory/README.md). It covers published Claude 01 history, main and provisional inventory, controlled browser performance, and the open workflow and release gates. Controlled beta is NOT READY. Production remains HOLD.
+
+## 2026-12-21 Claude 02 component pilot remediation
+
+- Branch `claude/claude02-component-quality-remediation` on `d9b59e2` fixes the seven URC-01 certification pilot flags at recipe level (Definition Tooltip overflow, Social Share contrast and names, date-picker keyboard focus, Dot Grid empty preview, three 320/360px overflows). IDs and export shapes unchanged. Engine 11/12 pass; the remaining flag is the inactive-date contrast heuristic. Record and Codex 02/03 follow-ups: [component remediation](docs/quality/urc01/component-remediation/README.md). Awaiting Codex 03 independent acceptance.
