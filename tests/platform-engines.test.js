@@ -56,6 +56,7 @@ test('compiler produces preview-consistent standalone HTML, tokens, DESIGN.md, J
   assert.match(file(result, 'DESIGN.md'), /Smart Block gradients/); assert.match(file(result, 'DEPENDENCIES.md'), /never simulate a successful submission/i);
   assert.match(file(result, 'README.md'), /local static server/i);
   assert.equal(JSON.parse(file(result, 'project.json')).schemaVersion, 1); assert.equal(JSON.parse(file(result, 'blueprint.json')).format, 'codely-blueprint');
+  assert.equal(result.manifest.runtime.directFile, false); assert.equal(result.manifest.runtime.http, true); assert.match(result.manifest.runtime.notes.join(' '), /file:\/\//);
   assert.equal(Buffer.from(result.zip).readUInt32LE(0), 0x04034b50); assert.equal(Compiler.verify(result.files).ok, true);
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-export-'));

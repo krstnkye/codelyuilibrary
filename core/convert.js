@@ -143,6 +143,28 @@
 
   function placeholderImg(s) { return String(s || '').replace(/\{\{IMG\}\}/g, 'https://example.com/your-image.jpg'); }
 
+  var RUNTIME = {
+    html: { directFile: true, http: true, environment: 'browser', launch: 'Open index.html directly, or serve the folder with a static HTTP server.', requirements: [], notes: ['External images or fonts still require network access unless they are downloaded into the export.'] },
+    react: { directFile: false, http: true, environment: 'React application', launch: 'Add the files to a React project, install the listed dependencies, then use that project\'s development or production server.', requirements: ['React build toolchain'], notes: ['The exported JSX is source code, not a directly executable HTML document.'] },
+    tsx: { directFile: false, http: true, environment: 'TypeScript React application', launch: 'Add the files to a TypeScript React project, install the listed dependencies, then use that project\'s development or production server.', requirements: ['React build toolchain', 'TypeScript compiler'], notes: ['The exported TSX is source code, not a directly executable HTML document.'] },
+    next: { directFile: false, http: true, environment: 'Next.js App Router application', launch: 'Add the files to a Next.js App Router project and run npm run dev or a production build/server.', requirements: ['Node.js', 'Next.js build and server'], notes: ['Next.js routes and server/client component compilation cannot run from file://.'] },
+    systeme: { directFile: false, http: false, environment: 'Systeme.io Raw HTML element', launch: 'Paste the complete block into a Systeme.io Raw HTML element and inspect its live preview or published page.', requirements: ['Systeme.io page editor'], notes: ['This is an embeddable fragment, not a complete standalone document.'] },
+    tailwind: { directFile: false, http: true, environment: 'Tailwind CSS project', launch: 'Add the markup to a template scanned by a configured Tailwind build, compile the CSS, then use the project\'s normal local server.', requirements: ['Tailwind CSS build toolchain'], notes: ['The export does not include a generated Tailwind stylesheet or CDN runtime.'] }
+  };
+  function runtime(format) {
+    var value = RUNTIME[format];
+    if (!value) throw new Error('Unknown export runtime: ' + format);
+    return { directFile: value.directFile, http: value.http, environment: value.environment, launch: value.launch, requirements: value.requirements.slice(), notes: value.notes.slice() };
+  }
+  function validateRuntime(result) {
+    var findings = [], value = result && result.runtime, files = result && Array.isArray(result.files) ? result.files : [];
+    if (!value || typeof value.directFile !== 'boolean' || typeof value.http !== 'boolean') findings.push('Missing direct-file or HTTP compatibility declaration.');
+    if (!value || !value.environment || !value.launch || !Array.isArray(value.requirements) || !Array.isArray(value.notes)) findings.push('Incomplete runtime requirements.');
+    if (value && value.directFile && !files.some(function (file) { return file.path === 'index.html'; })) findings.push('Direct-file support requires an index.html entry point.');
+    if (value && value.directFile && result.dependencies && result.dependencies.length) findings.push('Direct-file support cannot require package dependencies.');
+    return { ok: findings.length === 0, findings: findings };
+  }
+
   /* code = {name, html, css, js}. Images are replaced with a placeholder URL. */
   function prep(code) {
     return { name: code.name || 'Component', html: placeholderImg(code.html), css: placeholderImg(code.css), js: placeholderImg(code.js), tailwind: code.tailwind || '' };
@@ -163,7 +185,7 @@
     files.push({ path: P + '.jsx', content: src });
     if (c.css.trim()) files.push({ path: P + '.css', content: c.css.trim() + '\n' });
     return {
-      format: 'react', label: 'React', files: files, warnings: conv.warnings,
+      format: 'react', label: 'React', files: files, warnings: conv.warnings, runtime: runtime('react'),
       dependencies: ['react@>=18', 'react-dom@>=18'],
       install: 'npm install react react-dom',
       placement: 'Copy ' + files.map(function (f) { return f.path; }).join(' and ') + ' into src/components/.',
@@ -190,7 +212,7 @@
     }
     if (c.css.trim()) files.push({ path: P + '.css', content: c.css.trim() + '\n' });
     return {
-      format: 'tsx', label: 'TypeScript React', files: files, warnings: conv.warnings,
+      format: 'tsx', label: 'TypeScript React', files: files, warnings: conv.warnings, runtime: runtime('tsx'),
       dependencies: ['react@>=18', 'react-dom@>=18', 'typescript@>=5', '@types/react@>=18'],
       install: 'npm install react react-dom && npm install -D typescript @types/react @types/react-dom',
       placement: 'Copy ' + files.map(function (f) { return f.path; }).join(', ') + ' into src/components/.',
@@ -205,7 +227,7 @@
     var files = t.files.map(function (f) { return { path: 'components/' + f.path, content: f.content }; });
     files.push({ path: 'app/' + slug + '/page.tsx', content: 'import ' + P + ' from "@/components/' + P + '";\n\nexport const metadata = { title: "' + c.name.replace(/"/g, '\\"') + '" };\n\nexport default function Page() {\n  return (\n    <main>\n      <' + P + ' />\n    </main>\n  );\n}\n' });
     return {
-      format: 'next', label: 'Next.js', files: files, warnings: t.warnings,
+      format: 'next', label: 'Next.js', files: files, warnings: t.warnings, runtime: runtime('next'),
       dependencies: ['next@>=14', 'react@>=18', 'react-dom@>=18'],
       install: 'npx create-next-app@latest my-app --ts --app   # skip if you already have a Next.js app',
       placement: 'Put the component files in components/ and the example route in app/' + slug + '/page.tsx (App Router). The "@/" import alias is the create-next-app default.',
@@ -226,7 +248,7 @@
     var c = prep(code);
     var content = '<!-- Codely: ' + c.name + ' (Systeme.io)\n     Paste this whole block into a "Raw HTML" element on your page.\n     Everything (HTML, CSS and JS) is in one block, so nothing goes in the page header. -->\n' + allInOne(c, fmt);
     return {
-      format: 'systeme', label: 'Systeme.io', files: [{ path: kebab(c.name) + '.systeme.html', content: content }], warnings: [],
+      format: 'systeme', label: 'Systeme.io', files: [{ path: kebab(c.name) + '.systeme.html', content: content }], warnings: [], runtime: runtime('systeme'),
       dependencies: [], install: 'No install. Works in any Systeme.io funnel or website page.',
       placement: 'Systeme.io editor > add a "Raw HTML" element > paste the block > Save.',
       usage: 'Preview the page in Systeme.io; the element renders where you placed the Raw HTML block.',
@@ -241,7 +263,7 @@
         { path: 'index.html', content: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>' + c.name + '</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n' + indent(c.html.trim(), 2) + '\n' + (c.js.trim() ? '  <script src="script.js"></script>\n' : '') + '</body>\n</html>\n' },
         { path: 'style.css', content: (fmt && fmt.css ? fmt.css(c.css) : c.css.trim()) + '\n' }
       ].concat(c.js.trim() ? [{ path: 'script.js', content: '(function () {\n' + indent(fmt && fmt.js ? fmt.js(c.js) : c.js.trim(), 2) + '\n})();\n' }] : []),
-      warnings: [], dependencies: [], install: 'No install. Open index.html in a browser.',
+      warnings: [], dependencies: [], runtime: runtime('html'), install: 'No install. Open index.html in a browser.',
       placement: 'Put the HTML where the element should appear, the CSS in your stylesheet (or a <style> tag in <head>) and the JS before </body>.',
       usage: 'Open index.html, or paste the snippet into any page builder that accepts custom HTML.',
       limitations: []
@@ -254,7 +276,7 @@
     var files = [{ path: kebab(c.name) + '.tailwind.html', content: c.tailwind.trim() + '\n' }];
     if (c.js.trim()) files.push({ path: kebab(c.name) + '.js', content: '(function () {\n' + indent(c.js.trim(), 2) + '\n})();\n' });
     return {
-      format: 'tailwind', label: 'Tailwind CSS', files: files, warnings: [],
+      format: 'tailwind', label: 'Tailwind CSS', files: files, warnings: [], runtime: runtime('tailwind'),
       dependencies: ['tailwindcss@>=3.4'], install: 'npm install -D tailwindcss   # then follow tailwindcss.com/docs/installation for your build tool',
       placement: 'Paste the markup into a template that your Tailwind build scans (content paths in tailwind.config).',
       usage: 'Works as plain HTML or inside JSX (rename class to className).',
@@ -284,6 +306,8 @@
       if (!r) return;
       s += '\n## ' + r.label + '\n\n**Files:** ' + r.files.map(function (f) { return '`' + f.path + '`'; }).join(', ') + '\n\n';
       s += '**Dependencies:** ' + (r.dependencies.length ? r.dependencies.join(', ') : 'none') + '\n\n';
+      s += '**Runtime compatibility:** Direct file: ' + (r.runtime && r.runtime.directFile ? 'supported' : 'not supported') + '; HTTP: ' + (r.runtime && r.runtime.http ? 'supported' : 'not applicable') + '; environment: ' + (r.runtime ? r.runtime.environment : 'not declared') + '.\n\n';
+      if (r.runtime) s += '**Launch:** ' + r.runtime.launch + '\n\n' + (r.runtime.requirements.length ? '**Runtime requirements:** ' + r.runtime.requirements.join(', ') + '\n\n' : '') + (r.runtime.notes.length ? '**Runtime notes:**\n' + r.runtime.notes.map(function (l) { return '- ' + l; }).join('\n') + '\n\n' : '');
       s += '**Install:**\n\n```bash\n' + r.install + '\n```\n\n**Where the files go:** ' + r.placement + '\n\n**Usage:**\n\n```\n' + r.usage + '\n```\n';
       if (r.limitations.length) s += '\n**Limitations:**\n' + r.limitations.map(function (l) { return '- ' + l; }).join('\n') + '\n';
       if (r.warnings.length) s += '\n**Conversion notes:**\n' + r.warnings.map(function (l) { return '- ' + l; }).join('\n') + '\n';
@@ -292,6 +316,6 @@
     return s;
   }
 
-  return { htmlToJsx: htmlToJsx, styleToObject: styleToObject, pascal: pascal, kebab: kebab, formats: formats, build: build, allInOne: allInOne, readme: readme,
+  return { htmlToJsx: htmlToJsx, styleToObject: styleToObject, pascal: pascal, kebab: kebab, formats: formats, build: build, allInOne: allInOne, readme: readme, runtime: runtime, validateRuntime: validateRuntime,
     toReact: toReact, toTSX: toTSX, toNext: toNext, toSysteme: toSysteme, toHtml: toHtml, toTailwind: toTailwind };
 });

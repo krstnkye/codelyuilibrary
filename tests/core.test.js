@@ -68,6 +68,19 @@ test('convert: exports avoid unverified licence claims and disclose Tailwind cus
   assert.doesNotMatch(readme, /free to use|commercial projects/i);
   assert.match(readme, /Licence terms are not included/i);
 });
+test('convert: every format declares honest direct-file and HTTP requirements', function () {
+  const code = { name: 'Runtime sample', html: '<button class="runtime-sample">Ready</button>', css: '.runtime-sample{color:#151719}', js: '', tailwind: '<button class="text-zinc-900">Ready</button>' };
+  ['html', 'react', 'tsx', 'next', 'systeme', 'tailwind'].forEach(function (format) {
+    const result = Convert.build(format, code);
+    assert.equal(Convert.validateRuntime(result).ok, true, format + ': ' + Convert.validateRuntime(result).findings.join(', '));
+    assert.equal(typeof result.runtime.directFile, 'boolean'); assert.equal(typeof result.runtime.http, 'boolean');
+    assert.ok(result.runtime.environment); assert.ok(result.runtime.launch);
+  });
+  assert.equal(Convert.build('html', code).runtime.directFile, true);
+  ['react', 'tsx', 'next', 'systeme', 'tailwind'].forEach(function (format) { assert.equal(Convert.build(format, code).runtime.directFile, false, format); });
+  const readme = Convert.readme('Runtime sample', [Convert.build('html', code), Convert.build('next', code)], []);
+  assert.match(readme, /Direct file: supported/); assert.match(readme, /Next\.js[\s\S]*Direct file: not supported/); assert.match(readme, /npm run dev/);
+});
 test('customize: colour substitutions remain consistent in Tailwind source', function () {
   const code = { html: '<button>A</button>', css: '.a{color:#B9F36B}', js: '', tailwind: '<button class="bg-[#B9F36B]">A</button>' };
   const schema = Customize.analyze(code, '.a');

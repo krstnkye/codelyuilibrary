@@ -6,6 +6,7 @@
 let chromium;
 try { chromium = require('playwright').chromium; } catch (e) { console.error('Playwright is not installed. Run: npm install && npx playwright install chromium'); process.exit(1); }
 const path = require('path');
+const { pathToFileURL } = require('url');
 delete process.env.ANTHROPIC_API_KEY;
 /* The app is only served to signed-in members: use a throwaway account store with one member. */
 const fs = require('fs'), os = require('os'), http = require('http');
@@ -17,6 +18,7 @@ const { server } = require(path.join(__dirname, '..', 'serve.js'));
 const { createStore, createAccount } = require(path.join(__dirname, '..', 'server', 'auth.js'));
 const EngineExample = require(path.join(__dirname, '..', 'examples', 'platform-engine-example.js'));
 const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-compiler.js'));
+const Convert = require(path.join(__dirname, '..', 'core', 'convert.js'));
 (async()=>{
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const base='http://127.0.0.1:'+server.address().port+'/';
@@ -418,6 +420,14 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.goto(base+'#cat/buttons');await p.waitForTimeout(900);
   ok(/Content-Security-Policy/.test(await p.evaluate(()=>{var f=document.querySelector('.rprev iframe');return f?f.srcdoc:''})),'legacy previews use the sandbox document (CSP)');
   ok(/Buttons/.test(await p.title()),'legacy page title follows its heading');
+  // A component HTML export supports its declared direct-file workflow.
+  const directExport=Convert.build('html',{name:'Direct file check',html:'<button class="direct-file-check">Ready</button>',css:'.direct-file-check{background:#b9f36b;color:#151719}',js:'document.querySelector(".direct-file-check").setAttribute("data-ready","true");'});
+  const directDir=fs.mkdtempSync(path.join(os.tmpdir(),'codely-direct-file-'));
+  directExport.files.forEach(item=>fs.writeFileSync(path.join(directDir,item.path),item.content));
+  await p.goto(pathToFileURL(path.join(directDir,'index.html')).href);await p.waitForTimeout(200);
+  ok(await p.getAttribute('.direct-file-check','data-ready')==='true','component HTML export runs JavaScript through file://');
+  ok((await p.locator('.direct-file-check').evaluate(el=>getComputedStyle(el).backgroundColor))==='rgb(185, 243, 107)','component HTML export loads CSS through file://');
+  fs.rmSync(directDir,{recursive:true,force:true});
   // Milestone 2: compiled website runs independently from the Codely editor/server.
   const exported=ProjectCompiler.compile(EngineExample.websiteProject(),EngineExample.registry());
   const exportDir=fs.mkdtempSync(path.join(os.tmpdir(),'codely-export-e2e-'));

@@ -66,6 +66,14 @@ Updated: 2026-12-20
 
 ## Current blockers and decisions
 
+## 2026-12-22 standalone export compatibility checkpoint
+
+- `codex/export-compatibility-standard` adds machine-readable direct-file, HTTP, host-platform and framework runtime requirements to component and complete-project exports.
+- Component HTML/CSS/JavaScript is verified through an actual Chromium `file://` launch. Complete multi-page Creator exports remain explicitly HTTP-only because nested pages and root-relative navigation are not reliable through `file://`.
+- React, TypeScript React, Next.js, Tailwind and Systeme.io exports now disclose their required build or host environment in generated README content. Complete-project Blueprint manifests declare the static-server boundary.
+- `npm run export:check` passes all format and compiled-project declarations; focused tests pass 27/27; full `npm run verify` passes 251/251; maintained browser E2E passes with no console errors. Registry remains 2,186 IDs / 57 categories with 0 errors; the existing 937 review warnings remain disclosed.
+- This checkpoint is isolated and requires review/independent acceptance before integration. It does not change founder data, beta activation or deployment status.
+
 - Agent 03's original Git commit `6770902c` is not available from the remote, but its recovered four-file QA suite and eight historical reports are integrated from the founder-supplied archive. The independent contracts/HTTP gate passes 29/29, and Agent 02's compatible adaptation of its browser requirements passes 19/19.
 - Milestone 5 client/agency product UI remains unimplemented, but authorization, persistence and handoff contracts are available in `docs/CLIENT_WORKSPACE_CONTRACTS.md`.
 - Generated runtime data is synchronized at 809 recipe records and 57 chunks, but `index.html` still loads recipes eagerly. Do not claim incremental startup.

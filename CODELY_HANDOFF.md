@@ -173,6 +173,10 @@ Agent 01 review requests:
 
 No integration into `main` has been performed by Agent 01 under this handoff.
 
+## Standalone export compatibility handoff — 2026-12-22
+
+Review `codex/export-compatibility-standard` as an additive export-contract checkpoint. Run `npm run export:check`, `npm run verify` and `npm run e2e`. Independent acceptance should confirm the generated README compatibility text, direct-file component behavior, HTTP-only multi-page boundary and backward compatibility for existing export consumers. No beta, founder-data or deployment change is included.
+
 ## Milestone 3.6A persistence handoff
 
 The read-only audit at source `36eead418027e473573005b5e1c67e7e112e77a8` confirms that Codely is not yet a centralized cross-device application. Accounts, projects and client records use atomic JSON under `CODELY_DATA_DIR`; most creative workspace data is browser-local; sessions and AI allowances are process-memory. One non-test three-account store was located in the original authorized installation, but the founder identity and browser-local records require private confirmation. A two-account `.test` store is synthetic and must never migrate.

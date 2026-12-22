@@ -52,6 +52,9 @@
       '## Package contents\n\n- `index.html` and page folders: generated pages\n- `assets/`: shared styles and browser behavior\n- `project.json`: canonical project configuration\n- `design-tokens.json` and `design-tokens.css`: design tokens\n- `DESIGN.md`: design guidance\n- `DEPENDENCIES.md`: dependencies and hosted-service limitations\n- `blueprint.json`: portable page manifest\n\n' +
       '## Important limitations\n\nReview `DEPENDENCIES.md` before publishing. Display-only forms do not submit data, and no authentication, database, payment or external AI service is included unless an authorized integration is explicitly documented there.\n';
   }
+  function runtimeManifest() {
+    return { directFile: false, http: true, environment: 'static HTTP server', launch: 'Serve the export root with a static server, for example python -m http.server 8080, then open the loopback URL.', requirements: ['A local or hosted static HTTP server', 'A current browser with JavaScript enabled'], notes: ['Nested pages and root-relative navigation are not supported through file://.', 'Hosted forms, authentication, databases, payments and AI require separately authorized services documented in DEPENDENCIES.md.'] };
+  }
   function compilePage(project, page, registry) {
     var rendered = page.blocks.map(function (block) { return registry.render(block, { project: project, page: page }); });
     return { page: page, body: rendered.map(function (part) { return part.html; }).join('\n'), css: rendered.map(function (part) { return part.css; }).filter(Boolean).join('\n'), js: rendered.map(function (part) { return part.js; }).filter(Boolean).join('\n'), rendered: rendered };
@@ -88,7 +91,7 @@
       { path: 'README.md', content: readmeMarkdown(project) }, { path: 'DESIGN.md', content: designMarkdown(project) }, { path: 'DEPENDENCIES.md', content: dependencyMarkdown(project, rendered) }
     ]);
     var hosted = project.forms.filter(function (form) { return form.submit.mode === 'endpoint'; }).map(function (form) { return { formId: form.id, endpointId: form.submit.endpointId }; });
-    var manifest = { format: 'codely-blueprint', version: 1, projectSchemaVersion: project.schemaVersion, projectName: project.name, pages: project.pages.map(function (page) { return { id: page.id, slug: page.slug, file: pagePath(page.slug) }; }), dependencies: project.dependencies, hostedRequirements: hosted };
+    var manifest = { format: 'codely-blueprint', version: 1, projectSchemaVersion: project.schemaVersion, projectName: project.name, runtime: runtimeManifest(), pages: project.pages.map(function (page) { return { id: page.id, slug: page.slug, file: pagePath(page.slug) }; }), dependencies: project.dependencies, hostedRequirements: hosted };
     files.push({ path: 'blueprint.json', content: JSON.stringify(manifest, null, 2) + '\n' });
     var validation = verify(files); if (!validation.ok) throw CompilerError('Compiled files failed export validation.', validation.findings);
     return { project: project, files: files, manifest: manifest, findings: report.findings.concat(validation.findings), zip: Zip.create(files, options.when || new Date(2000, 0, 1)) };
@@ -99,5 +102,5 @@
     var compiled = compilePage(report.project, page, registry);
     return { html: compiled.body, css: (report.project.designSystem.name ? Brand.toCSS(report.project.designSystem) : '') + '\n' + motionCSS() + '\n' + compiled.css, js: runtimeJS(report.project) + compiled.js, page: page };
   }
-  return { compile: compile, preview: preview, verify: verify, pagePath: pagePath };
+  return { compile: compile, preview: preview, verify: verify, pagePath: pagePath, runtime: runtimeManifest };
 });

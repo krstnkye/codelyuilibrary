@@ -1,5 +1,17 @@
 # Codely Agent Synchronization Log
 
+## 2026-12-22 — standalone export compatibility standard
+
+| Field | Value |
+|---|---|
+| Branch/base | `codex/export-compatibility-standard` from integrated URC-01 `d9b59e2195649b9cc027289cb2eb7336ae009466` |
+| Runtime declarations | Component HTML direct-file + HTTP; framework/host requirements for React, TSX, Next.js, Tailwind and Systeme.io; complete Creator projects HTTP-only |
+| Reusable gate | `npm run export:check` validates every current format and complete-project manifest/file integrity |
+| Browser evidence | Real component export CSS and JS pass through `file://`; compiled three-page project passes through loopback HTTP; no console errors |
+| Validation | Export gate pass; focused tests 27/27; `npm run verify` 251/251; maintained browser E2E pass; registry 2,186/57 with 0 errors; Knowledge 0 errors/warnings |
+| Limitations preserved | 937 component review warnings; framework builds not executed by the generic gate; target-platform and project-specific accessibility still require acceptance |
+| Protected state | Founder data unchanged; beta inactive; production HOLD; main unchanged by this isolated checkpoint |
+
 ## 2026-12-19 — next unified rehearsal checkpoint
 
 | Field | Value |

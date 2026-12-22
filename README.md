@@ -80,6 +80,7 @@ The app is members-only. Member requests, password hashes, paid-access end dates
 | `npm test` | Unit and server tests (Node's built-in test runner). No browser needed. |
 | `npm run lint` | Checks that every JS file parses, recipe names are unique, recipe JS runs, and no file contains an API key. |
 | `npm run check` | Factory, runtime, ecosystem and dev-server checks. |
+| `npm run export:check` | Validates honest direct-file, HTTP and framework runtime requirements for current exports. |
 | `npm run e2e:studio` | Browser checks for Codely Studio (same setup as `npm run e2e`). |
 | `npm run e2e` | Browser test of the main flows. First run `npx playwright install chromium`, or set `CHROME_PATH` to your Chrome. |
 | `npm run beta:init -- <private-folder>` | Creates an empty purpose-marked beta data directory outside the repository. |
@@ -202,4 +203,5 @@ See [`factory/README.md`](factory/README.md), [`docs/COMPONENT_AUDIT.md`](docs/C
 - `#playground/<id>` continues the component in the isolated Playground.
 
 Without a configured provider, Codely AI keeps deterministic local registry workflows and labels them honestly. Hosted generation is available only through the authenticated Node server when an owner configures a provider key.
+See [`docs/EXPORT_COMPATIBILITY.md`](docs/EXPORT_COMPATIBILITY.md) for the supported direct-file, static-server and framework export workflows.
 See `AGENTS.md` for working on this code with an AI coding agent such as Codex.
