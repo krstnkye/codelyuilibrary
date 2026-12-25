@@ -428,6 +428,25 @@ test('Store.validateKit preserves valid layers and rejects bad ones', () => {
   assert.throws(() => store.validateKit(Object.assign({}, lime, { motion: { duration: 'nope' } })), /motion/);
 });
 
+test('Creator renders the project hero gradient and respects fluid body type', () => {
+  const project = {
+    name: 'Portable identity', type: 'website',
+    pages: [{ id: 'p1', name: 'Home', slug: '/', blocks: [{ id: 'b1', kind: 'hero', content: { title: 'Hello' } }] }],
+    designSystem: Object.assign({}, lime, {
+      type: { base: 18, ratio: 1.25, lineHeight: 1.6 },
+      surfaces: { hero: { type: 'gradient', from: '#FF0000', to: '#00FF00', angle: 0 } },
+      responsive: { fluidType: true, minViewport: 360, maxViewport: 1440 }
+    })
+  };
+  const fluid = Creator.render(project).css;
+  assert.match(fluid, /--hero-bg:linear-gradient\(0deg,#FF0000,#00FF00\)/);
+  assert.match(fluid, /font:clamp\(/);
+  project.designSystem.responsive.fluidType = false;
+  assert.match(Creator.render(project).css, /font:18px\/1\.6/);
+  project.pages[0].blocks[0].customization = { background: { type: 'gradient', from: '#123456', to: '#ABCDEF', angle: 90 } };
+  assert.match(Creator.render(project).css, /--hero-bg:linear-gradient\(90deg,#123456,#ABCDEF\)/);
+});
+
 test('Creator.render uses motion/type from designSystem in the exported CSS', () => {
   const withMotion = {
     name: 'Motion project', type: 'website',

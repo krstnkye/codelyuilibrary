@@ -1,5 +1,23 @@
 # Codely shared progress
 
+## Creative repairs on codex/track-b-creative-repairs
+
+Base `383b102` with URC-01 `d9b59e2` as release ancestor. The shared
+Studio handoff fix from `9cde614` is included. The single Studio entry
+now stays active on creative routes. Creator uses the project hero gradient
+unless the block overrides it. Fluid body type scales from 90% of the base
+size to the full size over the configured viewport range. The 2050 kit
+applies the saved name when the DOM is ready. Playground closes the export
+dialog on transfer and ignores a late result after dismissal.
+
+Local Windows checks passed `npm run verify -- --browser` with 289 units,
+`npm run e2e:studio` and `node tests/e2e-c2050.js`. The latter renders
+the downloaded Echo HTML over intercepted loopback HTTP. Codex 03 should
+repeat the three standalone downloads, inspect the actual rendered names,
+test keyboard navigation, and verify the project overrides and export CSS.
+The [independent rehearsal findings](https://github.com/krstnkye/codelyuilibrary/blob/d398155a837b07712f23459102a9b05a9aa62f2a/docs/quality/urc02/ACCEPTANCE.md)
+remain the reference. This branch needs independent acceptance.
+
 This is the live multi-agent checkpoint. Historical expansion results remain in `docs/SESSION_PROGRESS.md`; AI detail remains in `docs/AI_AGENT_PLAN.md`; platform-core detail remains in `docs/PLATFORM_CORE_CHECKPOINT.md`.
 
 Updated: 2026-12-20

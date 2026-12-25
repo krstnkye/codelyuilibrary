@@ -292,10 +292,17 @@
       if (hasDemo(e)) {
         extra.unshift(
           { label: 'Download live demo (HTML)', hint: 'One self-contained file with your colours and name', fn: function () { demoSource(e).then(function (src) { CX.download(e.id + '.html', standaloneDemo(e, cfg, src), 'text/html'); }, function () { CX.notify('The live demo could not be loaded.', 'error'); }); } },
-          { label: 'Open in Playground', hint: 'Edit the demo source live', icon: 'code', fn: function () { demoSource(e).then(function (src) { var parts = C.splitDemo(standaloneDemo(e, cfg, src), ''); CX.openInPlayground({ name: C.titleCase(e.name) + ' (Codely 2050)', code: parts, layout: 'full' }); }, function () { CX.notify('The live demo could not be loaded.', 'error'); }); } }
+          { label: 'Open in Playground', hint: 'Edit the demo source live', icon: 'code', fn: function () {
+            demoSource(e).then(function (src) {
+              if (dialog.closed) return;
+              var parts = C.splitDemo(standaloneDemo(e, c, src), '');
+              dialog.close();
+              CX.openInPlayground({ name: C.titleCase(e.name) + ' (Codely 2050)', code: parts, layout: 'full' });
+            }, function () { CX.notify('The live demo could not be loaded.', 'error'); });
+          } }
         );
       }
-      ST.exportDialog({ title: 'Export ' + C.titleCase(e.name), name: e.id, files: files, extra: extra, note: hasDemo(e) ? 'The live demo export is a working page. The prompt and blueprint describe the full experience for your own build.' : 'This experience is a prompt-only blueprint: Codely has no working demo of it yet.' });
+      var dialog = ST.exportDialog({ title: 'Export ' + C.titleCase(e.name), name: e.id, files: files, extra: extra, note: hasDemo(e) ? 'The live demo export is a working page. The prompt and blueprint describe the full experience for your own build.' : 'This experience is a prompt-only blueprint: Codely has no working demo of it yet.' });
     }
     function showSimilar() {
       var e = curExp, pool = exps.filter(function (x) { return x.id !== e.id; }).map(C.summary);

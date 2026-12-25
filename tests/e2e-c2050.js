@@ -64,6 +64,11 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   ok(d && d.suggestedFilename() === 'echo.html', 'live demo downloads as echo.html');
   ok(/window\.C2050/.test(html) && /#22AA88/i.test(html) && /Pulse Lab/.test(html), 'downloaded demo inlines the kit and the customisation');
   ok(!/__codelySend=send/.test(html), 'downloaded demo has no sandbox bridge');
+  const exported = await ctx.newPage();
+  await exported.route('http://127.0.0.1:*/standalone-demo.html', route => route.fulfill({ contentType: 'text/html', body: html }));
+  await exported.goto(base + 'standalone-demo.html');
+  ok(await exported.locator('[data-c2050-name]').first().textContent({ timeout: 5000 }) === 'Pulse Lab', 'downloaded HTML renders the selected site name');
+  await exported.close();
   await p.keyboard.press('Escape'); await p.waitForTimeout(200);
 
   await p.click('.cx-st-2050-actions button:has-text("Similar experiences")'); await p.waitForTimeout(250);
@@ -95,6 +100,12 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   await p.goto(base + '#create/gradient'); await p.waitForTimeout(500);
   ok(await p.locator('.cx-st-2050-iframe').count() === 0, 'leaving the view removes the demo iframe');
 
+  await p.goto(base + '#create/2050?x=echo');
+  await p.click('.cx-st-2050-actions button:has-text("Export")');
+  await p.click('.cx-dialog [data-x="more"]');
+  await p.click('.cx-dialog .cx-st-act:has-text("Open in Playground")');
+  await p.waitForURL(/#playground/, { timeout: 5000 });
+  ok(await p.locator('.cx-dialog').count() === 0, 'Playground opens without the export dialog');
   ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   await b.close(); server.close();
   console.log(failed ? failed + ' check(s) failed' : 'All Codely 2050 checks passed');

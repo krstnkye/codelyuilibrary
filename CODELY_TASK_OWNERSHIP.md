@@ -1,5 +1,9 @@
 # Codely task ownership
 
+Codex 02 owns the 2050 export and Playground transfer repair on
+`codex/track-b-creative-repairs` from `383b102`. Claude 02 owns demo visuals.
+Codex 03 verifies rendered downloads and navigation before promotion.
+
 This registry prevents simultaneous incompatible work. Claim a batch before editing; completed batches move to `CODELY_PROGRESS.md`.
 
 Updated: 2026-12-20
