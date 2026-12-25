@@ -30,7 +30,7 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
 
   for (const r of ['#create/studio', '#create/gradient', '#create/background', '#create/saved']) { await p.goto(base + r); await p.waitForTimeout(900); ok(await p.locator('h1').count() > 0, 'renders ' + r); }
   await p.goto(base + '#create/background'); await p.waitForTimeout(600);
-  ok(await p.locator('.sb a.nl.on').count() === 1 && await p.locator('.sb a[data-v="create/background"].on').count() === 1, 'sidebar highlights only the current Studio tool');
+  ok(await p.locator('.sb a.nl.on').count() === 1 && await p.locator('.sb a[data-v="create/studio"].on[aria-current="page"]').count() === 1, 'sidebar highlights the single Studio entry on child routes');
 
   /* Gradient Maker */
   await p.goto(base + '#create/gradient'); await p.waitForTimeout(900);
@@ -164,6 +164,16 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   await p.keyboard.press('Escape'); await p.waitForTimeout(300);
   ok(await p.evaluate(() => { var l = document.querySelector('.cx-st-left'); return !l || window.getComputedStyle(l).visibility !== 'visible'; }), 'Motion Director Escape closes at 320px');
 
+  for (const [from, to] of [['director', 'gradient'], ['motion', 'background']]) {
+    await p.goto(base + '#create/' + from);
+    await p.waitForSelector('[data-left]');
+    await p.goto(base + '#home');
+    await p.waitForSelector('#cx-acct');
+    await p.goto(base + '#create/' + to);
+    const selector = to === 'gradient' ? '.cx-st-preb' : '[data-lt="add"]';
+    const ready = await p.waitForSelector(selector, { state: 'attached', timeout: 3000 }).then(() => true, () => false);
+    ok(ready && await p.evaluate(() => typeof CX.studio.takeHandoff === 'function'), from + ' → Home → ' + to + ' preserves handoff');
+  }
   ok(errs.length === 0, 'no console errors' + (errs.length ? ':\n  ' + errs.join('\n  ') : ''));
   await b.close(); server.close();
   console.log(failed ? failed + ' failed' : 'All Studio browser checks passed');

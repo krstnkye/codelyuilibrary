@@ -1,13 +1,13 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-21T06:08:21.948Z",
+ "syncedAt": "2026-12-25T07:36:54.090Z",
  "stats": {
   "components": 2186,
   "categories": 57,
   "animated": 542,
   "sections": 730,
   "withTailwind": 26,
-  "withJavaScript": 606,
+  "withJavaScript": 607,
   "lessons": 11,
   "prompts": 49,
   "studioDocs": 70,
@@ -2559,7 +2559,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "d2db134ffd4c0dd8",
+   "hash": "b62e774049dcb271",
    "status": "published"
   },
   {
@@ -2722,7 +2722,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "5b3ef1bcef75af19",
+   "hash": "7d9c76a1f15c5db4",
    "status": "published"
   },
   {
@@ -3371,7 +3371,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "05315b2e88e80902",
+   "hash": "3fd21e1da68b422a",
    "status": "published"
   },
   {
@@ -4261,7 +4261,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-5.js",
-   "hash": "9bece761f97923be",
+   "hash": "5661b79ab0830642",
    "status": "published"
   },
   {
@@ -6382,7 +6382,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "1499310a5cd63402",
+   "hash": "3963cccc35c98b69",
    "status": "published"
   },
   {
@@ -11064,7 +11064,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "a03f1e96692d75bc",
+   "hash": "2738352724c9f023",
    "status": "published"
   },
   {
@@ -13060,7 +13060,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-16.js",
-   "hash": "5a123f303d11d7e8",
+   "hash": "f887ac9a08478e2a",
    "status": "published"
   },
   {
@@ -22130,7 +22130,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-32.js",
-   "hash": "1268428d6f04675e",
+   "hash": "2e8ec4aafa1f2edc",
    "status": "published"
   },
   {
@@ -23773,7 +23773,7 @@
     "transition",
     "hover",
     "responsive-tuned",
-    "css-only"
+    "interactive"
    ],
    "frameworks": [
     "html",
@@ -23783,7 +23783,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-36.js",
-   "hash": "a33e462637d0c14f",
+   "hash": "2f0eb39c1a4b19c9",
    "status": "published"
   },
   {
@@ -26095,7 +26095,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-39.js",
-   "hash": "c037a0e1efbed75b",
+   "hash": "c314d7cc5cedc6bf",
    "status": "published"
   },
   {
@@ -28473,6 +28473,7 @@
    "name": "Six-Digit Verification Entry",
    "category": "auth",
    "tags": [
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -28484,7 +28485,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-41.js",
-   "hash": "7ad3e0ecd83e5059",
+   "hash": "798a425901f99771",
    "status": "published"
   },
   {
@@ -38083,7 +38084,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-48.js",
-   "hash": "4f86ae4e1b20967f",
+   "hash": "507ebbc8f9ce4c9e",
    "status": "published"
   },
   {
@@ -82574,7 +82575,7 @@
     "transition",
     "hover",
     "responsive-tuned",
-    "css-only"
+    "interactive"
    ],
    "platforms": [
     "html",
@@ -82591,7 +82592,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "0772d013ca740a23"
+   "hash": "1ef089c3b5b5a99f"
   },
   {
    "key": "component:keyboard-hint-tooltip",
@@ -90005,6 +90006,7 @@
    "source": "recipes-41.js",
    "href": "#component/six-digit-verification-entry",
    "tags": [
+    "responsive-tuned",
     "interactive",
     "form"
    ],
@@ -90024,7 +90026,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "8eb0473e382cca24"
+   "hash": "705d8dc872484319"
   },
   {
    "key": "component:live-password-strength-gauge",

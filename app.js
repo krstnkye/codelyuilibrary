@@ -313,16 +313,7 @@ function buildSidebar(){
   h+='<a href="#templates" class="nl" data-v="templates">'+navIcon('col','v')+'Templates</a>';
   h+='<a href="#animations" class="nl" data-v="animations">'+navIcon('studio')+'Animations</a>';
   h+='<h6>CREATE</h6>';
-  h+='<a href="#create/studio" class="nl" data-v="create/studio">'+navIcon('create')+'Codely Studio</a>';
-  h+='<a href="#create/gradient" class="nl" data-v="create/gradient">'+navIcon('grad','v')+'Gradient Maker</a>';
-  h+='<a href="#create/background" class="nl" data-v="create/background">'+navIcon('bgl')+'Background Maker</a>';
-  h+='<a href="#create/motion" class="nl" data-v="create/motion">'+navIcon('mot')+'Motion Studio</a>';
-  h+='<a href="#create/director" class="nl" data-v="create/director">'+navIcon('dir')+'Motion Director</a>';
-h+='<a href="#create/2050" class="nl" data-v="create/2050">'+navIcon('c2050')+'Codely 2050</a>';
-  h+='<a href="#create/atlas" class="nl" data-v="create/atlas">'+navIcon('atlas')+'Design Atlas</a>';
-  h+='<a href="#create/reference" class="nl" data-v="create/reference">'+navIcon('lib')+'Reference Studio</a>';
-  h+='<a href="#create/unified" class="nl" data-v="create/unified">'+navIcon('create')+'Unified Studio</a>';
-  h+='<a href="#create/packs" class="nl" data-v="create/packs">'+navIcon('col','v')+'Workflow Packs</a>';
+  h+='<a href="#create/studio" class="nl" data-v="create/studio">'+navIcon('create')+'Studio</a>';
   h+='<h6>BUILD</h6>';
   h+='<a href="#playground" class="nl" data-v="playground">'+navIcon('play','v')+'Playground</a>';
   h+='<a href="#ai" class="nl" data-v="ai">'+navIcon('finder')+'AI Studio</a>';
@@ -383,7 +374,7 @@ function route(){
   var app=$('#app');
   app.innerHTML='';
   /* highlight sidebar */
-  $$('.sb a.nl').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-v')===h||a.getAttribute('data-v')===view)});
+  $$('.sb a.nl').forEach(function(a){var dv=a.getAttribute('data-v');var on=dv===h||dv===view;if(dv==='create/studio'&&!on&&h.indexOf('create/')===0&&h!=='create'&&h!=='create/saved')on=true;a.classList.toggle('on',on)});
   /* close mobile sidebar */
   $('#sb').classList.remove('on');
 

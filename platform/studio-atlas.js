@@ -7,6 +7,8 @@
   var BR = typeof CodelyBrand !== 'undefined' ? CodelyBrand : null;
   var FN = typeof CodelyFonts !== 'undefined' ? CodelyFonts : null;
   var CL = typeof CodelyColor !== 'undefined' ? CodelyColor : null;
+  var GN = typeof CodelyGenome !== 'undefined' ? CodelyGenome : null;
+  var MO = typeof CodelyMotion !== 'undefined' ? CodelyMotion : null;
   if (!BR) return;
 
   var $ = U.$, $$ = U.$$, el = U.el, esc = U.esc;
@@ -48,6 +50,9 @@
       fontHeading: 'Space Grotesk', fontBody: 'Inter', fontMono: 'JetBrains Mono',
       radius: 8, spacingUnit: 4
     };
+    var motionState = { duration: 240, easing: 'standard', distance: 16, stagger: 60, reduced: 'none' };
+    var typeState = { base: 16, ratio: 1.25, lineHeight: 1.5 };
+    var loadedKitId = null;
 
     var left = el('div', 'cx-st-left cx-st-presets');
     var stage = el('div', 'cx-st-stage');
@@ -66,8 +71,10 @@
       left.appendChild(hd);
 
       var sections = [
+        { id: 'brandkits', label: 'Brand Kits' },
         { id: 'colors', label: 'Colour palette' },
         { id: 'type', label: 'Typography' },
+        { id: 'motion', label: 'Motion' },
         { id: 'spacing', label: 'Spacing scale' },
         { id: 'radius', label: 'Border radius' },
         { id: 'shadows', label: 'Shadows' },
@@ -95,6 +102,13 @@
       expBtn.onclick = function () { showExportDialog(); };
       actions.appendChild(expBtn);
 
+      if (CX.store) {
+        var kitBtn = el('button', 'cx-btn cx-btn-sec');
+        kitBtn.textContent = loadedKitId ? 'Update Brand Kit' : 'Save as Brand Kit';
+        kitBtn.onclick = function () { saveAsBrandKit(); };
+        actions.appendChild(kitBtn);
+      }
+
       var saveBtn = el('button', 'cx-btn cx-btn-sec');
       saveBtn.textContent = 'Save to vault';
       saveBtn.onclick = function () { saveToVault(); };
@@ -117,8 +131,10 @@
     function renderStage() {
       stage.innerHTML = '';
       var handlers = {
+        brandkits: renderBrandKits,
         colors: renderColors,
         type: renderType,
+        motion: renderMotion,
         spacing: renderSpacing,
         radius: renderRadius,
         shadows: renderShadows,
@@ -127,6 +143,223 @@
       };
       (handlers[section] || renderColors)();
       renderInspector();
+    }
+
+    /* ── brand kits section ── */
+    function renderBrandKits() {
+      var wrap = el('div', 'cx-st-atlas-sec');
+      wrap.innerHTML = '<h3>Brand Kits</h3><p class="cx-mute">Load a Brand Kit to edit its design identity, or save your current tokens as a new kit.</p>';
+      var kits = CX.store ? CX.store.brandKits() : [];
+      if (kits.length) {
+        var grid = el('div', 'cx-st-atlas-colors');
+        kits.forEach(function (kit) {
+          var card = el('div', 'cx-st-atlas-color-card' + (loadedKitId === kit.id ? ' active' : ''));
+          card.style.cursor = 'pointer';
+          var swatch = el('div', 'cx-st-atlas-swatch');
+          swatch.style.background = kit.colors && kit.colors.primary || '#888';
+          card.appendChild(swatch);
+          var label = el('div', 'cx-st-atlas-color-label');
+          label.innerHTML = '<b>' + esc(kit.name || 'Untitled') + '</b><br><code>' + esc(kit.colors && kit.colors.primary || '') + '</code>';
+          card.appendChild(label);
+          card.onclick = function () { loadKit(kit); };
+          grid.appendChild(card);
+        });
+        wrap.appendChild(grid);
+      } else {
+        var empty = el('p', 'cx-mute');
+        empty.textContent = 'No Brand Kits yet. Edit the tokens and save as a Brand Kit.';
+        wrap.appendChild(empty);
+      }
+      var saveRow = el('div', 'cx-st-atlas-sec');
+      saveRow.style.marginTop = '16px';
+      var saveBtn = el('button', 'cx-btn');
+      saveBtn.textContent = loadedKitId ? 'Update Brand Kit' : 'Save as Brand Kit';
+      saveBtn.onclick = function () { saveAsBrandKit(); };
+      saveRow.appendChild(saveBtn);
+      if (loadedKitId) {
+        var newBtn = el('button', 'cx-btn cx-btn-sec');
+        newBtn.textContent = 'Save as new kit';
+        newBtn.style.marginLeft = '8px';
+        newBtn.onclick = function () { loadedKitId = null; saveAsBrandKit(); };
+        saveRow.appendChild(newBtn);
+      }
+      wrap.appendChild(saveRow);
+      if (GN) {
+        var genomeRow = el('div', 'cx-st-atlas-sec');
+        genomeRow.style.marginTop = '12px';
+        var lossInfo = genomeLossInfo();
+        if (lossInfo.length) {
+          var lossHd = el('p');
+          lossHd.innerHTML = '<b>Unsupported properties</b>';
+          genomeRow.appendChild(lossHd);
+          lossInfo.forEach(function (msg) {
+            var li = el('p', 'cx-mute');
+            li.textContent = msg;
+            genomeRow.appendChild(li);
+          });
+        }
+        var expGenBtn = el('button', 'cx-btn cx-btn-sec');
+        expGenBtn.textContent = 'Export Genome JSON';
+        expGenBtn.onclick = function () { exportGenome(); };
+        genomeRow.appendChild(expGenBtn);
+        wrap.appendChild(genomeRow);
+      }
+      stage.appendChild(wrap);
+    }
+
+    function loadKit(kit) {
+      loadedKitId = kit.id;
+      tokens.primary = kit.colors && kit.colors.primary || tokens.primary;
+      tokens.secondary = kit.colors && kit.colors.secondary || tokens.secondary;
+      tokens.accent = kit.colors && kit.colors.accent || tokens.accent;
+      tokens.background = kit.colors && kit.colors.background || tokens.background;
+      tokens.surface = kit.colors && kit.colors.surface || tokens.surface;
+      tokens.text = kit.colors && kit.colors.text || tokens.text;
+      tokens.muted = kit.colors && kit.colors.muted || tokens.muted;
+      tokens.fontHeading = kit.fonts && kit.fonts.heading || tokens.fontHeading;
+      tokens.fontBody = kit.fonts && kit.fonts.body || tokens.fontBody;
+      tokens.fontMono = kit.fonts && kit.fonts.code || tokens.fontMono;
+      tokens.radius = kit.radius != null ? kit.radius : tokens.radius;
+      if (kit.spacing) tokens.spacingUnit = kit.spacing === 'compact' ? 2 : kit.spacing === 'spacious' ? 6 : 4;
+      if (kit.motion) {
+        motionState.duration = kit.motion.duration || motionState.duration;
+        motionState.easing = kit.motion.easing || motionState.easing;
+        motionState.distance = kit.motion.distance != null ? kit.motion.distance : motionState.distance;
+        motionState.stagger = kit.motion.stagger != null ? kit.motion.stagger : motionState.stagger;
+        motionState.reduced = kit.motion.reduced || motionState.reduced;
+      }
+      if (kit.type) {
+        typeState.base = kit.type.base || typeState.base;
+        typeState.ratio = kit.type.ratio || typeState.ratio;
+        typeState.lineHeight = kit.type.lineHeight || typeState.lineHeight;
+      }
+      renderLeft(); renderStage();
+      CX.notify('Loaded Brand Kit: ' + (kit.name || 'Untitled'));
+    }
+
+    function saveAsBrandKit() {
+      if (!CX.store) { CX.notify('Store not available.'); return; }
+      var kit = {
+        name: 'Atlas design',
+        colors: { primary: tokens.primary, secondary: tokens.secondary, accent: tokens.accent, background: tokens.background, surface: tokens.surface, text: tokens.text, muted: tokens.muted },
+        fonts: { heading: tokens.fontHeading, body: tokens.fontBody, code: tokens.fontMono },
+        radius: tokens.radius,
+        spacing: tokens.spacingUnit <= 2 ? 'compact' : tokens.spacingUnit >= 6 ? 'spacious' : 'comfortable',
+        shadow: 'soft', mode: 'dark'
+      };
+      if (GN) {
+        kit.motion = JSON.parse(JSON.stringify(motionState));
+        kit.type = JSON.parse(JSON.stringify(typeState));
+      }
+      if (loadedKitId) kit.id = loadedKitId;
+      try {
+        var saved = CX.store.saveBrandKit(kit);
+        loadedKitId = saved.id;
+        CX.notify(loadedKitId ? 'Brand Kit updated.' : 'Brand Kit saved.');
+        renderLeft(); renderStage();
+      } catch (e) { CX.notify('Error: ' + e.message); }
+    }
+
+    function genomeLossInfo() {
+      var info = [];
+      if (!GN) return info;
+      info.push('Gradients and backgrounds are saved as Studio designs (not in genome).');
+      info.push('Component-level styling is applied per component, not in the genome.');
+      info.push('Design tokens beyond the genome schema are preserved in the original format.');
+      return info;
+    }
+
+    function exportGenome() {
+      if (!GN) return;
+      var kit = {
+        name: 'Atlas export', colors: { primary: tokens.primary, secondary: tokens.secondary, accent: tokens.accent, background: tokens.background, surface: tokens.surface, text: tokens.text, muted: tokens.muted },
+        fonts: { heading: tokens.fontHeading, body: tokens.fontBody, code: tokens.fontMono },
+        radius: tokens.radius, spacing: tokens.spacingUnit <= 2 ? 'compact' : tokens.spacingUnit >= 6 ? 'spacious' : 'comfortable',
+        shadow: 'soft', mode: 'dark', motion: JSON.parse(JSON.stringify(motionState)), type: JSON.parse(JSON.stringify(typeState))
+      };
+      var g = GN.create(kit);
+      CX.download('design-genome.json', GN.serialize(g), 'application/json');
+    }
+
+    /* ── motion section ── */
+    function renderMotion() {
+      var wrap = el('div', 'cx-st-atlas-sec');
+      wrap.innerHTML = '<h3>Motion</h3>';
+      if (!GN) { wrap.innerHTML += '<p class="cx-mute">Design Genome not loaded.</p>'; stage.appendChild(wrap); return; }
+      var easings = Object.keys(GN.EASINGS);
+      var profiles = GN.PROFILES || [];
+
+      if (profiles.length) {
+        var profHd = el('h4'); profHd.textContent = 'Director profiles'; wrap.appendChild(profHd);
+        var profGrid = el('div', 'cx-st-pgrid');
+        profiles.forEach(function (pid) {
+          var btn = el('button', 'cx-st-preset');
+          btn.textContent = pid;
+          btn.onclick = function () {
+            if (MO) {
+              var cfg = MO.profileConfig(pid);
+              motionState.duration = cfg.dur; motionState.easing = cfg.ease;
+              motionState.distance = cfg.dist; motionState.stagger = cfg.stagger;
+              motionState.reduced = cfg.reduced || 'none';
+            }
+            renderStage();
+          };
+          profGrid.appendChild(btn);
+        });
+        wrap.appendChild(profGrid);
+      }
+
+      addSlider(wrap, 'Duration (ms)', motionState.duration, 100, 1600, function (v) { motionState.duration = v; });
+      addSelect(wrap, 'Easing', easings, motionState.easing, function (v) { motionState.easing = v; });
+      addSlider(wrap, 'Distance (px)', motionState.distance, 0, 80, function (v) { motionState.distance = v; });
+      addSlider(wrap, 'Stagger (ms)', motionState.stagger, 0, 300, function (v) { motionState.stagger = v; });
+      addSelect(wrap, 'Reduced motion', ['none', 'fade', 'static'], motionState.reduced, function (v) { motionState.reduced = v; });
+
+      var previewBox = el('div', 'cx-st-atlas-preview');
+      previewBox.style.background = tokens.background;
+      previewBox.style.padding = '24px';
+      previewBox.style.borderRadius = tokens.radius + 'px';
+      var demo = el('div');
+      demo.style.background = tokens.primary;
+      demo.style.width = '120px'; demo.style.height = '40px';
+      demo.style.borderRadius = tokens.radius + 'px';
+      demo.style.transition = 'transform ' + motionState.duration + 'ms ' + (GN.EASINGS[motionState.easing] || 'ease');
+      demo.style.cursor = 'pointer';
+      demo.onclick = function () {
+        demo.style.transform = demo.style.transform ? '' : 'translateX(' + motionState.distance + 'px)';
+      };
+      var hint = el('p', 'cx-mute');
+      hint.textContent = 'Click to preview motion';
+      hint.style.fontSize = '12px';
+      previewBox.appendChild(demo);
+      previewBox.appendChild(hint);
+      wrap.appendChild(previewBox);
+      stage.appendChild(wrap);
+    }
+
+    function addSlider(parent, label, value, min, max, onChange) {
+      var row = el('div', 'cx-st-insp-sec');
+      row.innerHTML = '<label>' + esc(label) + '</label>';
+      var inp = el('input'); inp.type = 'range';
+      inp.min = String(min); inp.max = String(max); inp.value = String(value);
+      var out = el('output'); out.textContent = String(value);
+      inp.oninput = function () { var v = Number(inp.value); out.textContent = String(v); onChange(v); };
+      row.appendChild(inp); row.appendChild(out);
+      parent.appendChild(row);
+    }
+
+    function addSelect(parent, label, options, current, onChange) {
+      var row = el('div', 'cx-st-insp-sec');
+      row.innerHTML = '<label>' + esc(label) + '</label>';
+      var sel = el('select');
+      options.forEach(function (o) {
+        var opt = el('option'); opt.value = o; opt.textContent = o;
+        if (o === current) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.onchange = function () { onChange(sel.value); };
+      row.appendChild(sel);
+      parent.appendChild(row);
     }
 
     /* ── colors section ── */
@@ -189,18 +422,39 @@
       var wrap = el('div', 'cx-st-atlas-sec');
       wrap.innerHTML = '<h3>Typography Scale</h3>';
 
-      TYPE_SCALE.forEach(function (t) {
-        var row = el('div', 'cx-st-atlas-type-row');
-        row.innerHTML = '<span class="cx-st-atlas-type-label">' + esc(t.name) + ' <span class="cx-mute">' + t.size + '/' + t.line + '</span></span>';
-        var sample = el('span', 'cx-st-atlas-type-sample');
-        sample.style.fontSize = t.size + 'px';
-        sample.style.lineHeight = t.line + 'px';
-        sample.style.fontFamily = tokens.fontHeading;
-        sample.style.color = tokens.text;
-        sample.textContent = 'The quick brown fox jumps over the lazy dog';
-        row.appendChild(sample);
-        wrap.appendChild(row);
-      });
+      if (GN) {
+        addSlider(wrap, 'Base size (px)', typeState.base, 12, 24, function (v) { typeState.base = v; renderStage(); });
+        addSlider(wrap, 'Line height', Math.round(typeState.lineHeight * 10), 12, 20, function (v) { typeState.lineHeight = v / 10; renderStage(); });
+        addSelect(wrap, 'Scale ratio', Object.keys(GN.RATIOS), Object.keys(GN.RATIOS).reduce(function (best, k) {
+          return Math.abs(GN.RATIOS[k] - typeState.ratio) < Math.abs(GN.RATIOS[best] - typeState.ratio) ? k : best;
+        }, Object.keys(GN.RATIOS)[0]), function (v) { typeState.ratio = GN.RATIOS[v]; renderStage(); });
+        var scale = GN.typeScale(typeState);
+        scale.forEach(function (t) {
+          var row = el('div', 'cx-st-atlas-type-row');
+          row.innerHTML = '<span class="cx-st-atlas-type-label">' + esc(t.name) + ' <span class="cx-mute">' + t.px + 'px</span></span>';
+          var sample = el('span', 'cx-st-atlas-type-sample');
+          sample.style.fontSize = t.px + 'px';
+          sample.style.lineHeight = String(typeState.lineHeight);
+          sample.style.fontFamily = tokens.fontHeading;
+          sample.style.color = tokens.text;
+          sample.textContent = 'The quick brown fox jumps over the lazy dog';
+          row.appendChild(sample);
+          wrap.appendChild(row);
+        });
+      } else {
+        TYPE_SCALE.forEach(function (t) {
+          var row = el('div', 'cx-st-atlas-type-row');
+          row.innerHTML = '<span class="cx-st-atlas-type-label">' + esc(t.name) + ' <span class="cx-mute">' + t.size + '/' + t.line + '</span></span>';
+          var sample = el('span', 'cx-st-atlas-type-sample');
+          sample.style.fontSize = t.size + 'px';
+          sample.style.lineHeight = t.line + 'px';
+          sample.style.fontFamily = tokens.fontHeading;
+          sample.style.color = tokens.text;
+          sample.textContent = 'The quick brown fox jumps over the lazy dog';
+          row.appendChild(sample);
+          wrap.appendChild(row);
+        });
+      }
 
       /* font families */
       var famHd = el('h4');
@@ -366,6 +620,7 @@
         { label: 'JSON tokens', fn: function () { CX.download('design-tokens.json', JSON.stringify(buildJSON(), null, 2), 'application/json'); } },
         { label: 'Tailwind config', fn: function () { CX.download('tailwind-tokens.js', buildTailwind(), 'text/javascript'); } }
       ];
+      if (GN) items.push({ label: 'Genome JSON', fn: function () { exportGenome(); } });
       ST.exportDialog('Design Atlas', items);
     }
 

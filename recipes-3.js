@@ -211,7 +211,7 @@ h:`<footer class="cl-foot1"><b>YourBrand</b><nav><a href="#">Privacy</a><a href=
 css:`.cl-foot1{padding:40px 20px;text-align:center;background:#151719;border-top:1px solid #1e293b;font-family:system-ui}
 .cl-foot1 b{color:#B9F36B;font-size:20px}
 .cl-foot1 nav{margin:14px 0}.cl-foot1 a{color:#94a3b8;margin:0 12px;text-decoration:none;font-size:14px}.cl-foot1 a:hover{color:#fff}
-.cl-foot1 small{color:#475569}`});
+.cl-foot1 small{color:#94a3b8}`});
 
 R({c:'footers',n:'Four-Column Footer',d:'Brand blurb plus three link columns, responsive.',l:'Medium',s:'.cl-foot4',p:'full',
 h:`<footer class="cl-foot4"><div><b>YourBrand</b><p>Helping creators launch faster since 2020.</p></div><div><h4>Product</h4><a href="#">Features</a><a href="#">Pricing</a><a href="#">Templates</a></div><div><h4>Company</h4><a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a></div><div><h4>Support</h4><a href="#">Help center</a><a href="#">Contact</a><a href="#">Status</a></div></footer>`,

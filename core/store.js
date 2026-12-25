@@ -9,6 +9,13 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
+  /* Design Genome layers (motion, type, surfaces, responsive) and Brand Kit inheritance are optional
+     and additive. Without core/design-genome.js they are simply not stored, as before. */
+  function genomeApi() {
+    if (typeof module === 'object' && module.exports && typeof require === 'function') { try { return require('./design-genome.js'); } catch (e) { return null; } }
+    return typeof self !== 'undefined' && self.CodelyGenome ? self.CodelyGenome : null;
+  }
+
   var KEY = 'codely-ws-v1';
   var FAV_KEY = 'codely-fav'; /* shared with the original app.js favourites */
   var LIMITS = { name: 80, desc: 400, code: 400000, versions: 30, history: 40, items: 200 };
@@ -185,6 +192,8 @@
         out.spacing = ['compact', 'comfortable', 'spacious'].indexOf(kit.spacing) !== -1 ? kit.spacing : 'comfortable';
         out.shadow = ['none', 'soft', 'strong', 'glow'].indexOf(kit.shadow) !== -1 ? kit.shadow : 'soft';
         out.mode = kit.mode === 'light' ? 'light' : kit.mode === 'both' ? 'both' : 'dark';
+        var G = genomeApi();
+        if (G) { var layers = G.cleanLayers(kit); if (layers.dropped.length) throw ValidationError(layers.dropped[0]); Object.keys(layers.layers).forEach(function (k) { out[k] = layers.layers[k]; }); }
         return out;
       },
 
