@@ -1,5 +1,10 @@
 # Codely task ownership
 
+Codex 02 claims the Creator Agent Pack review and download workflow in
+`server/projects.js`, `core/project-sync.js`, `platform/creator.js`
+and focused tests. The endpoint uses the existing engine and session checks.
+Codex 01 reviews the server boundary and Codex 03 validates the archive.
+
 Codex 02 owns the follow-up accessibility and export checks on
 `codex/claude02-followup` from `08e7948`. Scope covers the date picker,
 tooltip, Factory output and 2050 download tests. Codex 03 retains independent

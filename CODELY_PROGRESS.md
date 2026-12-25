@@ -1,5 +1,15 @@
 # Codely shared progress
 
+## Creator Agent Pack review
+
+On `codex/claude02-followup` after `c899c9d`, the Creator export dialog
+can prepare and inspect an Agent Pack before downloading. All five kits
+compiled locally. A synthetic mobile browser downloaded the 31-file SaaS
+package at 390px and rendered the extracted site over HTTP. The server
+test covers authentication, CSRF, rejected extra fields, archive integrity
+and unchanged project count. The developer preview at port 8080 remains on
+the founder's separately launched PR #7 revision. Independent review pending.
+
 ## Follow-up on PR #7
 
 The Windows founder preview uses `08e7948` on loopback port 8080. The verified

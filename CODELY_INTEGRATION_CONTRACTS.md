@@ -1,5 +1,19 @@
 # Codely integration contracts
 
+## Creator Agent Pack preview
+
+Authenticated `POST /api/projects/agent-pack` uses the existing project
+JSON size limit, session, origin and CSRF checks. The caller explicitly
+submits only `{ project }` from the current Creator draft. The server
+accepts known website and funnel kits with supported sections and no
+private assets. It compiles the draft through the existing Creator registry
+and Agent Pack engine. No project is saved and no account history or Brain
+data is fetched. Successful responses contain the file list and the exact
+base64 ZIP, capped at 8 MB. The client rechecks the account before showing
+the review and exposes download only after preparation. Serve extracted
+projects over HTTP. Codex 01 reviews the server boundary and Codex 03
+verifies archive contents, isolation and offline error handling.
+
 This is the contract index, not a second architecture document. Detailed rules stay beside their implementation.
 
 Updated: 2026-12-11
