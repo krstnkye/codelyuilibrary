@@ -1078,7 +1078,7 @@
 "role-picker-step","Role Picker Step","onboarding","onboarding","Easy","recipes-36.js","false","false","true","false","true"
 "usage-based-pricing-slider","Usage Based Pricing Slider","pricing","pricing","Medium","recipes-36.js","true","false","false","false","true"
 "single-plan-spotlight","Single Plan Spotlight","pricing","pricing","Easy","recipes-36.js","false","false","true","false","true"
-"definition-tooltip","Definition Tooltip","tooltips","tooltip","Easy","recipes-36.js","false","true","true","true","true"
+"definition-tooltip","Definition Tooltip","tooltips","tooltip","Easy","recipes-36.js","true","true","true","true","true"
 "keyboard-hint-tooltip","Keyboard Hint Tooltip","tooltips","tooltip","Easy","recipes-36.js","false","true","true","true","true"
 "empty-search-results","Empty Search Results","empty","empty","Easy","recipes-36.js","false","false","false","false","true"
 "empty-inbox-zero","Empty Inbox Zero","empty","empty","Easy","recipes-36.js","false","false","false","false","true"

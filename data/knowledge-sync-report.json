@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-25T06:55:23.658Z",
-  "previousSync": "2026-12-21T08:57:55.289Z",
-  "durationMs": 514,
+  "syncedAt": "2026-12-25T07:28:27.415Z",
+  "previousSync": "2026-12-25T06:55:23.658Z",
+  "durationMs": 528,
   "totals": {
     "components": 2186,
     "categories": 57,
@@ -27,7 +27,10 @@
   },
   "changes": {
     "added": [],
-    "updated": [],
+    "updated": [
+      "inline-date-picker",
+      "definition-tooltip"
+    ],
     "renamed": [],
     "removed": []
   },
@@ -39,7 +42,9 @@
   },
   "resourceChanges": {
     "added": [],
-    "updated": [],
+    "updated": [
+      "component:definition-tooltip"
+    ],
     "renamed": [],
     "removed": []
   },

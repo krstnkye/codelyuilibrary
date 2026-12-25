@@ -1,5 +1,20 @@
 # Codely shared progress
 
+## Follow-up on PR #7
+
+The Windows founder preview uses `08e7948` on loopback port 8080. The verified
+external store was backed up before startup. Both sign-in routes returned 200
+and protected recipes returned 401 while signed out. Passwords remain untested.
+The recovery tool passed four synthetic tests at `2f4df72`.
+
+On `codex/claude02-followup`, Escape dismisses Definition Tooltip and the
+date picker uses a named group with a single keyboard tab stop. The six
+focused browser checks and the 12-component automated pilot passed. The
+three live 2050 downloads rendered the selected names. Reproduce with
+`node tests/e2e-recipe-accessibility.js` and `node tests/e2e-c2050.js`.
+Codex 03 owns independent review of the new tooltip JavaScript, date semantics
+and exports. The automated pilot does not establish screen-reader acceptance.
+
 ## Claude 02 integration for independent review
 
 The combined branch `codex/claude02-latest-integration` uses accepted main

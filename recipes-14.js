@@ -742,7 +742,7 @@ R({c:'calendar', n:'Inline Date Picker', d:'A month calendar with prev/next, tod
 h:`<div class="cle-dp" data-dp>
   <div class="hd"><button type="button" class="prev" aria-label="Previous month">‹</button><h3 aria-live="polite"></h3><button type="button" class="next" aria-label="Next month">›</button></div>
   <div class="dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
-  <div class="days" role="grid"></div>
+  <div class="days" role="group" aria-label="Choose a date"></div>
   <p class="out" role="status">No date selected</p>
 </div>`,
 css:`.cle-dp{box-sizing:border-box;width:min(320px,100%);padding:16px;border-radius:18px;background:#22272B;border:1px solid #343A3F;font:14px Inter,system-ui,sans-serif;color:#F5F5F0}
@@ -753,7 +753,7 @@ css:`.cle-dp{box-sizing:border-box;width:min(320px,100%);padding:16px;border-rad
 .cle-dp .dow span{color:#92999F;font-size:11px;font-weight:600;padding:4px 0}
 .cle-dp .days button{aspect-ratio:1;border:0;border-radius:10px;background:none;color:#F5F5F0;font:500 13px Inter,sans-serif;cursor:pointer}
 .cle-dp .days button:hover:not([aria-disabled=true]){background:#2B3136}
-.cle-dp .days button[aria-disabled=true]{color:#4A5257;cursor:not-allowed}
+.cle-dp .days button[aria-disabled=true]{color:#9AA2A9;cursor:not-allowed}
 .cle-dp .days .today{box-shadow:inset 0 0 0 1.5px #A78BFA}
 .cle-dp .days [aria-pressed=true]{background:#B9F36B!important;color:#151719;font-weight:700}
 .cle-dp button:focus-visible{outline:2px solid #B9F36B;outline-offset:1px}
@@ -765,7 +765,7 @@ function same(a,b){return a&&b&&a.getTime()===b.getTime();}
 function draw(){h.textContent=view.toLocaleDateString(undefined,{month:'long',year:'numeric'});days.innerHTML='';var off=(view.getDay()+6)%7,n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
 for(var i=0;i<off;i++)days.appendChild(document.createElement('span'));
 for(var d=1;d<=n;d++){(function(dt){var b=document.createElement('button');b.type='button';b.textContent=dt.getDate();b.setAttribute('aria-label',dt.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}));
-var past=dt<today;if(past)b.setAttribute('aria-disabled','true');if(same(dt,today))b.classList.add('today');b.setAttribute('aria-pressed',same(dt,sel));b.tabIndex=same(dt,focus)?0:-1;
+var past=dt<today;if(past)b.setAttribute('aria-disabled','true');if(same(dt,today)){b.classList.add('today');b.setAttribute('aria-current','date');}b.setAttribute('aria-pressed',same(dt,sel));b.tabIndex=same(dt,focus)?0:-1;
 b.addEventListener('click',function(){if(past)return;sel=dt;focus=dt;out.textContent='Selected: '+dt.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});draw();days.querySelector('[tabindex="0"]').focus();});days.appendChild(b);})(new Date(view.getFullYear(),view.getMonth(),d));}
 if(!days.querySelector('[tabindex="0"]')){var f=days.querySelector('button');if(f)f.tabIndex=0;}}
 function move(n){var f=new Date(focus);f.setDate(f.getDate()+n);focus=f;if(f.getMonth()!==view.getMonth()||f.getFullYear()!==view.getFullYear())view=new Date(f.getFullYear(),f.getMonth(),1);draw();days.querySelector('[tabindex="0"]').focus();}

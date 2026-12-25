@@ -1,13 +1,13 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-25T06:55:23.658Z",
+ "syncedAt": "2026-12-25T07:28:27.415Z",
  "stats": {
   "components": 2186,
   "categories": 57,
   "animated": 542,
   "sections": 730,
   "withTailwind": 26,
-  "withJavaScript": 606,
+  "withJavaScript": 607,
   "lessons": 11,
   "prompts": 49,
   "studioDocs": 70,
@@ -11064,7 +11064,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "bd71936d42701a31",
+   "hash": "2738352724c9f023",
    "status": "published"
   },
   {
@@ -23773,7 +23773,7 @@
     "transition",
     "hover",
     "responsive-tuned",
-    "css-only"
+    "interactive"
    ],
    "frameworks": [
     "html",
@@ -23783,7 +23783,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-36.js",
-   "hash": "7c28b3195277cb2f",
+   "hash": "2f0eb39c1a4b19c9",
    "status": "published"
   },
   {
@@ -82575,7 +82575,7 @@
     "transition",
     "hover",
     "responsive-tuned",
-    "css-only"
+    "interactive"
    ],
    "platforms": [
     "html",
@@ -82592,7 +82592,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "0772d013ca740a23"
+   "hash": "1ef089c3b5b5a99f"
   },
   {
    "key": "component:keyboard-hint-tooltip",

@@ -96,6 +96,19 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   for (const id of ['monolith', 'chronos']) {
     await p.goto(base + '#create/2050?x=' + id); await p.waitForTimeout(400);
     f = await demoFrame(); ok(!!f, id + ' live demo mounts');
+    const name = 'Portable ' + id;
+    await p.fill('#c2050-t-Sitename', name);
+    await f.waitForFunction(value => document.querySelector('[data-c2050-name]').textContent === value, name, { timeout: 5000 });
+    await p.click('.cx-st-2050-actions button:has-text("Export")');
+    await p.click('.cx-dialog [data-x="more"]');
+    const [download] = await Promise.all([p.waitForEvent('download', { timeout: 15000 }), p.click('.cx-dialog .cx-st-act >> nth=0')]);
+    const output = await ctx.newPage();
+    const content = fs.readFileSync(await download.path(), 'utf8');
+    await output.route('**/standalone-demo.html', route => route.fulfill({ contentType: 'text/html', body: content }));
+    await output.goto(base + 'standalone-demo.html');
+    ok(await output.locator('[data-c2050-name]').first().textContent({ timeout: 5000 }) === name, id + ' standalone download renders the selected site name');
+    await output.close();
+    await p.keyboard.press('Escape');
   }
   await p.goto(base + '#create/2050?x=aether'); await p.waitForTimeout(600);
   ok(await p.locator('.cx-st-2050-iframe').count() === 0 && /Concept preview, not a working site/.test(await p.textContent('.cx-st-2050-svg')), 'prompt-only experience shows a labelled concept preview, no demo');

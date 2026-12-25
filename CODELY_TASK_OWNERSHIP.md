@@ -1,5 +1,10 @@
 # Codely task ownership
 
+Codex 02 owns the follow-up accessibility and export checks on
+`codex/claude02-followup` from `08e7948`. Scope covers the date picker,
+tooltip, Factory output and 2050 download tests. Codex 03 retains independent
+acceptance. The founder preview runs from the separate PR #7 worktree.
+
 Codex 02 owns the 2050 export and Playground transfer repair on
 `codex/track-b-creative-repairs` from `383b102`. Claude 02 owns demo visuals.
 Codex 03 verifies rendered downloads and navigation before promotion.
