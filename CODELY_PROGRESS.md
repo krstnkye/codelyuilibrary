@@ -1,5 +1,23 @@
 # Codely shared progress
 
+## Claude 02 integration for independent review
+
+The combined branch `codex/claude02-latest-integration` uses accepted main
+`d9b59e2` and the creative repair checkpoint `fdc4415`. It incorporates
+the reconciled Genome and 2050 implementation, the identity controls from
+`17c5579`, and the seven pilot repairs from `c07daca`. Where the two
+Claude branches overlap, the pilot branch supplies the tooltip and share row.
+The Factory regenerated the registry, 57 chunks and Knowledge index from
+the combined recipes. All 2,186 IDs and category assignments match main.
+The prior evidence remains tied to its original revision.
+
+Local checks passed 294 units, Studio and 2050 browser tests. Codex 03 should
+repeat the 12-component pilot and the URC-02 creative probes, including
+all three rendered downloads, Brand Kit apply and undo, keyboard behavior
+and the outstanding date-picker and tooltip findings. This candidate
+supersedes draft #6 for review. Draft #5 contains separate loader and
+converter work. Beta remains inactive and production remains on hold.
+
 ## Creative repairs on codex/track-b-creative-repairs
 
 Base `383b102` with URC-01 `d9b59e2` as release ancestor. The shared
@@ -119,3 +137,7 @@ The founder homepage retains its original two-column first fold while removing e
 ## Independent recovery and inventory follow-up
 
 - Recovery, inventory and acceptance evidence is recorded in [the Codex 03 QA handoff](docs/quality/recovery-inventory/README.md). It covers published Claude 01 history, main and provisional inventory, controlled browser performance, and the open workflow and release gates. Controlled beta is NOT READY. Production remains HOLD.
+
+## 2026-12-21 Claude 02 component pilot remediation
+
+- Branch `claude/claude02-component-quality-remediation` on `d9b59e2` fixes the seven URC-01 certification pilot flags at recipe level (Definition Tooltip overflow, Social Share contrast and names, date-picker keyboard focus, Dot Grid empty preview, three 320/360px overflows). IDs and export shapes unchanged. Engine 11/12 pass; the remaining flag is the inactive-date contrast heuristic. Record and Codex 02/03 follow-ups: [component remediation](docs/quality/urc01/component-remediation/README.md). Awaiting Codex 03 independent acceptance.

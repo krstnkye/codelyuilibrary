@@ -58,7 +58,7 @@ css:`.cl-metrics-row{display:flex;gap:12px;font:400 13px Inter,sans-serif}
 .cl-metrics-row strong{display:block;font:700 18px "Space Grotesk",sans-serif;color:#F5F5F0}
 .cl-metrics-row .ch{font-size:12px;font-weight:600;margin-left:auto}
 .cl-metrics-row .up{color:#22c55e}.cl-metrics-row .down{color:#ef4444}
-@media(max-width:480px){.cl-metrics-row{max-width:100%}.cl-metrics-row,.cl-metrics-row *{box-sizing:border-box}.cl-metrics-row{flex-wrap:wrap}.cl-metrics-row .m{max-width:100%;min-width:0}}`});
+@media(max-width:480px){.cl-metrics-row{max-width:100%}.cl-metrics-row,.cl-metrics-row *{box-sizing:border-box}.cl-metrics-row{flex-wrap:wrap}.cl-metrics-row .m{flex:1 1 140px;max-width:100%;min-width:0}}`});
 
 /* ============ DROPDOWN EXTRAS ============ */
 R({c:'navigation',n:'Select Dropdown',d:'Custom styled select dropdown menu.',l:'Medium',s:'.cl-select-drop',

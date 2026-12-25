@@ -37,7 +37,7 @@ Monolith uses Canvas 2D rather than the raymarched WebGL the blueprint describes
 
 ## /tmp portability issue (resolved)
 
-`tests/data-environment.test.js` created its founder fixture inside the checkout, and founder mode refuses any path with a `tmp`, `temp`, `test(s)` or `synthetic` segment by design. Any checkout under `/tmp` or `%TEMP%` therefore failed that one test. The test now skips there with the reason; the server rule is unchanged.
+`tests/data-environment.test.js` created its founder fixture inside the checkout, and founder mode refuses any path with a `tmp`, `temp`, `test(s)` or `synthetic` segment by design, so a checkout under `/tmp` or `%TEMP%` failed that test. Two fixes were made in parallel: `2862c03` (creative branch) skipped the test there; `66651f4` (Genome v2) moves the fixture to the home folder and skips only when both the checkout and home are guarded. The reconciled branch keeps the `66651f4` version because it keeps the coverage. The server rule is unchanged.
 
 ## Integration notes (for Agent 02 / Agent 03)
 
