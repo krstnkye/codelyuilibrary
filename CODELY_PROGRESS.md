@@ -1,5 +1,16 @@
 # Codely shared progress
 
+## Category sample follow-up
+
+At `83ebebf` the automated 57-category sample passed 52 of 57. The same
+checks at 320, 390, 1024 and 1440px passed all five targeted retests after
+adjusting the modal trigger and footer contrast, countdown sizing, blob
+geometry and narrow invoice table. The invoice adjustment is screen-only.
+The Factory regenerated five changed recipes. Reproduce with
+`node tools/quality/engine.js --sample 57 --checks id-unique,preview-render,nonzero-size,no-h-overflow,js-runtime,accessible-names,contrast,clipboard,zip-parity --viewports 320,390,1024,1440 --workers 2 --out <new-directory>`.
+This is engineering evidence for the sampled workflows. Codex 03 should
+repeat the five checks on the published SHA and review print output.
+
 ## Creator Agent Pack review
 
 On `codex/claude02-followup` after `c899c9d`, the Creator export dialog

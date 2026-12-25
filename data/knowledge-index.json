@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-25T07:28:27.415Z",
+ "syncedAt": "2026-12-25T07:36:54.090Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -2559,7 +2559,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "d2db134ffd4c0dd8",
+   "hash": "b62e774049dcb271",
    "status": "published"
   },
   {
@@ -2722,7 +2722,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-2.js",
-   "hash": "5b3ef1bcef75af19",
+   "hash": "7d9c76a1f15c5db4",
    "status": "published"
   },
   {
@@ -3371,7 +3371,7 @@
     "tailwind"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "05315b2e88e80902",
+   "hash": "3fd21e1da68b422a",
    "status": "published"
   },
   {
@@ -6382,7 +6382,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-8.js",
-   "hash": "1499310a5cd63402",
+   "hash": "3963cccc35c98b69",
    "status": "published"
   },
   {
@@ -13060,7 +13060,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-16.js",
-   "hash": "5a123f303d11d7e8",
+   "hash": "f887ac9a08478e2a",
    "status": "published"
   },
   {
