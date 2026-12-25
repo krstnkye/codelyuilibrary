@@ -79,7 +79,9 @@
       else if (lower.indexOf('-') > 0) jsx = camel(lower);
       else jsx = name;
       if (!raw) { out.push(jsx); continue; }
-      if (val.indexOf('"') !== -1 || /[{}]/.test(val) && false) out.push(jsx + '={' + JSON.stringify(val) + '}');
+      if (/^(tabindex|minlength|maxlength)$/.test(lower) && /^-?\d+$/.test(val.trim()) && isFinite(Number(val))) {
+        out.push(jsx + '={' + Number(val) + '}');
+      } else if (val.indexOf('"') !== -1) out.push(jsx + '={' + JSON.stringify(val) + '}');
       else out.push(jsx + '="' + val + '"');
     }
     return out.length ? ' ' + out.join(' ') : '';

@@ -2,6 +2,15 @@
 
 ## Track B · codex/track-b-product-expansion
 
+Studio navigation now keeps the shared handoff reader alive when Motion Studio
+or Director unmounts. Both mobile transitions failed before the fix and passed
+after it. Numeric JSX properties now preserve integer types. Serial units
+275/275, maintained browser and Studio suites passed. Codex 03 should repeat
+the strict TSX fixture checks and the independent navigation probe. Windows
+main matched remote after fast-forward and dependency refresh. The isolated
+URC-01 startup check passed on port 8080 with a signed-out synthetic session.
+Founder marker and account fingerprint passed read-only verification.
+
 Base `d9b59e2` is accepted URC-01 on main. Recovered Claude 02 Genome v1
 through `5958e5b` with 15 focused tests and 265 suite passes. The loader
 checkpoint regenerates stale runtime sources via `npm run components:export`.

@@ -1,5 +1,35 @@
 # Codely feature matrix
 
+## Current delivery queue
+
+Main and Track A are `d9b59e2195649b9cc027289cb2eb7336ae009466`.
+The historical table below describes earlier milestones. Use this queue for current
+decisions. The [independent record](https://github.com/krstnkye/codelyuilibrary/blob/d398155a837b07712f23459102a9b05a9aa62f2a/docs/quality/urc02/ACCEPTANCE.md)
+defines the verified scope. Track B uses separate worktrees and topic branches.
+Codex 03 checks each candidate before promotion. Codex 01 coordinates release
+operations. The founder controls beta activation. Production remains HOLD.
+
+| Priority / target | Capability and status | Owner, dependency and acceptance |
+| --- | --- | --- |
+| P0 / URC-01 | Auth, durable sign-out, admin, beta guards and four UX repairs independently validated | Codex 01 and 03. Verify local signed-out session, intended host preflight and rollback with isolated data. Founder approval required. |
+| P0 / beta | Standalone HTTP validated. Direct-file export unverified | Codex 01 and 03. Open a real customized download on Windows, verify interaction and assets. Browser policy may block file access. |
+| P1 / Track B | UI, search, Playground, customization, copy and ZIP independently validated in samples. 2,186 IDs, 57 categories, 809 original IDs retained | Codex 02 and 03. Keep preview isolation and compare every changed source with the archive. Claude 02 owns recipe corrections. The 141-ID certification sample and 937 review warnings need separate follow-up. |
+| P1 / Track B | Loader implemented at `d3544c3`. Eager startup still active | Codex 02. Adapt synchronous callers in library and Studio before changing entry points. Test failed fetch, retry, direct links and exports, then benchmark against 4.83 MB decoded JS. |
+| P1 / Track B | Studio handoff and numeric JSX repairs implemented locally | Codex 02 and 03. Repeat mobile navigation and strict TSX checks for Sign-in Card and Magic Link Login. Reconcile `242a787` before combining export work. |
+| P1 / Track B | Create, Funnels, Dashboard and standalone Blueprint validated in scope. Builder is a superseded name. Projects partially unified | Codex 02 with Codex 01. Preserve local drafts, explicit account copies and conflict recovery. Verify old projects reopen across tools with correct ownership and revisions. Hosted forms blocked on consent and retention. |
+| P1 / Track B | Ask Codely, AI Studio and Knowledge partially implemented. Deterministic retrieval, bounded project context and provider guards tested | Codex 02. Verify active component, framework and project provenance against real registry. Live provider evaluation requires authorized configuration. Durable usage accounting awaits policy. |
+| P1 / Track B | Remix, Brand Kits, collections, fonts and device history implemented locally | Codex 02. Test reload, reset, token application and export parity. Account sharing requires approved persistence. Recently Used counts confirmed copies. |
+| P2 / professional | Prompts and Vibe portable instructions implemented. Agent Packs and client workflows have tested engines | Codex 02 with Claude 02. Review `8a4cfd2` for reusable blueprint and starter kit code. Resolve Creator resource references before pack UI. Verify hashes, README, client isolation and revision-bound approvals. |
+| P2 / professional | Project Brain, structured edits, Smart Blocks and Quality Engine partially integrated | Codex 02. Connect approved blocks to Creator and verify review, undo, rejection and compilation. Preserve owner-only context. |
+| P2 / professional | Factory CLI, Code Check and Fix, Accessibility Check and reference tools implemented in bounded scope | Codex 02 and 03. Verify generated source, labels, keyboard behavior and actual fixes. Manual accessibility checks remain open. |
+| P2 / professional | Design Systems, Atlas, Motion Director, Studio vault and workflow packs partially connected | Claude 02 and Codex 02. Reconcile Genome v2 from `383b102` with existing token contracts. Test variant loss, gradient and fluid typography in exported pages. |
+| P3 / creative | Gradient, Background and Motion Studio implemented. 2050 experimental with three demos on rehearsal. Other experiences are concepts | Claude 02 and Codex 02. Verify download rendering, Playground transfer, motion preferences, keyboard and cleanup before promotion. |
+| P3 / creative | Audio blocked at `61dc651`. Mascot Studio and About use existing assets | Claude 02 and Codex 02. Selectively port audio after listening approval and check opt-in and silence before gesture. Preserve founder identity. |
+| P4 / research | OS is the shared shell. Planned team access, hosted leads, database migration, native project adapters and expanded educational tools | Codex 01 owns infrastructure, Codex 02 integration, Claude 02 learning experiences. Require approved schemas, reversible synthetic migration, tenant isolation and target-specific runtime tests. |
+
+The [innovation roadmap](docs/product-experience/INNOVATION_ROADMAP.md) expands
+the creative tasks. The V1 frontend backlog retains historical task IDs.
+
 This is the shared implementation-status view. Product direction remains in `CODELY_MASTER_PLAN.md`; evidence and ownership live in the linked coordination files. Status means actual repository behavior, not planned capability.
 
 Updated: 2026-12-20
