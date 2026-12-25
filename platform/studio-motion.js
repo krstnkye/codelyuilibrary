@@ -8,8 +8,8 @@
 
   V['create/motion'] = function (root, r) {
     CX.setMeta('Motion Studio', 'Design motion with ' + M.PRESETS.length + ' presets, a visual timeline and live preview. Export CSS, JavaScript or standalone HTML. Reduced motion built in.');
-    var cfg = (ST.handoff && ST.handoff.kind === 'motion') ? ST.handoff.cfg : (ST.draft('motion') || M.presetToConfig(M.PRESETS[0]));
-    ST.handoff = null;
+    var handoff = ST.takeHandoff('motion');
+    var cfg = handoff ? handoff.cfg : (ST.draft('motion') || M.presetToConfig(M.PRESETS[0]));
     var reducedMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     var spec, ctrl, playing = false, viewReduced = !!(reducedMQ && reducedMQ.matches), rate = 1;
 
@@ -329,8 +329,6 @@
     var onReducedChange = function (e) { viewReduced = e.matches; rebuild(); };
     if (reducedMQ && reducedMQ.addEventListener) reducedMQ.addEventListener('change', onReducedChange);
 
-    /* take handoff from vault */
-    ST.takeHandoff = function (kind, c) { if (kind === 'motion') { cfg = M.normalize(c); selTrack = 0; ST.saveDraft('motion', cfg); rebuild(); } };
-    ST.own(root, function () { if (ctrl) ctrl.destroy(); ST.takeHandoff = null; if (reducedMQ && reducedMQ.removeEventListener) reducedMQ.removeEventListener('change', onReducedChange); });
+    ST.own(root, function () { if (ctrl) ctrl.destroy(); if (reducedMQ && reducedMQ.removeEventListener) reducedMQ.removeEventListener('change', onReducedChange); });
   };
 })();

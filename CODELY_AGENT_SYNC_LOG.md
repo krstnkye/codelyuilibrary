@@ -1,5 +1,17 @@
 # Codely Agent Synchronization Log
 
+## 2026-12-21 — Genome v2 and Codely 2050 rehearsal
+
+| Field | Value |
+|---|---|
+| Base | URC-01 `d9b59e2195649b9cc027289cb2eb7336ae009466` |
+| Genome source | `claude/claude02-innovation-roadmap-v2` / `66651f4d9d23262a751401f6db2bab239556348b` |
+| Codely 2050 source | `claude/claude02-creative-implementation` / `96a0415a73ac49bb487109ccc02c129bd29bd1e0` |
+| Shared source base | `d9fcbcf1aef7f010bd344c42959e8e69b5af5844` |
+| Conflict resolution | Retained final Genome founder-path fixture; older `2862c03` patch was empty and skipped |
+| Excluded | Audio `61dc651`, component remediation, founder data, beta activation, deployment |
+| Acceptance | Focused/local validation passed; independent combined acceptance pending |
+
 ## 2026-12-19 — next unified rehearsal checkpoint
 
 | Field | Value |

@@ -272,10 +272,11 @@ css:`.cl-oneplan{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:6
 /* ============ TOOLTIPS ============ */
 R({c:'tooltips',n:'Definition Tooltip',d:'Dotted-underline term that shows its definition on hover and keyboard focus.',l:'Easy',s:'.cl-defn',
 h:`<p class="cl-defn">Every colour is stored as a <button type="button" aria-describedby="df-1">design token<span role="tooltip" id="df-1">A named value, like colour or spacing, shared by design and code.</span></button> so themes stay in sync.</p>`,
-css:`.cl-defn{max-width:460px;font:400 15px/1.6 Inter,sans-serif;color:#d6d7d9}
+css:`.cl-defn{position:relative;max-width:460px;font:400 15px/1.6 Inter,sans-serif;color:#d6d7d9}
 .cl-defn button{position:relative;padding:0;border:0;background:none;font:inherit;color:#F5F5F0;text-decoration:underline dotted #B9F36B;text-underline-offset:4px;cursor:help}
 .cl-defn [role=tooltip]{position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 4px;width:220px;padding:10px 12px;border-radius:10px;background:#F5F5F0;color:#151719;font:400 13px/1.4 Inter,sans-serif;text-align:left;opacity:0;pointer-events:none;transition:.18s}
 .cl-defn button:hover [role=tooltip],.cl-defn button:focus-visible [role=tooltip]{opacity:1;translate:-50% 0}
+@media (max-width:480px){.cl-defn button{position:static}.cl-defn [role=tooltip]{top:auto;bottom:auto;left:0;right:0;width:auto;max-width:280px;box-sizing:border-box;translate:0 calc(-100% - 4px)}.cl-defn button:hover [role=tooltip],.cl-defn button:focus-visible [role=tooltip]{translate:0 calc(-100% - 8px)}}
 @media (prefers-reduced-motion:reduce){.cl-defn,.cl-defn *,.cl-defn::before,.cl-defn::after,.cl-defn *::before,.cl-defn *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`});
 
 R({c:'tooltips',n:'Keyboard Hint Tooltip',d:'Icon button whose tooltip shows the action and its keyboard shortcut.',l:'Easy',s:'.cl-kbtip',
