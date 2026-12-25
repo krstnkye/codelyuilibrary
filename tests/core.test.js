@@ -7,6 +7,12 @@ const Registry = core('registry'), Convert = core('convert'), Store = core('stor
 const { list } = loadRecipes();
 const reg = Registry.build(list, {});
 
+test('JSX numeric attributes use numbers without changing string identifiers or values', function () {
+  const jsx = Convert.htmlToJsx('<input minlength="8" maxlength="20" tabindex="-1" value="007" data-count="4" />').jsx;
+  assert.match(jsx, /minLength=\{8\} maxLength=\{20\} tabIndex=\{-1\}/);
+  assert.match(jsx, /defaultValue="007" data-count="4"/);
+});
+
 test('registry: punctuation-wrapped names keep their established component IDs', function () {
   const cases = [
     ['"As Featured In" Strip', 'as-featured-in-strip'],

@@ -1,5 +1,25 @@
 # Codely shared progress
 
+## Track B · codex/track-b-product-expansion
+
+Studio navigation now keeps the shared handoff reader alive when Motion Studio
+or Director unmounts. Both mobile transitions failed before the fix and passed
+after it. Numeric JSX properties now preserve integer types. Serial units
+275/275, maintained browser and Studio suites passed. Codex 03 should repeat
+the strict TSX fixture checks and the independent navigation probe. Windows
+main matched remote after fast-forward and dependency refresh. The isolated
+URC-01 startup check passed on port 8080 with a signed-out synthetic session.
+Founder marker and account fingerprint passed read-only verification.
+
+Base `d9b59e2` is accepted URC-01 on main. Recovered Claude 02 Genome v1
+through `5958e5b` with 15 focused tests and 265 suite passes. The loader
+checkpoint regenerates stale runtime sources via `npm run components:export`.
+Nine loader tests compare all 2,186 recipes across 57 categories, including
+the accessibility pass. Before regeneration 7 HTML, 173 CSS and 10 JS fields
+differed. After regeneration all match. Repository checks passed. Startup still
+uses eager scripts. Test asynchronous consumers and authenticated source delivery
+before activation. See the [feature matrix](CODELY_FEATURE_MATRIX.md) for scope.
+
 This is the live multi-agent checkpoint. Historical expansion results remain in `docs/SESSION_PROGRESS.md`; AI detail remains in `docs/AI_AGENT_PLAN.md`; platform-core detail remains in `docs/PLATFORM_CORE_CHECKPOINT.md`.
 
 Updated: 2026-12-20
@@ -22,6 +42,8 @@ Updated: 2026-12-20
 
 | Batch | Branch / commit | Result | Validation |
 |---|---|---|---|
+| Creative intelligence roadmap and Design Genome engine (experimental) | `claude/claude02-innovation-roadmap` on `b5ad3e8` | Prioritized innovation roadmap appended to the canonical expansion roadmap (detail in `docs/product-experience/INNOVATION_ROADMAP.md`); new isolated `core/design-genome.js` extends the existing Brand Kit / designSystem shape. No view, entry point, server or beta file changed | `npm run verify`: lint, repository checks, 140/140 unit tests (9 new), isolated HTTP smoke. No browser test (no UI). Independent acceptance pending |
+| Creative intelligence roadmap revision 2 and Design Genome v1.1 (experimental) | `claude/claude02-innovation-roadmap-v2` on URC-01 candidate `d9b59e2` | Roadmap re-baselined on the candidate (Studio now integrated; new risks: three identity shapes, ten Studio sidebar links); genome bridges Design Atlas tokens and Motion Director profiles. No view, entry point, navigation, server or beta file changed | `npm run verify`: lint, repository checks, 265/265 unit tests (15 genome), dev-server smoke. Run from a non-temporary path (the founder-path test refuses `/tmp`). No browser test (no UI). Independent acceptance pending |
 | Controlled private-beta recovery | `codex/beta-infrastructure-recovery` / `fffb21b` | Recovered invitation-only registration, tester lifecycle, invitation/access expiration, role-protected administration, external feedback link and safe activation/deactivation against the current authentication architecture. Beta remains inactive by default and refuses founder data, live providers, payment/database credentials and open signup. | 131/131 automated tests; 7/7 focused beta checks; lint 262/809; repository/server/Knowledge checks; complete maintained browser suite; isolated beta-disabled localhost health on port 8080 |
 | Controlled private-beta integration | `main` / `8707055` | Fast-forwarded the validated inactive infrastructure and handoff into the authoritative branch without deploying or activating beta mode | Local branch, local main and remote main hashes matched after fetch; `npm run doctor` reported a clean, current checkout and current dependencies |
 | Admin member management and responsive account controls | `main` through `e677e7b` | Paid member creation, duration, renewals, expiry, searchable paged accounts | Included in full browser suite |

@@ -164,6 +164,16 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   await p.keyboard.press('Escape'); await p.waitForTimeout(300);
   ok(await p.evaluate(() => { var l = document.querySelector('.cx-st-left'); return !l || window.getComputedStyle(l).visibility !== 'visible'; }), 'Motion Director Escape closes at 320px');
 
+  for (const [from, to] of [['director', 'gradient'], ['motion', 'background']]) {
+    await p.goto(base + '#create/' + from);
+    await p.waitForSelector('[data-left]');
+    await p.goto(base + '#home');
+    await p.waitForSelector('#cx-acct');
+    await p.goto(base + '#create/' + to);
+    const selector = to === 'gradient' ? '.cx-st-preb' : '[data-lt="add"]';
+    const ready = await p.waitForSelector(selector, { state: 'attached', timeout: 3000 }).then(() => true, () => false);
+    ok(ready && await p.evaluate(() => typeof CX.studio.takeHandoff === 'function'), from + ' → Home → ' + to + ' preserves handoff');
+  }
   ok(errs.length === 0, 'no console errors' + (errs.length ? ':\n  ' + errs.join('\n  ') : ''));
   await b.close(); server.close();
   console.log(failed ? failed + ' failed' : 'All Studio browser checks passed');
