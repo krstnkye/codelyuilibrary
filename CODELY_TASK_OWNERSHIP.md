@@ -1,5 +1,11 @@
 # Codely task ownership
 
+Track B claim on `codex/track-b-product-expansion` from `d9b59e2`. Codex 02 owns
+loader validation, numeric JSX conversion and Studio handoff lifecycle with their
+focused tests. Coordinate converter changes against `242a787` and Studio changes
+against `383b102`. Codex 03 owns independent acceptance. Codex 01 owns release
+operations and founder data. Claude 02 owns creative content and visual changes.
+
 This registry prevents simultaneous incompatible work. Claim a batch before editing; completed batches move to `CODELY_PROGRESS.md`.
 
 Updated: 2026-12-20

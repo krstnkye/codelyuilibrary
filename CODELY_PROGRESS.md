@@ -1,5 +1,16 @@
 # Codely shared progress
 
+## Track B · codex/track-b-product-expansion
+
+Base `d9b59e2` is accepted URC-01 on main. Recovered Claude 02 Genome v1
+through `5958e5b` with 15 focused tests and 265 suite passes. The loader
+checkpoint regenerates stale runtime sources via `npm run components:export`.
+Nine loader tests compare all 2,186 recipes across 57 categories, including
+the accessibility pass. Before regeneration 7 HTML, 173 CSS and 10 JS fields
+differed. After regeneration all match. Repository checks passed. Startup still
+uses eager scripts. Test asynchronous consumers and authenticated source delivery
+before activation. See the [feature matrix](CODELY_FEATURE_MATRIX.md) for scope.
+
 This is the live multi-agent checkpoint. Historical expansion results remain in `docs/SESSION_PROGRESS.md`; AI detail remains in `docs/AI_AGENT_PLAN.md`; platform-core detail remains in `docs/PLATFORM_CORE_CHECKPOINT.md`.
 
 Updated: 2026-12-20
