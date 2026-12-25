@@ -2,6 +2,10 @@
 
 Updated: 2026-12-20
 
+## Genome v2 + Codely 2050 rehearsal
+
+Branch `codex/genome-2050-integration-rehearsal` starts from URC-01 `d9b59e2`, integrates Genome through `66651f4`, then applies only Codely 2050 commits `3750392`, `2862c03` and `96a0415`. Read `docs/GENOME_2050_INTEGRATION_REHEARSAL.md`. Do not merge either raw source branch on top of this rehearsal and do not add audio without its separate approval and semantic reconciliation.
+
 ## Controlled private-beta recovery
 
 The implementation checkpoint is `codex/beta-infrastructure-recovery` / `fffb21b`, based on `f31e527`, and its validated handoff was integrated into `main` at `8707055`. It semantically adapts the old `8c333b1`, `adbbfdc` and `75b6eff` beta work instead of merging the divergent branch.

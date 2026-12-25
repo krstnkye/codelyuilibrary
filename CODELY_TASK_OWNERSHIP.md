@@ -1,11 +1,16 @@
 # Codely task ownership
 
+Codex 02 owns the 2050 export and Playground transfer repair on
+`codex/track-b-creative-repairs` from `383b102`. Claude 02 owns demo visuals.
+Codex 03 verifies rendered downloads and navigation before promotion.
+
 This registry prevents simultaneous incompatible work. Claim a batch before editing; completed batches move to `CODELY_PROGRESS.md`.
 
 Updated: 2026-12-20
 
 ## Active agents
 
+- **Design Genome v2 + Codely 2050 integration rehearsal** — `codex/genome-2050-integration-rehearsal`, based on accepted URC-01 `d9b59e2195649b9cc027289cb2eb7336ae009466`. Codex 01 owns only the reviewed integration of published Genome commits through `66651f4` and the three Codely 2050 commits after shared base `d9fcbcf`, semantic conflict resolution, generated-artifact reconciliation, tests and handoff records. Audio, component remediation, protected branches, beta activation, founder data and deployment are out of scope.
 - **Development protocol and tooling** — `codex/codely-development-protocol`, based on `5761fca`. Scope: agent instructions, developer commands in `package.json`, isolated tooling, CI and coordination docs. No runtime source or dependency versions changed. Review via pull request.
 - **Beta infrastructure recovery** — `codex/beta-infrastructure-recovery` / `fffb21b`, based on `f31e527`, integrated into `main` at `8707055`. Implementation, validation and synchronization are complete. Beta remains inactive, current authentication is preserved, and deployment/founder data remain out of scope. Shared runtime files are released.
 
@@ -19,6 +24,9 @@ Updated: 2026-12-20
 | Authorized master recovery | `codex/codely-master-recovery` from `57a9887` | Reconcile accessible Agent 01, Agent 02 and selective Agent 03 work | Integration and combined validation complete locally; founder testing/package delivery remain; `main` is unchanged |
 | Agent 01 — Final master QA incorporation | `codex/codely-master-recovery` after `f0bbba0` | Incorporate recovered Agent 03 QA sources and historical reports, run combined validation, refresh founder package | Completed and validated; documentation/packaging lock released after final checkpoint; no production/UI files changed |
 | Agent 01 — Final browser acceptance integration | `codex/codely-master-recovery` after `fbc6032` | Integrated Agent 02 commits `f7e7cf0..dc84b86`; validated both browser suites and unified contracts | Implementation and validation complete; master coordination/package records remain claimed only until publication is verified |
+
+- **Claude 02 — Creative intelligence roadmap** — `claude/claude02-innovation-roadmap`, based on `b5ad3e8`. Scope: new `core/design-genome.js`, `tests/design-genome.test.js`, `docs/product-experience/INNOVATION_ROADMAP.md`, an appended section in `docs/EXPANSION_ROADMAP.md`, and one row each in the feature matrix and progress records. No runtime entry point, view, server, beta or URC-01 file is touched. Experimental; awaiting Agent 03 acceptance before any merge.
+- **Claude 02 — Design Genome integration and unified Studio experience** — `claude/claude02-innovation-roadmap-v2`, based on URC-01 candidate `d9b59e2`. Scope: `core/design-genome.js` v2 (inheritance, surfaces, responsive), `core/project.js` (genome layers + inherits in cleanDesignSystem), `core/store.js` (genome layers in validateKit), `core/creator.js` (render uses motion/type, applyDirection preserves layers), `app.js` (N1: 10 Studio links → 1, active-state logic), `platform/studio-atlas.js` (Brand Kit CRUD, motion section, type scale, genome export), `platform/studio-unified.js` (redirect to studio hub), `tests/design-genome.test.js` (33 tests), `tests/data-environment.test.js` (/tmp fix), `index.html` (design-genome.js script tag), tracking docs. **Shared files need Codex 02 review**: project.js, store.js, creator.js, app.js, studio-atlas.js, studio-unified.js. Supersedes prior Claude 02 innovation entries. Awaiting Agent 03 acceptance.
 
 ## Shared-file ownership
 

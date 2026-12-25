@@ -1,8 +1,33 @@
 # Codely shared progress
 
+## Creative repairs on codex/track-b-creative-repairs
+
+Base `383b102` with URC-01 `d9b59e2` as release ancestor. The shared
+Studio handoff fix from `9cde614` is included. The single Studio entry
+now stays active on creative routes. Creator uses the project hero gradient
+unless the block overrides it. Fluid body type scales from 90% of the base
+size to the full size over the configured viewport range. The 2050 kit
+applies the saved name when the DOM is ready. Playground closes the export
+dialog on transfer and ignores a late result after dismissal.
+
+Local Windows checks passed `npm run verify -- --browser` with 289 units,
+`npm run e2e:studio` and `node tests/e2e-c2050.js`. The latter renders
+the downloaded Echo HTML over intercepted loopback HTTP. Codex 03 should
+repeat the three standalone downloads, inspect the actual rendered names,
+test keyboard navigation, and verify the project overrides and export CSS.
+The [independent rehearsal findings](https://github.com/krstnkye/codelyuilibrary/blob/d398155a837b07712f23459102a9b05a9aa62f2a/docs/quality/urc02/ACCEPTANCE.md)
+remain the reference. This branch needs independent acceptance.
+
 This is the live multi-agent checkpoint. Historical expansion results remain in `docs/SESSION_PROGRESS.md`; AI detail remains in `docs/AI_AGENT_PLAN.md`; platform-core detail remains in `docs/PLATFORM_CORE_CHECKPOINT.md`.
 
 Updated: 2026-12-20
+
+## 2026-12-21 — Genome v2 + Codely 2050 rehearsal
+
+- Combined the two published feature lines from their exact shared base without replaying common commits. Final Genome integration was applied first, followed by only the three Codely 2050 post-divergence commits.
+- Retained the safer existing founder-path portability test when the older Codely 2050 patch became empty after semantic conflict resolution.
+- Focused validation passed 40/40; all three Codely 2050 demos passed 100/100 browser checks; the full serial suite passed 288/288; the maintained application browser suite and dedicated Codely 2050 browser suite passed. Lint and repository/Knowledge validation passed with the 2,186-ID / 57-category inventory unchanged.
+- This remains an isolated rehearsal pending full regression and independent acceptance. Audio, component remediation, beta, founder data and production are unchanged.
 
 ## Development workflow
 
@@ -22,6 +47,9 @@ Updated: 2026-12-20
 
 | Batch | Branch / commit | Result | Validation |
 |---|---|---|---|
+| Creative intelligence roadmap and Design Genome engine (experimental) | `claude/claude02-innovation-roadmap` on `b5ad3e8` | Prioritized innovation roadmap appended to the canonical expansion roadmap (detail in `docs/product-experience/INNOVATION_ROADMAP.md`); new isolated `core/design-genome.js` extends the existing Brand Kit / designSystem shape. No view, entry point, server or beta file changed | `npm run verify`: lint, repository checks, 140/140 unit tests (9 new), isolated HTTP smoke. No browser test (no UI). Independent acceptance pending |
+| Creative intelligence roadmap revision 2 and Design Genome v1.1 (experimental) | `claude/claude02-innovation-roadmap-v2` on URC-01 candidate `d9b59e2` | Roadmap re-baselined on the candidate (Studio now integrated; new risks: three identity shapes, ten Studio sidebar links); genome bridges Design Atlas tokens and Motion Director profiles. No view, entry point, navigation, server or beta file changed | `npm run verify`: lint, repository checks, 265/265 unit tests (15 genome), dev-server smoke. Run from a non-temporary path (the founder-path test refuses `/tmp`). No browser test (no UI). Independent acceptance pending |
+| Design Genome integration and unified Studio experience | `claude/claude02-innovation-roadmap-v2` on URC-01 candidate `d9b59e2` | D2/D3 DECIDED. Genome v2: inheritance API, surfaces, responsive, v1 auto-upgrade. Loaded in index.html. project.js/store.js preserve layers+inherits. Creator uses motion/type. Atlas: Brand Kit CRUD, motion (Director profiles), type scale, genome export. N1: 34→25 sidebar links, single Studio entry, unified redirects. /tmp test fixed. 283 tests. **Shared files need Codex 02 review**: project.js, store.js, creator.js, app.js, studio-atlas.js, studio-unified.js | `npm run verify`: 283/283 tests, dev-server smoke. Independent acceptance pending |
 | Controlled private-beta recovery | `codex/beta-infrastructure-recovery` / `fffb21b` | Recovered invitation-only registration, tester lifecycle, invitation/access expiration, role-protected administration, external feedback link and safe activation/deactivation against the current authentication architecture. Beta remains inactive by default and refuses founder data, live providers, payment/database credentials and open signup. | 131/131 automated tests; 7/7 focused beta checks; lint 262/809; repository/server/Knowledge checks; complete maintained browser suite; isolated beta-disabled localhost health on port 8080 |
 | Controlled private-beta integration | `main` / `8707055` | Fast-forwarded the validated inactive infrastructure and handoff into the authoritative branch without deploying or activating beta mode | Local branch, local main and remote main hashes matched after fetch; `npm run doctor` reported a clean, current checkout and current dependencies |
 | Admin member management and responsive account controls | `main` through `e677e7b` | Paid member creation, duration, renewals, expiry, searchable paged accounts | Included in full browser suite |

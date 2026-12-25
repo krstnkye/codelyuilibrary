@@ -274,8 +274,9 @@
     more.innerHTML = '<div class="cx-st-acts">' + (o.extra || []).map(function (x, i) { return '<button type="button" class="cx-st-act" data-e="' + i + '">' + icon(x.icon || 'download') + '<span><b>' + esc(x.label) + '</b><small>' + esc(x.hint || '') + '</small></span></button>'; }).join('') + '</div>';
     $$('[data-e]', more).forEach(function (b) { b.onclick = function () { o.extra[+b.getAttribute('data-e')].fn(); }; });
     $$('[data-x]', body).forEach(function (t) { t.onclick = function () { $$('[data-x]', body).forEach(function (x) { x.setAttribute('aria-selected', String(x === t)); }); $$('[data-p]', body).forEach(function (p) { p.hidden = p.getAttribute('data-p') !== t.getAttribute('data-x'); }); }; });
-    CX.dialog({ title: o.title || 'Export', size: 'wide', body: body, footer: false });
+    var dialog = CX.dialog({ title: o.title || 'Export', size: 'wide', body: body, footer: false });
     ST.react('coding');
+    return dialog;
   };
 
   /* ---------------- "Ask Codely AI" (real AI only when a provider is connected) ---------------- */
