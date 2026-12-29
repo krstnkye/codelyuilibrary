@@ -1,0 +1,16 @@
+
+> codely-ui-library@2.0.0 qa:registry
+> node qa/agent03/registry-gates.cjs
+
+{
+  "components": 2186,
+  "categories": 57,
+  "knowledgeResources": 2329,
+  "uniqueKnowledgeIds": 2327,
+  "errors": [],
+  "warnings": [
+    "duplicate Knowledge resource id: playground",
+    "duplicate Knowledge resource id: ai"
+  ],
+  "warningCount": 2
+}

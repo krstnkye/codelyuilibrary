@@ -1,0 +1,29 @@
+OBS route after sign-in #remix/neon-glow-button
+OBS cold Remix opens
+PASS Remix deep link editable preview has opaque sandbox
+PASS loaded Remix preview retains shared restrictive CSP
+PASS copied Remix matches edited preview
+PASS invalid Remix route clears prior editor
+PASS synthetic project reopens with edited public heading
+PASS UI Creator ZIP CRCs and unique entries
+PASS UI Creator has exactly one root README
+OBS UI Creator archive 0ce365043c20cc0f1bd859996b0755c89eed7333b871657f68d5f3f09c23983a entries index.html,method/index.html,contact/index.html,assets/style.css,assets/script.js,project.json,design-tokens.json,design-tokens.css,README.md,DESIGN.md,DEPENDENCIES.md,blueprint.json
+PASS Creator download retains three declared HTML pages
+PASS current UI download keeps planning text out of every public HTML page
+PASS archive retains intended project name, private metadata and edited public heading
+PASS compiled README includes local serving instructions
+OBS Agent Pack endpoint/UI absent on this beta baseline; pack builder exercised independently
+PASS Agent Pack builder ZIP CRCs and unique entries
+PASS Agent Pack builder has exactly one root README
+OBS Agent Pack builder archive 42c71750ab1bdc3a968d14bc64552021b9a95b8109dae301930e1381740a6570 entries index.html,method/index.html,contact/index.html,assets/style.css,assets/script.js,project.json,design-tokens.json,design-tokens.css,PROJECT_SETUP.md,DESIGN.md,DEPENDENCIES.md,blueprint.json,README.md,AGENTS.md,CLAUDE.md,PRD.md,BUILD_PROMPT.md,ARCHITECTURE.md,DATABASE.md,API.md,SECURITY.md,MOTION.md,TASKS.md,PROGRESS.md,COMPONENTS.md,ACCESSIBILITY.md,IMPLEMENTATION.md,component-manifest.json,project-config.json,asset-manifest.json,agent-pack.json
+PASS pack manifest matches every payload entry with hash and size
+PASS pack keeps setup separate and planning out of public HTML
+OBS legacy objective already materialized in saved public copy; re-export HTML carrying marker ["index.html"]
+PASS existing beta-era project retains metadata and gains one README
+PASS actual UI download renders edited heading over HTTP
+OBS UI homepage link targets ["#","#next"]
+PASS nested exported page serves by its explicit HTTP route
+OBS homepage link to nested declared route false
+OBS direct file browser verification BLOCKED by managed Chromium policy
+PASS no external or local form submission was made by export inspection
+Summary failures 0

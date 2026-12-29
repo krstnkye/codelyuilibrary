@@ -1,0 +1,722 @@
+
+> codely-ui-library@2.0.0 verify
+> node tools/dev-workflow.js verify --browser
+
+
+> codely-ui-library@2.0.0 lint
+> node tests/lint.js
+
+✓ 545 files and 2186 recipes look good
+
+> codely-ui-library@2.0.0 check
+> node --check app.js && node --check lab.js && node --check runtime-loader.js && node tools/component-factory.js validate && node tools/runtime-check.js && node tools/ecosystem-check.js && node tools/server-check.js && node tools/knowledge-sync.js --check
+
+Codely registry audit
+Components: 2186
+Categories: 57
+Recipe files: 53
+Errors: 0
+Warnings: 937
+JavaScript-powered: 607
+Motion detected: 958
+Reduced-motion rules detected: 870
+Media queries detected: 1080
+Accent-customizable: 1675
+
+Category coverage:
+   26  print
+   28  avatars
+   28  cursor
+   28  empty
+   28  timeline
+   29  bento
+   29  chat
+   29  compare
+   29  maps
+   29  team
+   30  charts
+   30  community
+   30  footers
+   30  pagination
+   30  pricing
+   30  tabs
+   30  video
+   31  calendar
+   31  consent
+   31  decor
+   31  dividers
+   31  tooltips
+   32  errors
+   32  search
+   33  blog
+   33  countdown
+   33  faq
+   33  glass
+   33  media
+   33  toggles
+   34  rows
+   35  progress
+   35  tables
+   35  testimonials
+   36  images
+   36  onboarding
+   36  social
+   37  auth
+   37  features
+   38  heroes
+   40  stats
+   41  dashboards
+   44  entrance
+   44  hover
+   44  modals
+   46  backgrounds
+   46  badges
+   48  alerts
+   50  scroll
+   51  layouts
+   57  cards
+   60  loading
+   62  ecommerce
+   68  navigation
+   69  forms
+   69  text
+   78  buttons
+Runtime index: 2186 components, 57 chunks, 845331 bytes, no source bodies.
+Codely ecosystem: Codely UI: functional; Codely AI: in-progress; Codely Prompts: in-progress; Codely Remix: functional; Codely Playground: functional; Codely Component Factory: functional; Codely Studio: functional.
+Development server: 6 security and behavior checks passed.
+Codely Knowledge Core: 2186 component recipes, 57 categories, 49 prompts, 171 docs, 2418 approved resources.
+Changes since 2026-12-25T07:36:54.090Z: +0 added, ~0 updated, 0 renamed, -0 removed.
+Prompts: +0 added, ~0 updated, -0 removed.
+Resources: +0 added, ~0 updated, -0 removed.
+Validation: 0 errors, 0 warnings.
+
+> codely-ui-library@2.0.0 test
+> node --test --test-concurrency=1
+
+✔ reports pass only when same-revision evidence supports each workflow gate (6.053919ms)
+✔ reports missing producer observations as blocked (0.593647ms)
+✔ explicit product regressions fail without obscuring valid evidence (2.142084ms)
+✔ accessibility findings include actionable beginner guidance (1.203644ms)
+✔ unknown findings still receive honest generic remediation (0.455442ms)
+✔ Recently Used changes only after a confirmed clipboard write (1.693273ms)
+✔ Recently Used rejects missing IDs and remains bounded (0.28564ms)
+✔ registry picks Gemini first, honours CODELY_AI_PROVIDER and reports missing keys (1.794ms)
+✔ Gemini AI Studio request: key in header, JSON schema, validated result (467.715006ms)
+✔ Gemini errors and safety blocks become clear results (1499.513306ms)
+✔ agent chat streams Gemini SSE text, grounds on the real registry and checks links (525.252737ms)
+✔ agent input checks (0.531776ms)
+✔ chat reports a denied status instead of suggesting an offline answer (44.501047ms)
+✔ chat rejects an interrupted stream and preserves the partial response (38.17887ms)
+✔ chat handles split CRLF event boundaries and reports progress before completion (3.45919ms)
+✔ chat decodes split UTF-8 and LF frames and rejects structured errors (2.355297ms)
+✔ chat markdown is escaped and only allows safe links (4.662659ms)
+✔ chat context uses the registry search (1.679315ms)
+✔ prompt registry is valid and in the knowledge core (3.027334ms)
+✔ prompt tools: search, details, customise; unknown ids are refused (2.405215ms)
+✔ prompt fill caps value length and the original prompt is unchanged (0.305212ms)
+✔ portable prompt composition keeps selected project context bounded and mode-specific (1.011785ms)
+✔ portable prompt composition rejects unbounded or secret-bearing context (0.569236ms)
+✔ focused change and continuation prompts are available without hosted AI (0.123815ms)
+✔ retrieval: typos and Taglish still find the right components (23.576093ms)
+✔ safety: every tool is read-only (the knowledge core is unchanged after all tools run) (116.007002ms)
+✔ safety: hostile tool arguments are rejected before anything runs (0.706355ms)
+✔ Factory drafts and secrets never enter the knowledge core (27.673606ms)
+✔ performance: knowledge builds fast and searches are well under 5 ms (100.946686ms)
+✔ ten modes, each with instructions and only real tools (1.581186ms)
+✔ auto mode picks a sensible specialist (0.893178ms)
+✔ the chosen mode reaches the model and is reported (16.829305ms)
+✔ unknown modes are rejected (0.979976ms)
+✔ memory notes and the open component reach the system prompt, bounded (3.684113ms)
+✔ authorized Project Brain context reaches the model as bounded private data (7.069681ms)
+✔ memory: add, edit, delete, clear, switch off; persists (3.13527ms)
+✔ memory refuses secrets, duplicates and overflow (1.424524ms)
+✔ not configured without a key (4.115614ms)
+✔ sends structured-output request and validates the result (484.630522ms)
+✔ refusal becomes a needs-input result (343.740935ms)
+✔ unreadable or invalid output is rejected (1266.505773ms)
+✔ prompt builder validates input per mode (0.849884ms)
+✔ account budgets are shared by Studio and chat and reserved before concurrent provider work (352.780827ms)
+✔ server allowance, enforcement switch, cancellation, and provider failures are reported (1155.956544ms)
+✔ selected components are grounded from the approved registry with variant-safe provenance (312.984785ms)
+✔ hosted results cannot fabricate provenance or framework compatibility (625.060858ms)
+✔ passwords are hashed with scrypt and verified (500.569316ms)
+[auth] admin sign-in: boss@example.com from 127.0.0.1
+✔ admin signs in on the admin endpoint only (428.612303ms)
+✔ CSRF and origin checks block forged requests (18.576094ms)
+[auth] access request: pat@example.com
+✔ an access request gives no access until an admin approves it (131.368978ms)
+[auth] admin boss@example.com created paid member paid@example.com
+[auth] admin boss@example.com renewed paid@example.com for 1 month
+[auth] admin boss@example.com renewed paid@example.com for 2 months
+✔ admin creates paid members, expired access blocks sessions, and confirmed renewal restores sign-in (950.685685ms)
+[auth] access request: sam@example.com
+[auth] admin boss@example.com approved sam@example.com
+✔ approval issues a one-time temporary password that must be changed at first sign-in (854.238283ms)
+[auth] access request: dana@example.com
+[auth] admin boss@example.com approved dana@example.com
+✔ sign out, change password and other devices (1348.006272ms)
+✔ profile name is set once, email never changes, and the photo can be replaced or removed (252.098012ms)
+[auth] access request: rex@example.com
+[auth] admin boss@example.com rejected rex@example.com
+[auth] access request: kim@example.com
+[auth] admin boss@example.com approved kim@example.com
+[auth] admin boss@example.com disabled kim@example.com
+[auth] admin boss@example.com enabled kim@example.com
+[auth] admin boss@example.com reset the password of kim@example.com
+✔ admin can reject, disable and reset; accounts file is never served (997.061907ms)
+✔ accounts lock after repeated failures (831.308678ms)
+[auth] access request: flood0@example.com
+[auth] access request: flood1@example.com
+[auth] access request: flood2@example.com
+[auth] access request: flood3@example.com
+[auth] access request: flood4@example.com
+[auth] access request: flood5@example.com
+[auth] access request: flood6@example.com
+[auth] access request: flood7@example.com
+[auth] access request: flood8@example.com
+[auth] access request: flood9@example.com
+[auth] access request: flood10@example.com
+[auth] access request: flood11@example.com
+[auth] access request: flood12@example.com
+[auth] access request: flood13@example.com
+[auth] access request: flood14@example.com
+[auth] access request: flood15@example.com
+[auth] access request: flood16@example.com
+[auth] access request: flood17@example.com
+[auth] access request: flood18@example.com
+[auth] access request: flood19@example.com
+[auth] access request: flood20@example.com
+[auth] access request: flood21@example.com
+[auth] access request: flood22@example.com
+[auth] access request: flood23@example.com
+[auth] access request: flood24@example.com
+[auth] access request: flood25@example.com
+[auth] access request: flood26@example.com
+[auth] access request: flood27@example.com
+[auth] access request: flood28@example.com
+[auth] access request: flood29@example.com
+[auth] access request: flood30@example.com
+[auth] access request: flood31@example.com
+[auth] access request: flood32@example.com
+[auth] access request: flood33@example.com
+[auth] access request: flood34@example.com
+[auth] access request: flood35@example.com
+[auth] access request: flood36@example.com
+[auth] access request: flood37@example.com
+[auth] access request: flood38@example.com
+[auth] access request: flood39@example.com
+[auth] access request: flood40@example.com
+[auth] access request: flood41@example.com
+[auth] access request: flood42@example.com
+✔ too many access requests from one network are blocked (107.905305ms)
+✔ too many failed sign-ins from one network are blocked (2405.349722ms)
+✔ beta is inert unless explicitly enabled (1.295205ms)
+✔ beta initializer creates only a new purpose-marked empty environment (157.414042ms)
+✔ beta configuration fails closed on unsafe or incomplete settings (163.389154ms)
+✔ seeding preserves administrators, claimed identities and profiles while revoking removed invitations (458.044365ms)
+✔ beta startup refuses missing administrators and non-beta member records (118.640912ms)
+✔ beta guard enforces the window, closes public/commercial routes and preserves role-protected admin routes (150.948615ms)
+[auth] admin sign-in: admin@example.test from 127.0.0.1
+[auth] admin admin@example.test disabled tester01@beta.codely
+[auth] admin admin@example.test enabled tester01@beta.codely
+[auth] admin admin@example.test reset the password of tester01@beta.codely
+✔ invited tester activates through current auth and admin management remains role-protected (1349.888193ms)
+✔ every experience validates, and every live demo file exists (4.430105ms)
+✔ live demos are honest: status demo (not validated), gate-based review, notes on any deviation (0.593957ms)
+✔ demo documents follow the kit contract (2.179933ms)
+✔ prepareDemo inlines the kit and live config into each demo (9.927526ms)
+✔ the Echo demo synthesises its sound and starts it only from Play (1.147087ms)
+✔ a dark experience takes the kit dark colours, accents, motion, fonts and name (4.534747ms)
+✔ a light experience keeps its light concept and reports a low-contrast accent (0.659375ms)
+✔ a failing text pairing keeps the blueprint background and text (0.66874ms)
+✔ per-field toggles preserve the other settings and project overrides (0.293575ms)
+✔ a kit cleaned by Design Genome v2 applies the same way, and no kit changes nothing (2.231217ms)
+✔ client workspace contracts validate brands, briefs, relationships and secrets (9.821289ms)
+✔ professional client workflow is revision-bound, tenant-isolated and produces a truthful handoff (216.88393ms)
+✔ Code Doctor exposes the approved functional issue categories (2.828915ms)
+✔ Other requires a useful description and preserves it in the report (1.641983ms)
+✔ Code Doctor performs deterministic fixes and does not claim unsupported repair (0.42033ms)
+✔ every animated recipe includes a component-level reduced-motion fallback (4.246955ms)
+✔ registry: punctuation-wrapped names keep their established component IDs (2.948366ms)
+✔ registry: every recipe normalizes with a unique id (2.174245ms)
+✔ registry: query filters and sorts (71.015861ms)
+✔ registry: 2,000-record build and search stay within the performance budget (318.531849ms)
+✔ convert: every component exports to React without class= or inline handlers (110.623213ms)
+✔ convert: Next.js adds "use client" only when there is JavaScript (1.222081ms)
+✔ convert: exports avoid unverified licence claims and disclose Tailwind customization limits (1.003699ms)
+✔ customize: colour substitutions remain consistent in Tailwind source (2.289686ms)
+✔ zip: produces a valid archive header and central directory (1.233477ms)
+✔ store: projects, versions, collections and kits (15.069455ms)
+✔ store: import adds without overwriting (15.748588ms)
+✔ brand: contrast maths and token export (1.808063ms)
+✔ customize: only relevant controls, applied as a scoped block (0.934049ms)
+✔ ai engine: all seven modes return schema-valid results (33.951069ms)
+✔ AI structured results reject unsafe paths and invalid customization types and values (1.310453ms)
+✔ AI registry provenance must identify approved matching resources (0.806612ms)
+✔ sandbox: preview documents are isolated (0.754234ms)
+✔ a11y: injection script is self-contained (0.720525ms)
+✔ tailwind: every hand-written Tailwind version maps to a real component and is safe markup (94.072342ms)
+✔ creative catalog ships three website kits and two connected funnel kits (1.218998ms)
+✔ kit creation returns a canonical project and uses the supplied business context (5.905962ms)
+✔ funnel kits expose connected pages and never simulate a submitted form (1.590818ms)
+✔ visual direction changes preserve content and can be restored (3.137587ms)
+✔ section operations are immutable, canonical and maintain unique ids (4.44423ms)
+✔ content, gradient and motion edits update the rendered project (5.138807ms)
+✔ Creator projects compile through the canonical engine and pass measured Quality checks (27.882746ms)
+✔ planning objectives remain project context and do not leak into generated website copy (18.358151ms)
+✔ every published creative kit is compiler-ready and clears blocking Quality findings (44.000512ms)
+✔ preview rendering rejects unsafe imported design tokens (1.031242ms)
+✔ design direction change preserves motion settings across all directions (5.024484ms)
+✔ design direction change without prior motion settings does not add them (1.00997ms)
+✔ affected set: components exposing accent or ink controls are known (1.710731ms)
+✔ default clipboard/preview: default values never emit invalid accent:/ink: CSS and leave CSS unchanged (all components) (49.310802ms)
+✔ standalone CSS download: style.css equals the default component CSS (affected components) (74.334788ms)
+✔ baseline ZIP: default export carries unchanged CSS and no invalid declarations (affected components) (146.351429ms)
+✔ customized clipboard, preview/export consistency and customized ZIP (affected components) (224.278357ms)
+✔ customized accent swaps hex and rgba forms; ink swaps (1.278667ms)
+✔ existing valid customization still works: other controls change CSS and keep every rule (28.547869ms)
+✔ motion controls affect every running animation without a recipe root selector (4.190764ms)
+✔ motion customization does not override a component reduced-motion fallback (1.433094ms)
+✔ reset motion values preserve the original CSS and JavaScript (1.321793ms)
+✔ a reduced-motion fallback alone does not advertise CSS animation controls (0.965483ms)
+✔ founder environment requires a non-test path, marker and confirmed account (5.165256ms)
+✔ founder mode rejects synthetic paths and recovery mode requires its own marker (0.792056ms)
+✔ a Brand Kit becomes a genome without losing or changing its fields (3.596529ms)
+✔ every Creator direction converts and round-trips through the canonical project validator (3.37015ms)
+✔ serialize and parse are lossless and reject other schemas, versions and oversized input (0.705136ms)
+✔ unsafe or invalid values are rejected or dropped, never passed through (0.899503ms)
+✔ audit labels measured contrast separately from rules of thumb and never claims quality (1.435354ms)
+✔ type scale follows the modular ratio from the base size (0.252387ms)
+✔ CSS export extends Brand Kit tokens and always ships a reduced-motion override (0.806279ms)
+✔ harmony suggestions measure their own contrast and use the colour wheel only as a convention (1.37623ms)
+✔ a variant that breaks a passing contrast check is reported, not silently accepted (1.291994ms)
+✔ the genome copies of Motion Director profile ids and curves match core/motion.js (0.409535ms)
+✔ every Motion Director profile survives Director -> genome -> Director with no loss (2.772087ms)
+✔ Director customisations the genome cannot hold are reported, not silently dropped (0.303776ms)
+✔ a genome without Director data still produces a valid Director config (0.191816ms)
+✔ Design Atlas tokens round-trip through the genome and keep Atlas defaults intact (0.536383ms)
+✔ identities() gives every stored shape from one genome, and Atlas output feeds a valid project (0.567445ms)
+✔ v1 genome is upgraded to v2 and cleanLayers validates each layer independently (0.77259ms)
+✔ surfaces only allows hero gradient and clamps angle (0.374361ms)
+✔ responsive defaults and clamps are applied correctly (0.133872ms)
+✔ serialize includes layers and round-trips through parse (0.298427ms)
+✔ toBrandKit and toDesignSystem pass layers through when requested (0.309446ms)
+✔ validPath accepts correct paths and rejects bad ones (0.155065ms)
+✔ link creates a design system with inherits record and kit never mutated (0.480951ms)
+✔ override records the path and baseline; reset reverts to kit value (0.795845ms)
+✔ override for motion.duration validates through parse (0.235097ms)
+✔ sync detects updates, conflicts, kept, and redundant overrides (1.775744ms)
+✔ sync marks an override as redundant when the project value matches the kit (0.297409ms)
+✔ resolve settles a conflict as project-wins or brand-wins (0.495048ms)
+✔ detach removes the inheritance record (0.184894ms)
+✔ Project.normalize preserves genome layers and inherits, stays backward-compatible (1.613396ms)
+✔ Project.normalize drops bad layers without throwing (0.328471ms)
+✔ Store.validateKit preserves valid layers and rejects bad ones (1.00985ms)
+✔ Creator renders the project hero gradient and respects fluid body type (2.675447ms)
+✔ Creator.render uses motion/type from designSystem in the exported CSS (0.547268ms)
+✔ Creator.applyDirection preserves motion, type, surfaces, responsive, inherits (0.844009ms)
+✔ sync preserves a dirty tree and divergent history, fast-forwards clean work and refreshes locked inputs (1131.937313ms)
+✔ shared catalog contains 250–300 distinct open-source font families (5.898122ms)
+✔ font search supports family and category without loading font files (0.799859ms)
+✔ font stacks retain a safe system fallback (0.370406ms)
+✔ font customization updates the same CSS used by preview and export (0.722174ms)
+✔ Project Context Composer produces bounded scoped instructions and a Design Lock (13.304905ms)
+✔ AI-3 contract exposes validated readiness, progress, usage and recoverable failures (1.964167ms)
+✔ Agent Pack contains verified source, truthful contracts, hashes and authorized assets (27.356281ms)
+✔ Agent Pack rejects unsupported frameworks, unsafe assets and secret-bearing output (3.043162ms)
+✔ Agent Pack reuses the existing professional client handoff contract (13.207493ms)
+✔ knowledge matches the real registry and holds no secrets (85.736511ms)
+✔ generated Knowledge inventory matches every currently approved eligible record (40.660804ms)
+✔ approved resource registry is typed, connected and includes complete Codely 2050 records (4.519318ms)
+✔ completed Codely 2050 experiences preview and export as accessible responsive blueprints (12.679382ms)
+✔ eval: resource search and relationship tools return honest approved records (3.118485ms)
+✔ eval: actual component count and categories come from the registry with no model (5.595893ms)
+✔ eval: search by category and style returns real components (16.830403ms)
+✔ eval: components that do not exist are reported as not found (0.677519ms)
+✔ eval: real source code is returned and bounded (1.453517ms)
+✔ eval: invalid tool arguments and unknown tools are rejected, never executed (1.12909ms)
+✔ orchestrator runs tools in a bounded loop and reports sources (5.706733ms)
+✔ orchestrator stops deterministic and late provider results after cancellation (6.390369ms)
+✔ daily request cap is enforced (3.742852ms)
+✔ orchestrator rejects oversized and mode-forbidden tool calls and caps cumulative execution (8.229683ms)
+▶ CodelyMotion engine
+  ▶ normalize
+    ✔ returns a valid config from empty input (1.489229ms)
+    ✔ clamps values into allowed ranges (0.685142ms)
+    ✔ limits track count to LIMITS.tracks (0.563152ms)
+    ✔ assigns unique ids to tracks (0.859321ms)
+    ✔ strips HTML from names (0.229385ms)
+    ✔ enforces loop trigger needs infinite iterations (1.970052ms)
+    ✔ limits pointer trigger to one track (0.247305ms)
+  ✔ normalize (7.307776ms)
+  ▶ presets
+    ✔ has at least 40 presets (0.224412ms)
+    ✔ every preset normalizes without error (2.378965ms)
+    ✔ every preset compiles without error (6.174278ms)
+    ✔ every preset has a reduced-motion strategy (0.171549ms)
+    ✔ covers all categories (0.629048ms)
+  ✔ presets (10.514607ms)
+  ▶ compile
+    ✔ produces a spec with tracks and total (0.326036ms)
+    ✔ respects exit flag (reversed frames) (0.260012ms)
+    ✔ clamps fast looping opacity to >= 400ms (0.130617ms)
+  ✔ compile (0.846362ms)
+  ▶ exports
+    ✔ CSS export produces keyframes for load trigger (1.903985ms)
+    ✔ CSS export marks unsupported triggers (0.144982ms)
+    ✔ transitions export works for hover presets (0.686969ms)
+    ✔ JS export includes runtime and spec (0.454465ms)
+    ✔ page export produces valid HTML (0.550346ms)
+    ✔ full exports bundle includes all formats (3.09266ms)
+  ✔ exports (7.143831ms)
+  ▶ audit
+    ✔ returns at least the reduced-motion and no-flashing items (0.719485ms)
+    ✔ warns on large movement (0.290926ms)
+  ✔ audit (1.147502ms)
+  ▶ director
+    ✔ normalizeDirector returns valid config from empty input (0.496592ms)
+    ✔ all profiles produce valid director configs (0.192633ms)
+    ✔ directorCSS produces CSS with tokens and reduced-motion (0.835743ms)
+    ✔ directorJS produces runtime with tokens (0.187257ms)
+    ✔ directorGuide produces markdown with rules (0.263196ms)
+    ✔ directorTokens returns all expected fields (0.094779ms)
+    ✔ heroConfig returns a valid Motion Studio config (0.295795ms)
+    ✔ creatorSettings returns expected shape (0.130961ms)
+  ✔ director (3.053366ms)
+  ▶ helpers
+    ✔ easeCSS validates known easings (0.207049ms)
+    ✔ slug produces safe strings (0.190764ms)
+    ✔ clone deep-copies (0.071239ms)
+    ✔ sceneHTML produces markup with data-m attributes (0.054377ms)
+    ✔ SCENE_CSS includes responsive breakpoint (0.043684ms)
+  ✔ helpers (0.718561ms)
+✔ CodelyMotion engine (31.508636ms)
+✔ account save is synced only after a matching confirmed revision (1.413286ms)
+✔ local saves remain device-only until an account revision is confirmed (0.36262ms)
+✔ documented failures preserve the draft and map to honest recovery states (0.792529ms)
+✔ session preflight failure is visible before an account save request starts (0.78932ms)
+✔ account cache cannot leak values after an account switch or sign-out (1.310182ms)
+✔ private asset remains local until finalization returns an owned asset id (1.047147ms)
+✔ account statistics are unavailable unless a confirmed contract payload is supplied (0.324943ms)
+✔ Smart Blocks compose into one validated canonical website project (9.259792ms)
+✔ structured edits are scoped, reviewable, revision-safe and recoverable (11.919302ms)
+✔ compiler produces preview-consistent standalone HTML, tokens, DESIGN.md, JSON and Blueprint ZIP (94.507183ms)
+✔ supported three-page funnel has valid navigation and exports every step (11.256548ms)
+✔ quality engine gates professional exports with measured and heuristic findings (10.126412ms)
+✔ compatibility engine rejects unknown blocks, missing assets, dependency conflicts and unauthorized form endpoints (2.008879ms)
+✔ legacy projects migrate additively and durable projects reopen, duplicate and remain tenant-isolated (11.222831ms)
+✔ sync client sends only canonical project data and rejects unsafe links (5.806882ms)
+✔ lost response and CSRF failures are never retried automatically (0.936178ms)
+✔ sync client never sends a project after account changes or sign-out (0.763064ms)
+✔ account list excludes archived or invalid records and exposes summary fields only (1.031054ms)
+✔ sync discards stale asynchronous read and write results after an account switch (2.428868ms)
+✔ sync reports when a remote write succeeded before the account changed (0.82506ms)
+✔ revision conflicts expose current revision without mutating caller state (1.923238ms)
+✔ canonical project normalizes defaults and rejects unsafe or duplicate records (5.461081ms)
+✔ Project Brain is bounded, user-controlled and refuses credentials (2.503034ms)
+✔ project store isolates tenants, detects stale saves, restores revisions and archives safely (5.900468ms)
+✔ Project Brain persists with revisions, restores, duplicates and stays tenant-isolated (4.536451ms)
+✔ rejected project and Brain mutations do not advance revision or checkpoint history (2.514383ms)
+✔ failed file replacement leaves cached project, revisions and disk unchanged (1.834123ms)
+✔ unreadable or unsupported persisted store fails closed on every attempt (0.803562ms)
+✔ missing save and Brain documents are rejected without creating empty revisions (0.916325ms)
+✔ Knowledge retrieval uses composite resource keys without collisions (523.383733ms)
+✔ search benchmark has at least 100 reviewable queries (361.813131ms)
+✔ contract: shared schema is the verified, unmodified file (10.241301ms)
+✔ contract: the shared example report is valid (6.316281ms)
+✔ contract: a native engine report (fixture run) is valid (31.636715ms)
+✔ contract: native fixture report never passes engine-unverifiable gates (3.75583ms)
+✔ contract: native fixture report keeps every expected fixture failure (2.358842ms)
+✔ contract: an unknown gate status is rejected (1.074782ms)
+✔ contract: FAIL without a failure record is rejected (4.067615ms)
+✔ contract: duplicate component rows are rejected (19.656914ms)
+✔ contract: responsive PASS with measured overflow is rejected (3.966656ms)
+✔ contract: native run without registry hash fails the schema (14.824527ms)
+✔ contract: a missing artifact file is rejected (4.324081ms)
+✔ inventory: 2,186 loaded components with unique registry IDs (8.026137ms)
+✔ fingerprints match the Codex 03 algorithm (sha256 of sorted key=value lines) (19.248229ms)
+✔ static checks catch real structural defects and pass clean code (2.170675ms)
+✔ every loaded component passes the static HTML, CSS and asset checks (72.288041ms)
+✔ zip reader round-trips the app ZIP writer with valid CRCs (1.24584ms)
+✔ engine options: selection, sampling and check validation (5.474394ms)
+✔ index.html loads every recipes-N.js file in numeric order (3.718321ms)
+✔ library framework filters can page beyond the first 100 matches (97.771294ms)
+✔ search intent extracts explicit framework and platform constraints (1.858774ms)
+✔ server retrieval applies natural-language framework constraints (66.079845ms)
+✔ honest no-match handling does not pad results with unrelated components (43.19588ms)
+✔ natural-language discovery ranks the requested component family first (18.2717ms)
+✔ browser and server search share the same leading result for representative queries (85.884563ms)
+✔ shared search remains responsive with more than 2,000 records (6.880491ms)
+✔ Creator Agent Pack requires a session and CSRF and returns a real inspected ZIP without saving (439.021862ms)
+✔ without a session only the sign-in page is served (30.637964ms)
+✔ project API validates CSRF and preserves optimistic revisions (40.419366ms)
+✔ serves the app with security headers (4.430704ms)
+✔ never serves secrets or server code (10.320397ms)
+✔ AI status reports demo mode without a key (1.79423ms)
+✔ AI endpoint validates requests (12.588506ms)
+✔ AI chat endpoint validates requests and reports no provider (515.042037ms)
+✔ authenticated chat rejects malformed histories before provider dispatch (10.299334ms)
+✔ two account sessions preserve conflicting drafts and reject cross-account project access (595.894495ms)
+✔ color: every format round-trips to the same hex (3.370699ms)
+✔ color: seeded randomness and harmonies are deterministic (3.47094ms)
+✔ gradient: normalize clamps hostile input (0.817813ms)
+✔ gradient: every type, interpolation and animation builds clean CSS (17.777087ms)
+✔ gradient: exports are honest about what is possible (3.452654ms)
+✔ gradient: generators are deterministic and keep locked stops (6.410383ms)
+✔ gradient presets: 200+ unique, valid presets (18.717761ms)
+✔ background: 60+ generators across six categories, each declaring real controls (1.093513ms)
+✔ background: every generator builds clean CSS and runnable JS (145.709978ms)
+✔ background: no strobing (no animation faster than half a second) (25.851328ms)
+✔ background: validation caps layers, canvases and untrusted images (1.043407ms)
+✔ background: exports page, react and section variants (2.257929ms)
+✔ background presets: 15 collections, all valid (40.516642ms)
+✔ background: randomizer honours locks and seeds (2.476668ms)
+✔ studio: knowledge core exposes Studio docs, presets and capabilities (479.835134ms)
+✔ Vercel bundles every file served by the authenticated Node handler (2.61477ms)
+ℹ tests 301
+ℹ suites 8
+ℹ pass 301
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32819.645302
+Codely session health verified at http://127.0.0.1:43165
+
+> codely-ui-library@2.0.0 e2e
+> node tests/e2e.js
+
+PASS signed out: only the sign-in page
+PASS signed in: the app loads
+PASS successful member login opens the homepage
+PASS successful login closes the sidebar and gives the homepage the full viewport width
+PASS homepage topbar and first fold use the viewport without excess space {"top":0,"headerBottom":69,"eyebrow":172.046875,"gap":103.046875,"overflow":0}
+PASS hamburger opens the sidebar with an accurate expanded state
+PASS hamburger closes the sidebar with an accurate expanded state
+PASS empty command results clear stale active-option references and announce the state
+PASS command-menu arrows cannot reference a missing option
+PASS updated command results expose a valid active option
+PASS Escape closes the mobile command menu and restores its opener
+PASS account-menu focus is clearly visible in dark theme {"ratio":11.038414606408876,"width":3}
+PASS account-menu Escape restores its trigger in dark theme
+PASS account-menu focus is clearly visible in midnight theme {"ratio":14.024421671965204,"width":3}
+PASS account-menu Escape restores its trigger in midnight theme
+PASS account-menu focus is clearly visible in light theme {"ratio":17.972038728854834,"width":3}
+PASS account-menu Escape restores its trigger in light theme
+PASS account email is read-only
+PASS profile name can be set only once
+PASS settings shows the current authenticated account and a supported account action
+PASS settings accurately separates authentication from unavailable workspace sync
+PASS settings distinguishes browser-local workspace data from explicit account copies
+PASS closed legacy dialogs are hidden from focus and the accessibility tree
+PASS Ask Codely opens with dialog semantics and moves focus to its input
+PASS closing Ask Codely restores focus to its trigger
+PASS component drawer opens as a named modal and moves focus inside
+PASS closing the component drawer restores focus to its trigger
+PASS viewing a component does not add Recently Used
+PASS successful recipe copy adds Recently Used
+PASS Recently Used explains its clipboard-based meaning
+PASS Code Doctor has complete issue categories and Other details
+PASS Code Doctor validates missing Other description
+PASS Code Doctor preserves the reported Other context
+PASS Mascot Studio selection updates pose and description
+PASS mascot popup uses the currently selected state
+PASS profile photo appears across account surfaces
+[auth] admin sign-in: admin-e2e@example.com from 127.0.0.1
+PASS successful admin login opens the homepage before explicit console navigation
+PASS admin create button label fits with the sidebar open
+PASS admin can choose 1 to 12 months of access
+[auth] admin admin-e2e@example.com created paid member new-paid@example.com
+PASS admin can create a paid member with a chosen access period
+PASS created member appears in the account list
+PASS admin account actions fit without overlap
+PASS admin account action labels stay inside their buttons
+PASS admin access-period dropdown stays native inside the scrolling table
+PASS renewal selector and button do not overlap
+PASS admin accounts are limited to 20 per page
+PASS admin account search finds a member
+PASS admin can open the remaining account page
+PASS admin account actions remain visible in dark theme
+PASS admin account actions remain visible in midnight theme
+PASS admin account actions remain visible in light theme
+PASS admin account actions stay grouped at 360px
+PASS admin account search and paging fit at 360px {"searchClient":286,"searchScroll":286,"pagerClient":286,"pagerScroll":286}
+PASS expired member sees a clear renewal message and cannot enter the app
+PASS reduced-motion sign-in uses a static indicator while preserving its loading status {"animation":"none","text":"Signing in…","media":true,"visible":true}
+PASS renders #home
+PASS renders #components
+PASS renders #component/neon-glow-button
+PASS renders #templates
+PASS renders #learn
+PASS renders #about
+PASS renders #nope-404
+PASS renders #library
+PASS renders #explore
+PASS enlarged preview has an accessible name at 390px
+PASS enlarged preview moves focus inside and prevents background focus at 390px {"inside":true,"active":"cx-iconbtn","nonInert":[]}
+PASS background controls cannot take focus behind enlarged preview at 390px {"inside":true,"active":"cx-iconbtn"}
+PASS closing enlarged preview restores its opener at 390px
+PASS Escape inside the isolated preview closes the enlarged dialog at 390px
+PASS iframe Escape restores focus to the preview opener at 390px
+PASS enlarged preview has an accessible name at 1440px
+PASS enlarged preview moves focus inside and prevents background focus at 1440px {"inside":true,"active":"cx-iconbtn","nonInert":[]}
+PASS background controls cannot take focus behind enlarged preview at 1440px {"inside":true,"active":"cx-iconbtn"}
+PASS closing enlarged preview restores its opener at 1440px
+PASS Escape inside the isolated preview closes the enlarged dialog at 1440px
+PASS iframe Escape restores focus to the preview opener at 1440px
+PASS natural-language component search ranks the requested family
+PASS no-match search stays honest and labels partial alternatives separately
+PASS Find My Component includes target implementation compatibility
+PASS platform pages label manual guidance without implying a native connection
+PASS platform pages disclose unsupported project publishing
+PASS public metadata distinguishes recipe inventory from independent verification
+PASS about page presents the approved founder story
+PASS about page uses the approved AI Era positioning
+PASS about page preserves the approved founder role
+PASS about page connects the founder story to original and AI-assisted audiences
+PASS about page includes the approved founder letter, timeline and feedback status
+PASS about page does not offer a feedback action before the workflow exists
+PASS about page distinguishes the working ecosystem from future plans
+PASS about ecosystem link resolves: #create
+PASS about ecosystem link resolves: #components
+PASS about ecosystem link resolves: #prompts
+PASS about ecosystem link resolves: #playground
+PASS about ecosystem link resolves: #brand-kits
+PASS about ecosystem link resolves: #ai
+PASS about ecosystem remains visible in dark theme
+PASS about ecosystem remains visible in midnight theme
+PASS about ecosystem remains visible in light theme
+PASS about page fits at 360px without horizontal overflow
+PASS creator opens with five complete kits
+PASS new Creator project reports its confirmed device-local state
+PASS website kit opens as an editable multi-page project
+PASS creator guidance points to real inline gradient controls
+PASS Creator exposes unsaved changes without implying account synchronization
+PASS unsaved creator work recovers after refresh
+PASS recovery notice remains visually distinct
+PASS recovered work can be discarded without changing the saved project
+PASS website edits save to the canonical local project
+PASS saved website reopens with edited content
+PASS creator loads the verified account-sync transport
+PASS local Creator project offers explicit account sync
+PASS account sync requires explicit opt-in and explains local preservation
+PASS confirmed account creation stores and displays only the server revision
+PASS linked account copy displays the explicit confirmed revision
+PASS a second signed-in browser can create a real account revision
+PASS revision conflict never advances the confirmed link or overwrites the saved local project
+PASS reload keeps the complete local draft as a separate local backup
+PASS reloaded account copy remains confirmed instead of becoming an unsaved local change
+PASS the account copy can advance again independently
+PASS a conflicting local draft can become a separate private account project
+PASS export dialog shows the canonical measured Quality review
+PASS compiled project package downloads as a real ZIP with source and Blueprint
+PASS Agent Pack download matches the reviewed files
+PASS Agent Pack contains implementation, setup and manifest
+PASS creative project history lists saved revisions
+PASS a saved creative revision can be restored
+PASS funnel kit opens with a transparent connected flow
+PASS creative previews keep the opaque-origin sandbox boundary
+PASS creative editor remains usable in dark theme
+PASS creative editor remains usable in midnight theme
+PASS creative editor remains usable in light theme
+PASS creative editor fits at 360px without page overflow
+PASS framework support renders 10 visual cards
+PASS every framework support card has a visual mark
+PASS framework support remains visible in dark theme
+PASS framework support remains visible in midnight theme
+PASS framework support remains visible in light theme
+PASS framework support cards fit at 360px
+PASS 49 reviewed prompts render (42 + 7 creative Phase 8 profiles)
+PASS prompt search finds the new platform option
+PASS prompt composer lists the four real saved creative projects plus no-context
+PASS portable instruction includes selected project context
+PASS comprehensive output includes the selected project page structure
+PASS portable Markdown downloads with complete implementation guidance
+PASS continuation brief works without hosted AI
+PASS component detail links to a contextual implementation brief
+PASS project created with item via menu
+PASS toggle collection removes (no duplicates)
+PASS collection add
+PASS favorite saved
+PASS project detail lists item
+PASS undo works
+PASS redo works
+PASS version saved
+PASS restore creates new version
+PASS visual controls render (13)
+PASS console shows runtime error
+PASS Brand Kit applies a font from the shared catalog to live configuration
+PASS validation message on empty name
+PASS brand kit saved and active
+PASS kit variant on detail page
+PASS Playground font choice updates generated CSS
+PASS Playground preview uses the same selected font source
+PASS Playground preview applies the selected font to the target
+PASS font selector trigger exposes its field name, not only the selected value
+PASS font listbox has an accessible name
+PASS font selector supports keyboard selection at 390px
+PASS Escape dismisses the mobile font list and restores trigger focus
+PASS accessibility findings explain impact and remediation
+PASS Copy fix prompt writes actionable guidance
+PASS dashboard shows project
+PASS settings shows demo mode
+PASS sound settings explain opt-in browser behavior
+PASS sound preference and volume persist only after opt-in
+PASS collections page shows mine
+PASS demo mode shown
+PASS empty prompt validation
+PASS generate result with actions
+PASS history entry
+PASS remix -> Neon Glow Button remixes
+PASS repair -> Repaired code
+PASS explain -> Code explained
+PASS convert -> Converted to react
+PASS brand -> Neon Glow Button in Acme
+PASS page -> Landing page (7 sections)
+PASS cancel works
+PASS AI result opens in playground
+PASS home search uses ranked approved resources before offering AI generation
+PASS 11 lessons
+PASS lesson renders with try-it
+PASS legacy pricing route redirects to account and pricing links are removed
+PASS about
+PASS Tailwind tab on a component with a Tailwind version
+PASS code format tabs identify their shared tab panel
+PASS End activates and focuses the last code format
+PASS Home activates the first code format with roving tab focus
+PASS the HTML format exposes its real implementation files
+PASS file tabs switch the labelled code panel with arrow keys
+PASS Copy writes the source displayed in the selected file panel
+PASS File download matches the selected code panel
+PASS Tailwind code shown
+PASS Tailwind tab discloses which customizations cannot be converted to utility classes
+PASS playground editor has syntax colouring
+PASS Remix deep link renders the edited component in an opaque sandbox
+PASS Remix blocks network requests and form submissions
+PASS Remix copies the edited implementation
+PASS invalid Remix IDs cannot reuse the previous editor
+PASS skip link moves focus without a 404
+PASS legacy previews use the sandbox document (CSP)
+PASS loaded legacy preview retains an opaque sandbox and restrictive CSP
+PASS legacy page title follows its heading
+PASS standalone compiled home page renders
+PASS standalone gradient is applied
+PASS standalone form does not simulate or send a submission
+PASS no console errors
+All browser checks passed
+
+> codely-ui-library@2.0.0 e2e:chat-retry
+> node tests/e2e-chat-retry.js
+
+PASS latest retry and original user turn
+PASS historical, multiple, repeated, exact history and preserved later exchange
+PASS authenticated refresh
+PASS independent tab starts without the previous transcript
+PASS original page context after reopening a real local project
+PASS visible 400 without automatic retry
+PASS protected errors and recovery from structured SSE failure
+PASS cancel, retry and active request exclusion
+PASS new chat prevents a late response from changing the new conversation
+PASS sign-out and a different account cannot restore earlier turns
+PASS new chat clears saved history
+PASS local helper still works without a configured provider

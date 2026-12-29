@@ -1,0 +1,14 @@
+6c9a7d1753bed0c882c51796904bbca982f880e8
+c33604a6ccd0025806b481eef6cc2f1472ff31a0
+24de2536be0cc5c0ebf55a8f71b2bffbb5540f58
+ CODELY_PROGRESS.md                       | 11 +++++++++++
+ CODELY_TASK_OWNERSHIP.md                 |  5 +++++
+ core/creator.js                          |  4 ++--
+ core/project-compiler.js                 | 11 ++++++++++-
+ lab.js                                   |  8 +++++---
+ platform/shell.js                        |  1 +
+ server/agent-pack.js                     |  2 +-
+ tests/creator.test.js                    | 11 +++++++++++
+ tests/e2e.js                             | 17 +++++++++++++++++
+ tests/intelligent-infrastructure.test.js |  2 ++
+ 10 files changed, 65 insertions(+), 7 deletions(-)

@@ -1,0 +1,12 @@
+3d67083ed51d33d77a65eb4f96eb1782795f57c0
+adf30a8d3421a04548694cc9315dd1eb5c057bab
+5fc8e0971991f2e4c6e3ba40595998db9c27a751
+ CODELY_PROGRESS.md                         |   7 ++
+ CODELY_TASK_OWNERSHIP.md                   |   5 ++
+ docs/quality/FRONTEND_MOTION_REVIEW.md     |  37 ++++++++
+ docs/quality/FRONTEND_RELEASE_READINESS.md | 135 +++++++++++++++++++++++++++++
+ lab.js                                     |   8 +-
+ platform/shell.js                          |   1 +
+ tests/e2e.js                               |  17 ++++
+ tools/frontend-motion-review.cjs           |  62 +++++++++++++
+ 8 files changed, 269 insertions(+), 3 deletions(-)

@@ -1,0 +1,6 @@
+html ["index.html","style.css"] runtime declaration absent
+react ["NeonGlowButton.jsx","NeonGlowButton.css"] runtime declaration absent
+tsx ["NeonGlowButton.tsx","NeonGlowButton.css"] runtime declaration absent
+next ["components/NeonGlowButton.tsx","components/NeonGlowButton.css","app/neon-glow-button/page.tsx"] runtime declaration absent
+tailwind ["neon-glow-button.tailwind.html"] runtime declaration absent
+systeme ["neon-glow-button.systeme.html"] runtime declaration absent
