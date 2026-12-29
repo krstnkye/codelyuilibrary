@@ -1,5 +1,15 @@
 # Codely task ownership
 
+## Active URC-02 retry contract batch
+
+Codex 01 owns the isolated `codex/urc02-retry-contract` documentation batch:
+`CODELY_MASTER_INTEGRATION_REGISTER.md`, this claim, and
+`docs/quality/urc02/ASK_CODELY_RETRY_CONTRACT.md`. Codex 02 owns the
+`app.js` chat retry repair on a separate branch. Codex 01 reviews the server
+contract and reconciles the completed repair; Codex 03 independently accepts
+the exact reconciled application commit. No runtime file is claimed by this
+documentation batch. Release the documentation claim after publication.
+
 ## Current four-agent stewardship (2026-12-22)
 
 Claude Code 02 is unavailable indefinitely. Its published branches remain preserved; the exact source inventory, overlap rules and handoff are in `docs/quality/urc02/CLAUDE02_RECOVERY_AND_OWNERSHIP.md`. Historical Claude 02 entries below are provenance, not active file claims.

@@ -1,5 +1,20 @@
 # Codely lead integration register
 
+## URC-02 application health gate (2026-12-29)
+
+| Item | Exact source and decision | Owner and next action |
+| --- | --- | --- |
+| Accepted creative base | `codex/claude02-followup` `a656a11fac30a2918c6aa59947ee8c3cc9aae4ed`; conditionally accepted for its creative scope by Codex 03. Current isolated founder review on port 8080 remains at this SHA. | Codex 01 preserves it while repair is reviewed. |
+| Application-health candidate | `codex/application-health` `6205fcf34413ac85b8f64fb91ae3a92aeb0b4d7a`; one application commit after `a656a11`. Codex 03 **rejected** full scope because historical Ask Codely retry sends an assistant-final transcript and receives HTTP 400. Other scoped passes do not clear this gate. | Codex 02 repairs `app.js`; Codex 01 checks API compatibility. |
+| Independent evidence | `qa/agent03-urc01-acceptance` `53a883c4f8b4eabdabef95faf745a5b0e33ed6a3`, `docs/quality/urc02/APPLICATION_HEALTH_ACCEPTANCE.md` and `evidence/application-health-6205fcf/retry-contract.*`. | Codex 03 repeats the exact synthetic sequence on the reconciled SHA. |
+| Track B | PR #5 `9cde61494c3c466dbb8ec2b52b38677575c878be` diverges from the creative branch at URC-01 main. | Separate reconciliation and independent acceptance; do not include in the retry repair. |
+| Retry contract | `docs/quality/urc02/ASK_CODELY_RETRY_CONTRACT.md` on this documentation branch. The server's assistant-final rejection remains required. No server change is justified by the observed defect. | Codex 02 publishes a focused UI repair; Codex 01 imports it into an isolated application candidate and reports its exact SHA; Codex 03 independently accepts before promotion. |
+
+URC-02 promotion, beta activation and production remain **HOLD**. The QA
+report's 299/299 repository tests and other scoped passes are not full
+application acceptance. Founder data, main, frozen beta and the running
+review server are unchanged by this documentation batch.
+
 Status: active isolated rehearsal; production release **HOLD**. Candidate branch: `codex/unified-rehearsal-next`, based on `dc02ee12b2b912077fc94329bee3f2bbcf663f48`. Main, founder data, the frozen beta and protected branches are unchanged.
 
 ## Workstream completion matrix
