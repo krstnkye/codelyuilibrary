@@ -1,0 +1,6 @@
+PASS interrupted CRLF stream presents retry and excludes partial answer
+PASS complete CRLF response renders
+Observed final turn {"role":"assistant","content":"QA answer for Different request"}
+Server input validator 400 The last message must be from the user.
+FAIL retry sends original request after another chat message
+Observed synthetic request prompts through retry ["Retry this request","Different request"]

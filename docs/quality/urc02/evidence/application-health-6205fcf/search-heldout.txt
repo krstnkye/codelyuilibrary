@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "registryCount": 2186,
+  "knowledgeCount": 2186,
+  "cases": [
+    {
+      "id": "H01",
+      "query": "Soft Bounce Button",
+      "elapsedMs": 20.053,
+      "ids": [
+        "soft-bounce-button",
+        "soft-button",
+        "soft-shadow-button",
+        "neon-glow-button",
+        "gradient-border-button"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "H02",
+      "query": "soft bounc button",
+      "elapsedMs": 15.991,
+      "ids": [
+        "soft-bounce-button",
+        "soft-button",
+        "soft-shadow-button",
+        "neon-glow-button",
+        "gradient-border-button"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "H03",
+      "query": "pindutan",
+      "elapsedMs": 43.868,
+      "ids": [
+        "soft-bounce-button",
+        "pulse-button",
+        "neon-glow-button",
+        "shine-sweep-button",
+        "arrow-slide-button"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "H04",
+      "query": "dialog popup",
+      "elapsedMs": 20.415,
+      "ids": [
+        "exit-intent-popup",
+        "timed-popup",
+        "two-step-opt-in-popup",
+        "recent-sale-popup",
+        "exit-intent-discount-popup"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "H05",
+      "query": "React navigation",
+      "elapsedMs": 21.936,
+      "ids": [
+        "pill-navigation",
+        "tab-navigation-with-badge",
+        "bottom-navigation-bar",
+        "breadcrumb-navigation-bar",
+        "sidebar-navigation-with-icons"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "H06",
+      "query": "Systeme.io pricing",
+      "elapsedMs": 22.831,
+      "ids": [
+        "highlighted-pricing-card",
+        "three-tier-pricing-table",
+        "monthly-yearly-pricing-toggle",
+        "pricing-comparison-table",
+        "glass-pricing-card"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "H07",
+      "query": "luxury editorial hero",
+      "elapsedMs": 30.953,
+      "ids": [
+        "minimal-serif-editorial-hero",
+        "glass-hero",
+        "magazine-editorial-layout",
+        "editorial-callout-quote",
+        "drop-cap-and-pull-quote-typography"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "H08",
+      "query": "drag drop file uploader",
+      "elapsedMs": 41.22,
+      "ids": [
+        "drag-and-drop-file-uploader",
+        "file-upload-drop-zone",
+        "sortable-drag-and-drop-list",
+        "kanban-drag-and-drop-board",
+        "upload-your-first-file-state"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "H09",
+      "query": "quantum teleportation widget",
+      "elapsedMs": 4.428,
+      "ids": [],
+      "status": "PASS"
+    },
+    {
+      "id": "H10",
+      "query": "unicorn blockchain teleporter",
+      "elapsedMs": 1.823,
+      "ids": [],
+      "status": "PASS"
+    },
+    {
+      "id": "H11",
+      "query": "animated cursor effect",
+      "elapsedMs": 28.076,
+      "ids": [
+        "smooth-follower-cursor",
+        "sparkle-trail-cursor",
+        "spotlight-reveal-cursor",
+        "cursor-label-bubble",
+        "blend-mode-cursor"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "H12",
+      "query": "Next.js analytics dashboard",
+      "elapsedMs": 15.896,
+      "ids": [
+        "analytics-stat-dashboard",
+        "kpi-dashboard-cards",
+        "dashboard-sidebar-layout",
+        "dashboard-welcome-banner",
+        "goal-progress-dashboard-card"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "passed": 12,
+  "failed": 0
+}

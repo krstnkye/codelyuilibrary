@@ -1,0 +1,101 @@
+PASS 1440 a11y {"heads":["Accessibility check"],"overflow":0,"content":46012,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 about {"heads":["Built by a creator, for creators."],"overflow":0,"content":5716,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 ai {"heads":["AI Studio"],"overflow":0,"content":46453,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 animations {"heads":["Animations"],"overflow":0,"content":3129,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 brand-kits {"heads":["Brand kits"],"overflow":0,"content":271,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 checker {"heads":["Code Checker"],"overflow":0,"content":232,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 collections {"heads":["Collections"],"overflow":0,"content":902,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 component/neon-glow-button {"heads":["Neon Glow Button"],"overflow":0,"content":2458,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 components {"heads":["Components"],"overflow":0,"content":3535,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 create {"heads":["What are you creating?"],"overflow":0,"content":1087,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 create/2050 {"heads":["Codely 2050"],"overflow":0,"content":3678,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 create/atlas {"heads":["Design Atlas"],"overflow":0,"content":634,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 create/background {"heads":["Background Maker"],"overflow":0,"content":7205,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 create/director {"heads":["Motion Director"],"overflow":0,"content":5595,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 create/gradient {"heads":["Gradient Maker"],"overflow":0,"content":2076,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 create/motion {"heads":["Motion Studio"],"overflow":0,"content":7040,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 create/packs {"heads":["Workflow Packs"],"overflow":0,"content":1903,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 create/reference {"heads":["Reference Studio"],"overflow":0,"content":3264,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 create/saved {"heads":["My designs"],"overflow":0,"content":304,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 create/studio {"heads":["Your imagination.Your canvas. Your code."],"overflow":0,"content":7992,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 create/unified {"heads":["Your imagination.Your canvas. Your code."],"overflow":0,"content":7992,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 dashboard {"heads":["Dashboard"],"overflow":0,"content":987,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 doctor {"heads":["Code Doctor"],"overflow":0,"content":342,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 explore {"heads":["Component Explorer"],"overflow":0,"content":4241,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 favorites {"heads":["Favorites"],"overflow":0,"content":170,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 finder {"heads":["Find My Component"],"overflow":0,"content":507,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 home {"heads":["Build interfaces without starting from zero."],"overflow":0,"content":5093,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 learn {"heads":["Learn"],"overflow":0,"content":1742,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 library {"heads":["Code Library"],"overflow":0,"content":1446,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 platform-clickfunnels {"heads":["ClickFunnels"],"overflow":0,"content":2669,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 platform-highlevel {"heads":["HighLevel"],"overflow":0,"content":2689,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 platform-kartra {"heads":["Kartra"],"overflow":0,"content":2600,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 platform-shopify {"heads":["Shopify"],"overflow":0,"content":2645,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 platform-squarespace {"heads":["Squarespace"],"overflow":0,"content":2744,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 platform-systeme {"heads":["Systeme.io"],"overflow":0,"content":2750,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 platform-webflow {"heads":["Webflow"],"overflow":0,"content":2764,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 platform-wix {"heads":["Wix"],"overflow":0,"content":2652,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 platform-wordpress {"heads":["WordPress"],"overflow":0,"content":2694,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 playground {"heads":["Untitled component"],"overflow":0,"content":2493,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 pricing {"heads":["Your account"],"overflow":0,"content":525,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 projects {"heads":["Projects"],"overflow":0,"content":596,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 prompts {"heads":["Prompts"],"overflow":0,"content":8720,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 recent {"heads":["Recently Used"],"overflow":0,"content":158,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 search {"heads":["Search"],"overflow":0,"content":48,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 sections {"heads":["Sections"],"overflow":0,"content":3465,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 settings {"heads":["Settings"],"overflow":0,"content":1451,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 share/invalid {"heads":["Share link"],"overflow":0,"content":110,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 showcase {"heads":["A modern UI libraryfor builders."],"overflow":0,"content":6556,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 studio {"heads":["Mascot Animation Studio"],"overflow":0,"content":556,"boundary":false,"errors":[],"requests":[]}
+PASS 1440 templates {"heads":["Templates"],"overflow":0,"content":1225,"boundary":false,"errors":[],"requests":[]}
+PASS 360 a11y {"heads":["Accessibility check"],"overflow":0,"content":46012,"boundary":false,"errors":[],"requests":[]}
+PASS 360 about {"heads":["Built by a creator, for creators."],"overflow":0,"content":5716,"boundary":false,"errors":[],"requests":[]}
+PASS 360 ai {"heads":["AI Studio"],"overflow":0,"content":46453,"boundary":false,"errors":[],"requests":[]}
+PASS 360 animations {"heads":["Animations"],"overflow":0,"content":3129,"boundary":false,"errors":[],"requests":[]}
+PASS 360 brand-kits {"heads":["Brand kits"],"overflow":0,"content":271,"boundary":false,"errors":[],"requests":[]}
+PASS 360 checker {"heads":["Code Checker"],"overflow":0,"content":232,"boundary":false,"errors":[],"requests":[]}
+PASS 360 collections {"heads":["Collections"],"overflow":0,"content":902,"boundary":false,"errors":[],"requests":[]}
+PASS 360 component/neon-glow-button {"heads":["Neon Glow Button"],"overflow":0,"content":2458,"boundary":false,"errors":[],"requests":[]}
+PASS 360 components {"heads":["Components"],"overflow":0,"content":3535,"boundary":false,"errors":[],"requests":[]}
+PASS 360 create {"heads":["What are you creating?"],"overflow":0,"content":1087,"boundary":false,"errors":[],"requests":[]}
+PASS 360 create/2050 {"heads":["Codely 2050"],"overflow":0,"content":3678,"boundary":false,"errors":[],"requests":[]}
+PASS 360 create/atlas {"heads":["Design Atlas"],"overflow":0,"content":634,"boundary":false,"errors":[],"requests":[]}
+PASS 360 create/background {"heads":["Background Maker"],"overflow":0,"content":3872,"boundary":false,"errors":[],"requests":[]}
+PASS 360 create/director {"heads":["Motion Director"],"overflow":0,"content":5595,"boundary":false,"errors":[],"requests":[]}
+PASS 360 create/gradient {"heads":["Gradient Maker"],"overflow":0,"content":2076,"boundary":false,"errors":[],"requests":[]}
+PASS 360 create/motion {"heads":["Motion Studio"],"overflow":0,"content":7040,"boundary":false,"errors":[],"requests":[]}
+PASS 360 create/packs {"heads":["Workflow Packs"],"overflow":0,"content":1903,"boundary":false,"errors":[],"requests":[]}
+PASS 360 create/reference {"heads":["Reference Studio"],"overflow":0,"content":3264,"boundary":false,"errors":[],"requests":[]}
+PASS 360 create/saved {"heads":["My designs"],"overflow":0,"content":304,"boundary":false,"errors":[],"requests":[]}
+PASS 360 create/studio {"heads":["Your imagination.Your canvas. Your code."],"overflow":0,"content":7992,"boundary":false,"errors":[],"requests":[]}
+PASS 360 create/unified {"heads":["Your imagination.Your canvas. Your code."],"overflow":0,"content":7992,"boundary":false,"errors":[],"requests":[]}
+PASS 360 dashboard {"heads":["Dashboard"],"overflow":0,"content":987,"boundary":false,"errors":[],"requests":[]}
+PASS 360 doctor {"heads":["Code Doctor"],"overflow":0,"content":342,"boundary":false,"errors":[],"requests":[]}
+PASS 360 explore {"heads":["Component Explorer"],"overflow":0,"content":4241,"boundary":false,"errors":[],"requests":[]}
+PASS 360 favorites {"heads":["Favorites"],"overflow":0,"content":170,"boundary":false,"errors":[],"requests":[]}
+PASS 360 finder {"heads":["Find My Component"],"overflow":0,"content":507,"boundary":false,"errors":[],"requests":[]}
+PASS 360 home {"heads":["Build interfaces without starting from zero."],"overflow":0,"content":5093,"boundary":false,"errors":[],"requests":[]}
+PASS 360 learn {"heads":["Learn"],"overflow":0,"content":1742,"boundary":false,"errors":[],"requests":[]}
+PASS 360 library {"heads":["Code Library"],"overflow":0,"content":1446,"boundary":false,"errors":[],"requests":[]}
+PASS 360 platform-clickfunnels {"heads":["ClickFunnels"],"overflow":0,"content":2669,"boundary":false,"errors":[],"requests":[]}
+PASS 360 platform-highlevel {"heads":["HighLevel"],"overflow":0,"content":2689,"boundary":false,"errors":[],"requests":[]}
+PASS 360 platform-kartra {"heads":["Kartra"],"overflow":0,"content":2600,"boundary":false,"errors":[],"requests":[]}
+PASS 360 platform-shopify {"heads":["Shopify"],"overflow":0,"content":2645,"boundary":false,"errors":[],"requests":[]}
+PASS 360 platform-squarespace {"heads":["Squarespace"],"overflow":0,"content":2744,"boundary":false,"errors":[],"requests":[]}
+PASS 360 platform-systeme {"heads":["Systeme.io"],"overflow":0,"content":2750,"boundary":false,"errors":[],"requests":[]}
+PASS 360 platform-webflow {"heads":["Webflow"],"overflow":0,"content":2764,"boundary":false,"errors":[],"requests":[]}
+PASS 360 platform-wix {"heads":["Wix"],"overflow":0,"content":2652,"boundary":false,"errors":[],"requests":[]}
+PASS 360 platform-wordpress {"heads":["WordPress"],"overflow":0,"content":2694,"boundary":false,"errors":[],"requests":[]}
+PASS 360 playground {"heads":["Untitled component"],"overflow":0,"content":2493,"boundary":false,"errors":[],"requests":[]}
+PASS 360 pricing {"heads":["Your account"],"overflow":0,"content":525,"boundary":false,"errors":[],"requests":[]}
+PASS 360 projects {"heads":["Projects"],"overflow":0,"content":596,"boundary":false,"errors":[],"requests":[]}
+PASS 360 prompts {"heads":["Prompts"],"overflow":0,"content":8720,"boundary":false,"errors":[],"requests":[]}
+PASS 360 recent {"heads":["Recently Used"],"overflow":0,"content":158,"boundary":false,"errors":[],"requests":[]}
+PASS 360 search {"heads":["Search"],"overflow":0,"content":48,"boundary":false,"errors":[],"requests":[]}
+PASS 360 sections {"heads":["Sections"],"overflow":0,"content":3465,"boundary":false,"errors":[],"requests":[]}
+PASS 360 settings {"heads":["Settings"],"overflow":0,"content":1451,"boundary":false,"errors":[],"requests":[]}
+PASS 360 share/invalid {"heads":["Share link"],"overflow":0,"content":110,"boundary":false,"errors":[],"requests":[]}
+FAIL 360 showcase {"heads":["A modern UI libraryfor builders.",", and always give a way forward: a home link, search, or retry button.Copy InstallationFlip back"],"overflow":0,"content":6572,"boundary":false,"errors":[],"requests":[]}
+PASS 360 studio {"heads":["Mascot Animation Studio"],"overflow":0,"content":556,"boundary":false,"errors":[],"requests":[]}
+PASS 360 templates {"heads":["Templates"],"overflow":0,"content":1225,"boundary":false,"errors":[],"requests":[]}
+Route samples 100 over 50 routes

@@ -1,0 +1,48 @@
+✔ AI-1 per-account budgets and account-only usage (47.475866ms)
+✔ AI-1 Studio and chat share the account allowance (1.795495ms)
+✔ AI-1 configured server cap and free deterministic answers (8.832202ms)
+✔ AI-1 malformed input does not spend allowance (0.397957ms)
+✔ AI-1 provider failure is surfaced and counts dispatched attempt (3.622652ms)
+✔ AI-1 cancellation signal reaches provider and rejects cancelled generation (0.827261ms)
+✔ AI-1 at most six executed tools across rounds (121.077463ms)
+✔ AI-1 maximum four tool rounds plus final response (55.822445ms)
+✔ AI-1 reject unknown tool batch before execution (6.692851ms)
+✔ AI-1 reject oversized tool batch before execution (8.028346ms)
+✔ AI-1 cancellation stops tool dispatch even if adapter returns late (1.449197ms)
+✔ AI-2 resource tools are available in developer mode (0.119606ms)
+✔ AI-2 Smart Match anchors obey requested compatibility (0.383588ms)
+✔ AI-2 invalid property type rejected (17.064532ms)
+✔ AI-2 rejects unsafe path "../x.js" (0.429767ms)
+✔ AI-2 rejects unsafe path "/x.js" (0.265734ms)
+✔ AI-2 rejects unsafe path "C:\\temp\\x.js" (0.092582ms)
+✔ AI-2 rejects unsafe path "\\\\host\\share.js" (0.049776ms)
+✔ AI-2 rejects unsafe path "a\u0000.js" (0.546109ms)
+✔ AI-2 unsupported framework rejected (0.873585ms)
+✔ AI-2 claimed registry provenance requires identifiers (0.185129ms)
+✔ runtime generated IDs exactly match eligible published recipes (390.33882ms)
+✔ Creator discards late get result after account switch (5.528359ms)
+✔ Creator discards late save result after account switch (1.351924ms)
+✔ AI-1 execution enforces active mode allowlist independent of declarations (2.257031ms)
+✔ account sync client preserves both drafts across two sessions and rejects cross-account access (3930.188759ms)
+✔ AI status is account scoped over authenticated HTTP (38.234658ms)
+✔ unauthenticated AI routes reject requests (9.59281ms)
+✔ unknown or cross-account project context is rejected before provider use (6.926104ms)
+✔ beta is inert unless explicitly enabled (38.517347ms)
+✔ beta initializer creates only a new purpose-marked empty environment (610.477726ms)
+✔ beta configuration fails closed on unsafe or incomplete settings (315.536423ms)
+✔ seeding preserves administrators, claimed identities and profiles while revoking removed invitations (1884.376249ms)
+✔ beta startup refuses missing administrators and non-beta member records (624.260379ms)
+✔ beta guard enforces the window, closes public/commercial routes and preserves role-protected admin routes (285.426914ms)
+[auth] admin sign-in: admin@example.test from 127.0.0.1
+[auth] admin admin@example.test disabled tester01@beta.codely
+[auth] admin admin@example.test enabled tester01@beta.codely
+[auth] admin admin@example.test reset the password of tester01@beta.codely
+✔ invited tester activates through current auth and admin management remains role-protected (3109.127898ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14216.306164

@@ -2,6 +2,8 @@
 
 **HOLD for major creative integration.** URC-01 technical acceptance still applies to main. Controlled beta and production remain on hold pending the separate operational decision gates.
 
+The subsequent PR #9 application-health candidate has a separate [exact-head acceptance decision](APPLICATION_HEALTH_ACCEPTANCE.md).
+
 ## Repository and candidate decisions
 
 GitHub main and the URC-01 integration branch both resolve to `d9b59e2195649b9cc027289cb2eb7336ae009466`. The detached PR #5–#8 and recovery checkouts were clean and shared that exact merge base with main. The tested application revisions came from the published Git objects. The follow-up candidates used locked dependencies, copied into clean checkouts only after comparing lockfiles byte for byte. The Cloud browser was Chromium 156.0.8078.79 on Linux with Node 24.22.3 and disposable loopback storage.

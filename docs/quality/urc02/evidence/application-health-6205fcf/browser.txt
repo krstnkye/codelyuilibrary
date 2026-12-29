@@ -1,0 +1,28 @@
+PASS 1440 search single accessible L1 heading and no overflow [1,1440,1440]
+PASS 1440 share/invalid single accessible L1 heading and no overflow [1,1440,1440]
+PASS 1440 create/atlas single accessible L1 heading and no overflow [1,1440,1440]
+PASS 1440 create/reference single accessible L1 heading and no overflow [1,1440,1440]
+PASS 1440 create/motion single accessible L1 heading and no overflow [1,1440,1440]
+PASS 1440 create/director single accessible L1 heading and no overflow [1,1440,1440]
+PASS 360 search single accessible L1 heading and no overflow [1,360,360]
+PASS 360 share/invalid single accessible L1 heading and no overflow [1,360,360]
+PASS 360 create/atlas single accessible L1 heading and no overflow [1,360,360]
+PASS 360 create/reference single accessible L1 heading and no overflow [1,360,360]
+PASS 360 create/motion single accessible L1 heading and no overflow [1,360,360]
+PASS 360 create/director single accessible L1 heading and no overflow [1,360,360]
+PASS catalog pagination and distinct destinations {"firstPage":24,"count":"2186 components matching \"Systeme.io\"","rendered":120}
+PASS catalog category All shows full match count
+PASS catalog query and page depth restored on reload
+PASS catalog switches to list layout
+PASS interrupted CRLF stream presents retry and excludes partial answer
+PASS complete CRLF response renders
+FAIL retry sends original request after another chat message
+Observed synthetic request prompts through retry ["Retry this request","Different request","QA answer for Different request"]
+PASS HTTP 403 exposed as an access alert
+PASS Stop cancels the active request
+PASS new chat clears pending previous response
+PASS source card exposes approved component link
+PASS source link opens the component page
+PASS status permission error updates signed-in UI label
+PASS status denial blocks sending a chat request
+PASS no uncaught browser errors []
