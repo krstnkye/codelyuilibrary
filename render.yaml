@@ -1,12 +1,13 @@
-# Codely seven-day private beta on Render (free web service).
-# Optional Render Blueprint. The same settings can be entered by hand: see docs/beta/BETA_DEPLOYMENT.md.
+# Inactive 30-day private-beta candidate. Do not apply this Blueprint before
+# independent acceptance, durable-storage approval and founder activation.
+# Free Render storage is ephemeral; see docs/beta/BETA_DEPLOYMENT.md.
 services:
   - type: web
     name: codely-private-beta
     runtime: node
     plan: free
     region: singapore
-    branch: beta/private-preview-7day
+    branch: beta/private-preview-30day
     buildCommand: npm ci --omit=dev --ignore-scripts
     startCommand: npm run start:beta
     healthCheckPath: /healthz
@@ -16,6 +17,8 @@ services:
         value: "22"
       - key: CODELY_BETA
         value: "1"
+      - key: CODELY_BETA_MAX_DAYS
+        value: "30"
       - key: HOST
         value: 0.0.0.0
       - key: CODELY_DATA_DIR
@@ -34,6 +37,8 @@ services:
       - key: CODELY_BETA_START
         sync: false
       - key: CODELY_BETA_END
+        sync: false
+      - key: CODELY_BETA_EXTENSIONS
         sync: false
       - key: CODELY_BETA_INVITES
         sync: false

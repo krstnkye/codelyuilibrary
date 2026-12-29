@@ -4,7 +4,8 @@
 
 | | Commit |
 |---|---|
-| Beta branch | `beta/private-preview-7day` (beta lock, notice, membership copy, docs on top of the base) |
+| Frozen beta branch | `beta/private-preview-7day` at `adbbfdc7a5b5c47e5dce41cbd477d128757775a8` |
+| Isolated 30-day candidate | `beta/private-preview-30day`, prepared from `75b6eff` without changing the frozen branch |
 | Base | `a021912` on `claude/ui-integration-544b6fa-features`: Claude 2 interface ported onto Codex `544b6fa` |
 | Codex base | `544b6fa` = `codex/integration-claude02-components-2200` minus one later docs-only commit (`a1abbac`) |
 
@@ -55,14 +56,14 @@ Codex contributions that are not in `544b6fa` (for example the PostgreSQL work o
 
 ## Security controls (server-side, `server/beta.js`)
 
-- Starts only with valid beta dates (max 7 days), invitation hashes and a temporary `codely-beta*` data folder outside the app.
+- Starts only with ISO UTC beta dates (max 30 days), invitation hashes and a verified `codely-beta*` data folder outside the app.
 - Refuses to start if any API key, database URL, payment key, founder data path, live AI provider or open sign-up is configured.
-- Tester accounts are synthetic (`testerNN@beta.codely`), role "user", expire at the beta end, and are seeded fresh at each boot.
+- Tester accounts are synthetic (`testerNN@beta.codely`), role "user", and expire at their authorized end. Restarts preserve records only when the configured data directory itself survives. Removing an invitation disables its account without deleting the record.
 - Admin, sign-up and client-preview routes return 404; internal docs, tools, QA and factory files are not served.
 - Existing protections stay: scrypt passwords, HttpOnly SameSite=Strict secure cookies, CSRF double submit, rate limits and per-account lockout, CSP, no files without a session.
-- After the end date every route answers 410 "beta has ended"; before the start, 403 "opens soon".
+- At the global cutoff, protected pages and APIs answer 410 "beta has ended"; before the start, 403 "opens soon". Health, robots, config and notice assets remain available.
 - `noindex` on every response, `robots.txt` disallows all, HSTS over HTTPS.
 
 ## Cost
 
-Render free web service: $0. One service running all week uses about 170 of the 750 free instance hours in a month. Without a payment method on the Render workspace, exceeding free bandwidth suspends the service instead of billing. Google Forms: free.
+The current `render.yaml` selects a Free web service but is not deployed by this candidate. Render's [current Free service limits](https://render.com/docs/free) include idle spin-down, ephemeral local files and usage limits. A 30-day data-preserving beta cannot rely on its `/tmp` account store. Confirm the approved durable-storage plan and workspace billing safeguards before activation; do not assume a zero-cost, always-on service.

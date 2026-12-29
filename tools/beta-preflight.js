@@ -42,9 +42,9 @@ async function main() {
 
   const cfgRes = await req('/beta/config.json'); let cfg = {};
   try { cfg = JSON.parse(cfgRes.text); } catch (e) {}
-  const start = Date.parse(cfg.start), end = Date.parse(cfg.end);
-  check('beta window is at most 7 days', cfg.beta === true && end > start && end - start <= 7 * 864e5 + 36e5, (cfg.start || '?') + ' to ' + (cfg.end || '?'));
-  check('beta is open now', Date.now() >= start && Date.now() < end);
+  const start = Date.parse(cfg.start), end = Date.parse(cfg.end), gateEnd = Date.parse(cfg.gateEnd || cfg.end);
+  check('beta window and extensions are within the configured 30-day ceiling', cfg.beta === true && Number.isInteger(cfg.maxDays) && cfg.maxDays >= 1 && cfg.maxDays <= 30 && end > start && end - start <= cfg.maxDays * 864e5 && gateEnd >= end && gateEnd - start <= cfg.maxDays * 864e5, (cfg.start || '?') + ' to ' + (cfg.gateEnd || cfg.end || '?'));
+  check('beta is open now', Date.now() >= start && Date.now() < gateEnd);
   if (cfg.feedbackUrl) check('feedback form is https', /^https:\/\//.test(cfg.feedbackUrl), cfg.feedbackUrl);
   else warn('feedback form not configured', 'set CODELY_BETA_FEEDBACK_URL before inviting testers');
 
@@ -74,7 +74,7 @@ async function main() {
     check('tester can sign in with an invite code', login.status === 200, 'HTTP ' + login.status);
     if (login.status === 200) {
       const u = JSON.parse(login.text); csrf = u.csrfToken;
-      check('tester access ends with the beta', u.user && Date.parse(u.user.accessExpiresAt) === end, u.user && u.user.accessExpiresAt);
+      check('tester access ends within the authorized beta window', u.user && Date.parse(u.user.accessExpiresAt) > start && Date.parse(u.user.accessExpiresAt) <= gateEnd, u.user && u.user.accessExpiresAt);
       check('tester is not an admin', u.user && u.user.role === 'user');
       const app = await req('/'); check('signed in: app loads', app.status === 200 && /platform\/shell\.js|app\.js/.test(app.text) && /\/beta\/beta\.js/.test(app.text));
       const js = await req('/app.js'); check('signed in: app script served', js.status === 200);

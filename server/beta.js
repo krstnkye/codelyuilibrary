@@ -6,8 +6,8 @@
      CODELY_BETA=1
      CODELY_BETA_START=2026-12-15T00:00:00Z    beta opens (ISO 8601, UTC)
      CODELY_BETA_END=2027-01-14T00:00:00Z      global beta access end
-     CODELY_BETA_MAX_DAYS=30                    authorized maximum window (1-90, default 30)
-     CODELY_BETA_EXTENSIONS=tester01=2027-01-20T00:00:00Z   optional individual access ends
+     CODELY_BETA_MAX_DAYS=30                    authorized maximum window (1-30, default 30)
+     CODELY_BETA_EXTENSIONS=tester01=2027-01-14T00:00:00Z   optional individual access ends
      CODELY_BETA_INVITES=tester01=scrypt$...;tester02=scrypt$...   from tools/beta-invite.js (hashes only)
      CODELY_BETA_FEEDBACK_URL=https://...      external feedback form (optional; a notice shows if missing)
      CODELY_DATA_DIR=/tmp/codely-beta          temporary storage; the folder name must start with "codely-beta"
@@ -22,7 +22,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 
-const DAY = 24 * 60 * 60 * 1000, GRACE = 60 * 60 * 1000, DEFAULT_MAX_DAYS = 30, HARD_MAX_DAYS = 90;
+const DAY = 24 * 60 * 60 * 1000, DEFAULT_MAX_DAYS = 30, HARD_MAX_DAYS = 30;
 const SECRET_NAMES = /(^|_)(API_KEY|SECRET|SECRET_KEY|TOKEN|PASSWORD)$|^(DATABASE_URL|POSTGRES_URL|PG[A-Z]*|SUPABASE_[A-Z_]+|STRIPE_[A-Z_]+|GEMINI_API_KEY|ANTHROPIC_API_KEY|OPENAI_API_KEY|DEEPSEEK_API_KEY|OLLAMA_HOST|CODELY_FOUNDER_DATA_DIR)$/;
 const ALLOWED_SECRET_LIKE = /^(CODELY_BETA_INVITES)$/;
 const TESTER_ID = /^tester[0-9]{2,3}$/;
@@ -35,16 +35,21 @@ function fail(message) { const e = new Error('Beta configuration refused: ' + me
 function on(env) { return String(env.CODELY_BETA || '') === '1'; }
 function maxDays(env) {
   const value = env.CODELY_BETA_MAX_DAYS == null || env.CODELY_BETA_MAX_DAYS === '' ? DEFAULT_MAX_DAYS : Number(env.CODELY_BETA_MAX_DAYS);
-  if (!Number.isInteger(value) || value < 1 || value > HARD_MAX_DAYS) fail('CODELY_BETA_MAX_DAYS must be a whole number from 1 to 90.');
+  if (!Number.isInteger(value) || value < 1 || value > HARD_MAX_DAYS) fail('CODELY_BETA_MAX_DAYS must be a whole number from 1 to 30.');
   return value;
+}
+function utcTime(value, name) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(value)) fail(name + ' must be an ISO UTC timestamp ending in Z.');
+  const time = Date.parse(value);
+  if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 19) !== value.slice(0, 19)) fail(name + ' is not a real UTC date and time.');
+  return time;
 }
 
 /* Parses and checks the beta configuration. Returns null when beta mode is off. Throws on any unsafe setting. */
 function configure(env, options) {
   if (!on(env)) return null;
   options = options || {};
-  const start = Date.parse(env.CODELY_BETA_START || ''), end = Date.parse(env.CODELY_BETA_END || ''), allowedDays = maxDays(env), maxLength = allowedDays * DAY + GRACE;
-  if (!Number.isFinite(start) || !Number.isFinite(end)) fail('set CODELY_BETA_START and CODELY_BETA_END as ISO dates, e.g. 2026-12-15T00:00:00Z.');
+  const start = utcTime(env.CODELY_BETA_START, 'CODELY_BETA_START'), end = utcTime(env.CODELY_BETA_END, 'CODELY_BETA_END'), allowedDays = maxDays(env), maxLength = allowedDays * DAY;
   if (end <= start) fail('CODELY_BETA_END must be after CODELY_BETA_START.');
   if (end - start > maxLength) fail('the beta may last at most ' + allowedDays + ' days.');
 
@@ -71,8 +76,9 @@ function configure(env, options) {
 
   const extensions = {};
   String(env.CODELY_BETA_EXTENSIONS || '').split(';').map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (entry) {
-    const i = entry.indexOf('='), id = entry.slice(0, i).trim().toLowerCase(), value = entry.slice(i + 1).trim(), at = Date.parse(value);
-    if (i < 1 || !TESTER_ID.test(id) || !testers.some(function (t) { return t.id === id; }) || !Number.isFinite(at)) fail('CODELY_BETA_EXTENSIONS has an invalid tester or ISO date.');
+    const i = entry.indexOf('='), id = entry.slice(0, i).trim().toLowerCase(), value = entry.slice(i + 1).trim();
+    if (i < 1 || !TESTER_ID.test(id) || !testers.some(function (t) { return t.id === id; })) fail('CODELY_BETA_EXTENSIONS has an invalid tester.');
+    const at = utcTime(value, 'CODELY_BETA_EXTENSIONS end');
     if (at <= start || at - start > maxLength) fail('an individual beta extension must end within the configured maximum window.');
     if (extensions[id]) fail('CODELY_BETA_EXTENSIONS lists ' + id + ' twice.');
     extensions[id] = at;
@@ -96,31 +102,48 @@ function configure(env, options) {
   const gateEnd = testers.reduce(function (latest, tester) { return Math.max(latest, tester.end); }, end);
   return Object.freeze({
     start: start, end: end, gateEnd: gateEnd, maxDays: allowedDays, dataDir: dataDir, testers: testers, feedbackUrl: feedbackUrl, env: safeEnv,
-    publicConfig: { beta: true, start: new Date(start).toISOString(), end: new Date(end).toISOString(), durationDays: Math.ceil((end - start) / DAY), feedbackUrl: feedbackUrl || null }
+    publicConfig: { beta: true, start: new Date(start).toISOString(), end: new Date(end).toISOString(), gateEnd: new Date(gateEnd).toISOString(), maxDays: allowedDays, durationDays: Math.ceil((end - start) / DAY), feedbackUrl: feedbackUrl || null }
   });
 }
 
-/* Creates a fresh temporary data folder: synthetic marker plus one account per invitation.
-   Only ever writes inside a folder named codely-beta*, and replaces only accounts.json there. */
+/* Seed only an isolated beta store. Keep withdrawn testers' records disabled so
+   invitation changes never erase their IDs or associated project ownership. */
 function seed(config, now) {
   const dir = config.dataDir, t = new Date(now || Date.now()).toISOString();
+  if (fs.existsSync(dir)) {
+    if (fs.lstatSync(dir).isSymbolicLink() || !/^codely-beta/.test(path.basename(fs.realpathSync(dir)))) fail('CODELY_DATA_DIR must not redirect through a symbolic link.');
+    const marker = path.join(dir, '.codely-environment.json');
+    if (fs.existsSync(marker)) {
+      let record; try { record = JSON.parse(fs.readFileSync(marker, 'utf8')); } catch (e) { fail('the existing beta data marker is unreadable.'); }
+      if (!record || record.environment !== 'synthetic' || record.purpose !== 'codely-private-beta') fail('the existing data directory is not a verified beta store.');
+    } else if (fs.readdirSync(dir).length) fail('the existing data directory has no verified beta marker.');
+  }
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
-  fs.writeFileSync(path.join(dir, '.codely-environment.json'), JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'codely-private-beta' }), { mode: 0o600 });
   const file = path.join(dir, 'accounts.json'); let existing = [];
   try { const parsed = JSON.parse(fs.readFileSync(file, 'utf8')); if (parsed && Array.isArray(parsed.users)) existing = parsed.users; } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  if (existing.some(function (user) { return !user || user.betaInvite !== true || !/^tester[0-9]{2,3}@beta\.codely$/.test(user.email) || user.role !== 'user'; })) fail('the existing account store contains non-beta records.');
+  const activeEmails = new Set(config.testers.map(function (tester) { return tester.id + '@beta.codely'; }));
   const users = config.testers.map(function (tst) {
     const email = tst.id + '@beta.codely', prior = existing.find(function (user) { return user && user.email === email && user.betaInvite === true; });
+    const disabled = prior && prior.betaInviteRevoked ? !!prior.betaDisabledBeforeRevocation : !!(prior && prior.disabled);
     return Object.assign({}, prior || {}, {
       id: prior && prior.id || require('crypto').createHash('sha256').update('codely-beta:' + tst.id).digest('hex').replace(/^(.{8})(.{4}).(.{3}).(.{3})(.{12}).*$/, '$1-$2-4$3-8$4-$5'),
       email: email, name: prior && prior.name || 'Beta tester ' + tst.id.replace('tester', ''), role: 'user', status: 'active',
-      hash: prior && prior.hash || tst.hash, paymentConfirmed: false, betaInvite: true, accessExpiresAt: new Date(tst.end).toISOString(),
-      mustChangePassword: false, sessionVersion: prior && prior.sessionVersion || 1, createdAt: prior && prior.createdAt || t, lastLoginAt: prior && prior.lastLoginAt || null, disabled: !!(prior && prior.disabled)
+      hash: prior && !prior.betaInviteRevoked && prior.hash || tst.hash, paymentConfirmed: false, betaInvite: true, betaInviteRevoked: false,
+      accessExpiresAt: new Date(tst.end).toISOString(), mustChangePassword: false,
+      sessionVersion: prior && prior.sessionVersion || 1, createdAt: prior && prior.createdAt || t,
+      lastLoginAt: prior && prior.lastLoginAt || null, disabled: disabled
     });
-  });
+  }).concat(existing.filter(function (user) { return !activeEmails.has(user.email); }).map(function (user) {
+    return Object.assign({}, user, { status: 'revoked', disabled: true, betaInviteRevoked: true,
+      sessionVersion: (user.sessionVersion || 1) + (user.betaInviteRevoked ? 0 : 1),
+      betaDisabledBeforeRevocation: user.betaInviteRevoked ? !!user.betaDisabledBeforeRevocation : !!user.disabled });
+  }));
+  fs.writeFileSync(path.join(dir, '.codely-environment.json'), JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'codely-private-beta' }), { mode: 0o600 });
   const tmp = file + '.' + process.pid + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify({ version: 1, users: users }, null, 2), { mode: 0o600 });
   fs.renameSync(tmp, file);
-  return users.length;
+  return config.testers.length;
 }
 
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

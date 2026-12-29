@@ -1,5 +1,9 @@
 # Codely shared progress
 
+## 30-day private beta candidate (2026-12)
+
+Branch `beta/private-preview-30day` derives from preparation checkpoint `75b6effb4ff689816f363c55c7537cdf21f8c007`. It adds a strict 30-day UTC ceiling, exact global cutoff, safe invitation revocation, verified synthetic-store seeding, HTTP lifecycle coverage, and Render operations guidance. The original seven-day branch remains at `adbbfdc7a5b5c47e5dce41cbd477d128757775a8`. Focused beta tests: 11/11; serial full suite: 165/165; lint and repository check passed (2,186 components, 57 categories, 937 review warnings). Concurrent default `npm test` had two pre-existing timing-budget failures; see candidate handoff. Candidate SHA is recorded in the publishing handoff. Render Free local storage is ephemeral, so activation remains blocked pending durable storage, independent QA and founder approval. Production remains HOLD.
+
 This is the live multi-agent checkpoint. Historical expansion results remain in `docs/SESSION_PROGRESS.md`; AI detail remains in `docs/AI_AGENT_PLAN.md`; platform-core detail remains in `docs/PLATFORM_CORE_CHECKPOINT.md`.
 
 Updated: 2026-12-13

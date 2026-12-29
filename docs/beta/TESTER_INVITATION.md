@@ -7,7 +7,7 @@ I'm inviting you to a private preview of Codely, the UI component library and we
 - Link: https://<your-service>.onrender.com
 - Tester email: <testerNN@beta.codely>
 - Invite code: <XXXX-XXXX-XXXX-XXXX>
-- Open from <start date and time> until <end date and time> (seven days)
+- Open from <start date and time> until <your access end date and time> (up to 30 days)
 
 Good to know:
 

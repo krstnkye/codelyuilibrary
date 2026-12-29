@@ -14,6 +14,22 @@ function run(cfg, url, t) {
 }
 
 test('beta is off unless CODELY_BETA=1', function () { assert.strictEqual(Beta.configure({}), null); });
+test('seven and thirty UTC days are valid; longer windows and timezone offsets are refused', function () {
+  const seven = Beta.configure(env({ CODELY_BETA_END: '2026-12-22T00:00:00Z', CODELY_BETA_MAX_DAYS: '7' }));
+  const thirty = Beta.configure(env({ CODELY_BETA_START: '2027-03-01T00:00:00.000Z', CODELY_BETA_END: '2027-03-31T00:00:00Z' }));
+  assert.strictEqual(seven.publicConfig.durationDays, 7);
+  assert.strictEqual(thirty.publicConfig.durationDays, 30);
+  assert.strictEqual(thirty.publicConfig.maxDays, 30);
+  for (const extra of [
+    { CODELY_BETA_END: '2027-01-14T00:00:00.001Z' },
+    { CODELY_BETA_MAX_DAYS: '31' },
+    { CODELY_BETA_START: '2026-12-15T08:00:00+08:00' },
+    { CODELY_BETA_END: '2027-01-14' },
+    { CODELY_BETA_END: '2027-02-30T00:00:00Z' },
+    { CODELY_BETA_EXTENSIONS: 'tester01=2027-01-14T00:00:00.001Z' },
+    { CODELY_BETA_EXTENSIONS: 'tester01=2027-01-13T08:00:00+08:00' }
+  ]) assert.throws(function () { Beta.configure(env(extra)); }, /Beta configuration refused/);
+});
 test('a valid beta config forces demo AI, synthetic data and closed sign-up', function () {
   const c = Beta.configure(env());
   assert.strictEqual(c.testers.length, 2);
@@ -63,4 +79,52 @@ test('duration limit is configurable and individual extensions are enforced with
   assert.strictEqual(run(c, '/', Date.parse('2027-01-01T00:00:00Z')).handled, false);
   assert.strictEqual(run(c, '/', Date.parse('2027-01-14T00:00:01Z')).code, 410);
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('withdrawn invitations revoke access without deleting tester records', function () {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-beta-withdraw-'));
+  try {
+    Beta.seed(Beta.configure(env({ CODELY_DATA_DIR: dir })));
+    const file = path.join(dir, 'accounts.json');
+    const before = JSON.parse(fs.readFileSync(file, 'utf8')).users;
+    Beta.seed(Beta.configure(env({ CODELY_DATA_DIR: dir, CODELY_BETA_INVITES: 'tester01=' + HASH })));
+    const after = JSON.parse(fs.readFileSync(file, 'utf8')).users;
+    assert.strictEqual(after.length, 2);
+    assert.strictEqual(after[1].id, before[1].id);
+    assert.strictEqual(after[1].hash, before[1].hash);
+    assert.strictEqual(after[1].disabled, true);
+    assert.strictEqual(after[1].betaInviteRevoked, true);
+    assert.strictEqual(after[1].status, 'revoked');
+    assert.strictEqual(after[1].sessionVersion, before[1].sessionVersion + 1, 'withdrawal invalidates prior sessions');
+    Beta.seed(Beta.configure(env({ CODELY_DATA_DIR: dir, CODELY_BETA_INVITES: 'tester01=' + HASH })));
+    assert.strictEqual(JSON.parse(fs.readFileSync(file, 'utf8')).users[1].sessionVersion, after[1].sessionVersion, 'repeat startup does not keep incrementing the version');
+    Beta.seed(Beta.configure(env({ CODELY_DATA_DIR: dir })));
+    const readded = JSON.parse(fs.readFileSync(file, 'utf8')).users[1];
+    assert.strictEqual(readded.id, before[1].id);
+    assert.strictEqual(readded.sessionVersion, after[1].sessionVersion, 'old sessions stay revoked after a later reinvitation');
+    assert.strictEqual(readded.disabled, false);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('unmarked or non-beta data stores are rejected without changing their records', function () {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-beta-foreign-'));
+  const file = path.join(dir, 'accounts.json');
+  const original = JSON.stringify({ version: 1, users: [{ id: 'preserve', email: 'founder@example.test', role: 'admin' }] });
+  try {
+    fs.writeFileSync(file, original);
+    const c = Beta.configure(env({ CODELY_DATA_DIR: dir }));
+    assert.throws(function () { Beta.seed(c); }, /verified beta marker/);
+    assert.strictEqual(fs.readFileSync(file, 'utf8'), original);
+    fs.writeFileSync(path.join(dir, '.codely-environment.json'), JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'codely-private-beta' }));
+    assert.throws(function () { Beta.seed(c); }, /non-beta records/);
+    assert.strictEqual(fs.readFileSync(file, 'utf8'), original);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('global cutoff blocks even existing session cookies and pending invites', function () {
+  const c = Beta.configure(env());
+  const t = Date.parse('2027-01-14T00:00:00Z');
+  assert.strictEqual(run(c, '/api/auth/session', t).code, 410);
+  assert.strictEqual(run(c, '/api/auth/login', t).code, 410);
+  assert.strictEqual(run(c, '/app.js', t).code, 410);
 });

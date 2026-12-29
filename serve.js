@@ -13,7 +13,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.resolve(process.argv[2] || __dirname);
 loadEnv(path.join(__dirname, '.env'));
 const port = +(process.argv[3] || process.env.PORT || 8080);
-/* Seven-day private beta (CODELY_BETA=1, see server/beta.js). Refuses to start on any unsafe setting. */
+/* Configurable private beta (CODELY_BETA=1, see server/beta.js). Refuses unsafe settings. */
 const Beta = require('./server/beta.js');
 const beta = Beta.configure(process.env, { appRoot: __dirname });
 /* A hosted beta listens on every interface (the host's HTTPS proxy forwards to it); local runs stay on 127.0.0.1. */

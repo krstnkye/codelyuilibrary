@@ -1,5 +1,14 @@
 # Codely task ownership
 
+## Isolated 30-day beta candidate
+
+Codex 01 owns `beta/private-preview-30day` from existing preparation
+`75b6effb4ff689816f363c55c7537cdf21f8c007`. This batch claims only
+`server/beta.js`, `beta/beta.js`, `tools/beta-preflight.js`, beta tests,
+`render.yaml`, `serve.js`, `CODELY_PROGRESS.md` and `docs/beta/`. The frozen `beta/private-preview-7day`, main,
+founder data and any deployed service remain unchanged. Codex 03 must
+independently accept the published candidate before activation.
+
 This registry prevents simultaneous incompatible work. Claim a batch before editing; completed batches move to `CODELY_PROGRESS.md`.
 
 Updated: 2026-12-13

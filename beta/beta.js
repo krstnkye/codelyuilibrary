@@ -27,9 +27,9 @@
       '<li>Test data may be reset at any time, including saved projects.</li>' +
       '<li>No payment is required. Nothing can be purchased here.</li>' +
       '<li>AI features run in demo mode, without a live AI model.</li>' +
-      '<li>Access expires at the date shown below' + (cfg.durationDays ? ' after this ' + esc(cfg.durationDays) + '-day testing window' : '') + '.</li>' +
+      '<li>Access expires at the date shown below.</li>' +
       '</ul>' +
-      '<div class="cb-dates">Beta open: <b>' + esc(fmt(cfg.start)) + '</b><br>Access ends: <b>' + esc(fmt(cfg.end)) + '</b></div>' +
+      '<div class="cb-dates">Beta open: <b>' + esc(fmt(cfg.start)) + '</b><br>' + (cfg.personalEnd ? 'Your access ends: ' : 'General access ends: ') + '<b>' + esc(fmt(cfg.end)) + '</b></div>' +
       (cfg.feedbackUrl ? '<p>Found a bug or have an opinion? Use <b>Give feedback</b> at the bottom of any page.</p>' : '<p class="cb-missing">The feedback form has not been connected yet. Please send feedback the way your invitation describes.</p>') +
       '<div class="cb-actions">' + feedbackLink(cfg, '', 'Give feedback') + '<button type="button" class="cb-primary" data-cb-ok>I understand</button></div>' +
       '</div>';
@@ -78,7 +78,24 @@
   function load() {
     var x = new XMLHttpRequest();
     x.open('GET', '/beta/config.json');
-    x.onload = function () { if (x.status === 200) { try { var c = JSON.parse(x.responseText); if (c && c.beta) start(c); } catch (e) {} } };
+    x.onload = function () { if (x.status === 200) { try {
+      var c = JSON.parse(x.responseText);
+      if (!c || !c.beta) return;
+      var s = new XMLHttpRequest();
+      var shown = false;
+      function show() { if (!shown) { shown = true; start(c); } }
+      s.open('GET', '/api/auth/session');
+      s.timeout = 5000;
+      s.onload = function () { try {
+        if (s.status === 200) {
+          var session = JSON.parse(s.responseText);
+          if (session.user && session.user.accessExpiresAt) { c.end = session.user.accessExpiresAt; c.personalEnd = true; }
+        }
+      } catch (e) {} show(); };
+      s.onerror = show;
+      s.ontimeout = show;
+      s.send();
+    } catch (e) {} } };
     x.send();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
