@@ -578,6 +578,9 @@
     (window.CL_CATS || []).forEach(function (c) { if (c.a11y) a11y[c.k] = c.a11y; });
     CX.reg = CodelyRegistry.build(window.CL_R || [], { catNames: catNames, a11y: a11y });
     CX.store = CodelyStore.createStore();
+    if (CX.store.workspaceUnavailable()) {
+      notify('Browser workspace unavailable. Check storage access and reload before editing.', 'error');
+    }
     CX.engine = CodelyAI.createEngine({ registry: CX.reg, Registry: CodelyRegistry, Convert: CodelyConvert, Brand: CodelyBrand });
     var saved = null; try { saved = localStorage.getItem('codely-theme'); } catch (e) {}
     buildTopbar();

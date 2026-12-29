@@ -14,9 +14,28 @@
   var STORE_KEY = 'creativeProjects', RECOVERY_KEY = 'creativeRecoveries', states = {};
 
   function read() { var value = CX.store.setting(STORE_KEY); return Array.isArray(value) ? value : []; }
+  CX.visibleCreatorProjects = function () {
+    return read().filter(function (record) {
+      if (!record || !record.id || !record.project) return false;
+      var owner = record.syncOwnerId || record.localOwnerId;
+      return !owner || !!CX.auth.user && CX.auth.user.id === owner;
+    });
+  };
   function write(records) { CX.store.setting(STORE_KEY, records); }
   function recoveries() { var value = CX.store.setting(RECOVERY_KEY); return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
-  function saveRecovery(state) { var value = recoveries(); value[state.recordId] = { at: new Date().toISOString(), project: Project.normalize(state.draft) }; CX.store.setting(RECOVERY_KEY, value); state.recovered = true; }
+  function saveRecovery(state) {
+    var value = recoveries();
+    value[state.recordId] = { at: new Date().toISOString(), project: Project.normalize(state.draft) };
+    try {
+      CX.store.setting(RECOVERY_KEY, value);
+      state.storageError = '';
+      state.recovered = true;
+    } catch (error) {
+      state.recovered = false;
+      state.storageError = 'Draft not saved on this device. Keep this tab open and export your work.';
+      CX.notify(error.message, 'error');
+    }
+  }
   function clearRecovery(id) { var value = recoveries(); if (!value[id]) return; delete value[id]; CX.store.setting(RECOVERY_KEY, value); }
   function copy(value) { return Project.copy(value); }
   function uid(prefix) { return prefix + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -38,16 +57,28 @@
   }
   function saveNew(project) {
     var records = read(), now = new Date().toISOString(), record = { id: uid('creative'), project: Project.normalize(project), revisions: [], createdAt: now, updatedAt: now };
+    if (CX.auth.user) record.localOwnerId = CX.auth.user.id;
     records.unshift(record); write(records); return record;
   }
-  function saveRecord(record, state, label, accountSave) {
+  function saveRecord(record, state, label, accountCopy) {
     var records = read(), stored = records.filter(function (item) { return item.id === record.id; })[0];
     if (!stored) throw new Error('This local project is no longer available.');
     stored.revisions = Array.isArray(stored.revisions) ? stored.revisions : [];
     if (JSON.stringify(stored.project) !== JSON.stringify(state.draft)) stored.revisions.unshift({ at: stored.updatedAt, label: label || 'Saved revision', project: copy(stored.project) });
     if (stored.revisions.length > 30) stored.revisions.length = 30;
-    stored.project = Project.normalize(state.draft); stored.updatedAt = new Date().toISOString(); write(records); clearRecovery(record.id); state.dirty = false; state.recovered = false;
-    if (!accountSave) state.persistence = Persistence.markLocalSaved(state.persistence, stored.updatedAt);
+    stored.project = Project.normalize(state.draft);
+    stored.updatedAt = new Date().toISOString();
+    if (accountCopy) {
+      stored.sync = Sync.metadata(accountCopy.link);
+      stored.syncOwnerId = accountCopy.accountId;
+      stored.syncLocalUpdatedAt = stored.updatedAt;
+      delete stored.syncPending;
+    }
+    // Persist the project, account link and recovery removal together.
+    delete recoveries()[record.id];
+    write(records);
+    state.dirty = false; state.recovered = false; state.storageError = '';
+    if (!accountCopy) state.persistence = Persistence.markLocalSaved(state.persistence, stored.updatedAt);
     return stored;
   }
   function saveSyncLink(id, link, accountId) {
@@ -60,6 +91,14 @@
     if (!stored) return null;
     if (pending) stored.syncPending = { at: new Date().toISOString(), operation: pending }; else delete stored.syncPending;
     write(records); return stored;
+  }
+  function requireReview(record, state, operation) {
+    try { return setSyncPending(record.id, operation); }
+    catch (error) {
+      record.syncPending = { operation: operation };
+      state.storageError = 'Account result needs review. Local storage is unavailable. Check account projects before retrying.';
+      return record;
+    }
   }
   function adoptAccountProject(record, state, result) {
     var records = read(), stored = records.filter(function (item) { return item.id === record.id; })[0], now = new Date().toISOString();
@@ -116,7 +155,7 @@
           var dialog = CX.dialog({ title: 'Account projects', body: body, footer: false });
           U.$$('[data-open-account]', body).forEach(function (button) { button.onclick = function () {
             var item = items.filter(function (candidate) { return candidate.serverId === button.getAttribute('data-open-account'); })[0];
-            var existing = read().filter(function (record) { return record.sync && record.sync.serverId === item.serverId; })[0];
+            var existing = CX.visibleCreatorProjects().filter(function (record) { return record.sync && record.sync.serverId === item.serverId; })[0];
             if (existing) { dialog.close(); location.hash = '#creator/' + existing.id; return; }
             client.get(item).then(function (result) { var record = saveNew(result.project); record = saveSyncLink(record.id, result.link, client.accountId); dialog.close(); location.hash = '#creator/' + record.id; }).catch(function (error) { CX.notify(error.message || 'The account project could not be opened.', 'error'); });
           }; });
@@ -130,6 +169,7 @@
 
   function editorShell(state, record, selected) {
     var project = state.draft, p = selected.page, b = selected.block, isFunnel = project.type === 'funnel', persistence = Persistence.describe(state.persistence);
+    if (state.storageError) persistence = { tone: 'error', state: 'failed', label: state.storageError };
     var flow = isFunnel ? '<div class="cr-flow-wrap"><div class="cr-flow" data-funnel-map aria-label="Funnel flow">' + project.pages.map(function (page, index) { return '<button type="button" data-funnel-step data-open-page="' + U.esc(page.id) + '" class="' + (page.id === p.id ? 'on' : '') + '"><span>' + (index + 1) + '</span>' + U.esc(page.name) + '</button>' + (index < project.pages.length - 1 ? '<i aria-hidden="true">→</i>' : ''); }).join('') + '</div><p class="cr-form-status">' + CX.icon('warn') + '<span><b>Form integration not connected</b> Preview inputs never submit or claim success.</span></p></div>' : '';
     return '<main class="cr-editor" data-creative-editor><header class="cr-editor-top"><a href="#create" class="btn sm">All kits</a><div class="cr-project-title"><input data-project-name maxlength="80" aria-label="Project name" value="' + U.esc(project.name) + '"><span class="cr-persistence ' + U.esc(persistence.tone) + '" data-persistence-status data-state="' + U.esc(persistence.state) + '" role="status">' + U.esc(persistence.label) + '</span></div><div class="cr-top-actions"><div class="cx-seg" role="group" aria-label="Editing mode"><button type="button" data-mode="beginner" aria-pressed="' + (state.mode === 'beginner') + '">Beginner</button><button type="button" data-mode="professional" aria-pressed="' + (state.mode === 'professional') + '">Professional</button></div><button class="btn sm" data-undo' + (!state.undo.length ? ' disabled' : '') + '>' + CX.icon('undo') + 'Undo</button><button class="btn sm" data-history>' + CX.icon('history') + 'History</button><button class="btn sm" data-account-sync data-sync-state="' + (record.sync ? 'linked' : 'local') + '"' + (record.syncPending ? ' data-sync-pending disabled' : state.syncing ? ' disabled' : '') + '>' + CX.icon('upload') + (record.syncPending ? 'Account save needs review' : state.syncing ? 'Saving account copy…' : record.sync ? 'Save account copy' : 'Create account copy') + '</button><button class="btn sm" data-export>' + CX.icon('download') + 'Export</button><button class="btn pri sm" data-creator-save>' + CX.icon('save') + 'Save</button></div></header>' + (state.recovered ? '<div class="cr-recovery" data-recovery-banner role="status"><span>' + CX.icon('history') + '<b>Unsaved work recovered</b> from this browser.</span><button type="button" class="btn xs" data-discard-recovery>Discard recovered changes</button></div>' : '') + (record.syncPending ? '<div class="cr-recovery" data-sync-review role="status"><span>' + CX.icon('warn') + '<b>Account save was not confirmed.</b> Your local draft is safe. Review the account copy before retrying.</span><button type="button" class="btn xs" data-sync-clear>Allow retry</button></div>' : '') + flow +
       '<div class="cr-editor-grid"><aside class="cr-tree" aria-label="Project structure"><div class="cr-panel-head"><strong>Pages</strong><button class="cx-iconbtn" data-add-page aria-label="Add page">' + CX.icon('plus') + '</button></div><div class="cr-page-list">' + project.pages.map(function (page) { return '<button type="button" data-page="' + U.esc(page.id) + '" class="' + (page.id === p.id ? 'on' : '') + '"><span>' + U.esc(page.name) + '</span><small>' + U.esc(page.slug) + '</small></button>'; }).join('') + '</div><div class="cr-page-actions"><button class="btn xs" data-rename-page>Rename</button><button class="btn xs" data-delete-page' + (project.pages.length === 1 ? ' disabled' : '') + '>Delete</button></div><div class="cr-panel-head cr-sections-head"><strong>Sections</strong><span>' + p.blocks.length + '</span></div><div class="cr-section-list">' + p.blocks.map(function (block, index) { return '<button type="button" data-section="' + U.esc(block.id) + '" class="' + (block.id === b.id ? 'on' : '') + '"><span>' + (index + 1) + '</span><b>' + U.esc(block.kind.replace(/-/g, ' ')) + '</b></button>'; }).join('') + '</div><div class="cr-insert"><select class="cx-select" id="cr-insert-kind" aria-label="Section type">' + Object.keys(Creator.blockTypes).map(function (kind) { return '<option value="' + kind + '">' + U.esc(kind.replace(/-/g, ' ')) + '</option>'; }).join('') + '</select><button class="btn sm" data-insert>' + CX.icon('plus') + 'Insert</button></div></aside><section class="cr-canvas"><div class="cr-canvas-head"><div><strong>' + U.esc(p.name) + '</strong><span>Editing <b>' + U.esc(b.kind.replace(/-/g, ' ')) + '</b></span></div><span class="cr-runtime-note">Isolated live preview</span></div><div data-stage></div></section><aside class="cr-inspector" aria-label="Inspector">' + inspector(state, selected) + '</aside></div></main>';
@@ -153,7 +193,9 @@
     var stage = CX.stage({ getCode: function () { return Creator.render(state.draft, state.pageId); }, layout: 'full', title: 'Preview of ' + state.draft.name, height: 620, device: state.device || 'fit' });
     stage.frame.removeAttribute('loading');
     U.$('[data-stage]', root).appendChild(stage); stage.refresh();
-    function redraw() { renderEditor(root, record); }
+    function redraw() {
+      if (root.isConnected && CX.parse(location.hash).path === 'creator/' + record.id) renderEditor(root, record);
+    }
     function change(fn) { mutate(state, fn); redraw(); }
 
     U.$$('[data-page]', root).forEach(function (button) { button.onclick = function () { state.pageId = button.getAttribute('data-page'); var p = state.draft.pages.filter(function (x) { return x.id === state.pageId; })[0]; state.blockId = (p.blocks.filter(function (b) { return b.content && b.content.title; })[0] || p.blocks[0]).id; redraw(); }; });
@@ -173,39 +215,55 @@
       if (statusNode) { statusNode.textContent = status.label; statusNode.className = 'cr-persistence ' + status.tone; statusNode.setAttribute('data-state', status.state); }
       button.disabled = true; button.setAttribute('data-sync-owner-mismatch', ''); button.textContent = 'Account copy belongs to another account';
     }).catch(function () {});
-    U.$('[data-creator-save]', root).onclick = function () { try { record = saveRecord(record, state, 'Creative workspace save'); CX.notify('Project saved locally'); CX.mascotEvent('celebrate'); redraw(); } catch (error) { CX.notify(error.message, 'error'); } };
+    U.$('[data-creator-save]', root).onclick = function () {
+      try {
+        record = saveRecord(record, state, 'Creative workspace save');
+        CX.notify('Project saved locally'); CX.mascotEvent('celebrate');
+      } catch (error) {
+        state.storageError = 'Project not saved. Keep this tab open and export your work.';
+        CX.notify(error.message, 'error');
+      }
+      redraw();
+    };
     U.$('[data-account-sync]', root).onclick = function () {
-      if (state.syncing) return;
+      if (state.syncing || state.storageError || record.syncPending) return;
       if (!record.sync) {
         CX.confirm('Create account copy', 'Your local project stays on this device. Codely will create a separate private account copy only after you confirm.', 'Create account copy').then(function (ok) {
           if (!ok) return; state.syncing = true; redraw();
           accountClient().then(function (client) {
+            if (record.localOwnerId && record.localOwnerId !== client.accountId) throw new Error('This draft belongs to another account.');
             var token = saveToken(state, client.accountId); state.syncToken = token; state.persistence = Persistence.beginSave(state.persistence, token); redraw();
             return client.create(state.draft).then(function (result) { return { client: client, result: result, token: token }; });
           }).then(function (value) {
             var confirmed = Persistence.confirmSave(state.persistence, value.token, value.result.link);
             state.syncing = false; state.syncToken = null;
-            if (confirmed.status !== 'synced') { CX.notify('The account response was ignored because this draft changed while saving.', 'info'); redraw(); return; }
-            state.persistence = confirmed; record = saveRecord(record, state, 'Account copy created', true); record = saveSyncLink(record.id, value.result.link, value.client.accountId); CX.notify('Private account copy created'); redraw();
+            if (confirmed.status !== 'synced') { record = requireReview(record, state, 'create'); CX.notify('Check account projects before retrying. Your draft changed during the request.', 'info'); redraw(); return; }
+            try { record = saveRecord(record, state, 'Account copy created', { link: value.result.link, accountId: value.client.accountId }); }
+            catch (error) { error.remoteWriteConfirmed = true; throw error; }
+            state.persistence = confirmed; CX.notify('Private account copy created'); redraw();
           }).catch(function (error) {
             state.persistence = state.syncToken ? Persistence.failSave(state.persistence, state.syncToken, error) : Persistence.reportFailure(state.persistence, error);
-            state.syncing = false; state.syncToken = null; CX.notify(error.message || 'Account copy was not confirmed. Your local project is unchanged.', 'error'); redraw();
+            if (error.remoteWriteConfirmed || (state.syncToken && error.code === 'network_unconfirmed')) record = requireReview(record, state, 'create');
+            state.syncing = false; state.syncToken = null; CX.notify(error.message || 'Account copy was not confirmed. Review your account projects.', 'error'); redraw();
           });
         });
         return;
       }
       state.syncing = true; redraw();
       accountClient().then(function (client) {
+        if (record.syncOwnerId !== client.accountId) throw new Error('This account copy belongs to another account.');
         var token = saveToken(state, client.accountId); state.syncToken = token; state.persistence = Persistence.beginSave(state.persistence, token); redraw();
         return client.save(record.sync, state.draft, 'Creator account save').then(function (result) {
           var confirmed = Persistence.confirmSave(state.persistence, token, result.link);
           state.syncing = false; state.syncToken = null;
-          if (confirmed.status !== 'synced') { CX.notify('The account response was ignored because this draft changed while saving.', 'info'); redraw(); return; }
-          state.persistence = confirmed; record = saveRecord(record, state, 'Account copy saved', true); record = saveSyncLink(record.id, result.link, client.accountId); CX.notify('Account copy saved'); redraw();
+          if (confirmed.status !== 'synced') { record = requireReview(record, state, 'save'); CX.notify('Check the account revision before retrying. Your draft changed during the request.', 'info'); redraw(); return; }
+          try { record = saveRecord(record, state, 'Account copy saved', { link: result.link, accountId: client.accountId }); }
+          catch (error) { error.remoteWriteConfirmed = true; throw error; }
+          state.persistence = confirmed; CX.notify('Account copy saved'); redraw();
         }).catch(function (error) {
           state.persistence = Persistence.failSave(state.persistence, token, error); state.syncing = false; state.syncToken = null; redraw();
           if (error && error.code === 'revision_conflict') { conflictDialog(client, record, state, root); return; }
-          if (error && error.code === 'network_unconfirmed') record = setSyncPending(record.id, 'save');
+          if (error && (error.code === 'network_unconfirmed' || error.remoteWriteConfirmed)) record = requireReview(record, state, 'save');
           CX.notify(error.message || 'The account save was not confirmed. Your local project is unchanged.', 'error');
           redraw();
         });
@@ -258,5 +316,19 @@
   }
 
   V.create = function (root) { renderCreate(root); };
-  V.creator = function (root, route) { var record = findRecord(route.sub); if (!record) return V['404'](root); renderEditor(root, record); };
+  V.creator = function (root, route) {
+    var record = findRecord(route.sub);
+    if (!record) return V['404'](root);
+    var owner = record.syncOwnerId || record.localOwnerId;
+    if (!owner) return renderEditor(root, record);
+    root.innerHTML = '<p role="status">Checking project access…</p>';
+    CX.auth.ready().then(function (user) {
+      if (!root.isConnected || CX.parse(location.hash).path !== route.path) return;
+      if (!user || user.id !== owner) {
+        root.innerHTML = '<main class="cx-page"><h1>Project unavailable</h1><p role="alert">Check your connection and sign in with the account that saved this project.</p><a href="#create">Open account projects</a></main>';
+        return;
+      }
+      renderEditor(root, record);
+    });
+  };
 })();

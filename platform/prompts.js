@@ -37,8 +37,7 @@
     var p = all().filter(function (x) { return x.id === id; })[0];
     if (!p) return V['404'](root);
     CX.setMeta(p.title + ' (prompt)', p.summary);
-    var vars = p.variables || [], records = CX.store.setting('creativeProjects'), mode = query.mode === 'comprehensive' ? 'comprehensive' : 'concise';
-    records = Array.isArray(records) ? records.filter(function (record) { return record && record.id && record.project; }) : [];
+    var vars = p.variables || [], records = CX.visibleCreatorProjects(), mode = query.mode === 'comprehensive' ? 'comprehensive' : 'concise';
     var selectedId = records.some(function (record) { return record.id === query.project; }) ? query.project : '', component = query.component && CX.reg.byId[query.component] || null;
     root.innerHTML = '<div class="cx-page"><nav class="cx-crumbs" aria-label="Breadcrumb"><a href="#prompts">Prompts</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(p.title) + '</span></nav>' +
       '<article class="cx-lesson"><span class="cx-eyebrow">' + esc(p.category) + ' · works with ' + esc(p.use) + '</span><h1>' + esc(p.title) + '</h1><p style="font-size:18px">' + esc(p.summary) + '</p>' +

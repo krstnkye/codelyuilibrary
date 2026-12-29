@@ -1,5 +1,12 @@
 # Codely task ownership
 
+Codex 02 owns browser persistence, recovery and search profiling on
+`codex/beta-frontend-recovery` from `6c9a7d1`. The scope covers
+`core/store.js`, `platform/creator.js`, `platform/prompts.js`, `platform/shell.js`,
+`core/search-intelligence.js`, the beta notice, frontend session handling and
+focused tests. Codex 01 owns backend storage, session policy and rollback.
+Codex 03 owns independent acceptance.
+
 Codex 02 owns the isolated `codex/beta-export-repairs` backport from
 `c33604a` in Creator, compiler, Remix and focused checks. The Agent Pack
 filename mapping reuses the URC-02 fix and requires Codex 01 review. Codex 01

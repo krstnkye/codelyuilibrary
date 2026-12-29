@@ -14,9 +14,25 @@
   var LIMITS = { name: 80, desc: 400, code: 400000, versions: 30, history: 40, items: 200 };
 
   function localAdapter() {
+    var blocked = {};
     return {
-      get: function (k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
-      set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+      get: function (k) {
+        try {
+          var raw = localStorage.getItem(k);
+          if (raw === null) return null;
+          var value = JSON.parse(raw);
+          if (k === KEY && (!value || typeof value !== 'object' || Array.isArray(value))) throw new Error('Invalid workspace');
+          return value;
+        } catch (e) {
+          blocked[k] = true;
+          return null;
+        }
+      },
+      blocked: function (k) { return !!blocked[k]; },
+      set: function (k, v) {
+        if (blocked[k]) return false;
+        try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; }
+      }
     };
   }
   function memoryAdapter(seed) {
@@ -48,7 +64,9 @@
     var listeners = [];
 
     function blank() { return { v: 1, owner: 'local', collections: [], projects: [], brandKits: [], activeKit: null, aiHistory: [], usage: {}, settings: {} }; }
-    var ws = adapter.get(KEY) || blank();
+    var initial = adapter.get(KEY);
+    var stored = JSON.stringify(initial);
+    var ws = initial || blank();
     ['collections', 'projects', 'brandKits', 'aiHistory'].forEach(function (k) { if (!Array.isArray(ws[k])) ws[k] = []; });
     if (!ws.usage || typeof ws.usage !== 'object') ws.usage = {};
     if (!ws.settings || typeof ws.settings !== 'object') ws.settings = {};
@@ -56,16 +74,36 @@
     if (!Array.isArray(favs)) favs = [];
     favs = favs.filter(function (x, i) { return typeof x === 'string' && favs.indexOf(x) === i; });
 
+    var committed = JSON.stringify(ws);
+    var committedFavorites = favs.slice();
     function save(what) {
-      var ok = adapter.set(KEY, ws);
-      if (!ok) throw new Error('Could not save: browser storage is full or blocked.');
+      try {
+        if (JSON.stringify(adapter.get(KEY)) !== stored) {
+          throw new Error('This workspace changed in another tab. Export unsaved edits before reloading.');
+        }
+        var next = JSON.stringify(ws);
+        if (!adapter.set(KEY, ws)) throw new Error('Could not save: browser storage is full or blocked.');
+        stored = committed = next;
+      } catch (error) {
+        ws = JSON.parse(committed);
+        throw error;
+      }
+      if (what === 'usage') return;
       listeners.forEach(function (fn) { try { fn(what); } catch (e) {} });
     }
-    function saveFavs() { adapter.set(FAV_KEY, favs); listeners.forEach(function (fn) { try { fn('favorites'); } catch (e) {} }); }
+    function saveFavs() {
+      if (!adapter.set(FAV_KEY, favs)) {
+        favs = committedFavorites.slice();
+        throw new Error('Could not save favorites: browser storage is full or blocked.');
+      }
+      committedFavorites = favs.slice();
+      listeners.forEach(function (fn) { try { fn('favorites'); } catch (e) {} });
+    }
     function find(arr, id, what) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i]; throw ValidationError((what || 'Item') + ' not found.'); }
     function own(x) { if (x.owner && x.owner !== ws.owner) throw ValidationError('You do not own this item.'); return x; }
 
     var api = {
+      workspaceUnavailable: function () { return !!adapter.blocked && adapter.blocked(KEY); },
       LIMITS: LIMITS,
       subscribe: function (fn) { listeners.push(fn); return function () { listeners.splice(listeners.indexOf(fn), 1); }; },
       snapshot: function () { return JSON.parse(JSON.stringify({ ws: ws, favorites: favs })); },
@@ -80,7 +118,7 @@
         saveFavs();
         return i === -1;
       },
-      reloadFavorites: function () { var f = adapter.get(FAV_KEY); if (Array.isArray(f)) favs = f.filter(function (x, i) { return f.indexOf(x) === i; }); },
+      reloadFavorites: function () { var f = adapter.get(FAV_KEY); if (Array.isArray(f)) favs = f.filter(function (x, i) { return f.indexOf(x) === i; }); committedFavorites = favs.slice(); },
 
       /* ---- collections ---- */
       collections: function () { return ws.collections.slice(); },
@@ -193,13 +231,13 @@
       addAIHistory: function (entry) {
         ws.aiHistory.unshift({ id: uid('ai'), at: now(), mode: String(entry.mode || ''), prompt: String(entry.prompt || '').slice(0, 2000), provider: String(entry.provider || 'demo'), result: entry.result || null });
         if (ws.aiHistory.length > LIMITS.history) ws.aiHistory.length = LIMITS.history;
-        try { save('aiHistory'); } catch (e) { ws.aiHistory.length = Math.max(0, ws.aiHistory.length - 10); save('aiHistory'); }
+        save('aiHistory');
         return ws.aiHistory[0];
       },
       clearAIHistory: function () { ws.aiHistory = []; save('aiHistory'); },
 
       /* ---- usage (local popularity) and settings ---- */
-      bump: function (id, kind) { if (!id) return; var u = ws.usage[id] || (ws.usage[id] = { open: 0, copy: 0 }); u[kind || 'open'] = (u[kind || 'open'] || 0) + 1; try { adapter.set(KEY, ws); } catch (e) {} },
+      bump: function (id, kind) { if (!id) return; var u = ws.usage[id] || (ws.usage[id] = { open: 0, copy: 0 }); u[kind || 'open'] = (u[kind || 'open'] || 0) + 1; try { save('usage'); } catch (e) {} },
       popularity: function () { var o = {}; Object.keys(ws.usage).forEach(function (k) { var u = ws.usage[k]; o[k] = (u.open || 0) + 3 * (u.copy || 0); }); return o; },
       setting: function (k, v) { if (arguments.length > 1) { ws.settings[k] = v; save('settings'); } return ws.settings[k]; },
 

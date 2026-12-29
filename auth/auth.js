@@ -113,6 +113,12 @@
       foot: admin ? '<a href="#login">Back to member sign in</a>' : (state.signup ? '<span>Subscribed but no login yet? <a href="#signup">Request access</a></span>' : '<span>Accounts are created by an admin.</span>') + '<span class="cx-auth-dot" aria-hidden="true">·</span><a href="#admin/login" class="cx-auth-quiet">Admin</a>'
     });
     var form = $('form', root);
+    try {
+      if (sessionStorage.getItem('codely-session-interrupted') === '1') {
+        sessionStorage.removeItem('codely-session-interrupted');
+        showError(form, 'Your session ended. Sign in again, then check your account projects before retrying a save.');
+      }
+    } catch (e) {}
     form.onsubmit = function (e) {
       e.preventDefault(); clearErrors(form);
       var email = $('#au-email', form).value.trim(), pw = $('#au-pass', form).value;

@@ -1,5 +1,12 @@
 # Codely shared progress
 
+## Beta frontend recovery
+
+See [the recovery handoff](docs/beta/FRONTEND_RECOVERY_HANDOFF.md) for
+the independent gate, browser storage errors, restart and tenant checks,
+export retest and search measurements. The separate repair starts at
+`6c9a7d1`. Codex 01 owns the outstanding storage and session decisions.
+
 ## Isolated beta export backport
 
 Branch `codex/beta-export-repairs` from `c33604a`. The existing URC-02

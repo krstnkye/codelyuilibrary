@@ -30,7 +30,7 @@
       '<li>Access expires at the date shown below.</li>' +
       '</ul>' +
       '<div class="cb-dates">Beta open: <b>' + esc(fmt(cfg.start)) + '</b><br>' + (cfg.personalEnd ? 'Your access ends: ' : 'General access ends: ') + '<b>' + esc(fmt(cfg.end)) + '</b></div>' +
-      (cfg.feedbackUrl ? '<p>Found a bug or have an opinion? Use <b>Give feedback</b> at the bottom of any page.</p>' : '<p class="cb-missing">The feedback form has not been connected yet. Please send feedback the way your invitation describes.</p>') +
+      (cfg.feedbackUrl ? '<p>Use <b>Give feedback</b> to open the external form. Submit it there and check for confirmation before closing the tab.</p>' : '<p class="cb-missing">The feedback form has not been connected yet. Please send feedback the way your invitation describes.</p>') +
       '<div class="cb-actions">' + feedbackLink(cfg, '', 'Give feedback') + '<button type="button" class="cb-primary" data-cb-ok>I understand</button></div>' +
       '</div>';
     document.body.appendChild(d);

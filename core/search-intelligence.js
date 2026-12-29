@@ -115,6 +115,7 @@
     var tags = (record.tags || []).map(normalize).join(' ');
     var data = {
       name: name, nameTokens: name.split(' '),
+      groupTokens: group.split(' '), categoryTokens: category.split(' '), tagTokens: tags.split(' '),
       description: description, category: category, categoryName: categoryName,
       group: group, groupName: groupName, tags: tags,
       all: [name, description, category, categoryName, group, groupName, tags].join(' '),
@@ -123,15 +124,15 @@
     if (DATA_CACHE) DATA_CACHE.set(record, data);
     return data;
   }
-  function termMatch(data, term) {
-    var variants = [term].concat(SYNONYMS[term] || []).map(stem), best = 0;
+  function termMatch(data, term, variants) {
+    var best = 0;
     variants.forEach(function (variant, index) {
       var weight = index ? 0.65 : 1;
       if (data.nameTokens.indexOf(variant) !== -1) best = Math.max(best, 12 * weight);
       else if (data.name.indexOf(variant) !== -1) best = Math.max(best, 9 * weight);
-      if (data.group.split(' ').indexOf(variant) !== -1 || data.category.split(' ').indexOf(variant) !== -1) best = Math.max(best, 9 * weight);
+      if (data.groupTokens.indexOf(variant) !== -1 || data.categoryTokens.indexOf(variant) !== -1) best = Math.max(best, 9 * weight);
       if (data.groupName.indexOf(variant) !== -1 || data.categoryName.indexOf(variant) !== -1) best = Math.max(best, 7 * weight);
-      if (data.tags.split(' ').indexOf(variant) !== -1) best = Math.max(best, 7 * weight);
+      if (data.tagTokens.indexOf(variant) !== -1) best = Math.max(best, 7 * weight);
       if (data.description.indexOf(variant) !== -1) best = Math.max(best, 3 * weight);
     });
     if (!best && term.length >= 4) {
@@ -159,19 +160,21 @@
   function rank(records, query, options) {
     options = options || {};
     var intent = typeof query === 'string' ? analyze(query) : query;
+    var variants = intent.terms.map(function (term) { return [term].concat(SYNONYMS[term] || []).map(stem); });
+    var phrase = intent.terms.length > 1 ? intent.terms.join(' ') : '';
+    var required = intent.terms.length <= 2 ? intent.terms.length : Math.ceil(intent.terms.length * 0.5);
+    if (intent.groups.length) required = Math.min(required, Math.max(1, intent.terms.length - 1));
     var results = [];
     records.forEach(function (record, index) {
       if (!compatible(record, intent, options)) return;
       var data = recordData(record), score = 0, matched = 0;
-      intent.terms.forEach(function (term) { var value = termMatch(data, term); if (value) { matched++; score += value; } });
+      intent.terms.forEach(function (term, i) { var value = termMatch(data, term, variants[i]); if (value) { matched++; score += value; } });
       if (intent.normalized && data.name === intent.normalized) score += 100;
-      else if (intent.terms.length > 1 && data.name.indexOf(intent.terms.join(' ')) !== -1) score += 24;
+      else if (phrase && data.name.indexOf(phrase) !== -1) score += 24;
       if (intent.groups.indexOf(record.group) !== -1) score += 18;
       if (intent.animation && record.isAnimation) score += 10;
       if (!intent.terms.length) score = 1 + (record.featured ? 1 : 0);
 
-      var required = intent.terms.length <= 2 ? intent.terms.length : Math.ceil(intent.terms.length * 0.5);
-      if (intent.groups.length) required = Math.min(required, Math.max(1, intent.terms.length - 1));
       if (matched < required || score <= 0) return;
       results.push({ record: record, score: Math.round(score * 100) / 100, matchedTerms: matched, intent: intent, order: record.order == null ? index : record.order });
     });

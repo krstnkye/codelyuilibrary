@@ -55,6 +55,43 @@ test('zip: produces a valid archive header and central directory', function () {
   assert.equal(tail.readUInt32LE(0), 0x06054b50);
   assert.equal(tail.readUInt16LE(10), 2);
 });
+test('store: unreadable workspace is never overwritten by a blank replacement', function (t) {
+  let raw = 'invalid saved workspace';
+  const previous = global.localStorage;
+  t.after(() => { if (previous === undefined) delete global.localStorage; else global.localStorage = previous; });
+  global.localStorage = {
+    getItem: key => key === Store.KEY ? raw : null,
+    setItem: (key, value) => { raw = value; }
+  };
+  const store = Store.createStore();
+  assert.equal(store.workspaceUnavailable(), true);
+  assert.throws(() => store.createProject('Unconfirmed'), /Could not save/);
+  assert.equal(raw, 'invalid saved workspace');
+});
+
+test('store: failed writes cannot become visible or persist on a later unrelated save', function () {
+  const adapter = Store.memoryAdapter();
+  const store = Store.createStore({ adapter });
+  const project = store.createProject('Original');
+  const write = adapter.set;
+  adapter.set = () => false;
+  assert.throws(() => store.renameProject(project.id, 'Unconfirmed'), /Could not save/);
+  assert.equal(store.project(project.id).name, 'Original');
+  assert.throws(() => store.createProject('Never saved'), /Could not save/);
+  adapter.set = write;
+  store.setting('theme', 'light');
+  assert.deepEqual(Store.createStore({ adapter }).projects().map(p => p.name), ['Original']);
+});
+
+test('store: stale tabs cannot overwrite a newer workspace', function () {
+  const adapter = Store.memoryAdapter();
+  const first = Store.createStore({ adapter });
+  const stale = Store.createStore({ adapter });
+  first.createProject('First tab');
+  assert.throws(() => stale.createProject('Second tab'), /changed/);
+  assert.equal(Store.createStore({ adapter }).projects()[0].name, 'First tab');
+});
+
 test('store: projects, versions, collections and kits', function () {
   const s = Store.createStore({ adapter: Store.memoryAdapter() });
   assert.throws(function () { s.createProject('   '); }, /empty/);

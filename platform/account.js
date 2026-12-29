@@ -23,12 +23,19 @@
   auth.ready = function () { return auth.loaded ? Promise.resolve(auth.user) : auth.refresh(); };
   /* POST JSON with the CSRF token. Retries once with a fresh token if the old one expired. */
   auth.post = function (url, body, retried) {
+    var owner = auth.user && auth.user.id;
     var go = auth.csrf ? Promise.resolve() : auth.refresh();
     return go.then(function () {
+      if (owner && (!auth.user || auth.user.id !== owner)) throw new Error('Your session changed. Sign in again before retrying.');
       return fetch(url, { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': auth.csrf, Accept: 'application/json' }, body: JSON.stringify(body || {}) });
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (r.status === 403 && j.code === 'csrf' && !retried) return auth.refresh().then(function () { return auth.post(url, body, true); });
+        if (r.status === 403 && j.code === 'csrf' && !retried) return auth.refresh().then(function (user) {
+          if (!user || user.id !== owner) throw new Error('Your session changed. Sign in again before retrying.');
+          return auth.post(url, body, true);
+        });
+        if (owner && (!auth.user || auth.user.id !== owner)) throw new Error('The account changed. Check the current profile before retrying.');
+        if (r.ok && url === '/api/auth/profile' && (!j.user || j.user.id !== owner)) throw new Error('The profile update could not be confirmed. Reload your account before retrying.');
         if (j.csrfToken) auth.csrf = j.csrfToken;
         if (!r.ok) { var e = new Error(j.error || 'Something went wrong (' + r.status + ').'); e.status = r.status; e.field = j.field; e.code = j.code; throw e; }
         return j;
@@ -532,7 +539,16 @@
   }
   var baseInit = CX.init;
   function watch() {
-    auth.refresh().then(function (u) { if (!u && !auth.offline) leave(); });
+    var previous = auth.user;
+    auth.refresh().then(function (u) {
+      if (auth.offline) return;
+      if (!u) {
+        try { sessionStorage.setItem('codely-session-interrupted', '1'); } catch (e) {}
+        leave();
+      } else if (previous && previous.id !== u.id) {
+        location.reload();
+      }
+    });
   }
   CX.init = function (capi) {
     baseInit(capi); mountTopbar(); mountSidebar(); watch();
