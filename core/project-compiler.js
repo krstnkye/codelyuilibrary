@@ -43,6 +43,15 @@
     out.push('', '# Hosted functionality', ''); if (!hosted.length) out.push('No hosted functionality is enabled. Forms with `mode: none` remain display-only and never simulate a successful submission.'); else hosted.forEach(function (line) { out.push('- ' + line); });
     return out.join('\n') + '\n';
   }
+  function readmeMarkdown(project) {
+    return '# ' + project.name + '\n\n' +
+      'This is a portable static website compiled by Codely from the project configuration in `project.json`.\n\n' +
+      '## Preview locally\n\nRun a local static server in this folder, then open its loopback address in a browser. For example:\n\n' +
+      '```sh\npython -m http.server 8080\n```\n\n' +
+      'The generated site uses relative HTML, CSS and JavaScript files and does not require a package installation. Do not open nested pages through `file://`; a local static server preserves normal routing and asset behavior.\n\n' +
+      '## Package contents\n\n- `index.html` and page folders: generated pages\n- `assets/`: shared styles and browser behavior\n- `project.json`: canonical project configuration\n- `design-tokens.json` and `design-tokens.css`: design tokens\n- `DESIGN.md`: design guidance\n- `DEPENDENCIES.md`: dependencies and hosted-service limitations\n- `blueprint.json`: portable page manifest\n\n' +
+      '## Important limitations\n\nReview `DEPENDENCIES.md` before publishing. Display-only forms do not submit data, and no authentication, database, payment or external AI service is included unless an authorized integration is explicitly documented there.\n';
+  }
   function compilePage(project, page, registry) {
     var rendered = page.blocks.map(function (block) { return registry.render(block, { project: project, page: page }); });
     return { page: page, body: rendered.map(function (part) { return part.html; }).join('\n'), css: rendered.map(function (part) { return part.css; }).filter(Boolean).join('\n'), js: rendered.map(function (part) { return part.js; }).filter(Boolean).join('\n'), rendered: rendered };
@@ -76,7 +85,7 @@
     files = files.concat([
       { path: 'assets/style.css', content: tokenCSS + '\n' + sharedCSS + '\n' }, { path: 'assets/script.js', content: sharedJS },
       { path: 'project.json', content: JSON.stringify(project, null, 2) + '\n' }, { path: 'design-tokens.json', content: tokenJSON }, { path: 'design-tokens.css', content: tokenCSS },
-      { path: 'DESIGN.md', content: designMarkdown(project) }, { path: 'DEPENDENCIES.md', content: dependencyMarkdown(project, rendered) }
+      { path: 'README.md', content: readmeMarkdown(project) }, { path: 'DESIGN.md', content: designMarkdown(project) }, { path: 'DEPENDENCIES.md', content: dependencyMarkdown(project, rendered) }
     ]);
     var hosted = project.forms.filter(function (form) { return form.submit.mode === 'endpoint'; }).map(function (form) { return { formId: form.id, endpointId: form.submit.endpointId }; });
     var manifest = { format: 'codely-blueprint', version: 1, projectSchemaVersion: project.schemaVersion, projectName: project.name, pages: project.pages.map(function (page) { return { id: page.id, slug: page.slug, file: pagePath(page.slug) }; }), dependencies: project.dependencies, hostedRequirements: hosted };

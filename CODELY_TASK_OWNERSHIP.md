@@ -1,5 +1,10 @@
 # Codely task ownership
 
+Codex 02 owns the isolated `codex/beta-export-repairs` backport from
+`c33604a` in Creator, compiler, Remix and focused checks. The Agent Pack
+filename mapping reuses the URC-02 fix and requires Codex 01 review. Codex 01
+owns beta integration and auth. Codex 03 owns independent acceptance.
+
 ## Isolated 30-day beta candidate
 
 Codex 01 owns `beta/private-preview-30day` from existing preparation

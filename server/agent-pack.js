@@ -97,7 +97,7 @@ function build(input, registry, options) {
   if (!quality.ok) throw error('The project failed the Quality Engine and cannot be packaged.', 'quality');
   const brain = options.includeProjectBrain ? ProjectBrain.normalize(options.brain || {}) : ProjectBrain.empty();
   const context = Context.compose(project, brain, { task: options.task || 'continue', revision: options.revision, request: options.request || 'Implement and maintain the validated project without changing unrelated work.' });
-  let files = compiled.files.map(function (file) { return { path: file.path, content: file.content }; }).concat(assets.files, docs(project, context, quality, compiled, assets));
+  let files = compiled.files.map(function (file) { return { path: file.path === 'README.md' ? 'PROJECT_SETUP.md' : file.path, content: file.content }; }).concat(assets.files, docs(project, context, quality, compiled, assets));
   const validation = verify(files); if (!validation.ok) throw error('Agent Pack validation failed: ' + validation.findings.slice(0, 3).join('; '), 'files');
   const manifest = { format: FORMAT, version: VERSION, projectSchemaVersion: project.schemaVersion, projectName: project.name, framework: 'html', fullStack: false, sourceIncluded: true, projectBrainIncluded: !!options.includeProjectBrain, files: files.map(function (file) { return { path: file.path, bytes: Buffer.from(file.content).length, sha256: hash(file.content) }; }), limitations: ['No database or hosted backend is included.', 'External platform compatibility is not claimed.', 'Hosted integrations require separate authorized infrastructure.'] };
   files.push({ path: 'agent-pack.json', content: JSON.stringify(manifest, null, 2) + '\n' });

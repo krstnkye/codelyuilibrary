@@ -104,6 +104,7 @@ test('Creator projects compile through the canonical engine and pass measured Qu
   assert.equal(report.ok, true, JSON.stringify(report.findings));
   assert.ok(compiled.files.some(file => file.path === 'index.html'));
   assert.ok(compiled.files.some(file => file.path === 'blueprint.json'));
+  assert.ok(compiled.files.some(file => file.path === 'README.md'));
   const preview = Creator.render(website, website.pages[0].id);
   const compact = value => value.replace(/>\s+</g, '><');
   assert.ok(compact(compiled.files.find(file => file.path === 'index.html').content).includes(compact(preview.html)));
@@ -111,6 +112,16 @@ test('Creator projects compile through the canonical engine and pass measured Qu
   assert.ok(compiled.files.find(file => file.path === 'assets/script.js').content.includes(preview.js));
   const funnel = Creator.createFromKit('field-notes-lead', {});
   assert.equal(Creator.exportFiles(funnel).at(-1).path, 'funnel-specification.json');
+});
+
+test('planning objectives remain project context and do not leak into generated website copy', function () {
+  const objective = 'Internal objective: measure ten event registrations';
+  const website = Creator.createFromKit('signal-saas', { businessName: 'Northstar', objective });
+  assert.equal(website.settings.creator.objective, objective);
+  const rendered = Creator.render(website, website.pages[0].id);
+  assert.doesNotMatch(rendered.html, /measure ten event registrations/i);
+  const compiled = Compiler.compile(Creator.compilerProject(website), Creator.registry());
+  assert.doesNotMatch(compiled.files.find(file => file.path === 'index.html').content, /measure ten event registrations/i);
 });
 
 test('every published creative kit is compiler-ready and clears blocking Quality findings', function () {

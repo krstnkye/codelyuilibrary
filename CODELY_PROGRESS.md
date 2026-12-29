@@ -1,5 +1,16 @@
 # Codely shared progress
 
+## Isolated beta export backport
+
+Branch `codex/beta-export-repairs` from `c33604a`. The existing URC-02
+objective isolation, compiler README and Agent Pack setup filename are
+backported with the Remix route, sandbox and copy repair. Synthetic
+validation passed 166 unit tests, 11 beta checks, 176 browser assertions,
+lint and repository checks. The actual SaaS ZIP only retained the private
+marker in project.json. Existing projects require manual content review.
+Codex 01 must resolve individual expiry wording and scope before release.
+The published beta branch is separate. Independent acceptance remains open.
+
 ## 30-day private beta candidate (2026-12)
 
 Branch `beta/private-preview-30day` derives from preparation checkpoint `75b6effb4ff689816f363c55c7537cdf21f8c007`. It adds a strict 30-day UTC ceiling, exact global cutoff, safe invitation revocation, verified synthetic-store seeding, HTTP lifecycle coverage, and Render operations guidance. The original seven-day branch remains at `adbbfdc7a5b5c47e5dce41cbd477d128757775a8`. Focused beta tests: 11/11; serial full suite: 165/165; lint and repository check passed (2,186 components, 57 categories, 937 review warnings). Concurrent default `npm test` had two pre-existing timing-budget failures; see candidate handoff. Candidate SHA is recorded in the publishing handoff. Render Free local storage is ephemeral, so activation remains blocked pending durable storage, independent QA and founder approval. Production remains HOLD.
