@@ -1,5 +1,9 @@
 # Codely Agent Synchronization Log
 
+## 2026-12-22 — next URC-02 reconciliation cycle
+
+`docs/quality/urc02/LEAD_INTEGRATION_RECONCILIATION.md` records the fetched branch graph, exact heads, QA decisions, security and persistence limits, product status, focused tests, migration risk and promotion order. The latest combined creative source is `a656a11fac30a2918c6aa59947ee8c3cc9aae4ed`, a descendant of `383b102`. Its focused tests pass, but its exact head awaits Codex 03 acceptance. `main` remains `d9b59e2195649b9cc027289cb2eb7336ae009466`; beta and production remain inactive/HOLD.
+
 ## 2026-12-21 — Genome v2 and Codely 2050 rehearsal
 
 | Field | Value |
