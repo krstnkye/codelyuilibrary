@@ -1,5 +1,14 @@
 # Codely shared progress
 
+## URC-02 reconciliation decision (2026-12-29)
+
+Codex 01 selected the independently accepted PR #11 application source
+`7d9a55a9a02171b610c9ff0ed0038c5a6176b60a`. Codex 03's exact-head
+acceptance is published at `b78c1b6`; its expanded probe rejected PR #12 at
+`a094308`. The isolated `codex/urc02-reconciled-retry` branch records the
+decision without altering the accepted application code or merging Track B.
+See `docs/quality/urc02/URC02_RETRY_RECONCILIATION.md`. Production HOLD.
+
 ## URC-02 historical retry
 
 Codex 02 repaired the [rejected PR #9 retry contract](docs/quality/APPLICATION_HEALTH.md)

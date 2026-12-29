@@ -1,5 +1,20 @@
 # Codely lead integration register
 
+## URC-02 historical retry reconciliation (2026-12-29)
+
+Selected application base: `codex/urc02-chat-retry` at
+`7d9a55a9a02171b610c9ff0ed0038c5a6176b60a`, descended from rejected
+`6205fcf34413ac85b8f64fb91ae3a92aeb0b4d7a` through `4ba8f7b`.
+Codex 03 independently accepted that exact source in QA commit `b78c1b6`
+([report](https://github.com/krstnkye/codelyuilibrary/blob/b78c1b6/docs/quality/urc02/ASK_CODELY_RETRY_ACCEPTANCE_7d9a55a.md)).
+PR #12 at `a094308` is superseded: it fails the competing-send and
+cancel-then-retry boundaries. The reconciled branch changes documentation
+only above the selected source; its application tree must be compared before
+acceptance. See `docs/quality/urc02/URC02_RETRY_RECONCILIATION.md` for the
+contract, test evidence, preview gate, remaining limitations and QA handoff.
+Track B, the 30-day beta candidate, main, frozen beta and production are separate.
+Release status: **HOLD**.
+
 Status: active isolated rehearsal; production release **HOLD**. Candidate branch: `codex/unified-rehearsal-next`, based on `dc02ee12b2b912077fc94329bee3f2bbcf663f48`. Main, founder data, the frozen beta and protected branches are unchanged.
 
 ## Workstream completion matrix
