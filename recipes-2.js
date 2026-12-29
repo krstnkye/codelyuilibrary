@@ -306,6 +306,7 @@ js:`document.querySelectorAll('.cl-tabs').forEach(function(w){var bs=w.querySele
 R({c:'modals',n:'Click-to-Open Modal',d:'Accessible modal that opens from a button, closes on X, overlay click or Escape.',l:'Medium',s:'.cl-modal',p:'full',
 h:`<div style="padding:40px;text-align:center"><button class="cl-modal-open" style="padding:14px 26px;background:#B9F36B;border:0;border-radius:10px;font-weight:800;cursor:pointer">Open Offer</button></div><div class="cl-modal" role="dialog" aria-modal="true" hidden><div class="cl-modal-box"><button class="cl-modal-x" aria-label="Close">&times;</button><h3>Wait! Special bonus</h3><p>Get the template pack free when you join today.</p><a href="#">Claim Bonus</a></div></div>`,
 css:`.cl-modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+.cl-modal-open{color:#151719}
 .cl-modal[hidden]{display:none}
 .cl-modal-box{position:relative;width:420px;max-width:100%;padding:32px;border-radius:20px;background:#141b28;border:1px solid #232c3d;color:#fff;font-family:system-ui;text-align:center;animation:cl-pop .3s ease}
 .cl-modal-box h3{margin:0 0 8px;font-size:24px}.cl-modal-box p{color:#cbd5e1}
@@ -394,7 +395,7 @@ css:`.cl-cdbox{display:flex;gap:10px;font-family:system-ui}
 .cl-cdbox>div{min-width:74px;padding:14px 8px;border-radius:14px;background:#141b28;border:1px solid #232c3d;text-align:center}
 .cl-cdbox b{display:block;font-size:34px;color:#B9F36B;font-variant-numeric:tabular-nums}
 .cl-cdbox span{font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em}
-@media(max-width:480px){.cl-cdbox{max-width:100%}.cl-cdbox,.cl-cdbox *{box-sizing:border-box}}
+@media(max-width:480px){.cl-cdbox{max-width:100%;gap:6px;flex-wrap:wrap;justify-content:center}.cl-cdbox,.cl-cdbox *{box-sizing:border-box}.cl-cdbox>div{flex:1 1 64px;min-width:64px;max-width:74px;padding:12px 4px}.cl-cdbox b{font-size:26px}}
 @media (prefers-reduced-motion:reduce){.cl-cdbox,.cl-cdbox *,.cl-cdbox::before,.cl-cdbox::after,.cl-cdbox *::before,.cl-cdbox *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,
 js:CL_CD_CORE+`document.querySelectorAll('.cl-cdbox').forEach(function(w){var end=new Date(w.getAttribute('data-end')).getTime();function t(){var p=parts(end-Date.now());w.querySelectorAll('[data-u]').forEach(function(b){b.textContent=pad(p[b.getAttribute('data-u')])})}t();setInterval(t,1000)});`});
 

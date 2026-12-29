@@ -1,0 +1,4253 @@
+{
+ "schema": "codely-quality-engine/1",
+ "certification": "automated-only",
+ "generatedAt": "2026-12-21T09:01:46.934Z",
+ "sourceRevision": "fd218a95a05fb20946545964bfc59623906977fe",
+ "branch": "claude/claude02-component-quality-remediation",
+ "recipesDirty": false,
+ "inventory": {
+  "total": 2186,
+  "selected": 12,
+  "completed": 12
+ },
+ "options": {
+  "checks": [
+   "id-unique",
+   "preview-render",
+   "nonzero-size",
+   "no-h-overflow",
+   "css-valid",
+   "js-runtime",
+   "html-valid",
+   "accessible-names",
+   "contrast",
+   "reduced-motion",
+   "clipboard",
+   "standalone-export",
+   "zip-parity",
+   "asset-refs",
+   "controls",
+   "fingerprint"
+  ],
+  "viewports": [
+   320,
+   360,
+   390,
+   768,
+   1024,
+   1440
+  ],
+  "workers": 1,
+  "timeout": 30000,
+  "retries": 1,
+  "sample": 0,
+  "ids": [
+   "soft-bounce-button",
+   "highlighted-pricing-card",
+   "inline-date-picker",
+   "social-share-row",
+   "collapsible-print-preview",
+   "image-carousel-slide",
+   "definition-tooltip",
+   "dot-grid-pattern-background",
+   "six-digit-verification-entry",
+   "user-menu-dropdown",
+   "metric-dashboard-row",
+   "frosted-glass-plan-card"
+  ],
+  "category": null,
+  "offset": 0,
+  "batch": 0,
+  "baseline": null,
+  "staticOnly": false
+ },
+ "browser": "158.0.8127.88",
+ "overall": {
+  "pass": 11,
+  "fail": 1,
+  "skipped": 0,
+  "untested": 0
+ },
+ "checks": {
+  "id-unique": {
+   "pass": 12,
+   "fail": 0,
+   "skipped": 0,
+   "untested": 0
+  },
+  "preview-render": {
+   "pass": 12,
+   "fail": 0,
+   "skipped": 0,
+   "untested": 0
+  },
+  "nonzero-size": {
+   "pass": 12,
+   "fail": 0,
+   "skipped": 0,
+   "untested": 0
+  },
+  "no-h-overflow": {
+   "pass": 12,
+   "fail": 0,
+   "skipped": 0,
+   "untested": 0
+  },
+  "css-valid": {
+   "pass": 12,
+   "fail": 0,
+   "skipped": 0,
+   "untested": 0
+  },
+  "js-runtime": {
+   "pass": 12,
+   "fail": 0,
+   "skipped": 0,
+   "untested": 0
+  },
+  "html-valid": {
+   "pass": 12,
+   "fail": 0,
+   "skipped": 0,
+   "untested": 0
+  },
+  "accessible-names": {
+   "pass": 12,
+   "fail": 0,
+   "skipped": 0,
+   "untested": 0
+  },
+  "contrast": {
+   "pass": 8,
+   "fail": 1,
+   "skipped": 3,
+   "untested": 0
+  },
+  "reduced-motion": {
+   "pass": 1,
+   "fail": 0,
+   "skipped": 11,
+   "untested": 0
+  },
+  "clipboard": {
+   "pass": 12,
+   "fail": 0,
+   "skipped": 0,
+   "untested": 0
+  },
+  "standalone-export": {
+   "pass": 12,
+   "fail": 0,
+   "skipped": 0,
+   "untested": 0
+  },
+  "zip-parity": {
+   "pass": 12,
+   "fail": 0,
+   "skipped": 0,
+   "untested": 0
+  },
+  "asset-refs": {
+   "pass": 12,
+   "fail": 0,
+   "skipped": 0,
+   "untested": 0
+  },
+  "controls": {
+   "pass": 12,
+   "fail": 0,
+   "skipped": 0,
+   "untested": 0
+  },
+  "fingerprint": {
+   "pass": 0,
+   "fail": 0,
+   "skipped": 12,
+   "untested": 0
+  }
+ },
+ "orphanRegistryIds": [],
+ "components": [
+  {
+   "schema": "codely-quality-engine/1",
+   "certification": "automated-only",
+   "componentId": "soft-bounce-button",
+   "name": "Soft Bounce Button",
+   "category": "buttons",
+   "source": {
+    "file": "recipes-1.js",
+    "index": 1
+   },
+   "fingerprint": {
+    "sha256": "69e7497b99e25ffe278fdc31e58b52d4fc7d6b2c7499966ff6a1b6e9b91a5c21",
+    "html": "73c68c9a244a2fa0",
+    "css": "b66dea7449e49865",
+    "js": "e3b0c44298fc1c14",
+    "meta": "1c49905c146cbb8f"
+   },
+   "sourceRevision": "fd218a95a05fb20946545964bfc59623906977fe",
+   "recipesDirty": false,
+   "viewports": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+   ],
+   "media": {
+    "colorScheme": "dark",
+    "reducedMotionProfiles": [
+     "no-preference",
+     "reduce"
+    ]
+   },
+   "attempts": 1,
+   "attempt": 1,
+   "failedAttempts": [],
+   "viewportMeasurements": {
+    "320": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 7946,
+     "root": {
+      "el": "a.cl-bounce",
+      "w": 157,
+      "h": 51
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "360": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 7946,
+     "root": {
+      "el": "a.cl-bounce",
+      "w": 157,
+      "h": 51
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "390": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 7946,
+     "root": {
+      "el": "a.cl-bounce",
+      "w": 157,
+      "h": 51
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": {
+      "animations": 1,
+      "running": 1,
+      "longOrInfinite": 1
+     },
+     "screenshot": null
+    },
+    "768": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 7946,
+     "root": {
+      "el": "a.cl-bounce",
+      "w": 157,
+      "h": 51
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "1024": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 7946,
+     "root": {
+      "el": "a.cl-bounce",
+      "w": 157,
+      "h": 51
+     },
+     "unnamed": [],
+     "contrast": {
+      "sampled": 1,
+      "low": [],
+      "lowCount": 0
+     },
+     "motion": null,
+     "screenshot": null
+    },
+    "1440": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 7946,
+     "root": {
+      "el": "a.cl-bounce",
+      "w": 157,
+      "h": 51
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    }
+   },
+   "exportMeasurements": {
+    "390": {
+     "errors": [],
+     "visibleAreaPx": 7154,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "a.cl-bounce",
+      "w": 156,
+      "h": 46
+     },
+     "screenshot": null
+    },
+    "1440": {
+     "errors": [],
+     "visibleAreaPx": 7154,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "a.cl-bounce",
+      "w": 156,
+      "h": 46
+     },
+     "screenshot": null
+    }
+   },
+   "clipboardQueueMs": 0,
+   "reducedMotion": {
+    "normal": {
+     "animations": 1,
+     "running": 1,
+     "longOrInfinite": 1
+    },
+    "reduced": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    }
+   },
+   "startedAt": "2026-12-21T08:59:13.800Z",
+   "finishedAt": "2026-12-21T08:59:17.478Z",
+   "overall": "pass",
+   "checks": {
+    "id-unique": {
+     "status": "pass",
+     "problems": []
+    },
+    "preview-render": {
+     "status": "pass",
+     "problems": [],
+     "viewports": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+     ]
+    },
+    "nonzero-size": {
+     "status": "pass",
+     "problems": []
+    },
+    "no-h-overflow": {
+     "status": "pass",
+     "problems": []
+    },
+    "css-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "js-runtime": {
+     "status": "pass",
+     "problems": []
+    },
+    "html-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "accessible-names": {
+     "status": "pass",
+     "problems": []
+    },
+    "contrast": {
+     "status": "pass",
+     "problems": [],
+     "sampled": 1
+    },
+    "reduced-motion": {
+     "status": "pass",
+     "problems": [],
+     "normal": {
+      "animations": 1,
+      "running": 1,
+      "longOrInfinite": 1
+     },
+     "reduced": {
+      "animations": 0,
+      "running": 0,
+      "longOrInfinite": 0
+     }
+    },
+    "clipboard": {
+     "status": "pass",
+     "problems": [],
+     "expectedSha256": "bd409e8297bc00afd741450e539107f9256e78d18d164ef310950caea691e8cd",
+     "observedSha256": "bd409e8297bc00afd741450e539107f9256e78d18d164ef310950caea691e8cd",
+     "shownSha256": "bd409e8297bc00afd741450e539107f9256e78d18d164ef310950caea691e8cd"
+    },
+    "standalone-export": {
+     "status": "pass",
+     "problems": [],
+     "downloads": [
+      {
+       "path": "index.html",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "index.html",
+       "expectedSha256": "bd409e8297bc00afd741450e539107f9256e78d18d164ef310950caea691e8cd",
+       "observedSha256": "bd409e8297bc00afd741450e539107f9256e78d18d164ef310950caea691e8cd",
+       "ok": true
+      },
+      {
+       "path": "style.css",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "style.css",
+       "expectedSha256": "628db91672b799f8449fd11e08f081dcc68884ea2f32a354dc2cbddbdc08ebfe",
+       "observedSha256": "628db91672b799f8449fd11e08f081dcc68884ea2f32a354dc2cbddbdc08ebfe",
+       "ok": true
+      }
+     ]
+    },
+    "zip-parity": {
+     "status": "pass",
+     "problems": [],
+     "baseline": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "5aa3685767a39aa6f1e3db03f3838a014a7bb8483351b8ec84d58c58b053e812",
+      "entries": 11,
+      "files": [
+       {
+        "path": "soft-bounce-button/html/index.html",
+        "expectedSha256": "bd409e8297bc00afd741450e539107f9256e78d18d164ef310950caea691e8cd",
+        "observedSha256": "bd409e8297bc00afd741450e539107f9256e78d18d164ef310950caea691e8cd"
+       },
+       {
+        "path": "soft-bounce-button/html/style.css",
+        "expectedSha256": "628db91672b799f8449fd11e08f081dcc68884ea2f32a354dc2cbddbdc08ebfe",
+        "observedSha256": "628db91672b799f8449fd11e08f081dcc68884ea2f32a354dc2cbddbdc08ebfe"
+       }
+      ],
+      "control": null
+     },
+     "customized": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "e169e4fa78e95db228d6bc7f58ed22d6ed8ef4f4e755fb43f7bd38b257a6d363",
+      "entries": 11,
+      "files": [
+       {
+        "path": "soft-bounce-button/html/index.html",
+        "expectedSha256": "bd409e8297bc00afd741450e539107f9256e78d18d164ef310950caea691e8cd",
+        "observedSha256": "bd409e8297bc00afd741450e539107f9256e78d18d164ef310950caea691e8cd"
+       },
+       {
+        "path": "soft-bounce-button/html/style.css",
+        "expectedSha256": "b0de7488d9f936258b19bc86661aa7a65c570ac04c96aff7e353ca2f55cfc9ed",
+        "observedSha256": "b0de7488d9f936258b19bc86661aa7a65c570ac04c96aff7e353ca2f55cfc9ed"
+       }
+      ],
+      "control": {
+       "key": "accent",
+       "to": "#3D8BFF"
+      }
+     }
+    },
+    "asset-refs": {
+     "status": "pass",
+     "problems": []
+    },
+    "controls": {
+     "status": "pass",
+     "problems": [],
+     "controls": 10
+    },
+    "fingerprint": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no --baseline manifest"
+    }
+   },
+   "evidence": [],
+   "reproduce": "node tools/quality/engine.js --ids soft-bounce-button --viewports 320,360,390,768,1024,1440"
+  },
+  {
+   "schema": "codely-quality-engine/1",
+   "certification": "automated-only",
+   "componentId": "highlighted-pricing-card",
+   "name": "Highlighted Pricing Card",
+   "category": "cards",
+   "source": {
+    "file": "recipes-1.js",
+    "index": 57
+   },
+   "fingerprint": {
+    "sha256": "eec881676a0b71c6a2792803321cdf8c292a5ca59969d68a9096c0716e51b9c6",
+    "html": "f51862f28f17a48d",
+    "css": "6927604101f48237",
+    "js": "e3b0c44298fc1c14",
+    "meta": "becb6c1a54a1d19b"
+   },
+   "sourceRevision": "fd218a95a05fb20946545964bfc59623906977fe",
+   "recipesDirty": false,
+   "viewports": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+   ],
+   "media": {
+    "colorScheme": "dark",
+    "reducedMotionProfiles": [
+     "no-preference",
+     "reduce"
+    ]
+   },
+   "attempts": 1,
+   "attempt": 1,
+   "failedAttempts": [],
+   "viewportMeasurements": {
+    "320": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 98192,
+     "root": {
+      "el": "div.cl-pricecard",
+      "w": 272,
+      "h": 361
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "360": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 101080,
+     "root": {
+      "el": "div.cl-pricecard",
+      "w": 280,
+      "h": 361
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "390": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 101080,
+     "root": {
+      "el": "div.cl-pricecard",
+      "w": 280,
+      "h": 361
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": {
+      "animations": 0,
+      "running": 0,
+      "longOrInfinite": 0
+     },
+     "screenshot": null
+    },
+    "768": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 101080,
+     "root": {
+      "el": "div.cl-pricecard",
+      "w": 280,
+      "h": 361
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "1024": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 101080,
+     "root": {
+      "el": "div.cl-pricecard",
+      "w": 280,
+      "h": 361
+     },
+     "unnamed": [],
+     "contrast": {
+      "sampled": 8,
+      "low": [],
+      "lowCount": 0
+     },
+     "motion": null,
+     "screenshot": null
+    },
+    "1440": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 101080,
+     "root": {
+      "el": "div.cl-pricecard",
+      "w": 280,
+      "h": 361
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    }
+   },
+   "exportMeasurements": {
+    "390": {
+     "errors": [],
+     "visibleAreaPx": 112560,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-pricecard",
+      "w": 336,
+      "h": 335
+     },
+     "screenshot": null
+    },
+    "1440": {
+     "errors": [],
+     "visibleAreaPx": 112560,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-pricecard",
+      "w": 336,
+      "h": 335
+     },
+     "screenshot": null
+    }
+   },
+   "clipboardQueueMs": 0,
+   "reducedMotion": {
+    "normal": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    }
+   },
+   "startedAt": "2026-12-21T08:59:17.478Z",
+   "finishedAt": "2026-12-21T08:59:29.746Z",
+   "overall": "pass",
+   "checks": {
+    "id-unique": {
+     "status": "pass",
+     "problems": []
+    },
+    "preview-render": {
+     "status": "pass",
+     "problems": [],
+     "viewports": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+     ]
+    },
+    "nonzero-size": {
+     "status": "pass",
+     "problems": []
+    },
+    "no-h-overflow": {
+     "status": "pass",
+     "problems": []
+    },
+    "css-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "js-runtime": {
+     "status": "pass",
+     "problems": []
+    },
+    "html-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "accessible-names": {
+     "status": "pass",
+     "problems": []
+    },
+    "contrast": {
+     "status": "pass",
+     "problems": [],
+     "sampled": 8
+    },
+    "reduced-motion": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no running animation at load; needs manual review"
+    },
+    "clipboard": {
+     "status": "pass",
+     "problems": [],
+     "expectedSha256": "b35b4642a181a7561c80bb5b48a0ea5a0e46b0721d7720ed2a4452bc7ffced1f",
+     "observedSha256": "b35b4642a181a7561c80bb5b48a0ea5a0e46b0721d7720ed2a4452bc7ffced1f",
+     "shownSha256": "b35b4642a181a7561c80bb5b48a0ea5a0e46b0721d7720ed2a4452bc7ffced1f"
+    },
+    "standalone-export": {
+     "status": "pass",
+     "problems": [],
+     "downloads": [
+      {
+       "path": "index.html",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "index.html",
+       "expectedSha256": "b35b4642a181a7561c80bb5b48a0ea5a0e46b0721d7720ed2a4452bc7ffced1f",
+       "observedSha256": "b35b4642a181a7561c80bb5b48a0ea5a0e46b0721d7720ed2a4452bc7ffced1f",
+       "ok": true
+      },
+      {
+       "path": "style.css",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "style.css",
+       "expectedSha256": "2aba751bb1027052496b58897e9e5148011d89da41c7dd84e4d5d973729117bb",
+       "observedSha256": "2aba751bb1027052496b58897e9e5148011d89da41c7dd84e4d5d973729117bb",
+       "ok": true
+      }
+     ]
+    },
+    "zip-parity": {
+     "status": "pass",
+     "problems": [],
+     "baseline": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "876eb9bff1d97b1f57e6f0ecd1ba07b631f60654a7e48e23794e406478b5919e",
+      "entries": 12,
+      "files": [
+       {
+        "path": "highlighted-pricing-card/html/index.html",
+        "expectedSha256": "b35b4642a181a7561c80bb5b48a0ea5a0e46b0721d7720ed2a4452bc7ffced1f",
+        "observedSha256": "b35b4642a181a7561c80bb5b48a0ea5a0e46b0721d7720ed2a4452bc7ffced1f"
+       },
+       {
+        "path": "highlighted-pricing-card/html/style.css",
+        "expectedSha256": "2aba751bb1027052496b58897e9e5148011d89da41c7dd84e4d5d973729117bb",
+        "observedSha256": "2aba751bb1027052496b58897e9e5148011d89da41c7dd84e4d5d973729117bb"
+       }
+      ],
+      "control": null
+     },
+     "customized": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "90424caff0fddc46a13516fa8c01727c2faef21f995763fe7c82bce16fc1e771",
+      "entries": 12,
+      "files": [
+       {
+        "path": "highlighted-pricing-card/html/index.html",
+        "expectedSha256": "b35b4642a181a7561c80bb5b48a0ea5a0e46b0721d7720ed2a4452bc7ffced1f",
+        "observedSha256": "b35b4642a181a7561c80bb5b48a0ea5a0e46b0721d7720ed2a4452bc7ffced1f"
+       },
+       {
+        "path": "highlighted-pricing-card/html/style.css",
+        "expectedSha256": "816960a392d68bb47b83375b356d3233c894f8736416f3ea56285eb334101d0f",
+        "observedSha256": "816960a392d68bb47b83375b356d3233c894f8736416f3ea56285eb334101d0f"
+       }
+      ],
+      "control": {
+       "key": "accent",
+       "to": "#3D8BFF"
+      }
+     }
+    },
+    "asset-refs": {
+     "status": "pass",
+     "problems": []
+    },
+    "controls": {
+     "status": "pass",
+     "problems": [],
+     "controls": 10
+    },
+    "fingerprint": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no --baseline manifest"
+    }
+   },
+   "evidence": [],
+   "reproduce": "node tools/quality/engine.js --ids highlighted-pricing-card --viewports 320,360,390,768,1024,1440"
+  },
+  {
+   "schema": "codely-quality-engine/1",
+   "certification": "automated-only",
+   "componentId": "frosted-glass-plan-card",
+   "name": "Frosted Glass Plan Card",
+   "category": "glass",
+   "source": {
+    "file": "recipes-5.js",
+    "index": 11
+   },
+   "fingerprint": {
+    "sha256": "883c81d0a9b6527de82eeb90e7bfcc3cd20aea9cc4c7e481c071f910a2f0103a",
+    "html": "24e154c7283f27f9",
+    "css": "b10094c4dea8c512",
+    "js": "e3b0c44298fc1c14",
+    "meta": "c7b9417660e06b04"
+   },
+   "sourceRevision": "fd218a95a05fb20946545964bfc59623906977fe",
+   "recipesDirty": false,
+   "viewports": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+   ],
+   "media": {
+    "colorScheme": "dark",
+    "reducedMotionProfiles": [
+     "no-preference",
+     "reduce"
+    ]
+   },
+   "attempts": 1,
+   "attempt": 1,
+   "failedAttempts": [],
+   "viewportMeasurements": {
+    "320": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 71400,
+     "root": {
+      "el": "div.cl-glc",
+      "w": 232,
+      "h": 207
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "360": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 81900,
+     "root": {
+      "el": "div.cl-glc",
+      "w": 272,
+      "h": 207
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "390": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 89775,
+     "root": {
+      "el": "div.cl-glc",
+      "w": 302,
+      "h": 207
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": {
+      "animations": 0,
+      "running": 0,
+      "longOrInfinite": 0
+     },
+     "screenshot": null
+    },
+    "768": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 116470,
+     "root": {
+      "el": "div.cl-glc",
+      "w": 280,
+      "h": 207
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "1024": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 116470,
+     "root": {
+      "el": "div.cl-glc",
+      "w": 280,
+      "h": 207
+     },
+     "unnamed": [],
+     "contrast": {
+      "sampled": 0,
+      "low": [],
+      "lowCount": 0
+     },
+     "motion": null,
+     "screenshot": null
+    },
+    "1440": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 116470,
+     "root": {
+      "el": "div.cl-glc",
+      "w": 280,
+      "h": 207
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    }
+   },
+   "exportMeasurements": {
+    "390": {
+     "errors": [],
+     "visibleAreaPx": 83776,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-glc",
+      "w": 334,
+      "h": 168
+     },
+     "screenshot": null
+    },
+    "1440": {
+     "errors": [],
+     "visibleAreaPx": 381632,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-glc",
+      "w": 338,
+      "h": 168
+     },
+     "screenshot": null
+    }
+   },
+   "clipboardQueueMs": 0,
+   "reducedMotion": {
+    "normal": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    }
+   },
+   "startedAt": "2026-12-21T08:59:29.746Z",
+   "finishedAt": "2026-12-21T08:59:42.026Z",
+   "overall": "pass",
+   "checks": {
+    "id-unique": {
+     "status": "pass",
+     "problems": []
+    },
+    "preview-render": {
+     "status": "pass",
+     "problems": [],
+     "viewports": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+     ]
+    },
+    "nonzero-size": {
+     "status": "pass",
+     "problems": []
+    },
+    "no-h-overflow": {
+     "status": "pass",
+     "problems": []
+    },
+    "css-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "js-runtime": {
+     "status": "pass",
+     "problems": []
+    },
+    "html-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "accessible-names": {
+     "status": "pass",
+     "problems": []
+    },
+    "contrast": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no measurable text (gradients, images or no text)"
+    },
+    "reduced-motion": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no running animation at load; needs manual review"
+    },
+    "clipboard": {
+     "status": "pass",
+     "problems": [],
+     "expectedSha256": "08c5ee438195bd07ffc0634679eb616b149bb0773592f4729b7e8b77a9235f1e",
+     "observedSha256": "08c5ee438195bd07ffc0634679eb616b149bb0773592f4729b7e8b77a9235f1e",
+     "shownSha256": "08c5ee438195bd07ffc0634679eb616b149bb0773592f4729b7e8b77a9235f1e"
+    },
+    "standalone-export": {
+     "status": "pass",
+     "problems": [],
+     "downloads": [
+      {
+       "path": "index.html",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "index.html",
+       "expectedSha256": "08c5ee438195bd07ffc0634679eb616b149bb0773592f4729b7e8b77a9235f1e",
+       "observedSha256": "08c5ee438195bd07ffc0634679eb616b149bb0773592f4729b7e8b77a9235f1e",
+       "ok": true
+      },
+      {
+       "path": "style.css",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "style.css",
+       "expectedSha256": "26843f810bcbcf7689593130830ff8ae80a950f8b68e59c1553f81615e1a8cfd",
+       "observedSha256": "26843f810bcbcf7689593130830ff8ae80a950f8b68e59c1553f81615e1a8cfd",
+       "ok": true
+      }
+     ]
+    },
+    "zip-parity": {
+     "status": "pass",
+     "problems": [],
+     "baseline": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "2956068cd2632b29fcf5e737697305691bb593fa0893e37cdce60785fb0b0d50",
+      "entries": 11,
+      "files": [
+       {
+        "path": "frosted-glass-plan-card/html/index.html",
+        "expectedSha256": "08c5ee438195bd07ffc0634679eb616b149bb0773592f4729b7e8b77a9235f1e",
+        "observedSha256": "08c5ee438195bd07ffc0634679eb616b149bb0773592f4729b7e8b77a9235f1e"
+       },
+       {
+        "path": "frosted-glass-plan-card/html/style.css",
+        "expectedSha256": "26843f810bcbcf7689593130830ff8ae80a950f8b68e59c1553f81615e1a8cfd",
+        "observedSha256": "26843f810bcbcf7689593130830ff8ae80a950f8b68e59c1553f81615e1a8cfd"
+       }
+      ],
+      "control": null
+     },
+     "customized": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "401c168badb523582ac147f43eace0f03aa9677d9e3199e3c1bc108335bd4d87",
+      "entries": 11,
+      "files": [
+       {
+        "path": "frosted-glass-plan-card/html/index.html",
+        "expectedSha256": "08c5ee438195bd07ffc0634679eb616b149bb0773592f4729b7e8b77a9235f1e",
+        "observedSha256": "08c5ee438195bd07ffc0634679eb616b149bb0773592f4729b7e8b77a9235f1e"
+       },
+       {
+        "path": "frosted-glass-plan-card/html/style.css",
+        "expectedSha256": "0bdf3c1500539ffd8e81e52f2087eed8b6a8252b72bb8005a95ba764d41c76a8",
+        "observedSha256": "0bdf3c1500539ffd8e81e52f2087eed8b6a8252b72bb8005a95ba764d41c76a8"
+       }
+      ],
+      "control": {
+       "key": "accent",
+       "to": "#3D8BFF"
+      }
+     }
+    },
+    "asset-refs": {
+     "status": "pass",
+     "problems": []
+    },
+    "controls": {
+     "status": "pass",
+     "problems": [],
+     "controls": 9
+    },
+    "fingerprint": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no --baseline manifest"
+    }
+   },
+   "evidence": [],
+   "reproduce": "node tools/quality/engine.js --ids frosted-glass-plan-card --viewports 320,360,390,768,1024,1440"
+  },
+  {
+   "schema": "codely-quality-engine/1",
+   "certification": "automated-only",
+   "componentId": "user-menu-dropdown",
+   "name": "User Menu Dropdown",
+   "category": "avatars",
+   "source": {
+    "file": "recipes-7.js",
+    "index": 13
+   },
+   "fingerprint": {
+    "sha256": "2ba4e2c31c45e2275d75b9dc20390d5efe3c4c0220107d0f7ee1e4b8368f0f9f",
+    "html": "1156c87c28896a68",
+    "css": "92c02216d59ab30e",
+    "js": "136e8ed742d8ed5b",
+    "meta": "565d300c12ee6922"
+   },
+   "sourceRevision": "fd218a95a05fb20946545964bfc59623906977fe",
+   "recipesDirty": false,
+   "viewports": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+   ],
+   "media": {
+    "colorScheme": "dark",
+    "reducedMotionProfiles": [
+     "no-preference",
+     "reduce"
+    ]
+   },
+   "attempts": 1,
+   "attempt": 1,
+   "failedAttempts": [],
+   "viewportMeasurements": {
+    "320": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 4911,
+     "root": {
+      "el": "div.cl-umenu",
+      "w": 107,
+      "h": 46
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "360": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 4911,
+     "root": {
+      "el": "div.cl-umenu",
+      "w": 107,
+      "h": 46
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "390": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 4911,
+     "root": {
+      "el": "div.cl-umenu",
+      "w": 107,
+      "h": 46
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": {
+      "animations": 0,
+      "running": 0,
+      "longOrInfinite": 0
+     },
+     "screenshot": null
+    },
+    "768": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 4911,
+     "root": {
+      "el": "div.cl-umenu",
+      "w": 107,
+      "h": 46
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "1024": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 4911,
+     "root": {
+      "el": "div.cl-umenu",
+      "w": 107,
+      "h": 46
+     },
+     "unnamed": [],
+     "contrast": {
+      "sampled": 1,
+      "low": [],
+      "lowCount": 0
+     },
+     "motion": null,
+     "screenshot": null
+    },
+    "1440": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 4911,
+     "root": {
+      "el": "div.cl-umenu",
+      "w": 107,
+      "h": 46
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    }
+   },
+   "exportMeasurements": {
+    "390": {
+     "errors": [],
+     "visibleAreaPx": 17204,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-umenu",
+      "w": 374,
+      "h": 46
+     },
+     "screenshot": null
+    },
+    "1440": {
+     "errors": [],
+     "visibleAreaPx": 65504,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-umenu",
+      "w": 1424,
+      "h": 46
+     },
+     "screenshot": null
+    }
+   },
+   "clipboardQueueMs": 0,
+   "reducedMotion": {
+    "normal": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    }
+   },
+   "startedAt": "2026-12-21T08:59:42.026Z",
+   "finishedAt": "2026-12-21T08:59:57.544Z",
+   "overall": "pass",
+   "checks": {
+    "id-unique": {
+     "status": "pass",
+     "problems": []
+    },
+    "preview-render": {
+     "status": "pass",
+     "problems": [],
+     "viewports": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+     ]
+    },
+    "nonzero-size": {
+     "status": "pass",
+     "problems": []
+    },
+    "no-h-overflow": {
+     "status": "pass",
+     "problems": []
+    },
+    "css-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "js-runtime": {
+     "status": "pass",
+     "problems": []
+    },
+    "html-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "accessible-names": {
+     "status": "pass",
+     "problems": []
+    },
+    "contrast": {
+     "status": "pass",
+     "problems": [],
+     "sampled": 1
+    },
+    "reduced-motion": {
+     "status": "skipped",
+     "problems": [
+      "CSS transitions without a prefers-reduced-motion block (interaction motion is not exercised)"
+     ],
+     "reason": "no running animation at load; needs manual review: CSS transitions without a prefers-reduced-motion block (interaction motion is not exercised)"
+    },
+    "clipboard": {
+     "status": "pass",
+     "problems": [],
+     "expectedSha256": "e39a5bc669703c8b15dfc98396ba9b72628637202905f5df43083d7d9ff8d3c6",
+     "observedSha256": "e39a5bc669703c8b15dfc98396ba9b72628637202905f5df43083d7d9ff8d3c6",
+     "shownSha256": "e39a5bc669703c8b15dfc98396ba9b72628637202905f5df43083d7d9ff8d3c6"
+    },
+    "standalone-export": {
+     "status": "pass",
+     "problems": [],
+     "downloads": [
+      {
+       "path": "index.html",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "index.html",
+       "expectedSha256": "e39a5bc669703c8b15dfc98396ba9b72628637202905f5df43083d7d9ff8d3c6",
+       "observedSha256": "e39a5bc669703c8b15dfc98396ba9b72628637202905f5df43083d7d9ff8d3c6",
+       "ok": true
+      },
+      {
+       "path": "style.css",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "style.css",
+       "expectedSha256": "e16985889b8132c753afb3f8d3569e2b87188cbfd618d86a46cd5c05a3c41a5f",
+       "observedSha256": "e16985889b8132c753afb3f8d3569e2b87188cbfd618d86a46cd5c05a3c41a5f",
+       "ok": true
+      },
+      {
+       "path": "script.js",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "script.js",
+       "expectedSha256": "7f2728d825900f0fe89594797df36a72fa0d0acaad9fdbf81cd8263ae264f0ed",
+       "observedSha256": "7f2728d825900f0fe89594797df36a72fa0d0acaad9fdbf81cd8263ae264f0ed",
+       "ok": true
+      }
+     ]
+    },
+    "zip-parity": {
+     "status": "pass",
+     "problems": [],
+     "baseline": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "aea38e71a1d9de1170994ffea20248575739fde169646da1cb2c90f7950f6668",
+      "entries": 14,
+      "files": [
+       {
+        "path": "user-menu-dropdown/html/index.html",
+        "expectedSha256": "e39a5bc669703c8b15dfc98396ba9b72628637202905f5df43083d7d9ff8d3c6",
+        "observedSha256": "e39a5bc669703c8b15dfc98396ba9b72628637202905f5df43083d7d9ff8d3c6"
+       },
+       {
+        "path": "user-menu-dropdown/html/style.css",
+        "expectedSha256": "e16985889b8132c753afb3f8d3569e2b87188cbfd618d86a46cd5c05a3c41a5f",
+        "observedSha256": "e16985889b8132c753afb3f8d3569e2b87188cbfd618d86a46cd5c05a3c41a5f"
+       },
+       {
+        "path": "user-menu-dropdown/html/script.js",
+        "expectedSha256": "7f2728d825900f0fe89594797df36a72fa0d0acaad9fdbf81cd8263ae264f0ed",
+        "observedSha256": "7f2728d825900f0fe89594797df36a72fa0d0acaad9fdbf81cd8263ae264f0ed"
+       }
+      ],
+      "control": null
+     },
+     "customized": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "0c4b450a44fa0c4f6fbf015e62cdeea9ce4cba70694ce7f35f17090bda4141e8",
+      "entries": 14,
+      "files": [
+       {
+        "path": "user-menu-dropdown/html/index.html",
+        "expectedSha256": "e39a5bc669703c8b15dfc98396ba9b72628637202905f5df43083d7d9ff8d3c6",
+        "observedSha256": "e39a5bc669703c8b15dfc98396ba9b72628637202905f5df43083d7d9ff8d3c6"
+       },
+       {
+        "path": "user-menu-dropdown/html/style.css",
+        "expectedSha256": "df2feea9659f0af2fe51341f142ef11ef0a32e881bb594b39526dc3723258841",
+        "observedSha256": "df2feea9659f0af2fe51341f142ef11ef0a32e881bb594b39526dc3723258841"
+       },
+       {
+        "path": "user-menu-dropdown/html/script.js",
+        "expectedSha256": "7f2728d825900f0fe89594797df36a72fa0d0acaad9fdbf81cd8263ae264f0ed",
+        "observedSha256": "7f2728d825900f0fe89594797df36a72fa0d0acaad9fdbf81cd8263ae264f0ed"
+       }
+      ],
+      "control": {
+       "key": "color:#F5F5F0",
+       "to": "#3D8BFF"
+      }
+     }
+    },
+    "asset-refs": {
+     "status": "pass",
+     "problems": []
+    },
+    "controls": {
+     "status": "pass",
+     "problems": [],
+     "controls": 6
+    },
+    "fingerprint": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no --baseline manifest"
+    }
+   },
+   "evidence": [],
+   "reproduce": "node tools/quality/engine.js --ids user-menu-dropdown --viewports 320,360,390,768,1024,1440"
+  },
+  {
+   "schema": "codely-quality-engine/1",
+   "certification": "automated-only",
+   "componentId": "inline-date-picker",
+   "name": "Inline Date Picker",
+   "category": "calendar",
+   "source": {
+    "file": "recipes-14.js",
+    "index": 24
+   },
+   "fingerprint": {
+    "sha256": "8c20f46776744ba1a788b1d52ed14c195ac44bbee7f464fddb7fa7acf932f87b",
+    "html": "f9bfa3a30a2e3d5f",
+    "css": "07a0571fa3c1c637",
+    "js": "925ca7616faffc75",
+    "meta": "a78cab1e7498a8dd"
+   },
+   "sourceRevision": "fd218a95a05fb20946545964bfc59623906977fe",
+   "recipesDirty": false,
+   "viewports": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+   ],
+   "media": {
+    "colorScheme": "dark",
+    "reducedMotionProfiles": [
+     "no-preference",
+     "reduce"
+    ]
+   },
+   "attempts": 1,
+   "attempt": 1,
+   "failedAttempts": [],
+   "viewportMeasurements": {
+    "320": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 80372,
+     "root": {
+      "el": "div.cle-dp",
+      "w": 272,
+      "h": 295
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "360": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 101088,
+     "root": {
+      "el": "div.cle-dp",
+      "w": 312,
+      "h": 324
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "390": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 105505,
+     "root": {
+      "el": "div.cle-dp",
+      "w": 320,
+      "h": 330
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": {
+      "animations": 0,
+      "running": 0,
+      "longOrInfinite": 0
+     },
+     "screenshot": null
+    },
+    "768": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 105505,
+     "root": {
+      "el": "div.cle-dp",
+      "w": 320,
+      "h": 330
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "1024": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 105505,
+     "root": {
+      "el": "div.cle-dp",
+      "w": 320,
+      "h": 330
+     },
+     "unnamed": [],
+     "contrast": {
+      "sampled": 31,
+      "low": [
+       {
+        "el": "button",
+        "text": "10",
+        "ratio": 1.89
+       },
+       {
+        "el": "button",
+        "text": "11",
+        "ratio": 1.89
+       },
+       {
+        "el": "button",
+        "text": "12",
+        "ratio": 1.89
+       },
+       {
+        "el": "button",
+        "text": "13",
+        "ratio": 1.89
+       },
+       {
+        "el": "button",
+        "text": "14",
+        "ratio": 1.89
+       }
+      ],
+      "lowCount": 11
+     },
+     "motion": null,
+     "screenshot": "evidence/inline-date-picker/preview-1024.png"
+    },
+    "1440": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 105505,
+     "root": {
+      "el": "div.cle-dp",
+      "w": 320,
+      "h": 330
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    }
+   },
+   "exportMeasurements": {
+    "390": {
+     "errors": [],
+     "visibleAreaPx": 105505,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cle-dp",
+      "w": 320,
+      "h": 330
+     },
+     "screenshot": null
+    },
+    "1440": {
+     "errors": [],
+     "visibleAreaPx": 105505,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cle-dp",
+      "w": 320,
+      "h": 330
+     },
+     "screenshot": null
+    }
+   },
+   "clipboardQueueMs": 0,
+   "reducedMotion": {
+    "normal": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    }
+   },
+   "startedAt": "2026-12-21T08:59:57.544Z",
+   "finishedAt": "2026-12-21T09:00:12.925Z",
+   "overall": "fail",
+   "checks": {
+    "id-unique": {
+     "status": "pass",
+     "problems": []
+    },
+    "preview-render": {
+     "status": "pass",
+     "problems": [],
+     "viewports": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+     ]
+    },
+    "nonzero-size": {
+     "status": "pass",
+     "problems": []
+    },
+    "no-h-overflow": {
+     "status": "pass",
+     "problems": []
+    },
+    "css-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "js-runtime": {
+     "status": "pass",
+     "problems": []
+    },
+    "html-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "accessible-names": {
+     "status": "pass",
+     "problems": []
+    },
+    "contrast": {
+     "status": "fail",
+     "problems": [
+      "button \"10\" 1.89:1",
+      "button \"11\" 1.89:1",
+      "button \"12\" 1.89:1",
+      "button \"13\" 1.89:1",
+      "button \"14\" 1.89:1"
+     ],
+     "sampled": 31
+    },
+    "reduced-motion": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no running animation at load; needs manual review"
+    },
+    "clipboard": {
+     "status": "pass",
+     "problems": [],
+     "expectedSha256": "0c288aa0fe1f0f42340703fa6b5d17fec7ea72d7b81233c8fa37ffdd8f2067bc",
+     "observedSha256": "0c288aa0fe1f0f42340703fa6b5d17fec7ea72d7b81233c8fa37ffdd8f2067bc",
+     "shownSha256": "0c288aa0fe1f0f42340703fa6b5d17fec7ea72d7b81233c8fa37ffdd8f2067bc"
+    },
+    "standalone-export": {
+     "status": "pass",
+     "problems": [],
+     "downloads": [
+      {
+       "path": "index.html",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "index.html",
+       "expectedSha256": "0c288aa0fe1f0f42340703fa6b5d17fec7ea72d7b81233c8fa37ffdd8f2067bc",
+       "observedSha256": "0c288aa0fe1f0f42340703fa6b5d17fec7ea72d7b81233c8fa37ffdd8f2067bc",
+       "ok": true
+      },
+      {
+       "path": "style.css",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "style.css",
+       "expectedSha256": "91feba3057eec52f88dc613e1352b9ff294f3c250a59da52770efc66c9b1e7fa",
+       "observedSha256": "91feba3057eec52f88dc613e1352b9ff294f3c250a59da52770efc66c9b1e7fa",
+       "ok": true
+      },
+      {
+       "path": "script.js",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "script.js",
+       "expectedSha256": "d5f7923072bf53263e7ce8ab06520b49a47dcce10cdf604605dc920d0a521bee",
+       "observedSha256": "d5f7923072bf53263e7ce8ab06520b49a47dcce10cdf604605dc920d0a521bee",
+       "ok": true
+      }
+     ]
+    },
+    "zip-parity": {
+     "status": "pass",
+     "problems": [],
+     "baseline": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "2b1a1df6d8583a0034b21ddc63d3bb3a1a2d836cecff3fc05430135cc0c16b6c",
+      "entries": 14,
+      "files": [
+       {
+        "path": "inline-date-picker/html/index.html",
+        "expectedSha256": "0c288aa0fe1f0f42340703fa6b5d17fec7ea72d7b81233c8fa37ffdd8f2067bc",
+        "observedSha256": "0c288aa0fe1f0f42340703fa6b5d17fec7ea72d7b81233c8fa37ffdd8f2067bc"
+       },
+       {
+        "path": "inline-date-picker/html/style.css",
+        "expectedSha256": "91feba3057eec52f88dc613e1352b9ff294f3c250a59da52770efc66c9b1e7fa",
+        "observedSha256": "91feba3057eec52f88dc613e1352b9ff294f3c250a59da52770efc66c9b1e7fa"
+       },
+       {
+        "path": "inline-date-picker/html/script.js",
+        "expectedSha256": "d5f7923072bf53263e7ce8ab06520b49a47dcce10cdf604605dc920d0a521bee",
+        "observedSha256": "d5f7923072bf53263e7ce8ab06520b49a47dcce10cdf604605dc920d0a521bee"
+       }
+      ],
+      "control": null
+     },
+     "customized": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "bd8d50ffbf0897f768f6a66cb4872bff3c1cb34bb2ee755773b4e637507ff717",
+      "entries": 14,
+      "files": [
+       {
+        "path": "inline-date-picker/html/index.html",
+        "expectedSha256": "0c288aa0fe1f0f42340703fa6b5d17fec7ea72d7b81233c8fa37ffdd8f2067bc",
+        "observedSha256": "0c288aa0fe1f0f42340703fa6b5d17fec7ea72d7b81233c8fa37ffdd8f2067bc"
+       },
+       {
+        "path": "inline-date-picker/html/style.css",
+        "expectedSha256": "45af06706a3389c9835c530984c470cadd4aa3396c6c0859e7a0dea7459e1f79",
+        "observedSha256": "45af06706a3389c9835c530984c470cadd4aa3396c6c0859e7a0dea7459e1f79"
+       },
+       {
+        "path": "inline-date-picker/html/script.js",
+        "expectedSha256": "d5f7923072bf53263e7ce8ab06520b49a47dcce10cdf604605dc920d0a521bee",
+        "observedSha256": "d5f7923072bf53263e7ce8ab06520b49a47dcce10cdf604605dc920d0a521bee"
+       }
+      ],
+      "control": {
+       "key": "accent",
+       "to": "#3D8BFF"
+      }
+     }
+    },
+    "asset-refs": {
+     "status": "pass",
+     "problems": []
+    },
+    "controls": {
+     "status": "pass",
+     "problems": [],
+     "controls": 10
+    },
+    "fingerprint": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no --baseline manifest"
+    }
+   },
+   "evidence": [
+    "evidence/inline-date-picker/preview-1024.png"
+   ],
+   "reproduce": "node tools/quality/engine.js --ids inline-date-picker --viewports 320,360,390,768,1024,1440"
+  },
+  {
+   "schema": "codely-quality-engine/1",
+   "certification": "automated-only",
+   "componentId": "metric-dashboard-row",
+   "name": "Metric Dashboard Row",
+   "category": "tables",
+   "source": {
+    "file": "recipes-32.js",
+    "index": 6
+   },
+   "fingerprint": {
+    "sha256": "3918c83b3c22d8212b6ccaedc78ef0f6b4743ccd6256d5d156aeb8b6fc09286f",
+    "html": "4d3666d4f6ae82e7",
+    "css": "d7b2720c56e63788",
+    "js": "e3b0c44298fc1c14",
+    "meta": "075b7c5a0f8bbbef"
+   },
+   "sourceRevision": "fd218a95a05fb20946545964bfc59623906977fe",
+   "recipesDirty": false,
+   "viewports": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+   ],
+   "media": {
+    "colorScheme": "dark",
+    "reducedMotionProfiles": [
+     "no-preference",
+     "reduce"
+    ]
+   },
+   "attempts": 1,
+   "attempt": 1,
+   "failedAttempts": [],
+   "viewportMeasurements": {
+    "320": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 61200,
+     "root": {
+      "el": "div.cl-metrics-row",
+      "w": 272,
+      "h": 225
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "360": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 45552,
+     "root": {
+      "el": "div.cl-metrics-row",
+      "w": 312,
+      "h": 146
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "390": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 49932,
+     "root": {
+      "el": "div.cl-metrics-row",
+      "w": 342,
+      "h": 146
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": {
+      "animations": 0,
+      "running": 0,
+      "longOrInfinite": 0
+     },
+     "screenshot": null
+    },
+    "768": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 31772,
+     "root": {
+      "el": "div.cl-metrics-row",
+      "w": 474,
+      "h": 67
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "1024": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 31772,
+     "root": {
+      "el": "div.cl-metrics-row",
+      "w": 474,
+      "h": 67
+     },
+     "unnamed": [],
+     "contrast": {
+      "sampled": 12,
+      "low": [],
+      "lowCount": 0
+     },
+     "motion": null,
+     "screenshot": null
+    },
+    "1440": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 31772,
+     "root": {
+      "el": "div.cl-metrics-row",
+      "w": 474,
+      "h": 67
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    }
+   },
+   "exportMeasurements": {
+    "390": {
+     "errors": [],
+     "visibleAreaPx": 54604,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-metrics-row",
+      "w": 374,
+      "h": 146
+     },
+     "screenshot": null
+    },
+    "1440": {
+     "errors": [],
+     "visibleAreaPx": 95408,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-metrics-row",
+      "w": 1424,
+      "h": 67
+     },
+     "screenshot": null
+    }
+   },
+   "clipboardQueueMs": 0,
+   "reducedMotion": {
+    "normal": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    }
+   },
+   "startedAt": "2026-12-21T09:00:12.925Z",
+   "finishedAt": "2026-12-21T09:00:25.174Z",
+   "overall": "pass",
+   "checks": {
+    "id-unique": {
+     "status": "pass",
+     "problems": []
+    },
+    "preview-render": {
+     "status": "pass",
+     "problems": [],
+     "viewports": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+     ]
+    },
+    "nonzero-size": {
+     "status": "pass",
+     "problems": []
+    },
+    "no-h-overflow": {
+     "status": "pass",
+     "problems": []
+    },
+    "css-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "js-runtime": {
+     "status": "pass",
+     "problems": []
+    },
+    "html-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "accessible-names": {
+     "status": "pass",
+     "problems": []
+    },
+    "contrast": {
+     "status": "pass",
+     "problems": [],
+     "sampled": 12
+    },
+    "reduced-motion": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no running animation at load; needs manual review"
+    },
+    "clipboard": {
+     "status": "pass",
+     "problems": [],
+     "expectedSha256": "96017bd0e37277dc0ca3e4f66eee4f1db325be3c3daf9ebce6389b96a214efc5",
+     "observedSha256": "96017bd0e37277dc0ca3e4f66eee4f1db325be3c3daf9ebce6389b96a214efc5",
+     "shownSha256": "96017bd0e37277dc0ca3e4f66eee4f1db325be3c3daf9ebce6389b96a214efc5"
+    },
+    "standalone-export": {
+     "status": "pass",
+     "problems": [],
+     "downloads": [
+      {
+       "path": "index.html",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "index.html",
+       "expectedSha256": "96017bd0e37277dc0ca3e4f66eee4f1db325be3c3daf9ebce6389b96a214efc5",
+       "observedSha256": "96017bd0e37277dc0ca3e4f66eee4f1db325be3c3daf9ebce6389b96a214efc5",
+       "ok": true
+      },
+      {
+       "path": "style.css",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "style.css",
+       "expectedSha256": "636b9608c5799ae9f81e3015d5a415bab6fe1fa2531e38d992276d38210b7caf",
+       "observedSha256": "636b9608c5799ae9f81e3015d5a415bab6fe1fa2531e38d992276d38210b7caf",
+       "ok": true
+      }
+     ]
+    },
+    "zip-parity": {
+     "status": "pass",
+     "problems": [],
+     "baseline": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "542a520d80199a36b294acc925e79e0175b3bc20b3597d5254978acd61f60bcf",
+      "entries": 11,
+      "files": [
+       {
+        "path": "metric-dashboard-row/html/index.html",
+        "expectedSha256": "96017bd0e37277dc0ca3e4f66eee4f1db325be3c3daf9ebce6389b96a214efc5",
+        "observedSha256": "96017bd0e37277dc0ca3e4f66eee4f1db325be3c3daf9ebce6389b96a214efc5"
+       },
+       {
+        "path": "metric-dashboard-row/html/style.css",
+        "expectedSha256": "636b9608c5799ae9f81e3015d5a415bab6fe1fa2531e38d992276d38210b7caf",
+        "observedSha256": "636b9608c5799ae9f81e3015d5a415bab6fe1fa2531e38d992276d38210b7caf"
+       }
+      ],
+      "control": null
+     },
+     "customized": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "918c9914997fed40b8cf41fdbc62ca3cd28f1cc5b35639f9e2b1b53c19a25de3",
+      "entries": 11,
+      "files": [
+       {
+        "path": "metric-dashboard-row/html/index.html",
+        "expectedSha256": "96017bd0e37277dc0ca3e4f66eee4f1db325be3c3daf9ebce6389b96a214efc5",
+        "observedSha256": "96017bd0e37277dc0ca3e4f66eee4f1db325be3c3daf9ebce6389b96a214efc5"
+       },
+       {
+        "path": "metric-dashboard-row/html/style.css",
+        "expectedSha256": "024b0d90dd61cf172700d3df55363396383b704459686e956520c670d84a48cb",
+        "observedSha256": "024b0d90dd61cf172700d3df55363396383b704459686e956520c670d84a48cb"
+       }
+      ],
+      "control": {
+       "key": "color:#1E2024",
+       "to": "#3D8BFF"
+      }
+     }
+    },
+    "asset-refs": {
+     "status": "pass",
+     "problems": []
+    },
+    "controls": {
+     "status": "pass",
+     "problems": [],
+     "controls": 7
+    },
+    "fingerprint": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no --baseline manifest"
+    }
+   },
+   "evidence": [],
+   "reproduce": "node tools/quality/engine.js --ids metric-dashboard-row --viewports 320,360,390,768,1024,1440"
+  },
+  {
+   "schema": "codely-quality-engine/1",
+   "certification": "automated-only",
+   "componentId": "definition-tooltip",
+   "name": "Definition Tooltip",
+   "category": "tooltips",
+   "source": {
+    "file": "recipes-36.js",
+    "index": 26
+   },
+   "fingerprint": {
+    "sha256": "a517b50f7ae54b42b6c01d01ac5a375fdcf1b946bcd0f5584a7f4fada90722e0",
+    "html": "7b92d9700dbe1509",
+    "css": "c5ade6d3044761d9",
+    "js": "e3b0c44298fc1c14",
+    "meta": "905393012901ed26"
+   },
+   "sourceRevision": "fd218a95a05fb20946545964bfc59623906977fe",
+   "recipesDirty": false,
+   "viewports": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+   ],
+   "media": {
+    "colorScheme": "dark",
+    "reducedMotionProfiles": [
+     "no-preference",
+     "reduce"
+    ]
+   },
+   "attempts": 1,
+   "attempt": 1,
+   "failedAttempts": [],
+   "viewportMeasurements": {
+    "320": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 15334,
+     "root": {
+      "el": "p.cl-defn",
+      "w": 272,
+      "h": 48
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "360": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 15785,
+     "root": {
+      "el": "p.cl-defn",
+      "w": 312,
+      "h": 48
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "390": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 16416,
+     "root": {
+      "el": "p.cl-defn",
+      "w": 342,
+      "h": 48
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": {
+      "animations": 0,
+      "running": 0,
+      "longOrInfinite": 0
+     },
+     "screenshot": null
+    },
+    "768": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 16404,
+     "root": {
+      "el": "p.cl-defn",
+      "w": 453,
+      "h": 24
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "1024": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 16404,
+     "root": {
+      "el": "p.cl-defn",
+      "w": 453,
+      "h": 24
+     },
+     "unnamed": [],
+     "contrast": {
+      "sampled": 2,
+      "low": [],
+      "lowCount": 0
+     },
+     "motion": null,
+     "screenshot": null
+    },
+    "1440": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 16404,
+     "root": {
+      "el": "p.cl-defn",
+      "w": 453,
+      "h": 24
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    }
+   },
+   "exportMeasurements": {
+    "390": {
+     "errors": [],
+     "visibleAreaPx": 17952,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "p.cl-defn",
+      "w": 374,
+      "h": 48
+     },
+     "screenshot": null
+    },
+    "1440": {
+     "errors": [],
+     "visibleAreaPx": 18193,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "p.cl-defn",
+      "w": 460,
+      "h": 24
+     },
+     "screenshot": null
+    }
+   },
+   "clipboardQueueMs": 0,
+   "reducedMotion": {
+    "normal": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    }
+   },
+   "startedAt": "2026-12-21T09:00:25.174Z",
+   "finishedAt": "2026-12-21T09:00:37.425Z",
+   "overall": "pass",
+   "checks": {
+    "id-unique": {
+     "status": "pass",
+     "problems": []
+    },
+    "preview-render": {
+     "status": "pass",
+     "problems": [],
+     "viewports": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+     ]
+    },
+    "nonzero-size": {
+     "status": "pass",
+     "problems": []
+    },
+    "no-h-overflow": {
+     "status": "pass",
+     "problems": []
+    },
+    "css-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "js-runtime": {
+     "status": "pass",
+     "problems": []
+    },
+    "html-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "accessible-names": {
+     "status": "pass",
+     "problems": []
+    },
+    "contrast": {
+     "status": "pass",
+     "problems": [],
+     "sampled": 2
+    },
+    "reduced-motion": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no running animation at load; needs manual review"
+    },
+    "clipboard": {
+     "status": "pass",
+     "problems": [],
+     "expectedSha256": "65cfefe190ea030bce9abaea7298c6d27786b95bfab19c288cb65ba3c03c72af",
+     "observedSha256": "65cfefe190ea030bce9abaea7298c6d27786b95bfab19c288cb65ba3c03c72af",
+     "shownSha256": "65cfefe190ea030bce9abaea7298c6d27786b95bfab19c288cb65ba3c03c72af"
+    },
+    "standalone-export": {
+     "status": "pass",
+     "problems": [],
+     "downloads": [
+      {
+       "path": "index.html",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "index.html",
+       "expectedSha256": "65cfefe190ea030bce9abaea7298c6d27786b95bfab19c288cb65ba3c03c72af",
+       "observedSha256": "65cfefe190ea030bce9abaea7298c6d27786b95bfab19c288cb65ba3c03c72af",
+       "ok": true
+      },
+      {
+       "path": "style.css",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "style.css",
+       "expectedSha256": "03e0ca9a66ce75b217a4baa57b587856e0a7098682d0e767de347da7b63bec99",
+       "observedSha256": "03e0ca9a66ce75b217a4baa57b587856e0a7098682d0e767de347da7b63bec99",
+       "ok": true
+      }
+     ]
+    },
+    "zip-parity": {
+     "status": "pass",
+     "problems": [],
+     "baseline": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "808491775b0e504416d1da8e2cc90e877a3e1d67efa0140cb0043fa9250f3879",
+      "entries": 11,
+      "files": [
+       {
+        "path": "definition-tooltip/html/index.html",
+        "expectedSha256": "65cfefe190ea030bce9abaea7298c6d27786b95bfab19c288cb65ba3c03c72af",
+        "observedSha256": "65cfefe190ea030bce9abaea7298c6d27786b95bfab19c288cb65ba3c03c72af"
+       },
+       {
+        "path": "definition-tooltip/html/style.css",
+        "expectedSha256": "03e0ca9a66ce75b217a4baa57b587856e0a7098682d0e767de347da7b63bec99",
+        "observedSha256": "03e0ca9a66ce75b217a4baa57b587856e0a7098682d0e767de347da7b63bec99"
+       }
+      ],
+      "control": null
+     },
+     "customized": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "796f525cb92960ca6f664b14027ade0a651e620217b4c35460acd41d0e8299b9",
+      "entries": 11,
+      "files": [
+       {
+        "path": "definition-tooltip/html/index.html",
+        "expectedSha256": "65cfefe190ea030bce9abaea7298c6d27786b95bfab19c288cb65ba3c03c72af",
+        "observedSha256": "65cfefe190ea030bce9abaea7298c6d27786b95bfab19c288cb65ba3c03c72af"
+       },
+       {
+        "path": "definition-tooltip/html/style.css",
+        "expectedSha256": "7b511fdbef7ee13a02e0e74fcac8ed17d8fa13d41d6c67dd3df714b741cd7f19",
+        "observedSha256": "7b511fdbef7ee13a02e0e74fcac8ed17d8fa13d41d6c67dd3df714b741cd7f19"
+       }
+      ],
+      "control": {
+       "key": "accent",
+       "to": "#3D8BFF"
+      }
+     }
+    },
+    "asset-refs": {
+     "status": "pass",
+     "problems": []
+    },
+    "controls": {
+     "status": "pass",
+     "problems": [],
+     "controls": 7
+    },
+    "fingerprint": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no --baseline manifest"
+    }
+   },
+   "evidence": [],
+   "reproduce": "node tools/quality/engine.js --ids definition-tooltip --viewports 320,360,390,768,1024,1440"
+  },
+  {
+   "schema": "codely-quality-engine/1",
+   "certification": "automated-only",
+   "componentId": "collapsible-print-preview",
+   "name": "Collapsible Print Preview",
+   "category": "print",
+   "source": {
+    "file": "recipes-38.js",
+    "index": 2
+   },
+   "fingerprint": {
+    "sha256": "dcf1ed0ad24e7e9e367756fc83f2fa4608fedf0f3b45505f818103b04cca8545",
+    "html": "c7b53a1e7d9e7dd3",
+    "css": "0d312f416cd3aaca",
+    "js": "9ff651c5df4c6c6d",
+    "meta": "ac6dbafa00b95f95"
+   },
+   "sourceRevision": "fd218a95a05fb20946545964bfc59623906977fe",
+   "recipesDirty": false,
+   "viewports": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+   ],
+   "media": {
+    "colorScheme": "dark",
+    "reducedMotionProfiles": [
+     "no-preference",
+     "reduce"
+    ]
+   },
+   "attempts": 1,
+   "attempt": 1,
+   "failedAttempts": [],
+   "viewportMeasurements": {
+    "320": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 17361,
+     "root": {
+      "el": "details.cl-pprev",
+      "w": 176,
+      "h": 40
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "360": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 17361,
+     "root": {
+      "el": "details.cl-pprev",
+      "w": 176,
+      "h": 40
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "390": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 17361,
+     "root": {
+      "el": "details.cl-pprev",
+      "w": 176,
+      "h": 40
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": {
+      "animations": 0,
+      "running": 0,
+      "longOrInfinite": 0
+     },
+     "screenshot": null
+    },
+    "768": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 17361,
+     "root": {
+      "el": "details.cl-pprev",
+      "w": 176,
+      "h": 40
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "1024": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 17361,
+     "root": {
+      "el": "details.cl-pprev",
+      "w": 176,
+      "h": 40
+     },
+     "unnamed": [],
+     "contrast": {
+      "sampled": 2,
+      "low": [],
+      "lowCount": 0
+     },
+     "motion": null,
+     "screenshot": null
+    },
+    "1440": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 17361,
+     "root": {
+      "el": "details.cl-pprev",
+      "w": 176,
+      "h": 40
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    }
+   },
+   "exportMeasurements": {
+    "390": {
+     "errors": [],
+     "visibleAreaPx": 30504,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "details.cl-pprev",
+      "w": 374,
+      "h": 40
+     },
+     "screenshot": null
+    },
+    "1440": {
+     "errors": [],
+     "visibleAreaPx": 116604,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "details.cl-pprev",
+      "w": 1424,
+      "h": 40
+     },
+     "screenshot": null
+    }
+   },
+   "clipboardQueueMs": 0,
+   "reducedMotion": {
+    "normal": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    }
+   },
+   "startedAt": "2026-12-21T09:00:37.425Z",
+   "finishedAt": "2026-12-21T09:00:53.759Z",
+   "overall": "pass",
+   "checks": {
+    "id-unique": {
+     "status": "pass",
+     "problems": []
+    },
+    "preview-render": {
+     "status": "pass",
+     "problems": [],
+     "viewports": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+     ]
+    },
+    "nonzero-size": {
+     "status": "pass",
+     "problems": []
+    },
+    "no-h-overflow": {
+     "status": "pass",
+     "problems": []
+    },
+    "css-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "js-runtime": {
+     "status": "pass",
+     "problems": []
+    },
+    "html-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "accessible-names": {
+     "status": "pass",
+     "problems": []
+    },
+    "contrast": {
+     "status": "pass",
+     "problems": [],
+     "sampled": 2
+    },
+    "reduced-motion": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no running animation at load; needs manual review"
+    },
+    "clipboard": {
+     "status": "pass",
+     "problems": [],
+     "expectedSha256": "ac80985b3b4b34b148603d173f694f6ad0735261e9f3d882f1db0c7a5bb025e4",
+     "observedSha256": "ac80985b3b4b34b148603d173f694f6ad0735261e9f3d882f1db0c7a5bb025e4",
+     "shownSha256": "ac80985b3b4b34b148603d173f694f6ad0735261e9f3d882f1db0c7a5bb025e4"
+    },
+    "standalone-export": {
+     "status": "pass",
+     "problems": [],
+     "downloads": [
+      {
+       "path": "index.html",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "index.html",
+       "expectedSha256": "ac80985b3b4b34b148603d173f694f6ad0735261e9f3d882f1db0c7a5bb025e4",
+       "observedSha256": "ac80985b3b4b34b148603d173f694f6ad0735261e9f3d882f1db0c7a5bb025e4",
+       "ok": true
+      },
+      {
+       "path": "style.css",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "style.css",
+       "expectedSha256": "15612ea8727529d4936e5a74e7fcb3b537c7fc6f14fc057451350f869659ea8c",
+       "observedSha256": "15612ea8727529d4936e5a74e7fcb3b537c7fc6f14fc057451350f869659ea8c",
+       "ok": true
+      },
+      {
+       "path": "script.js",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "script.js",
+       "expectedSha256": "fc6918a31dd30166d040585422f6220932578fb2b8c4cf9781e05cb22bc8de45",
+       "observedSha256": "fc6918a31dd30166d040585422f6220932578fb2b8c4cf9781e05cb22bc8de45",
+       "ok": true
+      }
+     ]
+    },
+    "zip-parity": {
+     "status": "pass",
+     "problems": [],
+     "baseline": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "ebe7ab97fffa1f5a3cacacfbbcb8c4c98d861be47b33b61f82ed95b7d0ce8b58",
+      "entries": 14,
+      "files": [
+       {
+        "path": "collapsible-print-preview/html/index.html",
+        "expectedSha256": "ac80985b3b4b34b148603d173f694f6ad0735261e9f3d882f1db0c7a5bb025e4",
+        "observedSha256": "ac80985b3b4b34b148603d173f694f6ad0735261e9f3d882f1db0c7a5bb025e4"
+       },
+       {
+        "path": "collapsible-print-preview/html/style.css",
+        "expectedSha256": "15612ea8727529d4936e5a74e7fcb3b537c7fc6f14fc057451350f869659ea8c",
+        "observedSha256": "15612ea8727529d4936e5a74e7fcb3b537c7fc6f14fc057451350f869659ea8c"
+       },
+       {
+        "path": "collapsible-print-preview/html/script.js",
+        "expectedSha256": "fc6918a31dd30166d040585422f6220932578fb2b8c4cf9781e05cb22bc8de45",
+        "observedSha256": "fc6918a31dd30166d040585422f6220932578fb2b8c4cf9781e05cb22bc8de45"
+       }
+      ],
+      "control": null
+     },
+     "customized": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "0450c2ab6eb5cd78826be7717271e1f1b9dad8620a6ca3d975839ba8c2403a81",
+      "entries": 14,
+      "files": [
+       {
+        "path": "collapsible-print-preview/html/index.html",
+        "expectedSha256": "ac80985b3b4b34b148603d173f694f6ad0735261e9f3d882f1db0c7a5bb025e4",
+        "observedSha256": "ac80985b3b4b34b148603d173f694f6ad0735261e9f3d882f1db0c7a5bb025e4"
+       },
+       {
+        "path": "collapsible-print-preview/html/style.css",
+        "expectedSha256": "85bf49fd0392702c8670c48d339940d1c647920cd5ba759ea26ec7c566a31a69",
+        "observedSha256": "85bf49fd0392702c8670c48d339940d1c647920cd5ba759ea26ec7c566a31a69"
+       },
+       {
+        "path": "collapsible-print-preview/html/script.js",
+        "expectedSha256": "fc6918a31dd30166d040585422f6220932578fb2b8c4cf9781e05cb22bc8de45",
+        "observedSha256": "fc6918a31dd30166d040585422f6220932578fb2b8c4cf9781e05cb22bc8de45"
+       }
+      ],
+      "control": {
+       "key": "ink",
+       "to": "#3D8BFF"
+      }
+     }
+    },
+    "asset-refs": {
+     "status": "pass",
+     "problems": []
+    },
+    "controls": {
+     "status": "pass",
+     "problems": [],
+     "controls": 5
+    },
+    "fingerprint": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no --baseline manifest"
+    }
+   },
+   "evidence": [],
+   "reproduce": "node tools/quality/engine.js --ids collapsible-print-preview --viewports 320,360,390,768,1024,1440"
+  },
+  {
+   "schema": "codely-quality-engine/1",
+   "certification": "automated-only",
+   "componentId": "dot-grid-pattern-background",
+   "name": "Dot Grid Pattern Background",
+   "category": "backgrounds",
+   "source": {
+    "file": "recipes-39.js",
+    "index": 33
+   },
+   "fingerprint": {
+    "sha256": "915e423c7009627a7ac8d3920ec0e6ecc8ea92084ff43e362dc01149ca771ed6",
+    "html": "1d67130b39a185f0",
+    "css": "35950cb830ff8c5d",
+    "js": "e3b0c44298fc1c14",
+    "meta": "848b24e8aa66ad5d"
+   },
+   "sourceRevision": "fd218a95a05fb20946545964bfc59623906977fe",
+   "recipesDirty": false,
+   "viewports": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+   ],
+   "media": {
+    "colorScheme": "dark",
+    "reducedMotionProfiles": [
+     "no-preference",
+     "reduce"
+    ]
+   },
+   "attempts": 1,
+   "attempt": 1,
+   "failedAttempts": [],
+   "viewportMeasurements": {
+    "320": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 54400,
+     "root": {
+      "el": "div.cl-dotbg",
+      "w": 272,
+      "h": 200
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "360": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 62400,
+     "root": {
+      "el": "div.cl-dotbg",
+      "w": 312,
+      "h": 200
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "390": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 68400,
+     "root": {
+      "el": "div.cl-dotbg",
+      "w": 342,
+      "h": 200
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": {
+      "animations": 0,
+      "running": 0,
+      "longOrInfinite": 0
+     },
+     "screenshot": null
+    },
+    "768": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 144000,
+     "root": {
+      "el": "div.cl-dotbg",
+      "w": 720,
+      "h": 200
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "1024": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 195200,
+     "root": {
+      "el": "div.cl-dotbg",
+      "w": 976,
+      "h": 200
+     },
+     "unnamed": [],
+     "contrast": {
+      "sampled": 0,
+      "low": [],
+      "lowCount": 0
+     },
+     "motion": null,
+     "screenshot": null
+    },
+    "1440": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 278400,
+     "root": {
+      "el": "div.cl-dotbg",
+      "w": 1392,
+      "h": 200
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    }
+   },
+   "exportMeasurements": {
+    "390": {
+     "errors": [],
+     "visibleAreaPx": 74800,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-dotbg",
+      "w": 374,
+      "h": 200
+     },
+     "screenshot": null
+    },
+    "1440": {
+     "errors": [],
+     "visibleAreaPx": 284800,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-dotbg",
+      "w": 1424,
+      "h": 200
+     },
+     "screenshot": null
+    }
+   },
+   "clipboardQueueMs": 0,
+   "reducedMotion": {
+    "normal": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    }
+   },
+   "startedAt": "2026-12-21T09:00:53.759Z",
+   "finishedAt": "2026-12-21T09:01:06.026Z",
+   "overall": "pass",
+   "checks": {
+    "id-unique": {
+     "status": "pass",
+     "problems": []
+    },
+    "preview-render": {
+     "status": "pass",
+     "problems": [],
+     "viewports": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+     ]
+    },
+    "nonzero-size": {
+     "status": "pass",
+     "problems": []
+    },
+    "no-h-overflow": {
+     "status": "pass",
+     "problems": []
+    },
+    "css-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "js-runtime": {
+     "status": "pass",
+     "problems": []
+    },
+    "html-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "accessible-names": {
+     "status": "pass",
+     "problems": []
+    },
+    "contrast": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no measurable text (gradients, images or no text)"
+    },
+    "reduced-motion": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no running animation at load; needs manual review"
+    },
+    "clipboard": {
+     "status": "pass",
+     "problems": [],
+     "expectedSha256": "b56046e5a3f5f8aa71e4eb064fd28bce47ce15b90fdd54ac59d7b553e9f4d0ab",
+     "observedSha256": "b56046e5a3f5f8aa71e4eb064fd28bce47ce15b90fdd54ac59d7b553e9f4d0ab",
+     "shownSha256": "b56046e5a3f5f8aa71e4eb064fd28bce47ce15b90fdd54ac59d7b553e9f4d0ab"
+    },
+    "standalone-export": {
+     "status": "pass",
+     "problems": [],
+     "downloads": [
+      {
+       "path": "index.html",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "index.html",
+       "expectedSha256": "b56046e5a3f5f8aa71e4eb064fd28bce47ce15b90fdd54ac59d7b553e9f4d0ab",
+       "observedSha256": "b56046e5a3f5f8aa71e4eb064fd28bce47ce15b90fdd54ac59d7b553e9f4d0ab",
+       "ok": true
+      },
+      {
+       "path": "style.css",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "style.css",
+       "expectedSha256": "f72af15e8c3c8d9c0ea3ff064903d508ae16c861594de36a2a0b7a760a4f9146",
+       "observedSha256": "f72af15e8c3c8d9c0ea3ff064903d508ae16c861594de36a2a0b7a760a4f9146",
+       "ok": true
+      }
+     ]
+    },
+    "zip-parity": {
+     "status": "pass",
+     "problems": [],
+     "baseline": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "a059c96c95f5fe9bdb55b4d40626e36b16ee29de1d26e13860c83469f952ee8a",
+      "entries": 11,
+      "files": [
+       {
+        "path": "dot-grid-pattern-background/html/index.html",
+        "expectedSha256": "b56046e5a3f5f8aa71e4eb064fd28bce47ce15b90fdd54ac59d7b553e9f4d0ab",
+        "observedSha256": "b56046e5a3f5f8aa71e4eb064fd28bce47ce15b90fdd54ac59d7b553e9f4d0ab"
+       },
+       {
+        "path": "dot-grid-pattern-background/html/style.css",
+        "expectedSha256": "f72af15e8c3c8d9c0ea3ff064903d508ae16c861594de36a2a0b7a760a4f9146",
+        "observedSha256": "f72af15e8c3c8d9c0ea3ff064903d508ae16c861594de36a2a0b7a760a4f9146"
+       }
+      ],
+      "control": null
+     },
+     "customized": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "933c1c6cb3a4b120336435ce13dbe49390d7d69c4878c742ce8667d42c96f1ff",
+      "entries": 11,
+      "files": [
+       {
+        "path": "dot-grid-pattern-background/html/index.html",
+        "expectedSha256": "b56046e5a3f5f8aa71e4eb064fd28bce47ce15b90fdd54ac59d7b553e9f4d0ab",
+        "observedSha256": "b56046e5a3f5f8aa71e4eb064fd28bce47ce15b90fdd54ac59d7b553e9f4d0ab"
+       },
+       {
+        "path": "dot-grid-pattern-background/html/style.css",
+        "expectedSha256": "f00b3280b85d5c3440017af1527f0b330cc5077d7cc7f2aea56d57a4a16e95e6",
+        "observedSha256": "f00b3280b85d5c3440017af1527f0b330cc5077d7cc7f2aea56d57a4a16e95e6"
+       }
+      ],
+      "control": {
+       "key": "ink",
+       "to": "#3D8BFF"
+      }
+     }
+    },
+    "asset-refs": {
+     "status": "pass",
+     "problems": []
+    },
+    "controls": {
+     "status": "pass",
+     "problems": [],
+     "controls": 3
+    },
+    "fingerprint": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no --baseline manifest"
+    }
+   },
+   "evidence": [],
+   "reproduce": "node tools/quality/engine.js --ids dot-grid-pattern-background --viewports 320,360,390,768,1024,1440"
+  },
+  {
+   "schema": "codely-quality-engine/1",
+   "certification": "automated-only",
+   "componentId": "image-carousel-slide",
+   "name": "Image Carousel Slide",
+   "category": "media",
+   "source": {
+    "file": "recipes-40.js",
+    "index": 34
+   },
+   "fingerprint": {
+    "sha256": "86a5192705f4c8f58229b55bb7ee802b398b99bd77295870d808daef1e360a2d",
+    "html": "a5e9b47f6fc6b074",
+    "css": "174662793f543ea0",
+    "js": "e3b0c44298fc1c14",
+    "meta": "515a7317e4c0923a"
+   },
+   "sourceRevision": "fd218a95a05fb20946545964bfc59623906977fe",
+   "recipesDirty": false,
+   "viewports": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+   ],
+   "media": {
+    "colorScheme": "dark",
+    "reducedMotionProfiles": [
+     "no-preference",
+     "reduce"
+    ]
+   },
+   "attempts": 1,
+   "attempt": 1,
+   "failedAttempts": [],
+   "viewportMeasurements": {
+    "320": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 1296,
+     "root": {
+      "el": "div.cl-carslide",
+      "w": 0,
+      "h": 0
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "360": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 1296,
+     "root": {
+      "el": "div.cl-carslide",
+      "w": 0,
+      "h": 0
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "390": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 1296,
+     "root": {
+      "el": "div.cl-carslide",
+      "w": 0,
+      "h": 0
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": {
+      "animations": 0,
+      "running": 0,
+      "longOrInfinite": 0
+     },
+     "screenshot": null
+    },
+    "768": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 1296,
+     "root": {
+      "el": "div.cl-carslide",
+      "w": 0,
+      "h": 0
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "1024": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 1296,
+     "root": {
+      "el": "div.cl-carslide",
+      "w": 0,
+      "h": 0
+     },
+     "unnamed": [],
+     "contrast": {
+      "sampled": 0,
+      "low": [],
+      "lowCount": 0
+     },
+     "motion": null,
+     "screenshot": null
+    },
+    "1440": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 1296,
+     "root": {
+      "el": "div.cl-carslide",
+      "w": 0,
+      "h": 0
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    }
+   },
+   "exportMeasurements": {
+    "390": {
+     "errors": [],
+     "visibleAreaPx": 78680,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-carslide",
+      "w": 374,
+      "h": 210
+     },
+     "screenshot": null
+    },
+    "1440": {
+     "errors": [],
+     "visibleAreaPx": 129600,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-carslide",
+      "w": 480,
+      "h": 270
+     },
+     "screenshot": null
+    }
+   },
+   "clipboardQueueMs": 0,
+   "reducedMotion": {
+    "normal": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    }
+   },
+   "startedAt": "2026-12-21T09:01:06.026Z",
+   "finishedAt": "2026-12-21T09:01:18.272Z",
+   "overall": "pass",
+   "checks": {
+    "id-unique": {
+     "status": "pass",
+     "problems": []
+    },
+    "preview-render": {
+     "status": "pass",
+     "problems": [],
+     "viewports": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+     ]
+    },
+    "nonzero-size": {
+     "status": "pass",
+     "problems": []
+    },
+    "no-h-overflow": {
+     "status": "pass",
+     "problems": []
+    },
+    "css-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "js-runtime": {
+     "status": "pass",
+     "problems": []
+    },
+    "html-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "accessible-names": {
+     "status": "pass",
+     "problems": []
+    },
+    "contrast": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no measurable text (gradients, images or no text)"
+    },
+    "reduced-motion": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no running animation at load; needs manual review"
+    },
+    "clipboard": {
+     "status": "pass",
+     "problems": [],
+     "expectedSha256": "e5ef5b63b526612c37fbbd6ca3f5bee13f0df378b4308bea26992f9012dc78cf",
+     "observedSha256": "e5ef5b63b526612c37fbbd6ca3f5bee13f0df378b4308bea26992f9012dc78cf",
+     "shownSha256": "e5ef5b63b526612c37fbbd6ca3f5bee13f0df378b4308bea26992f9012dc78cf"
+    },
+    "standalone-export": {
+     "status": "pass",
+     "problems": [],
+     "downloads": [
+      {
+       "path": "index.html",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "index.html",
+       "expectedSha256": "e5ef5b63b526612c37fbbd6ca3f5bee13f0df378b4308bea26992f9012dc78cf",
+       "observedSha256": "e5ef5b63b526612c37fbbd6ca3f5bee13f0df378b4308bea26992f9012dc78cf",
+       "ok": true
+      },
+      {
+       "path": "style.css",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "style.css",
+       "expectedSha256": "6773591727afeebb99c51e36bef41060103e722bbe6e68546bd940d739e60c73",
+       "observedSha256": "6773591727afeebb99c51e36bef41060103e722bbe6e68546bd940d739e60c73",
+       "ok": true
+      }
+     ]
+    },
+    "zip-parity": {
+     "status": "pass",
+     "problems": [],
+     "baseline": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "34d6a8a96f76fc1906cd1fbdb7fefbbc111199e9cf9e6d187d7fe396bd664eb5",
+      "entries": 11,
+      "files": [
+       {
+        "path": "image-carousel-slide/html/index.html",
+        "expectedSha256": "e5ef5b63b526612c37fbbd6ca3f5bee13f0df378b4308bea26992f9012dc78cf",
+        "observedSha256": "e5ef5b63b526612c37fbbd6ca3f5bee13f0df378b4308bea26992f9012dc78cf"
+       },
+       {
+        "path": "image-carousel-slide/html/style.css",
+        "expectedSha256": "6773591727afeebb99c51e36bef41060103e722bbe6e68546bd940d739e60c73",
+        "observedSha256": "6773591727afeebb99c51e36bef41060103e722bbe6e68546bd940d739e60c73"
+       }
+      ],
+      "control": null
+     },
+     "customized": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "ffe0ff149e348f113a7bf53336fd01d9ff23e1b9e278a90e6f4005ee303cec43",
+      "entries": 11,
+      "files": [
+       {
+        "path": "image-carousel-slide/html/index.html",
+        "expectedSha256": "e5ef5b63b526612c37fbbd6ca3f5bee13f0df378b4308bea26992f9012dc78cf",
+        "observedSha256": "e5ef5b63b526612c37fbbd6ca3f5bee13f0df378b4308bea26992f9012dc78cf"
+       },
+       {
+        "path": "image-carousel-slide/html/style.css",
+        "expectedSha256": "6920e421734354ad04a3a61b025ea48ba7ad5621c027f7d7159a319c90793d4e",
+        "observedSha256": "6920e421734354ad04a3a61b025ea48ba7ad5621c027f7d7159a319c90793d4e"
+       }
+      ],
+      "control": {
+       "key": "ink",
+       "to": "#3D8BFF"
+      }
+     }
+    },
+    "asset-refs": {
+     "status": "pass",
+     "problems": []
+    },
+    "controls": {
+     "status": "pass",
+     "problems": [],
+     "controls": 6
+    },
+    "fingerprint": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no --baseline manifest"
+    }
+   },
+   "evidence": [],
+   "reproduce": "node tools/quality/engine.js --ids image-carousel-slide --viewports 320,360,390,768,1024,1440"
+  },
+  {
+   "schema": "codely-quality-engine/1",
+   "certification": "automated-only",
+   "componentId": "six-digit-verification-entry",
+   "name": "Six-Digit Verification Entry",
+   "category": "auth",
+   "source": {
+    "file": "recipes-41.js",
+    "index": 72
+   },
+   "fingerprint": {
+    "sha256": "d8d47aad631abd95d9b557e32350849ebb2338a9166eef4fd4f18b8d6ef27883",
+    "html": "2e03939ecf0f49c1",
+    "css": "7c360d212eefdaad",
+    "js": "88c2fcd534fc4488",
+    "meta": "68b0b2f52b75f39a"
+   },
+   "sourceRevision": "fd218a95a05fb20946545964bfc59623906977fe",
+   "recipesDirty": false,
+   "viewports": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+   ],
+   "media": {
+    "colorScheme": "dark",
+    "reducedMotionProfiles": [
+     "no-preference",
+     "reduce"
+    ]
+   },
+   "attempts": 1,
+   "attempt": 1,
+   "failedAttempts": [],
+   "viewportMeasurements": {
+    "320": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 94771,
+     "root": {
+      "el": "div.cl-2fa",
+      "w": 272,
+      "h": 348
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "360": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 99723,
+     "root": {
+      "el": "div.cl-2fa",
+      "w": 312,
+      "h": 320
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "390": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 109312,
+     "root": {
+      "el": "div.cl-2fa",
+      "w": 342,
+      "h": 320
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": {
+      "animations": 0,
+      "running": 0,
+      "longOrInfinite": 0
+     },
+     "screenshot": null
+    },
+    "768": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 127538,
+     "root": {
+      "el": "div.cl-2fa",
+      "w": 380,
+      "h": 336
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "1024": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 127538,
+     "root": {
+      "el": "div.cl-2fa",
+      "w": 380,
+      "h": 336
+     },
+     "unnamed": [],
+     "contrast": {
+      "sampled": 5,
+      "low": [],
+      "lowCount": 0
+     },
+     "motion": null,
+     "screenshot": null
+    },
+    "1440": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 127538,
+     "root": {
+      "el": "div.cl-2fa",
+      "w": 380,
+      "h": 336
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    }
+   },
+   "exportMeasurements": {
+    "390": {
+     "errors": [],
+     "visibleAreaPx": 105468,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-2fa",
+      "w": 374,
+      "h": 282
+     },
+     "screenshot": null
+    },
+    "1440": {
+     "errors": [],
+     "visibleAreaPx": 113240,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-2fa",
+      "w": 380,
+      "h": 298
+     },
+     "screenshot": null
+    }
+   },
+   "clipboardQueueMs": 0,
+   "reducedMotion": {
+    "normal": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    }
+   },
+   "startedAt": "2026-12-21T09:01:18.273Z",
+   "finishedAt": "2026-12-21T09:01:34.589Z",
+   "overall": "pass",
+   "checks": {
+    "id-unique": {
+     "status": "pass",
+     "problems": []
+    },
+    "preview-render": {
+     "status": "pass",
+     "problems": [],
+     "viewports": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+     ]
+    },
+    "nonzero-size": {
+     "status": "pass",
+     "problems": []
+    },
+    "no-h-overflow": {
+     "status": "pass",
+     "problems": []
+    },
+    "css-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "js-runtime": {
+     "status": "pass",
+     "problems": []
+    },
+    "html-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "accessible-names": {
+     "status": "pass",
+     "problems": []
+    },
+    "contrast": {
+     "status": "pass",
+     "problems": [],
+     "sampled": 5
+    },
+    "reduced-motion": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no running animation at load; needs manual review"
+    },
+    "clipboard": {
+     "status": "pass",
+     "problems": [],
+     "expectedSha256": "ae98bceeb0aedf7d2e2fdb6a929dc4234618e0e605333db84f9821c2ab20efcc",
+     "observedSha256": "ae98bceeb0aedf7d2e2fdb6a929dc4234618e0e605333db84f9821c2ab20efcc",
+     "shownSha256": "ae98bceeb0aedf7d2e2fdb6a929dc4234618e0e605333db84f9821c2ab20efcc"
+    },
+    "standalone-export": {
+     "status": "pass",
+     "problems": [],
+     "downloads": [
+      {
+       "path": "index.html",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "index.html",
+       "expectedSha256": "ae98bceeb0aedf7d2e2fdb6a929dc4234618e0e605333db84f9821c2ab20efcc",
+       "observedSha256": "ae98bceeb0aedf7d2e2fdb6a929dc4234618e0e605333db84f9821c2ab20efcc",
+       "ok": true
+      },
+      {
+       "path": "style.css",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "style.css",
+       "expectedSha256": "ac7d2b097c44fab8ebc34fe334d134133a0eda68e27a9e1c2c005ee98cf1dabe",
+       "observedSha256": "ac7d2b097c44fab8ebc34fe334d134133a0eda68e27a9e1c2c005ee98cf1dabe",
+       "ok": true
+      },
+      {
+       "path": "script.js",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "script.js",
+       "expectedSha256": "f8531ca5976e95e4ca31525c7b98d0d172f3a776d7b645d3bb4a8cf1b07052e5",
+       "observedSha256": "f8531ca5976e95e4ca31525c7b98d0d172f3a776d7b645d3bb4a8cf1b07052e5",
+       "ok": true
+      }
+     ]
+    },
+    "zip-parity": {
+     "status": "pass",
+     "problems": [],
+     "baseline": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "b6232ccb1ed8772bc9f0a1363dd4370a898c159aa4714cf61368610177976c77",
+      "entries": 14,
+      "files": [
+       {
+        "path": "six-digit-verification-entry/html/index.html",
+        "expectedSha256": "ae98bceeb0aedf7d2e2fdb6a929dc4234618e0e605333db84f9821c2ab20efcc",
+        "observedSha256": "ae98bceeb0aedf7d2e2fdb6a929dc4234618e0e605333db84f9821c2ab20efcc"
+       },
+       {
+        "path": "six-digit-verification-entry/html/style.css",
+        "expectedSha256": "ac7d2b097c44fab8ebc34fe334d134133a0eda68e27a9e1c2c005ee98cf1dabe",
+        "observedSha256": "ac7d2b097c44fab8ebc34fe334d134133a0eda68e27a9e1c2c005ee98cf1dabe"
+       },
+       {
+        "path": "six-digit-verification-entry/html/script.js",
+        "expectedSha256": "f8531ca5976e95e4ca31525c7b98d0d172f3a776d7b645d3bb4a8cf1b07052e5",
+        "observedSha256": "f8531ca5976e95e4ca31525c7b98d0d172f3a776d7b645d3bb4a8cf1b07052e5"
+       }
+      ],
+      "control": null
+     },
+     "customized": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "28eb1c1a2923c6ea9c07bc2e273714d935ea731030c54e8acffebc66648be54d",
+      "entries": 14,
+      "files": [
+       {
+        "path": "six-digit-verification-entry/html/index.html",
+        "expectedSha256": "ae98bceeb0aedf7d2e2fdb6a929dc4234618e0e605333db84f9821c2ab20efcc",
+        "observedSha256": "ae98bceeb0aedf7d2e2fdb6a929dc4234618e0e605333db84f9821c2ab20efcc"
+       },
+       {
+        "path": "six-digit-verification-entry/html/style.css",
+        "expectedSha256": "6038787cdd4367fbfea155c8ab83709ab2fb39ad0a6e077ba7ec71147b96c980",
+        "observedSha256": "6038787cdd4367fbfea155c8ab83709ab2fb39ad0a6e077ba7ec71147b96c980"
+       },
+       {
+        "path": "six-digit-verification-entry/html/script.js",
+        "expectedSha256": "f8531ca5976e95e4ca31525c7b98d0d172f3a776d7b645d3bb4a8cf1b07052e5",
+        "observedSha256": "f8531ca5976e95e4ca31525c7b98d0d172f3a776d7b645d3bb4a8cf1b07052e5"
+       }
+      ],
+      "control": {
+       "key": "accent",
+       "to": "#3D8BFF"
+      }
+     }
+    },
+    "asset-refs": {
+     "status": "pass",
+     "problems": []
+    },
+    "controls": {
+     "status": "pass",
+     "problems": [],
+     "controls": 6
+    },
+    "fingerprint": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no --baseline manifest"
+    }
+   },
+   "evidence": [],
+   "reproduce": "node tools/quality/engine.js --ids six-digit-verification-entry --viewports 320,360,390,768,1024,1440"
+  },
+  {
+   "schema": "codely-quality-engine/1",
+   "certification": "automated-only",
+   "componentId": "social-share-row",
+   "name": "Social Share Row",
+   "category": "social",
+   "source": {
+    "file": "recipes-48.js",
+    "index": 25
+   },
+   "fingerprint": {
+    "sha256": "1f30b75cf6852c8289adc72856b42a5c54358f9e28f871305d3fe4273893a5a7",
+    "html": "2a52ee5940e0e4a4",
+    "css": "544b135a628d272e",
+    "js": "e3b0c44298fc1c14",
+    "meta": "fba036b1522e3903"
+   },
+   "sourceRevision": "fd218a95a05fb20946545964bfc59623906977fe",
+   "recipesDirty": false,
+   "viewports": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+   ],
+   "media": {
+    "colorScheme": "dark",
+    "reducedMotionProfiles": [
+     "no-preference",
+     "reduce"
+    ]
+   },
+   "attempts": 1,
+   "attempt": 1,
+   "failedAttempts": [],
+   "viewportMeasurements": {
+    "320": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 7204,
+     "root": {
+      "el": "div.cl-sharerow",
+      "w": 212,
+      "h": 34
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "360": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 7204,
+     "root": {
+      "el": "div.cl-sharerow",
+      "w": 212,
+      "h": 34
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "390": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 7204,
+     "root": {
+      "el": "div.cl-sharerow",
+      "w": 212,
+      "h": 34
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": {
+      "animations": 0,
+      "running": 0,
+      "longOrInfinite": 0
+     },
+     "screenshot": null
+    },
+    "768": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 7204,
+     "root": {
+      "el": "div.cl-sharerow",
+      "w": 212,
+      "h": 34
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    },
+    "1024": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 7204,
+     "root": {
+      "el": "div.cl-sharerow",
+      "w": 212,
+      "h": 34
+     },
+     "unnamed": [],
+     "contrast": {
+      "sampled": 4,
+      "low": [],
+      "lowCount": 0
+     },
+     "motion": null,
+     "screenshot": null
+    },
+    "1440": {
+     "loadError": null,
+     "errors": [],
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "visibleAreaPx": 7204,
+     "root": {
+      "el": "div.cl-sharerow",
+      "w": 212,
+      "h": 34
+     },
+     "unnamed": null,
+     "contrast": null,
+     "motion": null,
+     "screenshot": null
+    }
+   },
+   "exportMeasurements": {
+    "390": {
+     "errors": [],
+     "visibleAreaPx": 12716,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-sharerow",
+      "w": 374,
+      "h": 34
+     },
+     "screenshot": null
+    },
+    "1440": {
+     "errors": [],
+     "visibleAreaPx": 48416,
+     "overflowCssPx": 0,
+     "overflowOffenders": [],
+     "root": {
+      "el": "div.cl-sharerow",
+      "w": 1424,
+      "h": 34
+     },
+     "screenshot": null
+    }
+   },
+   "clipboardQueueMs": 0,
+   "reducedMotion": {
+    "normal": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    },
+    "reduced": {
+     "animations": 0,
+     "running": 0,
+     "longOrInfinite": 0
+    }
+   },
+   "startedAt": "2026-12-21T09:01:34.589Z",
+   "finishedAt": "2026-12-21T09:01:46.837Z",
+   "overall": "pass",
+   "checks": {
+    "id-unique": {
+     "status": "pass",
+     "problems": []
+    },
+    "preview-render": {
+     "status": "pass",
+     "problems": [],
+     "viewports": [
+      320,
+      360,
+      390,
+      768,
+      1024,
+      1440
+     ]
+    },
+    "nonzero-size": {
+     "status": "pass",
+     "problems": []
+    },
+    "no-h-overflow": {
+     "status": "pass",
+     "problems": []
+    },
+    "css-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "js-runtime": {
+     "status": "pass",
+     "problems": []
+    },
+    "html-valid": {
+     "status": "pass",
+     "problems": []
+    },
+    "accessible-names": {
+     "status": "pass",
+     "problems": []
+    },
+    "contrast": {
+     "status": "pass",
+     "problems": [],
+     "sampled": 4
+    },
+    "reduced-motion": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no running animation at load; needs manual review"
+    },
+    "clipboard": {
+     "status": "pass",
+     "problems": [],
+     "expectedSha256": "e3e006d6a4895c8d58fc739f1f661ab1e3f82dde431fbb370d39522e98dd900e",
+     "observedSha256": "e3e006d6a4895c8d58fc739f1f661ab1e3f82dde431fbb370d39522e98dd900e",
+     "shownSha256": "e3e006d6a4895c8d58fc739f1f661ab1e3f82dde431fbb370d39522e98dd900e"
+    },
+    "standalone-export": {
+     "status": "pass",
+     "problems": [],
+     "downloads": [
+      {
+       "path": "index.html",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "index.html",
+       "expectedSha256": "e3e006d6a4895c8d58fc739f1f661ab1e3f82dde431fbb370d39522e98dd900e",
+       "observedSha256": "e3e006d6a4895c8d58fc739f1f661ab1e3f82dde431fbb370d39522e98dd900e",
+       "ok": true
+      },
+      {
+       "path": "style.css",
+       "attempts": 1,
+       "diag": null,
+       "suggestedName": "style.css",
+       "expectedSha256": "bc60137846af7cb2a1c04acf233babbd2346a587df4dd5e281a5e9ecee48c8d4",
+       "observedSha256": "bc60137846af7cb2a1c04acf233babbd2346a587df4dd5e281a5e9ecee48c8d4",
+       "ok": true
+      }
+     ]
+    },
+    "zip-parity": {
+     "status": "pass",
+     "problems": [],
+     "baseline": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "537aa7e018650d6b3ba444117a9667552c6db34090a9b9454c9ec28cd8c5c89c",
+      "entries": 11,
+      "files": [
+       {
+        "path": "social-share-row/html/index.html",
+        "expectedSha256": "e3e006d6a4895c8d58fc739f1f661ab1e3f82dde431fbb370d39522e98dd900e",
+        "observedSha256": "e3e006d6a4895c8d58fc739f1f661ab1e3f82dde431fbb370d39522e98dd900e"
+       },
+       {
+        "path": "social-share-row/html/style.css",
+        "expectedSha256": "bc60137846af7cb2a1c04acf233babbd2346a587df4dd5e281a5e9ecee48c8d4",
+        "observedSha256": "bc60137846af7cb2a1c04acf233babbd2346a587df4dd5e281a5e9ecee48c8d4"
+       }
+      ],
+      "control": null
+     },
+     "customized": {
+      "status": "pass",
+      "problems": [],
+      "zipSha256": "faa80bb48b8fbf267d8bb7e3a21cbb6c4a3cd9d805af824f9261cd577d118b78",
+      "entries": 11,
+      "files": [
+       {
+        "path": "social-share-row/html/index.html",
+        "expectedSha256": "e3e006d6a4895c8d58fc739f1f661ab1e3f82dde431fbb370d39522e98dd900e",
+        "observedSha256": "e3e006d6a4895c8d58fc739f1f661ab1e3f82dde431fbb370d39522e98dd900e"
+       },
+       {
+        "path": "social-share-row/html/style.css",
+        "expectedSha256": "94281b31f17c1712270322201172fd12f2127697fb961b8a8dcad834c9ac27df",
+        "observedSha256": "94281b31f17c1712270322201172fd12f2127697fb961b8a8dcad834c9ac27df"
+       }
+      ],
+      "control": {
+       "key": "accent",
+       "to": "#3D8BFF"
+      }
+     }
+    },
+    "asset-refs": {
+     "status": "pass",
+     "problems": []
+    },
+    "controls": {
+     "status": "pass",
+     "problems": [],
+     "controls": 2
+    },
+    "fingerprint": {
+     "status": "skipped",
+     "problems": [],
+     "reason": "no --baseline manifest"
+    }
+   },
+   "evidence": [],
+   "reproduce": "node tools/quality/engine.js --ids social-share-row --viewports 320,360,390,768,1024,1440"
+  }
+ ]
+}

@@ -4,8 +4,16 @@ const DataEnvironment = require('../server/data-environment.js');
 function directory(name) { return fs.mkdtempSync(path.join(os.tmpdir(), name)); }
 function account(id) { return { version: 1, users: [{ id: id, email: 'synthetic@example.test', role: 'admin', status: 'active', hash: 'not-used' }] }; }
 function writeJson(file, value) { fs.writeFileSync(file, JSON.stringify(value)); }
-test('founder environment requires a non-test path, marker and confirmed account', function () {
-  const dir = fs.mkdtempSync(path.join(process.cwd(), '.founder-fixture-')), id = '11111111-1111-4111-8111-111111111111';
+// The founder guard (server/data-environment.js) refuses any path with a segment named tmp, temp, test(s),
+// test-data or synthetic. That is intended. The fixture therefore needs a parent outside such folders: the
+// checkout is tried first, then the home folder. A checkout under /tmp (for example a cloud sandbox) used to
+// fail this test even though the guard was working; it now uses the home folder, and skips only if neither works.
+const GUARDED = /(?:^|[\\/])(?:test-data|tests?|synthetic|tmp|temp)(?:[\\/]|$)/i;
+function founderFixtureParent() { return [process.cwd(), os.homedir()].filter(function (p) { return p && !GUARDED.test(p + path.sep); })[0] || null; }
+test('founder environment requires a non-test path, marker and confirmed account', function (t) {
+  const parent = founderFixtureParent();
+  if (!parent) { t.skip('Both the checkout and the home folder sit under a guarded folder name; the founder guard would refuse any fixture.'); return; }
+  const dir = fs.mkdtempSync(path.join(parent, '.founder-fixture-')), id = '11111111-1111-4111-8111-111111111111';
   try {
     writeJson(path.join(dir, 'accounts.json'), account(id));
     assert.throws(function () { DataEnvironment.resolveDataEnvironment({ dataDir: dir, env: { CODELY_DATA_ENVIRONMENT: 'founder' } }); }, function (error) { return error.code === 'founder_marker_required'; });

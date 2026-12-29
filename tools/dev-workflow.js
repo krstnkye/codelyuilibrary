@@ -132,7 +132,10 @@ async function verify(browser) {
     ({ server } = require('../serve'));
     await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
     await health(server.address().port);
-    if (browser) command(['run', 'e2e'], env);
+    if (browser) {
+      command(['run', 'e2e'], env);
+      command(['run', 'e2e:chat-retry'], env);
+    }
   } finally {
     if (server?.listening) await new Promise(resolve => server.close(resolve));
     fs.rmSync(data, { recursive: true, force: true });

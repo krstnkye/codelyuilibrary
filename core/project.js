@@ -151,6 +151,12 @@
     unique(steps, 'funnel.steps');
     return { entryStepId: id(funnel.entryStepId, 'funnel.entryStepId'), steps: steps };
   }
+  /* Design Genome layers (motion, type, surfaces, responsive) and Brand Kit inheritance are optional
+     and additive. Without core/design-genome.js they are simply not stored, as before. */
+  function genomeApi() {
+    if (typeof module === 'object' && module.exports && typeof require === 'function') { try { return require('./design-genome.js'); } catch (e) { return null; } }
+    return typeof self !== 'undefined' && self.CodelyGenome ? self.CodelyGenome : null;
+  }
   function cleanDesignSystem(value) {
     if (value == null || plain(value) && !Object.keys(value).length) return {};
     if (!plain(value)) throw ProjectError('designSystem must be an object.', 'designSystem');
@@ -173,6 +179,13 @@
     if (value.direction != null) out.direction = text(String(value.direction), 80, 'designSystem.direction', false);
     var md = Number(value.motionDuration); if (isFinite(md) && md > 0) out.motionDuration = Math.max(0, Math.min(10000, Math.round(md)));
     if (typeof value.motionEasing === 'string' && value.motionEasing) out.motionEasing = text(value.motionEasing, 120, 'designSystem.motionEasing', false);
+    var G = genomeApi();
+    if (G) {
+      var layers = G.cleanLayers(value).layers;
+      Object.keys(layers).forEach(function (k) { out[k] = layers[k]; });
+      var inh = value.inherits != null ? G.cleanInherits(value.inherits) : null;
+      if (inh) out.inherits = inh;
+    }
     return out;
   }
 

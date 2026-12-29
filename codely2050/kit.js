@@ -163,6 +163,8 @@
 
   doc.setAttribute('data-c2050-quality', K.quality);
   function start() {
+    // Standalone configuration can arrive in the head before the name nodes exist.
+    if (typeof K.config.siteName === 'string') K.apply({ siteName: K.config.siteName });
     sync();
     var go = function () { if (!doc.classList.contains('c2050-in')) { doc.classList.add('c2050-in'); K.emit('enter'); } report(); };
     if (document.fonts && document.fonts.ready) { document.fonts.ready.then(go, go); setTimeout(go, 1200); } else go();

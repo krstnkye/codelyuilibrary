@@ -7,6 +7,19 @@
   /* helper: register one experience */
   function reg(e) { (window.C2050_EXPERIENCES = window.C2050_EXPERIENCES || []).push(e); }
 
+  /* Live-demo review records. Gates come from tools/c2050-demo-check.js (browser, Codely sandbox CSP);
+     the score is the share of those automated gates that passed. Status stays 'demo' (not 'validated')
+     until Agent 03 accepts the demos independently. */
+  function review(gates, date) {
+    var k = Object.keys(gates), ok = k.filter(function (x) { return gates[x] === 'pass'; }).length;
+    return { score: Math.round(ok / k.length * 100), gates: gates, method: 'tools/c2050-demo-check.js', reviewedAt: date, reviewer: 'Automated gates (Claude 02); independent acceptance pending' };
+  }
+  var BASE_GATES = { loads: 'pass', network: 'pass', pauseControl: 'pass', liveConfig: 'pass', names: 'pass', cleanup: 'pass', mobile360: 'pass', reducedMotion: 'pass' };
+  function gatesWith(extra) { var g = {}, k; for (k in BASE_GATES) g[k] = BASE_GATES[k]; for (k in extra || {}) g[k] = extra[k]; return g; }
+  var REVIEW_ECHO = review(gatesWith({ audioControls: 'pass' }), '2026-12-21');
+  var REVIEW_MONOLITH = review(gatesWith(), '2026-12-21');
+  var REVIEW_CHRONOS = review(gatesWith(), '2026-12-21');
+
   /* ───────────────────────────────────────────────
      1. AETHER — Cinematic Realities
      Raymarched iridescent SDF orb on a pearl background
@@ -163,7 +176,9 @@
     perf: 'medium',
     a11y: ['Canvas is aria-hidden; all project info is in real HTML.', 'Scroll-linked sun replaced with static golden-hour image under reduced motion.'],
     tags: ['webgl', 'raymarching', 'brutalist', 'architecture', 'portfolio', 'light-theme', 'scroll-driven', 'minimalist'],
-    status: 'prompt',
+    status: 'demo',
+    demo: { file: 'demos/monolith.html', live: ['colors', 'siteName', 'quality'], notes: 'Live demo renders the scene with Canvas 2D (shaded faces, projected shadow, stars), not the raymarched WebGL described in the blueprint, so it runs on every device and only redraws when the time changes. Scroll or the Time slider moves the sun.' },
+    review: REVIEW_MONOLITH,
     experimental: false,
     related: { experiences: ['aether', 'chronos'], components: [] },
     version: 1,
@@ -517,7 +532,9 @@
     perf: 'light',
     a11y: ['Grid cells are <button> with aria-pressed.', 'Audio never starts automatically — requires user click.', 'Mute button stops all audio.', 'Keyboard: arrow keys navigate grid, Space toggles cell, Enter play/stop.', 'Beat pulses are visual only; content reads fine without them.', 'Screen reader announces "row kick step 3 active" when toggling.'],
     tags: ['webaudio', 'music', 'sequencer', 'variable-font', 'interactive', 'dark-theme', 'product', 'kinetic-type'],
-    status: 'prompt',
+    status: 'demo',
+    demo: { file: 'demos/echo.html', live: ['colors', 'siteName', 'motion'], notes: 'Every sound is synthesised in the browser with the Web Audio API: no audio files or samples. Nothing plays until Play is pressed; Mute, Volume, Escape and leaving the page stop or silence it.' },
+    review: REVIEW_ECHO,
     experimental: false,
     related: { experiences: ['chronos', 'bioform'], components: [] },
     version: 1,
@@ -585,7 +602,9 @@
     perf: 'light',
     a11y: ['All content is semantic HTML.', 'Font changes are decorative; screen readers see consistent structure.', 'Era navigator has aria labels.', 'Variable font slider is a labelled range input.', 'Reduced motion: no interpolation, clean section breaks.'],
     tags: ['css', 'typography', 'editorial', 'history', 'variable-font', 'scroll-driven', 'view-transitions', 'mixed-theme'],
-    status: 'prompt',
+    status: 'demo',
+    demo: { file: 'demos/chronos.html', live: ['colors', 'siteName'], notes: 'Fonts come from Google Fonts with system fallbacks. Inter stands in for Helvetica. Under reduced motion each era switches at its section boundary without interpolation.' },
+    review: REVIEW_CHRONOS,
     experimental: false,
     related: { experiences: ['echo', 'liquid-archive'], components: [] },
     version: 1,

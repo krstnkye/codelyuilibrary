@@ -247,6 +247,14 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.goto(creativeUrl);await p.waitForSelector('[data-creative-editor]');await syncContext.close();
   await p.click('[data-export]');ok(await p.isVisible('text=Quality review')&&await p.isVisible('text=0 errors'),'export dialog shows the canonical measured Quality review');const downloadPromise=p.waitForEvent('download');await p.click('[data-export-all]');const download=await downloadPromise;
   const creatorZip=fs.readFileSync(await download.path());ok((await download.suggestedFilename()).endsWith('.zip')&&creatorZip.includes(Buffer.from('index.html'))&&creatorZip.includes(Buffer.from('blueprint.json')),'compiled project package downloads as a real ZIP with source and Blueprint');
+  await p.click('[data-export]');
+  await p.click('[data-agent-pack]', {timeout:5000});
+  await p.waitForSelector('[data-pack-download]', {timeout:10000});
+  const listed = await p.locator('[data-pack-file]').allTextContents();
+  const [packDownload] = await Promise.all([p.waitForEvent('download'), p.click('[data-pack-download]')]);
+  const packFiles = require('../tools/quality/lib/zip-read').readZip(fs.readFileSync(await packDownload.path()));
+  ok(packFiles.every(file => file.crcOk) && JSON.stringify(listed) === JSON.stringify(packFiles.map(file => file.path)), 'Agent Pack download matches the reviewed files');
+  ok(listed.includes('index.html') && listed.includes('PROJECT_SETUP.md') && listed.includes('agent-pack.json'), 'Agent Pack contains implementation, setup and manifest');
   await p.click('[data-history]');ok(await p.locator('[data-revision]').count()>=1,'creative project history lists saved revisions');
   await p.click('[data-revision] [data-restore-revision]');await p.waitForTimeout(200);await p.click('[data-section]:has-text("hero")');
   ok((await p.inputValue('[data-content="title"]')).includes('Account save confirmed'),'a saved creative revision can be restored');
@@ -415,8 +423,13 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.goto(base+'#components');await p.waitForTimeout(500);
   await p.keyboard.press('Tab');await p.keyboard.press('Enter');await p.waitForTimeout(400);
   ok(!/#app$/.test(p.url())&&!(await p.isVisible('text=This page does not exist')),'skip link moves focus without a 404');
-  await p.goto(base+'#cat/buttons');await p.waitForTimeout(900);
+  await p.goto(base+'#cat/buttons');
+  const legacyPreview=p.locator('.rprev iframe').first();
+  await legacyPreview.scrollIntoViewIfNeeded();
+  await p.waitForFunction(()=>Boolean(document.querySelector('.rprev iframe')?.srcdoc),null,{timeout:10000});
   ok(/Content-Security-Policy/.test(await p.evaluate(()=>{var f=document.querySelector('.rprev iframe');return f?f.srcdoc:''})),'legacy previews use the sandbox document (CSP)');
+  const legacyCsp=await legacyPreview.contentFrame().locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content',{timeout:10000});
+  ok(await legacyPreview.getAttribute('sandbox')==='allow-scripts'&&["default-src 'none'","connect-src 'none'","form-action 'none'","base-uri 'none'"].every(rule=>legacyCsp.split(';').map(s=>s.trim()).includes(rule)),'loaded legacy preview retains an opaque sandbox and restrictive CSP');
   ok(/Buttons/.test(await p.title()),'legacy page title follows its heading');
   // Milestone 2: compiled website runs independently from the Codely editor/server.
   const exported=ProjectCompiler.compile(EngineExample.websiteProject(),EngineExample.registry());
