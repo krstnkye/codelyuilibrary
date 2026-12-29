@@ -13,14 +13,21 @@ newer answer, the server received that assistant turn last. The independent
 probe reproduced HTTP 400 on Windows with the original validator and a
 synthetic SSE transport. The server requires a final user turn.
 
-Regenerate the interrupted answer in its original slot. Use the target ID
-and slot membership to reject stale or invalid actions. Send up to five
-preceding completed AI exchanges and the original user question. The
-original page, component, platform and mode travel with the question.
-Memory follows the current opt-in setting. Later questions and answers
-stay visible and remain available for subsequent conversation. This is
-one transcript and the repair leaves the API, project storage and server
-validation intact. Codex 01 has the [policy for review](https://github.com/krstnkye/codelyuilibrary/pull/9#issuecomment-8186873384).
+The first repair at `4ba8f7b` regenerated the interrupted answer in place.
+The follow-up implements [Codex 01's retry contract](https://github.com/krstnkye/codelyuilibrary/blob/142de20/docs/quality/urc02/ASK_CODELY_RETRY_CONTRACT.md).
+Latest retries reuse their slot. Historical retries append a visible
+“Retrying previous request” turn and mark the original failure “Retried
+below”. The selected ID and slot membership guard against stale actions.
+Send up to five completed AI exchanges in chronological order, including
+newer answers, then the selected original prompt. Preserve the original
+page, component, platform and mode. Memory follows current opt-in.
+The API, project storage and server validation remain intact. Manual retry
+can incur another provider request after an ambiguous interruption.
+
+PR #12 at `a094308` independently appends a new prompt. The two
+implementations overlap in app.js. Integrate only one after independent
+QA. This branch retains the request guard, tab recovery and preview gate
+from PR #11. Keep PR #10 and the separate Track B changes out of this diff.
 
 One active request owns the status lookup and stream. Stop makes the
 interrupted turn retryable. New Chat invalidates the request before
@@ -38,9 +45,18 @@ restrictive CSP. The browser check now scrolls the first iframe into view,
 waits for its srcdoc and checks the live policy. The security boundaries
 are unchanged.
 
+Five fresh Chromium contexts per revision measured category navigation
+to first iframe, assigned srcdoc and observed CSP meta. On `6205fcf`
+the respective ranges were 568–727, 732–883 and 905–1,095 ms. On the
+follow-up working tree they were 484–719, 619–871 and 775–1,043 ms.
+All ten loaded frames passed. These are readiness observations, including
+Playwright polling, and do not measure rendering speed improvements.
+
 ### Codex 03 retest
 
-Run `npm ci --ignore-scripts`, `npm run verify -- --browser`,
+Run `npm ci --ignore-scripts`,
+`node --test --test-concurrency=1 tests/ai-agent.test.js tests/ai-provider.test.js tests/ai-modes-memory.test.js tests/server.test.js`,
+`npm run verify -- --browser`,
 `npm run qa:registry` and
 `node --test --test-concurrency=1 tests/beta.test.js qa/agent03/contracts.cjs qa/agent03/http.cjs`
 against the exact published head in isolated synthetic mode. The browser

@@ -26,7 +26,8 @@ async function run() {
     await createAccount(store, 'other@example.test', 'correct horse battery staple', 'user');
     const base = 'http://127.0.0.1:' + server.address().port + '/';
     browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
-    const page = await browser.newPage({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' });
+    const context = await browser.newContext({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' });
+    const page = await context.newPage();
     page.setDefaultTimeout(10000);
     page.on('pageerror', err => errors.push(err.message));
     await page.addInitScript(() => { if (window === top) localStorage.setItem('codely-intro-seen', 'true'); });
@@ -44,8 +45,12 @@ async function run() {
       const count = (attempts.get(text) || 0) + 1;
       attempts.set(text, count);
       if (text === 'Bad input') return route.fulfill({ status: 400, json: { error: 'Rejected input' } });
-      if (['Held', 'Discarded'].includes(text) && count === 1) await new Promise(resolve => { release = resolve; started(); });
-      const incomplete = count === 1 && ['First', 'Second', 'Latest', 'Refresh', 'Project'].includes(text)
+      if (/^Denied (401|403|429)$/.test(text)) return route.fulfill({ status: Number(text.slice(-3)), json: { error: text } });
+      if (['Held', 'Discarded'].includes(text) && count === 2) await new Promise(resolve => { release = resolve; started(); });
+      if (text === 'Structured' && count === 1) return route.fulfill({
+        contentType: 'text/event-stream', body: 'data: {"t":"delta","text":"partial only"}\n\ndata: {"t":"error","error":"Interrupted by provider"}\n\n'
+      });
+      const incomplete = count === 1 && ['First', 'Second', 'Latest', 'Refresh', 'Project', 'Held', 'Discarded'].includes(text)
         || text === 'First' && count === 2 || text === 'Refresh' && count === 3;
       const events = incomplete ? [{ t: 'delta', text: 'partial only' }]
         : [{ t: 'delta', text: 'Answer ' + text }, { t: 'done' }];
@@ -77,10 +82,20 @@ async function run() {
     console.log('PASS latest retry and original user turn');
     await send('First');
     await waitForRetries(1);
+    for (const theme of ['light', 'midnight', 'dark']) {
+      await page.evaluate(theme => document.documentElement.dataset.theme = theme, theme);
+      await retry.focus();
+      assert.equal(await retry.evaluate(button => document.activeElement === button && button.getBoundingClientRect().right <= innerWidth), true);
+    }
+    await page.click('#chat-close');
+    await open();
+    await waitForRetries(1);
     await send('Second');
     await waitForRetries(2);
     await send('Newer');
     await answer('Newer').waitFor();
+    const transcript = page.locator('#chb .msg.u, #chb .msg.b p, #chb .agent-body');
+    const original = await transcript.allTextContents();
     await retry.first().evaluate(button => {
       const id = button.dataset.agentRetry;
       button.dataset.agentRetry = 'invalid';
@@ -90,25 +105,39 @@ async function run() {
     assert.equal(requests.length, 5);
     await retry.first().evaluate(button => { button.click(); button.click(); });
     await page.waitForFunction(() => document.querySelectorAll('[data-agent-retry]:enabled').length === 2);
-    assert.deepEqual(history(), [['user', 'Latest'], ['assistant', 'Answer Latest'], ['user', 'First']]);
-    await retry.first().click();
+    const prior = [['user', 'Latest'], ['assistant', 'Answer Latest'], ['user', 'Newer'], ['assistant', 'Answer Newer']];
+    assert.deepEqual(history(), [...prior, ['user', 'First']]);
+    assert.deepEqual((await transcript.allTextContents()).slice(0, original.length), original);
+    const label = page.locator('#chb .msg.u').filter({ hasText: 'Retrying previous request' });
+    assert.equal(await label.count(), 1);
+    await retry.last().press('Enter');
     await answer('First').waitFor();
     await retry.click();
     await answer('Second').waitFor();
-    assert.deepEqual(history(), [['user', 'Latest'], ['assistant', 'Answer Latest'], ['user', 'First'], ['assistant', 'Answer First'], ['user', 'Second']]);
+    assert.deepEqual(history(), [...prior, ['user', 'First'], ['assistant', 'Answer First'], ['user', 'Second']]);
     assert.equal(attempts.get('First'), 3);
     assert.equal(await answer('Newer').count(), 1);
-    assert.equal(await page.locator('#chb .msg.u').count(), 4);
+    assert.equal(await page.locator('#chb .msg.u').count(), 6);
+    assert.equal(await label.count(), 2);
     assert.equal(await page.getByText('partial only').count(), 0);
     console.log('PASS historical, multiple, repeated, exact history and preserved later exchange');
     await send('Refresh');
     await waitForRetries(1);
+    assert.deepEqual(history(), [...prior, ['user', 'First'], ['assistant', 'Answer First'], ['user', 'Second'], ['assistant', 'Answer Second'], ['user', 'Refresh']]);
     await page.reload();
     await open();
     await retry.click();
     await answer('Refresh').waitFor();
     assert.equal(await answer('Newer').count(), 1);
     console.log('PASS authenticated refresh');
+    const freshTab = await context.newPage();
+    freshTab.setDefaultTimeout(10000);
+    await freshTab.goto(base + '#home');
+    await freshTab.waitForFunction(() => window.CX?.auth?.user && window.CodelyChat);
+    await freshTab.evaluate(() => CodelyChat.open());
+    assert.equal(await freshTab.locator('#chb .msg.u').count(), 0);
+    await freshTab.close();
+    console.log('PASS independent tab starts without the previous transcript');
     await page.click('#chat-close');
     await page.goto(base + '#create');
     await page.click('[data-creative-kit="signal-saas"] [data-choose-kit]');
@@ -135,12 +164,27 @@ async function run() {
     await page.getByText('Rejected input').waitFor();
     assert.equal(await retry.count(), 0);
     console.log('PASS visible 400 without automatic retry');
+    for (const status of [401, 403, 429]) {
+      await send('Denied ' + status);
+      await page.getByRole('alert').filter({ hasText: 'Denied ' + status }).waitFor();
+      assert.equal(await retry.count(), 0);
+    }
+    await send('Structured');
+    await page.getByText('Interrupted by provider').waitFor();
+    await retry.click();
+    await answer('Structured').waitFor();
+    assert.equal(await page.getByText('partial only').count(), 0);
+    console.log('PASS protected errors and recovery from structured SSE failure');
     await send('Latest');
     await answer('Latest').nth(1).waitFor();
     assert.equal(await answer('Latest').count(), 2);
     await page.evaluate(() => CodelyChat.ask('Refresh', 'prompter'));
     await waitForRetries(1);
     await send('Held');
+    await waitForRetries(2);
+    await send('Between attempts');
+    await answer('Between attempts').waitFor();
+    await retry.last().click();
     await page.locator('[data-agent-stop]').waitFor();
     await page.waitForFunction(() => document.querySelector('#ch-send').disabled);
     await held;
@@ -161,12 +205,16 @@ async function run() {
     assert.equal(history().length, 11);
     assert.equal(history()[0][0], 'user');
     assert.equal(attempts.get('Refresh'), 4);
-    assert.equal(attempts.get('Held'), 2);
+    assert.equal(attempts.get('Held'), 3);
     assert.equal(attempts.has('Duplicate'), false);
     assert.equal(await answer('Held').count(), 1);
     console.log('PASS cancel, retry and active request exclusion');
     held = new Promise(resolve => { started = resolve; });
     await send('Discarded');
+    await waitForRetries(1);
+    await send('Before reset');
+    await answer('Before reset').waitFor();
+    await retry.click();
     await held;
     await page.click('#chat-new');
     release();
@@ -194,6 +242,13 @@ async function run() {
     await open();
     assert.equal(await page.locator('#chb .msg.u').count(), 0);
     console.log('PASS new chat clears saved history');
+    await page.unroute('**/api/ai/status');
+    await open();
+    await page.locator('#chat .live').filter({ hasText: 'Local helper' }).waitFor();
+    await send('Fix my broken code');
+    await page.locator('#chb .msg.b a[href="#doctor"]').waitFor();
+    assert.equal(attempts.has('Fix my broken code'), false);
+    console.log('PASS local helper still works without a configured provider');
     assert.deepEqual(errors, []);
   } finally {
     if (release) release();

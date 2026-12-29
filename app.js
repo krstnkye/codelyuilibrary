@@ -1006,15 +1006,15 @@ $('#chat-mem').addEventListener('click',function(e){
   else if(e.target.closest('[data-mem-del]'))memTry(function(){agentMem.remove(id)});
   else if(e.target.closest('[data-mem-clear]')&&confirm('Forget every memory note on this device?'))memTry(function(){agentMem.clear()});
 });
-/* Each question owns its response slot. A retry regenerates that slot using
-   only earlier completed exchanges, even when newer turns are visible. */
+/* The latest failure can reuse its slot. A historical retry is a new,
+   labeled turn so later exchanges remain in their original order. */
 var chatOwner=null, activeChat=null, chatSequence=0;
 var chatStorage='codely-chat-tab-v1';
 function saveChat(){
   if(!chatOwner||CX.auth.signOutPending)return;
   try{
     sessionStorage.setItem(chatStorage,JSON.stringify({owner:chatOwner,turns:chatHistory.map(function(turn){
-      return {id:turn.id,text:turn.text,context:turn.context,mode:turn.mode,answer:turn.answer,local:turn.local,error:turn.error,retry:turn.retry};
+      return {id:turn.id,text:turn.text,context:turn.context,mode:turn.mode,answer:turn.answer,local:turn.local,error:turn.error,retry:turn.retry,retried:turn.retried,attempt:turn.attempt};
     })}));
   }catch(e){toast('Chat recovery is unavailable in this tab. Keep it open to retain this conversation.')}
 }
@@ -1047,7 +1047,8 @@ function syncChatOwner(user){
 }
 function addChatTurn(turn){
   var chb=$('#chb');
-  chb.insertAdjacentHTML('beforeend','<div class="msg u">'+esc(turn.text)+'</div>');
+  var label=turn.attempt?'<span class="mini-note">Retrying previous request</span><br>':'';
+  chb.insertAdjacentHTML('beforeend','<div class="msg u">'+label+esc(turn.text)+'</div>');
   turn.slot=el('div','msg b');
   chb.appendChild(turn.slot);
   chatHistory.push(turn);
@@ -1057,7 +1058,9 @@ function showChatError(turn,message,retry){
   turn.retry=retry;
   turn.slot.className='msg b';
   turn.slot.removeAttribute('role');
-  turn.slot.innerHTML='<div role="alert"><p>'+esc(message)+'</p></div>'+(retry?'<button type="button" class="btn sm ghost" data-agent-retry="'+turn.id+'">Try again</button>':'');
+  turn.slot.innerHTML='<div role="alert"><p>'+esc(message)+'</p></div>';
+  if(retry)turn.slot.insertAdjacentHTML('beforeend','<button type="button" class="btn sm ghost" data-agent-retry="'+turn.id+'">Try again</button>');
+  else if(turn.retried)turn.slot.appendChild(el('span','mini-note','Retried below'));
 }
 function renderChatAnswer(turn){
   var out=turn.answer;
@@ -1136,6 +1139,13 @@ function retryChat(button){
   var id=button.getAttribute('data-agent-retry');
   var turn=chatHistory.find(function(item){return String(item.id)===id});
   if(!turn||!turn.retry||!turn.slot.contains(button))return;
+  if(turn!==chatHistory[chatHistory.length-1]){
+    turn.retried=true;
+    turn.retry=false;
+    showChatError(turn,turn.error,false);
+    turn={id:++chatSequence,text:turn.text,context:turn.context,mode:turn.mode,attempt:true};
+    addChatTurn(turn);
+  }
   sendChatTurn(turn);
 }
 function sendChatTurn(turn){

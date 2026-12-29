@@ -7,7 +7,9 @@ on `codex/urc02-chat-retry` from `6205fcf34413ac85b8f64fb91ae3a92aeb0b4d7a`.
 The browser gate now exercises the original user turn, account-scoped
 tab recovery, request exclusion, cancellation and stale-result protection.
 The legacy preview check waits for the actual sandbox document. Codex 01
-reviews the regeneration policy and Codex 03 owns independent acceptance.
+published the retry policy. Historical failures now append an explicit
+attempt. Codex 03 owns independent acceptance. Review the overlapping
+PR #12 change before integration. PR #10 retains the product backlog.
 Beta remains inactive and production stays on hold.
 ## Application health
 

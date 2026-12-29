@@ -112,6 +112,24 @@ test('chat handles split CRLF event boundaries and reports progress before compl
   assert.equal(result.text, 'Hi');
 });
 
+test('chat decodes split UTF-8 and LF frames and rejects structured errors', async function (t) {
+  const encoder = new TextEncoder();
+  const bytes = encoder.encode('data: {"t":"delta","text":"Café"}\n\ndata: {"t":"done"}\n\n');
+  const split = bytes.indexOf(0xc3) + 1;
+  t.mock.method(globalThis, 'fetch', async () => new Response(new ReadableStream({
+    start(controller) {
+      controller.enqueue(bytes.slice(0, split));
+      controller.enqueue(bytes.slice(split));
+      controller.close();
+    }
+  }), { headers: { 'content-type': 'text/event-stream' } }));
+  assert.equal((await Client.stream([], {})).text, 'Café');
+  globalThis.fetch = async () => new Response('data: {"t":"delta","text":"partial"}\n\ndata: {"t":"error","error":"Stream failed"}\n\n', {
+    headers: { 'content-type': 'text/event-stream' }
+  });
+  await assert.rejects(Client.stream([], {}), error => error.message === 'Stream failed' && error.partial === 'partial');
+});
+
 test('chat markdown is escaped and only allows safe links', function () {
   const html = Client.markdown('Hi <script>alert(1)</script> **bold** [ok](#component/a) [bad](javascript:alert(1)) [web](https://example.com)\n\n```html\n<b>x</b>\n```\n- one\n- two');
   assert.ok(!html.includes('<script>'));

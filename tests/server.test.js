@@ -143,6 +143,18 @@ test('AI chat endpoint validates requests and reports no provider', async functi
   assert.equal(r.status, 503, 'owned project context reaches the normal provider boundary');
 });
 
+test('authenticated chat rejects malformed histories before provider dispatch', async function () {
+  const user = { role: 'user', content: 'Original prompt' };
+  const assistant = { role: 'assistant', content: 'Later answer' };
+  const post = messages => fetch(base + '/api/ai/chat', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages })
+  });
+  for (const messages of [[user, assistant], [], [{ ...user, content: ' ' }], [{ ...user, role: 'system' }], [{ ...user, content: 42 }]]) {
+    assert.equal((await post(messages)).status, 400);
+  }
+  assert.equal((await post([user, assistant, user])).status, 503, 'valid retry reaches the unavailable provider boundary');
+});
+
 test('two account sessions preserve conflicting drafts and reject cross-account project access', async function () {
   const Sync = require('../core/project-sync.js'), Project = require('../core/project.js');
   async function login(email, password) {
