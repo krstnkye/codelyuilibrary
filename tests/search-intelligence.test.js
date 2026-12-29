@@ -20,6 +20,16 @@ function browserIds(query, options) {
   return Registry.query(reg, Object.assign({ q: query }, options)).slice(0, 5).map(function (record) { return record.id; });
 }
 
+test('library framework filters can page beyond the first 100 matches', function () {
+  const expected = reg.list.filter(record => record.frameworks.includes('systeme'));
+  const results = Registry.query(reg, { q: 'Systeme.io' });
+  assert.ok(expected.length > 100);
+  assert.equal(results.length, expected.length);
+  assert.equal(new Set(results.map(record => record.id)).size, expected.length);
+  assert.ok(results.every(record => record.frameworks.includes('systeme')));
+  assert.equal(Intent.rank(reg.list, 'Systeme.io').length, 100);
+});
+
 test('search intent extracts explicit framework and platform constraints', function () {
   const next = Intent.analyze('Animated Next.js hero section');
   assert.equal(next.framework, 'next');

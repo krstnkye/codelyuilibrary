@@ -1,5 +1,12 @@
 # Codely shared progress
 
+## Application health
+
+See the [application health report](docs/quality/APPLICATION_HEALTH.md)
+for the PR #8 baseline, route sweep, search measurements, chat fixes
+and acceptance checklist. Codex 02 owns the isolated health branch.
+Independent acceptance remains pending.
+
 ## Category sample follow-up
 
 At `83ebebf` the automated 57-category sample passed 52 of 57. The same

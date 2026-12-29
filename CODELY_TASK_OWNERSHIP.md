@@ -1,5 +1,10 @@
 # Codely task ownership
 
+Codex 02 owns the application health batch on `codex/application-health`
+from `a656a11`. Scope covers search, Ask Codely request lifecycle and
+accessible route names. Claude 02 owns creative design and Genome.
+Codex 01 reviews backend contracts and Codex 03 owns independent acceptance.
+
 Codex 02 claims the Creator Agent Pack review and download workflow in
 `server/projects.js`, `core/project-sync.js`, `platform/creator.js`
 and focused tests. The endpoint uses the existing engine and session checks.

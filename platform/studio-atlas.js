@@ -57,6 +57,7 @@
     var left = el('div', 'cx-st-left cx-st-presets');
     var stage = el('div', 'cx-st-stage');
     var right = el('div', 'cx-st-right cx-st-insp');
+    root.appendChild(el('h1', 'cx-sr', 'Design Atlas'));
     root.appendChild(left);
     root.appendChild(stage);
     root.appendChild(right);

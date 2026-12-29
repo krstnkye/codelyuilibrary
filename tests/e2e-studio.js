@@ -28,7 +28,11 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   const pick = (sel, v) => p.evaluate(([s, val]) => { const e = document.querySelector(s); e.value = val; e.dispatchEvent(new Event('change', { bubbles: true })); }, [sel, v]);
   const dl = async (click) => { const [d] = await Promise.all([p.waitForEvent('download', { timeout: 20000 }).catch(() => null), click()]); return d; };
 
-  for (const r of ['#create/studio', '#create/gradient', '#create/background', '#create/saved']) { await p.goto(base + r); await p.waitForTimeout(900); ok(await p.locator('h1').count() > 0, 'renders ' + r); }
+  for (const r of ['#create/studio', '#create/gradient', '#create/background', '#create/saved', '#create/atlas', '#create/reference', '#create/motion', '#create/director']) {
+    await p.goto(base + r);
+    await p.waitForSelector('#app h1', { state: 'attached', timeout: 2500 }).catch(() => {});
+    ok(await p.locator('#app h1').count() === 1, 'one primary heading on ' + r);
+  }
   await p.goto(base + '#create/background'); await p.waitForTimeout(600);
   ok(await p.locator('.sb a.nl.on').count() === 1 && await p.locator('.sb a[data-v="create/studio"].on[aria-current="page"]').count() === 1, 'sidebar highlights the single Studio entry on child routes');
 

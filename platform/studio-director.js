@@ -14,7 +14,7 @@
     root.innerHTML = '<div class="cx-st-app cx-st-director">' +
       '<div class="cx-st-bar"><a href="#create/studio" class="cx-iconbtn" aria-label="Back to Studio">' + icon('arrow-left') + '</a>' +
       '<span class="cx-st-tgl"><button type="button" class="cx-iconbtn" data-left aria-label="Show profiles panel" aria-expanded="false">' + icon('grid') + '</button></span>' +
-      '<span class="cx-st-name" data-name></span><div class="cx-row">' +
+      '<h1 class="cx-sr">Motion Director</h1><span class="cx-st-name" data-name></span><div class="cx-row">' +
       '<button type="button" class="btn sm" data-save>' + icon('check') + 'Save</button>' +
       '<button type="button" class="btn sm ghost" data-export>' + icon('download') + 'Export</button>' +
       '<span class="cx-st-tgl"><button type="button" class="cx-iconbtn" data-right aria-label="Show inspector panel" aria-expanded="false">' + icon('gear') + '</button></span>' +

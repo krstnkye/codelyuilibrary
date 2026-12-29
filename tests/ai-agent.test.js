@@ -84,6 +84,34 @@ test('agent input checks', function () {
   assert.ok(c.messages[c.messages.length - 1].content.length <= 8000);
 });
 
+test('chat reports a denied status instead of suggesting an offline answer', async function (t) {
+  t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 401 }));
+  const result = await Client.status(true);
+  assert.equal(result.status, 401);
+  assert.equal(result.connected, false);
+});
+
+test('chat rejects an interrupted stream and preserves the partial response', async function (t) {
+  t.mock.method(globalThis, 'fetch', async () => new Response('data: {"t":"delta","text":"Partial"}\n\n', {
+    headers: { 'content-type': 'text/event-stream' }
+  }));
+  await assert.rejects(Client.stream([], {}), error => error.code === 'interrupted' && error.partial === 'Partial');
+});
+
+test('chat handles split CRLF event boundaries and reports progress before completion', async function (t) {
+  const parts = ['data: {"t":"progress","message":"Checking"}\r', '\n\r\ndata: {"t":"delta","text":"Hi"}\r\n\r\ndata: {"t":"done"}\r\n\r\n'];
+  const progress = [];
+  t.mock.method(globalThis, 'fetch', async () => new Response(new ReadableStream({
+    start(controller) {
+      parts.forEach(part => controller.enqueue(new TextEncoder().encode(part)));
+      controller.close();
+    }
+  }), { headers: { 'content-type': 'text/event-stream' } }));
+  const result = await Client.stream([], {}, { onProgress: event => progress.push(event.message) });
+  assert.deepEqual(progress, ['Checking']);
+  assert.equal(result.text, 'Hi');
+});
+
 test('chat markdown is escaped and only allows safe links', function () {
   const html = Client.markdown('Hi <script>alert(1)</script> **bold** [ok](#component/a) [bad](javascript:alert(1)) [web](https://example.com)\n\n```html\n<b>x</b>\n```\n- one\n- two');
   assert.ok(!html.includes('<script>'));
