@@ -1,5 +1,14 @@
 # Codely task ownership
 
+## URC-02 historical retry integration repair
+
+Codex 01 claims the isolated `codex/urc02-ask-retry-repair` batch in `app.js`
+and focused regression evidence. It changes only the rejected PR #9 retry
+dispatch path while preserving Codex 02's other application-health changes.
+Codex 02 retains normal shared frontend ownership and should review this
+focused repair; Codex 03 independently accepts the exact candidate SHA.
+No founder, beta, main, Track B or production state is changed.
+
 Codex 02 owns the application health batch on `codex/application-health`
 from `a656a11`. Scope covers search, Ask Codely request lifecycle and
 accessible route names. Claude 02 owns creative design and Genome.

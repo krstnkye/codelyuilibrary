@@ -1,5 +1,26 @@
 # Codely lead integration register
 
+## URC-02 historical retry release gate
+
+Codex 03 rejected application-health PR #9 at
+`6205fcf34413ac85b8f64fb91ae3a92aeb0b4d7a`; the exact report and
+synthetic reproduction are at QA commit
+`53a883c4f8b4eabdabef95faf745a5b0e33ed6a3`. The accepted creative
+scope `a656a11fac30a2918c6aa59947ee8c3cc9aae4ed` is its direct parent.
+QA's newer `1f2b6dedab154dc3688e5e50f49618feb82048dd` reacceptance
+protocol confirms the rejected control still fails.
+
+This `codex/urc02-ask-retry-repair` branch makes a focused `app.js` repair and
+adds a portable synthetic browser regression. The backend's user-final input
+validator remains unchanged. Codex 02 retains frontend ownership and should
+review the repair. Codex 03 must accept this exact reconciled application SHA
+before promotion. Track B PR #5 at
+`9cde61494c3c466dbb8ec2b52b38677575c878be` is divergent and remains
+separate. Main, beta and production remain HOLD.
+
+See `docs/quality/urc02/ASK_CODELY_RETRY_REPAIR.md` for actual local results
+and remaining acceptance requirements.
+
 Status: active isolated rehearsal; production release **HOLD**. Candidate branch: `codex/unified-rehearsal-next`, based on `dc02ee12b2b912077fc94329bee3f2bbcf663f48`. Main, founder data, the frozen beta and protected branches are unchanged.
 
 ## Workstream completion matrix

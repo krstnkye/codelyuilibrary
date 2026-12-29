@@ -1056,11 +1056,10 @@ function chatSend(msg,isRetry){
   if(!msg||!msg.trim())return;
   var chb=$('#chb');
   var generation=chatGeneration;
-  /* user msg */
-  if(!isRetry){
-    chb.insertAdjacentHTML('beforeend','<div class="msg u">'+esc(msg)+'</div>');
-    chatHistory.push({r:'u',t:msg});
-  }
+  /* A historical retry is a new, visible user turn. The server requires the
+     selected prompt, not a later assistant answer, to end the transcript. */
+  chb.insertAdjacentHTML('beforeend','<div class="msg u">'+(isRetry?'<span class="mini-note">Retrying previous request</span><br>':'')+esc(msg)+'</div>');
+  chatHistory.push({r:'u',t:msg});
   chb.scrollTop=chb.scrollHeight;
   var agentReady=window.CodelyAgent?CodelyAgent.status():Promise.resolve({connected:false});
   agentReady.then(function(s){
