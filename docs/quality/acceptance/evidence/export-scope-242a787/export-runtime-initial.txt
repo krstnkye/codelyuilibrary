@@ -1,0 +1,10 @@
+page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///dev/shm/codely-export-fixture-Xs3RTE/component/index.html
+Call log:
+  - navigating to "file:///dev/shm/codely-export-fixture-Xs3RTE/component/index.html", waiting until "load"
+
+    at main (/dev/shm/codely-export-review.8UqMcO/export-runtime.cjs:60:16) {
+  log: [
+    '  - navigating to "file:///dev/shm/codely-export-fixture-Xs3RTE/component/index.html", waiting until "load"'
+  ],
+  name: 'Error'
+}

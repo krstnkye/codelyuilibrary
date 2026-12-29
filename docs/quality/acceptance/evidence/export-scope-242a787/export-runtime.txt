@@ -1,0 +1,7 @@
+BLOCKED component file URL: managed Chromium reports ERR_BLOCKED_BY_ADMINISTRATOR
+PASS component HTML preserves CSS and interaction over loopback HTTP
+PASS multipage manifest and URL resolution agree on HTTP-only navigation
+BLOCKED multipage direct-file browser exercise; path resolution was inspected without opening the file
+PASS extracted multipage site serves home and Contact over loopback HTTP
+PASS display-only form discloses lack of submission and sends no POST
+PASS zero uncaught browser page errors in the offline-controlled fixtures

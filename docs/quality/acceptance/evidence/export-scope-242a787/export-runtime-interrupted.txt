@@ -1,0 +1,11 @@
+BLOCKED component file URL: managed Chromium reports ERR_BLOCKED_BY_ADMINISTRATOR
+page.goto: Navigation to "http://127.0.0.1:44899/component/" is interrupted by another navigation to "chrome-error://chromewebdata/"
+Call log:
+  - navigating to "http://127.0.0.1:44899/component/", waiting until "load"
+
+    at main (/dev/shm/codely-export-review.8UqMcO/export-runtime.cjs:79:30) {
+  log: [
+    '  - navigating to "http://127.0.0.1:44899/component/", waiting until "load"'
+  ],
+  name: 'Error'
+}

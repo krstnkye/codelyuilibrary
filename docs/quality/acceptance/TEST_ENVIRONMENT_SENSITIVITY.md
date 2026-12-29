@@ -1,0 +1,13 @@
+# Timing and external-network sensitivity
+
+## CPU contention
+
+The unchanged normal suites passed on both the tested 30-day candidate and the frozen control. The deliberate single-core contention probes exceeded the 15-second knowledge build budget on both revisions at 17,826 ms and 18,265 ms, respectively. The 750 ms registry search budget also failed under contention on both at 12,842 ms and 12,811 ms. The relevant source and assertion deltas were empty. This is shared load sensitivity. The originally reported concurrent failures still lack their raw assertion logs, and these stress runs do not establish the cause of those specific failures or predict production performance. [Exact candidate and control evidence](evidence/beta30-c33604a/SHA256SUMS)
+
+For an actionable rerun of a changed candidate, run the acceptance suite serially on an otherwise idle worker and run the default concurrent suite separately. Keep the CPU quota, concurrency settings, Node version, thresholds, duration and all failure logs. If a timing budget fails, compare against the same baseline on the same worker, retaining the first result and the controlled repeat. Report functional failures and load-dependent budget misses with their observed conditions. The unchanged rejected beta was preserved as evidence during this review.
+
+## External fonts in browser regression
+
+On accepted URC-02 `adf30a8`, the first run completed the application assertions and failed its final console-error check on refused Google Fonts connections. Restoring Cloud proxy and certificate settings while excluding provider credentials allowed the unmodified suite to pass. The direct public URL control in this review repeated the network result for Inter and Space Grotesk. Both returned HTTP 200 with the usual proxy environment and connection refusal in a shell with only PATH and HOME. This establishes the dependency on the test environment for that observation. The completed URC-02 acceptance suite was preserved. [Original failing and passing runs](evidence/urc02-adf30a8/SHA256SUMS) · [New public-asset connectivity control](evidence/export-scope-242a787/network-control.txt)
+
+Retain proxy and certificate settings when a test includes external public assets, with loopback bypass preserved for the local fixture and provider credentials excluded. For an explicitly offline export probe, block network access and verify the promised behavior separately. For a failure, record the host, resource type, browser error and whether missing resources affect the workflow. Preserve the console assertions and investigate unexpected local script, security-policy or artifact errors separately from upstream network access.

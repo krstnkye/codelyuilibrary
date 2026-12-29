@@ -1,0 +1,12 @@
+Public asset connectivity check. No application test ran.
+https://fonts.googleapis.com/css2?family=Inter
+inherited proxy HTTP 200
+curl: (7) Failed to connect to fonts.googleapis.com port 443 after 5023 ms: Could not connect to server
+clean shell HTTP 000
+https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300&display=swap
+inherited proxy HTTP 200
+curl: (7) Failed to connect to fonts.googleapis.com port 443 after 5034 ms: Could not connect to server
+clean shell HTTP 000
+
+CPU max configured for Cloud worker
+200000 100000

@@ -1,0 +1,21 @@
+
+> codely-ui-library@2.0.0 export:check
+> node tools/export-compatibility-check.js
+
+PASS html runtime declaration
+  direct-file=true http=true environment=browser
+PASS react runtime declaration
+  direct-file=false http=true environment=React application
+PASS tsx runtime declaration
+  direct-file=false http=true environment=TypeScript React application
+PASS next runtime declaration
+  direct-file=false http=true environment=Next.js App Router application
+PASS systeme runtime declaration
+  direct-file=false http=false environment=Systeme.io Raw HTML element
+PASS tailwind runtime declaration
+  direct-file=false http=true environment=Tailwind CSS project
+PASS compiled project file integrity
+PASS compiled multi-page project refuses a misleading direct-file claim
+PASS compiled multi-page project declares static HTTP support
+PASS compiled project preserves all pages
+Export compatibility validation passed.
