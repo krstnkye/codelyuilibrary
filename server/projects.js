@@ -1,6 +1,10 @@
 'use strict';
 const path = require('path');
 const { createProjectStore } = require('./project-store.js');
+const Creator = require('../core/creator.js');
+const Kits = require('../content/creative-kits.js');
+const Project = require('../core/project.js');
+const AgentPack = require('./agent-pack.js');
 
 const BODY_LIMIT = 1024 * 1024;
 
@@ -31,6 +35,28 @@ function createProjects(options) {
 
   async function handle(req, res, url, user) {
     try {
+      if (url === '/api/projects/agent-pack') {
+        if (!method(req, res, 'POST')) return;
+        const input = await body(req, res);
+        if (input === undefined) return;
+        if (!input.project || Object.keys(input).length !== 1) return json(res, 400, { error: 'Send only the Creator project.' });
+        const draft = Project.normalize(input.project);
+        const kit = draft.settings.creator && Kits.byId(draft.settings.creator.kitId);
+        const kinds = new Set(Object.keys(Creator.blockTypes));
+        if (kit) kit.pages.forEach(page => page.blocks.forEach(block => kinds.add(block.kind)));
+        if (!kit || kit.projectType !== draft.type || draft.assets.length ||
+            draft.pages.some(page => page.blocks.some(block => !kinds.has(block.kind) || block.resourceId))) {
+          return json(res, 400, { error: 'Use a Creator website or funnel with supported sections and no private assets.' });
+        }
+        try {
+          const pack = AgentPack.build(Creator.compilerProject(draft), Creator.registry());
+          if (pack.zip.length > 8 * 1024 * 1024) return json(res, 413, { error: 'The package exceeds the 8 MB download limit.' });
+          return json(res, 200, { files: pack.files.map(file => file.path), zip: Buffer.from(pack.zip).toString('base64') });
+        } catch (error) {
+          if (error.name === 'AgentPackError') return json(res, 400, { error: error.message });
+          throw error;
+        }
+      }
       if (url === '/api/projects') {
         if (req.method === 'GET') return json(res, 200, { projects: store.list(user.id, /(?:^|[?&])archived=1(?:&|$)/.test(req.url.split('?')[1] || '')) });
         if (!method(req, res, 'POST')) return;

@@ -226,6 +226,35 @@
     U.$$('[data-dev]', stage).forEach(function (button) { button.addEventListener('click', function () { state.device = button.getAttribute('data-dev'); }); });
   }
 
+  function reviewAgentPack(project) {
+    var body = U.el('div', { class: 'cr-export-list' });
+    var status = U.el('p', { role: 'status' });
+    status.textContent = 'Preparing the standalone HTML package…';
+    body.appendChild(status);
+    var dialog = CX.dialog({ title: 'Review Agent Pack', body: body, actions: [{ label: 'Close' }] });
+    accountClient().then(function (client) {
+      if (!dialog.closed) return client.agentPack(project);
+    }).then(function (pack) {
+      if (dialog.closed) return;
+      status.textContent = pack.files.length + ' files. Serve the website over HTTP. The package includes source and instructions. Hosted services and private assets are excluded.';
+      pack.files.forEach(function (path) {
+        var item = U.el('div', { 'data-pack-file': '' });
+        item.textContent = path;
+        body.appendChild(item);
+      });
+      var download = U.el('button', { type: 'button', class: 'btn pri', 'data-pack-download': '' }, 'Download Agent Pack');
+      dialog.foot.appendChild(download);
+      download.onclick = function () {
+        var raw = atob(pack.zip), bytes = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        CX.download(slug(project.name) + '-agent-pack.zip', new Blob([bytes], { type: 'application/zip' }));
+        dialog.close();
+      };
+    }).catch(function (error) {
+      if (!dialog.closed) status.textContent = error.message || 'Could not prepare the package. Your draft is still available.';
+    });
+  }
+
   function exportDialog(project) {
     var body = U.el('div', { class: 'cr-export-list' }), files = [], report, failure = null;
     try {
@@ -239,7 +268,13 @@
       findings.slice(0, 5).map(function (item) { return '<div class="' + (item.severity === 'error' ? 'unavailable' : '') + '"><span>' + CX.icon(item.severity === 'error' ? 'warn' : 'check') + '<b>' + U.esc(item.message) + '</b></span><small>' + U.esc(item.certainty || 'measured') + '</small></div>'; }).join('') +
       files.map(function (file) { return '<div><span>' + CX.icon('check') + '<b>' + U.esc(file.path) + '</b></span><small>' + (ready ? 'Ready' : 'Configuration only') + '</small></div>'; }).join('');
     var actions = [{ label: 'Cancel' }]; if (ready) actions.push({ label: 'Download compiled package', kind: 'pri', fn: function () { CX.downloadZip(slug(project.name) + '-codely-project.zip', files); }, value: true });
+    if (ready) actions.splice(1, 0, { label: 'Review Agent Pack', fn: function (current) {
+      current.close();
+      reviewAgentPack(copy(project));
+      return false;
+    } });
     var dialog = CX.dialog({ title: 'Export ' + project.name, body: body, actions: actions });
+    if (ready) dialog.foot.querySelectorAll('button')[1].setAttribute('data-agent-pack', '');
     var action = dialog.foot.querySelector('.btn.pri'); if (action) action.setAttribute('data-export-all', '');
   }
 

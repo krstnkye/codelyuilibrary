@@ -352,6 +352,49 @@
     return { colors: colors, siteName: c.siteName, motion: Math.round((c.intensity / 60) * c.speed * 100) / 100, quality: c.quality };
   }
 
+  /* ---------------- Brand Kit / Design Genome identity -> 2050 customisation ----------------
+     kit: a Brand Kit (core/brand.js shape, optionally with the Design Genome v2 motion/type layers).
+     opts: {colors, motion, fonts} (default all true). Returns {cfg, applied, kept, warnings}.
+     The experience keeps its own concept: light-toned experiences take the kit's light colours, dark ones
+     its dark colours, and a pairing that fails WCAG contrast keeps the blueprint's text and background. */
+  var PROFILE_INTENSITY = { minimal: 25, professional: 40, editorial: 50, futuristic: 70, energetic: 75, cinematic: 85, experimental: 90 };
+  function rgbOf(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  function lum(h) { return rgbOf(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce(function (a, v, i) { return a + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return Math.round((Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) * 100) / 100; }
+  function mixHex(a, b, k) { var x = rgbOf(a), y = rgbOf(b); return '#' + x.map(function (v, i) { var c = Math.round(v + (y[i] - v) * k).toString(16); return c.length < 2 ? '0' + c : c; }).join('').toUpperCase(); }
+  function applyIdentity(e, cfg, kit, opts) {
+    opts = opts || {};
+    var c = sanitize(e, cfg), applied = [], kept = [], warnings = [];
+    if (!kit || typeof kit !== 'object') return { cfg: c, applied: applied, kept: kept, warnings: ['No Brand Kit selected.'] };
+    var k = kit.colors || {}, light = e.tone === 'light' || (e.tone === 'mixed' && kit.mode === 'light');
+    function hx(v) { return hex(v) ? v.toUpperCase() : null; }
+    if (opts.colors !== false) {
+      var bg = light ? hx(k.lightBackground) : hx(k.background), ink = light ? hx(k.lightText) : hx(k.text);
+      if (bg && ink && ratio(bg, ink) >= 4.5) {
+        c.c_bg = bg; c.c_ink = ink;
+        c.c_surface = !light && hx(k.surface) ? hx(k.surface) : mixHex(bg, ink, 0.06);
+        c.c_muted = !light && hx(k.muted) && ratio(bg, k.muted) >= 3 ? hx(k.muted) : mixHex(bg, ink, 0.45);
+        applied.push('Background, surface, text and secondary text from the ' + (light ? 'light' : 'dark') + ' colours');
+      } else {
+        kept.push('Background and text: ' + (bg && ink ? 'the kit pairing measures ' + ratio(bg, ink) + ':1 (needs 4.5:1)' : 'the kit has no ' + (light ? 'light' : 'dark') + ' background and text') + ', so the blueprint colours stay');
+      }
+      var acc = hx(k.primary) || hx(k.accent), acc2 = hx(k.secondary) || hx(k.accent);
+      if (acc) { c.c_accent = acc; applied.push('Accent from ' + (hx(k.primary) ? 'primary' : 'accent')); if (ratio(acc, c.c_bg || color(e, 'bg') || '#000000') < 3) warnings.push('Accent measures ' + ratio(acc, c.c_bg || color(e, 'bg')) + ':1 on the background; WCAG asks 3:1 for large text and controls.'); }
+      if (acc2) { c.c_accent2 = acc2; applied.push('Second accent from ' + (hx(k.secondary) ? 'secondary' : 'accent')); }
+    }
+    if (opts.motion !== false && kit.motion && typeof kit.motion === 'object') {
+      var m = kit.motion;
+      if (PROFILE_INTENSITY[m.profile]) { c.intensity = PROFILE_INTENSITY[m.profile]; applied.push('Motion intensity ' + c.intensity + ' from the ' + m.profile + ' profile'); }
+      if (typeof m.duration === 'number' && m.duration > 0) { c.speed = Math.max(0.5, Math.min(1.5, Math.round(240 / m.duration * 10) / 10)); applied.push('Motion speed ' + c.speed + ' from a ' + m.duration + ' ms base duration'); }
+    } else if (opts.motion !== false) kept.push('Motion: the kit has no motion layer, so the blueprint motion stays');
+    if (opts.fonts !== false && kit.fonts) {
+      if (kit.fonts.heading) { c.fontDisplay = clean(kit.fonts.heading, 60); applied.push('Display font ' + c.fontDisplay + ' (prompt and blueprint; live demos keep their own type)'); }
+      if (kit.fonts.body) { c.fontBody = clean(kit.fonts.body, 60); applied.push('Body font ' + c.fontBody + ' (prompt and blueprint)'); }
+    }
+    c.brand = clean(kit.name, 60);
+    return { cfg: sanitize(e, c), applied: applied, kept: kept, warnings: warnings };
+  }
+
   /* ---------------- prompt compiler ---------------- */
   function intensityText(n) {
     if (n <= 25) return 'Calm (' + n + '/100): halve every travel distance and parallax depth, keep camera rotation under 2 degrees and make durations 30% longer.';
@@ -621,7 +664,7 @@
   return {
     ROLES: ROLES, ROLE_LABEL: ROLE_LABEL, STATUS: STATUS, COMPLEXITY: COMPLEXITY, RENDER: RENDER, RENDER_LABEL: RENDER_LABEL, TONES: TONES, PERF: PERF, INTERACT: INTERACT,
     FRAMEWORKS: FRAMEWORKS, STYLING: STYLING, OPTIONS: OPTIONS, A11Y: A11Y, PERFORMANCE: PERFORMANCE, OUTPUT: OUTPUT, HONESTY: HONESTY,
-    validate: validate, summary: summary, search: search, facets: facets, defaults: defaults, sanitize: sanitize, changes: changes, liveConfig: liveConfig,
+    validate: validate, summary: summary, applyIdentity: applyIdentity, search: search, facets: facets, defaults: defaults, sanitize: sanitize, changes: changes, liveConfig: liveConfig,
     compile: compile, blueprintJSON: blueprintJSON, prepareDemo: prepareDemo, splitDemo: splitDemo, conceptSVG: conceptSVG, recommend: recommend,
     titleCase: titleCase, hashStr: hashStr
   };

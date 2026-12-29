@@ -565,6 +565,7 @@
     var handler = views[r.path] ? r.path : views[r.view] ? r.view : null;
     if (!handler) {
       var legacyView = r.view.split('-')[0];
+      if (r.view === 'remix' && r.sub) return false;
       if (LEGACY.indexOf(r.view) !== -1 || LEGACY.indexOf(legacyView) !== -1) return false;
       handler = '404';
     }
@@ -573,8 +574,11 @@
     if (LAB && LAB.beforeRoute) try { LAB.beforeRoute(r.path); } catch (e) {}
     app.innerHTML = '';
     app.classList.remove('lab-view');
-    var exact = $$('.sb a.nl').some(function (a) { return a.getAttribute('data-v') === r.path; });
-    $$('.sb a.nl').forEach(function (a) { var v = a.getAttribute('data-v'), on = exact ? v === r.path : v === r.view; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var links = $$('.sb a.nl');
+    var activePath = r.path;
+    if (/^create\/(studio|gradient|background|motion|director|2050|atlas|reference|unified|packs|saved)$/.test(r.path)) activePath = 'create/studio';
+    var exact = links.some(function (a) { return a.getAttribute('data-v') === activePath; });
+    links.forEach(function (a) { var v = a.getAttribute('data-v'), on = exact ? v === activePath : v === r.view; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $$('.cx-topnav a').forEach(function (a) { if (a.getAttribute('data-nav') === r.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     var sb = $('#sb'); if (sb) sb.classList.remove('on');
     var root = el('div', { class: 'cxp' });

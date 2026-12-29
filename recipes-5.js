@@ -217,7 +217,7 @@ css:`.cl-glc-bg{padding:50px;border-radius:20px;background:radial-gradient(circl
 .cl-glc{width:280px;padding:28px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 32px rgba(0,0,0,.3);color:#F5F5F0}
 .cl-glc h3{margin:0 0 8px;font-size:22px}.cl-glc p{margin:0 0 18px;opacity:.8}
 .cl-glc a{display:inline-block;padding:10px 18px;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.25)}
-@media(max-width:480px){.cl-glc{max-width:100%}.cl-glc,.cl-glc *{box-sizing:border-box}}`});
+@media(max-width:480px){.cl-glc-bg{padding:28px 20px}.cl-glc{width:auto;max-width:100%}.cl-glc,.cl-glc *{box-sizing:border-box}}`});
 
 R({c:'glass',n:'Glass Navbar',d:'Sticky translucent navbar that blurs the content scrolling underneath.',l:'Easy',s:'.cl-gnav',p:'full',
 h:`<div class="cl-gnav-wrap"><nav class="cl-gnav"><b>codely<span>_</span></b><div><a href="#">Features</a><a href="#">Pricing</a><a href="#">Docs</a></div><a href="#" class="cl-gnav-cta">Sign up</a></nav>

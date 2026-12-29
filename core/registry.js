@@ -215,7 +215,7 @@
       var ranked = Search.rank(reg.list, q.q, {
         group: q.group, category: q.category, tag: q.tag, framework: q.framework,
         difficulty: q.difficulty, section: q.section, animation: q.animation,
-        limit: reg.list.length
+        fullCatalog: true
       });
       var records = ranked.map(function (item) { return item.record; });
       if (q.tier) records = records.filter(function (record) { return record.tier === q.tier; });

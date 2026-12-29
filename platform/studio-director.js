@@ -8,13 +8,13 @@
 
   V['create/director'] = function (root) {
     CX.setMeta('Motion Director', 'Choose a motion profile and export a complete motion system: CSS tokens, runtime, page transitions and a Markdown guide.');
-    var cfg = (ST.handoff && ST.handoff.kind === 'director') ? ST.handoff.cfg : (ST.draft('director') || M.normalizeDirector({}));
-    ST.handoff = null;
+    var handoff = ST.takeHandoff('director');
+    var cfg = handoff ? handoff.cfg : (ST.draft('director') || M.normalizeDirector({}));
 
     root.innerHTML = '<div class="cx-st-app cx-st-director">' +
       '<div class="cx-st-bar"><a href="#create/studio" class="cx-iconbtn" aria-label="Back to Studio">' + icon('arrow-left') + '</a>' +
       '<span class="cx-st-tgl"><button type="button" class="cx-iconbtn" data-left aria-label="Show profiles panel" aria-expanded="false">' + icon('grid') + '</button></span>' +
-      '<span class="cx-st-name" data-name></span><div class="cx-row">' +
+      '<h1 class="cx-sr">Motion Director</h1><span class="cx-st-name" data-name></span><div class="cx-row">' +
       '<button type="button" class="btn sm" data-save>' + icon('check') + 'Save</button>' +
       '<button type="button" class="btn sm ghost" data-export>' + icon('download') + 'Export</button>' +
       '<span class="cx-st-tgl"><button type="button" class="cx-iconbtn" data-right aria-label="Show inspector panel" aria-expanded="false">' + icon('gear') + '</button></span>' +
@@ -189,7 +189,6 @@
     setupBar();
     rebuild();
 
-    ST.takeHandoff = function (kind, c) { if (kind === 'director') { cfg = M.normalizeDirector(c); ST.saveDraft('director', cfg); rebuild(); } };
-    ST.own(root, function () { if (sysCtrl) sysCtrl.destroy(); ST.takeHandoff = null; });
+    ST.own(root, function () { if (sysCtrl) sysCtrl.destroy(); });
   };
 })();

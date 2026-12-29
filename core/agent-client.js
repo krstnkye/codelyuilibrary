@@ -22,8 +22,9 @@
     if (statusP && !fresh) return statusP;
     if (typeof fetch === 'undefined') return Promise.resolve({ connected: false });
     statusP = fetch('api/ai/status', { headers: { accept: 'application/json' } })
-      .then(function (r) { return r.ok ? r.json() : { configured: false }; })
+      .then(function (r) { return r.ok ? r.json() : { configured: false, status: r.status }; })
       .then(function (s) {
+        if (s && s.status >= 400) return { connected: false, server: false, status: s.status };
         var server = !!(s && s.usage);
         return s && s.configured && (!s.features || s.features.chat) ? { connected: true, server: true, provider: s.provider, model: s.model, modes: s.modes || [] } : { connected: false, server: server, instant: !!(s && s.features && s.features.instant), reason: s && s.reason };
       })
@@ -61,6 +62,7 @@
           var data = ev.split(/\r?\n/).filter(function (l) { return l.indexOf('data:') === 0; }).map(function (l) { return l.slice(5).trim(); }).join('');
           if (!data) return;
           var j; try { j = JSON.parse(data); } catch (e) { return; }
+          if (done || err) return;
           if (j.t === 'delta' && typeof j.text === 'string') { full += j.text; if (opts.onDelta) opts.onDelta(j.text, full); }
           else if (j.t === 'progress') { if (opts.onProgress) opts.onProgress(j); }
           else if (j.t === 'tool') { if (opts.onTool) opts.onTool(j); }
@@ -72,10 +74,17 @@
         function pump() {
           return reader.read().then(function (x) {
             if (x.value) buf += dec.decode(x.value, { stream: true });
-            var i;
-            while ((i = buf.indexOf('\n\n')) !== -1) { handle(buf.slice(0, i)); buf = buf.slice(i + 2); }
+            var boundary;
+            while ((boundary = /\r?\n\r?\n/.exec(buf))) {
+              handle(buf.slice(0, boundary.index));
+              buf = buf.slice(boundary.index + boundary[0].length);
+            }
             if (!x.done) return pump();
             if (buf.trim()) handle(buf);
+            if (!done && !err) {
+              err = new Error('The connection ended before the answer was complete. Try again.');
+              err.code = 'interrupted';
+            }
             if (err) { err.partial = full; throw err; }
             return { text: stripInvalid(full, sources.invalid), sources: sources.components, refused: !!(done && done.refused), truncated: !!(done && done.truncated), instant: !!(done && done.instant), usage: done && done.usage, provider: done && done.provider, mode: done && done.mode, contract: done && done.contract };
           });

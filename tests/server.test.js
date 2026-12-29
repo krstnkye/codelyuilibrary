@@ -28,6 +28,28 @@ test.before(async function () {
 });
 test.after(function () { server.close(); global.fetch = rawFetch; fs.rmSync(tmp, { recursive: true, force: true }); });
 
+test('Creator Agent Pack requires a session and CSRF and returns a real inspected ZIP without saving', async function () {
+  const Creator = require('../core/creator');
+  const url = base + '/api/projects/agent-pack';
+  const project = Creator.createFromKit('atelier-architecture', { businessName: 'Studio Sample' });
+  const options = { method: 'POST', headers: { 'content-type': 'application/json', origin: base }, body: JSON.stringify({ project }) };
+  assert.equal((await anon(url, options)).status, 401);
+  assert.equal((await fetch(url, options)).status, 403);
+  options.headers['x-csrf-token'] = csrf;
+  const count = (await (await fetch(base + '/api/projects')).json()).projects.length;
+  const response = await fetch(url, options);
+  assert.equal(response.status, 200, response.status === 200 ? undefined : await response.text());
+  const pack = await response.json();
+  const files = require('../tools/quality/lib/zip-read').readZip(Buffer.from(pack.zip, 'base64'));
+  assert.ok(files.every(file => file.crcOk));
+  assert.deepEqual(pack.files, files.map(file => file.path));
+  assert.ok(pack.files.includes('PROJECT_SETUP.md') && pack.files.includes('index.html'));
+  assert.match(files.find(file => file.path === 'index.html').content.toString(), /Studio Sample/);
+  assert.equal((await (await fetch(base + '/api/projects')).json()).projects.length, count);
+  options.body = JSON.stringify({ project, includeProjectBrain: true });
+  assert.equal((await fetch(url, options)).status, 400);
+});
+
 test('without a session only the sign-in page is served', async function () {
   let r = await anon(base + '/');
   assert.equal(r.status, 200);
@@ -119,6 +141,18 @@ test('AI chat endpoint validates requests and reports no provider', async functi
   assert.equal(r.status, 404, 'project context is tenant-scoped');
   r = await fetch(base + '/api/ai/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ projectId: savedProjectId, messages: [{ role: 'user', content: 'hi' }] }) });
   assert.equal(r.status, 503, 'owned project context reaches the normal provider boundary');
+});
+
+test('authenticated chat rejects malformed histories before provider dispatch', async function () {
+  const user = { role: 'user', content: 'Original prompt' };
+  const assistant = { role: 'assistant', content: 'Later answer' };
+  const post = messages => fetch(base + '/api/ai/chat', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages })
+  });
+  for (const messages of [[user, assistant], [], [{ ...user, content: ' ' }], [{ ...user, role: 'system' }], [{ ...user, content: 42 }]]) {
+    assert.equal((await post(messages)).status, 400);
+  }
+  assert.equal((await post([user, assistant, user])).status, 503, 'valid retry reaches the unavailable provider boundary');
 });
 
 test('two account sessions preserve conflicting drafts and reject cross-account project access', async function () {

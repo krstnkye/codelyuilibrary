@@ -313,16 +313,7 @@ function buildSidebar(){
   h+='<a href="#templates" class="nl" data-v="templates">'+navIcon('col','v')+'Templates</a>';
   h+='<a href="#animations" class="nl" data-v="animations">'+navIcon('studio')+'Animations</a>';
   h+='<h6>CREATE</h6>';
-  h+='<a href="#create/studio" class="nl" data-v="create/studio">'+navIcon('create')+'Codely Studio</a>';
-  h+='<a href="#create/gradient" class="nl" data-v="create/gradient">'+navIcon('grad','v')+'Gradient Maker</a>';
-  h+='<a href="#create/background" class="nl" data-v="create/background">'+navIcon('bgl')+'Background Maker</a>';
-  h+='<a href="#create/motion" class="nl" data-v="create/motion">'+navIcon('mot')+'Motion Studio</a>';
-  h+='<a href="#create/director" class="nl" data-v="create/director">'+navIcon('dir')+'Motion Director</a>';
-h+='<a href="#create/2050" class="nl" data-v="create/2050">'+navIcon('c2050')+'Codely 2050</a>';
-  h+='<a href="#create/atlas" class="nl" data-v="create/atlas">'+navIcon('atlas')+'Design Atlas</a>';
-  h+='<a href="#create/reference" class="nl" data-v="create/reference">'+navIcon('lib')+'Reference Studio</a>';
-  h+='<a href="#create/unified" class="nl" data-v="create/unified">'+navIcon('create')+'Unified Studio</a>';
-  h+='<a href="#create/packs" class="nl" data-v="create/packs">'+navIcon('col','v')+'Workflow Packs</a>';
+  h+='<a href="#create/studio" class="nl" data-v="create/studio">'+navIcon('create')+'Studio</a>';
   h+='<h6>BUILD</h6>';
   h+='<a href="#playground" class="nl" data-v="playground">'+navIcon('play','v')+'Playground</a>';
   h+='<a href="#ai" class="nl" data-v="ai">'+navIcon('finder')+'AI Studio</a>';
@@ -383,7 +374,7 @@ function route(){
   var app=$('#app');
   app.innerHTML='';
   /* highlight sidebar */
-  $$('.sb a.nl').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-v')===h||a.getAttribute('data-v')===view)});
+  $$('.sb a.nl').forEach(function(a){var dv=a.getAttribute('data-v');var on=dv===h||dv===view;if(dv==='create/studio'&&!on&&h.indexOf('create/')===0&&h!=='create'&&h!=='create/saved')on=true;a.classList.toggle('on',on)});
   /* close mobile sidebar */
   $('#sb').classList.remove('on');
 
@@ -570,7 +561,7 @@ function renderCategory(catKey,app){
 function renderSearch(app){
   var q=($('#q').value||'').toLowerCase().trim();
   var sec=el('div','page');
-  if(!q){sec.innerHTML='<div class="empty">Type something to search...</div>';app.appendChild(sec);return}
+  if(!q){sec.innerHTML='<h1 class="cx-sr">Search</h1><div class="empty">Type something to search...</div>';app.appendChild(sec);return}
   var results;
   if(window.CodelyRegistry&&window.CX&&CX.reg)results=CodelyRegistry.query(CX.reg,{q:q}).map(function(rec){return rec.raw});
   else results=R.filter(function(r){return r.n.toLowerCase().indexOf(q)!==-1||r.d.toLowerCase().indexOf(q)!==-1||r.c.indexOf(q)!==-1});
@@ -958,7 +949,7 @@ function updateDrawerFav(){
 }
 
 /* ===== CHAT ===== */
-function openChat(){var chat=$('#chat');chatReturnFocus=document.activeElement;clearTimeout(chatCloseTimer);showLegacyPanel(chat,chatCloseTimer);chat.classList.add('on');$('#fab').style.display='none';chatStatusLabel();if(!chatHistory.length)chatWelcome();setTimeout(function(){var i=$('#chin');if(i)i.focus()},60)}
+function openChat(){syncChatOwner(CX.auth.user);var chat=$('#chat');chatReturnFocus=document.activeElement;clearTimeout(chatCloseTimer);showLegacyPanel(chat,chatCloseTimer);chat.classList.add('on');$('#fab').style.display='none';chatStatusLabel();if(!chatHistory.length)chatWelcome();setTimeout(function(){var i=$('#chin');if(i)i.focus()},60)}
 function closeChat(){var chat=$('#chat');chat.classList.remove('on');chatCloseTimer=hideLegacyPanel(chat,280);$('#fab').style.display='';if(chatReturnFocus&&chatReturnFocus.isConnected)chatReturnFocus.focus();chatReturnFocus=null}
 
 function chatWelcome(){
@@ -981,11 +972,11 @@ function chatWelcome(){
 /* Codely AI agent: when the local server has an AI provider connected, answers are streamed
    from the model (grounded on matching library components). Otherwise the local rule-based
    helper below answers, exactly as before. */
-var agentCtrl=null;
+
 function chatStatusLabel(){
   var lv=$('#chat .live');if(!lv||!window.CodelyAgent)return;
-  CodelyAgent.status().then(function(s){
-    lv.innerHTML='<i></i>'+(s.connected?'AI agent · '+esc(s.provider||'connected'):'Local helper · no AI connected');
+  CodelyAgent.status(true).then(function(s){
+    lv.innerHTML='<i></i>'+(s.status===401||s.status===403?'Sign-in required':s.connected?'AI agent · '+esc(s.provider||'connected'):'Local helper · no AI connected');
     lv.title=s.connected?(s.model||''):(s.reason||'');
     lv.classList.toggle('ai-on',!!s.connected);
     /* modes and memory only matter when a model answers */
@@ -1015,85 +1006,186 @@ $('#chat-mem').addEventListener('click',function(e){
   else if(e.target.closest('[data-mem-del]'))memTry(function(){agentMem.remove(id)});
   else if(e.target.closest('[data-mem-clear]')&&confirm('Forget every memory note on this device?'))memTry(function(){agentMem.clear()});
 });
-function agentHistory(){
-  /* only real conversation turns; HTML from the local helper is reduced to text */
-  return chatHistory.filter(function(m){return m.t&&(m.r==='u'||m.ai)}).slice(-12).map(function(m){
-    return{role:m.r==='u'?'user':'assistant',content:m.r==='u'?m.t:(m.md||'')};
+/* The latest failure can reuse its slot. A historical retry is a new,
+   labeled turn so later exchanges remain in their original order. */
+var chatOwner=null, activeChat=null, chatSequence=0;
+var chatStorage='codely-chat-tab-v1';
+function saveChat(){
+  if(!chatOwner||CX.auth.signOutPending)return;
+  try{
+    sessionStorage.setItem(chatStorage,JSON.stringify({owner:chatOwner,turns:chatHistory.map(function(turn){
+      return {id:turn.id,text:turn.text,context:turn.context,mode:turn.mode,answer:turn.answer,local:turn.local,error:turn.error,retry:turn.retry,retried:turn.retried,attempt:turn.attempt};
+    })}));
+  }catch(e){toast('Chat recovery is unavailable in this tab. Keep it open to retain this conversation.')}
+}
+function resetChat(){
+  var pending=activeChat;
+  activeChat=null;
+  if(pending)pending.controller.abort();
+  $('#ch-send').disabled=false;
+  chatHistory=[];
+  lastRecipe=null;
+  chatWelcome();
+}
+function syncChatOwner(user){
+  var owner=user&&user.id;
+  if(owner===chatOwner)return;
+  resetChat();
+  chatOwner=owner;
+  if(!owner)return;
+  var saved;
+  try{saved=JSON.parse(sessionStorage.getItem(chatStorage))}catch(e){return}
+  if(!saved||saved.owner!==owner||!Array.isArray(saved.turns))return;
+  saved.turns.forEach(function(turn){
+    if(!turn||typeof turn.text!=='string'||!turn.text.trim()||!Number.isSafeInteger(turn.id)||turn.id<=chatSequence)return;
+    chatSequence=turn.id;
+    addChatTurn(turn);
+    if(turn.answer&&typeof turn.answer.text==='string')renderChatAnswer(turn);
+    else if(typeof turn.local==='string')turn.slot.textContent=turn.local;
+    else showChatError(turn,turn.error||'The answer was interrupted. Try again.',turn.retry!==false);
   });
 }
-var agentLastMsg='';
-function agentSend(msg,chb){
-  agentLastMsg=msg;
-  var bubble=document.createElement('div');bubble.className='msg b agent';
+function addChatTurn(turn){
+  var chb=$('#chb');
+  var label=turn.attempt?'<span class="mini-note">Retrying previous request</span><br>':'';
+  chb.insertAdjacentHTML('beforeend','<div class="msg u">'+label+esc(turn.text)+'</div>');
+  turn.slot=el('div','msg b');
+  chb.appendChild(turn.slot);
+  chatHistory.push(turn);
+}
+function showChatError(turn,message,retry){
+  turn.error=message;
+  turn.retry=retry;
+  turn.slot.className='msg b';
+  turn.slot.removeAttribute('role');
+  turn.slot.innerHTML='<div role="alert"><p>'+esc(message)+'</p></div>';
+  if(retry)turn.slot.insertAdjacentHTML('beforeend','<button type="button" class="btn sm ghost" data-agent-retry="'+turn.id+'">Try again</button>');
+  else if(turn.retried)turn.slot.appendChild(el('span','mini-note','Retried below'));
+}
+function renderChatAnswer(turn){
+  var out=turn.answer;
+  turn.slot.className='msg b agent';
+  turn.slot.innerHTML='<div class="agent-body">'+CodelyAgent.markdown(out.text)+(out.sources?CodelyAgent.cards(out.sources):'')+'</div>';
+  if(out.provider)turn.slot.firstChild.insertAdjacentHTML('beforeend','<p class="mini-note">Codely AI · '+esc(out.provider)+(out.mode?' · '+esc(out.mode):'')+(out.sources&&out.sources.length?' · '+out.sources.length+' verified Codely component'+(out.sources.length>1?'s':''):'')+'</p>');
+}
+function agentHistory(target){
+  var messages=[];
+  for(var i=0;i<chatHistory.length;i++){
+    var turn=chatHistory[i];
+    if(turn===target){
+      messages.push({role:'user',content:turn.text});
+      // Keep complete exchanges within the existing 12-message budget.
+      return messages.slice(-11);
+    }
+    if(turn.answer){
+      messages.push({role:'user',content:turn.text},{role:'assistant',content:turn.answer.text});
+    }
+  }
+  return null;
+}
+function setChatBusy(busy){
+  $('#ch-send').disabled=busy;
+  $$('[data-agent-retry]', $('#chb')).forEach(function(button){button.disabled=busy});
+}
+function finishChat(request){
+  if(activeChat!==request)return;
+  activeChat=null;
+  setChatBusy(false);
+  saveChat();
+}
+function agentSend(request,history){
+  var turn=request.turn,bubble=turn.slot,chb=$('#chb');
+  bubble.className='msg b agent';
+  bubble.removeAttribute('role');
   bubble.innerHTML='<div class="agent-status" aria-live="polite"><span class="typing"><span></span><span></span><span></span></span><span data-agent-st>Thinking…</span><button type="button" class="agent-stop" data-agent-stop>Stop</button></div><div class="agent-body"></div>';
-  chb.appendChild(bubble);chb.scrollTop=chb.scrollHeight;
-  var st=bubble.querySelector('[data-agent-st]'),body=bubble.querySelector('.agent-body'),statusBar=bubble.querySelector('.agent-status');
-  if(agentCtrl)agentCtrl.abort();
-  var ctrl=agentCtrl=typeof AbortController!=='undefined'?new AbortController():null;
-  var ctx={page:(location.hash||'#home').split('?')[0],platform:currentPf&&currentPf!=='generic'&&PF_MAP[currentPf]?PF_MAP[currentPf].n:''};
-  var onComp=/^#(component|playground|remix)\/([\w-]+)/.exec(location.hash||'');if(onComp)ctx.component=onComp[2];
-  var modeName='';
+  var st=bubble.querySelector('[data-agent-st]'),body=bubble.querySelector('.agent-body');
+  var modeName='',stuck=true,raf=0,latest='';
   if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-thinking',{});
-  var stuck=true,raf=0,latest='';
-  function paint(){raf=0;body.innerHTML=CodelyAgent.markdown(latest);st.textContent=/```[^`]*$/.test(latest)?'Writing code…':'Answering…';if(stuck)chb.scrollTop=chb.scrollHeight}
-  function finish(text,out){
-    if(raf)cancelAnimationFrame(raf);
-    statusBar.remove();
-    body.innerHTML=CodelyAgent.markdown(text)+(out&&out.sources?CodelyAgent.cards(out.sources):'');
-    if(out&&!out.instant&&out.provider)body.insertAdjacentHTML('beforeend','<p class="mini-note">Codely AI · '+esc(out.provider)+(modeName?' · '+esc(modeName):'')+(out.sources&&out.sources.length?' · '+out.sources.length+' verified Codely component'+(out.sources.length>1?'s':''):'')+'</p>');
-    chatHistory.push({r:'b',t:body.innerHTML,md:text,ai:true});
+  function paint(){
+    raf=0;
+    if(activeChat!==request||request.controller.signal.aborted||CX.auth.signOutPending)return;
+    body.innerHTML=CodelyAgent.markdown(latest);
+    st.textContent=/```[^`]*$/.test(latest)?'Writing code…':'Answering…';
     if(stuck)chb.scrollTop=chb.scrollHeight;
   }
-  var modeSel=$('#chat-mode');
-  return CodelyAgent.stream(agentHistory(),ctx,{signal:ctrl&&ctrl.signal,mode:modeSel?modeSel.value:'auto',memory:agentMem?agentMem.forChat():[],
+  return CodelyAgent.stream(history,turn.context,{signal:request.controller.signal,mode:turn.mode,memory:agentMem?agentMem.forChat():[],
     onMode:function(ev){modeName=ev.name||'';st.textContent=modeName+(ev.auto?' (auto)':'')+' · thinking…'},
+    onProgress:function(ev){if(ev.message)st.textContent=ev.message},
     onTool:function(ev){st.textContent=(ev.label||'Using a Codely tool')+'…';if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-thinking',{})},
     onDelta:function(d,full){latest=full;stuck=chb.scrollHeight-chb.scrollTop-chb.clientHeight<80;if(!raf)raf=requestAnimationFrame(paint)}})
     .then(function(out){
+      if(activeChat!==request||CX.auth.signOutPending)return;
+      if(request.controller.signal.aborted)return showChatError(turn,'(Stopped.)',true);
       var text=out.text;
       if(out.refused&&!text)text='I can\'t help with that one. Try asking about a component, your code or where to paste something.';
       if(out.truncated)text+='\n\n*(The answer was cut off. Ask me to continue.)*';
-      finish(text,out);
+      turn.answer={text:text,sources:out.sources,provider:out.instant?'':out.provider,mode:modeName};
+      renderChatAnswer(turn);
+      if(stuck)chb.scrollTop=chb.scrollHeight;
       if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-done',{});
-    },function(e){
-      if(e&&e.name==='AbortError'){finish((latest||'')+'\n\n*(Stopped.)*',null);if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-done',{});return}
-      bubble.remove();throw e;
-    });
+    }).finally(function(){if(raf)cancelAnimationFrame(raf)});
 }
-function chatSend(msg,isRetry){
-  if(!msg||!msg.trim())return;
-  var chb=$('#chb');
-  /* user msg */
-  if(!isRetry){
-    chb.insertAdjacentHTML('beforeend','<div class="msg u">'+esc(msg)+'</div>');
-    chatHistory.push({r:'u',t:msg});
+function chatSend(msg,mode){
+  if(activeChat||!msg||!msg.trim()||CX.auth.signOutPending)return;
+  if(!chatOwner){toast('Check your account access before sending a message.');return}
+  var ctx={page:(location.hash||'#home').split('?')[0],platform:currentPf&&currentPf!=='generic'&&PF_MAP[currentPf]?PF_MAP[currentPf].n:''};
+  var onComp=/^#(component|playground|remix)\/([\w-]+)/.exec(location.hash||'');if(onComp)ctx.component=onComp[2];
+  var turn={id:++chatSequence,text:msg,context:ctx,mode:mode||$('#chat-mode').value||'auto'};
+  addChatTurn(turn);
+  sendChatTurn(turn);
+}
+function retryChat(button){
+  if(activeChat||button.disabled||CX.auth.signOutPending)return;
+  var id=button.getAttribute('data-agent-retry');
+  var turn=chatHistory.find(function(item){return String(item.id)===id});
+  if(!turn||!turn.retry||!turn.slot.contains(button))return;
+  if(turn!==chatHistory[chatHistory.length-1]){
+    turn.retried=true;
+    turn.retry=false;
+    showChatError(turn,turn.error,false);
+    turn={id:++chatSequence,text:turn.text,context:turn.context,mode:turn.mode,attempt:true};
+    addChatTurn(turn);
   }
-  chb.scrollTop=chb.scrollHeight;
+  sendChatTurn(turn);
+}
+function sendChatTurn(turn){
+  var history=agentHistory(turn);
+  if(!history||activeChat)return;
+  var request={turn:turn,controller:new AbortController()};
+  activeChat=request;
+  var chb=$('#chb');
+  turn.error=null;
+  turn.retry=true;
+  turn.slot.textContent='Checking availability…';
+  turn.slot.setAttribute('role','status');
+  setChatBusy(true);
+  saveChat();
+  if(turn===chatHistory[chatHistory.length-1])chb.scrollTop=chb.scrollHeight;
   var agentReady=window.CodelyAgent?CodelyAgent.status():Promise.resolve({connected:false});
   agentReady.then(function(s){
-    /* the server answers registry questions (counts, categories) even without an AI provider */
-    if(!s.connected&&(!s.server||!/categor|how many|ilan|number of|total|count/i.test(msg)))return localReply(msg,chb);
-    agentSend(msg,chb).catch(function(e){
-      if(!s.connected&&e&&e.status===503)return localReply(msg,chb);
-      chb.insertAdjacentHTML('beforeend','<div class="msg b"><p>'+esc((e&&e.message)||'The AI did not answer.')+'</p><p><button type="button" class="btn sm ghost" data-agent-retry>Try again</button></p><p class="mini-note">Here is what the offline helper suggests meanwhile:</p></div>');
-      if(window.Codely&&window.Codely.emit)window.Codely.emit('error',{});
-      localReply(msg,chb);
-    });
-  });
+    if(activeChat!==request||CX.auth.signOutPending)return;
+    if(s.status===401||s.status===403)return showChatError(turn,'Check your account access and sign in again before continuing.',false);
+    request.offline=!s.connected;
+    if(!s.connected&&(!s.server||!/categor|how many|ilan|number of|total|count/i.test(turn.text)))return localReply(turn);
+    return agentSend(request,history);
+  }).catch(function(e){
+    if(activeChat!==request||CX.auth.signOutPending)return;
+    if(request.controller.signal.aborted||e.name==='AbortError'){
+      showChatError(turn,'(Stopped.)',true);
+      if(window.Codely&&window.Codely.emit)window.Codely.emit('ai-done',{});
+      return;
+    }
+    if(request.offline&&e.status===503)return localReply(turn);
+    showChatError(turn,e.message||'The AI did not answer.',![400,401,403,404,429].includes(e.status));
+    if(window.Codely&&window.Codely.emit)window.Codely.emit('error',{});
+  }).finally(function(){finishChat(request)});
 }
-function localReply(msg,chb){
-  /* typing */
-  chb.insertAdjacentHTML('beforeend','<div class="typing" id="typing"><span></span><span></span><span></span></div>');
-  chb.scrollTop=chb.scrollHeight;
-  setTimeout(function(){
-    var el2=document.getElementById('typing');if(el2)el2.remove();
-    var resp=chatRespond(msg);
-    chb.insertAdjacentHTML('beforeend','<div class="msg b">'+resp+'</div>');
-    chatHistory.push({r:'b',t:resp});
-    chb.scrollTop=chb.scrollHeight;
-  },600+Math.random()*600);
+function localReply(turn){
+  turn.slot.removeAttribute('role');
+  turn.slot.innerHTML=chatRespond(turn.text);
+  turn.local=turn.slot.textContent;
+  $('#chb').scrollTop=$('#chb').scrollHeight;
 }
-
 function chatRespond(msg){
   var m=msg.toLowerCase().trim();
   /* detect pasted code */
@@ -1328,16 +1420,17 @@ $('#d-fav').addEventListener('click',function(){
 $('#ask-btn').onclick=openChat;
 $('#fab').onclick=openChat;
 /* small public hook so other pages (Prompts) can open the chat in a mode and send a message */
-window.CodelyChat={open:openChat,ask:function(msg,mode){openChat();var sel=$('#chat-mode');if(mode&&sel)CodelyAgent.status().then(function(s){if(s.connected&&sel.querySelector('option[value="'+mode+'"]'))sel.value=mode;chatSend(msg)});else chatSend(msg)}};
+CX.auth.onChange(syncChatOwner);
+window.CodelyChat={open:openChat,ask:function(msg,mode){openChat();chatSend(msg,mode)}};
 $('#chat-close').onclick=closeChat;
-$('#chat-new').onclick=function(){if(agentCtrl)agentCtrl.abort();chatHistory=[];lastRecipe=null;chatWelcome()};
+$('#chat-new').onclick=function(){resetChat();saveChat()};
 /* links and copy buttons inside AI answers */
 $('#chb').addEventListener('click',function(e){
   var cp=e.target.closest('[data-agent-copy]');
   if(cp){var pre=cp.closest('.agent-code').querySelector('code');copyText(pre?pre.textContent:'');return}
-  if(e.target.closest('[data-agent-stop]')){if(agentCtrl)agentCtrl.abort();return}
+  if(e.target.closest('[data-agent-stop]')){if(activeChat)activeChat.controller.abort();return}
   var rt=e.target.closest('[data-agent-retry]');
-  if(rt){rt.disabled=true;chatSend(agentLastMsg,true);return}
+  if(rt){retryChat(rt);return}
   var cc=e.target.closest('[data-agent-copycomp]');
   if(cc){var rec=window.CX&&CX.reg&&CX.reg.byId[cc.getAttribute('data-agent-copycomp')];
     if(rec&&window.CodelyConvert)copyText(CodelyConvert.allInOne(rec.code),rec.id);else toast('Open the component to copy its code');return}
@@ -1346,7 +1439,7 @@ $('#chb').addEventListener('click',function(e){
   var a=e.target.closest('a[data-agent-link]');
   if(a)closeChat();
 });
-$('#ch-send').onclick=function(){var v=$('#chin').value;$('#chin').value='';chatSend(v)};
+$('#ch-send').onclick=function(){if(activeChat)return;var v=$('#chin').value;$('#chin').value='';chatSend(v)};
 $('#chin').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#ch-send').click()}});
 
 /* hero AI button */

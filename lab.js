@@ -1356,8 +1356,10 @@ function viewPlayground(app,API,recipeId,workspace){
   function updatePreview(){
     var c=current();
     var full=r.p==='full';
-    var doc='<!DOCTYPE html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0}body{background:'+state.bg+';color:'+(state.bg==='#ffffff'?'#151719':'#F5F5F0')+';font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh;'+(full?'':'display:flex;align-items:center;justify-content:center;padding:24px')+'}'+c.css+'</style></head><body>'
-      +c.h+(c.js?'<script>'+c.js+'<\/script>':'')+previewExtras()+'</body></html>';
+    var doc=CodelySandbox.buildDoc({
+      html:c.h+previewExtras(),css:c.css,js:c.js,layout:full?'full':'center',
+      bg:state.bg,theme:state.bg==='#ffffff'?'light':'dark'
+    }).doc;
     var iframe=document.getElementById('pg-iframe');
     if(iframe){iframe.style.width=state.w;iframe.style.margin='0 auto';iframe.style.display='block';iframe.srcdoc=doc}
   }
@@ -1390,7 +1392,7 @@ function viewPlayground(app,API,recipeId,workspace){
     var c=current();
     var out=(c.css?'<style>\n'+c.css+'\n</style>\n':'')+c.h+(c.js?'\n<script>\n'+c.js+'\n<\/script>':'');
     var btn=this;
-    if(API.copyText)API.copyText(out,rid(labRecipe)).then(function(done){if(done)onCopy(btn)});
+    if(API.copyText)API.copyText(out,recipeId).then(function(done){if(done)onCopy(btn)});
   });
   if(isRemix){
     document.getElementById('pg-save').addEventListener('click',function(){
