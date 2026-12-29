@@ -423,8 +423,13 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.goto(base+'#components');await p.waitForTimeout(500);
   await p.keyboard.press('Tab');await p.keyboard.press('Enter');await p.waitForTimeout(400);
   ok(!/#app$/.test(p.url())&&!(await p.isVisible('text=This page does not exist')),'skip link moves focus without a 404');
-  await p.goto(base+'#cat/buttons');await p.waitForTimeout(900);
+  await p.goto(base+'#cat/buttons');
+  const legacyPreview=p.locator('.rprev iframe').first();
+  await legacyPreview.scrollIntoViewIfNeeded();
+  await p.waitForFunction(()=>Boolean(document.querySelector('.rprev iframe')?.srcdoc),null,{timeout:10000});
   ok(/Content-Security-Policy/.test(await p.evaluate(()=>{var f=document.querySelector('.rprev iframe');return f?f.srcdoc:''})),'legacy previews use the sandbox document (CSP)');
+  const legacyCsp=await legacyPreview.contentFrame().locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content',{timeout:10000});
+  ok(await legacyPreview.getAttribute('sandbox')==='allow-scripts'&&["default-src 'none'","connect-src 'none'","form-action 'none'","base-uri 'none'"].every(rule=>legacyCsp.split(';').map(s=>s.trim()).includes(rule)),'loaded legacy preview retains an opaque sandbox and restrictive CSP');
   ok(/Buttons/.test(await p.title()),'legacy page title follows its heading');
   // Milestone 2: compiled website runs independently from the Codely editor/server.
   const exported=ProjectCompiler.compile(EngineExample.websiteProject(),EngineExample.registry());

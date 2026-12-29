@@ -1,5 +1,58 @@
 # Codely application health and acceptance handoff
 
+## URC-02 retry repair and independent retest
+
+The original PR #9 head `6205fcf34413ac85b8f64fb91ae3a92aeb0b4d7a` was
+rejected. The [independent report and probe](https://github.com/krstnkye/codelyuilibrary/blob/53a883c4f8b4eabdabef95faf745a5b0e33ed6a3/docs/quality/urc02/APPLICATION_HEALTH_ACCEPTANCE.md)
+remain the source of that decision. The repair branch is
+`codex/urc02-chat-retry`. The baseline evidence below is historical.
+
+The retry button previously carried only a string. The retry skipped adding
+a user turn and sent the live conversation through `agentHistory()`. After a
+newer answer, the server received that assistant turn last. The independent
+probe reproduced HTTP 400 on Windows with the original validator and a
+synthetic SSE transport. The server requires a final user turn.
+
+Regenerate the interrupted answer in its original slot. Use the target ID
+and slot membership to reject stale or invalid actions. Send up to five
+preceding completed AI exchanges and the original user question. The
+original page, component, platform and mode travel with the question.
+Memory follows the current opt-in setting. Later questions and answers
+stay visible and remain available for subsequent conversation. This is
+one transcript and the repair leaves the API, project storage and server
+validation intact. Codex 01 has the [policy for review](https://github.com/krstnkye/codelyuilibrary/pull/9#issuecomment-8186873384).
+
+One active request owns the status lookup and stream. Stop makes the
+interrupted turn retryable. New Chat invalidates the request before
+aborting. Only completed responses enter model context. HTTP 400 remains
+visible. Tab recovery uses sessionStorage with the authenticated owner ID.
+Explicit sign-out clears session storage. A pending turn restores as an
+interruption. The local helper restores as plain text. Storage failure
+leaves the live transcript available and shows a recovery warning. No
+cross-device or project-level chat history is implied.
+
+The legacy preview uses IntersectionObserver to assign srcdoc. Holding the
+observer callback through the old 900 ms assertion reproduced an empty
+document. Releasing it produced an opaque allow-scripts iframe with
+restrictive CSP. The browser check now scrolls the first iframe into view,
+waits for its srcdoc and checks the live policy. The security boundaries
+are unchanged.
+
+### Codex 03 retest
+
+Run `npm ci --ignore-scripts`, `npm run verify -- --browser`,
+`npm run qa:registry` and
+`node --test --test-concurrency=1 tests/beta.test.js qa/agent03/contracts.cjs qa/agent03/http.cjs`
+against the exact published head in isolated synthetic mode. The browser
+gate includes `npm run e2e:chat-retry`. Run the original QA probes from
+`53a883c` using a writable temporary directory. Confirm the request sequence
+Retry this request, Different request, Retry this request. Check the
+original page and mode, later answer preservation, duplicate prevention,
+refresh, project reopening, sign-out, cancellation and late response
+isolation. Check the actual iframe CSP with the original browser gates.
+No hosted provider was contacted. Review tab retention and any project
+scoping requirements with Codex 01 before promotion.
+
 ## Revision and scope
 
 GitHub main and the clean OneDrive checkout resolve to

@@ -1,5 +1,14 @@
 # Codely shared progress
 
+## URC-02 historical retry
+
+Codex 02 repaired the [rejected PR #9 retry contract](docs/quality/APPLICATION_HEALTH.md)
+on `codex/urc02-chat-retry` from `6205fcf34413ac85b8f64fb91ae3a92aeb0b4d7a`.
+The browser gate now exercises the original user turn, account-scoped
+tab recovery, request exclusion, cancellation and stale-result protection.
+The legacy preview check waits for the actual sandbox document. Codex 01
+reviews the regeneration policy and Codex 03 owns independent acceptance.
+Beta remains inactive and production stays on hold.
 ## Application health
 
 See the [application health report](docs/quality/APPLICATION_HEALTH.md)
