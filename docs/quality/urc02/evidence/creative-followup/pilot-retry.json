@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "revision": "a656a11fac30a2918c6aa59947ee8c3cc9aae4ed",
+  "browser": "156.0.8078.79",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logicalCpus": 3,
+  "systemMemoryBytes": 10452434944,
+  "scope": {
+    "widths": [
+      320,
+      390,
+      1440
+    ],
+    "repetitions": 3,
+    "themes": [
+      "light",
+      "dark",
+      "midnight"
+    ],
+    "network": "loopback only; remote requests recorded and blocked",
+    "directFile": "untested by this HTTP probe"
+  },
+  "rows": [
+    {
+      "id": "user-menu-dropdown",
+      "category": "avatars",
+      "fingerprint": "2ba4e2c31c45e2275d75b9dc20390d5efe3c4c0220107d0f7ee1e4b8368f0f9f",
+      "status": "measured",
+      "startup": [
+        1847,
+        1023,
+        970
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 270,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-umenu",
+              "w": 106,
+              "h": 46
+            },
+            "maxVisibleArea": 4893,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "user-menu-dropdown-320-light.png"
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-umenu",
+              "w": 106,
+              "h": 46
+            },
+            "maxVisibleArea": 4893,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "user-menu-dropdown-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-umenu",
+              "w": 106,
+              "h": 46
+            },
+            "maxVisibleArea": 4893,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "user-menu-dropdown-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-umenu",
+              "w": 106,
+              "h": 46
+            },
+            "maxVisibleArea": 4893,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "user-menu-dropdown-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "a7d3be7d9f3b74cdc9e9fc90c67420d9d8cb963bd388f9da707d94ff2a124de1",
+        "entries": [
+          {
+            "path": "user-menu-dropdown/README.md",
+            "sha256": "a5f35b9e4905f9a9f80d08822acf065176a36dae6e23f055e64f5ce9440c5173",
+            "bytes": 3784
+          },
+          {
+            "path": "user-menu-dropdown/html/index.html",
+            "sha256": "e39a5bc669703c8b15dfc98396ba9b72628637202905f5df43083d7d9ff8d3c6",
+            "bytes": 745
+          },
+          {
+            "path": "user-menu-dropdown/html/style.css",
+            "sha256": "e16985889b8132c753afb3f8d3569e2b87188cbfd618d86a46cd5c05a3c41a5f",
+            "bytes": 1215
+          },
+          {
+            "path": "user-menu-dropdown/html/script.js",
+            "sha256": "7f2728d825900f0fe89594797df36a72fa0d0acaad9fdbf81cd8263ae264f0ed",
+            "bytes": 488
+          },
+          {
+            "path": "user-menu-dropdown/react/UserMenuDropdown.jsx",
+            "sha256": "a8f318cb740416eba95fdbff4150f6b0be9ad37e7884961fcb05675ecebf0832",
+            "bytes": 1417
+          },
+          {
+            "path": "user-menu-dropdown/react/UserMenuDropdown.css",
+            "sha256": "e16985889b8132c753afb3f8d3569e2b87188cbfd618d86a46cd5c05a3c41a5f",
+            "bytes": 1215
+          },
+          {
+            "path": "user-menu-dropdown/tsx/UserMenuDropdown.tsx",
+            "sha256": "1e809b2b75f0d6b3838b815fcfe98708d13c1756942f5fabc9dc928dee39a6ab",
+            "bytes": 970
+          },
+          {
+            "path": "user-menu-dropdown/tsx/UserMenuDropdown.behavior.ts",
+            "sha256": "718b94f80770850929d7991b61012ebf62042cad2aead652e4c3eee48e2af5fe",
+            "bytes": 728
+          },
+          {
+            "path": "user-menu-dropdown/tsx/UserMenuDropdown.css",
+            "sha256": "e16985889b8132c753afb3f8d3569e2b87188cbfd618d86a46cd5c05a3c41a5f",
+            "bytes": 1215
+          },
+          {
+            "path": "user-menu-dropdown/next/components/UserMenuDropdown.tsx",
+            "sha256": "cc98afcb1776995df89294470ac69ae680db074ae9e2066ba2a5abfa8a7b9c5f",
+            "bytes": 985
+          },
+          {
+            "path": "user-menu-dropdown/next/components/UserMenuDropdown.behavior.ts",
+            "sha256": "718b94f80770850929d7991b61012ebf62042cad2aead652e4c3eee48e2af5fe",
+            "bytes": 728
+          },
+          {
+            "path": "user-menu-dropdown/next/components/UserMenuDropdown.css",
+            "sha256": "e16985889b8132c753afb3f8d3569e2b87188cbfd618d86a46cd5c05a3c41a5f",
+            "bytes": 1215
+          },
+          {
+            "path": "user-menu-dropdown/next/app/user-menu-dropdown/page.tsx",
+            "sha256": "7d6adbd861c307ad98f1dda152f636b067363f3a04b941b89bf9c06035d6a2f1",
+            "bytes": 222
+          },
+          {
+            "path": "user-menu-dropdown/systeme/user-menu-dropdown.systeme.html",
+            "sha256": "96f4123b8da058296a2fee1d2c30d1f2aa0c7f6b4d69d211eb1d7962b248e7c7",
+            "bytes": 2542
+          }
+        ],
+        "customized": false,
+        "htmlCustomization": null,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 17204,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 65504,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 23,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2352632,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          2.5,
+          43.2,
+          8,
+          17.8,
+          15.4,
+          14.5,
+          54.2,
+          14.3,
+          16.9,
+          13.2,
+          60.6,
+          9.2
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://example.com",
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "metric-dashboard-row",
+      "category": "tables",
+      "fingerprint": "3918c83b3c22d8212b6ccaedc78ef0f6b4743ccd6256d5d156aeb8b6fc09286f",
+      "status": "measured",
+      "startup": [
+        1656,
+        1222,
+        1051
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 270,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-metrics-row",
+              "w": 222,
+              "h": 222
+            },
+            "maxVisibleArea": 49284,
+            "contrast": {
+              "sampled": 12,
+              "low": [
+                {
+                  "el": "span.ch.down",
+                  "text": "-3%",
+                  "ratio": 4.34
+                }
+              ],
+              "lowCount": 1
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "metric-dashboard-row-320-light.png"
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-metrics-row",
+              "w": 292,
+              "h": 144
+            },
+            "maxVisibleArea": 42048,
+            "contrast": {
+              "sampled": 12,
+              "low": [
+                {
+                  "el": "span.ch.down",
+                  "text": "-3%",
+                  "ratio": 4.34
+                }
+              ],
+              "lowCount": 1
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "metric-dashboard-row-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-metrics-row",
+              "w": 463,
+              "h": 66
+            },
+            "maxVisibleArea": 30562,
+            "contrast": {
+              "sampled": 12,
+              "low": [
+                {
+                  "el": "span.ch.down",
+                  "text": "-3%",
+                  "ratio": 4.34
+                }
+              ],
+              "lowCount": 1
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "metric-dashboard-row-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-metrics-row",
+              "w": 292,
+              "h": 144
+            },
+            "maxVisibleArea": 42048,
+            "contrast": {
+              "sampled": 12,
+              "low": [
+                {
+                  "el": "span.ch.down",
+                  "text": "-3%",
+                  "ratio": 4.34
+                }
+              ],
+              "lowCount": 1
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "metric-dashboard-row-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "b0d4ed57d674a4e26dbbc457590f576ac8fef8cc1ac15f6f32012a744678ee11",
+        "entries": [
+          {
+            "path": "metric-dashboard-row/README.md",
+            "sha256": "81c6c920423c592e9687acbad3f42b4ab008dec1d19c352469d57dbac237776e",
+            "bytes": 3170
+          },
+          {
+            "path": "metric-dashboard-row/html/index.html",
+            "sha256": "96017bd0e37277dc0ca3e4f66eee4f1db325be3c3daf9ebce6389b96a214efc5",
+            "bytes": 728
+          },
+          {
+            "path": "metric-dashboard-row/html/style.css",
+            "sha256": "636b9608c5799ae9f81e3015d5a415bab6fe1fa2531e38d992276d38210b7caf",
+            "bytes": 890
+          },
+          {
+            "path": "metric-dashboard-row/react/MetricDashboardRow.jsx",
+            "sha256": "ab8064d04be2406b60a362956d936c4272b305d14948afd44b02440e206430af",
+            "bytes": 652
+          },
+          {
+            "path": "metric-dashboard-row/react/MetricDashboardRow.css",
+            "sha256": "636b9608c5799ae9f81e3015d5a415bab6fe1fa2531e38d992276d38210b7caf",
+            "bytes": 890
+          },
+          {
+            "path": "metric-dashboard-row/tsx/MetricDashboardRow.tsx",
+            "sha256": "374f83793617ea4be541d4d0e0769cc76e3c76bf17fd3532f9734a434b1f7f2a",
+            "bytes": 665
+          },
+          {
+            "path": "metric-dashboard-row/tsx/MetricDashboardRow.css",
+            "sha256": "636b9608c5799ae9f81e3015d5a415bab6fe1fa2531e38d992276d38210b7caf",
+            "bytes": 890
+          },
+          {
+            "path": "metric-dashboard-row/next/components/MetricDashboardRow.tsx",
+            "sha256": "374f83793617ea4be541d4d0e0769cc76e3c76bf17fd3532f9734a434b1f7f2a",
+            "bytes": 665
+          },
+          {
+            "path": "metric-dashboard-row/next/components/MetricDashboardRow.css",
+            "sha256": "636b9608c5799ae9f81e3015d5a415bab6fe1fa2531e38d992276d38210b7caf",
+            "bytes": 890
+          },
+          {
+            "path": "metric-dashboard-row/next/app/metric-dashboard-row/page.tsx",
+            "sha256": "d3aa15826e8a8fe2649936a69d8ea613912b56b086e892ac7139516fc39a9f39",
+            "bytes": 230
+          },
+          {
+            "path": "metric-dashboard-row/systeme/metric-dashboard-row.systeme.html",
+            "sha256": "fc96338ada482213c9dc2cc6cb5e353ecc3c67b0a9f6b03b8c662a26618128fd",
+            "bytes": 1593
+          }
+        ],
+        "customized": false,
+        "htmlCustomization": null,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 53856,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 93984,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 29,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2316208,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          3.3,
+          12.9,
+          16.8,
+          16.7,
+          32.7,
+          0.5,
+          24.6,
+          8,
+          16.4,
+          16.7,
+          30.7,
+          2.6
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    }
+  ],
+  "creative": [],
+  "investigationThresholds": {
+    "previewStartupMs": 1500,
+    "iframeDecodedResourceBytes": 1000000,
+    "medianAnimationFrameMs": 34
+  },
+  "medianStartupById": {
+    "user-menu-dropdown": 1023,
+    "metric-dashboard-row": 1222
+  }
+}

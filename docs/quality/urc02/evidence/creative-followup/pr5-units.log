@@ -1,0 +1,57 @@
+✔ JSX numeric attributes use numbers without changing string identifiers or values (7.033368ms)
+✔ registry: punctuation-wrapped names keep their established component IDs (0.590394ms)
+✔ registry: every recipe normalizes with a unique id (4.939559ms)
+✔ registry: query filters and sorts (722.652168ms)
+✖ registry: 2,000-record build and search stay within the performance budget (3604.798999ms)
+✔ convert: every component exports to React without class= or inline handlers (569.229121ms)
+✔ convert: Next.js adds "use client" only when there is JavaScript (3.163776ms)
+✔ convert: exports avoid unverified licence claims and disclose Tailwind customization limits (0.715064ms)
+✔ customize: colour substitutions remain consistent in Tailwind source (13.354479ms)
+✔ zip: produces a valid archive header and central directory (4.752421ms)
+✔ store: projects, versions, collections and kits (73.760006ms)
+✔ store: import adds without overwriting (128.492454ms)
+✔ brand: contrast maths and token export (13.590384ms)
+✔ customize: only relevant controls, applied as a scoped block (8.610387ms)
+✔ ai engine: all seven modes return schema-valid results (342.885346ms)
+✔ AI structured results reject unsafe paths and invalid customization types and values (12.407713ms)
+✔ AI registry provenance must identify approved matching resources (2.473561ms)
+✔ sandbox: preview documents are isolated (6.955156ms)
+✔ a11y: injection script is self-contained (0.687707ms)
+✔ tailwind: every hand-written Tailwind version maps to a real component and is safe markup (313.823176ms)
+✔ every published chunk hydrates the real index with the same source as eager recipes (1639.838537ms)
+✔ a malformed source cannot mark an incomplete category ready (41.728267ms)
+✔ unknown component rejects before the loader requests a chunk (0.362653ms)
+✔ concurrent recipe loads in one category share one request and hydrate real source (27.787481ms)
+✔ category loading hydrates every valid source in the requested category (1.199492ms)
+✔ HTTP and malformed chunk failures do not mark a category loaded and can be retried (0.5196ms)
+✔ a chunk missing the requested recipe rejects instead of returning metadata only (0.317383ms)
+✔ unknown and wrong-category source IDs reject atomically without partial mutation (0.412169ms)
+✔ browser script still installs CL_STORE with the established public API (3.60813ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 28
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10173.757302
+
+✖ failing tests:
+
+test at tests/core.test.js:44:1
+✖ registry: 2,000-record build and search stay within the performance budget (3604.798999ms)
+  AssertionError [ERR_ASSERTION]: 50 searches took 3339 ms
+      at TestContext.<anonymous> (/dev/shm/codely-pr8.p54sSH/pr5/tests/core.test.js:52:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,152 @@
+{
+  "revision": "9cde61494c3c466dbb8ec2b52b38677575c878be",
+  "sourceEvidenceSha256": "f4380553183402180004de452ba0d7a1af85edd89e446e3b2362b7d57d20bbc4",
+  "lockSha256": "7ee2163cc000aafb1159aab3d9a7a35c09ae6991ffd953f031a93ddc7aeab603",
+  "toolchain": {
+    "esbuild": "0.25.12",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.9.3",
+    "@types/react": "18.3.27",
+    "@types/react-dom": "18.3.7",
+    "tailwindcss": "3.4.17"
+  },
+  "browser": "156.0.8078.79",
+  "width": 390,
+  "rows": [
+    {
+      "id": "sign-in-card",
+      "format": "react",
+      "archiveSha256": "3904a65545310cd77861642c071d05d88adae9983d7507e64a19b2676b644958",
+      "files": [
+        "SignInCard.jsx",
+        "SignInCard.css"
+      ],
+      "bundled": true,
+      "visibleArea": 185192,
+      "overflowPx": 50,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "sign-in-card",
+      "format": "tsx",
+      "archiveSha256": "3904a65545310cd77861642c071d05d88adae9983d7507e64a19b2676b644958",
+      "files": [
+        "SignInCard.tsx",
+        "SignInCard.behavior.ts",
+        "SignInCard.css"
+      ],
+      "bundled": true,
+      "visibleArea": 185192,
+      "overflowPx": 50,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "sign-in-card",
+      "format": "tailwind",
+      "archiveSha256": "3904a65545310cd77861642c071d05d88adae9983d7507e64a19b2676b644958",
+      "files": [
+        "sign-in-card.tailwind.html",
+        "sign-in-card.js"
+      ],
+      "bundled": true,
+      "visibleArea": 188544,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "sign-in-card",
+      "format": "next",
+      "archiveSha256": "3904a65545310cd77861642c071d05d88adae9983d7507e64a19b2676b644958",
+      "files": [
+        "components/SignInCard.tsx",
+        "components/SignInCard.behavior.ts",
+        "components/SignInCard.css",
+        "app/sign-in-card/page.tsx"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "sign-in-card",
+      "format": "systeme",
+      "archiveSha256": "3904a65545310cd77861642c071d05d88adae9983d7507e64a19b2676b644958",
+      "files": [
+        "sign-in-card.systeme.html"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "magic-link-login",
+      "format": "react",
+      "archiveSha256": "7a76892a870b186756dcbaf1a211193a949baf2632a94c55a6ebe9a54d847539",
+      "files": [
+        "MagicLinkLogin.jsx",
+        "MagicLinkLogin.css"
+      ],
+      "bundled": true,
+      "visibleArea": 94479,
+      "overflowPx": 50,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "magic-link-login",
+      "format": "tsx",
+      "archiveSha256": "7a76892a870b186756dcbaf1a211193a949baf2632a94c55a6ebe9a54d847539",
+      "files": [
+        "MagicLinkLogin.tsx",
+        "MagicLinkLogin.behavior.ts",
+        "MagicLinkLogin.css"
+      ],
+      "bundled": true,
+      "visibleArea": 94479,
+      "overflowPx": 50,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "magic-link-login",
+      "format": "tailwind",
+      "archiveSha256": "7a76892a870b186756dcbaf1a211193a949baf2632a94c55a6ebe9a54d847539",
+      "files": [
+        "magic-link-login.tailwind.html",
+        "magic-link-login.js"
+      ],
+      "bundled": true,
+      "visibleArea": 96915,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "blockedExternal": [],
+      "status": "pass"
+    },
+    {
+      "id": "magic-link-login",
+      "format": "next",
+      "archiveSha256": "7a76892a870b186756dcbaf1a211193a949baf2632a94c55a6ebe9a54d847539",
+      "files": [
+        "components/MagicLinkLogin.tsx",
+        "components/MagicLinkLogin.behavior.ts",
+        "components/MagicLinkLogin.css",
+        "app/magic-link-login/page.tsx"
+      ],
+      "status": "archive-structure-only"
+    },
+    {
+      "id": "magic-link-login",
+      "format": "systeme",
+      "archiveSha256": "7a76892a870b186756dcbaf1a211193a949baf2632a94c55a6ebe9a54d847539",
+      "files": [
+        "magic-link-login.systeme.html"
+      ],
+      "status": "archive-structure-only"
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "revision": "9cde61494c3c466dbb8ec2b52b38677575c878be",
+  "browser": "156.0.8078.79",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logicalCpus": 3,
+  "systemMemoryBytes": 10452434944,
+  "scope": {
+    "widths": [
+      390,
+      1440
+    ],
+    "repetitions": 3,
+    "themes": [
+      "light",
+      "dark",
+      "midnight"
+    ],
+    "network": "loopback only; remote requests recorded and blocked",
+    "directFile": "untested by this HTTP probe"
+  },
+  "rows": [
+    {
+      "id": "sign-in-card",
+      "category": "auth",
+      "fingerprint": "310c509ec7225f78a458f9413a9da32cdcfeac526ba746bec97e2f0b9f568e80",
+      "status": "measured",
+      "startup": [
+        1148,
+        1298,
+        1625
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "form.cl9-signin",
+              "w": 292,
+              "h": 512
+            },
+            "maxVisibleArea": 149591,
+            "contrast": {
+              "sampled": 10,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "sign-in-card-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "form.cl9-signin",
+              "w": 380,
+              "h": 491
+            },
+            "maxVisibleArea": 186693,
+            "contrast": {
+              "sampled": 10,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "sign-in-card-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "form.cl9-signin",
+              "w": 292,
+              "h": 512
+            },
+            "maxVisibleArea": 149591,
+            "contrast": {
+              "sampled": 10,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "sign-in-card-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "3904a65545310cd77861642c071d05d88adae9983d7507e64a19b2676b644958",
+        "entries": [
+          {
+            "path": "sign-in-card/README.md",
+            "sha256": "e04f553d3b693808a235df821d193282d882103ccde0a457f24e638c2e9d0ca4",
+            "bytes": 4474
+          },
+          {
+            "path": "sign-in-card/html/index.html",
+            "sha256": "f03188696624012f3ec84a7c2838fd7fbc9928a48acb9b6b31270c85fff55534",
+            "bytes": 1461
+          },
+          {
+            "path": "sign-in-card/html/style.css",
+            "sha256": "f262a36d71e2e92beeaa43aefa308a82cf5d5bf0a5ab1622acbb28cec8ce7702",
+            "bytes": 2229
+          },
+          {
+            "path": "sign-in-card/html/script.js",
+            "sha256": "686480d714c88ea196ea0364425153ca9c4ce205f98a399e083dec398c3e4677",
+            "bytes": 1069
+          },
+          {
+            "path": "sign-in-card/react/SignInCard.jsx",
+            "sha256": "09ad36edbe0d4292e7ac40cc3b318413137eb5e8a7020eb70e9f1f8bb9a3cf90",
+            "bytes": 2807
+          },
+          {
+            "path": "sign-in-card/react/SignInCard.css",
+            "sha256": "f262a36d71e2e92beeaa43aefa308a82cf5d5bf0a5ab1622acbb28cec8ce7702",
+            "bytes": 2229
+          },
+          {
+            "path": "sign-in-card/tsx/SignInCard.tsx",
+            "sha256": "70dca4be74a198d50a7238570c5512226b39517fe045666e6333fe731088757e",
+            "bytes": 1759
+          },
+          {
+            "path": "sign-in-card/tsx/SignInCard.behavior.ts",
+            "sha256": "007deb2603e19aad633e0cfb5503955d646b02461e99da14072db91f1f75269b",
+            "bytes": 1309
+          },
+          {
+            "path": "sign-in-card/tsx/SignInCard.css",
+            "sha256": "f262a36d71e2e92beeaa43aefa308a82cf5d5bf0a5ab1622acbb28cec8ce7702",
+            "bytes": 2229
+          },
+          {
+            "path": "sign-in-card/next/components/SignInCard.tsx",
+            "sha256": "3ca52071c6a1cacd802bbae897b45ff093993c3eb730944748b4d689f65c2949",
+            "bytes": 1774
+          },
+          {
+            "path": "sign-in-card/next/components/SignInCard.behavior.ts",
+            "sha256": "007deb2603e19aad633e0cfb5503955d646b02461e99da14072db91f1f75269b",
+            "bytes": 1309
+          },
+          {
+            "path": "sign-in-card/next/components/SignInCard.css",
+            "sha256": "f262a36d71e2e92beeaa43aefa308a82cf5d5bf0a5ab1622acbb28cec8ce7702",
+            "bytes": 2229
+          },
+          {
+            "path": "sign-in-card/next/app/sign-in-card/page.tsx",
+            "sha256": "e7dd11c97a84ae576378ee403f377ad5d76914a0edf99447759e3d6bc6173605",
+            "bytes": 198
+          },
+          {
+            "path": "sign-in-card/tailwind/sign-in-card.tailwind.html",
+            "sha256": "4888299ae96e1122b757449fabdf3294c0785fb91c1145f3923c04d705037ab9",
+            "bytes": 2189
+          },
+          {
+            "path": "sign-in-card/tailwind/sign-in-card.js",
+            "sha256": "686480d714c88ea196ea0364425153ca9c4ce205f98a399e083dec398c3e4677",
+            "bytes": 1069
+          },
+          {
+            "path": "sign-in-card/systeme/sign-in-card.systeme.html",
+            "sha256": "c5cd6f8e56d9a7b5ae89c2446603b967aae06d144992fd95002e3dfaccd05eed",
+            "bytes": 4847
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": true,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 50,
+            "visibleArea": 185192,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 212341,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 31,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2490732,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          3.5,
+          4.5,
+          16.6,
+          20.6,
+          59,
+          0.9,
+          3.3,
+          18.3,
+          14.7,
+          50.3,
+          12,
+          6.8
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "magic-link-login",
+      "category": "auth",
+      "fingerprint": "c6955dcdf6ed719ec4771d97c7801f184ff8b5c11ef6e09c1b6a95f4f5a40ff7",
+      "status": "measured",
+      "startup": [
+        2197,
+        1833,
+        1002
+      ],
+      "profiles": [
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl9-magic",
+              "w": 292,
+              "h": 247
+            },
+            "maxVisibleArea": 72074,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "magic-link-login-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl9-magic",
+              "w": 420,
+              "h": 247
+            },
+            "maxVisibleArea": 103668,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "magic-link-login-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl9-magic",
+              "w": 292,
+              "h": 247
+            },
+            "maxVisibleArea": 72074,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "magic-link-login-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "7a76892a870b186756dcbaf1a211193a949baf2632a94c55a6ebe9a54d847539",
+        "entries": [
+          {
+            "path": "magic-link-login/README.md",
+            "sha256": "b071a1d1e43e3512efc4eab5647a623a1c0f9d695465c5fb0756ad9731dca0f2",
+            "bytes": 4578
+          },
+          {
+            "path": "magic-link-login/html/index.html",
+            "sha256": "e3c612f390186a54a8d97ce8ca18fa4e2687bc39dda803b80d3e0120b56ca956",
+            "bytes": 1125
+          },
+          {
+            "path": "magic-link-login/html/style.css",
+            "sha256": "8e8be2dca4cf45be20e2cf6e2d73529c1b67c9eb4b8367c1ef192d78129cdfea",
+            "bytes": 1538
+          },
+          {
+            "path": "magic-link-login/html/script.js",
+            "sha256": "ff4b4b8f1151a45500d34f78b0838933a6e08fb74ac4b3f27834edb986d18fcd",
+            "bytes": 1128
+          },
+          {
+            "path": "magic-link-login/react/MagicLinkLogin.jsx",
+            "sha256": "2f85170db7249d9827b3a7b84a232b9635223ae0069112b22d101d04b32d9639",
+            "bytes": 2473
+          },
+          {
+            "path": "magic-link-login/react/MagicLinkLogin.css",
+            "sha256": "8e8be2dca4cf45be20e2cf6e2d73529c1b67c9eb4b8367c1ef192d78129cdfea",
+            "bytes": 1538
+          },
+          {
+            "path": "magic-link-login/tsx/MagicLinkLogin.tsx",
+            "sha256": "592844f74759eaa4d55b5c60f43037957ed208dfe66394ce7d682e38a580286c",
+            "bytes": 1374
+          },
+          {
+            "path": "magic-link-login/tsx/MagicLinkLogin.behavior.ts",
+            "sha256": "9bfee1727ff61d8e8bc467259edec0f5db5933ef73dc64f26b1d620391a7e51e",
+            "bytes": 1368
+          },
+          {
+            "path": "magic-link-login/tsx/MagicLinkLogin.css",
+            "sha256": "8e8be2dca4cf45be20e2cf6e2d73529c1b67c9eb4b8367c1ef192d78129cdfea",
+            "bytes": 1538
+          },
+          {
+            "path": "magic-link-login/next/components/MagicLinkLogin.tsx",
+            "sha256": "ddaac1ed6b758ebc1dff0e82d47416a7de33bd091d54df1e0cdcf8bbfc1ab4f8",
+            "bytes": 1389
+          },
+          {
+            "path": "magic-link-login/next/components/MagicLinkLogin.behavior.ts",
+            "sha256": "9bfee1727ff61d8e8bc467259edec0f5db5933ef73dc64f26b1d620391a7e51e",
+            "bytes": 1368
+          },
+          {
+            "path": "magic-link-login/next/components/MagicLinkLogin.css",
+            "sha256": "8e8be2dca4cf45be20e2cf6e2d73529c1b67c9eb4b8367c1ef192d78129cdfea",
+            "bytes": 1538
+          },
+          {
+            "path": "magic-link-login/next/app/magic-link-login/page.tsx",
+            "sha256": "6fefd2a0936eeba9abde5b468d3448a02faa81bdb471f3650b97fb6158f4247d",
+            "bytes": 214
+          },
+          {
+            "path": "magic-link-login/tailwind/magic-link-login.tailwind.html",
+            "sha256": "1b9e3633c1fdf9a049cc9f148b5029ab55a4faf56e6c5c5fd7f08dea63f12a6d",
+            "bytes": 1576
+          },
+          {
+            "path": "magic-link-login/tailwind/magic-link-login.js",
+            "sha256": "ff4b4b8f1151a45500d34f78b0838933a6e08fb74ac4b3f27834edb986d18fcd",
+            "bytes": 1128
+          },
+          {
+            "path": "magic-link-login/systeme/magic-link-login.systeme.html",
+            "sha256": "22472d9e4415d8bfb4034bff264aced02b62310fdafd21402cd85f766d0b4a26",
+            "bytes": 3869
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": true,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 50,
+            "visibleArea": 94479,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 118223,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 26,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2476870,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          1.1,
+          5.5,
+          12.4,
+          18.6,
+          14.7,
+          36,
+          13.9,
+          17.8,
+          19.1,
+          55.4,
+          7.9,
+          23.4
+        ]
+      },
+      "investigate": {
+        "startup": true,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    }
+  ],
+  "creative": [],
+  "investigationThresholds": {
+    "previewStartupMs": 1500,
+    "iframeDecodedResourceBytes": 1000000,
+    "medianAnimationFrameMs": 34
+  },
+  "medianStartupById": {
+    "sign-in-card": 1298,
+    "magic-link-login": 1833
+  }
+}

@@ -1,0 +1,12 @@
+✔ backup, integrity verification and non-destructive restore round-trip synthetic data (188.336198ms)
+✔ verification detects modified and unrecorded backup files (18.174437ms)
+✔ backup and restore refuse overwrite targets (14.749027ms)
+✔ backup refuses destinations inside the source repository (38.707946ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 799.891186

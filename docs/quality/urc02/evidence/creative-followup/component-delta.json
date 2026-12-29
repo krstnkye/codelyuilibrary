@@ -1,0 +1,2887 @@
+{
+ "schemaVersion": 1,
+ "run": {
+  "kind": "native",
+  "runId": "delta",
+  "producer": "tools/quality/engine.js",
+  "producerVersion": "1.1.0",
+  "revision": "a656a11fac30a2918c6aa59947ee8c3cc9aae4ed",
+  "dirty": false,
+  "sourceDiffSha256": null,
+  "registryCount": 2186,
+  "registrySha256": "6b92b0946df1ea68c38549828d554e2f034d54a3aead93fd1a2c0c22b9e96fa2",
+  "sharedRuntimeSha256": "96eafbd7786e73692abd40efdb6015ec6f356c89a1ac67653b69a7ea6d8ea800",
+  "policyRevision": "codely-quality-engine-policy-1: contrast<3:1 fails; overflow>0px with unclipped offenders fails; reduced motion = no long/infinite running animation under reduce",
+  "environment": {
+   "os": "Linux 6.18.64",
+   "node": "v24.22.3",
+   "network": "loopback-only"
+  },
+  "complete": true,
+  "startedAt": "2026-12-29T06:18:51.459Z",
+  "endedAt": "2026-12-29T06:19:44.532Z"
+ },
+ "selection": [
+  "click-to-open-modal",
+  "boxed-countdown-to-date",
+  "centered-simple-footer",
+  "morphing-blob-duo",
+  "printable-invoice"
+ ],
+ "profiles": [
+  {
+   "id": "screen-320",
+   "width": 320,
+   "height": 740,
+   "dpr": 1,
+   "browser": "Chrome 156.0.8078.79",
+   "theme": "dark",
+   "motion": "normal",
+   "media": "screen",
+   "fixtureId": "codely-sandbox-preview",
+   "fixtureRevision": "1.1.0+96eafbd7786e"
+  },
+  {
+   "id": "screen-390",
+   "width": 390,
+   "height": 740,
+   "dpr": 1,
+   "browser": "Chrome 156.0.8078.79",
+   "theme": "dark",
+   "motion": "normal",
+   "media": "screen",
+   "fixtureId": "codely-sandbox-preview",
+   "fixtureRevision": "1.1.0+96eafbd7786e"
+  },
+  {
+   "id": "screen-1024",
+   "width": 1024,
+   "height": 900,
+   "dpr": 1,
+   "browser": "Chrome 156.0.8078.79",
+   "theme": "dark",
+   "motion": "normal",
+   "media": "screen",
+   "fixtureId": "codely-sandbox-preview",
+   "fixtureRevision": "1.1.0+96eafbd7786e"
+  },
+  {
+   "id": "screen-1440",
+   "width": 1440,
+   "height": 900,
+   "dpr": 1,
+   "browser": "Chrome 156.0.8078.79",
+   "theme": "dark",
+   "motion": "normal",
+   "media": "screen",
+   "fixtureId": "codely-sandbox-preview",
+   "fixtureRevision": "1.1.0+96eafbd7786e"
+  },
+  {
+   "id": "screen-390-reduce",
+   "width": 390,
+   "height": 740,
+   "dpr": 1,
+   "browser": "Chrome 156.0.8078.79",
+   "theme": "dark",
+   "motion": "reduce",
+   "media": "screen",
+   "fixtureId": "codely-sandbox-preview",
+   "fixtureRevision": "1.1.0+96eafbd7786e"
+  },
+  {
+   "id": "export-390",
+   "width": 390,
+   "height": 740,
+   "dpr": 1,
+   "browser": "Chrome 156.0.8078.79",
+   "theme": "light",
+   "motion": "normal",
+   "media": "screen",
+   "fixtureId": "standalone-html-export-file",
+   "fixtureRevision": "1.1.0+96eafbd7786e"
+  },
+  {
+   "id": "export-1440",
+   "width": 1440,
+   "height": 900,
+   "dpr": 1,
+   "browser": "Chrome 156.0.8078.79",
+   "theme": "light",
+   "motion": "normal",
+   "media": "screen",
+   "fixtureId": "standalone-html-export-file",
+   "fixtureRevision": "1.1.0+96eafbd7786e"
+  },
+  {
+   "id": "app-1280x800",
+   "width": 1280,
+   "height": 800,
+   "dpr": 1,
+   "browser": "Chrome 156.0.8078.79",
+   "theme": "dark",
+   "motion": "normal",
+   "media": "screen",
+   "fixtureId": "codely-component-page",
+   "fixtureRevision": "1.1.0+96eafbd7786e"
+  }
+ ],
+ "components": [
+  {
+   "id": "click-to-open-modal",
+   "sourcePath": "recipes-2.js",
+   "fingerprint": {
+    "algorithm": "codely-loaded-recipe-v1",
+    "sha256": "9e056930125e36c2f776ad178e39166275c2d178e94969225f7add8832e0a0d1"
+   },
+   "attempted": true,
+   "results": [
+    {
+     "profileId": "screen-320",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 39360,
+        "rootWidthPx": 0,
+        "rootHeightPx": 0,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 320px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-390",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 47970,
+        "rootWidthPx": 0,
+        "rootHeightPx": 0,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 390px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-1024",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 125952,
+        "rootWidthPx": 0,
+        "rootHeightPx": 0,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 1024px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "PARTIAL",
+       "reason": "Accessible names and obvious contrast pass; automated signals are not a full audit",
+       "measurements": {
+        "unnamedInteractive": 0,
+        "contrastSampled": 1,
+        "contrastBelow3": 0
+       }
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-1440",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 177120,
+        "rootWidthPx": 0,
+        "rootHeightPx": 0,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 1440px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-390-reduce",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "This profile measures motion only"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "not selected",
+       "measurements": {
+        "normalRunning": null,
+        "reducedRunning": null,
+        "reducedLongOrInfinite": null
+       }
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "export-390",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "Standalone export was not rendered"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "export-1440",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "Standalone export was not rendered"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "app-1280x800",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "ID, HTML, CSS and asset references are valid",
+       "measurements": {
+        "id-unique": "pass",
+        "html-valid": "skipped",
+        "css-valid": "skipped",
+        "asset-refs": "skipped"
+       }
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "not selected"
+      },
+      "clipboard": {
+       "status": "PASS",
+       "reason": "Copied text equals the code shown and the default export file",
+       "measurements": {
+        "expectedSha256": "2094188f787e93ee7d787082bb4ec476d991d61040f9ae6e1fe63469fb176569",
+        "observedSha256": "2094188f787e93ee7d787082bb4ec476d991d61040f9ae6e1fe63469fb176569",
+        "shownSha256": "2094188f787e93ee7d787082bb4ec476d991d61040f9ae6e1fe63469fb176569"
+       }
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "not selected",
+       "measurements": {
+        "files": []
+       }
+      },
+      "baselineZip": {
+       "status": "PASS",
+       "reason": "ZIP html entries equal the default export byte for byte",
+       "measurements": {
+        "zipSha256": "eecca5971ea5464221069b456cbb63fcf6ffc02413595f295e36f3335d18c418",
+        "entries": 14,
+        "files": [
+         {
+          "path": "click-to-open-modal/html/index.html",
+          "expectedSha256": "2094188f787e93ee7d787082bb4ec476d991d61040f9ae6e1fe63469fb176569",
+          "observedSha256": "2094188f787e93ee7d787082bb4ec476d991d61040f9ae6e1fe63469fb176569"
+         },
+         {
+          "path": "click-to-open-modal/html/style.css",
+          "expectedSha256": "b5e5dd85a0fdb3fb69f41e6150ec3e11e623795da618d2956babc41b7aa38e29",
+          "observedSha256": "b5e5dd85a0fdb3fb69f41e6150ec3e11e623795da618d2956babc41b7aa38e29"
+         },
+         {
+          "path": "click-to-open-modal/html/script.js",
+          "expectedSha256": "690ac2e6b37dfa34e797d1eed3cc8b8b656d109f8367e0326d03a974254cf558",
+          "observedSha256": "690ac2e6b37dfa34e797d1eed3cc8b8b656d109f8367e0326d03a974254cf558"
+         }
+        ]
+       }
+      },
+      "customizedZip": {
+       "status": "PASS",
+       "reason": "ZIP html entries equal the customized export byte for byte",
+       "measurements": {
+        "zipSha256": "5044a2f860a03cf2031739214215ded0086f34cacd6a755ae5a3372d55c57a65",
+        "entries": 14,
+        "files": [
+         {
+          "path": "click-to-open-modal/html/index.html",
+          "expectedSha256": "bd0718c8e754e4c89331e89a905a72d50b69828fe6aba37a9d027a4ddcfe0e24",
+          "observedSha256": "bd0718c8e754e4c89331e89a905a72d50b69828fe6aba37a9d027a4ddcfe0e24"
+         },
+         {
+          "path": "click-to-open-modal/html/style.css",
+          "expectedSha256": "df5155954dda2d16217179921f0f2e377f7d4dbc9b4e5f0a88d93d8d5f08d56c",
+          "observedSha256": "df5155954dda2d16217179921f0f2e377f7d4dbc9b4e5f0a88d93d8d5f08d56c"
+         },
+         {
+          "path": "click-to-open-modal/html/script.js",
+          "expectedSha256": "690ac2e6b37dfa34e797d1eed3cc8b8b656d109f8367e0326d03a974254cf558",
+          "observedSha256": "690ac2e6b37dfa34e797d1eed3cc8b8b656d109f8367e0326d03a974254cf558"
+         }
+        ],
+        "control": "accent",
+        "value": "#3D8BFF"
+       }
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    }
+   ]
+  },
+  {
+   "id": "boxed-countdown-to-date",
+   "sourcePath": "recipes-2.js",
+   "fingerprint": {
+    "algorithm": "codely-loaded-recipe-v1",
+    "sha256": "8e20ab7ea3ead16e13411bda28c0c6489cb0b2fe5a6866ad498778d35d0d3e76"
+   },
+   "attempted": true,
+   "results": [
+    {
+     "profileId": "screen-320",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 49232,
+        "rootWidthPx": 272,
+        "rootHeightPx": 181,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 320px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-390",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 23975,
+        "rootWidthPx": 274,
+        "rootHeightPx": 88,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 390px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-1024",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 33741,
+        "rootWidthPx": 326,
+        "rootHeightPx": 104,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 1024px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "PARTIAL",
+       "reason": "Accessible names and obvious contrast pass; automated signals are not a full audit",
+       "measurements": {
+        "unnamedInteractive": 0,
+        "contrastSampled": 8,
+        "contrastBelow3": 0
+       }
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-1440",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 33741,
+        "rootWidthPx": 326,
+        "rootHeightPx": 104,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 1440px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-390-reduce",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "This profile measures motion only"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "not selected",
+       "measurements": {
+        "normalRunning": null,
+        "reducedRunning": null,
+        "reducedLongOrInfinite": null
+       }
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "export-390",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "Standalone export was not rendered"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "export-1440",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "Standalone export was not rendered"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "app-1280x800",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "ID, HTML, CSS and asset references are valid",
+       "measurements": {
+        "id-unique": "pass",
+        "html-valid": "skipped",
+        "css-valid": "skipped",
+        "asset-refs": "skipped"
+       }
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "not selected"
+      },
+      "clipboard": {
+       "status": "PASS",
+       "reason": "Copied text equals the code shown and the default export file",
+       "measurements": {
+        "expectedSha256": "ecb2f83510b93da09c5aeccc5557beec14e13e9ec0687f7e8a6d56fd13f738c2",
+        "observedSha256": "ecb2f83510b93da09c5aeccc5557beec14e13e9ec0687f7e8a6d56fd13f738c2",
+        "shownSha256": "ecb2f83510b93da09c5aeccc5557beec14e13e9ec0687f7e8a6d56fd13f738c2"
+       }
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "not selected",
+       "measurements": {
+        "files": []
+       }
+      },
+      "baselineZip": {
+       "status": "PASS",
+       "reason": "ZIP html entries equal the default export byte for byte",
+       "measurements": {
+        "zipSha256": "cab2efa13e66b53003e61e137da645131e327a59a941d84da09592ebf54e6402",
+        "entries": 14,
+        "files": [
+         {
+          "path": "boxed-countdown-to-date/html/index.html",
+          "expectedSha256": "ecb2f83510b93da09c5aeccc5557beec14e13e9ec0687f7e8a6d56fd13f738c2",
+          "observedSha256": "ecb2f83510b93da09c5aeccc5557beec14e13e9ec0687f7e8a6d56fd13f738c2"
+         },
+         {
+          "path": "boxed-countdown-to-date/html/style.css",
+          "expectedSha256": "5abe025142af49443d0ef2148ad5b8edf3d07e47d8e92720153e3786293af17f",
+          "observedSha256": "5abe025142af49443d0ef2148ad5b8edf3d07e47d8e92720153e3786293af17f"
+         },
+         {
+          "path": "boxed-countdown-to-date/html/script.js",
+          "expectedSha256": "4b2b0fcaaae958934273073cac1049e27bc4fdf45f4cd12c5e9752e31af85fbd",
+          "observedSha256": "4b2b0fcaaae958934273073cac1049e27bc4fdf45f4cd12c5e9752e31af85fbd"
+         }
+        ]
+       }
+      },
+      "customizedZip": {
+       "status": "PASS",
+       "reason": "ZIP html entries equal the customized export byte for byte",
+       "measurements": {
+        "zipSha256": "b148a417fbed86e2ca4d380eeef39f639fb1a752643287911ca9b02a4ae60d50",
+        "entries": 14,
+        "files": [
+         {
+          "path": "boxed-countdown-to-date/html/index.html",
+          "expectedSha256": "ecb2f83510b93da09c5aeccc5557beec14e13e9ec0687f7e8a6d56fd13f738c2",
+          "observedSha256": "ecb2f83510b93da09c5aeccc5557beec14e13e9ec0687f7e8a6d56fd13f738c2"
+         },
+         {
+          "path": "boxed-countdown-to-date/html/style.css",
+          "expectedSha256": "9c0dec8749ccc9ede5deb77963315d1a0346988152c751e81c48566d15295503",
+          "observedSha256": "9c0dec8749ccc9ede5deb77963315d1a0346988152c751e81c48566d15295503"
+         },
+         {
+          "path": "boxed-countdown-to-date/html/script.js",
+          "expectedSha256": "4b2b0fcaaae958934273073cac1049e27bc4fdf45f4cd12c5e9752e31af85fbd",
+          "observedSha256": "4b2b0fcaaae958934273073cac1049e27bc4fdf45f4cd12c5e9752e31af85fbd"
+         }
+        ],
+        "control": "accent",
+        "value": "#3D8BFF"
+       }
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    }
+   ]
+  },
+  {
+   "id": "centered-simple-footer",
+   "sourcePath": "recipes-3.js",
+   "fingerprint": {
+    "algorithm": "codely-loaded-recipe-v1",
+    "sha256": "ad1e9956896c6da53b5e121b19bf7d82925eb7d8cfe0cee3d4f846dd32b2dcc0"
+   },
+   "attempted": true,
+   "results": [
+    {
+     "profileId": "screen-320",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 58960,
+        "rootWidthPx": 320,
+        "rootHeightPx": 184,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 320px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-390",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 71858,
+        "rootWidthPx": 390,
+        "rootHeightPx": 184,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 390px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-1024",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 188672,
+        "rootWidthPx": 1024,
+        "rootHeightPx": 184,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 1024px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "PARTIAL",
+       "reason": "Accessible names and obvious contrast pass; automated signals are not a full audit",
+       "measurements": {
+        "unnamedInteractive": 0,
+        "contrastSampled": 5,
+        "contrastBelow3": 0
+       }
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-1440",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 265320,
+        "rootWidthPx": 1440,
+        "rootHeightPx": 184,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 1440px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-390-reduce",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "This profile measures motion only"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "not selected",
+       "measurements": {
+        "normalRunning": null,
+        "reducedRunning": null,
+        "reducedLongOrInfinite": null
+       }
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "export-390",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "Standalone export was not rendered"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "export-1440",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "Standalone export was not rendered"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "app-1280x800",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "ID, HTML, CSS and asset references are valid",
+       "measurements": {
+        "id-unique": "pass",
+        "html-valid": "skipped",
+        "css-valid": "skipped",
+        "asset-refs": "skipped"
+       }
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "not selected"
+      },
+      "clipboard": {
+       "status": "PASS",
+       "reason": "Copied text equals the code shown and the default export file",
+       "measurements": {
+        "expectedSha256": "2538685e054a0f60f678f4e8ef63382402388f1fc7b1e701e3c66e842f9f7195",
+        "observedSha256": "2538685e054a0f60f678f4e8ef63382402388f1fc7b1e701e3c66e842f9f7195",
+        "shownSha256": "2538685e054a0f60f678f4e8ef63382402388f1fc7b1e701e3c66e842f9f7195"
+       }
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "not selected",
+       "measurements": {
+        "files": []
+       }
+      },
+      "baselineZip": {
+       "status": "PASS",
+       "reason": "ZIP html entries equal the default export byte for byte",
+       "measurements": {
+        "zipSha256": "dfda958a152069847dc5f988d8e472c87967f72cd729bb41228b6e20e2f3d1e5",
+        "entries": 12,
+        "files": [
+         {
+          "path": "centered-simple-footer/html/index.html",
+          "expectedSha256": "2538685e054a0f60f678f4e8ef63382402388f1fc7b1e701e3c66e842f9f7195",
+          "observedSha256": "2538685e054a0f60f678f4e8ef63382402388f1fc7b1e701e3c66e842f9f7195"
+         },
+         {
+          "path": "centered-simple-footer/html/style.css",
+          "expectedSha256": "f623bb4426aba6aae9ea601b60175ce37bc9c3dbbd201f8736e96930be1f23a1",
+          "observedSha256": "f623bb4426aba6aae9ea601b60175ce37bc9c3dbbd201f8736e96930be1f23a1"
+         }
+        ]
+       }
+      },
+      "customizedZip": {
+       "status": "PASS",
+       "reason": "ZIP html entries equal the customized export byte for byte",
+       "measurements": {
+        "zipSha256": "0b35fbb88afa20c84461436fa84650725d5df5ab77953d3c09843558097bbce9",
+        "entries": 12,
+        "files": [
+         {
+          "path": "centered-simple-footer/html/index.html",
+          "expectedSha256": "2538685e054a0f60f678f4e8ef63382402388f1fc7b1e701e3c66e842f9f7195",
+          "observedSha256": "2538685e054a0f60f678f4e8ef63382402388f1fc7b1e701e3c66e842f9f7195"
+         },
+         {
+          "path": "centered-simple-footer/html/style.css",
+          "expectedSha256": "f99e3743855e7fb7ec9739da7501dc731f544add02eef63a8fd402fa9cd91dea",
+          "observedSha256": "f99e3743855e7fb7ec9739da7501dc731f544add02eef63a8fd402fa9cd91dea"
+         }
+        ],
+        "control": "accent",
+        "value": "#3D8BFF"
+       }
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    }
+   ]
+  },
+  {
+   "id": "morphing-blob-duo",
+   "sourcePath": "recipes-8.js",
+   "fingerprint": {
+    "algorithm": "codely-loaded-recipe-v1",
+    "sha256": "3446a51d325b055e9b7bd36ee20dcd07e302da09b70901b79d106a20b44a3f7f"
+   },
+   "attempted": true,
+   "results": [
+    {
+     "profileId": "screen-320",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 48000,
+        "rootWidthPx": 240,
+        "rootHeightPx": 200,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 320px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-390",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 72000,
+        "rootWidthPx": 300,
+        "rootHeightPx": 240,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 390px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-1024",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 72000,
+        "rootWidthPx": 300,
+        "rootHeightPx": 240,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 1024px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "PARTIAL",
+       "reason": "Accessible names PASS, contrast NOT_APPLICABLE (no measurable text (gradients, images or no text))",
+       "measurements": {
+        "unnamedInteractive": 0,
+        "contrastSampled": 0,
+        "contrastBelow3": 0
+       }
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-1440",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 72000,
+        "rootWidthPx": 300,
+        "rootHeightPx": 240,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 1440px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-390-reduce",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "This profile measures motion only"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "not selected",
+       "measurements": {
+        "normalRunning": null,
+        "reducedRunning": null,
+        "reducedLongOrInfinite": null
+       }
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "export-390",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "Standalone export was not rendered"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "export-1440",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "Standalone export was not rendered"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "app-1280x800",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "ID, HTML, CSS and asset references are valid",
+       "measurements": {
+        "id-unique": "pass",
+        "html-valid": "skipped",
+        "css-valid": "skipped",
+        "asset-refs": "skipped"
+       }
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "not selected"
+      },
+      "clipboard": {
+       "status": "PASS",
+       "reason": "Copied text equals the code shown and the default export file",
+       "measurements": {
+        "expectedSha256": "ecfe43669dce5f4214ced6c6fb496102ceb1eb1802658e2932640fdc8b59300e",
+        "observedSha256": "ecfe43669dce5f4214ced6c6fb496102ceb1eb1802658e2932640fdc8b59300e",
+        "shownSha256": "ecfe43669dce5f4214ced6c6fb496102ceb1eb1802658e2932640fdc8b59300e"
+       }
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "not selected",
+       "measurements": {
+        "files": []
+       }
+      },
+      "baselineZip": {
+       "status": "PASS",
+       "reason": "ZIP html entries equal the default export byte for byte",
+       "measurements": {
+        "zipSha256": "acb3d47e69befc214a92843da2fc829373df899a859947f829b5ddd16c1aa81d",
+        "entries": 11,
+        "files": [
+         {
+          "path": "morphing-blob-duo/html/index.html",
+          "expectedSha256": "ecfe43669dce5f4214ced6c6fb496102ceb1eb1802658e2932640fdc8b59300e",
+          "observedSha256": "ecfe43669dce5f4214ced6c6fb496102ceb1eb1802658e2932640fdc8b59300e"
+         },
+         {
+          "path": "morphing-blob-duo/html/style.css",
+          "expectedSha256": "8e4ee2faf4abb8df150fc74c222087678982c0e03128c41ed6f60c44f90a7a1b",
+          "observedSha256": "8e4ee2faf4abb8df150fc74c222087678982c0e03128c41ed6f60c44f90a7a1b"
+         }
+        ]
+       }
+      },
+      "customizedZip": {
+       "status": "PASS",
+       "reason": "ZIP html entries equal the customized export byte for byte",
+       "measurements": {
+        "zipSha256": "b5af7c60ea5ded0f2170c081c61d0017b3724a5c440f6378e761f88425e29349",
+        "entries": 11,
+        "files": [
+         {
+          "path": "morphing-blob-duo/html/index.html",
+          "expectedSha256": "ecfe43669dce5f4214ced6c6fb496102ceb1eb1802658e2932640fdc8b59300e",
+          "observedSha256": "ecfe43669dce5f4214ced6c6fb496102ceb1eb1802658e2932640fdc8b59300e"
+         },
+         {
+          "path": "morphing-blob-duo/html/style.css",
+          "expectedSha256": "4ed5a50a78285e6f868703cc20e720144d39177a12ccf690c88c2e27dfec0798",
+          "observedSha256": "4ed5a50a78285e6f868703cc20e720144d39177a12ccf690c88c2e27dfec0798"
+         }
+        ],
+        "control": "accent",
+        "value": "#3D8BFF"
+       }
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    }
+   ]
+  },
+  {
+   "id": "printable-invoice",
+   "sourcePath": "recipes-16.js",
+   "fingerprint": {
+    "algorithm": "codely-loaded-recipe-v1",
+    "sha256": "4c175cc2bbb9570babd82065d28438323412dfc263429dec6097e236b6ea690b"
+   },
+   "attempted": true,
+   "results": [
+    {
+     "profileId": "screen-320",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 257760,
+        "rootWidthPx": 320,
+        "rootHeightPx": 806,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 320px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-390",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 268515,
+        "rootWidthPx": 390,
+        "rootHeightPx": 689,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 390px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-1024",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 573420,
+        "rootWidthPx": 760,
+        "rootHeightPx": 755,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 1024px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "PARTIAL",
+       "reason": "Accessible names and obvious contrast pass; automated signals are not a full audit",
+       "measurements": {
+        "unnamedInteractive": 0,
+        "contrastSampled": 35,
+        "contrastBelow3": 0
+       }
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-1440",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "Preview loaded with visible content and no runtime errors",
+       "measurements": {
+        "visibleAreaPx": 573420,
+        "rootWidthPx": 760,
+        "rootHeightPx": 755,
+        "runtimeErrors": 0
+       }
+      },
+      "responsive": {
+       "status": "PASS",
+       "reason": "No document overflow at 1440px",
+       "measurements": {
+        "overflowCssPx": 0
+       }
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Automated accessibility is measured in profile screen-1024"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "screen-390-reduce",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "This profile measures motion only"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "not selected",
+       "measurements": {
+        "normalRunning": null,
+        "reducedRunning": null,
+        "reducedLongOrInfinite": null
+       }
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "export-390",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "Standalone export was not rendered"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "export-1440",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "NOT_TESTED",
+       "reason": "Standalone export was not rendered"
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "clipboard": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "baselineZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customizedZip": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    },
+    {
+     "profileId": "app-1280x800",
+     "attempt": 1,
+     "gates": {
+      "preview": {
+       "status": "PASS",
+       "reason": "ID, HTML, CSS and asset references are valid",
+       "measurements": {
+        "id-unique": "pass",
+        "html-valid": "skipped",
+        "css-valid": "skipped",
+        "asset-refs": "skipped"
+       }
+      },
+      "responsive": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "customization": {
+       "status": "NOT_TESTED",
+       "reason": "not selected"
+      },
+      "clipboard": {
+       "status": "PASS",
+       "reason": "Copied text equals the code shown and the default export file",
+       "measurements": {
+        "expectedSha256": "db0f85bc153a605c9c4042ba8922b3463c0325af064fe5f8df24d218957ac8d1",
+        "observedSha256": "db0f85bc153a605c9c4042ba8922b3463c0325af064fe5f8df24d218957ac8d1",
+        "shownSha256": "db0f85bc153a605c9c4042ba8922b3463c0325af064fe5f8df24d218957ac8d1"
+       }
+      },
+      "download": {
+       "status": "NOT_TESTED",
+       "reason": "not selected",
+       "measurements": {
+        "files": []
+       }
+      },
+      "baselineZip": {
+       "status": "PASS",
+       "reason": "ZIP html entries equal the default export byte for byte",
+       "measurements": {
+        "zipSha256": "0c05f58d058bd36a958c902f55b2339e7cf54a08f64ea8ad6ea43c70abf7463c",
+        "entries": 14,
+        "files": [
+         {
+          "path": "printable-invoice/html/index.html",
+          "expectedSha256": "db0f85bc153a605c9c4042ba8922b3463c0325af064fe5f8df24d218957ac8d1",
+          "observedSha256": "db0f85bc153a605c9c4042ba8922b3463c0325af064fe5f8df24d218957ac8d1"
+         },
+         {
+          "path": "printable-invoice/html/style.css",
+          "expectedSha256": "6dbd2866f532c76af5649e6d5cc4f674c409864bbf3093037ef17941640dab64",
+          "observedSha256": "6dbd2866f532c76af5649e6d5cc4f674c409864bbf3093037ef17941640dab64"
+         },
+         {
+          "path": "printable-invoice/html/script.js",
+          "expectedSha256": "4fa47a1beda82537495d1a665f71ba1a66c699ac17e7bd33688115dd879f46fb",
+          "observedSha256": "4fa47a1beda82537495d1a665f71ba1a66c699ac17e7bd33688115dd879f46fb"
+         }
+        ]
+       }
+      },
+      "customizedZip": {
+       "status": "PASS",
+       "reason": "ZIP html entries equal the customized export byte for byte",
+       "measurements": {
+        "zipSha256": "f783c38128fc03114b3571f62e83f1a300b1094fec877f18eba910f7318bc68a",
+        "entries": 14,
+        "files": [
+         {
+          "path": "printable-invoice/html/index.html",
+          "expectedSha256": "db0f85bc153a605c9c4042ba8922b3463c0325af064fe5f8df24d218957ac8d1",
+          "observedSha256": "db0f85bc153a605c9c4042ba8922b3463c0325af064fe5f8df24d218957ac8d1"
+         },
+         {
+          "path": "printable-invoice/html/style.css",
+          "expectedSha256": "cfa1818f568af6738b80bd87eeb6e2be91e7484e261de8565ddf0c93cc6a989d",
+          "observedSha256": "cfa1818f568af6738b80bd87eeb6e2be91e7484e261de8565ddf0c93cc6a989d"
+         },
+         {
+          "path": "printable-invoice/html/script.js",
+          "expectedSha256": "4fa47a1beda82537495d1a665f71ba1a66c699ac17e7bd33688115dd879f46fb",
+          "observedSha256": "4fa47a1beda82537495d1a665f71ba1a66c699ac17e7bd33688115dd879f46fb"
+         }
+        ],
+        "control": "accent",
+        "value": "#3D8BFF"
+       }
+      },
+      "keyboard": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Keyboard interaction is outside automated scope"
+      },
+      "pointer": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Pointer interaction is outside automated scope"
+      },
+      "automatedAccessibility": {
+       "status": "NOT_TESTED",
+       "reason": "Evaluated in another profile of this attempt"
+      },
+      "manualAccessibility": {
+       "status": "MANUAL_REVIEW",
+       "reason": "Manual accessibility review is required; automated checks are not certification"
+      },
+      "print": {
+       "status": "NOT_TESTED",
+       "reason": "Screen-only run"
+      }
+     },
+     "failures": []
+    }
+   ]
+  }
+ ],
+ "artifacts": []
+}

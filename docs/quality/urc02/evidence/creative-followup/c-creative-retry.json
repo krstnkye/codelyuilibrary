@@ -1,0 +1,314 @@
+{
+  "revision": "a656a11fac30a2918c6aa59947ee8c3cc9aae4ed",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "browser": "156.0.8078.79",
+  "routes": {
+    "home": [
+      {
+        "readyMs": 2992,
+        "decodedJsBytes": 4901106,
+        "heapBytes": 26664028
+      },
+      {
+        "readyMs": 3060,
+        "decodedJsBytes": 4901106,
+        "heapBytes": 37319262
+      },
+      {
+        "readyMs": 4254,
+        "decodedJsBytes": 4901106,
+        "heapBytes": 29700000
+      }
+    ],
+    "create/studio": [
+      549,
+      392,
+      475
+    ],
+    "create/atlas": [
+      519,
+      388,
+      555
+    ],
+    "create/director": [
+      626,
+      543,
+      666
+    ],
+    "create/2050": [
+      513,
+      302,
+      550
+    ]
+  },
+  "exports": {
+    "echo": {
+      "bytes": 34144,
+      "sha256": "4ac78d3fad986b6bd29d76a0ae054739bdc8f9a25f5cbba6328b3f649d7d49f9",
+      "expectedName": "QA echo",
+      "renderedStandaloneName": "QA echo",
+      "standaloneNameApplied": true,
+      "playgroundDialogRemainedOpen": false,
+      "playgroundName": "QA echo"
+    },
+    "monolith": {
+      "bytes": 32042,
+      "sha256": "76df22387a7480767f068b47f720c063cab700f4e01620874a4acb1f6e7374c3",
+      "expectedName": "QA monolith",
+      "renderedStandaloneName": "QA monolith",
+      "standaloneNameApplied": true,
+      "playgroundDialogRemainedOpen": false,
+      "playgroundName": "QA monolith"
+    },
+    "chronos": {
+      "bytes": 30313,
+      "sha256": "2a06a632c703dc91e982b68cc98d33599c4e3ecc1c9ed7271a48ec2d483ce289",
+      "expectedName": "QA chronos",
+      "renderedStandaloneName": "QA chronos",
+      "standaloneNameApplied": true,
+      "playgroundDialogRemainedOpen": false,
+      "playgroundName": "QA chronos"
+    }
+  },
+  "checks": [
+    {
+      "name": "route:create/studio",
+      "state": "pass",
+      "result": {
+        "route": "#create/studio"
+      }
+    },
+    {
+      "name": "route:create/atlas",
+      "state": "pass",
+      "result": {
+        "route": "#create/atlas"
+      }
+    },
+    {
+      "name": "route:create/director",
+      "state": "pass",
+      "result": {
+        "route": "#create/director"
+      }
+    },
+    {
+      "name": "route:create/2050",
+      "state": "pass",
+      "result": {
+        "route": "#create/2050"
+      }
+    },
+    {
+      "name": "studio-primary-and-legacy-links",
+      "state": "pass",
+      "result": {
+        "count": 10
+      }
+    },
+    {
+      "name": "studio-keyboard-entry-mobile-desktop",
+      "state": "pass",
+      "result": [
+        {
+          "width": 1440,
+          "theme": "light",
+          "focusAfterNavigation": "H1"
+        },
+        {
+          "width": 390,
+          "theme": "dark",
+          "focusAfterNavigation": "H1"
+        }
+      ]
+    },
+    {
+      "name": "atlas-kit-load-save-download",
+      "state": "pass",
+      "result": {
+        "version": 2,
+        "exportedMotionDuration": 660,
+        "exportedTypeBase": 18
+      }
+    },
+    {
+      "name": "echo:responsive-keyboard-motion",
+      "state": "pass",
+      "result": [
+        {
+          "width": 1440,
+          "ready": 3839,
+          "viewport": 546,
+          "scroll": 546,
+          "reduced": false,
+          "heap": 1718095
+        },
+        {
+          "width": 390,
+          "ready": 904,
+          "viewport": 368,
+          "scroll": 368,
+          "reduced": true,
+          "heap": 1746004
+        }
+      ]
+    },
+    {
+      "name": "echo:standalone-name",
+      "state": "pass",
+      "result": {
+        "expected": "QA echo",
+        "observed": "QA echo"
+      }
+    },
+    {
+      "name": "echo:persist-download-playground",
+      "state": "pass",
+      "result": {
+        "bytes": 34144,
+        "sha256": "4ac78d3fad986b6bd29d76a0ae054739bdc8f9a25f5cbba6328b3f649d7d49f9"
+      }
+    },
+    {
+      "name": "monolith:responsive-keyboard-motion",
+      "state": "pass",
+      "result": [
+        {
+          "width": 1440,
+          "ready": 799,
+          "viewport": 546,
+          "scroll": 546,
+          "reduced": false,
+          "heap": 4825832
+        },
+        {
+          "width": 390,
+          "ready": 533,
+          "viewport": 368,
+          "scroll": 368,
+          "reduced": true,
+          "heap": 6895129
+        }
+      ]
+    },
+    {
+      "name": "monolith:standalone-name",
+      "state": "pass",
+      "result": {
+        "expected": "QA monolith",
+        "observed": "QA monolith"
+      }
+    },
+    {
+      "name": "monolith:persist-download-playground",
+      "state": "pass",
+      "result": {
+        "bytes": 32042,
+        "sha256": "76df22387a7480767f068b47f720c063cab700f4e01620874a4acb1f6e7374c3"
+      }
+    },
+    {
+      "name": "chronos:responsive-keyboard-motion",
+      "state": "pass",
+      "result": [
+        {
+          "width": 1440,
+          "ready": 1299,
+          "viewport": 546,
+          "scroll": 546,
+          "reduced": false,
+          "heap": 1613429
+        },
+        {
+          "width": 390,
+          "ready": 844,
+          "viewport": 368,
+          "scroll": 368,
+          "reduced": true,
+          "heap": 1604545
+        }
+      ]
+    },
+    {
+      "name": "chronos:standalone-name",
+      "state": "pass",
+      "result": {
+        "expected": "QA chronos",
+        "observed": "QA chronos"
+      }
+    },
+    {
+      "name": "chronos:persist-download-playground",
+      "state": "pass",
+      "result": {
+        "bytes": 30313,
+        "sha256": "2a06a632c703dc91e982b68cc98d33599c4e3ecc1c9ed7271a48ec2d483ce289"
+      }
+    }
+  ],
+  "browserErrors": [],
+  "studioDeepLinks": [
+    {
+      "tool": "gradient",
+      "title": "Gradient Maker · Codely UI Library",
+      "errorBoundary": null,
+      "active": true
+    },
+    {
+      "tool": "background",
+      "title": "Background Maker · Codely UI Library",
+      "errorBoundary": null,
+      "active": true
+    },
+    {
+      "tool": "motion",
+      "title": "Motion Studio · Codely UI Library",
+      "errorBoundary": null,
+      "active": true
+    },
+    {
+      "tool": "director",
+      "title": "Motion Director · Codely UI Library",
+      "errorBoundary": null,
+      "active": true
+    },
+    {
+      "tool": "2050",
+      "title": "Codely 2050 · Codely UI Library",
+      "errorBoundary": null,
+      "active": true
+    },
+    {
+      "tool": "atlas",
+      "title": "Design Atlas · Codely UI Library",
+      "errorBoundary": null,
+      "active": true
+    },
+    {
+      "tool": "reference",
+      "title": "Component Reference · Codely UI Library",
+      "errorBoundary": null,
+      "active": true
+    },
+    {
+      "tool": "unified",
+      "title": "Codely Studio · Codely UI Library",
+      "errorBoundary": null,
+      "active": true
+    },
+    {
+      "tool": "packs",
+      "title": "Workflow Packs · Codely UI Library",
+      "errorBoundary": null,
+      "active": true
+    },
+    {
+      "tool": "saved",
+      "title": "My Studio designs · Codely UI Library",
+      "errorBoundary": null,
+      "active": true
+    }
+  ]
+}

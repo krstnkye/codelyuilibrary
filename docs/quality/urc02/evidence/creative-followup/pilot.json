@@ -1,0 +1,2609 @@
+{
+  "schemaVersion": 1,
+  "revision": "a656a11fac30a2918c6aa59947ee8c3cc9aae4ed",
+  "browser": "156.0.8078.79",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logicalCpus": 3,
+  "systemMemoryBytes": 10452434944,
+  "scope": {
+    "widths": [
+      320,
+      390,
+      1440
+    ],
+    "repetitions": 3,
+    "themes": [
+      "light",
+      "dark",
+      "midnight"
+    ],
+    "network": "loopback only; remote requests recorded and blocked",
+    "directFile": "untested by this HTTP probe"
+  },
+  "rows": [
+    {
+      "id": "soft-bounce-button",
+      "category": "buttons",
+      "fingerprint": "69e7497b99e25ffe278fdc31e58b52d4fc7d6b2c7499966ff6a1b6e9b91a5c21",
+      "status": "measured",
+      "startup": [
+        950,
+        816,
+        1037
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 270,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "a.cl-bounce",
+              "w": 161,
+              "h": 51
+            },
+            "maxVisibleArea": 8108,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 1,
+              "running": 1,
+              "longOrInfinite": 1
+            }
+          },
+          "screenshot": "soft-bounce-button-320-light.png"
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "a.cl-bounce",
+              "w": 161,
+              "h": 51
+            },
+            "maxVisibleArea": 8108,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 1,
+              "running": 1,
+              "longOrInfinite": 1
+            }
+          },
+          "screenshot": "soft-bounce-button-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "a.cl-bounce",
+              "w": 161,
+              "h": 51
+            },
+            "maxVisibleArea": 8108,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 1,
+              "running": 1,
+              "longOrInfinite": 1
+            }
+          },
+          "screenshot": "soft-bounce-button-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "a.cl-bounce",
+              "w": 161,
+              "h": 51
+            },
+            "maxVisibleArea": 8108,
+            "contrast": {
+              "sampled": 1,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "soft-bounce-button-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "131a8460fa5328d76d56402f0e4d8c59b603d6153d99d2c237cef7ebc8f506b5",
+        "entries": [
+          {
+            "path": "soft-bounce-button/README.md",
+            "sha256": "b2b9409b049d486fc5e9a4abea040d6e83932578cf12fa82c3606c60e11ed44b",
+            "bytes": 3053
+          },
+          {
+            "path": "soft-bounce-button/html/index.html",
+            "sha256": "bd409e8297bc00afd741450e539107f9256e78d18d164ef310950caea691e8cd",
+            "bytes": 301
+          },
+          {
+            "path": "soft-bounce-button/html/style.css",
+            "sha256": "472357202ec76b8b4708ce5891430fb72268ad666165cea6e2ed839214bbaa54",
+            "bytes": 413
+          },
+          {
+            "path": "soft-bounce-button/react/SoftBounceButton.jsx",
+            "sha256": "9c9b6b2a851827f2769a7403b9022373b85f314aaf7c6b317fffc06f9325f9e6",
+            "bytes": 175
+          },
+          {
+            "path": "soft-bounce-button/react/SoftBounceButton.css",
+            "sha256": "472357202ec76b8b4708ce5891430fb72268ad666165cea6e2ed839214bbaa54",
+            "bytes": 413
+          },
+          {
+            "path": "soft-bounce-button/tsx/SoftBounceButton.tsx",
+            "sha256": "b790d5765374e2408d7f748c206a283a411cd708388e7e11173e4d78912dac0e",
+            "bytes": 188
+          },
+          {
+            "path": "soft-bounce-button/tsx/SoftBounceButton.css",
+            "sha256": "472357202ec76b8b4708ce5891430fb72268ad666165cea6e2ed839214bbaa54",
+            "bytes": 413
+          },
+          {
+            "path": "soft-bounce-button/next/components/SoftBounceButton.tsx",
+            "sha256": "b790d5765374e2408d7f748c206a283a411cd708388e7e11173e4d78912dac0e",
+            "bytes": 188
+          },
+          {
+            "path": "soft-bounce-button/next/components/SoftBounceButton.css",
+            "sha256": "472357202ec76b8b4708ce5891430fb72268ad666165cea6e2ed839214bbaa54",
+            "bytes": 413
+          },
+          {
+            "path": "soft-bounce-button/next/app/soft-bounce-button/page.tsx",
+            "sha256": "49a67675203b87258b2213c6c3353cc4fd8ac26ec3099d38f265abc05726ef40",
+            "bytes": 222
+          },
+          {
+            "path": "soft-bounce-button/systeme/soft-bounce-button.systeme.html",
+            "sha256": "ba3f2e688de062038ef05b41d7d8eb1d0a75fa6b465a4ff01b6b3e21bc2591cc",
+            "bytes": 689
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 7154,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 7154,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 11,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2326919,
+        "runningAnimations": 1,
+        "longRunningAnimations": 1,
+        "frameIntervalsMs": [
+          13.8,
+          2.7,
+          16.5,
+          18.3,
+          20.3,
+          29,
+          15.3,
+          4.2,
+          26,
+          46.8,
+          9.2,
+          27.5
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "highlighted-pricing-card",
+      "category": "cards",
+      "fingerprint": "eec881676a0b71c6a2792803321cdf8c292a5ca59969d68a9096c0716e51b9c6",
+      "status": "measured",
+      "startup": [
+        837,
+        1515,
+        1271
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 270,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-pricecard",
+              "w": 222,
+              "h": 361
+            },
+            "maxVisibleArea": 80142,
+            "contrast": {
+              "sampled": 8,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "highlighted-pricing-card-320-light.png"
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-pricecard",
+              "w": 280,
+              "h": 361
+            },
+            "maxVisibleArea": 101080,
+            "contrast": {
+              "sampled": 8,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "highlighted-pricing-card-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-pricecard",
+              "w": 280,
+              "h": 361
+            },
+            "maxVisibleArea": 101080,
+            "contrast": {
+              "sampled": 8,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "highlighted-pricing-card-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-pricecard",
+              "w": 280,
+              "h": 361
+            },
+            "maxVisibleArea": 101080,
+            "contrast": {
+              "sampled": 8,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "highlighted-pricing-card-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "a7963cf2119287c0897a48296733e246c828825888fb58f028753c55a9e60574",
+        "entries": [
+          {
+            "path": "highlighted-pricing-card/README.md",
+            "sha256": "217797e820e273b5b88e50a354ba4efa01ed5ba666ca4a104acce9799a2d70fa",
+            "bytes": 3965
+          },
+          {
+            "path": "highlighted-pricing-card/html/index.html",
+            "sha256": "b35b4642a181a7561c80bb5b48a0ea5a0e46b0721d7720ed2a4452bc7ffced1f",
+            "bytes": 509
+          },
+          {
+            "path": "highlighted-pricing-card/html/style.css",
+            "sha256": "c6abbd954bd85d7ff00ee817649372e6e731c588e619e26c3c2e255f020ed72a",
+            "bytes": 1045
+          },
+          {
+            "path": "highlighted-pricing-card/react/HighlightedPricingCard.jsx",
+            "sha256": "4163a9bf1566885ce22516d0ed2322bd0c149a1183e7f76d4134dc66cfca5623",
+            "bytes": 397
+          },
+          {
+            "path": "highlighted-pricing-card/react/HighlightedPricingCard.css",
+            "sha256": "c6abbd954bd85d7ff00ee817649372e6e731c588e619e26c3c2e255f020ed72a",
+            "bytes": 1045
+          },
+          {
+            "path": "highlighted-pricing-card/tsx/HighlightedPricingCard.tsx",
+            "sha256": "17a6a14c7b3ec13876f101dd7807a9c86fe19b9ab0b54b25530b04d26775319e",
+            "bytes": 410
+          },
+          {
+            "path": "highlighted-pricing-card/tsx/HighlightedPricingCard.css",
+            "sha256": "c6abbd954bd85d7ff00ee817649372e6e731c588e619e26c3c2e255f020ed72a",
+            "bytes": 1045
+          },
+          {
+            "path": "highlighted-pricing-card/next/components/HighlightedPricingCard.tsx",
+            "sha256": "17a6a14c7b3ec13876f101dd7807a9c86fe19b9ab0b54b25530b04d26775319e",
+            "bytes": 410
+          },
+          {
+            "path": "highlighted-pricing-card/next/components/HighlightedPricingCard.css",
+            "sha256": "c6abbd954bd85d7ff00ee817649372e6e731c588e619e26c3c2e255f020ed72a",
+            "bytes": 1045
+          },
+          {
+            "path": "highlighted-pricing-card/next/app/highlighted-pricing-card/page.tsx",
+            "sha256": "141437736102f63c31b4ce28fce3f8019838afca748163f016e90228c9e2ef77",
+            "bytes": 246
+          },
+          {
+            "path": "highlighted-pricing-card/tailwind/highlighted-pricing-card.tailwind.html",
+            "sha256": "5b8e53ca9b99cc6538ff5c6e5ab57b28200894e4e4826959735e814216071acf",
+            "bytes": 1093
+          },
+          {
+            "path": "highlighted-pricing-card/systeme/highlighted-pricing-card.systeme.html",
+            "sha256": "d473dbabeb6ef1132e1b4992cfde2686d9cea857ecacb083d0e4b0bfa7985093",
+            "bytes": 1529
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": true,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 117936,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 117936,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 20,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2323380,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          2.4,
+          15.4,
+          15.6,
+          46.2,
+          4.1,
+          18.6,
+          15.4,
+          14.6,
+          49.5,
+          3.1,
+          14.8,
+          19.2
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "inline-date-picker",
+      "category": "calendar",
+      "fingerprint": "b821fbda25cedecc60e5c39de3b240ebd10b723b2f53e05233683fb9390f5293",
+      "status": "measured",
+      "startup": [
+        2097,
+        791,
+        1601
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 270,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cle-dp",
+              "w": 222,
+              "h": 269
+            },
+            "maxVisibleArea": 59794,
+            "contrast": {
+              "sampled": 31,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "inline-date-picker-320-light.png"
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cle-dp",
+              "w": 292,
+              "h": 313
+            },
+            "maxVisibleArea": 91309,
+            "contrast": {
+              "sampled": 31,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "inline-date-picker-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cle-dp",
+              "w": 320,
+              "h": 333
+            },
+            "maxVisibleArea": 106465,
+            "contrast": {
+              "sampled": 31,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "inline-date-picker-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cle-dp",
+              "w": 292,
+              "h": 313
+            },
+            "maxVisibleArea": 91309,
+            "contrast": {
+              "sampled": 31,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "inline-date-picker-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "edbe7df87fdd2b8fcd6958130da31ff8d20faa227e9212ecc161826a732822ff",
+        "entries": [
+          {
+            "path": "inline-date-picker/README.md",
+            "sha256": "f9c1199c234e981f44a89f417c810b4fce424ce43ae6217a48074c1058b86b14",
+            "bytes": 3745
+          },
+          {
+            "path": "inline-date-picker/html/index.html",
+            "sha256": "7520cee2349e755749b62b4ebbae4eadde504e4d9ba44ceb237338844aee4320",
+            "bytes": 798
+          },
+          {
+            "path": "inline-date-picker/html/style.css",
+            "sha256": "8cd4f9157c0ef1fcc002f3200a44d1dc61a645e13c0dc0fee79a1412876c824e",
+            "bytes": 1432
+          },
+          {
+            "path": "inline-date-picker/html/script.js",
+            "sha256": "f0402b6b15e41fd09ba4fcabab768f5550fb885449fb74d1df4585942eb02d8c",
+            "bytes": 2201
+          },
+          {
+            "path": "inline-date-picker/react/InlineDatePicker.jsx",
+            "sha256": "cfc575e647d62a310cc42dc6c8340effcdfaddf4a85ab598d15db081f6563356",
+            "bytes": 3237
+          },
+          {
+            "path": "inline-date-picker/react/InlineDatePicker.css",
+            "sha256": "8cd4f9157c0ef1fcc002f3200a44d1dc61a645e13c0dc0fee79a1412876c824e",
+            "bytes": 1432
+          },
+          {
+            "path": "inline-date-picker/tsx/InlineDatePicker.tsx",
+            "sha256": "68e55f3d1aeb023988d02b8f19d50615955d2eebe33bd21e083f7547977db57b",
+            "bytes": 1049
+          },
+          {
+            "path": "inline-date-picker/tsx/InlineDatePicker.behavior.ts",
+            "sha256": "5ca33aeda71d2ac6f0f179afebd23f7d80311ffe947406b8348ecbcdd0bdc4e7",
+            "bytes": 2441
+          },
+          {
+            "path": "inline-date-picker/tsx/InlineDatePicker.css",
+            "sha256": "8cd4f9157c0ef1fcc002f3200a44d1dc61a645e13c0dc0fee79a1412876c824e",
+            "bytes": 1432
+          },
+          {
+            "path": "inline-date-picker/next/components/InlineDatePicker.tsx",
+            "sha256": "f5406a6b24f5ecf002ebe0451552f6265f6deb67bfcac128b4a835f3aff194d8",
+            "bytes": 1064
+          },
+          {
+            "path": "inline-date-picker/next/components/InlineDatePicker.behavior.ts",
+            "sha256": "5ca33aeda71d2ac6f0f179afebd23f7d80311ffe947406b8348ecbcdd0bdc4e7",
+            "bytes": 2441
+          },
+          {
+            "path": "inline-date-picker/next/components/InlineDatePicker.css",
+            "sha256": "8cd4f9157c0ef1fcc002f3200a44d1dc61a645e13c0dc0fee79a1412876c824e",
+            "bytes": 1432
+          },
+          {
+            "path": "inline-date-picker/next/app/inline-date-picker/page.tsx",
+            "sha256": "fda7828a42e44474098d88fbb7fc9b90c832fa4d07b8038d7de0e68b9febdc2a",
+            "bytes": 222
+          },
+          {
+            "path": "inline-date-picker/systeme/inline-date-picker.systeme.html",
+            "sha256": "4a6b299a6215ad8f7b9eee73f6de8358c563bf1797a9a8b49378f245ec66f377",
+            "bytes": 4545
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 106465,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 106465,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 57,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2388503,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          6.8,
+          10,
+          20.4,
+          58.7,
+          7.9,
+          15.1,
+          14.2,
+          63.9,
+          10.9,
+          11.3,
+          76.6,
+          0.6
+        ]
+      },
+      "investigate": {
+        "startup": true,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "social-share-row",
+      "category": "social",
+      "fingerprint": "1f30b75cf6852c8289adc72856b42a5c54358f9e28f871305d3fe4273893a5a7",
+      "status": "measured",
+      "startup": [
+        1102,
+        627,
+        1008
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 270,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-sharerow",
+              "w": 211,
+              "h": 34
+            },
+            "maxVisibleArea": 7181,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "social-share-row-320-light.png"
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-sharerow",
+              "w": 211,
+              "h": 34
+            },
+            "maxVisibleArea": 7181,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "social-share-row-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-sharerow",
+              "w": 211,
+              "h": 34
+            },
+            "maxVisibleArea": 7181,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "social-share-row-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-sharerow",
+              "w": 211,
+              "h": 34
+            },
+            "maxVisibleArea": 7181,
+            "contrast": {
+              "sampled": 4,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "social-share-row-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "2bb630071450ffe354d90d7f2104ab4a6136d29d491c0cca88ed4cc504addf90",
+        "entries": [
+          {
+            "path": "social-share-row/README.md",
+            "sha256": "71f5677e4d663fc3ccf68444f915d25499d0165462ebeca9c1604b406574d82b",
+            "bytes": 3054
+          },
+          {
+            "path": "social-share-row/html/index.html",
+            "sha256": "e3e006d6a4895c8d58fc739f1f661ab1e3f82dde431fbb370d39522e98dd900e",
+            "bytes": 767
+          },
+          {
+            "path": "social-share-row/html/style.css",
+            "sha256": "670bca784e92b7c2b7d67a1c890149abd79139719a6170a22ff07d576a795943",
+            "bytes": 482
+          },
+          {
+            "path": "social-share-row/react/SocialShareRow.jsx",
+            "sha256": "584c6985490f896f526b0edf4ae69744332b7a559bd966468958bfbbcbe88f7c",
+            "bytes": 687
+          },
+          {
+            "path": "social-share-row/react/SocialShareRow.css",
+            "sha256": "670bca784e92b7c2b7d67a1c890149abd79139719a6170a22ff07d576a795943",
+            "bytes": 482
+          },
+          {
+            "path": "social-share-row/tsx/SocialShareRow.tsx",
+            "sha256": "acd95bbbdb528e720baa952d053ac7befdcb9247a1cf3c000d0f3764ffe2cf29",
+            "bytes": 700
+          },
+          {
+            "path": "social-share-row/tsx/SocialShareRow.css",
+            "sha256": "670bca784e92b7c2b7d67a1c890149abd79139719a6170a22ff07d576a795943",
+            "bytes": 482
+          },
+          {
+            "path": "social-share-row/next/components/SocialShareRow.tsx",
+            "sha256": "acd95bbbdb528e720baa952d053ac7befdcb9247a1cf3c000d0f3764ffe2cf29",
+            "bytes": 700
+          },
+          {
+            "path": "social-share-row/next/components/SocialShareRow.css",
+            "sha256": "670bca784e92b7c2b7d67a1c890149abd79139719a6170a22ff07d576a795943",
+            "bytes": 482
+          },
+          {
+            "path": "social-share-row/next/app/social-share-row/page.tsx",
+            "sha256": "7d5e2cbbcc1d703d4eb88b271b0607dc5ee2d29112fc339b7711c35ab14d58c2",
+            "bytes": 214
+          },
+          {
+            "path": "social-share-row/systeme/social-share-row.systeme.html",
+            "sha256": "df998ce8e0c494e042244314e392a543032a0c3e911235b3d483def7e93a13c9",
+            "bytes": 1224
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 12716,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 48416,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 16,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2320084,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.7,
+          30.2,
+          1.9,
+          17,
+          16.5,
+          17.7,
+          15.6,
+          16.7,
+          16.5,
+          18.8,
+          14.7,
+          16.5
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "collapsible-print-preview",
+      "category": "print",
+      "fingerprint": "dcf1ed0ad24e7e9e367756fc83f2fa4608fedf0f3b45505f818103b04cca8545",
+      "status": "measured",
+      "startup": [
+        654,
+        609,
+        522
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 270,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "details.cl-pprev",
+              "w": 175,
+              "h": 40
+            },
+            "maxVisibleArea": 17196,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "collapsible-print-preview-320-light.png"
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "details.cl-pprev",
+              "w": 175,
+              "h": 40
+            },
+            "maxVisibleArea": 17196,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "collapsible-print-preview-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "details.cl-pprev",
+              "w": 175,
+              "h": 40
+            },
+            "maxVisibleArea": 17196,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "collapsible-print-preview-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "details.cl-pprev",
+              "w": 175,
+              "h": 40
+            },
+            "maxVisibleArea": 17196,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "collapsible-print-preview-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "dce4709b37d69a391b5814d5ee2fe81ed38ac3eb72e1243a58058bc07866e0f3",
+        "entries": [
+          {
+            "path": "collapsible-print-preview/README.md",
+            "sha256": "da6d65bf97127154df7393f0e8e898d8e735848f561bb18dddda7123dfc193a2",
+            "bytes": 3797
+          },
+          {
+            "path": "collapsible-print-preview/html/index.html",
+            "sha256": "ac80985b3b4b34b148603d173f694f6ad0735261e9f3d882f1db0c7a5bb025e4",
+            "bytes": 446
+          },
+          {
+            "path": "collapsible-print-preview/html/style.css",
+            "sha256": "15612ea8727529d4936e5a74e7fcb3b537c7fc6f14fc057451350f869659ea8c",
+            "bytes": 679
+          },
+          {
+            "path": "collapsible-print-preview/html/script.js",
+            "sha256": "fc6918a31dd30166d040585422f6220932578fb2b8c4cf9781e05cb22bc8de45",
+            "bytes": 319
+          },
+          {
+            "path": "collapsible-print-preview/react/CollapsiblePrintPreview.jsx",
+            "sha256": "952da7b70ee2d51ef395d35816cc9928fa9b06d5233414f97826335eddf391cb",
+            "bytes": 952
+          },
+          {
+            "path": "collapsible-print-preview/react/CollapsiblePrintPreview.css",
+            "sha256": "15612ea8727529d4936e5a74e7fcb3b537c7fc6f14fc057451350f869659ea8c",
+            "bytes": 679
+          },
+          {
+            "path": "collapsible-print-preview/tsx/CollapsiblePrintPreview.tsx",
+            "sha256": "2193ff7ca172f3322873e5d3202f4e681db023e445ec90bed0b64591f227b3a7",
+            "bytes": 679
+          },
+          {
+            "path": "collapsible-print-preview/tsx/CollapsiblePrintPreview.behavior.ts",
+            "sha256": "38f62d2c65199a17b5a9d23975463e7f999507bb9a30637dbea028070fcd3002",
+            "bytes": 559
+          },
+          {
+            "path": "collapsible-print-preview/tsx/CollapsiblePrintPreview.css",
+            "sha256": "15612ea8727529d4936e5a74e7fcb3b537c7fc6f14fc057451350f869659ea8c",
+            "bytes": 679
+          },
+          {
+            "path": "collapsible-print-preview/next/components/CollapsiblePrintPreview.tsx",
+            "sha256": "f523465871951d445a6457578ea4aeb9711d07a0b8c2625640b0d9c5bfbd8f1c",
+            "bytes": 694
+          },
+          {
+            "path": "collapsible-print-preview/next/components/CollapsiblePrintPreview.behavior.ts",
+            "sha256": "38f62d2c65199a17b5a9d23975463e7f999507bb9a30637dbea028070fcd3002",
+            "bytes": 559
+          },
+          {
+            "path": "collapsible-print-preview/next/components/CollapsiblePrintPreview.css",
+            "sha256": "15612ea8727529d4936e5a74e7fcb3b537c7fc6f14fc057451350f869659ea8c",
+            "bytes": 679
+          },
+          {
+            "path": "collapsible-print-preview/next/app/collapsible-print-preview/page.tsx",
+            "sha256": "f030e0d9fa4a00f6dad13408923906b3f25ecedea966e7eb42a604353961f259",
+            "bytes": 250
+          },
+          {
+            "path": "collapsible-print-preview/systeme/collapsible-print-preview.systeme.html",
+            "sha256": "ce8404f908a6fd99672921248099483bf44e6b90a65a41ff6b56eaadbd9f23d0",
+            "bytes": 1542
+          }
+        ],
+        "customized": false,
+        "htmlCustomization": null,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 30504,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 116604,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 14,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2316662,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          4.4,
+          9.6,
+          21.3,
+          14.8,
+          13.8,
+          16.7,
+          16.5,
+          17.2,
+          16.5,
+          17.7,
+          15.6,
+          17.7
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "image-carousel-slide",
+      "category": "media",
+      "fingerprint": "86a5192705f4c8f58229b55bb7ee802b398b99bd77295870d808daef1e360a2d",
+      "status": "measured",
+      "startup": [
+        576,
+        454,
+        579
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 270,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-carslide",
+              "w": 0,
+              "h": 0
+            },
+            "maxVisibleArea": 1296,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "image-carousel-slide-320-light.png"
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-carslide",
+              "w": 0,
+              "h": 0
+            },
+            "maxVisibleArea": 1296,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "image-carousel-slide-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-carslide",
+              "w": 0,
+              "h": 0
+            },
+            "maxVisibleArea": 1296,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "image-carousel-slide-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-carslide",
+              "w": 0,
+              "h": 0
+            },
+            "maxVisibleArea": 1296,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "image-carousel-slide-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "fd8a9b5f54c9f45589f57a9c08b492fabfa21920c57940b46ba15b8aa46ab17d",
+        "entries": [
+          {
+            "path": "image-carousel-slide/README.md",
+            "sha256": "9535d1dd568f9011b0f3fb1048b55f3194ae2c5fce8a1f9979631d97b0e70612",
+            "bytes": 3232
+          },
+          {
+            "path": "image-carousel-slide/html/index.html",
+            "sha256": "e5ef5b63b526612c37fbbd6ca3f5bee13f0df378b4308bea26992f9012dc78cf",
+            "bytes": 454
+          },
+          {
+            "path": "image-carousel-slide/html/style.css",
+            "sha256": "6773591727afeebb99c51e36bef41060103e722bbe6e68546bd940d739e60c73",
+            "bytes": 721
+          },
+          {
+            "path": "image-carousel-slide/react/ImageCarouselSlide.jsx",
+            "sha256": "13deba60155633b8c6bd5cc4648f4bad45f55cf84b414a9af9f097a7407d94ae",
+            "bytes": 342
+          },
+          {
+            "path": "image-carousel-slide/react/ImageCarouselSlide.css",
+            "sha256": "6773591727afeebb99c51e36bef41060103e722bbe6e68546bd940d739e60c73",
+            "bytes": 721
+          },
+          {
+            "path": "image-carousel-slide/tsx/ImageCarouselSlide.tsx",
+            "sha256": "82b56f422e59d9091703188569e36067a84a13278a81beef349f9c330af2c79d",
+            "bytes": 355
+          },
+          {
+            "path": "image-carousel-slide/tsx/ImageCarouselSlide.css",
+            "sha256": "6773591727afeebb99c51e36bef41060103e722bbe6e68546bd940d739e60c73",
+            "bytes": 721
+          },
+          {
+            "path": "image-carousel-slide/next/components/ImageCarouselSlide.tsx",
+            "sha256": "82b56f422e59d9091703188569e36067a84a13278a81beef349f9c330af2c79d",
+            "bytes": 355
+          },
+          {
+            "path": "image-carousel-slide/next/components/ImageCarouselSlide.css",
+            "sha256": "6773591727afeebb99c51e36bef41060103e722bbe6e68546bd940d739e60c73",
+            "bytes": 721
+          },
+          {
+            "path": "image-carousel-slide/next/app/image-carousel-slide/page.tsx",
+            "sha256": "1deebb96fb4315de9566c854278b4b6248e66de94e6630a9a09083c780bf2da7",
+            "bytes": 230
+          },
+          {
+            "path": "image-carousel-slide/systeme/image-carousel-slide.systeme.html",
+            "sha256": "067a280a04cabec0ba4c8c6e3fd561989c9ee8bde652bffbda0d5f8842ef5bd6",
+            "bytes": 1150
+          }
+        ],
+        "customized": false,
+        "htmlCustomization": null,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 78680,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 129600,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 14,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2319436,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          0.4,
+          14.6,
+          12.4,
+          16.7,
+          16.6,
+          16.4,
+          17.1,
+          16.3,
+          17.2,
+          16.4,
+          16.5,
+          16.8
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "definition-tooltip",
+      "category": "tooltips",
+      "fingerprint": "ecf96816b70c3bb3837b2def61887facde5127c63573659ebd723c537ca255dd",
+      "status": "measured",
+      "startup": [
+        1092,
+        711,
+        566
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 270,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "p.cl-defn",
+              "w": 222,
+              "h": 72
+            },
+            "maxVisibleArea": 16553,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "definition-tooltip-320-light.png"
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "p.cl-defn",
+              "w": 292,
+              "h": 48
+            },
+            "maxVisibleArea": 15785,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "definition-tooltip-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "p.cl-defn",
+              "w": 426,
+              "h": 24
+            },
+            "maxVisibleArea": 16404,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "definition-tooltip-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "p.cl-defn",
+              "w": 292,
+              "h": 48
+            },
+            "maxVisibleArea": 15785,
+            "contrast": {
+              "sampled": 2,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "definition-tooltip-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "c46113222b9441bbd7859268ebecccadd30552350e2289cd41f756170eda640a",
+        "entries": [
+          {
+            "path": "definition-tooltip/README.md",
+            "sha256": "4036972195a4c3bfc1dd9b5826f1f111e16c8e145197de3b67716e476b55c7af",
+            "bytes": 3651
+          },
+          {
+            "path": "definition-tooltip/html/index.html",
+            "sha256": "20fcb51beb7bba4d3635d78d832895b33e1577ee4e4b5051653acb6b248953b8",
+            "bytes": 530
+          },
+          {
+            "path": "definition-tooltip/html/style.css",
+            "sha256": "ef9ea7defa7c5271774342c86c20b88774b5fc072ca512ce7a09d780db715ffc",
+            "bytes": 1642
+          },
+          {
+            "path": "definition-tooltip/html/script.js",
+            "sha256": "b08aad379f6f84eebfe00a187f2c185d00cd9bfb36b7d815be4d6a2037fc0574",
+            "bytes": 426
+          },
+          {
+            "path": "definition-tooltip/react/DefinitionTooltip.jsx",
+            "sha256": "6f67990bf5488b9201268e8bb6a13bac628225b30907b647ef876d6527045fa6",
+            "bytes": 1144
+          },
+          {
+            "path": "definition-tooltip/react/DefinitionTooltip.css",
+            "sha256": "ef9ea7defa7c5271774342c86c20b88774b5fc072ca512ce7a09d780db715ffc",
+            "bytes": 1642
+          },
+          {
+            "path": "definition-tooltip/tsx/DefinitionTooltip.tsx",
+            "sha256": "684bbafc3a87d3954b3bd47cf75393cb3197c9fc5d2fa3f23fdcffe623289b10",
+            "bytes": 748
+          },
+          {
+            "path": "definition-tooltip/tsx/DefinitionTooltip.behavior.ts",
+            "sha256": "b285823c99bafde3ce6d0f8a815f25c7f67c0d5a3d540b13128a08aa4026ac2e",
+            "bytes": 666
+          },
+          {
+            "path": "definition-tooltip/tsx/DefinitionTooltip.css",
+            "sha256": "ef9ea7defa7c5271774342c86c20b88774b5fc072ca512ce7a09d780db715ffc",
+            "bytes": 1642
+          },
+          {
+            "path": "definition-tooltip/next/components/DefinitionTooltip.tsx",
+            "sha256": "f0d0b6665b0105e44da317c859295f01f3a499f28e364c050e2d2d67ea70f256",
+            "bytes": 763
+          },
+          {
+            "path": "definition-tooltip/next/components/DefinitionTooltip.behavior.ts",
+            "sha256": "b285823c99bafde3ce6d0f8a815f25c7f67c0d5a3d540b13128a08aa4026ac2e",
+            "bytes": 666
+          },
+          {
+            "path": "definition-tooltip/next/components/DefinitionTooltip.css",
+            "sha256": "ef9ea7defa7c5271774342c86c20b88774b5fc072ca512ce7a09d780db715ffc",
+            "bytes": 1642
+          },
+          {
+            "path": "definition-tooltip/next/app/definition-tooltip/page.tsx",
+            "sha256": "3e52c49d33bcaead1f6b66b52b2a6b3b12505e972ad56b5a195f3a98124e5fd2",
+            "bytes": 225
+          },
+          {
+            "path": "definition-tooltip/systeme/definition-tooltip.systeme.html",
+            "sha256": "03622dc4a1206156f750e1031b55d67630086becbf839d0db5687e4852bbf18f",
+            "bytes": 2706
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 17952,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 13756,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 13,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2324639,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          1.1,
+          0.7,
+          16.6,
+          16.7,
+          16.8,
+          16.7,
+          17.3,
+          15.9,
+          17.9,
+          15.8,
+          16.6,
+          16.5
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "dot-grid-pattern-background",
+      "category": "backgrounds",
+      "fingerprint": "915e423c7009627a7ac8d3920ec0e6ecc8ea92084ff43e362dc01149ca771ed6",
+      "status": "measured",
+      "startup": [
+        1293,
+        582,
+        1554
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 270,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-dotbg",
+              "w": 222,
+              "h": 200
+            },
+            "maxVisibleArea": 44400,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "dot-grid-pattern-background-320-light.png"
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-dotbg",
+              "w": 292,
+              "h": 200
+            },
+            "maxVisibleArea": 58400,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "dot-grid-pattern-background-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-dotbg",
+              "w": 790,
+              "h": 200
+            },
+            "maxVisibleArea": 158000,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "dot-grid-pattern-background-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-dotbg",
+              "w": 292,
+              "h": 200
+            },
+            "maxVisibleArea": 58400,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "dot-grid-pattern-background-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "9bd77beae2360c95fddf4fe132e7c82a8ba217fce53973c6e40d774978c89e2b",
+        "entries": [
+          {
+            "path": "dot-grid-pattern-background/README.md",
+            "sha256": "0a26acb3c183993f4776c36e07ae20add869f99c2becc0ebabe6ffe7c529fce3",
+            "bytes": 3269
+          },
+          {
+            "path": "dot-grid-pattern-background/html/index.html",
+            "sha256": "b56046e5a3f5f8aa71e4eb064fd28bce47ce15b90fdd54ac59d7b553e9f4d0ab",
+            "bytes": 326
+          },
+          {
+            "path": "dot-grid-pattern-background/html/style.css",
+            "sha256": "f72af15e8c3c8d9c0ea3ff064903d508ae16c861594de36a2a0b7a760a4f9146",
+            "bytes": 170
+          },
+          {
+            "path": "dot-grid-pattern-background/react/DotGridPatternBackground.jsx",
+            "sha256": "84f63911a9380da0a65a936f4077bae23cf5a41b45ad4fb4191f7bf4e855b4e9",
+            "bytes": 217
+          },
+          {
+            "path": "dot-grid-pattern-background/react/DotGridPatternBackground.css",
+            "sha256": "f72af15e8c3c8d9c0ea3ff064903d508ae16c861594de36a2a0b7a760a4f9146",
+            "bytes": 170
+          },
+          {
+            "path": "dot-grid-pattern-background/tsx/DotGridPatternBackground.tsx",
+            "sha256": "390bbbc88f3ae25c18c80b83029c92355be0197a887da72e5c4e82baf1fd1ac4",
+            "bytes": 230
+          },
+          {
+            "path": "dot-grid-pattern-background/tsx/DotGridPatternBackground.css",
+            "sha256": "f72af15e8c3c8d9c0ea3ff064903d508ae16c861594de36a2a0b7a760a4f9146",
+            "bytes": 170
+          },
+          {
+            "path": "dot-grid-pattern-background/next/components/DotGridPatternBackground.tsx",
+            "sha256": "390bbbc88f3ae25c18c80b83029c92355be0197a887da72e5c4e82baf1fd1ac4",
+            "bytes": 230
+          },
+          {
+            "path": "dot-grid-pattern-background/next/components/DotGridPatternBackground.css",
+            "sha256": "f72af15e8c3c8d9c0ea3ff064903d508ae16c861594de36a2a0b7a760a4f9146",
+            "bytes": 170
+          },
+          {
+            "path": "dot-grid-pattern-background/next/app/dot-grid-pattern-background/page.tsx",
+            "sha256": "144181452dc6e659ffcbab3be471ff18ba77c35882a83e158d9428e666f853af",
+            "bytes": 255
+          },
+          {
+            "path": "dot-grid-pattern-background/systeme/dot-grid-pattern-background.systeme.html",
+            "sha256": "a4ef9005d39f70ecd6de458b741cd61ab00fba3a8c5dcf08e687c24dde868c5d",
+            "bytes": 471
+          }
+        ],
+        "customized": false,
+        "htmlCustomization": null,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 74800,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 284800,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 11,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2309663,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          1,
+          10.9,
+          12.8,
+          25.2,
+          8.4,
+          37.7,
+          15.8,
+          13,
+          17,
+          16.2,
+          16.7,
+          17.5
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "six-digit-verification-entry",
+      "category": "auth",
+      "fingerprint": "d8d47aad631abd95d9b557e32350849ebb2338a9166eef4fd4f18b8d6ef27883",
+      "status": "measured",
+      "startup": [
+        1125,
+        811,
+        865
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 270,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-2fa",
+              "w": 222,
+              "h": 370
+            },
+            "maxVisibleArea": 82147,
+            "contrast": {
+              "sampled": 5,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "six-digit-verification-entry-320-light.png"
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-2fa",
+              "w": 292,
+              "h": 320
+            },
+            "maxVisibleArea": 93331,
+            "contrast": {
+              "sampled": 5,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "six-digit-verification-entry-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-2fa",
+              "w": 380,
+              "h": 336
+            },
+            "maxVisibleArea": 127538,
+            "contrast": {
+              "sampled": 5,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "six-digit-verification-entry-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-2fa",
+              "w": 292,
+              "h": 320
+            },
+            "maxVisibleArea": 93331,
+            "contrast": {
+              "sampled": 5,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "six-digit-verification-entry-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "7cfad3237ed592278dd94f146fc635662afb8fc462b0662d96c7208336b5608e",
+        "entries": [
+          {
+            "path": "six-digit-verification-entry/README.md",
+            "sha256": "7e349dbb42ad8dd77452b6aa4b6775865feb76df8328fe18bdbc8ae2c768e664",
+            "bytes": 4002
+          },
+          {
+            "path": "six-digit-verification-entry/html/index.html",
+            "sha256": "ae98bceeb0aedf7d2e2fdb6a929dc4234618e0e605333db84f9821c2ab20efcc",
+            "bytes": 1165
+          },
+          {
+            "path": "six-digit-verification-entry/html/style.css",
+            "sha256": "3f08d2ddf0c894b404bff630b4cb75788870751068178c759d4fbf04bc84e0f6",
+            "bytes": 1215
+          },
+          {
+            "path": "six-digit-verification-entry/html/script.js",
+            "sha256": "f8531ca5976e95e4ca31525c7b98d0d172f3a776d7b645d3bb4a8cf1b07052e5",
+            "bytes": 287
+          },
+          {
+            "path": "six-digit-verification-entry/react/SixDigitVerificationEntry.jsx",
+            "sha256": "48832e8b718e8223bbd26124925378aa665aab3d1426059c21eb51d16fb68115",
+            "bytes": 1684
+          },
+          {
+            "path": "six-digit-verification-entry/react/SixDigitVerificationEntry.css",
+            "sha256": "3f08d2ddf0c894b404bff630b4cb75788870751068178c759d4fbf04bc84e0f6",
+            "bytes": 1215
+          },
+          {
+            "path": "six-digit-verification-entry/tsx/SixDigitVerificationEntry.tsx",
+            "sha256": "155b4cf769c3c8966962d2c448a424379f12155675a8c3a8c073ef73dde7fcfe",
+            "bytes": 1449
+          },
+          {
+            "path": "six-digit-verification-entry/tsx/SixDigitVerificationEntry.behavior.ts",
+            "sha256": "e157154a0fc99174195f5e59473c1785e214cd02ed5f76d3252673a71493ffaa",
+            "bytes": 527
+          },
+          {
+            "path": "six-digit-verification-entry/tsx/SixDigitVerificationEntry.css",
+            "sha256": "3f08d2ddf0c894b404bff630b4cb75788870751068178c759d4fbf04bc84e0f6",
+            "bytes": 1215
+          },
+          {
+            "path": "six-digit-verification-entry/next/components/SixDigitVerificationEntry.tsx",
+            "sha256": "6a0fbdc362a10dbd865a7d1b0adae36a3b38485ed19f5f5b8241690686de781f",
+            "bytes": 1464
+          },
+          {
+            "path": "six-digit-verification-entry/next/components/SixDigitVerificationEntry.behavior.ts",
+            "sha256": "e157154a0fc99174195f5e59473c1785e214cd02ed5f76d3252673a71493ffaa",
+            "bytes": 527
+          },
+          {
+            "path": "six-digit-verification-entry/next/components/SixDigitVerificationEntry.css",
+            "sha256": "3f08d2ddf0c894b404bff630b4cb75788870751068178c759d4fbf04bc84e0f6",
+            "bytes": 1215
+          },
+          {
+            "path": "six-digit-verification-entry/next/app/six-digit-verification-entry/page.tsx",
+            "sha256": "ff781423ffbeab8e69fa6f821de5b44138ad7f78eba62aa6f262f9fb6959477d",
+            "bytes": 259
+          },
+          {
+            "path": "six-digit-verification-entry/systeme/six-digit-verification-entry.systeme.html",
+            "sha256": "5fe717642ca913afa3c0940fe817ee123b5a029e448d4d3a27a3d23954015af2",
+            "bytes": 2761
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 105468,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 113240,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 24,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2362896,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          49.3,
+          7.5,
+          17,
+          13.6,
+          53.9,
+          4.3,
+          7.5,
+          20.3,
+          13.4,
+          17.8,
+          34.9,
+          14.3
+        ]
+      },
+      "investigate": {
+        "startup": false,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "user-menu-dropdown",
+      "category": "avatars",
+      "fingerprint": "2ba4e2c31c45e2275d75b9dc20390d5efe3c4c0220107d0f7ee1e4b8368f0f9f",
+      "status": "blocked",
+      "startup": [
+        2221,
+        3221,
+        3781
+      ],
+      "profiles": [],
+      "failures": [
+        "page.reload: Timeout 8000ms exceeded."
+      ],
+      "export": null,
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 23,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2352655,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          47,
+          12.6,
+          11.7,
+          13.6,
+          53.2,
+          11.4,
+          10.2,
+          8.9,
+          17,
+          61.7,
+          10.6,
+          15.3
+        ]
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "metric-dashboard-row",
+      "category": "tables",
+      "fingerprint": "3918c83b3c22d8212b6ccaedc78ef0f6b4743ccd6256d5d156aeb8b6fc09286f",
+      "status": "blocked",
+      "startup": [
+        3612,
+        4406,
+        2607
+      ],
+      "profiles": [],
+      "failures": [
+        "page.reload: Timeout 8000ms exceeded."
+      ],
+      "export": null,
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 29,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2316197,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          61.7,
+          17.2,
+          18.7,
+          57.7,
+          5.4,
+          21,
+          9.4,
+          17.3,
+          59.1,
+          12,
+          11.1,
+          58.5
+        ]
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    },
+    {
+      "id": "frosted-glass-plan-card",
+      "category": "glass",
+      "fingerprint": "883c81d0a9b6527de82eeb90e7bfcc3cd20aea9cc4c7e481c071f910a2f0103a",
+      "status": "measured",
+      "startup": [
+        2104,
+        1710,
+        1476
+      ],
+      "profiles": [
+        {
+          "width": 320,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 270,
+            "scrollWidth": 270,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-glc-bg",
+              "w": 222,
+              "h": 285
+            },
+            "maxVisibleArea": 63270,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "frosted-glass-plan-card-320-light.png"
+        },
+        {
+          "width": 390,
+          "theme": "light",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-glc-bg",
+              "w": 292,
+              "h": 263
+            },
+            "maxVisibleArea": 76650,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "frosted-glass-plan-card-390-light.png"
+        },
+        {
+          "width": 1440,
+          "theme": "dark",
+          "reducedMotion": "no-preference",
+          "measurements": {
+            "vw": 838,
+            "scrollWidth": 838,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-glc-bg",
+              "w": 380,
+              "h": 307
+            },
+            "maxVisibleArea": 116470,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "frosted-glass-plan-card-1440-dark.png"
+        },
+        {
+          "width": 390,
+          "theme": "midnight",
+          "reducedMotion": "reduce",
+          "measurements": {
+            "vw": 340,
+            "scrollWidth": 340,
+            "overflowX": false,
+            "offenders": [],
+            "root": {
+              "el": "div.cl-glc-bg",
+              "w": 292,
+              "h": 263
+            },
+            "maxVisibleArea": 76650,
+            "contrast": {
+              "sampled": 0,
+              "low": [],
+              "lowCount": 0
+            },
+            "motion": {
+              "animations": 0,
+              "running": 0,
+              "longOrInfinite": 0
+            }
+          },
+          "screenshot": "frosted-glass-plan-card-390-midnight.png"
+        }
+      ],
+      "failures": [],
+      "export": {
+        "archiveSha256": "70594007463276cd8836722b18191b59378a33ce156333d451772a5833b9ba1a",
+        "entries": [
+          {
+            "path": "frosted-glass-plan-card/README.md",
+            "sha256": "c8243955fab1a0ef937f0e87de88c402febc8ec20451f0559f734e824c4eee49",
+            "bytes": 3240
+          },
+          {
+            "path": "frosted-glass-plan-card/html/index.html",
+            "sha256": "08c5ee438195bd07ffc0634679eb616b149bb0773592f4729b7e8b77a9235f1e",
+            "bytes": 398
+          },
+          {
+            "path": "frosted-glass-plan-card/html/style.css",
+            "sha256": "47e41dfc3899c85b7619e368d130ba7f27c7db69f2624b3e03b66ab1a1e211b7",
+            "bytes": 965
+          },
+          {
+            "path": "frosted-glass-plan-card/react/FrostedGlassPlanCard.jsx",
+            "sha256": "9bed9efc9a4d7eb9198cc18e51889402b3dee1c2c5e9a43f8110137df8fe4714",
+            "bytes": 279
+          },
+          {
+            "path": "frosted-glass-plan-card/react/FrostedGlassPlanCard.css",
+            "sha256": "47e41dfc3899c85b7619e368d130ba7f27c7db69f2624b3e03b66ab1a1e211b7",
+            "bytes": 965
+          },
+          {
+            "path": "frosted-glass-plan-card/tsx/FrostedGlassPlanCard.tsx",
+            "sha256": "8114bfa5e0d6545b40da133077e80cd16bfbf6011dc55d67428204b12b035523",
+            "bytes": 292
+          },
+          {
+            "path": "frosted-glass-plan-card/tsx/FrostedGlassPlanCard.css",
+            "sha256": "47e41dfc3899c85b7619e368d130ba7f27c7db69f2624b3e03b66ab1a1e211b7",
+            "bytes": 965
+          },
+          {
+            "path": "frosted-glass-plan-card/next/components/FrostedGlassPlanCard.tsx",
+            "sha256": "8114bfa5e0d6545b40da133077e80cd16bfbf6011dc55d67428204b12b035523",
+            "bytes": 292
+          },
+          {
+            "path": "frosted-glass-plan-card/next/components/FrostedGlassPlanCard.css",
+            "sha256": "47e41dfc3899c85b7619e368d130ba7f27c7db69f2624b3e03b66ab1a1e211b7",
+            "bytes": 965
+          },
+          {
+            "path": "frosted-glass-plan-card/next/app/frosted-glass-plan-card/page.tsx",
+            "sha256": "bc1d794dcc800d62f15278b4709ad51e23fa90c3153b9fda5b31df76a247519a",
+            "bytes": 239
+          },
+          {
+            "path": "frosted-glass-plan-card/systeme/frosted-glass-plan-card.systeme.html",
+            "sha256": "28abc21155534d242808407c3879f7a9600cf6c559c7a54c1f050c16548b2c0f",
+            "bytes": 1338
+          }
+        ],
+        "customized": true,
+        "htmlCustomization": true,
+        "tailwindCustomization": null,
+        "directFile": "not-tested",
+        "profiles": [
+          {
+            "width": 390,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 83776,
+            "errors": [],
+            "failedAssets": []
+          },
+          {
+            "width": 1440,
+            "status": 200,
+            "overflowCssPx": 0,
+            "visibleArea": 381632,
+            "errors": [],
+            "failedAssets": []
+          }
+        ]
+      },
+      "previewFrameDetached": true,
+      "sandbox": "allow-scripts",
+      "previewCsp": true,
+      "runtime": {
+        "domNodes": 15,
+        "decodedResourceBytes": 0,
+        "resourceRequests": 0,
+        "sampledHeapBytes": 2320308,
+        "runningAnimations": 0,
+        "longRunningAnimations": 0,
+        "frameIntervalsMs": [
+          2.4,
+          5.7,
+          18,
+          54.9,
+          4.5,
+          8.4,
+          14.2,
+          17.9,
+          17.8,
+          47.8,
+          1.2,
+          17.7
+        ]
+      },
+      "investigate": {
+        "startup": true,
+        "resources": false,
+        "framePacing": false
+      },
+      "blockedExternalOrigins": [
+        "https://fonts.googleapis.com"
+      ]
+    }
+  ],
+  "creative": [],
+  "investigationThresholds": {
+    "previewStartupMs": 1500,
+    "iframeDecodedResourceBytes": 1000000,
+    "medianAnimationFrameMs": 34
+  },
+  "medianStartupById": {
+    "soft-bounce-button": 950,
+    "highlighted-pricing-card": 1271,
+    "inline-date-picker": 1601,
+    "social-share-row": 1008,
+    "collapsible-print-preview": 609,
+    "image-carousel-slide": 576,
+    "definition-tooltip": 711,
+    "dot-grid-pattern-background": 1293,
+    "six-digit-verification-entry": 865,
+    "frosted-glass-plan-card": 1710
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "revision": "fdc441543546bd3b094d34d6aa7edf4c8940df5c",
+  "schema": 2,
+  "compatibleProjectTypes": [
+    "website",
+    "funnel",
+    "application",
+    "design-system",
+    "blueprint"
+  ],
+  "timings": {
+    "genomeCreate100Ms": [
+      15.062,
+      4.342,
+      3.943,
+      0.415,
+      0.595
+    ],
+    "projectWriteAndReopenMs": 58.479
+  },
+  "observations": {
+    "motionApplied": true,
+    "bodyTypeApplied": false,
+    "projectGradientApplied": true,
+    "fluidTypeSettingChangesCss": true,
+    "bodyRule": "body{margin:0;background:var(--bg);color:var(--text);font:clamp(16.2px, 15.373px + 0.2432vw, 18px)/1.55 var(--body),system-ui,sans-serif}",
+    "fixedBodyRule": "body{margin:0;background:var(--bg);color:var(--text);font:18px/1.55 var(--body),system-ui,sans-serif}"
+  }
+}

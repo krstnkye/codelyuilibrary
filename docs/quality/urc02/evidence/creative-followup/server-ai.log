@@ -1,0 +1,33 @@
+✔ registry picks Gemini first, honours CODELY_AI_PROVIDER and reports missing keys (48.811915ms)
+✔ Gemini AI Studio request: key in header, JSON schema, validated result (653.334839ms)
+✔ Gemini errors and safety blocks become clear results (1579.516174ms)
+✔ agent chat streams Gemini SSE text, grounds on the real registry and checks links (786.992648ms)
+✔ agent input checks (0.707854ms)
+✔ chat markdown is escaped and only allows safe links (4.154283ms)
+✔ chat context uses the registry search (5.624411ms)
+✔ not configured without a key (4.567288ms)
+✔ sends structured-output request and validates the result (1098.973158ms)
+✔ refusal becomes a needs-input result (583.935993ms)
+✔ unreadable or invalid output is rejected (2312.012709ms)
+✔ prompt builder validates input per mode (0.718832ms)
+✔ account budgets are shared by Studio and chat and reserved before concurrent provider work (746.929588ms)
+✔ server allowance, enforcement switch, cancellation, and provider failures are reported (1525.988732ms)
+✔ selected components are grounded from the approved registry with variant-safe provenance (517.015788ms)
+✔ hosted results cannot fabricate provenance or framework compatibility (867.142718ms)
+✔ Creator Agent Pack requires a session and CSRF and returns a real inspected ZIP without saving (830.292431ms)
+✔ without a session only the sign-in page is served (125.032262ms)
+✔ project API validates CSRF and preserves optimistic revisions (486.353717ms)
+✔ serves the app with security headers (12.507285ms)
+✔ never serves secrets or server code (73.015722ms)
+✔ AI status reports demo mode without a key (1.786383ms)
+✔ AI endpoint validates requests (43.538816ms)
+✔ AI chat endpoint validates requests and reports no provider (1155.423415ms)
+✔ two account sessions preserve conflicting drafts and reject cross-account project access (1797.867579ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16074.767459

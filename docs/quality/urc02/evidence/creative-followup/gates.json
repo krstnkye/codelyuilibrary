@@ -1,0 +1,60 @@
+{
+  "revision": "a656a11fac30a2918c6aa59947ee8c3cc9aae4ed",
+  "environment": "isolated Cloud loopback, synthetic accounts, beta off",
+  "gates": [
+    {
+      "id": "admin-mobile-document-search-pagination",
+      "status": "PASS",
+      "observations": [
+        {
+          "width": 320,
+          "document": 320,
+          "search": 0,
+          "pager": 0
+        },
+        {
+          "width": 360,
+          "document": 360,
+          "search": 0,
+          "pager": 0
+        },
+        {
+          "width": 390,
+          "document": 390,
+          "search": 0,
+          "pager": 0
+        }
+      ]
+    },
+    {
+      "id": "legacy-preview-csp-after-srcdoc-ready",
+      "status": "BLOCKED",
+      "observations": [],
+      "reason": "page.goto: Timeout 12000ms exceeded."
+    },
+    {
+      "id": "subscription-navigation-and-detail-branding",
+      "status": "PASS",
+      "observations": [
+        {
+          "pricingLinks": 0,
+          "pricingHeading": "Your account",
+          "freeBadges": 0
+        }
+      ]
+    },
+    {
+      "id": "customized-copy-and-tailwind-zip",
+      "status": "PASS",
+      "observations": [
+        {
+          "customizedClipboard": true,
+          "customizedHtmlCss": true,
+          "customizedTailwind": true
+        }
+      ]
+    }
+  ],
+  "loopback": "http://127.0.0.1:37541",
+  "browser": "156.0.8078.79"
+}
