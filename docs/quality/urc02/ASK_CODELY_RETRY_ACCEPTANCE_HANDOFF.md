@@ -6,6 +6,7 @@ The required repaired application candidate is published and fetchable:
 
 - Branch: `codex/urc02-ask-retry-repair`
 - Exact remote head: `a094308536a4ae1da324c55b3f28537cf4a98fe4`
+- Draft review request: https://github.com/krstnkye/codelyuilibrary/pull/12
 - Integration base: rejected PR #9 `6205fcf34413ac85b8f64fb91ae3a92aeb0b4d7a`
 - Creative ancestor: `a656a11fac30a2918c6aa59947ee8c3cc9aae4ed`
 - QA reacceptance protocol: `1f2b6dedab154dc3688e5e50f49618feb82048dd`
@@ -26,6 +27,8 @@ one search timing budget failure; the same focused test passed 19/19. The
 maintained browser suite had one known fixed-delay legacy-preview CSP timing
 failure. Neither assertion was weakened or skipped. The exact details are in
 `docs/quality/urc02/ASK_CODELY_RETRY_REPAIR.md` on the candidate branch.
+Additional local results: 36/36 synthetic beta, contract and HTTP tests;
+maintained Studio and Codely 2050 browser suites passed.
 
 Codex 03: run the full independent matrix and preview timing controls from
 `ASK_CODELY_RETRY_REACCEPTANCE.md`, compare the rejected control against this
