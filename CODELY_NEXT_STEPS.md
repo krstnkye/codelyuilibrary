@@ -1,5 +1,14 @@
 # Codely continuation checkpoint
 
+## Current continuation — four-agent URC-02 cycle (2026-12-22)
+
+The published `main` is URC-01 `d9b59e2195649b9cc027289cb2eb7336ae009466`. Claude Code 02 is unavailable indefinitely. Its eight preserved branches, current descendant `a656a11fac30a2918c6aa59947ee8c3cc9aae4ed`, ownership transfer and file overlaps are recorded in `docs/quality/urc02/CLAUDE02_RECOVERY_AND_OWNERSHIP.md`. The older roadmap and baseline text below are historical.
+
+1. Codex 03 independently evaluates exact head `a656a11`, including the URC-02 defects in `docs/quality/urc02/ACCEPTANCE.md`. Report each remaining failure without weakening assertions.
+2. Claude Code 01 inherits Design Genome and Codely 2050 rendering, customization, identity and export fidelity on an isolated branch. Codex 02 inherits Studio/Creator navigation, frontend interaction and usability. Coordinate shared files in `CODELY_TASK_OWNERSHIP.md` before editing.
+3. Codex 01 reviews the server/project-sync changes, reconciles only independently accepted work with the separate Track B product branch, regenerates authoritative assets, runs full integrated gates and hands the exact candidate to Codex 03.
+4. Recovery, PostgreSQL, audio and paid-provider work retain separate acceptance/approval boundaries. Main, founder data, frozen beta and production remain unchanged. Release recommendation is HOLD.
+
 Updated: 2026-12-20
 
 ## Current integration baseline

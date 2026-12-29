@@ -2,6 +2,8 @@
 
 Status: HOLD for unified release. This report is based on fetched Git refs, source inspection, published QA evidence and the focused execution below. It changes no application runtime.
 
+Claude Code 02 is now unavailable indefinitely. Its preserved source inventory, transferred work, four-agent ownership and shared-file rules are in [the recovery handoff](CLAUDE02_RECOVERY_AND_OWNERSHIP.md). The original branches remain attribution sources; the current descendant is still awaiting exact-head independent acceptance.
+
 ## Repository and branch register
 
 | Workstream | Exact remote head | Relationship to `main` and decision |

@@ -1,5 +1,18 @@
 # Codely task ownership
 
+## Current four-agent stewardship (2026-12-22)
+
+Claude Code 02 is unavailable indefinitely. Its published branches remain preserved; the exact source inventory, overlap rules and handoff are in `docs/quality/urc02/CLAUDE02_RECOVERY_AND_OWNERSHIP.md`. Historical Claude 02 entries below are provenance, not active file claims.
+
+| Active agent | Current ownership | Coordination gate |
+|---|---|---|
+| Codex 01 | Integration, backend/security, schema, migration and release engineering | Reviews server and shared data contracts; owns final isolated integration candidate |
+| Codex 02 | Functional frontend, usability, navigation, Creator/Studio handoff and component UX | Claims shared `app.js`/`platform/` files per batch; coordinates Genome/2050 rendering with Claude Code 01 |
+| Claude Code 01 | Design Genome, Codely 2050 creative behavior and design/render fidelity | Claims creative files per batch; coordinates shared schema and UI entry points with Codex 01/02 |
+| Codex 03 | Independent QA, security, accessibility and integrated acceptance | Validates exact heads; retains independent ledger and no implementation ownership |
+
+No Claude Code 02 claim remains active. New work starts from fetched refs in isolated branches; existing `codex/claude02-followup` is an unaccepted candidate, not the founder baseline.
+
 Codex 02 claims the Creator Agent Pack review and download workflow in
 `server/projects.js`, `core/project-sync.js`, `platform/creator.js`
 and focused tests. The endpoint uses the existing engine and session checks.

@@ -1,5 +1,7 @@
 # Codely innovation roadmap (creative intelligence and experience)
 
+> Current stewardship update (2026-12-22): Claude Code 02 is unavailable indefinitely. This document retains its original design rationale and historical status at its stated revision. The live four-agent ownership and recovery sequence are in `docs/quality/urc02/CLAUDE02_RECOVERY_AND_OWNERSHIP.md` and `CODELY_TASK_OWNERSHIP.md`. Claude Code 01 now stewards Design Genome and Codely 2050 implementation; Codex 02 owns functional frontend/usability; Codex 01 owns backend/integration; Codex 03 owns independent acceptance. Do not treat the historical "Owner" column below as an active file lock or the old candidate status as current main status.
+
 Owner of this document: Claude 02 (Creative Product Director / Product Experience Architect).
 Revision 2, 2026-12-21. Baseline inspected: URC-01 candidate `d9b59e2` on `codex/urc-01-integration` (independently accepted by Codex 03 in `f75ab7a`: controlled beta **NOT READY**, production **HOLD**), compared with `origin/main` `b5ad3e8`.
 Scope: the founder's "Next-Generation Creative Intelligence and Innovation Master Plan" (revised 2026-12-21), sections 2–17. Revision 1 (baseline `b5ad3e8`) is superseded by this file; nothing else replaces it.
