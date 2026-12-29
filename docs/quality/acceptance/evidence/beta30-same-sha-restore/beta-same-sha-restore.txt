@@ -1,0 +1,15 @@
+PASS active synthetic account signs in
+PASS second synthetic invite has a prior session
+PASS profile saved
+PASS project saved
+PASS source snapshot includes revoked account
+PASS quiescent archive and restore files byte-match before restart
+PASS prior cookie requires reauthentication after restore
+PASS active invite reauthenticates in restored store
+PASS restored profile survives
+PASS restored project reopens with its saved content
+PASS same-SHA restore preserves revoked record and version
+PASS revoked account prior cookie remains invalid
+PASS withdrawn invitation stays refused
+PASS archive remains unchanged after restored service writes
+Summary 14 passed, 0 failed.

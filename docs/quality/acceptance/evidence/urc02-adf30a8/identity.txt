@@ -1,0 +1,15 @@
+Tested head, accepted parent, and candidate tree
+adf30a8d3421a04548694cc9315dd1eb5c057bab
+7d9a55a9a02171b610c9ff0ed0038c5a6176b60a
+5b278b17151d5d7d3f7938e595e62b74ce510089
+Exact path delta
+M	CODELY_MASTER_INTEGRATION_REGISTER.md
+M	CODELY_PROGRESS.md
+M	CODELY_TASK_OWNERSHIP.md
+A	docs/quality/urc02/URC02_RETRY_RECONCILIATION.md
+Shared base with PR #12
+6205fcf34413ac85b8f64fb91ae3a92aeb0b4d7a
+PR #12 head outside candidate ancestry
+No differences outside the four reviewed Markdown files
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)

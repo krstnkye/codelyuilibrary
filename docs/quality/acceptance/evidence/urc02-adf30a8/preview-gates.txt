@@ -1,0 +1,5 @@
+[auth] admin sign-in: admin@synthetic.example from 127.0.0.1
+PASS admin-mobile-document-search-pagination
+PASS legacy-preview-csp-after-srcdoc-ready
+PASS subscription-navigation-and-detail-branding
+PASS customized-copy-and-tailwind-zip

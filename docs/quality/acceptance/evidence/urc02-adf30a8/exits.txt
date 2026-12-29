@@ -1,0 +1,6 @@
+retry-contract 0
+retry-expanded 0
+preview-gates 0
+verify 1
+registry 0
+verify-proxy 0

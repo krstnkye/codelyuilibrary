@@ -1,0 +1,5 @@
+Public Google Fonts CSS control
+- curl with the Cloud proxy environment inherited returned HTTP 200.
+- curl with only PATH and HOME in its environment received connection refused.
+- No auth files or credentials were read. The application tests ran against synthetic loopback storage with hosted providers disabled.
+- The first unmodified full browser suite reported connection refused only for Google Fonts CSS in its final console check. The retry restored only the HTTP proxy and certificate environment variables and retained the no-provider configuration.
