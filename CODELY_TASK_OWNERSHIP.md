@@ -1,5 +1,12 @@
 # Codely task ownership
 
+Codex 01 owns the isolated `codex/urc02-reconciled-retry` integration handoff
+from accepted PR #11 at `7d9a55a9a02171b610c9ff0ed0038c5a6176b60a`.
+This batch claims only the integration register, progress tracker and
+`docs/quality/urc02/URC02_RETRY_RECONCILIATION.md`. Codex 02 retains `app.js`
+and retry test ownership. Codex 03 owns independent candidate acceptance.
+PR #12 and Track B are excluded; main, beta and production remain unchanged.
+
 Codex 02 owns the application health batch on `codex/application-health`
 from `a656a11`. Scope covers search, Ask Codely request lifecycle and
 accessible route names. Claude 02 owns creative design and Genome.
