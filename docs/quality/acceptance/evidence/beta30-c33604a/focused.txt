@@ -1,0 +1,37 @@
+✖ private beta enforces global and individual expiry on authenticated HTTP routes (198.154164ms)
+✔ beta is off unless CODELY_BETA=1 (1.185228ms)
+✔ seven and thirty UTC days are valid; longer windows and timezone offsets are refused (5.765476ms)
+✔ a valid beta config forces demo AI, synthetic data and closed sign-up (0.827572ms)
+✔ unsafe settings are refused (1.774243ms)
+✔ seeded testers are synthetic members that expire with the beta (12.769243ms)
+✔ admin, sign-up, public previews and internal files are closed; time window is enforced (2.274885ms)
+✔ duration limit is configurable and individual extensions are enforced without resetting records (1.47571ms)
+✔ withdrawn invitations revoke access without deleting tester records (2.315474ms)
+✔ unmarked or non-beta data stores are rejected without changing their records (0.764917ms)
+✔ global cutoff blocks even existing session cookies and pending invites (0.518219ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 480.684539
+
+✖ failing tests:
+
+test at tests/beta-http.test.js:10:1
+✖ private beta enforces global and individual expiry on authenticated HTTP routes (198.154164ms)
+  Error: Beta configuration refused: GH_TOKEN is set. The beta must not hold API keys, database URLs, payment keys or founder paths. Remove it.
+      at fail (/dev/shm/codely-beta30.wtZGwv/c/server/beta.js:34:36)
+      at /dev/shm/codely-beta30.wtZGwv/c/server/beta.js:57:73
+      at Array.forEach (<anonymous>)
+      at Object.configure (/dev/shm/codely-beta30.wtZGwv/c/server/beta.js:56:20)
+      at Object.<anonymous> (/dev/shm/codely-beta30.wtZGwv/c/serve.js:18:19)
+      at Module._compile (node:internal/modules/cjs/loader:1929:14)
+      at Object..js (node:internal/modules/cjs/loader:2060:10)
+      at Module.load (node:internal/modules/cjs/loader:1651:32)
+      at Module._load (node:internal/modules/cjs/loader:1443:12)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {
+    code: 'beta_config'
+  }

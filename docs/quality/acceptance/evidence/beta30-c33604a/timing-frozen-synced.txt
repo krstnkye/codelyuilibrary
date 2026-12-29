@@ -1,0 +1,30 @@
+✖ performance: knowledge builds fast and searches are well under 5 ms (132.869938ms)
+✔ registry: 2,000-record build and search stay within the performance budget (508.745867ms)
+✔ shared search remains responsive with more than 2,000 records (6.291197ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30092.483273
+
+✖ failing tests:
+
+test at tests/ai-eval.test.js:119:1
+✖ performance: knowledge builds fast and searches are well under 5 ms (132.869938ms)
+  AssertionError [ERR_ASSERTION]: build took 18265 ms
+      at TestContext.<anonymous> (/dev/shm/codely-beta30.wtZGwv/frozen/tests/ai-eval.test.js:120:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+{"load":20,"status":1,"signal":null}

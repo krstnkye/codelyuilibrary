@@ -1,0 +1,29 @@
+✖ registry: 2,000-record build and search stay within the performance budget (13461.438952ms)
+✔ shared search remains responsive with more than 2,000 records (10.382538ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29416.909669
+
+✖ failing tests:
+
+test at tests/core.test.js:26:1
+✖ registry: 2,000-record build and search stay within the performance budget (13461.438952ms)
+  AssertionError [ERR_ASSERTION]: 50 searches took 12811 ms
+      at TestContext.<anonymous> (/dev/shm/codely-beta30.wtZGwv/frozen/tests/core.test.js:34:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+{"load":20,"status":1,"signal":null}

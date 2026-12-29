@@ -1,0 +1,12 @@
+✔ performance: knowledge builds fast and searches are well under 5 ms (295.672767ms)
+✔ registry: 2,000-record build and search stay within the performance budget (413.009038ms)
+✔ shared search remains responsive with more than 2,000 records (6.015345ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10270.763037
+{"load":20,"status":0,"signal":null}

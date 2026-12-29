@@ -1,0 +1,76 @@
+PASS before seven-day start: 403
+PASS exact start: sign-in opens
+Codely beta preflight: http://127.0.0.1:46157
+
+PASS server answers /healthz  (HTTP 200)
+PASS pages are marked noindex
+PASS robots.txt disallows everything
+PASS beta window and extensions are within the configured 30-day ceiling  (2030-01-01T00:00:00.000Z to 2030-01-08T00:00:00.000Z)
+PASS beta is open now
+PASS feedback form is https  (https://example.invalid/synthetic-feedback)
+PASS signed out: / shows the sign-in page
+PASS signed out: beta notice is on the sign-in page
+PASS signed out: /app.js is refused  (HTTP 401)
+PASS signed out: /recipes-1.js is refused  (HTTP 401)
+PASS signed out: /platform/shell.js is refused  (HTTP 401)
+PASS signed out: /data/runtime-index.js is refused  (HTTP 401)
+PASS signed out: AI API is refused  (HTTP 401)
+PASS private file not served: /.env  (HTTP 404)
+PASS private file not served: /.data/accounts.json  (HTTP 404)
+PASS private file not served: /server/auth.js  (HTTP 404)
+PASS private file not served: /package.json  (HTTP 404)
+PASS private file not served: /CODELY_SECURITY_REVIEW.md  (HTTP 404)
+PASS private file not served: /tools/create-admin.js  (HTTP 404)
+PASS private file not served: /%2e%65nv  (HTTP 404)
+PASS sign-up is closed
+PASS blocked: POST /api/auth/admin/login  (HTTP 404)
+PASS blocked: POST /api/auth/register  (HTTP 404)
+PASS blocked: GET /api/admin/users  (HTTP 404)
+PASS blocked: GET /client-preview/abc  (HTTP 404)
+PASS blocked: GET /api/client-preview/abc  (HTTP 404)
+PASS wrong invite code is refused  (HTTP 401)
+PASS tester can sign in with an invite code  (HTTP 200)
+PASS tester access ends within the authorized beta window  (2030-01-08T00:00:00.000Z)
+PASS tester is not an admin
+PASS signed in: app loads
+PASS signed in: app script served
+PASS AI runs in demo mode (no provider)  ({"configured":false,"reason":"AI is turned off (CODELY_AI_PROVIDER=none).","features":{"chat":false,"instant":true,"know)
+PASS demo AI answers without a paid model  (HTTP 503 {"error":"No AI provider is configured. AI is turned off (CODELY_AI_PROVIDER=none).","contract":{"ve)
+PASS signed in: admin API still blocked  (HTTP 404)
+PASS signed in: internal docs not served  (HTTP 404)
+PASS signed in: internal tools not served  (HTTP 404)
+PASS tester can sign out
+
+38 passed, 0 failed.
+PASS maintained synthetic seven-day preflight exits 0
+PASS one millisecond before seven-day cutoff: open
+PASS exact seven-day global cutoff: 410
+PASS reject 30 days plus 1 ms
+PASS reject non-Z offset
+PASS reject calendar rollover
+PASS reject extension beyond 30 days
+PASS reject incompatible data mode
+PASS reject configured live provider
+PASS reject open registration setting
+PASS reject a nonempty unmarked store
+PASS reject a synthetic fixture labeled founder
+PASS refused stores preserve their fixture data
+PASS invited synthetic tester signs in for 30-day window
+PASS uninvited tester refused
+PASS public registration closed
+PASS beta member admin route closed
+PASS AI stays unconfigured for paid providers
+PASS registry answer completes without a provider
+PASS synthetic profile fixture saved
+PASS synthetic project saved
+FAIL synthetic workspace saved
+PASS shorter individual invite opens
+PASS project remains owner-bound
+PASS individual expiration invalidates session at exact boundary
+FAIL 30-day member remains active after shorter tester expires
+PASS emergency stop closes the local listener without deleting state
+PASS old in-memory session is lost on process restart
+PASS restart preserves account identity, invitation hash, profile and session version
+PASS member signs in again after restart
+PASS project persists after real process restart
+Cannot read properties of undefined (reading 'id')

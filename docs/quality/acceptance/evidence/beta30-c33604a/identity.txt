@@ -1,0 +1,24 @@
+Beta candidate and frozen comparison
+c33604a6ccd0025806b481eef6cc2f1472ff31a0
+498734e67d7642a795fff279c2d81cccb77e47fc
+adbbfdc7a5b5c47e5dce41cbd477d128757775a8
+adbbfdc7a5b5c47e5dce41cbd477d128757775a8
+ CODELY_PROGRESS.md                      |   4 +
+ CODELY_TASK_OWNERSHIP.md                |  10 +++
+ beta/beta.js                            |  23 +++++-
+ docs/beta/BETA_30_DAY_EXTENSION_PREP.md |  16 ++++
+ docs/beta/BETA_30_DAY_QA_HANDOFF.md     |  16 ++++
+ docs/beta/BETA_DEPLOYMENT.md            | 135 ++++++++------------------------
+ docs/beta/BETA_README.md                |  11 +--
+ docs/beta/TESTER_INVITATION.md          |   2 +-
+ render.yaml                             |  11 ++-
+ serve.js                                |   2 +-
+ server/beta.js                          |  92 ++++++++++++++++------
+ tests/beta-http.test.js                 |  76 ++++++++++++++++++
+ tests/beta.test.js                      |  92 ++++++++++++++++++++--
+ tools/beta-preflight.js                 |   8 +-
+ 14 files changed, 348 insertions(+), 150 deletions(-)
+URC-02 spot check identity
+7d9a55a9a02171b610c9ff0ed0038c5a6176b60a
+4ba8f7b60e8c15cb9631d25eb4acea6f146bfd49
+Render docs reviewed at https://render.com/docs/free#local-files-lost-on-redeploy
