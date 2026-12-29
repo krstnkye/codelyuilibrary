@@ -1,5 +1,12 @@
 # Codely shared progress
 
+## Frontend release checks
+
+The [export matrix and founder walkthrough](docs/quality/FRONTEND_RELEASE_READINESS.md)
+and [motion review](docs/quality/FRONTEND_MOTION_REVIEW.md) accompany
+the isolated Remix repair from `adf30a8`. The 30-day beta backport
+is separate. Independent acceptance and export scope approval remain open.
+
 ## URC-02 reconciliation decision (2026-12-29)
 
 Codex 01 selected the independently accepted PR #11 application source

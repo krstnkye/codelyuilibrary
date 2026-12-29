@@ -565,6 +565,7 @@
     var handler = views[r.path] ? r.path : views[r.view] ? r.view : null;
     if (!handler) {
       var legacyView = r.view.split('-')[0];
+      if (r.view === 'remix' && r.sub) return false;
       if (LEGACY.indexOf(r.view) !== -1 || LEGACY.indexOf(legacyView) !== -1) return false;
       handler = '404';
     }

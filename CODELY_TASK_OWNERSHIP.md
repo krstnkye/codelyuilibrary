@@ -1,5 +1,10 @@
 # Codely task ownership
 
+Codex 02 owns the Remix routing and preview repair in `platform/shell.js`, `lab.js` and
+`tests/e2e.js` on `codex/frontend-export-readiness` from `adf30a8`.
+Codex 01 owns candidate selection and beta authentication. Claude Code 01
+owns creative behavior. Codex 03 owns independent acceptance.
+
 Codex 01 owns the isolated `codex/urc02-reconciled-retry` integration handoff
 from accepted PR #11 at `7d9a55a9a02171b610c9ff0ed0038c5a6176b60a`.
 This batch claims only the integration register, progress tracker and
