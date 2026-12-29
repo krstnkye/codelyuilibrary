@@ -1,0 +1,4 @@
+PASS "\n" one-byte splits preserve events and Unicode
+PASS "\r\n" one-byte splits preserve events and Unicode
+PASS early EOF retains partial details and reports interruption
+PASS structured terminal error does not resolve as success

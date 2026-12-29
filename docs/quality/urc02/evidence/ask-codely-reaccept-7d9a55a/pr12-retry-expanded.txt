@@ -1,0 +1,26 @@
+Loopback http://127.0.0.1:42173/ PID 27528
+PASS synthetic authenticated session
+PASS actual endpoint rejects schema-invalid fixture []
+PASS actual endpoint rejects schema-invalid fixture [{"role":"user","content":" "}]
+PASS actual endpoint rejects schema-invalid fixture [{"role":"other","content":"x"}]
+PASS actual endpoint rejects schema-invalid fixture [{"role":"user","content":25}]
+PASS actual endpoint rejects schema-invalid fixture [{"role":"user","content":"question"},{"role":"assistant","content":"answer"}]
+PASS actual endpoint streams a valid request without a provider
+PASS historical failure offers retry
+PASS intervening answer completes
+PASS historical retry completes
+PASS intervening answer preserved once
+PASS next request retains complete subsequent conversation in order
+PASS close and reopen retains transcript
+PASS hash navigation retains transcript
+PASS reload starts a fresh transcript
+PASS keyboard activation and repeated retries preserve the selected prompt
+PASS rapid repeat dispatches one request
+PASS Stop cancels the historical retry
+FAIL stopped historical prompt remains retryable
+PASS canceled output excluded from next request
+PASS late Cancel A completion is ignored
+PASS new chat discards old request history
+PASS late Reset A completion is ignored
+Overlapping request final messages ["Race B","Race B"]
+FAIL overlap preserves request identity or cancels the earlier retry before sending

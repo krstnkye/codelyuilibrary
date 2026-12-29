@@ -1,0 +1,4 @@
+PASS interrupted CRLF stream presents retry and excludes partial answer
+PASS complete CRLF response renders
+PASS retry sends original request after another chat message
+Observed synthetic request prompts through retry ["Retry this request","Different request","Retry this request"]

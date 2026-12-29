@@ -1,0 +1,84 @@
+{
+  "revision": "7d9a55a9a02171b610c9ff0ed0038c5a6176b60a",
+  "environment": "isolated Cloud loopback, synthetic accounts, beta off",
+  "gates": [
+    {
+      "id": "preview-readiness-1",
+      "status": "PASS",
+      "observations": [
+        {
+          "start": 1050.5,
+          "frameMs": 3291.5,
+          "srcdocMs": 3745.7000000178814,
+          "readyMs": 5094.800000011921,
+          "fixedDelayPass": true,
+          "sandbox": "allow-scripts",
+          "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob: https:; media-src data: blob: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com; connect-src 'none'; form-action 'none'; base-uri 'none'"
+        }
+      ]
+    },
+    {
+      "id": "preview-readiness-2",
+      "status": "PASS",
+      "observations": [
+        {
+          "start": 1126,
+          "frameMs": 2135.100000023842,
+          "srcdocMs": 2781.800000011921,
+          "readyMs": 3696.4000000059605,
+          "fixedDelayPass": true,
+          "sandbox": "allow-scripts",
+          "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob: https:; media-src data: blob: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com; connect-src 'none'; form-action 'none'; base-uri 'none'"
+        }
+      ]
+    },
+    {
+      "id": "preview-readiness-3",
+      "status": "PASS",
+      "observations": [
+        {
+          "start": 876.5999999940395,
+          "frameMs": 3419.5,
+          "srcdocMs": 4312.5999999940395,
+          "readyMs": 5742,
+          "fixedDelayPass": true,
+          "sandbox": "allow-scripts",
+          "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob: https:; media-src data: blob: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com; connect-src 'none'; form-action 'none'; base-uri 'none'"
+        }
+      ]
+    },
+    {
+      "id": "preview-readiness-4",
+      "status": "PASS",
+      "observations": [
+        {
+          "start": 1212.800000011921,
+          "frameMs": 3067.2999999821186,
+          "srcdocMs": 3420.0999999940395,
+          "readyMs": 4556.899999976158,
+          "fixedDelayPass": true,
+          "sandbox": "allow-scripts",
+          "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob: https:; media-src data: blob: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com; connect-src 'none'; form-action 'none'; base-uri 'none'"
+        }
+      ]
+    },
+    {
+      "id": "preview-readiness-5",
+      "status": "PASS",
+      "observations": [
+        {
+          "start": 1548.300000011921,
+          "frameMs": 2661.0999999940395,
+          "srcdocMs": 2973.5999999940395,
+          "readyMs": 4215.199999988079,
+          "fixedDelayPass": true,
+          "sandbox": "allow-scripts",
+          "csp": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob: https:; media-src data: blob: https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com; connect-src 'none'; form-action 'none'; base-uri 'none'"
+        }
+      ]
+    }
+  ],
+  "loopback": "http://127.0.0.1:35457",
+  "browser": "156.0.8078.79",
+  "pid": 30755
+}

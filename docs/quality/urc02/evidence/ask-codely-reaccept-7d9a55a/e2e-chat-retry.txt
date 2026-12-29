@@ -1,0 +1,12 @@
+PASS latest retry and original user turn
+PASS historical, multiple, repeated, exact history and preserved later exchange
+PASS authenticated refresh
+PASS independent tab starts without the previous transcript
+PASS original page context after reopening a real local project
+PASS visible 400 without automatic retry
+PASS protected errors and recovery from structured SSE failure
+PASS cancel, retry and active request exclusion
+PASS new chat prevents a late response from changing the new conversation
+PASS sign-out and a different account cannot restore earlier turns
+PASS new chat clears saved history
+PASS local helper still works without a configured provider

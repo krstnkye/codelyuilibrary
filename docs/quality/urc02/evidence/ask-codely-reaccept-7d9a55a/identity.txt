@@ -1,0 +1,19 @@
+Candidate commit, tree, and merge base with rejected SHA
+7d9a55a9a02171b610c9ff0ed0038c5a6176b60a
+6d40057076064f46ff878dd4db4ae4aae595e518
+6205fcf34413ac85b8f64fb91ae3a92aeb0b4d7a
+ CODELY_PROGRESS.md                 |  11 ++
+ app.js                             | 242 +++++++++++++++++++++++-----------
+ docs/AI_AGENT_PLAN.md              |   1 +
+ docs/quality/APPLICATION_HEALTH.md |  69 ++++++++++
+ package.json                       |   1 +
+ tests/ai-agent.test.js             |  18 +++
+ tests/e2e-chat-retry.js            | 260 +++++++++++++++++++++++++++++++++++++
+ tests/e2e.js                       |   7 +-
+ tests/server.test.js               |  12 ++
+ tools/dev-workflow.js              |   5 +-
+ 10 files changed, 547 insertions(+), 79 deletions(-)
+Exact PR head and CI job outcomes
+{"conclusion":"success","event":"pull_request","headSha":"7d9a55a9a02171b610c9ff0ed0038c5a6176b60a","jobs":[{"conclusion":"success","name":"verify (windows-latest)"},{"conclusion":"success","name":"browser"},{"conclusion":"success","name":"verify (ubuntu-latest)"}]}
+Track B compare
+{"base":"d9b59e2195649b9cc027289cb2eb7336ae009466","status":"diverged"}
