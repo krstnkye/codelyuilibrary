@@ -393,7 +393,7 @@
   V.share = function (root, r) {
     var data = null;
     try { data = JSON.parse(b64d(r.path.slice(6))); } catch (e) {}
-    if (!data || (data.t !== 'item' && data.t !== 'project')) { CX.setMeta('Share link'); root.innerHTML = '<div class="cx-page"></div>'; $('.cx-page', root).appendChild(empty('This share link is broken', 'It may have been cut off when it was copied. Ask for the link again.', '<a class="btn" href="#home">Go home</a>', 'confused')); return; }
+    if (!data || (data.t !== 'item' && data.t !== 'project')) { CX.setMeta('Share link'); root.innerHTML = '<div class="cx-page"><h1 class="cx-sr">Share link</h1></div>'; $('.cx-page', root).appendChild(empty('This share link is broken', 'It may have been cut off when it was copied. Ask for the link again.', '<a class="btn" href="#home">Go home</a>', 'confused')); return; }
     var items = data.t === 'item' ? [{ n: data.n, l: data.l, c: data.c }] : (data.items || []);
     CX.setMeta(String(data.n || 'Shared') + ' (shared)', 'A read-only Codely share.');
     root.innerHTML = '<div class="cx-page"><div class="cx-head"><div><span class="cx-eyebrow">Shared · read-only</span><h1>' + esc(data.n || 'Shared component') + '</h1><p>Someone shared this from Codely. You are viewing a copy; open it in the Playground to make your own.</p></div></div><div class="cx-stack" data-items></div></div>';

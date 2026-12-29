@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHRONOS · Codely 2050 live demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:ital@0;1&family=Poiret+One&family=Raleway:wght@300;500&family=Inter:wght@400;700;800&family=Permanent+Marker&family=Roboto+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&display=swap">
+<script data-c2050-kit></script>
+<style>
+/* CHRONOS — Codely 2050 flagship demo. Original work for Codely.
+   Scrolling between eras interpolates the page colours and swaps the type system at the midpoint.
+   Under reduced motion every era is a distinct section and colours change at section boundaries without interpolation. */
+:root{--bg:#F5F0E8;--surface:#EDE8DF;--ink:#1A1A1A;--muted:#6B6B6B;--accent:#CC3333;--accent2:#B8860B;
+  --p-bg:var(--bg);--p-ink:var(--ink);--p-accent:var(--accent);
+  --display:'Playfair Display',Georgia,serif;--body:Lora,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--p-bg);color:var(--p-ink);font:17px/1.7 var(--body);-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--p-accent);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the masthead and navigator carry the morph */
+.mast{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:baseline;gap:16px;padding:14px clamp(16px,4vw,48px);background:color-mix(in srgb,var(--p-bg) 90%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid color-mix(in srgb,var(--p-ink) 14%,transparent)}
+.mast .name{font:400 22px/1 var(--display);letter-spacing:.06em;text-decoration:none;transition:opacity .3s}
+.mast .era{font:500 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-left:auto;transition:opacity .3s}
+.mast .pz{align-self:center;min-height:32px;padding:0 12px;border:1px solid color-mix(in srgb,var(--p-ink) 30%,transparent);border-radius:999px;background:none;color:inherit;font:500 12px/1 Inter,system-ui,sans-serif;cursor:pointer}
+@media (max-width:760px){.mast .era{display:none}.mast .pz{margin-left:auto}}
+html.swap .mast .name,html.swap .mast .era,html.swap .morph{opacity:0}
+html.c2050-reduced.swap .mast .name,html.c2050-reduced.swap .mast .era,html.c2050-reduced.swap .morph{opacity:1}
+.nav{position:fixed;right:clamp(10px,2vw,24px);top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:8px}
+.nav button{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:32px;background:none;border:0;cursor:pointer;color:var(--p-ink);font:500 12px/1 var(--body)}
+.nav .dot{width:12px;height:12px;border-radius:50%;border:1.5px solid currentColor;flex:none;transition:background-color .2s,transform .2s}
+.nav .lbl{opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;white-space:nowrap;background:var(--p-bg);padding:4px 8px;border-radius:4px}
+.nav button:hover .lbl,.nav button:focus-visible .lbl,.nav button[aria-current=true] .lbl{opacity:1;transform:none}
+.nav button[aria-current=true] .dot{background:var(--p-accent);border-color:var(--p-accent);transform:scale(1.15)}
+
+section.era{position:relative;min-height:170vh;padding:clamp(110px,16vh,180px) clamp(18px,8vw,120px) clamp(80px,12vh,140px)}
+section.era > .inner{position:sticky;top:96px;max-width:1080px;margin:0 auto}
+.period{font:500 13px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--p-accent)}
+h1,h2{font-family:var(--display);font-weight:400}
+p{max-width:58ch}
+
+/* 1 Victorian */
+.v{text-align:center}
+.v .frame{position:relative;max-width:720px;margin:0 auto;padding:clamp(36px,6vw,72px) clamp(22px,5vw,64px)}
+.v .frame svg{position:absolute;inset:0;width:100%;height:100%;color:var(--p-ink);overflow:visible}
+.v .frame svg .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s ease-out}
+html.c2050-in .v .frame svg .draw{stroke-dashoffset:0}
+html.c2050-reduced .v .frame svg .draw,html.c2050-paused .v .frame svg .draw{stroke-dashoffset:0;transition:none}
+.v h1{font:900 clamp(2.4rem,8.4vw,5.6rem)/.9 'Playfair Display',Georgia,serif;letter-spacing:.02em;overflow-wrap:anywhere;margin:18px 0 6px}
+.v .sub{font:italic 400 clamp(1.1rem,2.2vw,1.5rem)/1.3 'Playfair Display',Georgia,serif}
+.v .rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:26px auto;color:var(--p-accent)}
+.v .rule::before,.v .rule::after{content:'';height:1px;width:80px;background:currentColor}
+.v p{margin:0 auto;text-align:left;font-family:Lora,Georgia,serif}
+.v p.lead::first-letter{float:left;font:900 4.2em/.8 'Playfair Display',Georgia,serif;margin:.08em .08em 0 0;color:var(--p-accent)}
+.v .hint{margin-top:26px;font:italic 15px/1 Lora,Georgia,serif;opacity:.7}
+
+/* 2 Art Deco */
+.d .inner{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,72px);align-items:center}
+.d h2{font:400 clamp(2.6rem,7vw,5.4rem)/1 'Poiret One',Raleway,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:16px 0}
+.d p{font:300 18px/1.8 Raleway,system-ui,sans-serif;letter-spacing:.02em}
+.d .steps{display:flex;gap:6px;margin:22px 0}
+.d .steps i{display:block;height:6px;background:var(--p-accent)}
+.d .sun{aspect-ratio:1;border-radius:50% 50% 0 0;background:repeating-conic-gradient(from -90deg at 50% 100%,var(--p-accent) 0 1.2deg,transparent 1.2deg 7.5deg);-webkit-mask:radial-gradient(circle at 50% 100%,#000 0 70%,transparent 70.5%);mask:radial-gradient(circle at 50% 100%,#000 0 70%,transparent 70.5%);aspect-ratio:2/1}
+.d .sun-wrap{border-bottom:2px solid var(--p-accent);padding-top:12px}
+
+/* 3 Swiss */
+.s .inner{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(8px,1.6vw,20px);row-gap:20px;position:relative}
+.s .grid-lines{position:absolute;inset:-20px 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:inherit;pointer-events:none;opacity:0;transition:opacity .3s}
+.s .grid-lines i{background:color-mix(in srgb,var(--p-accent) 14%,transparent)}
+.s.show-grid .grid-lines{opacity:1}
+.s .period{grid-column:1/-1}
+.s h2{grid-column:1/10;font:800 clamp(2.8rem,8vw,6.4rem)/.92 Inter,Helvetica,Arial,sans-serif;letter-spacing:-.04em}
+.s .sq{grid-column:10/13;align-self:end;aspect-ratio:1;background:var(--p-accent)}
+.s p{grid-column:5/12;font:400 18px/1.55 Inter,Helvetica,Arial,sans-serif;max-width:none}
+.s .tools{grid-column:1/5;align-self:start}
+.toggle{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1.5px solid currentColor;background:none;color:inherit;font:700 13px/1 Inter,sans-serif;cursor:pointer}
+.toggle[aria-pressed=true]{background:var(--p-ink);color:var(--p-bg)}
+
+/* 4 Grunge */
+.g{overflow:hidden}
+.g .inner{position:relative;min-height:60vh}
+.g .noise{position:absolute;inset:-40px;pointer-events:none;opacity:.22;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.g h2{font:400 clamp(3rem,11vw,8rem)/.85 'Permanent Marker','Comic Sans MS',cursive;transform:rotate(-4deg);margin:18px 0 0 -6px;color:var(--p-accent)}
+.g .block{position:relative;font:400 15px/1.6 'Roboto Mono',ui-monospace,monospace;background:var(--p-ink);color:var(--p-bg);padding:18px 20px;max-width:34ch;margin-top:28px}
+.g .b1{transform:rotate(2.5deg);margin-left:clamp(0px,18vw,280px)}
+.g .b2{transform:rotate(-1.5deg);margin-left:clamp(0px,4vw,60px);background:transparent;color:var(--p-ink);border:2px dashed var(--p-accent)}
+.g .tape{position:absolute;right:6%;top:30%;font:400 clamp(1.2rem,3vw,2rem)/1 'Permanent Marker',cursive;transform:rotate(9deg);background:var(--p-accent);color:var(--p-bg);padding:6px 14px}
+.g.tear h2{animation:tear .45s steps(6) 1}
+@keyframes tear{0%{clip-path:inset(0 0 60% 0);transform:rotate(-4deg) translateX(-12px)}35%{clip-path:inset(40% 0 20% 0);transform:rotate(-4deg) translateX(14px)}70%{clip-path:inset(10% 0 50% 0);transform:rotate(-4deg) translateX(-6px)}100%{clip-path:inset(0);transform:rotate(-4deg)}}
+html.c2050-reduced .g.tear h2,html.c2050-paused .g.tear h2{animation:none}
+
+/* 5 Neo-digital */
+.n h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(2.6rem,9vw,7rem);line-height:.95;letter-spacing:-.03em;font-variation-settings:'wght' var(--nw,500);font-weight:var(--nw,500);margin:16px 0 20px}
+.n p{font:400 18px/1.6 Inter,system-ui,sans-serif}
+.n .lab{margin-top:30px;display:grid;gap:14px;max-width:520px;padding:20px;border-radius:14px;background:color-mix(in srgb,var(--p-ink) 5%,transparent);font:400 14px/1.4 Inter,sans-serif}
+.n .lab label{display:flex;justify-content:space-between;font-weight:700}
+.n input[type=range]{width:100%;accent-color:var(--p-accent);height:28px}
+.n .readout{font:500 13px/1.4 'Roboto Mono',monospace;opacity:.75}
+footer{padding:32px clamp(18px,8vw,120px);border-top:1px solid color-mix(in srgb,var(--p-ink) 14%,transparent);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font:400 13px/1.5 Inter,sans-serif;opacity:.85}
+
+@media (max-width:760px){
+  section.era{min-height:auto;padding:110px 20px 80px}
+  section.era > .inner{position:static}
+  .d .inner{grid-template-columns:1fr}
+  .s h2,.s p,.s .tools{grid-column:1/-1}.s .sq{grid-column:9/13}
+  .g .b1,.g .b2{margin-left:0;transform:rotate(1deg)}
+  .g .tape{position:static;display:inline-block;margin-top:18px}
+  .nav .lbl{display:none}
+  .mast .era{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <a class="name" href="#e1" data-c2050-name>CHRONOS</a>
+  <span class="era" id="eraLabel" aria-live="polite">1850–1900 · Victorian</span>
+  <button type="button" class="pz" data-c2050-pause aria-pressed="false"><span data-c2050-pause-text>Pause motion</span></button>
+</header>
+<nav class="nav" aria-label="Eras" id="nav"></nav>
+
+<main>
+  <section class="era v" id="e1" data-era="0" aria-labelledby="v-h">
+    <div class="inner">
+      <div class="frame">
+        <svg viewBox="0 0 720 520" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+          <rect class="draw" pathLength="1" x="6" y="6" width="708" height="508" stroke-width="1.5"/>
+          <rect class="draw" pathLength="1" x="16" y="16" width="688" height="488" stroke-width=".7"/>
+          <path class="draw" pathLength="1" d="M16 60c24 0 44-20 44-44M704 60c-24 0-44-20-44-44M16 460c24 0 44 20 44 44M704 460c-24 0-44 20-44 44" stroke-width="1"/>
+        </svg>
+        <p class="period">1850 – 1900</p>
+        <h1 id="v-h" class="morph">CHRONOS</h1>
+        <p class="sub" style="text-align:center;margin:0 auto">A journey through typographic time</p>
+        <div class="rule" aria-hidden="true">&#10086;</div>
+        <p class="lead">Display type is born on the poster wall. Printers cut letters from wood so they can be large and cheap, and every bill competes for a passer-by with fat faces, shadows and borders built from metal ornaments. Nothing is too much; the page is a performance.</p>
+        <p class="hint" style="text-align:center">Scroll to travel forward. The page will redesign itself.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="era d" id="e2" data-era="1" aria-labelledby="d-h">
+    <div class="inner">
+      <div>
+        <p class="period">1920 – 1940</p>
+        <h2 id="d-h">Geometry &amp; glamour</h2>
+        <div class="steps" aria-hidden="true"><i style="width:64px"></i><i style="width:36px"></i><i style="width:16px"></i></div>
+        <p>Letters are drawn with a compass and a ruler. Travel posters sell speed and luxury with stencilled capitals and long shadows, and A. M. Cassandre's Peignot (1937) mixes upper and lower case into one alphabet. Ornament survives, but it is now made of rays, steps and arcs.</p>
+      </div>
+      <div class="sun-wrap" aria-hidden="true"><div class="sun"></div></div>
+    </div>
+  </section>
+
+  <section class="era s" id="e3" data-era="2" aria-labelledby="s-h">
+    <div class="inner">
+      <div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="period">1950 – 1970</p>
+      <h2 id="s-h">The grid is the content.</h2>
+      <div class="sq" aria-hidden="true"></div>
+      <div class="tools"><button type="button" class="toggle" id="gridBtn" aria-pressed="false">Show the grid</button></div>
+      <p>Swiss designers such as Josef Müller-Brockmann set type flush left on a mathematical grid and let white space do the work. Neue Haas Grotesk, later renamed Helvetica, and Univers both appear in 1957. Here Inter stands in for them. Every element on this section sits on twelve columns; press the button to see them.</p>
+    </div>
+  </section>
+
+  <section class="era g" id="e4" data-era="3" aria-labelledby="g-h">
+    <div class="inner">
+      <div class="noise" aria-hidden="true"></div>
+      <p class="period">1990s</p>
+      <h2 id="g-h">Rules are broken</h2>
+      <p class="block b1">Desktop publishing hands every designer a font editor. Magazines such as Emigre and Ray Gun print text that overlaps, collides and runs off the page.</p>
+      <p class="block b2">David Carson's spreads for Ray Gun are read as much as they are looked at. Legibility becomes a choice, not a rule.</p>
+      <span class="tape" aria-hidden="true">NO GRID</span>
+    </div>
+  </section>
+
+  <section class="era n" id="e5" data-era="4" aria-labelledby="n-h">
+    <div class="inner">
+      <p class="period">2016 – now</p>
+      <h2 id="n-h">Fluid, variable, yours</h2>
+      <p>One variable font file holds a whole family, and CSS sizes type with clamp() and container queries instead of fixed breakpoints. Type is no longer a set of choices; it is a range.</p>
+      <div class="lab" role="group" aria-labelledby="lab-h">
+        <span id="lab-h" class="sr">Variable font lab</span>
+        <label for="wght">Weight <span id="wOut">500</span></label>
+        <input id="wght" type="range" min="300" max="700" step="1" value="500">
+        <p class="readout" id="readout" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span><b data-c2050-name>CHRONOS</b> · A Codely 2050 live demo</span><span>Historical notes are summaries. Fonts from Google Fonts with system fallbacks.</span></footer>
+
+<script>
+(function () {
+  'use strict';
+  var K = window.C2050 || { reduced: false, paused: false, on: function () { return K; } };
+  var root = document.documentElement;
+  /* era 0 takes its colours from the customisable roles; later eras define their own */
+  var ERAS = [
+    { name: 'Victorian', years: '1850–1900', bg: null, ink: null, accent: null, display: "'Playfair Display',Georgia,serif", body: 'Lora,Georgia,serif' },
+    { name: 'Art Deco', years: '1920–1940', bg: '#111013', ink: '#EADFC2', accent: '#D4AF37', display: "'Poiret One',Raleway,sans-serif", body: 'Raleway,system-ui,sans-serif' },
+    { name: 'Swiss', years: '1950–1970', bg: '#F4F4F0', ink: '#111111', accent: '#E3241B', display: 'Inter,Helvetica,Arial,sans-serif', body: 'Inter,Helvetica,Arial,sans-serif' },
+    { name: 'Grunge', years: '1990s', bg: '#17150F', ink: '#E8E4D8', accent: '#C9F23A', display: "'Permanent Marker',cursive", body: "'Roboto Mono',ui-monospace,monospace" },
+    { name: 'Neo-Digital', years: '2016–now', bg: '#F1F2F6', ink: '#14161C', accent: '#2F5BFF', display: "'Space Grotesk',Inter,sans-serif", body: 'Inter,system-ui,sans-serif' }
+  ];
+  var secs = [].slice.call(document.querySelectorAll('section.era'));
+  var nav = document.getElementById('nav'), label = document.getElementById('eraLabel');
+
+  function role(n) { var v = getComputedStyle(root).getPropertyValue('--' + n).trim(); return /^#[0-9a-f]{6}$/i.test(v) ? v : '#000000'; }
+  function col(e, k) { return ERAS[e][k] || role(k); }
+  function rgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+  function mix(a, b, k) { var x = rgb(a), y = rgb(b); return 'rgb(' + Math.round(x[0] + (y[0] - x[0]) * k) + ',' + Math.round(x[1] + (y[1] - x[1]) * k) + ',' + Math.round(x[2] + (y[2] - x[2]) * k) + ')'; }
+
+  ERAS.forEach(function (e, i) {
+    var b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = '<span class="lbl"></span><span class="dot" aria-hidden="true"></span>';
+    b.querySelector('.lbl').textContent = e.name;
+    b.setAttribute('aria-label', e.name + ', ' + e.years);
+    b.addEventListener('click', function () { secs[i].scrollIntoView({ behavior: K.reduced ? 'auto' : 'smooth' }); });
+    nav.appendChild(b);
+  });
+  var navBtns = nav.querySelectorAll('button');
+
+  var cur = -1, curFont = -1, swapT = 0, pending = 0;
+  function apply() {
+    pending = 0;
+    var mid = scrollY + innerHeight * 0.5, i = 0;
+    for (var s = 0; s < secs.length; s++) if (secs[s].offsetTop <= mid) i = s;
+    var k = 0;
+    if (i < secs.length - 1 && !K.reduced && !K.paused) {
+      var band = innerHeight * 0.32, next = secs[i + 1].offsetTop;
+      k = Math.max(0, Math.min(1, (mid - (next - band)) / band));
+      k = k * k * (3 - 2 * k);
+    }
+    var j = k > 0 ? i + 1 : i;
+    root.style.setProperty('--p-bg', mix(col(i, 'bg'), col(j, 'bg'), k));
+    root.style.setProperty('--p-accent', mix(col(i, 'accent'), col(j, 'accent'), k));
+    /* ink never interpolates through a muddy middle: it switches with the background's half-way point */
+    root.style.setProperty('--p-ink', k < 0.5 ? col(i, 'ink') : col(j, 'ink'));
+    var f = k < 0.5 ? i : j;
+    if (f !== curFont) {
+      var first = curFont === -1; curFont = f;
+      var set = function () { root.style.setProperty('--display', ERAS[f].display); root.style.setProperty('--body', ERAS[f].body); label.textContent = ERAS[f].years + ' · ' + ERAS[f].name; root.classList.remove('swap'); };
+      clearTimeout(swapT);
+      if (first || K.reduced || K.paused) set(); else { root.classList.add('swap'); swapT = setTimeout(set, 150); }
+    }
+    if (i !== cur) {
+      cur = i;
+      for (var b = 0; b < navBtns.length; b++) navBtns[b].setAttribute('aria-current', String(b === i));
+      if (i === 3) { secs[3].classList.remove('tear'); void secs[3].offsetWidth; secs[3].classList.add('tear'); }
+    }
+  }
+  function request() { if (!pending) pending = requestAnimationFrame(apply); }
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', request);
+  K.on('config', function () { curFont = -1; request(); });
+  K.on('reduced', request);
+  K.on('pause', request);
+
+  /* Swiss grid toggle */
+  var gridBtn = document.getElementById('gridBtn');
+  gridBtn.addEventListener('click', function () {
+    var on = gridBtn.getAttribute('aria-pressed') !== 'true';
+    gridBtn.setAttribute('aria-pressed', String(on)); gridBtn.textContent = on ? 'Hide the grid' : 'Show the grid';
+    secs[2].classList.toggle('show-grid', on);
+  });
+
+  /* variable font lab */
+  var w = document.getElementById('wght'), wOut = document.getElementById('wOut'), h = document.getElementById('n-h'), read = document.getElementById('readout');
+  function lab() {
+    secs[4].style.setProperty('--nw', w.value); wOut.textContent = w.value;
+    read.textContent = 'Headline: ' + Math.round(parseFloat(getComputedStyle(h).fontSize)) + 'px at this window width, weight ' + w.value + '. Resize the window to watch clamp() work.';
+  }
+  w.addEventListener('input', lab); addEventListener('resize', lab); lab();
+
+  apply();
+  addEventListener('pagehide', function () { clearTimeout(swapT); if (pending) cancelAnimationFrame(pending); });
+})();
+</script>
+</body>
+</html>

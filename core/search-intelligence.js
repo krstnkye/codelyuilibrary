@@ -114,7 +114,7 @@
     var name = normalize(record.name), description = normalize(record.description), category = normalize(record.category), categoryName = normalize(record.categoryName), group = normalize(record.group), groupName = normalize(record.groupName);
     var tags = (record.tags || []).map(normalize).join(' ');
     var data = {
-      name: name, nameTokens: name.split(' '),
+      name: name, nameTokens: name.split(' '), scores: new Map(),
       description: description, category: category, categoryName: categoryName,
       group: group, groupName: groupName, tags: tags,
       all: [name, description, category, categoryName, group, groupName, tags].join(' '),
@@ -124,6 +124,7 @@
     return data;
   }
   function termMatch(data, term) {
+    if (data.scores.has(term)) return data.scores.get(term);
     var variants = [term].concat(SYNONYMS[term] || []).map(stem), best = 0;
     variants.forEach(function (variant, index) {
       var weight = index ? 0.65 : 1;
@@ -141,6 +142,8 @@
         if (candidate[0] === term[0] && editDistance(term, candidate, limit) <= limit) { best = data.nameTokens.indexOf(candidate) !== -1 ? 7 : 3; break; }
       }
     }
+    if (data.scores.size >= 24) data.scores.delete(data.scores.keys().next().value);
+    data.scores.set(term, best);
     return best;
   }
   function compatible(record, intent, options) {
@@ -176,6 +179,7 @@
       results.push({ record: record, score: Math.round(score * 100) / 100, matchedTerms: matched, intent: intent, order: record.order == null ? index : record.order });
     });
     results.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
+    if (options.fullCatalog) return results;
     return results.slice(0, Math.min(options.limit || results.length, 100));
   }
   function suggest(records, query, options) {

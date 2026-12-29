@@ -81,6 +81,8 @@
   ];
 
   V['create/unified'] = function (root) {
+    history.replaceState(null, '', '#create/studio');
+    if (V['create/studio']) { V['create/studio'](root); return; }
     root.innerHTML = '';
     CX.setMeta('Unified Creative Studio', 'Cross-tool creative dashboard: recent work, creative workflows, tool quick-launch and design vault.');
 

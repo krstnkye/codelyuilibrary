@@ -133,9 +133,10 @@ w.querySelectorAll('li').forEach(function(l){l.onclick=function(){w.querySelecto
 /* ================= CSS ART & DECOR ================= */
 R({c:'decor',n:'Morphing Blob Duo',d:'Soft morphing blobs for decorating empty corners of sections.',l:'Easy',s:'.cl-blobs',
 h:`<div class="cl-blobs" aria-hidden="true"><i></i><i></i></div>`,
-css:`.cl-blobs{position:relative;width:300px;height:240px}
+css:`.cl-blobs{position:relative;width:300px;max-width:100%;height:240px}
 .cl-blobs i{position:absolute;width:180px;height:180px;background:#B9F36B;opacity:.8;animation:cl-blob 8s ease-in-out infinite}
 .cl-blobs i+i{left:100px;top:50px;background:#A78BFA;animation-delay:-4s;mix-blend-mode:screen}
+@media(max-width:360px){.cl-blobs{width:240px;height:200px}.cl-blobs i{width:140px;height:140px}.cl-blobs i+i{left:80px;top:40px}}
 @keyframes cl-blob{0%,100%{border-radius:42% 58% 63% 37%/45% 38% 62% 55%;transform:rotate(0)}50%{border-radius:63% 37% 38% 62%/58% 63% 37% 42%;transform:rotate(30deg)}}
 @media (prefers-reduced-motion:reduce){.cl-blobs i{animation:none;border-radius:50%}}`});
 

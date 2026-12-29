@@ -297,7 +297,7 @@ html[data-motion=reduce] .cl-stagfade li{animation:none;opacity:1}`});
 /* ============ BACKGROUNDS ============ */
 R({c:'backgrounds',n:'Dot Grid Pattern Background',d:'A subtle dot grid pattern background using CSS radial gradients.',l:'Easy',s:'.cl-dotbg',
 h:'<div class="cl-dotbg" style="height:200px;border-radius:14px"></div>',
-css:`.cl-dotbg{background-color:#151719;background-image:radial-gradient(circle,rgba(245,245,240,.06) 1px,transparent 1px);background-size:24px 24px}`});
+css:`.cl-dotbg{width:100%;background-color:#151719;background-image:radial-gradient(circle,rgba(245,245,240,.06) 1px,transparent 1px);background-size:24px 24px}`});
 
 /* ============ CHARTS ============ */
 R({c:'charts',n:'Labeled Horizontal Bar Chart',d:'A simple horizontal bar chart with labeled values.',l:'Easy',s:'.cl-hbar',

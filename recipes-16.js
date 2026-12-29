@@ -798,6 +798,7 @@ css:`.clg-inv{max-width:760px;margin:24px auto;padding:44px;box-sizing:border-bo
 .clg-inv .pr{margin-top:20px;padding:11px 18px;border:0;border-radius:10px;background:#151719;color:#B9F36B;font:700 14px Inter,sans-serif;cursor:pointer}
 .clg-inv .pr:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}
 @media (max-width:560px){.clg-inv{padding:22px}.clg-inv h1,.clg-inv dd{text-align:left}}
+@media screen and (max-width:400px){.clg-inv{padding:12px}.clg-inv th,.clg-inv td,.clg-inv tfoot td{padding-left:3px;padding-right:3px;font-size:12px}.clg-inv th{font-size:10px;letter-spacing:0}.clg-inv .tot td{font-size:14px}}
 @media print{@page{size:A4;margin:16mm}body{background:#fff!important}.clg-inv{margin:0;padding:0;max-width:none;box-shadow:none;border-radius:0}.clg-inv .pr{display:none}.clg-inv tr{break-inside:avoid}.clg-inv *{color:#000!important}}`,
 js:`(function(){
 var w=document.querySelector('[data-inv]');if(!w)return;w.querySelector('.pr').addEventListener('click',function(){window.print();});

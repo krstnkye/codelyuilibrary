@@ -77,7 +77,18 @@
     function duplicateDraft(project, name) {
       return Promise.resolve().then(function () { var draft = Project.normalize(project); draft.name = name || draft.name.slice(0, Project.LIMITS.name - 5) + ' copy'; return create(draft); });
     }
-    return { create: create, get: get, save: save, duplicateDraft: duplicateDraft, list: list };
+    function agentPack(project) {
+      var draft = Project.normalize(project);
+      return session().then(function (csrf) {
+        return request('/api/projects/agent-pack', 'POST', { project: draft }, csrf);
+      }).then(function (pack) {
+        if (!Array.isArray(pack.files) || !pack.files.length || typeof pack.zip !== 'string' || pack.zip.indexOf('UEsDB') !== 0) {
+          throw fault('The server did not return a valid Agent Pack.', 502, 'invalid_response');
+        }
+        return confirmCurrent(pack);
+      });
+    }
+    return { create: create, get: get, save: save, duplicateDraft: duplicateDraft, list: list, agentPack: agentPack };
   }
   return { VERSION: 1, createClient: createClient, metadata: metadata };
 });
