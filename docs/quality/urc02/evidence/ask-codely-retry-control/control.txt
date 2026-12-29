@@ -1,0 +1,19 @@
+Control SHA 6205fcf34413ac85b8f64fb91ae3a92aeb0b4d7a
+Clean detached checkout, Cloud Linux, disposable loopback storage, beta and hosted AI disabled.
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+
+retry-contract.cjs exited 1 (expected on rejected control)
+PASS interrupted CRLF stream presents retry and excludes partial answer
+PASS complete CRLF response renders
+Observed final turn {"role":"assistant","content":"QA answer for Different request"}
+Server input validator 400 The last message must be from the user.
+FAIL retry sends original request after another chat message
+Observed synthetic request prompts through retry ["Retry this request","Different request"]
+
+browser-gates.cjs exited 0
+[auth] admin sign-in: admin@synthetic.example from 127.0.0.1
+PASS admin-mobile-document-search-pagination
+PASS legacy-preview-csp-after-srcdoc-ready
+PASS subscription-navigation-and-detail-branding
+PASS customized-copy-and-tailwind-zip
