@@ -1,5 +1,13 @@
 # Codely shared progress
 
+## Product responsibility transfer
+
+The [ownership register](CODELY_TASK_OWNERSHIP.md) records the founder's
+transfer of Claude Code 02's product work to Codex 02 and the boundaries
+with Claude Code 01, Codex 01 and Codex 03. The immediate priority is
+independent review of PR #8 and the separate PR #9 health changes.
+This checkpoint covers coordination only.
+
 This is the live multi-agent checkpoint. Historical expansion results remain in `docs/SESSION_PROGRESS.md`; AI detail remains in `docs/AI_AGENT_PLAN.md`; platform-core detail remains in `docs/PLATFORM_CORE_CHECKPOINT.md`.
 
 Updated: 2026-12-20

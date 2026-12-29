@@ -1,5 +1,72 @@
 # Codely task ownership
 
+## Current product handoff to Codex 01
+
+The founder transferred Claude Code 02's product responsibilities to
+Codex 02. This section takes precedence over historical assignments below.
+The transfer covers product usability, onboarding, navigation between tools,
+interface consistency, user journeys, frontend design system integration,
+beta experience, loading, empty and error states, responsive layouts and
+accessibility. Codex 02 also retains application behavior, registry
+integration and performance. This is a coordination record. Individual
+runtime changes still need a specific file claim.
+
+### Release work comes first
+
+The accepted baseline is `d9b59e2195649b9cc027289cb2eb7336ae009466`.
+Codex 01's reconciliation at `cd6af1b` identifies PR #8 at `a656a11`
+as the next independent acceptance target. PR #9 at `6205fcf` adds
+application health fixes on that base. Review the delta separately.
+PR #8 contains the relevant PR #6 and #7 work. PR #5 has separate
+loader and JSX changes with overlapping Studio repairs. The founder
+preview uses PR #8. Codex 01 owns candidate composition and release
+operations. Codex 03 owns independent acceptance. Beta remains inactive
+and production remains on hold.
+
+1. Resolve confirmed regressions in authentication, draft recovery,
+   export fidelity, keyboard access and critical navigation first. Verify
+   the Agent Pack session and CSRF boundary with Codex 01. Check the
+   exact candidate with Codex 03 before promoting any change.
+2. Preserve the existing beta safeguards, all 2,186 component IDs,
+   category assignments and saved project compatibility. Rebuild generated
+   data from recipes when needed. Review the 937 missing selectors and
+   the older maturity findings against current evidence.
+3. After critical fixes, take one user journey per batch. Start with
+   sign-in through first successful export, then returning users' project
+   recovery and cross-tool handoffs. Exercise keyboard, reduced motion,
+   360px and desktop layouts in all three themes. Record failures and
+   route dependencies in the existing progress tracker.
+
+### Ownership boundaries
+
+| Area | Owner and coordination |
+| --- | --- |
+| Design Genome and Codely 2050 | Claude Code 01 owns engine behavior, identity rules, demo content and creative direction. Codex 02 owns application wiring, accessible controls, navigation, preview and export interaction. Coordinate changes to `platform/studio-2050.js`, `platform/studio-atlas.js`, `platform-studio.css` and `core/creator.js` before editing. |
+| Brand Kits and design system | Codex 02 integrates the existing Atlas editor, Brand Kits and Creator controls. Claude Code 01 owns Genome semantics. Codex 01 reviews persistent shapes, migrations and access rules. Preserve per-project overrides and disclose lossy conversions. |
+| Shared shell and account experience | Codex 02 owns frontend routes, focus, states and presentation in `app.js`, `lab.js`, `index.html`, `platform/shell.js` and related styles. Codex 01 owns authentication, sessions, storage, access decisions and deployment. Coordinate changes to shared entry points and sign-in behavior. |
+| Beta experience | Codex 02 owns the tester guide, scenarios, feedback intake design, triage and usability findings. Codex 01 owns invitations, expiry, data handling, preflight, revocation and rollback. Codex 03 verifies release gates. The founder approves cohort, duration, copy and activation. |
+| Registry and exports | Codex 02 owns discovery, frontend integration, performance and export UX. Review component source changes with their authors and coordinate generated files with Codex 01. Codex 03 verifies actual artifacts and component behavior. |
+
+### Inherited work and dependencies
+
+The references below retain their original IDs. Historical findings
+require reproduction on the current candidate before implementation.
+
+| Source | Disposition and acceptance |
+| --- | --- |
+| Product register `0c1d0da`, PX-01–02, 11, 15–16, 22–23, 26 | Preserve the accepted pricing redirect, multi-file copy, mobile launcher, admin fit, theme contrast and icon sizing. Retest customization and Tailwind limits through real exports. Founder review covers licensing claims. |
+| PX-03–05, 07–09, 24–25 | PR #9 addresses the count cap and chat lifecycle. Verify contextual local answers, consistent assistant names, search relevance, sort state, stale queries, initial chat scroll and navigation duplication. Preserve deep links and keyboard discovery. |
+| PX-06, 10, 12, 14, 18–21 | Review theme accents, color labels, motion explanations, mobile preview priority, Studio consistency and specific route announcements. PR #9 adds headings. Coordinate 2050 labels and Atlas with Claude Code 01. Founder direction governs homepage spacing and accent changes. |
+| PX-13, 17, 27–28 | Reuse the first lesson and existing welcome. Test dismissible onboarding, direct links, offline recovery and truthful save states. Client UI depends on Codex 01's authorization contract. |
+| Beta plan `826073a`, E1–E7 | Reconcile the draft guide with current sign-in, local versus account storage, provider availability, export requirements and 2050 coverage. Confirm feedback privacy, support, pause criteria and rollback with Codex 01. Keep human feedback distinct from automated evidence. |
+| Innovation roadmap `17c5579`, N1, G1–G3, F1, S2, M1–M2 | Preserve the single Studio entry, Atlas editor and project overrides. Verify kit portability, undo, reduced motion, the three rendered demo downloads and concept labels. Test Studio-to-Creator transfers and framework motion exports against supported targets. |
+| C1–C3, I1–I3, P1, L1, X1, E1–E2, S3 | Review grounded recommendations, measured contrast, section ordering, metadata, project context, lessons and Playground reuse. Coordinate portable schemas with Codex 01. Defer embeddings, free-layout editing and user extensions pending evidence and scope approval. |
+| Professional workflows `c65dc10`, PW-01–11, W1–W4 | Preserve objective isolation and the existing Agent Pack. Review the separate Blueprint engine, SaaS shell, client workflow, portability probes and maturity scorer before reuse. Confirm kit naming and new kits with the founder. Hosted forms, client permissions and new adapters need backend contracts. Creative starter work depends on Claude Code 01. |
+
+The product register, beta plan, innovation roadmap and professional
+workflow records remain the detailed sources. The existing feature
+matrix and progress tracker carry implementation status.
+
 This registry prevents simultaneous incompatible work. Claim a batch before editing; completed batches move to `CODELY_PROGRESS.md`.
 
 Updated: 2026-12-20
