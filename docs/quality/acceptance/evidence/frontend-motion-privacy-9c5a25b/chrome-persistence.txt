@@ -1,0 +1,6 @@
+PASS mock HTTP 503 does not show account save confirmation
+PASS editor preserves draft after unavailable storage
+PASS confirmed HTTP revision retains original content
+PASS reopen restores the unsent local draft
+PASS reload does not automatically replay failed save
+Summary failures 0

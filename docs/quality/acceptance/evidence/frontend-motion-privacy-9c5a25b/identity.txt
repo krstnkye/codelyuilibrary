@@ -1,0 +1,20 @@
+9c5a25bbd8643b21f017707802c4087f1ddf99f0
+a597498f6d2ab0b817e523d7df1686726ad3ecef
+1cbc8eb7a5d502a9c3780ddf90ef709c6654e172
+9c5a25bbd8643b21f017707802c4087f1ddf99f0 Respect reduced motion on delivery maps and flag whitespace variants of private planning text
+1cbc8eb7a5d502a9c3780ddf90ef709c6654e172 Harden Creator exports and status motion under the approved beta scope
+3d67083ed51d33d77a65eb4f96eb1782795f57c0 Restore sandboxed Remix exports and document frontend release checks
+544b6fa98cf4e2d2eee00a4c539b6021ab1db5fd
+M	CODELY_PROGRESS.md
+M	CODELY_TASK_OWNERSHIP.md
+M	core/creator.js
+M	data/chunks/maps.json
+M	data/component-inventory.csv
+M	data/component-registry.json
+M	data/knowledge-index.json
+M	data/knowledge-sync-report.json
+M	data/runtime-index.js
+M	docs/quality/FRONTEND_SCOPE_FOLLOWUP.md
+M	recipes-14.js
+M	tests/creator.test.js
+A	tests/e2e-radius.js

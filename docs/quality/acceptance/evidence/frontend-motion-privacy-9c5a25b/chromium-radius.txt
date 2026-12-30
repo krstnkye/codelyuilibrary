@@ -1,0 +1,25 @@
+OBS browser 156.0.8078.79
+PASS {"reducedMotion":"no-preference","width":320,"key":"Home","value":1,"coverage":0,"status":"0 neighbourhoods covered · Delivery fee $1.90","circleWidth":18.8906,"widthDuration":"0.2s"}
+PASS {"reducedMotion":"no-preference","width":320,"key":"ArrowRight","value":2,"coverage":0,"status":"0 neighbourhoods covered · Delivery fee $2.30","circleWidth":29.7656,"widthDuration":"0.2s"}
+PASS {"reducedMotion":"no-preference","width":320,"key":"ArrowRight","value":3,"coverage":1,"status":"1 neighbourhoods covered · Delivery fee $2.70","circleWidth":48.6406,"widthDuration":"0.2s"}
+PASS {"reducedMotion":"no-preference","width":320,"key":"End","value":15,"coverage":6,"status":"6 neighbourhoods covered · Delivery fee $7.50","circleWidth":149.188,"widthDuration":"0.2s"}
+PASS {"reducedMotion":"no-preference","width":320,"key":"ArrowLeft","value":14,"coverage":6,"status":"6 neighbourhoods covered · Delivery fee $7.10","circleWidth":264.5,"widthDuration":"0.2s"}
+PASS {"reducedMotion":"no-preference","width":320,"key":"Home","value":1,"coverage":0,"status":"0 neighbourhoods covered · Delivery fee $1.90","circleWidth":264.5,"widthDuration":"0.2s"}
+PASS {"reducedMotion":"no-preference","width":390,"key":"Home","value":1,"coverage":0,"status":"0 neighbourhoods covered · Delivery fee $1.90","circleWidth":28.8906,"widthDuration":"0.2s"}
+PASS {"reducedMotion":"no-preference","width":390,"key":"ArrowRight","value":2,"coverage":0,"status":"0 neighbourhoods covered · Delivery fee $2.30","circleWidth":42.5469,"widthDuration":"0.2s"}
+PASS {"reducedMotion":"no-preference","width":390,"key":"ArrowRight","value":3,"coverage":1,"status":"1 neighbourhoods covered · Delivery fee $2.70","circleWidth":55.4062,"widthDuration":"0.2s"}
+PASS {"reducedMotion":"no-preference","width":390,"key":"End","value":15,"coverage":6,"status":"6 neighbourhoods covered · Delivery fee $7.50","circleWidth":315.203,"widthDuration":"0.2s"}
+PASS {"reducedMotion":"no-preference","width":390,"key":"ArrowLeft","value":14,"coverage":6,"status":"6 neighbourhoods covered · Delivery fee $7.10","circleWidth":364.219,"widthDuration":"0.2s"}
+PASS {"reducedMotion":"no-preference","width":390,"key":"Home","value":1,"coverage":0,"status":"0 neighbourhoods covered · Delivery fee $1.90","circleWidth":89.0312,"widthDuration":"0.2s"}
+PASS {"reducedMotion":"reduce","width":320,"key":"Home","value":1,"coverage":0,"status":"0 neighbourhoods covered · Delivery fee $1.90","circleWidth":18.8906,"widthDuration":"0s"}
+PASS {"reducedMotion":"reduce","width":320,"key":"ArrowRight","value":2,"coverage":0,"status":"0 neighbourhoods covered · Delivery fee $2.30","circleWidth":37.7812,"widthDuration":"0s"}
+PASS {"reducedMotion":"reduce","width":320,"key":"ArrowRight","value":3,"coverage":1,"status":"1 neighbourhoods covered · Delivery fee $2.70","circleWidth":56.6719,"widthDuration":"0s"}
+PASS {"reducedMotion":"reduce","width":320,"key":"End","value":15,"coverage":6,"status":"6 neighbourhoods covered · Delivery fee $7.50","circleWidth":283.391,"widthDuration":"0s"}
+PASS {"reducedMotion":"reduce","width":320,"key":"ArrowLeft","value":14,"coverage":6,"status":"6 neighbourhoods covered · Delivery fee $7.10","circleWidth":264.5,"widthDuration":"0s"}
+PASS {"reducedMotion":"reduce","width":320,"key":"Home","value":1,"coverage":0,"status":"0 neighbourhoods covered · Delivery fee $1.90","circleWidth":18.8906,"widthDuration":"0s"}
+PASS {"reducedMotion":"reduce","width":390,"key":"Home","value":1,"coverage":0,"status":"0 neighbourhoods covered · Delivery fee $1.90","circleWidth":24.9531,"widthDuration":"0s"}
+PASS {"reducedMotion":"reduce","width":390,"key":"ArrowRight","value":2,"coverage":0,"status":"0 neighbourhoods covered · Delivery fee $2.30","circleWidth":49.9062,"widthDuration":"0s"}
+PASS {"reducedMotion":"reduce","width":390,"key":"ArrowRight","value":3,"coverage":1,"status":"1 neighbourhoods covered · Delivery fee $2.70","circleWidth":74.875,"widthDuration":"0s"}
+PASS {"reducedMotion":"reduce","width":390,"key":"End","value":15,"coverage":6,"status":"6 neighbourhoods covered · Delivery fee $7.50","circleWidth":374.391,"widthDuration":"0s"}
+PASS {"reducedMotion":"reduce","width":390,"key":"ArrowLeft","value":14,"coverage":6,"status":"6 neighbourhoods covered · Delivery fee $7.10","circleWidth":349.438,"widthDuration":"0s"}
+PASS {"reducedMotion":"reduce","width":390,"key":"Home","value":1,"coverage":0,"status":"0 neighbourhoods covered · Delivery fee $1.90","circleWidth":24.9531,"widthDuration":"0s"}

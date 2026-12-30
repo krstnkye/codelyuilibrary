@@ -1,0 +1,43 @@
+OBS browser 159.0.8154.6
+PASS whitespace refuses both UI download paths
+PASS whitespace identifies expected public filenames in the warning
+PASS whitespace leaves saved originals intact
+PASS exact refuses both UI download paths
+PASS exact identifies expected public filenames in the warning
+PASS exact leaves saved originals intact
+PASS changed actual UI archive ZIP CRCs and unique entries
+PASS changed actual UI archive has exactly one root README
+OBS changed actual UI archive archive 2f88a3a9990e4dbbff573e348c8e821d2a33359daa5c99da0ae2e74a61fbc8b5 entries index.html,method/index.html,contact/index.html,assets/style.css,assets/script.js,project.json,design-tokens.json,design-tokens.css,README.md,DESIGN.md,DEPENDENCIES.md,blueprint.json
+OBS changed public marker locations ["index.html","method/index.html"]
+PASS changed has expected public-content observation
+PASS changed preserves current private metadata
+PASS changed leaves saved originals intact
+PASS capitalization actual UI archive ZIP CRCs and unique entries
+PASS capitalization actual UI archive has exactly one root README
+OBS capitalization actual UI archive archive 66b300f0a171f2ca5f750d4884eba35de2bb1b624bfbdea2cc908766a200b8af entries index.html,method/index.html,contact/index.html,assets/style.css,assets/script.js,project.json,design-tokens.json,design-tokens.css,README.md,DESIGN.md,DEPENDENCIES.md,blueprint.json
+OBS capitalization public marker locations ["method/index.html"]
+PASS capitalization has expected public-content observation
+PASS capitalization preserves current private metadata
+PASS capitalization leaves saved originals intact
+PASS arbitrary actual UI archive ZIP CRCs and unique entries
+PASS arbitrary actual UI archive has exactly one root README
+OBS arbitrary actual UI archive archive 14c1870e5af973142233f8a5fb67da0e71a2fbabddd4053363e54a59f2c8db0f entries index.html,method/index.html,contact/index.html,assets/style.css,assets/script.js,project.json,design-tokens.json,design-tokens.css,README.md,DESIGN.md,DEPENDENCIES.md,blueprint.json
+OBS arbitrary public marker locations ["method/index.html"]
+PASS arbitrary has expected public-content observation
+PASS arbitrary preserves current private metadata
+PASS arbitrary leaves saved originals intact
+PASS credential refuses both UI download paths
+PASS credential identifies expected public filenames in the warning
+PASS credential leaves saved originals intact
+PASS benign-home refuses both UI download paths
+PASS benign-home identifies expected public filenames in the warning
+OBS ordinary Home label blocks an otherwise public-safe fixture
+PASS benign-home leaves saved originals intact
+PASS metadata-only actual UI archive ZIP CRCs and unique entries
+PASS metadata-only actual UI archive has exactly one root README
+OBS metadata-only actual UI archive archive c36c92b9e08992442ab4ea795d5e2146c00edf4f0548dbc72f027438df1e5920 entries index.html,method/index.html,contact/index.html,assets/style.css,assets/script.js,project.json,design-tokens.json,design-tokens.css,README.md,DESIGN.md,DEPENDENCIES.md,blueprint.json
+OBS metadata-only public marker locations []
+PASS metadata-only has expected public-content observation
+PASS metadata-only preserves current private metadata
+PASS metadata-only leaves saved originals intact
+Summary failures 0

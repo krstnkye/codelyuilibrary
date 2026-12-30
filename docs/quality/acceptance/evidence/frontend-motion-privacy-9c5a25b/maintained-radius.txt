@@ -1,0 +1,2 @@
+PASS delivery radius no-preference { width: 374.390625, animated: true, reduced: false }
+PASS delivery radius reduce { width: 374.390625, animated: false, reduced: true }
