@@ -119,6 +119,7 @@
 
       var info = el('div', 'cx-st-2050-info');
       var st = C.STATUS[curExp.status] ? C.STATUS[curExp.status].label : curExp.status;
+      if (hasDemo(curExp)) st = 'Experimental · ' + st;
       info.innerHTML = '<h2 class="cx-st-2050-title">' + esc(C.titleCase(curExp.name)) + '</h2>' +
         '<p class="cx-mute">' + esc(uni ? uni.name : curExp.universe) + '</p><p>' + esc(curExp.tagline || '') + '</p>' +
         '<div class="cx-st-2050-tags"><span class="cx-tag">' + esc(st) + '</span><span class="cx-tag">' + esc(curExp.complexity || '') + '</span>' +

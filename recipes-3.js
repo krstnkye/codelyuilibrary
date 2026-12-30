@@ -25,8 +25,13 @@ h:`<div class="cl-stock" data-total="100" data-left="23"><p><b>23</b> of 100 spo
 css:`.cl-stock{width:340px;max-width:100%;font:600 15px system-ui;color:#e2e8f0}
 .cl-stock p{margin:0 0 8px}.cl-stock b{color:#f87171}
 .cl-stock i{display:block;height:12px;border-radius:999px;background:#232c3d;overflow:hidden}
-.cl-stock span{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#f87171 0 10px,#ef4444 10px 20px);border-radius:inherit;transition:width 1.2s ease}`,
-js:`document.querySelectorAll('.cl-stock').forEach(function(w){var t=+w.getAttribute('data-total'),l=+w.getAttribute('data-left');setTimeout(function(){w.querySelector('span').style.width=((t-l)/t*100)+'%'},100)});`});
+.cl-stock span{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#f87171 0 10px,#ef4444 10px 20px);border-radius:inherit;transition:width 1.2s ease}
+@media(prefers-reduced-motion:reduce){.cl-stock span{transition:none}}`,
+js:`document.querySelectorAll('.cl-stock').forEach(function(w){
+  var t=+w.getAttribute('data-total'),l=+w.getAttribute('data-left');
+  function show(){w.querySelector('span').style.width=((t-l)/t*100)+'%'}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)show();else setTimeout(show,100);
+});`});
 
 R({c:'progress',n:'Circular Percentage',d:'SVG circle that animates to a percentage.',l:'Medium',s:'.cl-circle',
 h:`<div class="cl-circle" data-p="86"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle class="cl-circle-bar" cx="50" cy="50" r="44"/></svg><b>0%</b></div>`,
@@ -42,8 +47,19 @@ h:`<div class="cl-skills"><div data-p="95"><span>Copywriting</span><i></i></div>
 css:`.cl-skills{width:340px;max-width:100%;font:600 14px system-ui;color:#e2e8f0}
 .cl-skills>div{margin-bottom:14px}.cl-skills span{display:block;margin-bottom:6px}
 .cl-skills i{display:block;height:8px;border-radius:8px;background:#232c3d;position:relative;overflow:hidden}
-.cl-skills i::after{content:"";position:absolute;inset:0;width:var(--w,0);background:#B9F36B;border-radius:inherit;transition:width 1.2s ease}`,
-js:`var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('[data-p]').forEach(function(d){d.querySelector('i').style.setProperty('--w',d.getAttribute('data-p')+'%')});io.unobserve(e.target)}})},{threshold:.3});document.querySelectorAll('.cl-skills').forEach(function(el){io.observe(el)});`});
+.cl-skills i::after{content:"";position:absolute;inset:0;width:var(--w,0);background:#B9F36B;border-radius:inherit;transition:width 1.2s ease}
+@media(prefers-reduced-motion:reduce){.cl-skills i::after{transition:none}}`,
+js:`(function(){
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(el){el.querySelectorAll('[data-p]').forEach(function(d){d.querySelector('i').style.setProperty('--w',d.getAttribute('data-p')+'%')})}
+  var io=!reduced&&typeof IntersectionObserver!=='undefined'&&new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}});
+  },{threshold:.3});
+  document.querySelectorAll('.cl-skills').forEach(function(el){
+    el.querySelectorAll('[data-p]').forEach(function(d){d.querySelector('span').append(' · '+d.getAttribute('data-p')+'%')});
+    if(io)io.observe(el);else show(el);
+  });
+})();`});
 
 R({c:'progress',n:'Checkout Progress Breadcrumb',d:'Arrow-shaped checkout steps: Cart, Info, Payment.',l:'Easy',s:'.cl-chevsteps',
 h:`<div class="cl-chevsteps"><span class="is-on">Cart</span><span class="is-on">Info</span><span>Payment</span></div>`,

@@ -1,6 +1,6 @@
 # Frontend release readiness
 
-**Hold for independent QA and founder scope approval.** Codex 01 owns
+**Scope approved under CODELY-BETA-SCOPE-001. Hold for independent QA.** Codex 01 owns
 candidate selection and beta operations. Codex 03 owns acceptance. These
 are engineering results from isolated Windows loopback, synthetic stores,
 local Chromium and disposable downloads. No operator service, founder data
@@ -19,9 +19,9 @@ or live provider was used.
   The accepted retry implementation is unchanged. Pick the branch matching
   the intended integration base. Do not merge the divergent histories.
 - [Export decision gate](https://github.com/krstnkye/codelyuilibrary/blob/b78c1b6cf8b3503b249921e6b71286bc913cf761/docs/quality/urc01/CONTROLLED_BETA_GATES.md)
-  remains open. Proposed scope is a static server at the site root for
-  multipage projects, with offline use limited to individually tested
-  components. Founder approval and clear tester wording are required.
+  requires verification on the intended release SHA. Serve websites over
+  local HTTP. Only independently verified templates qualify for multipage
+  support. Direct-file use is best effort. See the [follow-up](FRONTEND_SCOPE_FOLLOWUP.md).
 
 ## Export readiness matrix
 

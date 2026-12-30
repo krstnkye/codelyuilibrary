@@ -21,12 +21,19 @@
   }
   function fileMap(files) { var map = {}; (files || []).forEach(function (file) { map[file.path] = file.content; }); return map; }
   function pageSlugSet(project) { var set = {}; project.pages.forEach(function (page) { set[page.slug.replace(/\/+$/, '') || '/'] = true; }); return set; }
-  function auditLinks(path, html, slugs, out) {
+  function auditLinks(path, html, slugs, out, map) {
     var re = /<a\b[^>]*\bhref=(?:"([^"]*)"|'([^']*)')[^>]*>/gi, match;
     while ((match = re.exec(html))) {
       var href = match[1] || match[2] || '';
       if (/^javascript:/i.test(href)) out.push(finding('error', 'unsafe_link', 'measured', path, 'A link uses a JavaScript URL.', 'Use a normal route or button event inside the sandboxed implementation.'));
-      else if (href.charAt(0) === '/' && !slugs[href.replace(/\/+$/, '') || '/']) out.push(finding('error', 'broken_internal_link', 'measured', path, 'Internal link "' + href + '" does not match a project page.', 'Point the link to one of the project page slugs.'));
+      else if (href.charAt(0) === '/' || href.charAt(0) === '#') {
+        var parts = href.split('#'), slug = parts[0].replace(/\/+$/, '') || '/';
+        var target = parts[0] ? map[slug === '/' ? 'index.html' : slug.slice(1) + '/index.html'] : html;
+        var anchor = parts[1];
+        if ((parts[0] && !slugs[slug]) || (anchor && (!target || target.indexOf('id="' + anchor + '"') < 0))) {
+          out.push(finding('error', 'broken_internal_link', 'measured', path, 'Internal link "' + href + '" does not match a project page or section.', 'Point the link to a valid page or section.'));
+        }
+      }
     }
   }
   function auditHeadings(path, html, out) {
@@ -69,7 +76,7 @@
     required.forEach(function (path) { if (!Object.prototype.hasOwnProperty.call(map, path)) out.push(finding('error', 'missing_export_file', 'measured', path, 'The export is missing ' + path + '.', 'Regenerate the export and do not publish an incomplete package.')); });
     Compiler.verify(files).findings.forEach(function (item) { out.push(finding(item.severity, item.code, 'measured', item.path, item.message, 'Regenerate or repair the referenced export file.')); });
     var slugs = pageSlugSet(project);
-    Object.keys(map).filter(function (path) { return /index\.html$/.test(path); }).forEach(function (path) { auditLinks(path, map[path], slugs, out); auditHeadings(path, map[path], out); auditFormLabels(path, map[path], out); });
+    Object.keys(map).filter(function (path) { return /index\.html$/.test(path); }).forEach(function (path) { auditLinks(path, map[path], slugs, out, map); auditHeadings(path, map[path], out); auditFormLabels(path, map[path], out); });
     auditMotion(map, out); auditOverflow(map, out);
   }
   function audit(input, registry, options) {

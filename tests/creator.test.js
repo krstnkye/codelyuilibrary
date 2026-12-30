@@ -124,6 +124,35 @@ test('planning objectives remain project context and do not leak into generated 
   assert.doesNotMatch(compiled.files.find(file => file.path === 'index.html').content, /measure ten event registrations/i);
 });
 
+test('Signal navigation resolves named pages and real product and pricing sections', function () {
+  const project = Creator.createFromKit('signal-saas', {});
+  const files = Compiler.compile(Creator.compilerProject(project), Creator.registry()).files;
+  const home = files.find(f => f.path === 'index.html').content;
+  const method = files.find(f => f.path === 'method/index.html').content;
+  assert.match(home, /href="\/method\/">Method/);
+  assert.match(home, /href="#product-showcase-4">Product/);
+  assert.match(home, /id="product-showcase-4"/);
+  assert.match(method, /href="\/#pricing-5">Pricing/);
+  assert.match(home, /id="pricing-5"/);
+  assert.match(method, /href="\/">Home/);
+  assert.match(home, /href="\/contact\/">Join the beta/);
+  assert.doesNotMatch(home + method, /href="#(?:next)?"/);
+});
+
+test('export review flags legacy planning copy without mutating authored text or metadata', function () {
+  const objective = 'Internal planning marker';
+  const project = Creator.createFromKit('signal-saas', { objective });
+  const compile = () => Compiler.compile(Creator.compilerProject(project), Creator.registry()).files;
+  assert.deepEqual(Creator.publicCopyRisks(project, compile()), []);
+  project.pages[0].blocks[1].content.body = 'Authored introduction. ' + objective;
+  const before = JSON.stringify(project);
+  const files = compile();
+  assert.deepEqual(Creator.publicCopyRisks(project, files), ['index.html']);
+  assert.equal(JSON.stringify(project), before);
+  assert.match(files.find(f => f.path === 'project.json').content, /Internal planning marker/);
+  assert.deepEqual(Creator.publicCopyRisks(project, [{ path: 'assets/script.js', content: objective }]), ['assets/script.js']);
+});
+
 test('every published creative kit is compiler-ready and clears blocking Quality findings', function () {
   const registry = Creator.registry();
   Kits.all.forEach(function (kit) {

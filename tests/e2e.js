@@ -199,6 +199,12 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.goto(base+'#about');for(const theme of ['dark','midnight','light']){await p.evaluate(t=>document.documentElement.setAttribute('data-theme',t),theme);ok(await p.locator('.cx-about-ecosystem').first().isVisible(),'about ecosystem remains visible in '+theme+' theme');}
   await p.setViewportSize({width:360,height:800});await p.waitForFunction(()=>parseFloat(getComputedStyle(document.querySelector('.main')).marginLeft)<1);const aboutOverflow=await p.evaluate(()=>[...document.querySelectorAll('.cx-about *')].filter(el=>{const r=el.getBoundingClientRect();return r.left<-1||r.right>window.innerWidth+1;}).slice(0,8).map(el=>({tag:el.tagName,cls:el.className,text:(el.textContent||'').trim().slice(0,50),left:Math.round(el.getBoundingClientRect().left),right:Math.round(el.getBoundingClientRect().right)})));ok(aboutOverflow.length===0,'about page fits at 360px without horizontal overflow'+(aboutOverflow.length?' '+JSON.stringify(aboutOverflow):''));await p.setViewportSize({width:1200,height:800});
   await p.goto(base+'#create');await p.waitForTimeout(500);
+  const failedZip=await p.evaluate(()=>{
+    const build=CodelyZip.create;
+    try { CodelyZip.create=()=>{ throw new Error('Archive failed'); }; return CX.downloadZip('test.zip',[]); }
+    finally { CodelyZip.create=build; }
+  });
+  ok(failedZip===false&&await p.getByText('Could not prepare the ZIP.',{exact:false}).isVisible(),'failed archive preparation reports an error without claiming success');
   ok(await p.isVisible('h1:has-text("What are you creating?")')&&await p.locator('[data-creative-kit]').count()===5,'creator opens with five complete kits');
   await p.click('[data-creative-kit="signal-saas"] [data-choose-kit]');
   await p.fill('#cr-project-name','Northstar launch');await p.fill('#cr-business','Northstar');await p.fill('#cr-objective','Invite product teams to join the private beta');

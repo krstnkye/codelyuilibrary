@@ -188,14 +188,27 @@
     return Promise.resolve(fallback());
   }
   function download(name, data, type) {
-    var blob = data instanceof Blob ? data : new Blob([data], { type: type || 'text/plain;charset=utf-8' });
-    var url = URL.createObjectURL(blob), a = el('a', { href: url, download: name });
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-    notify('Downloaded ' + name);
-    CX.mascotEvent('celebrate');
+    var url, a;
+    try {
+      var blob = data instanceof Blob ? data : new Blob([data], { type: type || 'text/plain;charset=utf-8' });
+      url = URL.createObjectURL(blob);
+      a = el('a', { href: url, download: name });
+      document.body.appendChild(a);
+      a.click();
+      notify('Download requested for ' + name + '. Check your browser downloads.');
+      return true;
+    } catch (error) {
+      notify('The download could not start. Check your browser and try again.', 'error');
+      return false;
+    } finally {
+      if (a) a.remove();
+      if (url) setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }
   }
-  function downloadZip(name, files) { download(name, new Blob([CodelyZip.create(files)], { type: 'application/zip' })); }
+  function downloadZip(name, files) {
+    try { return download(name, new Blob([CodelyZip.create(files)], { type: 'application/zip' })); }
+    catch (error) { notify('Could not prepare the ZIP. Review the project and try again.', 'error'); return false; }
+  }
   CX.copy = copy; CX.download = download; CX.downloadZip = downloadZip;
 
   /* ---------------- syntax highlighting (tokenizer: escapes every piece) ---------------- */

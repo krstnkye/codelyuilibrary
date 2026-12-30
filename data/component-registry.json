@@ -10009,7 +10009,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Easy",
       "frameworks": [
@@ -10021,8 +10022,8 @@
       "selector": ".cl-stock",
       "source": {
         "html": "<div class=\"cl-stock\" data-total=\"100\" data-left=\"23\"><p><b>23</b> of 100 spots left</p><i><span></span></i></div>",
-        "css": ".cl-stock{width:340px;max-width:100%;font:600 15px system-ui;color:#e2e8f0}\n.cl-stock p{margin:0 0 8px}.cl-stock b{color:#f87171}\n.cl-stock i{display:block;height:12px;border-radius:999px;background:#232c3d;overflow:hidden}\n.cl-stock span{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#f87171 0 10px,#ef4444 10px 20px);border-radius:inherit;transition:width 1.2s ease}",
-        "javascript": "document.querySelectorAll('.cl-stock').forEach(function(w){var t=+w.getAttribute('data-total'),l=+w.getAttribute('data-left');setTimeout(function(){w.querySelector('span').style.width=((t-l)/t*100)+'%'},100)});"
+        "css": ".cl-stock{width:340px;max-width:100%;font:600 15px system-ui;color:#e2e8f0}\n.cl-stock p{margin:0 0 8px}.cl-stock b{color:#f87171}\n.cl-stock i{display:block;height:12px;border-radius:999px;background:#232c3d;overflow:hidden}\n.cl-stock span{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#f87171 0 10px,#ef4444 10px 20px);border-radius:inherit;transition:width 1.2s ease}\n@media(prefers-reduced-motion:reduce){.cl-stock span{transition:none}}",
+        "javascript": "document.querySelectorAll('.cl-stock').forEach(function(w){\n  var t=+w.getAttribute('data-total'),l=+w.getAttribute('data-left');\n  function show(){w.querySelector('span').style.width=((t-l)/t*100)+'%'}\n  if(matchMedia('(prefers-reduced-motion: reduce)').matches)show();else setTimeout(show,100);\n});"
       },
       "preview": {
         "layout": "center",
@@ -10034,10 +10035,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -10167,7 +10168,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -10179,8 +10181,8 @@
       "selector": ".cl-skills",
       "source": {
         "html": "<div class=\"cl-skills\"><div data-p=\"95\"><span>Copywriting</span><i></i></div><div data-p=\"80\"><span>Design</span><i></i></div><div data-p=\"70\"><span>Ads</span><i></i></div></div>",
-        "css": ".cl-skills{width:340px;max-width:100%;font:600 14px system-ui;color:#e2e8f0}\n.cl-skills>div{margin-bottom:14px}.cl-skills span{display:block;margin-bottom:6px}\n.cl-skills i{display:block;height:8px;border-radius:8px;background:#232c3d;position:relative;overflow:hidden}\n.cl-skills i::after{content:\"\";position:absolute;inset:0;width:var(--w,0);background:#B9F36B;border-radius:inherit;transition:width 1.2s ease}",
-        "javascript": "var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('[data-p]').forEach(function(d){d.querySelector('i').style.setProperty('--w',d.getAttribute('data-p')+'%')});io.unobserve(e.target)}})},{threshold:.3});document.querySelectorAll('.cl-skills').forEach(function(el){io.observe(el)});"
+        "css": ".cl-skills{width:340px;max-width:100%;font:600 14px system-ui;color:#e2e8f0}\n.cl-skills>div{margin-bottom:14px}.cl-skills span{display:block;margin-bottom:6px}\n.cl-skills i{display:block;height:8px;border-radius:8px;background:#232c3d;position:relative;overflow:hidden}\n.cl-skills i::after{content:\"\";position:absolute;inset:0;width:var(--w,0);background:#B9F36B;border-radius:inherit;transition:width 1.2s ease}\n@media(prefers-reduced-motion:reduce){.cl-skills i::after{transition:none}}",
+        "javascript": "(function(){\n  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;\n  function show(el){el.querySelectorAll('[data-p]').forEach(function(d){d.querySelector('i').style.setProperty('--w',d.getAttribute('data-p')+'%')})}\n  var io=!reduced&&typeof IntersectionObserver!=='undefined'&&new IntersectionObserver(function(es){\n    es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}});\n  },{threshold:.3});\n  document.querySelectorAll('.cl-skills').forEach(function(el){\n    el.querySelectorAll('[data-p]').forEach(function(d){d.querySelector('span').append(' · '+d.getAttribute('data-p')+'%')});\n    if(io)io.observe(el);else show(el);\n  });\n})();"
       },
       "preview": {
         "layout": "center",
@@ -10192,10 +10194,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {
@@ -21647,7 +21649,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -21659,8 +21662,8 @@
       "selector": ".cl-rings",
       "source": {
         "html": "<div class=\"cl-rings\"><figure data-p=\"86\"><svg viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"42\"/><circle class=\"v\" cx=\"50\" cy=\"50\" r=\"42\"/></svg><b>86%</b><figcaption>Completion</figcaption></figure>\n<figure data-p=\"64\"><svg viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"42\"/><circle class=\"v\" cx=\"50\" cy=\"50\" r=\"42\"/></svg><b>64%</b><figcaption>Open rate</figcaption></figure></div>",
-        "css": ".cl-rings{display:flex;gap:28px}\n.cl-rings figure{position:relative;margin:0;width:130px;text-align:center;color:#F5F5F0}\n.cl-rings svg{width:130px;height:130px;transform:rotate(-90deg)}\n.cl-rings circle{fill:none;stroke:#343A3F;stroke-width:9}\n.cl-rings .v{stroke:#B9F36B;stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.4s ease}\n.cl-rings figure:nth-child(2) .v{stroke:#A78BFA}\n.cl-rings b{position:absolute;top:44px;left:0;right:0;font-size:28px}\n.cl-rings figcaption{color:#92999F;font-size:14px}",
-        "javascript": "(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=+e.target.dataset.p;e.target.querySelector('.v').style.strokeDashoffset=264-264*p/100;io.unobserve(e.target)}})},{threshold:.4});document.querySelectorAll('.cl-rings figure').forEach(function(f){io.observe(f)})})();"
+        "css": ".cl-rings{display:flex;gap:28px}\n.cl-rings figure{position:relative;margin:0;width:130px;text-align:center;color:#F5F5F0}\n.cl-rings svg{width:130px;height:130px;transform:rotate(-90deg)}\n.cl-rings circle{fill:none;stroke:#343A3F;stroke-width:9}\n.cl-rings .v{stroke:#B9F36B;stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.4s ease}\n.cl-rings figure:nth-child(2) .v{stroke:#A78BFA}\n.cl-rings b{position:absolute;top:44px;left:0;right:0;font-size:28px}\n.cl-rings figcaption{color:#92999F;font-size:14px}\n@media(prefers-reduced-motion:reduce){.cl-rings .v{transition:none}}",
+        "javascript": "(function(){\n  function show(f){f.querySelector('.v').style.strokeDashoffset=264-264*Number(f.dataset.p)/100}\n  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;\n  var io=!reduced&&typeof IntersectionObserver!=='undefined'&&new IntersectionObserver(function(es){\n    es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}});\n  },{threshold:.4});\n  document.querySelectorAll('.cl-rings figure').forEach(function(f){if(io)io.observe(f);else show(f)});\n})();"
       },
       "preview": {
         "layout": "center",
@@ -21672,10 +21675,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {

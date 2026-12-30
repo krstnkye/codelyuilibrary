@@ -37,6 +37,7 @@ const { createStore, createAccount } = require(path.join(__dirname, '..', 'serve
   await p.goto(base + '#create/2050?x=echo'); await p.waitForTimeout(400);
   let f = await demoFrame();
   ok(!!f, 'echo live demo mounts in a sandboxed iframe');
+  ok(/Experimental/.test(await p.textContent('.cx-st-2050-tags')), 'live experiences disclose experimental status');
   ok(await p.getAttribute('.cx-st-2050-iframe', 'sandbox') === 'allow-scripts', 'iframe sandbox is allow-scripts only');
   await p.waitForTimeout(700);
   ok(await p.isHidden('.cx-st-2050-status'), 'loading status clears when the demo is ready');

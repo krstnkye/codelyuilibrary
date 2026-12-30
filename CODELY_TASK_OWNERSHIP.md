@@ -1,5 +1,12 @@
 # Codely task ownership
 
+Codex 02 owns the isolated frontend hardening follow-up from `3d67083`
+and beta scope follow-up from `ddaa54f`. Scope covers Creator export
+review, navigation, download feedback, three status previews, and beta
+invitation copy. Codex 01 owns access policy, durability and release
+integration. Codex 03 owns independent QA. Creative behavior remains
+with Claude Code 01.
+
 Codex 02 owns the Remix routing and preview repair in `platform/shell.js`, `lab.js` and
 `tests/e2e.js` on `codex/frontend-export-readiness` from `adf30a8`.
 Codex 01 owns candidate selection and beta authentication. Claude Code 01

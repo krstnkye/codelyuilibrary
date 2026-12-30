@@ -5,7 +5,8 @@
 The [export matrix and founder walkthrough](docs/quality/FRONTEND_RELEASE_READINESS.md)
 and [motion review](docs/quality/FRONTEND_MOTION_REVIEW.md) accompany
 the isolated Remix repair from `adf30a8`. The 30-day beta backport
-is separate. Independent acceptance and export scope approval remain open.
+is separate. [Scope follow-up](docs/quality/FRONTEND_SCOPE_FOLLOWUP.md)
+records the approved scope, engineering evidence and open acceptance gates.
 
 ## URC-02 reconciliation decision (2026-12-29)
 

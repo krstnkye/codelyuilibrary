@@ -292,8 +292,16 @@ css:`.cl-rings{display:flex;gap:28px}
 .cl-rings .v{stroke:#B9F36B;stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.4s ease}
 .cl-rings figure:nth-child(2) .v{stroke:#A78BFA}
 .cl-rings b{position:absolute;top:44px;left:0;right:0;font-size:28px}
-.cl-rings figcaption{color:#92999F;font-size:14px}`,
-js:`(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=+e.target.dataset.p;e.target.querySelector('.v').style.strokeDashoffset=264-264*p/100;io.unobserve(e.target)}})},{threshold:.4});document.querySelectorAll('.cl-rings figure').forEach(function(f){io.observe(f)})})();`});
+.cl-rings figcaption{color:#92999F;font-size:14px}
+@media(prefers-reduced-motion:reduce){.cl-rings .v{transition:none}}`,
+js:`(function(){
+  function show(f){f.querySelector('.v').style.strokeDashoffset=264-264*Number(f.dataset.p)/100}
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io=!reduced&&typeof IntersectionObserver!=='undefined'&&new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}});
+  },{threshold:.4});
+  document.querySelectorAll('.cl-rings figure').forEach(function(f){if(io)io.observe(f);else show(f)});
+})();`});
 
 R({c:'stats',n:'Big Number Stat Strip',d:'Bold full-width strip of stats separated by dividers.',l:'Easy',s:'.cl-bns',p:'full',
 h:`<section class="cl-bns"><div><b>$2.4M</b><span>Revenue generated</span></div><div><b>36k</b><span>Pages built</span></div><div><b>150+</b><span>Countries</span></div></section>`,

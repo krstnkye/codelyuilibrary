@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-25T07:36:54.090Z",
+ "syncedAt": "2026-12-30T07:23:40.578Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -2908,6 +2908,7 @@
    "category": "progress",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -2919,7 +2920,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "6b420a8db46c2e24",
+   "hash": "c5de75cdcdf1fecd",
    "status": "published"
   },
   {
@@ -2948,6 +2949,7 @@
    "category": "progress",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll"
    ],
@@ -2959,7 +2961,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-3.js",
-   "hash": "4e28766badf95065",
+   "hash": "95e19ce89235238b",
    "status": "published"
   },
   {
@@ -5957,6 +5959,7 @@
    "category": "stats",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "svg"
@@ -5969,7 +5972,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-7.js",
-   "hash": "171c3f27b5ead51c",
+   "hash": "d35a3f59355e39f9",
    "status": "published"
   },
   {
@@ -50517,6 +50520,7 @@
    "href": "#component/stock-spots-remaining-bar",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient"
    ],
@@ -50535,7 +50539,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "6dcdaa387c52ba45"
+   "hash": "f5415a12e6a5f2e7"
   },
   {
    "key": "component:circular-percentage",
@@ -50579,6 +50583,7 @@
    "href": "#component/skill-bars-on-scroll",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll"
    ],
@@ -50597,7 +50602,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "9ff910250de6a88a"
+   "hash": "fabe66aed608775c"
   },
   {
    "key": "component:checkout-progress-breadcrumb",
@@ -55306,6 +55311,7 @@
    "href": "#component/circular-stat-rings",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "scroll",
     "svg"
@@ -55325,7 +55331,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "f562b62e0545ceef"
+   "hash": "1bd2d3770ad7520c"
   },
   {
    "key": "component:big-number-stat-strip",

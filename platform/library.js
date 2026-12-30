@@ -164,8 +164,14 @@
       var path = preset.groupRoutes && st.group ? 'components/' + st.group : preset.path;
       CX.setQuery(path, { q: st.q, group: preset.groupRoutes ? '' : (st.group !== (preset.group || '') ? st.group : ''), tag: st.tag, fw: st.fw, lvl: st.lvl, sort: st.sort, view: st.view === 'grid' ? '' : st.view, n: st.n > PAGE ? st.n : '' });
     }
-    var onQ = U.debounce(function () { st.q = $('#cx-xq', root).value.trim(); st.n = PAGE; if (st.q && !st.sort) $('#cx-sort', root).value = ''; counts(); update(); }, 180);
-    $('#cx-xq', root).addEventListener('input', onQ);
+    var searchInput = $('#cx-xq', root);
+    var onQ = U.debounce(function () {
+      if (!searchInput.isConnected || $('#cx-xq', root) !== searchInput) return;
+      st.q = searchInput.value.trim(); st.n = PAGE;
+      if (st.q && !st.sort) $('#cx-sort', root).value = '';
+      counts(); update();
+    }, 180);
+    searchInput.addEventListener('input', onQ);
     $('#cx-sort', root).onchange = function () { st.sort = this.value; update(); };
     $('#cx-f-fw', root).onchange = function () { st.fw = this.value; st.n = PAGE; counts(); update(); };
     $('#cx-f-lvl', root).onchange = function () { st.lvl = this.value; st.n = PAGE; counts(); update(); };

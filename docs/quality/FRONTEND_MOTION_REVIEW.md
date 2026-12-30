@@ -1,5 +1,9 @@
 # Motion review — URC-02
 
+The inventory below is the original baseline. The [follow-up](FRONTEND_SCOPE_FOLLOWUP.md)
+retested the three status indicators and four interaction transitions.
+The current gate reports 107 motion flags and three Knowledge ID warnings.
+
 The 113 registry warnings are 110 motion-review flags and three duplicate
 Knowledge IDs. The 30-day beta has a different inventory of warnings.
 The sampling procedure used the shared sandbox at 390px, with external
