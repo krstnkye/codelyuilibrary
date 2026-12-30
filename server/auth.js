@@ -125,32 +125,44 @@ function passwordProblem(pw, email) {
 
 /* ---------------- account store (JSON file, atomic writes) ---------------- */
 function createStore(file) {
-  let data = { version: 1, users: [] }, mtime = -1;
+  let data = { version: 1, users: [] }, mtime = -1, seenFile = false;
   /* Re-read the file when another process (tools/create-admin.js) has changed it. */
   function load() {
-    let m; try { m = fs.statSync(file).mtimeMs; } catch (e) { if (e.code !== 'ENOENT') throw e; m = 0; }
+    let m; try { m = fs.statSync(file).mtimeMs; } catch (e) {
+      if (e.code !== 'ENOENT') { e.code = 'ACCOUNT_STORE_UNAVAILABLE'; throw e; }
+      m = 0;
+    }
     if (m === mtime) return;
-    if (!m) { data = { version: 1, users: [] }; mtime = 0; return; }
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!m) {
+      if (seenFile) { const error = new Error('Previously initialized account store is unavailable; no records were changed.'); error.code = 'ACCOUNT_STORE_UNAVAILABLE'; throw error; }
+      data = { version: 1, users: [] }; mtime = 0; return;
+    }
+    let parsed;
+    try { parsed = JSON.parse(fs.readFileSync(file, 'utf8')); }
+    catch (error) { error.code = 'ACCOUNT_STORE_UNAVAILABLE'; throw error; }
     if (!parsed || Array.isArray(parsed) || parsed.version !== 1 || !Array.isArray(parsed.users) ||
       parsed.users.some(function (user) { return !user || typeof user !== 'object' || Array.isArray(user); })) {
-      throw new Error('Account store has an unsupported format; no records were changed.');
+      const error = new Error('Account store has an unsupported format; no records were changed.');
+      error.code = 'ACCOUNT_STORE_UNAVAILABLE'; throw error;
     }
     data = parsed;
     mtime = m;
+    seenFile = true;
   }
   load();
   function save(next) {
-    fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
     const tmp = file + '.' + process.pid + '.' + crypto.randomUUID() + '.tmp';
     try {
+      fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
       fs.writeFileSync(tmp, JSON.stringify(next, null, 2), { mode: 0o600, flag: 'wx' });
       fs.renameSync(tmp, file);
     } catch (error) {
       try { fs.unlinkSync(tmp); } catch (ignore) {}
+      error.code = 'ACCOUNT_STORE_UNAVAILABLE';
       throw error;
     }
     data = next;
+    seenFile = true;
     try { mtime = fs.statSync(file).mtimeMs; } catch (ignore) { mtime = -1; }
   }
   return {
@@ -495,9 +507,11 @@ function createAuth(options) {
 
   function method(req, res, m) { if (req.method === m) return true; json(res, 405, { error: 'Use ' + m + '.' }); return false; }
   function wrap(p, res) { p.catch(function (e) {
-    console.error('[auth]', e.code === 'BETA_SESSION_STORE_UNAVAILABLE' ? 'Beta session storage unavailable' : e);
-    if (!res.headersSent) json(res, e.code === 'BETA_SESSION_STORE_UNAVAILABLE' ? 503 : 500,
-      { error: e.code === 'BETA_SESSION_STORE_UNAVAILABLE' ? 'Session storage temporarily unavailable.' : 'Server error.' });
+    const storage = e.code === 'BETA_SESSION_STORE_UNAVAILABLE' || e.code === 'ACCOUNT_STORE_UNAVAILABLE';
+    console.error('[auth]', storage ? (e.code === 'ACCOUNT_STORE_UNAVAILABLE' ? 'Account storage unavailable' : 'Beta session storage unavailable') : e);
+    if (!res.headersSent) json(res, storage ? 503 : 500,
+      { error: e.code === 'ACCOUNT_STORE_UNAVAILABLE' ? 'Account storage temporarily unavailable.' :
+        e.code === 'BETA_SESSION_STORE_UNAVAILABLE' ? 'Session storage temporarily unavailable.' : 'Server error.' });
     else res.end();
   }); }
 

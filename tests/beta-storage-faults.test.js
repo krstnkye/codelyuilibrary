@@ -163,6 +163,30 @@ test('beta session write failure returns 503 without revoking or dropping a comm
     assert.deepEqual(fs.readFileSync(sessionFile), beforeCreateFault);
     fs.writeFileSync = writeFile;
     assert.equal((await fetch(base + '/api/projects', { headers: { cookie: cookies } })).status, 200);
+    const accountsFile = path.join(dir, 'accounts.json');
+    const accountBytes = fs.readFileSync(accountsFile);
+    fs.renameSync = function (from, to) {
+      if (String(to) === accountsFile) throw new Error('synthetic account rename failure');
+      return rename.apply(this, arguments);
+    };
+    const accountFault = await fetch(base + '/api/auth/login', { method: 'POST', headers: {
+      origin: base, cookie: initialCookie.join('; '), 'content-type': 'application/json', 'x-csrf-token': initialData.csrfToken
+    }, body: JSON.stringify({ email: 'tester01@beta.codely', password: password }) });
+    assert.equal(accountFault.status, 503);
+    assert.match((await accountFault.json()).error, /account storage/i);
+    assert.deepEqual(fs.readFileSync(accountsFile), accountBytes);
+    fs.renameSync = rename;
+    const missingFile = accountsFile + '.held';
+    fs.renameSync(accountsFile, missingFile);
+    try {
+      const missing = await fetch(base + '/api/projects', { headers: { cookie: cookies } });
+      assert.equal(missing.status, 503);
+      assert.equal(fs.existsSync(accountsFile), false, 'an unavailable account file is not reseeded');
+      assert.equal((await fetch(base + '/healthz')).status, 503);
+      assert.equal(server.listening, true);
+    } finally { fs.renameSync(missingFile, accountsFile); }
+    assert.deepEqual(fs.readFileSync(accountsFile), accountBytes);
+    assert.equal((await fetch(base + '/api/projects', { headers: { cookie: cookies } })).status, 200);
   } finally {
     fs.renameSync = rename;
     fs.writeFileSync = writeFile;

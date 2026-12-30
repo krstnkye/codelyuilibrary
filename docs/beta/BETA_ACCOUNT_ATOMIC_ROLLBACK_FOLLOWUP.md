@@ -14,6 +14,10 @@ next state and publishes it to memory only after file replacement succeeds.
 Temporary account files use unique names and are removed on failure. Existing
 supported version-one envelope metadata is retained. Failed writes propagate
 an error and cannot be reported as persisted.
+After a store has loaded or committed an account file, its disappearance is
+treated as a storage outage rather than a new empty installation. Account
+storage failures return HTTP 503 on affected routes and leave the server
+alive; readiness returns 503 until the file is available again.
 
 The parent checkpoint already rejects incompatible or malformed account data
 before beta seeding, and converts session storage failures into controlled HTTP
@@ -38,13 +42,17 @@ an older snapshot that loses a revocation or project revision must be rejected.
 - Focused serial account, beta, session, project, workspace, backup and sync
   tests: 51/51 passed.
 - Full serial Node test suite: 180/180 passed.
+- After the HTTP outage guard, focused auth/beta/project/workspace tests:
+  28/28 passed; full serial Node suite: 180/180 passed again.
 - `npm run lint`, `npm run check` and `git diff --check`: passed. Inventory:
   2,186 components, 57 categories, zero registry errors. The 937 metadata
   review warnings remain open.
 - Account fault injection: incompatible and malformed files leave accounts,
   project and workspace bytes unchanged; ENOSPC rename and EACCES temporary
   write leave committed account bytes and in-memory state unchanged; a
-  synthetic avatar survives restart and a later committed revocation.
+  synthetic avatar survives restart and a later committed revocation. An
+  authenticated HTTP sign-in with a failed account rename returns 503, and
+  an account file removed after initialization cannot be silently reseeded.
 - Parent checkpoint session fault injection: failed rename or temporary write
   yields HTTP 503 and unhealthy readiness, preserves committed session bytes,
   then recovers. Existing backup/rollback tests use disposable records.

@@ -209,11 +209,14 @@ function createServer(rootDirectory) {
   return http.createServer(function (req, res) {
     try { handle(req, res, base); }
     catch (error) {
-      console.error('[http]', error.code === 'BETA_SESSION_STORE_UNAVAILABLE' ? 'Beta session storage unavailable' : error);
+      const storage = error.code === 'BETA_SESSION_STORE_UNAVAILABLE' || error.code === 'ACCOUNT_STORE_UNAVAILABLE';
+      console.error('[http]', storage ? (error.code === 'ACCOUNT_STORE_UNAVAILABLE' ? 'Account storage unavailable' : 'Beta session storage unavailable') : error);
       if (res.headersSent) return res.end();
-      const status = error.code === 'BETA_SESSION_STORE_UNAVAILABLE' ? 503 : 500;
-      if (req.url.split('?')[0].indexOf('/api/') === 0) json(res, status, { error: status === 503 ? 'Session storage temporarily unavailable.' : 'Server error.' });
-      else send(res, status, status === 503 ? 'Session storage temporarily unavailable.' : 'Server error.');
+      const status = storage ? 503 : 500;
+      const message = error.code === 'ACCOUNT_STORE_UNAVAILABLE' ? 'Account storage temporarily unavailable.' :
+        status === 503 ? 'Session storage temporarily unavailable.' : 'Server error.';
+      if (req.url.split('?')[0].indexOf('/api/') === 0) json(res, status, { error: message });
+      else send(res, status, message);
     }
   });
 }

@@ -208,3 +208,9 @@ passed 180/180; lint and repository checks passed. See
 `docs/beta/BETA_ACCOUNT_ATOMIC_ROLLBACK_FOLLOWUP.md`. Independent acceptance,
 hosted durable storage, restart retention, feedback retention and safe
 multi-instance persistence remain open. Beta activation and production HOLD.
+
+The follow-up HTTP guard treats an account file lost after initialization as
+storage unavailable and returns 503 on affected requests without recreating
+accounts. Synthetic sign-in with a failed account rename also returns 503.
+After this guard, focused tests passed 28/28, the full serial suite passed
+180/180, and lint and repository checks passed.
