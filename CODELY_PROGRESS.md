@@ -11,6 +11,11 @@ recovery checks passed 6/6, full serial tests 175/175, lint passed 401 files
 and 2,186 recipes, and `npm run check` passed with zero errors and zero
 Knowledge warnings. The existing 937 registry review warnings remain. This
 does not verify Render persistence or the external feedback provider.
+The normal concurrent run reported 173/175: the inherited Knowledge
+mean-search and registry-search timing budgets failed under concurrent load,
+matching the categories Codex 03 observed on frozen and 30-day controls.
+No thresholds or assertions were changed. See
+`docs/beta/BETA_PERSISTENCE_REMEDIATION.md` for the exact failure and gates.
 
 ## Beta individual-expiry copy follow-up
 
