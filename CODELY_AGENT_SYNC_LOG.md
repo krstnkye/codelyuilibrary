@@ -1,5 +1,14 @@
 # Codely Agent Synchronization Log
 
+## Beta HTTP retention regression
+
+| Field | Value |
+|---|---|
+| Base | Published `codex/beta-persistence-continuation-handoff` / `b2a5cbc6b698f0c018eb4f3966c663cc22df7127` |
+| Branch and scope | `codex/beta-http-retention-regression`; synthetic subprocess HTTP tests and coordination evidence only |
+| Validation | Focused beta restart and workspace integrity 3/3; serial unit 177/177; lint and repository/Knowledge checks passed |
+| Open gate | Codex 03 independent combined acceptance, actual Render durable storage and restart/rollback drill, external feedback retention, founder approval |
+
 ## Beta recovery tool selection
 
 | Field | Value |

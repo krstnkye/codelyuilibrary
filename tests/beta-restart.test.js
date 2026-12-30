@@ -19,8 +19,11 @@ function cleanEnv() {
   });
   return env;
 }
-async function start(env) {
-  const code = "const {server}=require('./serve.js');server.listen(0,'127.0.0.1',()=>console.log('BETA_TEST_PORT='+server.address().port))";
+async function start(env, options) {
+  const failedWorkspaceWrite = options && options.failWorkspaceRename
+    ? "const fs=require('fs');const rename=fs.renameSync;fs.renameSync=function(from,to){if(String(to).endsWith('client-workspaces.json'))throw new Error('synthetic workspace rename failure');return rename(from,to)};"
+    : '';
+  const code = failedWorkspaceWrite + "const {server}=require('./serve.js');server.listen(0,'127.0.0.1',()=>console.log('BETA_TEST_PORT='+server.address().port))";
   const child = spawn(process.execPath, ['-e', code], { cwd: root, env: env, stdio: ['ignore', 'pipe', 'pipe'] });
   let output = '';
   const port = await new Promise(function (resolve, reject) {
@@ -55,7 +58,7 @@ async function login(base, email, password) {
     cookie: response.headers.getSetCookie().map(function (item) { return item.split(';')[0]; }).join('; ') };
 }
 
-test('beta restart retains sessions and projects; withdrawal revokes access', async function () {
+test('beta restart retains accounts, profiles, projects and workspaces; failures and withdrawal fail closed', async function () {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-beta-restart-'));
   const recoveryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-beta-recovery-'));
   const password = 'synthetic-beta-code-1234';
@@ -78,6 +81,17 @@ test('beta restart retains sessions and projects; withdrawal revokes access', as
     }, body: JSON.stringify({ project: { name: 'Synthetic restart drill', pages: [{ id: 'home', name: 'Home', slug: '/', blocks: [] }] } }) });
     assert.equal(made.status, 201);
     const project = (await made.json()).project;
+    const workspaceMade = await fetch(instance.base + '/api/client-workspaces', { method: 'POST', headers: {
+      origin: instance.base, cookie: first.cookie, 'content-type': 'application/json', 'x-csrf-token': first.csrf
+    }, body: JSON.stringify({ workspace: { name: 'Synthetic client', organizationName: 'Synthetic organization', brandProfiles: [], briefs: [], projectRefs: [], approvedAssets: [] } }) });
+    assert.equal(workspaceMade.status, 201);
+    const workspace = (await workspaceMade.json()).workspace;
+    const avatar = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/uLcAAAAASUVORK5CYII=';
+    const profile = await fetch(instance.base + '/api/auth/profile', { method: 'POST', headers: {
+      origin: instance.base, cookie: first.cookie, 'content-type': 'application/json', 'x-csrf-token': first.csrf
+    }, body: JSON.stringify({ avatar: avatar }) });
+    assert.equal(profile.status, 200);
+    assert.equal((await profile.json()).user.avatar, avatar);
     const before = JSON.parse(fs.readFileSync(path.join(dir, 'accounts.json'), 'utf8')).users[0];
     await stop(instance);
     const archive = path.join(recoveryRoot, 'backup');
@@ -91,6 +105,11 @@ test('beta restart retains sessions and projects; withdrawal revokes access', as
       const restoredSession = await fetch(restored.base + '/api/projects/' + project.id, { headers: { cookie: first.cookie } });
       assert.equal(restoredSession.status, 200, 'verified backup restores the same session and project');
       assert.equal((await restoredSession.json()).project.id, project.id);
+      const restoredWorkspace = await fetch(restored.base + '/api/client-workspaces/' + workspace.id, { headers: { cookie: first.cookie } });
+      assert.equal(restoredWorkspace.status, 200, 'verified backup restores the client workspace');
+      assert.equal((await restoredWorkspace.json()).workspace.revision, workspace.revision);
+      const restoredProfile = await fetch(restored.base + '/api/auth/session', { headers: { cookie: first.cookie } });
+      assert.equal((await restoredProfile.json()).user.avatar, avatar, 'verified backup restores the profile');
     } finally { await stop(restored); }
     assert.deepEqual(verifyBeta(archive), archived, 'restoration leaves the archive unchanged');
     instance = await start(env);
@@ -102,13 +121,48 @@ test('beta restart retains sessions and projects; withdrawal revokes access', as
     const saved = await fetch(instance.base + '/api/projects/' + project.id, { headers: { cookie: second.cookie } });
     assert.equal(saved.status, 200);
     assert.equal((await saved.json()).project.project.name, 'Synthetic restart drill');
+    const savedWorkspace = await fetch(instance.base + '/api/client-workspaces/' + workspace.id, { headers: { cookie: second.cookie } });
+    assert.equal(savedWorkspace.status, 200, 'workspace survives process restart');
+    assert.equal((await savedWorkspace.json()).workspace.workspace.name, 'Synthetic client');
+    const savedProfile = await fetch(instance.base + '/api/auth/session', { headers: { cookie: second.cookie } });
+    assert.equal((await savedProfile.json()).user.avatar, avatar, 'profile survives process restart');
     const after = JSON.parse(fs.readFileSync(path.join(dir, 'accounts.json'), 'utf8')).users[0];
     assert.equal(after.id, before.id); assert.equal(after.hash, before.hash);
+    await stop(instance);
+    const workspaceFile = path.join(dir, 'client-workspaces.json');
+    const committedWorkspace = fs.readFileSync(workspaceFile, 'utf8');
+    instance = await start(env, { failWorkspaceRename: true });
+    const refused = await fetch(instance.base + '/api/client-workspaces', { method: 'POST', headers: {
+      origin: instance.base, cookie: first.cookie, 'content-type': 'application/json', 'x-csrf-token': first.csrf
+    }, body: JSON.stringify({ workspace: { name: 'Must not be saved', organizationName: 'Synthetic organization' } }) });
+    assert.equal(refused.status, 500, 'failed workspace replacement must not report success');
+    const stillSaved = await fetch(instance.base + '/api/client-workspaces', { headers: { cookie: first.cookie } });
+    assert.equal(stillSaved.status, 200);
+    assert.deepEqual((await stillSaved.json()).workspaces.map(function (item) { return item.id; }), [workspace.id]);
+    assert.equal(fs.readFileSync(workspaceFile, 'utf8'), committedWorkspace, 'failed write leaves committed bytes intact');
+    await stop(instance);
+    const invalidWorkspace = '{"version":99,"workspaces":[]}';
+    fs.writeFileSync(workspaceFile, invalidWorkspace);
+    instance = await start(env);
+    const corruptRead = await fetch(instance.base + '/api/client-workspaces', { headers: { cookie: first.cookie } });
+    assert.equal(corruptRead.status, 500, 'incompatible workspace format is not presented as an empty list');
+    const corruptWrite = await fetch(instance.base + '/api/client-workspaces', { method: 'POST', headers: {
+      origin: instance.base, cookie: first.cookie, 'content-type': 'application/json', 'x-csrf-token': first.csrf
+    }, body: JSON.stringify({ workspace: { name: 'Must not replace corrupt store', organizationName: 'Synthetic organization' } }) });
+    assert.equal(corruptWrite.status, 500);
+    assert.equal(fs.readFileSync(workspaceFile, 'utf8'), invalidWorkspace, 'incompatible store is not overwritten');
+    await stop(instance);
+    fs.writeFileSync(workspaceFile, committedWorkspace);
+    instance = await start(env);
+    const afterFailureRestart = await fetch(instance.base + '/api/client-workspaces', { headers: { cookie: first.cookie } });
+    assert.deepEqual((await afterFailureRestart.json()).workspaces.map(function (item) { return item.id; }), [workspace.id]);
     await stop(instance);
     env.CODELY_BETA_INVITES = 'tester02=' + hash;
     instance = await start(env);
     const revokedSession = await fetch(instance.base + '/api/projects', { headers: { cookie: first.cookie } });
     assert.equal(revokedSession.status, 401);
+    const revokedWorkspace = await fetch(instance.base + '/api/client-workspaces/' + workspace.id, { headers: { cookie: first.cookie } });
+    assert.equal(revokedWorkspace.status, 401, 'withdrawn tester cannot reopen a saved workspace');
     const withdrawn = await login(instance.base, 'tester01@beta.codely', password);
     assert.notEqual(withdrawn.status, 200);
     const records = JSON.parse(fs.readFileSync(path.join(dir, 'accounts.json'), 'utf8')).users;
@@ -133,6 +187,8 @@ test('beta restart retains sessions and projects; withdrawal revokes access', as
     instance = await start(env);
     const survivor = await login(instance.base, 'tester02@beta.codely', password);
     assert.equal(survivor.status, 200);
+    const isolatedWorkspace = await fetch(instance.base + '/api/client-workspaces/' + workspace.id, { headers: { cookie: survivor.cookie } });
+    assert.equal(isolatedWorkspace.status, 404, 'another tester cannot read the withdrawn tester workspace');
     await stop(instance);
     const sessionFile = path.join(dir, 'beta-sessions.json');
     const savedSessions = JSON.parse(fs.readFileSync(sessionFile, 'utf8'));

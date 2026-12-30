@@ -1,5 +1,17 @@
 # Codely shared progress
 
+## Beta HTTP retention regression follow-up
+
+On isolated `codex/beta-http-retention-regression`, Codex 01 expanded the
+disposable real-HTTP, multi-process beta drill to verify profile, project and
+client-workspace retention across restart and checked restore; failed workspace
+replacement and incompatible-format refusal; invitation withdrawal; and
+cross-tester workspace isolation. Focused tests passed 3/3, serial full suite
+177/177, lint and repository/Knowledge checks passed (2,186 components,
+57 categories, zero errors, zero Knowledge warnings; 937 existing component
+review warnings). No hosted Render restart or independent combined acceptance
+is claimed. Main, the frozen beta, founder data and Render remain unchanged.
+
 ## Beta workspace and rollback integrity follow-up
 
 `codex/beta-workspace-integrity` fixes the client-workspace loader's silent

@@ -1,5 +1,14 @@
 # Codely task ownership
 
+## Beta HTTP retention regression
+
+Codex 01 owns `codex/beta-http-retention-regression`, based on the published
+workspace-integrity and continuation checkpoints. This batch changes the
+disposable `tests/beta-restart.test.js` acceptance drill and beta handoff
+evidence only. Codex 02 retains frontend recovery ownership; Codex 03 owns
+independent beta application acceptance. No protected branch or live data is
+in scope.
+
 ## Beta workspace integrity follow-up
 
 Codex 01 owns `codex/beta-workspace-integrity` based on the isolated beta
