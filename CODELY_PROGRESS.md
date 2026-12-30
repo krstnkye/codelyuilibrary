@@ -7,7 +7,7 @@ sessions and a frozen seven-day rollback rewrote a copy of newer account data.
 The isolated remediation branch adds hashed beta session persistence, hosted
 ephemeral-storage refusal, a pinned startup gate and beta store format check.
 On this branch, focused beta checks passed 16/16 after the pinned launch-gate
-test was added. The preceding full serial run passed 169/169; lint passed
+test was added. The full serial run then passed 170/170; lint passed
 (396 files, 2,186 recipes), and `npm run check` passed
 (2,186 components, 57 categories, zero errors, 937 existing registry review
 warnings, zero Knowledge warnings). Independent Codex 03 acceptance remains
