@@ -1,0 +1,27 @@
+1cbc8eb7a5d502a9c3780ddf90ef709c6654e172
+3d67083ed51d33d77a65eb4f96eb1782795f57c0
+301fbe7184517178d19de16d4574dbc7915ee69b
+M	CODELY_PROGRESS.md
+M	CODELY_TASK_OWNERSHIP.md
+M	core/creator.js
+M	core/project-compiler.js
+M	core/quality.js
+M	data/chunks/progress.json
+M	data/chunks/stats.json
+M	data/component-inventory.csv
+M	data/component-registry.json
+M	data/knowledge-index.json
+M	data/knowledge-sync-report.json
+M	data/runtime-index.js
+M	docs/quality/FRONTEND_MOTION_REVIEW.md
+M	docs/quality/FRONTEND_RELEASE_READINESS.md
+A	docs/quality/FRONTEND_SCOPE_FOLLOWUP.md
+M	platform/creator.js
+M	platform/library.js
+M	platform/shell.js
+M	platform/studio-2050.js
+M	recipes-3.js
+M	recipes-7.js
+M	tests/creator.test.js
+M	tests/e2e-c2050.js
+M	tests/e2e.js

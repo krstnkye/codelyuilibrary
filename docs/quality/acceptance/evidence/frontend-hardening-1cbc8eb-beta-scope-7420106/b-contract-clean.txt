@@ -1,0 +1,19 @@
+✔ private beta enforces global and individual expiry on authenticated HTTP routes (1679.700627ms)
+✔ beta is off unless CODELY_BETA=1 (5.194957ms)
+✔ seven and thirty UTC days are valid; longer windows and timezone offsets are refused (14.042091ms)
+✔ a valid beta config forces demo AI, synthetic data and closed sign-up (0.374857ms)
+✔ unsafe settings are refused (4.47595ms)
+✔ seeded testers are synthetic members that expire with the beta (23.434275ms)
+✔ admin, sign-up, public previews and internal files are closed; time window is enforced (1.474511ms)
+✔ duration limit is configurable and individual extensions are enforced without resetting records (1.482364ms)
+✔ withdrawn invitations revoke access without deleting tester records (1.885989ms)
+✔ unmarked or non-beta data stores are rejected without changing their records (1.154766ms)
+✔ global cutoff blocks even existing session cookies and pending invites (0.526827ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1968.945279

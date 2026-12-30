@@ -1,0 +1,16 @@
+7420106bc8e7c48c67ca532fa1db8747fbb0bb57
+ddaa54f75b7e41cdbdf80a0d87170530775bfa31
+a4257fcb1e3bcb52ff681ae4928c63418ac59e5c
+M	CODELY_PROGRESS.md
+M	CODELY_TASK_OWNERSHIP.md
+M	auth/auth.js
+M	core/creator.js
+M	core/project-compiler.js
+M	core/quality.js
+M	docs/beta/FRONTEND_RECOVERY_HANDOFF.md
+A	docs/beta/FRONTEND_SCOPE_FOLLOWUP.md
+M	platform/creator.js
+M	platform/library.js
+M	platform/shell.js
+M	tests/creator.test.js
+M	tests/e2e.js

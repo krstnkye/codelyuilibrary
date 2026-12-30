@@ -1,0 +1,13 @@
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":1,"run":1,"hasCspAt900":true,"observedReadyMs":2528,"title":"Buttons · Codely UI Library"}
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":1,"run":2,"hasCspAt900":true,"observedReadyMs":2569,"title":"Buttons · Codely UI Library"}
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":1,"run":3,"hasCspAt900":true,"observedReadyMs":4281,"title":"Buttons · Codely UI Library"}
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":4,"run":1,"hasCspAt900":true,"observedReadyMs":21174,"title":"Buttons · Codely UI Library"}
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":4,"run":2,"hasCspAt900":true,"observedReadyMs":19100,"title":"Buttons · Codely UI Library"}
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":4,"run":3,"hasCspAt900":true,"observedReadyMs":16363,"title":"Buttons · Codely UI Library"}
+Summary failures 0

@@ -1,0 +1,89 @@
+OBS route after sign-in #remix/neon-glow-button
+OBS cold Remix opens
+PASS Remix deep link editable preview has opaque sandbox
+PASS loaded Remix preview retains shared restrictive CSP
+PASS copied Remix matches edited preview
+PASS invalid Remix route clears prior editor
+PASS stored objective in public copy blocks offered export actions
+PASS stored objective in public copy guard preserves entered copy
+PASS synthetic password assignment blocks offered export actions
+PASS synthetic password assignment guard preserves entered copy
+OBS arbitrary synthetic private note in public HTML true
+PASS synthetic project reopens with edited public heading
+PASS UI Creator ZIP CRCs and unique entries
+PASS UI Creator has exactly one root README
+OBS UI Creator archive b92e1249791eea5f9ac444346889bdf8559a41c6fd4f91486d7c1104dd250ea6 entries index.html,method/index.html,contact/index.html,assets/style.css,assets/script.js,project.json,design-tokens.json,design-tokens.css,README.md,DESIGN.md,DEPENDENCIES.md,blueprint.json
+PASS Creator download retains three declared HTML pages
+PASS current UI download keeps planning text out of every public HTML page
+PASS archive retains intended project name, private metadata and edited public heading
+OBS README server command ["python -m http.server 8173 --bind 127.0.0.1","Open http://127.0.0.1:8173/ in your browser. Stop the server with Ctrl+C."]
+PASS README specifies static HTTP and private project files
+PASS ZIP contains declared pages, runtime, design and project files
+PASS UI Agent Pack ZIP CRCs and unique entries
+PASS UI Agent Pack has exactly one root README
+OBS UI Agent Pack archive 57bf77c19e5b24e7b36798f2b5afa94699acdf65ec753595a2a383587a16b488 entries index.html,method/index.html,contact/index.html,assets/style.css,assets/script.js,project.json,design-tokens.json,design-tokens.css,PROJECT_SETUP.md,DESIGN.md,DEPENDENCIES.md,blueprint.json,README.md,AGENTS.md,CLAUDE.md,PRD.md,BUILD_PROMPT.md,ARCHITECTURE.md,DATABASE.md,API.md,SECURITY.md,MOTION.md,TASKS.md,PROGRESS.md,COMPONENTS.md,ACCESSIBILITY.md,IMPLEMENTATION.md,component-manifest.json,project-config.json,asset-manifest.json,agent-pack.json
+PASS UI Agent Pack contains setup and manifest
+PASS Agent Pack builder ZIP CRCs and unique entries
+PASS Agent Pack builder has exactly one root README
+OBS Agent Pack builder archive 3a8192b44fa199bb0bcff2bc746b0de4de6b05bc521422ebe057f5f96b2e11bd entries index.html,method/index.html,contact/index.html,assets/style.css,assets/script.js,project.json,design-tokens.json,design-tokens.css,PROJECT_SETUP.md,DESIGN.md,DEPENDENCIES.md,blueprint.json,README.md,AGENTS.md,CLAUDE.md,PRD.md,BUILD_PROMPT.md,ARCHITECTURE.md,DATABASE.md,API.md,SECURITY.md,MOTION.md,TASKS.md,PROGRESS.md,COMPONENTS.md,ACCESSIBILITY.md,IMPLEMENTATION.md,component-manifest.json,project-config.json,asset-manifest.json,agent-pack.json
+PASS pack manifest matches every payload entry with hash and size
+PASS pack keeps setup separate and planning out of public HTML
+OBS legacy objective already materialized in saved public copy; re-export HTML carrying marker []
+PASS existing beta-era project retains metadata and gains one README
+PASS 320px shows customized heading
+PASS 320px Method keyboard focus visible
+PASS 320px Method fits document width {"viewport":320,"document":320,"navWidth":280}
+PASS 320px cross-page Pricing targets a real section
+PASS 320px shows customized heading
+PASS 320px Pricing keyboard focus visible
+PASS 320px Pricing lands on a real section
+PASS 320px Pricing fits document width {"viewport":320,"document":320,"navWidth":280}
+PASS 320px shows customized heading
+PASS 320px Join the beta keyboard focus visible
+PASS 320px Join the beta fits document width {"viewport":320,"document":320,"navWidth":280}
+PASS contact form remains display-only
+PASS 320px Contact to Home works
+PASS 360px shows customized heading
+PASS 360px Method keyboard focus visible
+PASS 360px Method fits document width {"viewport":360,"document":360,"navWidth":320}
+PASS 360px cross-page Pricing targets a real section
+PASS 360px shows customized heading
+PASS 360px Pricing keyboard focus visible
+PASS 360px Pricing lands on a real section
+PASS 360px Pricing fits document width {"viewport":360,"document":360,"navWidth":320}
+PASS 360px shows customized heading
+PASS 360px Join the beta keyboard focus visible
+PASS 360px Join the beta fits document width {"viewport":360,"document":360,"navWidth":320}
+PASS contact form remains display-only
+PASS 360px Contact to Home works
+PASS 768px shows customized heading
+PASS 768px Method keyboard focus visible
+PASS 768px Method fits document width {"viewport":768,"document":768,"navWidth":676}
+PASS 768px cross-page Pricing targets a real section
+PASS 768px shows customized heading
+PASS 768px Pricing keyboard focus visible
+PASS 768px Pricing lands on a real section
+PASS 768px Pricing fits document width {"viewport":768,"document":768,"navWidth":676}
+PASS 768px shows customized heading
+PASS 768px Join the beta keyboard focus visible
+PASS 768px Join the beta fits document width {"viewport":768,"document":768,"navWidth":676}
+PASS contact form remains display-only
+PASS 768px Contact to Home works
+PASS 1440px shows customized heading
+PASS 1440px Method keyboard focus visible
+PASS 1440px Method fits document width {"viewport":1440,"document":1440,"navWidth":1267}
+PASS 1440px cross-page Pricing targets a real section
+PASS 1440px shows customized heading
+PASS 1440px Pricing keyboard focus visible
+PASS 1440px Pricing lands on a real section
+PASS 1440px Pricing fits document width {"viewport":1440,"document":1440,"navWidth":1267}
+PASS 1440px shows customized heading
+PASS 1440px Join the beta keyboard focus visible
+PASS 1440px Join the beta fits document width {"viewport":1440,"document":1440,"navWidth":1267}
+PASS contact form remains display-only
+PASS 1440px Contact to Home works
+PASS exported HTTP page and asset error count []
+OBS disk URL resolution /method/ is outside extracted archive true
+OBS direct-file execution NOT TESTED: managed Chromium policy blocked navigation
+PASS no external or local form submission was made by export inspection
+Summary failures 0

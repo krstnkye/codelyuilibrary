@@ -1,0 +1,53 @@
+Independent suite results on the detached application candidates
+Node and Chromium versions
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+
+A maintained verification: 216 browser assertions, plus 12 Ask Codely groups
+478:ℹ tests 303
+480:ℹ pass 303
+481:ℹ fail 0
+709:All browser checks passed
+714:PASS latest retry and original user turn
+715:PASS historical, multiple, repeated, exact history and preserved later exchange
+725:PASS local helper still works without a configured provider
+
+A Codely 2050
+38
+All Codely 2050 checks passed
+
+B initial unit run
+ℹ tests 171
+ℹ pass 170
+ℹ fail 1
+  Error: Beta configuration refused: GH_TOKEN is set. The beta must not hold API keys, database URLs, payment keys or founder paths. Remove it.
+
+B unit run in a minimal environment
+ℹ tests 171
+ℹ pass 171
+ℹ fail 0
+
+B initial browser run
+176
+FAIL legacy previews use the sandbox document (CSP)
+1 failed
+
+B browser run in isolation
+176
+FAIL legacy previews use the sandbox document (CSP)
+1 failed
+
+B targeted loaded legacy preview
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":1,"run":1,"hasCspAt900":true,"observedReadyMs":2528,"title":"Buttons · Codely UI Library"}
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":1,"run":2,"hasCspAt900":true,"observedReadyMs":2569,"title":"Buttons · Codely UI Library"}
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":1,"run":3,"hasCspAt900":true,"observedReadyMs":4281,"title":"Buttons · Codely UI Library"}
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":4,"run":1,"hasCspAt900":true,"observedReadyMs":21174,"title":"Buttons · Codely UI Library"}
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":4,"run":2,"hasCspAt900":true,"observedReadyMs":19100,"title":"Buttons · Codely UI Library"}
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":4,"run":3,"hasCspAt900":true,"observedReadyMs":16363,"title":"Buttons · Codely UI Library"}
+Summary failures 0

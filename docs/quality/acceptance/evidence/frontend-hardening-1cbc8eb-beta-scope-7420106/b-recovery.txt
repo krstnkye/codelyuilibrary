@@ -1,0 +1,7 @@
+PASS two revisions, linked client workspace and tenant isolation
+PASS process restart, reauthentication, revoked tester, profile, linked workspace and draft
+PASS unavailable storage preserves the last confirmed remote revision
+observed local status Project not saved. Keep this tab open and export your work.
+PASS browser quota error and confirmed draft recovery
+PASS lost response leaves one committed revision and requires review before retry
+PASS changed account cannot reopen another tester’s linked draft

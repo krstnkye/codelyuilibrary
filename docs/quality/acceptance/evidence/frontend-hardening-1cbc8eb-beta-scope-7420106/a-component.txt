@@ -1,0 +1,9 @@
+PASS Neon Glow customized preview color
+PASS code tab keyboard selection moves focus
+PASS HTML/CSS clipboard contains customized accent
+PASS component ZIP CRCs, unique files and one README
+PASS component ZIP HTML/CSS preserves customized accent
+OBS component ZIP SHA256 f0e88ca726d1d2802e940618f80ab32d36c13e3cefdba3780a5f974bd7d05725 files ["neon-glow-button/README.md","neon-glow-button/html/index.html","neon-glow-button/html/style.css","neon-glow-button/react/NeonGlowButton.jsx","neon-glow-button/react/NeonGlowButton.css","neon-glow-button/tsx/NeonGlowButton.tsx","neon-glow-button/tsx/NeonGlowButton.css","neon-glow-button/next/components/NeonGlowButton.tsx","neon-glow-button/next/components/NeonGlowButton.css","neon-glow-button/next/app/neon-glow-button/page.tsx","neon-glow-button/tailwind/neon-glow-button.tailwind.html","neon-glow-button/systeme/neon-glow-button.systeme.html"]
+PASS downloaded component over HTTP retains visible customization at 360px
+OBS component direct-file best effort recorded in site probe environment policy
+Summary failures 0

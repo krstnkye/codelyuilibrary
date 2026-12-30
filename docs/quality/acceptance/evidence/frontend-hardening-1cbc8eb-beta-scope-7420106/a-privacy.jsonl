@@ -1,0 +1,9 @@
+{"label":"legacy objective still recorded","legacyMarkerIn":["index.html"],"scannerFlags":["index.html"]}
+{"label":"legacy objective replaced in metadata","legacyMarkerIn":["index.html"],"scannerFlags":[]}
+{"label":"short objective matches ordinary Home navigation","legacyMarkerIn":[],"scannerFlags":["index.html","method/index.html","contact/index.html"]}
+{"path":"index.html","flagged":true}
+{"path":"assets/style.css","flagged":true}
+{"path":"assets/script.js","flagged":true}
+{"path":"assets/app.mjs","flagged":false}
+{"path":"project.json","flagged":false}
+{"path":"index.html","flagged":false}
