@@ -54,7 +54,7 @@ async function login(base, email, password) {
     cookie: response.headers.getSetCookie().map(function (item) { return item.split(';')[0]; }).join('; ') };
 }
 
-test('beta restart retains invitations and projects, but requires a new session; withdrawal retains records', async function () {
+test('beta restart retains sessions and projects; withdrawal revokes access', async function () {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-beta-restart-'));
   const password = 'synthetic-beta-code-1234';
   const hash = await hashPassword(password);
@@ -78,8 +78,8 @@ test('beta restart retains invitations and projects, but requires a new session;
     const project = (await made.json()).project;
     const before = JSON.parse(fs.readFileSync(path.join(dir, 'accounts.json'), 'utf8')).users[0];
     await stop(instance); instance = await start(env);
-    const stale = await fetch(instance.base + '/api/projects', { headers: { cookie: first.cookie } });
-    assert.equal(stale.status, 401, 'process-local session does not survive restart');
+    const resumed = await fetch(instance.base + '/api/projects', { headers: { cookie: first.cookie } });
+    assert.equal(resumed.status, 200, 'hashed beta session survives restart');
     const second = await login(instance.base, 'tester01@beta.codely', password);
     assert.equal(second.status, 200);
     assert.equal(second.user.id, first.user.id);
@@ -91,6 +91,8 @@ test('beta restart retains invitations and projects, but requires a new session;
     await stop(instance);
     env.CODELY_BETA_INVITES = 'tester02=' + hash;
     instance = await start(env);
+    const revokedSession = await fetch(instance.base + '/api/projects', { headers: { cookie: first.cookie } });
+    assert.equal(revokedSession.status, 401);
     const withdrawn = await login(instance.base, 'tester01@beta.codely', password);
     assert.notEqual(withdrawn.status, 200);
     const records = JSON.parse(fs.readFileSync(path.join(dir, 'accounts.json'), 'utf8')).users;
@@ -100,6 +102,21 @@ test('beta restart retains invitations and projects, but requires a new session;
     assert.equal(revoked.disabled, true);
     assert.equal(revoked.sessionVersion, before.sessionVersion + 1);
     assert.equal(fs.existsSync(path.join(dir, 'projects.json')), true);
+    const survivor = await login(instance.base, 'tester02@beta.codely', password);
+    assert.equal(survivor.status, 200);
+    await stop(instance);
+    const sessionFile = path.join(dir, 'beta-sessions.json');
+    const savedSessions = JSON.parse(fs.readFileSync(sessionFile, 'utf8'));
+    savedSessions.sessions.forEach(function (entry) {
+      if (entry[1].userId === survivor.user.id) {
+        entry[1].created = Date.now() - 8 * DAY;
+        entry[1].lastSeen = entry[1].created;
+      }
+    });
+    fs.writeFileSync(sessionFile, JSON.stringify(savedSessions));
+    instance = await start(env);
+    const expired = await fetch(instance.base + '/api/projects', { headers: { cookie: survivor.cookie } });
+    assert.equal(expired.status, 401, 'hard-expired cookie stays expired after restart');
   } finally {
     await stop(instance);
     fs.rmSync(dir, { recursive: true, force: true });

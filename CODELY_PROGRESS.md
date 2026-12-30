@@ -1,5 +1,19 @@
 # Codely shared progress
 
+## Thirty-day beta remediation in progress
+
+Codex 03 rejected the full `c33604a` lifecycle because restart discarded
+sessions and a frozen seven-day rollback rewrote a copy of newer account data.
+The isolated remediation branch adds hashed beta session persistence, hosted
+ephemeral-storage refusal, a pinned startup gate and beta store format check.
+On this branch, focused beta checks passed 16/16 after the pinned launch-gate
+test was added. The preceding full serial run passed 169/169; lint passed
+(396 files, 2,186 recipes), and `npm run check` passed
+(2,186 components, 57 categories, zero errors, 937 existing registry review
+warnings, zero Knowledge warnings). Independent Codex 03 acceptance remains
+required. Render configuration, external feedback retention and founder
+activation remain blocked; no hosted or founder data was modified.
+
 ## Render readiness evidence (2026-12)
 
 Isolated branch `codex/beta-render-readiness` extends the inactive candidate

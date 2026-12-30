@@ -1,6 +1,8 @@
 # Inactive 30-day private-beta candidate. Do not apply this Blueprint before
 # independent acceptance, durable-storage approval and founder activation.
-# Free Render storage is ephemeral; see docs/beta/BETA_DEPLOYMENT.md.
+# This illustrative Free Blueprint is intentionally blocked by the hosted
+# durability gate. It cannot host a data-retaining beta. An approved durable
+# service and a verified persistent data path are required before activation.
 services:
   - type: web
     name: codely-private-beta
@@ -9,7 +11,7 @@ services:
     region: singapore
     branch: beta/private-preview-30day
     buildCommand: npm ci --omit=dev --ignore-scripts
-    startCommand: npm run start:beta
+    startCommand: node tools/beta-start-gate.js && node serve.js
     healthCheckPath: /healthz
     autoDeploy: false
     envVars:

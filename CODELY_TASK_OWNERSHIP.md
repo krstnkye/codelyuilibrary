@@ -1,5 +1,16 @@
 # Codely task ownership
 
+## Thirty-day beta persistence and rollback remediation
+
+Codex 01 owns `codex/beta-persistence-rollback-remediation` from
+`cfe84ee401772e3f25aaf0e16152602e4aad4f44`. This isolated batch claims
+`server/beta.js`, `server/auth.js`, `server/beta-session-store.js`,
+`tools/beta-start-gate.js`, `package.json`, focused beta tests,
+`docs/beta/RENDER_READINESS.md`, `render.yaml`, and the coordination records.
+Codex 02 retains frontend recovery ownership. Codex 03 owns independent
+acceptance. Main, the frozen seven-day branch, the published 30-day candidate,
+founder data and the Render service are untouched.
+
 ## Render readiness evidence
 
 Codex 01 owns `codex/beta-render-readiness` from the unchanged 30-day candidate

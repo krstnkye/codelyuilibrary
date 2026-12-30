@@ -183,7 +183,10 @@ function createAuth(options) {
   const cookieMode = (env.CODELY_COOKIE_SECURE || 'auto').toLowerCase();
   const allowSignup = env.CODELY_ALLOW_SIGNUP !== '0';
   if (+env.CODELY_REQUEST_RATE_LIMIT > 0) LIMITS.register.max = +env.CODELY_REQUEST_RATE_LIMIT;
-  const sessions = new Map();           // sha256(token) -> session
+  const durableSessions = env.CODELY_BETA === '1' ? require('./beta-session-store.js').createBetaSessions(options.dataDir) : null;
+  const sessions = durableSessions ? durableSessions.sessions : new Map(); // sha256(token) -> session
+  function saveSessions() { if (durableSessions) durableSessions.save(); }
+  function deleteSession(key) { if (sessions.delete(key)) saveSessions(); }
   const ipHits = new Map();             // kind:ip -> [timestamps]
   const failures = new Map();           // email -> { count, lockedUntil, locks }
   let dummyHash = null;
@@ -236,19 +239,21 @@ function createAuth(options) {
     if (!s) return null;
     const t = now(), lim = SESSION[s.role === 'admin' ? 'admin' : 'user'];
     const u = store.byId(s.userId);
-    if (!u || u.disabled || statusOf(u) !== 'active' || accessExpired(u, t) || u.role !== s.role || u.sessionVersion !== s.version || t - s.lastSeen > lim.idle || t - s.created > lim.max) { sessions.delete(key); return null; }
+    if (!u || u.disabled || statusOf(u) !== 'active' || accessExpired(u, t) || u.role !== s.role || u.sessionVersion !== s.version || t - s.lastSeen > lim.idle || t - s.created > lim.max) { deleteSession(key); return null; }
     s.lastSeen = t;
+    saveSessions();
     return { key: key, session: s, user: u };
   }
   function startSession(req, res, user) {
     const n = names(req), raw = token(32), t = now();
     const lim = SESSION[user.role === 'admin' ? 'admin' : 'user'];
     sessions.set(sha256(raw), { userId: user.id, role: user.role, version: user.sessionVersion, created: t, lastSeen: t });
+    saveSessions();
     addCookie(res, cookie(n.sid, raw, { maxAge: lim.max }, n.secure));
     return rotateCsrf(req, res);
   }
-  function endSessionsFor(userId) { sessions.forEach(function (s, k) { if (s.userId === userId) sessions.delete(k); }); }
-  function sweep() { const t = now(); sessions.forEach(function (s, k) { const lim = SESSION[s.role === 'admin' ? 'admin' : 'user']; if (t - s.lastSeen > lim.idle || t - s.created > lim.max) sessions.delete(k); }); }
+  function endSessionsFor(userId) { sessions.forEach(function (s, k) { if (s.userId === userId) deleteSession(k); }); }
+  function sweep() { const t = now(); sessions.forEach(function (s, k) { const lim = SESSION[s.role === 'admin' ? 'admin' : 'user']; if (t - s.lastSeen > lim.idle || t - s.created > lim.max) deleteSession(k); }); }
   const sweeper = setInterval(sweep, 10 * MIN); if (sweeper.unref) sweeper.unref();
 
   /* ---- CSRF (double submit with an HttpOnly cookie; the token is handed out by GET /api/auth/session) ---- */
@@ -301,7 +306,7 @@ function createAuth(options) {
     }
     failures.delete(email);
     // drop any session this browser already had, then issue a brand new one
-    const cur = readSession(req); if (cur) sessions.delete(cur.key);
+    const cur = readSession(req); if (cur) deleteSession(cur.key);
     store.update(u.id, { lastLoginAt: new Date(now()).toISOString() });
     const csrf = startSession(req, res, u);
     if (wantAdmin) console.log('[auth] admin sign-in: ' + u.email + ' from ' + ip);
@@ -324,7 +329,7 @@ function createAuth(options) {
   async function logout(req, res) {
     const body = await readPost(req, res); if (body === undefined) return;
     const cur = readSession(req), n = names(req);
-    if (cur) sessions.delete(cur.key);
+    if (cur) deleteSession(cur.key);
     addCookie(res, cookie(n.sid, '', { maxAge: 0 }, n.secure));
     const csrf = rotateCsrf(req, res);
     json(res, 200, { ok: true, csrfToken: csrf });

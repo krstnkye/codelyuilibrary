@@ -1,18 +1,57 @@
 # Render readiness for the inactive 30-day private beta
 
+## Remediation candidate awaiting independent acceptance
+
+The isolated `codex/beta-persistence-rollback-remediation` branch addresses the
+two confirmed application blockers without changing the frozen branch or any
+hosted service. Beta sessions are now saved as token **digests** under the
+isolated data directory. A process restart on the same durable directory keeps
+valid sessions; expiry, account disablement, invitation revocation and the
+global beta cutoff still invalidate them. A missing, unreadable or malformed
+session file must fail startup instead of silently losing sessions. This is a
+single-process JSON implementation; it is not a multi-instance session store.
+
+On Render, beta startup now refuses a temporary data path and requires
+`CODELY_BETA_DURABLE_STORE_APPROVED=1`. This flag is an operator attestation
+after inspecting an actual persistent mount and rehearsing backup and restore;
+it does not itself make storage durable. The committed Free Blueprint remains
+intentionally non-operational for a retention-dependent beta. No paid service
+or durable mount has been created or approved.
+
+The supported beta launch command is `npm run start:beta`, which first runs
+`tools/beta-start-gate.js`. The current runtime writes
+`betaStoreVersion: 2` in the existing synthetic marker and refuses an unknown
+newer format before seeding accounts. An old checkout lacking the gate script
+must fail the **pinned external start command** `node tools/beta-start-gate.js
+&& node serve.js`; never replace that command with the old branch's `npm start`
+or `npm run start:beta`. The frozen seven-day runtime does not understand this
+new marker and can still rewrite it if started directly. Thus in-place code
+rollback to the frozen runtime against a newer writable store is forbidden.
+
+For a controlled rollback, first close traffic and preserve a fresh encrypted
+backup and file hashes. Restore a verified, explicitly approved earlier
+recovery point to a *different* synthetic directory. Keep the latest store and
+backup unchanged. Start only a compatible runtime through the pinned gate,
+then verify identities, project revisions, profiles, invitation revocations,
+session expiry and global cutoff before restoring access. If the desired
+runtime is the frozen seven-day build, use its own pre-upgrade snapshot in an
+isolated directory; do not point it at the 30-day store or reopen an expired
+window. Any records created after that recovery point require explicit owner
+reconciliation. Independent rollback acceptance remains required.
+
 Source candidate: `beta/private-preview-30day` at `c33604a6ccd0025806b481eef6cc2f1472ff31a0`. This readiness work is separate and changes no beta runtime. The frozen seven-day branch, main, founder data and any Render service remain unchanged. Codex 03 must independently review the final application candidate. Production and beta activation remain HOLD.
 
 ## Verified source configuration versus live service
 
-The repository's `render.yaml` proposes one Node web service named `codely-private-beta`, plan `free`, region `singapore`, branch `beta/private-preview-30day`, `npm ci --omit=dev --ignore-scripts`, `npm run start:beta`, `/healthz`, and `autoDeploy: false`. It proposes `CODELY_BETA=1`, `CODELY_BETA_MAX_DAYS=30`, isolated `/tmp/codely-beta`, secure proxy cookies, invitation-only signup, demo AI and synthetic mode. Start/end times, invitation hashes, extensions and feedback URL are dashboard-only settings. These are **source proposals**, not evidence of the currently deployed service.
+The source candidate's `render.yaml` proposes one Node web service named `codely-private-beta`, plan `free`, region `singapore`, branch `beta/private-preview-30day`, `npm ci --omit=dev --ignore-scripts`, `/healthz`, and `autoDeploy: false`. The remediation branch changes the proposed start command to `node tools/beta-start-gate.js && node serve.js`; it still proposes isolated `/tmp/codely-beta`, which the new hosted gate refuses. Start/end times, invitation hashes, extensions and feedback URL are dashboard-only settings. These are **source proposals**, not evidence of the currently deployed service or an activation-ready Blueprint.
 
 The Render dashboard is not authenticated in the current agent session. No Render CLI or locally configured Render token was found. After secure owner sign-in or a connected Render account, inspect the actual service ID, service type, workspace, plan, branch, deployed commit, build/start/health settings, auto-deploy, disk, region, secret *names* (never values), billing limit, logs, restart events, and any existing database or backup. Record only redacted findings. Do not change service settings or trigger a deploy during inspection.
 
 ## Persistence and session findings
 
-Accounts and invitations are in `CODELY_DATA_DIR/accounts.json`; projects are in `CODELY_DATA_DIR/projects.json`. Revoking an invitation disables its account and increments its session version without deleting records. These JSON files survive process restarts only if the **same directory** survives. Authentication session tokens are hashed in an in-process Map in `server/auth.js`; a process restart ends those sessions and testers must sign in again. That is a known limitation, not data loss. Browser-local drafts and customizations may also exist independently of these server files and need separate retention review. The beta notice links to an optional HTTPS feedback form; feedback persistence depends on that form provider and has not been verified in Render.
+Accounts and invitations are in `CODELY_DATA_DIR/accounts.json`; projects are in `CODELY_DATA_DIR/projects.json`. Revoking an invitation disables its account and increments its session version without deleting records. These JSON files survive process restarts only if the **same directory** survives. The original candidate kept sessions in a process-local Map. The remediation branch writes hashed sessions to `CODELY_DATA_DIR/beta-sessions.json` so valid cookies survive a restart on the same durable store. Browser-local drafts and customizations may also exist independently of these server files and need separate retention review. The beta notice links to an optional HTTPS feedback form; feedback persistence depends on that form provider and has not been verified in Render.
 
-The disposable three-process drill `node --test tests/beta-restart.test.js` proved that a surviving local directory retains tester UUID and password hash and permits a new login and project retrieval after restart. The old session was rejected. After removing one invite and restarting, that account could not sign in, remained in the store with its project file preserved, and its session version increased. This **does not** demonstrate retention on Render Free storage.
+The original disposable three-process drill `node --test tests/beta-restart.test.js` proved that a surviving local directory retains tester UUID and password hash and permits a new login and project retrieval after restart; its old session was rejected. The remediation branch updates the same drill to assert a valid old cookie survives, while a revoked account's cookie fails after restart. This **does not** demonstrate retention on Render Free storage.
 
 ## Storage options and current recommendation
 
