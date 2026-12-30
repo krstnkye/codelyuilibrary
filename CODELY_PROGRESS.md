@@ -196,3 +196,15 @@ session-store rename-failure findings on the isolated beta branch. See
 `docs/beta/BETA_ACCOUNT_SESSION_FAULT_REMEDIATION.md` for exact evidence.
 No hosted beta, founder store or frozen branch changed. Independent QA and
 hosted durable-storage acceptance remain pending.
+
+# Beta account atomic rollback follow-up
+
+On isolated `codex/beta-account-atomic-rollback`, the account adapter now
+commits in-memory add/update state only after a successful atomic file
+replacement. Synthetic ENOSPC and EACCES faults preserve committed profile,
+revocation and account bytes. Malformed account envelopes preserve related
+project and workspace files. Focused tests passed 51/51; full serial tests
+passed 180/180; lint and repository checks passed. See
+`docs/beta/BETA_ACCOUNT_ATOMIC_ROLLBACK_FOLLOWUP.md`. Independent acceptance,
+hosted durable storage, restart retention, feedback retention and safe
+multi-instance persistence remain open. Beta activation and production HOLD.

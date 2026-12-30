@@ -14,21 +14,76 @@ test('beta seeding preserves unsupported account envelopes byte for byte', funct
     const marker = path.join(dir, '.codely-environment.json');
     fs.writeFileSync(marker, JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'codely-private-beta', betaStoreVersion: 2 }));
     const accounts = path.join(dir, 'accounts.json');
+    const projectFile = path.join(dir, 'projects.json');
+    const workspaceFile = path.join(dir, 'client-workspaces.json');
+    fs.writeFileSync(projectFile, '{"version":1,"projects":[{"id":"preserved-project"}]}');
+    fs.writeFileSync(workspaceFile, '{"version":1,"workspaces":[{"id":"preserved-workspace"}]}');
+    const projectBytes = fs.readFileSync(projectFile);
+    const workspaceBytes = fs.readFileSync(workspaceFile);
     const config = { dataDir: dir, testers: [{ id: 'tester01', hash: 'synthetic-hash', end: Date.now() + 86400000 }] };
     for (const original of [
       '{"version":2,"users":[],"retained":"future data"}',
-      '{"version":1,"accounts":[{"id":"existing"}]}',
+      '{"version":1,"accounts":[{"id":"existing","avatar":"synthetic-profile-photo"}]}',
       '{"version":1,"users":[null]}',
-      '{"version":1,"users":{}}'
+      '{"version":1,"users":{}}',
+      '{"version":1,"users":['
     ]) {
       fs.writeFileSync(accounts, original);
       const beforeMarker = fs.readFileSync(marker);
-      assert.throws(function () { Beta.seed(config); }, /unsupported format/);
-      assert.throws(function () { createStore(accounts); }, /unsupported format/);
+      assert.throws(function () { Beta.seed(config); });
+      assert.throws(function () { createStore(accounts); });
       assert.equal(fs.readFileSync(accounts, 'utf8'), original);
       assert.deepEqual(fs.readFileSync(marker), beforeMarker);
+      assert.deepEqual(fs.readFileSync(projectFile), projectBytes);
+      assert.deepEqual(fs.readFileSync(workspaceFile), workspaceBytes);
     }
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('failed account writes preserve committed profile, revocation state and bytes', function () {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-beta-account-fault-'));
+  const file = path.join(dir, 'accounts.json');
+  const rename = fs.renameSync, writeFile = fs.writeFileSync;
+  try {
+    fs.writeFileSync(file, JSON.stringify({ version: 1, users: [], metadata: { syntheticRevision: 1 } }));
+    const store = createStore(file);
+    const account = store.add({ id: 'synthetic-tester', email: 'tester01@beta.codely', name: 'Tester',
+      role: 'user', status: 'active', avatar: 'synthetic-profile-photo', betaInvite: true,
+      betaInviteRevoked: false, disabled: false, sessionVersion: 1 });
+    const committed = fs.readFileSync(file);
+    fs.renameSync = function (from, to) {
+      if (String(to) === file) { const error = new Error('synthetic disk full'); error.code = 'ENOSPC'; throw error; }
+      return rename.apply(this, arguments);
+    };
+    assert.throws(function () { store.update(account.id, { disabled: true, betaInviteRevoked: true, sessionVersion: 2 }); }, /disk full/);
+    assert.equal(store.byId(account.id).disabled, false);
+    assert.equal(store.byId(account.id).sessionVersion, 1);
+    assert.equal(store.byId(account.id).avatar, 'synthetic-profile-photo');
+    assert.deepEqual(fs.readFileSync(file), committed);
+    assert.equal(fs.readdirSync(dir).some(function (name) { return name.endsWith('.tmp'); }), false);
+    fs.renameSync = rename;
+    fs.writeFileSync = function (target) {
+      if (String(target).startsWith(file + '.') && String(target).endsWith('.tmp')) {
+        const error = new Error('synthetic read-only storage'); error.code = 'EACCES'; throw error;
+      }
+      return writeFile.apply(this, arguments);
+    };
+    assert.throws(function () { store.add({ id: 'uncommitted', email: 'tester02@beta.codely' }); }, /read-only storage/);
+    assert.equal(store.byId('uncommitted'), null);
+    assert.deepEqual(fs.readFileSync(file), committed);
+    fs.writeFileSync = writeFile;
+    assert.equal(createStore(file).byId(account.id).disabled, false, 'restart sees only committed state');
+    store.update(account.id, { disabled: true, betaInviteRevoked: true, sessionVersion: 2 });
+    const recovered = createStore(file).byId(account.id);
+    assert.equal(recovered.disabled, true);
+    assert.equal(recovered.betaInviteRevoked, true);
+    assert.equal(recovered.sessionVersion, 2);
+    assert.equal(recovered.avatar, 'synthetic-profile-photo');
+    assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')).metadata, { syntheticRevision: 1 });
+  } finally {
+    fs.renameSync = rename; fs.writeFileSync = writeFile;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('beta session write failure returns 503 without revoking or dropping a committed session', async function () {

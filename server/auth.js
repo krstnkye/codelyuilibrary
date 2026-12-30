@@ -130,7 +130,7 @@ function createStore(file) {
   function load() {
     let m; try { m = fs.statSync(file).mtimeMs; } catch (e) { if (e.code !== 'ENOENT') throw e; m = 0; }
     if (m === mtime) return;
-    if (!m) { data = { version: 1, users: [] }; return; }
+    if (!m) { data = { version: 1, users: [] }; mtime = 0; return; }
     const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (!parsed || Array.isArray(parsed) || parsed.version !== 1 || !Array.isArray(parsed.users) ||
       parsed.users.some(function (user) { return !user || typeof user !== 'object' || Array.isArray(user); })) {
@@ -140,19 +140,30 @@ function createStore(file) {
     mtime = m;
   }
   load();
-  function save() {
+  function save(next) {
     fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
-    const tmp = file + '.' + process.pid + '.' + Date.now() + '.tmp';
-    fs.writeFileSync(tmp, JSON.stringify(data, null, 2), { mode: 0o600 });
-    fs.renameSync(tmp, file);
-    try { mtime = fs.statSync(file).mtimeMs; } catch (e) {}
+    const tmp = file + '.' + process.pid + '.' + crypto.randomUUID() + '.tmp';
+    try {
+      fs.writeFileSync(tmp, JSON.stringify(next, null, 2), { mode: 0o600, flag: 'wx' });
+      fs.renameSync(tmp, file);
+    } catch (error) {
+      try { fs.unlinkSync(tmp); } catch (ignore) {}
+      throw error;
+    }
+    data = next;
+    try { mtime = fs.statSync(file).mtimeMs; } catch (ignore) { mtime = -1; }
   }
   return {
     byEmail: function (email) { load(); return data.users.filter(function (u) { return u.email === email; })[0] || null; },
     byId: function (id) { load(); return data.users.filter(function (u) { return u.id === id; })[0] || null; },
     all: function () { load(); return data.users.slice(); },
-    add: function (u) { load(); data.users.push(u); save(); return u; },
-    update: function (id, patch) { const u = this.byId(id); if (!u) return null; Object.assign(u, patch); save(); return u; }
+    add: function (u) { load(); const added = Object.assign({}, u); save(Object.assign({}, data, { users: data.users.concat([added]) })); return added; },
+    update: function (id, patch) {
+      const u = this.byId(id); if (!u) return null;
+      const updated = Object.assign({}, u, patch);
+      save(Object.assign({}, data, { users: data.users.map(function (entry) { return entry === u ? updated : entry; }) }));
+      return updated;
+    }
   };
 }
 
