@@ -1,0 +1,31 @@
+✔ private beta enforces global and individual expiry on authenticated HTTP routes (862.812918ms)
+✔ beta backup rejects foreign stores, corruption and overwrite; restore retains revocation (34.191551ms)
+✔ beta restart retains accounts, profiles, projects and workspaces; failures and withdrawal fail closed (3176.864809ms)
+✔ beta is off unless CODELY_BETA=1 (3.026763ms)
+✔ seven and thirty UTC days are valid; longer windows and timezone offsets are refused (6.716719ms)
+✔ a valid beta config forces demo AI, synthetic data and closed sign-up (0.265262ms)
+✔ hosted beta refuses temporary storage and requires explicit durable-store approval (1.059747ms)
+✔ newer beta store marker is rejected before seed changes records (2.218654ms)
+✔ damaged beta session store blocks startup before account writes (21.348406ms)
+✔ pinned beta launch gate refuses an incompatible store without writing (63.422674ms)
+✔ unsafe settings are refused (1.065487ms)
+✔ seeded testers are synthetic members that expire with the beta (2.289032ms)
+✔ admin, sign-up, public previews and internal files are closed; time window is enforced (2.303939ms)
+✔ duration limit is configurable and individual extensions are enforced without resetting records (3.080667ms)
+✔ withdrawn invitations revoke access without deleting tester records (3.178873ms)
+✔ unmarked or non-beta data stores are rejected without changing their records (1.121609ms)
+✔ global cutoff blocks even existing session cookies and pending invites (0.177495ms)
+✔ invalid persisted workspaces refuse repeated writes without replacing the file (4.281234ms)
+✔ failed workspace replacement does not expose an uncommitted revision (5.720736ms)
+✔ backup, integrity verification and non-destructive restore round-trip synthetic data (26.781786ms)
+✔ verification detects modified and unrecorded backup files (3.582658ms)
+✔ backup and restore refuse overwrite targets (3.324793ms)
+✔ backup refuses destinations inside the source repository (1.296492ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4881.641316

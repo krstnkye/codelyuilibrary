@@ -1,0 +1,22 @@
+PASS matched refuses UI download
+PASS matched identifies nested HTML in UI warning
+PASS matched objective warning identifies both public pages
+PASS matched export review leaves saved originals intact
+PASS changed actual UI archive ZIP CRCs and unique entries
+PASS changed actual UI archive has exactly one root README
+OBS changed actual UI archive archive c0ec57d5676e06968a6faf2f403f77c2e68517695cedcd908337094cc394fe75 entries index.html,method/index.html,contact/index.html,assets/style.css,assets/script.js,project.json,design-tokens.json,design-tokens.css,README.md,DESIGN.md,DEPENDENCIES.md,blueprint.json
+OBS changed sensitive marker appears in ["index.html","method/index.html"]
+PASS changed reproduces the documented scanner limitation
+PASS changed preserves current private metadata
+PASS changed export review leaves saved originals intact
+PASS note actual UI archive ZIP CRCs and unique entries
+PASS note actual UI archive has exactly one root README
+OBS note actual UI archive archive ecb3741b89a0c5b265ea31b8f594fdd84544d7d4e9226ff427ffdd513ce9732d entries index.html,method/index.html,contact/index.html,assets/style.css,assets/script.js,project.json,design-tokens.json,design-tokens.css,README.md,DESIGN.md,DEPENDENCIES.md,blueprint.json
+OBS note sensitive marker appears in ["method/index.html"]
+PASS note reproduces the documented scanner limitation
+PASS note preserves current private metadata
+PASS note export review leaves saved originals intact
+PASS credential refuses UI download
+PASS credential identifies nested HTML in UI warning
+PASS credential export review leaves saved originals intact
+Summary failures 0

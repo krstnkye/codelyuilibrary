@@ -1,0 +1,16 @@
+PASS synthetic invited member authenticates
+PASS shorter synthetic invite authenticates
+PASS beta public registration blocked
+PASS beta has no paid provider
+PASS running data mode is synthetic
+PASS feedback targets configured synthetic URL with opener and referrer isolation
+PASS feedback opens isolated tab; navigation intercepted locally and no delivery attempted
+PASS individual expiry UI has beta-specific copy and no payment instructions
+PASS individual exact cutoff rejects login
+OBS expired invitation response {"error":"Your subscription access has ended. Renew your subscription, then ask an admin to confirm your renewal before signing in again.","code":"renewal_required"}
+PASS raw API retains legacy renewal code/copy, separately from corrected UI
+PASS active invite remains eligible at individual cutoff
+PASS restart with removed invite retains revoked account and bumps session version
+PASS previous tester cookie remains invalid
+PASS exact global end closes session endpoint
+Summary 14 passed, 0 failed.

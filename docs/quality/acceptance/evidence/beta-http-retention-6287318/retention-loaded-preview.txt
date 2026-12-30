@@ -1,0 +1,7 @@
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":1,"run":1,"hasCspAt900":true,"observedReadyMs":14176,"title":"Buttons · Codely UI Library"}
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":1,"run":2,"hasCspAt900":true,"observedReadyMs":3519,"title":"Buttons · Codely UI Library"}
+PASS legacy loaded opaque iframe and restrictive CSP
+OBS {"rate":1,"run":3,"hasCspAt900":true,"observedReadyMs":4777,"title":"Buttons · Codely UI Library"}
+Summary failures 0

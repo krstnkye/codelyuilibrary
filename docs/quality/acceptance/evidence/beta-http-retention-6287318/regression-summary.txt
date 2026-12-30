@@ -1,0 +1,25 @@
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+
+ret-concurrent.log
+ℹ tests 177
+ℹ pass 177
+ℹ fail 0
+
+ret-serial.log
+ℹ tests 177
+ℹ pass 177
+ℹ fail 0
+
+retention lint and repository checks
+✓ 404 files and 2186 recipes look good
+Components: 2186
+Categories: 57
+Errors: 0
+Warnings: 937
+Validation: 0 errors, 0 warnings.
+
+retention browser
+171
+FAIL legacy previews use the sandbox document (CSP)
+1 failed

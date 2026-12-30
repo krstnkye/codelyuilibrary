@@ -1,0 +1,35 @@
+6287318ff359ccd8856b3cffb8e0bb2ec10f19f8
+b2a5cbc6b698f0c018eb4f3966c663cc22df7127
+073853e403088048b7e0ee45cea9338d5530f121
+6287318ff359ccd8856b3cffb8e0bb2ec10f19f8 test(beta): verify HTTP retention and fail-closed workspace writes
+b2a5cbc6b698f0c018eb4f3966c663cc22df7127 docs(beta): preserve persistence continuation checkpoint
+b0c07e974957c0b9ce8bcbba435761aeee4209d0 fix(beta): fail closed on workspace corruption and stale rollback
+3a5e0ddfa9bc186906547c4ba2560cc21d6d26a2 docs(beta): record recovery evidence and hosted gates
+bc7e7bb12dc8885617cd8b0722efd40b760cb2a0 feat(beta): verify quiescent backups and isolated restore
+b6b681e00859ffac9a2a360bc0ae15e67f8aaa09 fix(beta): distinguish tester expiry from paid renewal
+dedea573ca74edd502331fc54e67dba6af115d8e docs(beta): record final serial regression result
+b61a9fd90d380d0fc5de45f41600a278df89be2a fix(beta): retain sessions and block unsafe hosted rollback
+cfe84ee401772e3f25aaf0e16152602e4aad4f44 Document Render beta readiness and verify restart retention
+M	CODELY_AGENT_SYNC_LOG.md
+M	CODELY_PROGRESS.md
+M	CODELY_TASK_OWNERSHIP.md
+A	docs/DATA_RECOVERY.md
+A	docs/beta/BETA_CONTINUATION_CHECKPOINT.md
+M	docs/beta/BETA_DEPLOYMENT.md
+A	docs/beta/BETA_PERSISTENCE_REMEDIATION.md
+A	docs/beta/RENDER_READINESS.md
+M	package.json
+M	render.yaml
+M	server/auth.js
+A	server/beta-session-store.js
+M	server/beta.js
+M	server/client-store.js
+M	tests/beta-http.test.js
+A	tests/beta-recovery.test.js
+A	tests/beta-restart.test.js
+M	tests/beta.test.js
+A	tests/client-store-integrity.test.js
+A	tests/data-recovery.test.js
+A	tools/beta-recovery.js
+A	tools/beta-start-gate.js
+A	tools/data-recovery.js

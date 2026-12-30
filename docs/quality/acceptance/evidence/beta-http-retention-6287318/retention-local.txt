@@ -1,0 +1,22 @@
+OBS feedback configuration uses an external synthetic destination; no submission attempted. Configuration probe status 200
+CLI backup exit=0 backup verified: 5 files, 7591 bytes.
+CLI verify exit=0 verify verified: 5 files, 7591 bytes.
+CLI restore exit=0 restore verified: 5 files, 7591 bytes.
+CLI rollback-check exit=0 rollback-check verified: 5 files, 7591 bytes.
+CLI restore exit=0 restore verified: 5 files, 7591 bytes.
+PASS injected restore copy failure removes partial target, preserves backup, and allows verified retry
+PASS verified backup, matching rollback check and restored HTTP session, project history, linked workspace, profile and ownership
+CLI rollback-check exit=1 Rollback refused: stores differ. Reconcile later writes, including revocations, before activation.
+PASS stale rollback refuses later project revision and revocation without changing either store
+CLI backup exit=0 backup verified: 5 files, 9221 bytes.
+CLI restore exit=0 restore verified: 5 files, 9221 bytes.
+CLI rollback-check exit=0 rollback-check verified: 5 files, 9221 bytes.
+PASS pinned command refuses frozen checkout before server invocation and simulated Render rejects temporary storage
+PASS launch gate refuses incompatible store marker without mutation
+PASS restored withdrawal persists, authorized reinvitation retains ownership and does not revive previous cookie
+PASS exact individual cutoff rejects old cookie and returns beta-specific noncommercial copy
+FINDING incompatible accounts envelope was replaced during startup and restarted account lost its saved profile photo
+PASS actual launch command rejects incompatible session envelope before writes
+FINDING session-store replacement fault terminated the process and dropped the authenticated request
+PASS normal same-revision restart after session write fault recovers committed session and project
+PASS exact global cutoff ends restored service access
