@@ -14,23 +14,27 @@ function createProjectStore(file, options) {
   options = options || {};
   const now = options.now || function () { return new Date().toISOString(); };
   const uid = options.uid || function () { return crypto.randomUUID(); };
-  let data = { version: 1, projects: [] }, mtime = -1;
+  let data = { version: 1, projects: [] }, mtime = -1, seenFile = false;
 
   function load() {
     let stat;
     try { stat = fs.statSync(file); } catch (e) { if (e.code !== 'ENOENT') throw e; stat = null; }
     const stamp = stat ? stat.mtimeMs : 0;
     if (stamp === mtime) return;
-    if (!stat) { data = { version: 1, projects: [] }; mtime = stamp; return; }
+    if (!stat) {
+      if (seenFile) throw new Error('Previously initialized project store is unavailable. Restore a validated backup before writing.');
+      data = { version: 1, projects: [] }; mtime = stamp; return;
+    }
     const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.projects)) throw new Error('Project store format is invalid. Restore a validated backup before writing.');
     data = parsed;
     mtime = stamp;
+    seenFile = true;
   }
   function save(next) {
-    fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
     const temp = file + '.' + process.pid + '.' + crypto.randomUUID() + '.tmp';
     try {
+      fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
       fs.writeFileSync(temp, JSON.stringify(next, null, 2), { mode: 0o600, flag: 'wx' });
       fs.renameSync(temp, file);
     } catch (error) {
@@ -38,6 +42,7 @@ function createProjectStore(file, options) {
       throw error;
     }
     data = next;
+    seenFile = true;
     try { mtime = fs.statSync(file).mtimeMs; } catch (ignore) { mtime = -1; }
   }
   function insert(record) {

@@ -508,7 +508,8 @@ function createAuth(options) {
   function method(req, res, m) { if (req.method === m) return true; json(res, 405, { error: 'Use ' + m + '.' }); return false; }
   function wrap(p, res) { p.catch(function (e) {
     const storage = e.code === 'BETA_SESSION_STORE_UNAVAILABLE' || e.code === 'ACCOUNT_STORE_UNAVAILABLE';
-    console.error('[auth]', storage ? (e.code === 'ACCOUNT_STORE_UNAVAILABLE' ? 'Account storage unavailable' : 'Beta session storage unavailable') : e);
+    if (env.CODELY_BETA === '1') require('./beta-operations.js').requestFailure('auth');
+    else console.error('[auth]', storage ? (e.code === 'ACCOUNT_STORE_UNAVAILABLE' ? 'Account storage unavailable' : 'Beta session storage unavailable') : e);
     if (!res.headersSent) json(res, storage ? 503 : 500,
       { error: e.code === 'ACCOUNT_STORE_UNAVAILABLE' ? 'Account storage temporarily unavailable.' :
         e.code === 'BETA_SESSION_STORE_UNAVAILABLE' ? 'Session storage temporarily unavailable.' : 'Server error.' });

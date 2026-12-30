@@ -37,6 +37,10 @@ test('a valid beta config forces demo AI, synthetic data and closed sign-up', fu
   assert.strictEqual(c.env.CODELY_AI_PROVIDER, 'none');
   assert.strictEqual(c.env.CODELY_DATA_ENVIRONMENT, 'synthetic');
   assert.strictEqual(c.env.CODELY_ALLOW_SIGNUP, '0');
+  assert.strictEqual(c.minFreeBytes, 64 * 1024 * 1024);
+  assert.strictEqual(Beta.configure(env({ CODELY_BETA_MIN_FREE_BYTES: '16777216' })).minFreeBytes, 16777216);
+  for (const value of ['0', '16777215', '1073741825', 'not-a-number', '1.5'])
+    assert.throws(function () { Beta.configure(env({ CODELY_BETA_MIN_FREE_BYTES: value })); }, /CODELY_BETA_MIN_FREE_BYTES/);
 });
 test('hosted beta refuses temporary storage and requires explicit durable-store approval', function () {
   assert.throws(function () { Beta.configure(env({ RENDER: 'true' })); }, /approved durable data directory/);

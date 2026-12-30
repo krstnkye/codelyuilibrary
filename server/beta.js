@@ -23,6 +23,7 @@
 const fs = require('fs'), path = require('path');
 
 const DAY = 24 * 60 * 60 * 1000, DEFAULT_MAX_DAYS = 30, HARD_MAX_DAYS = 30;
+const DEFAULT_MIN_FREE_BYTES = 64 * 1024 * 1024;
 const SECRET_NAMES = /(^|_)(API_KEY|SECRET|SECRET_KEY|TOKEN|PASSWORD)$|^(DATABASE_URL|POSTGRES_URL|PG[A-Z]*|SUPABASE_[A-Z_]+|STRIPE_[A-Z_]+|GEMINI_API_KEY|ANTHROPIC_API_KEY|OPENAI_API_KEY|DEEPSEEK_API_KEY|OLLAMA_HOST|CODELY_FOUNDER_DATA_DIR)$/;
 const ALLOWED_SECRET_LIKE = /^(CODELY_BETA_INVITES)$/;
 const TESTER_ID = /^tester[0-9]{2,3}$/;
@@ -59,6 +60,9 @@ function configure(env, options) {
   if (env.CODELY_AI_PROVIDER && !/^(none|off)$/i.test(env.CODELY_AI_PROVIDER)) fail('CODELY_AI_PROVIDER must be empty or none in the beta (demo AI only).');
   if (env.CODELY_DATA_ENVIRONMENT && !/^synthetic$/i.test(env.CODELY_DATA_ENVIRONMENT)) fail('CODELY_DATA_ENVIRONMENT must be empty or synthetic in the beta.');
   if (env.CODELY_ALLOW_SIGNUP === '1') fail('CODELY_ALLOW_SIGNUP must not be 1 in the beta (invitation only).');
+  const minFreeBytes = env.CODELY_BETA_MIN_FREE_BYTES == null || env.CODELY_BETA_MIN_FREE_BYTES === '' ? DEFAULT_MIN_FREE_BYTES : Number(env.CODELY_BETA_MIN_FREE_BYTES);
+  if (!Number.isSafeInteger(minFreeBytes) || minFreeBytes < 16 * 1024 * 1024 || minFreeBytes > 1024 * 1024 * 1024)
+    fail('CODELY_BETA_MIN_FREE_BYTES must be a whole number from 16777216 through 1073741824.');
 
   const dataDir = path.resolve(env.CODELY_DATA_DIR || path.join(require('os').tmpdir(), 'codely-beta'));
   if (!/^codely-beta/.test(path.basename(dataDir))) fail('CODELY_DATA_DIR must be a temporary folder whose name starts with "codely-beta".');
@@ -104,7 +108,7 @@ function configure(env, options) {
   testers.forEach(function (tester) { tester.end = extensions[tester.id] || end; });
   const gateEnd = testers.reduce(function (latest, tester) { return Math.max(latest, tester.end); }, end);
   return Object.freeze({
-    start: start, end: end, gateEnd: gateEnd, maxDays: allowedDays, dataDir: dataDir, testers: testers, feedbackUrl: feedbackUrl, env: safeEnv,
+    start: start, end: end, gateEnd: gateEnd, maxDays: allowedDays, minFreeBytes: minFreeBytes, dataDir: dataDir, testers: testers, feedbackUrl: feedbackUrl, env: safeEnv,
     publicConfig: { beta: true, start: new Date(start).toISOString(), end: new Date(end).toISOString(), gateEnd: new Date(gateEnd).toISOString(), maxDays: allowedDays, durationDays: Math.ceil((end - start) / DAY), feedbackUrl: feedbackUrl || null }
   });
 }

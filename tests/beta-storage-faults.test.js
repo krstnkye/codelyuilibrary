@@ -106,6 +106,7 @@ test('beta session write failure returns 503 without revoking or dropping a comm
   let server;
   const rename = fs.renameSync;
   const writeFile = fs.writeFileSync;
+  const statfs = fs.statfsSync;
   try {
     ({ server } = require('../serve.js'));
     await new Promise(function (resolve) { server.listen(0, '127.0.0.1', resolve); });
@@ -187,9 +188,32 @@ test('beta session write failure returns 503 without revoking or dropping a comm
     } finally { fs.renameSync(missingFile, accountsFile); }
     assert.deepEqual(fs.readFileSync(accountsFile), accountBytes);
     assert.equal((await fetch(base + '/api/projects', { headers: { cookie: cookies } })).status, 200);
+    fs.statfsSync = function (target) {
+      const result = statfs.apply(this, arguments);
+      return String(target) === dir ? Object.assign({}, result, { bavail: 1, bsize: 4096 }) : result;
+    };
+    assert.equal((await fetch(base + '/healthz')).status, 503, 'low disk space fails readiness');
+    fs.statfsSync = statfs;
+    assert.equal((await fetch(base + '/healthz')).status, 200);
+    for (const item of [
+      { name: 'projects.json', contents: '{"version":1,"projects":[]}' },
+      { name: 'client-workspaces.json', contents: '{"version":1,"workspaces":[]}' }
+    ]) {
+      const file = path.join(dir, item.name);
+      fs.writeFileSync(file, item.contents);
+      assert.equal((await fetch(base + '/healthz')).status, 200);
+      fs.renameSync(file, file + '.held');
+      try {
+        assert.equal((await fetch(base + '/healthz')).status, 503, item.name + ' disappearance fails readiness');
+        assert.equal(fs.existsSync(file), false);
+      } finally { fs.renameSync(file + '.held', file); }
+      assert.equal(fs.readFileSync(file, 'utf8'), item.contents);
+      assert.equal((await fetch(base + '/healthz')).status, 200);
+    }
   } finally {
     fs.renameSync = rename;
     fs.writeFileSync = writeFile;
+    fs.statfsSync = statfs;
     if (server && server.listening) await new Promise(function (resolve) { server.close(resolve); });
     Object.keys(previous).forEach(function (key) { if (previous[key] === undefined) delete process.env[key]; else process.env[key] = previous[key]; });
     fs.rmSync(dir, { recursive: true, force: true });

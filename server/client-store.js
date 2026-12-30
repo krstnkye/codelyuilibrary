@@ -8,24 +8,29 @@ function createClientStore(file, options) {
   const now = options.now || function () { return new Date().toISOString(); };
   const uid = options.uid || function () { return crypto.randomUUID(); };
   const token = options.token || function () { return crypto.randomBytes(32).toString('hex'); };
-  let data = { version: 1, workspaces: [] }, mtime = -1;
+  let data = { version: 1, workspaces: [] }, mtime = -1, seenFile = false;
   function load() {
     let stat;
     try { stat = fs.statSync(file); } catch (error) { if (error.code !== 'ENOENT') throw error; stat = null; }
     const stamp = stat ? stat.mtimeMs : 0;
     if (stamp === mtime) return;
-    if (!stat) { data = { version: 1, workspaces: [] }; mtime = stamp; return; }
+    if (!stat) {
+      if (seenFile) throw new Error('Previously initialized client workspace store is unavailable. Restore a validated backup before writing.');
+      data = { version: 1, workspaces: [] }; mtime = stamp; return;
+    }
     const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.workspaces)) throw new Error('Client workspace store format is invalid. Restore a validated backup before writing.');
     data = parsed;
     mtime = stamp;
+    seenFile = true;
   }
   function save() {
-    fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
     const temp = file + '.' + process.pid + '.' + crypto.randomUUID() + '.tmp';
     try {
+      fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
       fs.writeFileSync(temp, JSON.stringify(data, null, 2), { mode: 0o600, flag: 'wx' });
       fs.renameSync(temp, file);
+      seenFile = true;
       try { mtime = fs.statSync(file).mtimeMs; } catch (ignore) { mtime = -1; }
     } catch (error) {
       mtime = -1; // discard mutated in-memory state on the next read

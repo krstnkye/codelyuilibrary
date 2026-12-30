@@ -40,3 +40,21 @@ test('failed workspace replacement does not expose an uncommitted revision', fun
     assert.deepEqual(fs.readdirSync(dir), ['client-workspaces.json']);
   } finally { fs.renameSync = rename; }
 });
+
+test('failed workspace directory preparation does not expose an uncommitted record', function (t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-workspace-dir-fault-'));
+  t.after(function () { fs.rmSync(dir, { recursive: true, force: true }); });
+  const file = path.join(dir, 'client-workspaces.json'), store = createClientStore(file);
+  const mkdir = fs.mkdirSync;
+  try {
+    fs.mkdirSync = function (target) {
+      if (String(target) === dir) throw new Error('synthetic unavailable directory');
+      return mkdir.apply(this, arguments);
+    };
+    assert.throws(function () { store.create('synthetic-owner', workspace()); }, /unavailable directory/);
+    assert.deepEqual(store.list('synthetic-owner'), []);
+    assert.equal(fs.existsSync(file), false);
+  } finally { fs.mkdirSync = mkdir; }
+  assert.equal(store.create('synthetic-owner', workspace()).revision, 1);
+  assert.equal(store.list('synthetic-owner').length, 1);
+});

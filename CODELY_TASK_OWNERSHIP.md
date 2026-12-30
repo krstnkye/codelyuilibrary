@@ -168,3 +168,5 @@ An agent requesting shared infrastructure records: workflow, caller, route or mo
 - Agent 01 completed and released the scoped beta account-store atomic rollback follow-up in `server/auth.js` and focused synthetic tests on `codex/beta-account-atomic-rollback`. The previously published `471a74c` candidate remains unchanged; independent QA is pending.
 
 - Agent 01 completed the related account-store outage HTTP guard in `server/auth.js`, `serve.js` and `tests/beta-storage-faults.test.js` on the same isolated branch. Shared file claim is released; no protected branch changed.
+
+- Agent 01 completed and released isolated beta operational reliability changes in `server/project-store.js`, `server/client-store.js`, `server/beta.js`, `server/beta-operations.js`, `server/auth.js`, `server/projects.js`, `server/client-workspaces.js`, `serve.js`, focused synthetic tests and docs on `codex/beta-operational-reliability`. No other worktree or protected branch is in scope; independent QA is pending.

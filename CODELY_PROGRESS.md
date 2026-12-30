@@ -214,3 +214,12 @@ storage unavailable and returns 503 on affected requests without recreating
 accounts. Synthetic sign-in with a failed account rename also returns 503.
 After this guard, focused tests passed 28/28, the full serial suite passed
 180/180, and lint and repository checks passed.
+
+# Isolated beta operational reliability candidate
+
+`codex/beta-operational-reliability` adds a beta-only capacity and marker
+readiness monitor, fixed-scope JSON operational events, graceful process
+shutdown, and fail-closed handling when a previously loaded project or client
+workspace file disappears. See `docs/beta/BETA_OPERATIONAL_READINESS.md` for
+the release configuration inventory and remaining hosted gates. The frozen
+beta, founder data, main, Render service and production are unchanged.

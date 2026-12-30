@@ -20,7 +20,7 @@ function createProjects(options) {
   function sendError(res, error) {
     const validationCode = error.name === 'ProjectValidationError' ? 'invalid_project' : (error.name === 'ProjectBrainValidationError' ? 'invalid_brain' : null);
     const status = error.status && error.status >= 400 && error.status < 600 ? error.status : (validationCode ? 400 : 500);
-    if (status === 500) console.error('[projects]', error);
+    if (status === 500) { if (options.betaMode) require('./beta-operations.js').requestFailure('projects'); else console.error('[projects]', error); }
     const out = { error: status === 500 ? 'Server error.' : error.message, code: error.code || validationCode || 'project_error' };
     if (error.field) out.field = error.field;
     if (error.currentRevision) out.currentRevision = error.currentRevision;

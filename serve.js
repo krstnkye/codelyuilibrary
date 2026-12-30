@@ -30,9 +30,14 @@ const { resolveDataEnvironment, publicEnvironment } = require('./server/data-env
 const dataEnvironment = resolveDataEnvironment({ dataDir: dataDir, env: env });
 const auth = createAuth({ dataDir: dataDir, env: env, json: json, dataEnvironment: publicEnvironment(dataEnvironment) });
 const { createProjects } = require('./server/projects.js');
-const projects = createProjects({ dataDir: dataDir, auth: auth, json: json });
+const projects = createProjects({ dataDir: dataDir, auth: auth, json: json, betaMode: !!beta });
 const { createClientWorkspaces } = require('./server/client-workspaces.js');
-const clientWorkspaces = createClientWorkspaces({ dataDir: dataDir, auth: auth, json: json, send: send, projectStore: projects.store });
+const clientWorkspaces = createClientWorkspaces({ dataDir: dataDir, auth: auth, json: json, send: send, projectStore: projects.store, betaMode: !!beta });
+const betaStorage = beta ? require('./server/beta-operations.js').createBetaStorageMonitor({
+  dataDir: dataDir, minFreeBytes: beta.minFreeBytes,
+  probe: function () { auth.ready(); projects.store.list('__beta_health__'); clientWorkspaces.store.list('__beta_health__'); }
+}) : null;
+const betaFailure = beta ? require('./server/beta-operations.js').requestFailure : null;
 const BODY_LIMIT = 200 * 1024;
 const RATE = { windowMs: 60000, max: +(env.CODELY_AI_RATE_LIMIT || 20) };
 const hits = new Map();
@@ -122,7 +127,7 @@ async function handleAI(req, res, member) {
   } catch (e) {
     if (ac.signal.aborted) return;
     const status = aiStatusCode(e);
-    if ((status >= 500 && status !== 503) || status === 401) console.error('[ai]', e.message);
+    if ((status >= 500 && status !== 503) || status === 401) { if (betaFailure) betaFailure('ai'); else console.error('[ai]', e.message); }
     json(res, status === 401 ? 502 : status, { error: aiErrorText(status, e), contract: AIContract.failure(e, status) });
   }
 }
@@ -156,7 +161,7 @@ async function handleChat(req, res, member) {
   } catch (e) {
     if (ac.signal.aborted) return;
     const status = aiStatusCode(e);
-    if ((status >= 500 && status !== 503) || status === 401) console.error('[ai-chat]', e.message);
+    if ((status >= 500 && status !== 503) || status === 401) { if (betaFailure) betaFailure('ai_chat'); else console.error('[ai-chat]', e.message); }
     if (!started) return json(res, status === 401 ? 502 : status, { error: aiErrorText(status, e), contract: AIContract.failure(e, status) });
     event({ t: 'error', error: aiErrorText(status, e), contract: AIContract.failure(e, status) }); res.end();
   }
@@ -189,17 +194,17 @@ function serveStatic(req, res, base) {
 }
 
 function handle(req, res, base) {
-  if (beta && Beta.guard(beta, req, res, { json: json, send: send, secure: auth.isSecure, ready: auth.ready })) return;
+  if (beta && Beta.guard(beta, req, res, { json: json, send: send, secure: auth.isSecure, ready: betaStorage.check })) return;
   const url = req.url.split('?')[0];
   if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { auth.handle(req, res, url); return; }
-  if (url.indexOf('/client-preview/') === 0 || url.indexOf('/api/client-preview/') === 0) { clientWorkspaces.handlePublic(req, res, url).then(function (handled) { if (handled === false && !res.headersSent) json(res, 404, { error: 'Preview not found.' }); }).catch(function (error) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(error); }); return; }
+  if (url.indexOf('/client-preview/') === 0 || url.indexOf('/api/client-preview/') === 0) { clientWorkspaces.handlePublic(req, res, url).then(function (handled) { if (handled === false && !res.headersSent) json(res, 404, { error: 'Preview not found.' }); }).catch(function (error) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); if (betaFailure) betaFailure('workspaces'); else console.error(error); }); return; }
   const member = url.indexOf('/api/') === 0 ? auth.member(req) : null;
   if (url.indexOf('/api/') === 0 && !member) return json(res, 401, { error: 'Sign in first.' });
   if (url === '/api/projects' || url.indexOf('/api/projects/') === 0) { projects.handle(req, res, url, member); return; }
   if (url === '/api/client-workspaces' || url.indexOf('/api/client-workspaces/') === 0) { clientWorkspaces.handle(req, res, url, member); return; }
   if (url === '/api/ai/status') { if (req.method !== 'GET') return json(res, 405, { error: 'Use GET.' }); return json(res, 200, provider.status(member.id)); }
-  if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res, member).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(e); }); }
-  if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res, member).catch(function (e) { json(res, 500, { error: 'Server error.' }); console.error(e); }); }
+  if (url === '/api/ai/chat') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleChat(req, res, member).catch(function (e) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); if (betaFailure) betaFailure('ai_chat'); else console.error(e); }); }
+  if (url === '/api/ai') { if (req.method !== 'POST') return json(res, 405, { error: 'Use POST.' }); return handleAI(req, res, member).catch(function (e) { json(res, 500, { error: 'Server error.' }); if (betaFailure) betaFailure('ai'); else console.error(e); }); }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   serveStatic(req, res, base);
 }
@@ -210,7 +215,7 @@ function createServer(rootDirectory) {
     try { handle(req, res, base); }
     catch (error) {
       const storage = error.code === 'BETA_SESSION_STORE_UNAVAILABLE' || error.code === 'ACCOUNT_STORE_UNAVAILABLE';
-      console.error('[http]', storage ? (error.code === 'ACCOUNT_STORE_UNAVAILABLE' ? 'Account storage unavailable' : 'Beta session storage unavailable') : error);
+      if (betaFailure) betaFailure('http'); else console.error('[http]', storage ? (error.code === 'ACCOUNT_STORE_UNAVAILABLE' ? 'Account storage unavailable' : 'Beta session storage unavailable') : error);
       if (res.headersSent) return res.end();
       const status = storage ? 503 : 500;
       const message = error.code === 'ACCOUNT_STORE_UNAVAILABLE' ? 'Account storage temporarily unavailable.' :
@@ -243,5 +248,23 @@ if (require.main === module) {
     if (port !== 8080) console.log('Note: Codely normally runs on port 8080. This run uses port ' + port + ' because it was asked for.');
     console.log(s.configured ? 'AI Studio: connected to ' + s.provider + ' (' + s.model + ')' : 'AI Studio: demo mode (' + s.reason + ')');
   });
+  if (beta) {
+    let stopping = false;
+    function shutdown() {
+      if (stopping) return;
+      stopping = true;
+      console.log(JSON.stringify({ at: new Date().toISOString(), level: 'info', event: 'beta_shutdown', code: 'draining' }));
+      server.close(function (error) { clearTimeout(deadline); if (error) process.exitCode = 1; });
+      if (server.closeIdleConnections) server.closeIdleConnections();
+      const deadline = setTimeout(function () {
+        console.error(JSON.stringify({ at: new Date().toISOString(), level: 'error', event: 'beta_shutdown', code: 'drain_timeout' }));
+        if (server.closeAllConnections) server.closeAllConnections();
+        process.exitCode = 1;
+      }, 10000);
+      if (deadline.unref) deadline.unref();
+    }
+    process.on('SIGTERM', shutdown);
+    process.on('SIGINT', shutdown);
+  }
 }
 module.exports = { beta: beta, server: server, createServer: createServer, loadEnv: loadEnv, auth: auth, projects: projects, clientWorkspaces: clientWorkspaces, dataEnvironment: publicEnvironment(dataEnvironment), handle: handle };
