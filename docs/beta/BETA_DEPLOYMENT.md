@@ -41,4 +41,16 @@ Review the actual authorized Render service before activation: branch pin and ex
 
 ## Rollback
 
-Keep the prior service revision, its environment settings, and a verified private backup. For an application regression, disable access, restore the previous revision/configuration through the authorized Render control, and verify `/healthz`, invitation restrictions, and data integrity. Never restore an old accounts file over newer beta records. Reconcile changes or restore into a separate isolated environment first. Never roll back to an expired seven-day window to extend access implicitly.
+Keep the prior service revision, its environment settings, and a verified private backup. The frozen seven-day runtime cannot read the newer store safely; Codex 03 reproduced loss of a revoked account row on a disposable copy. **Never point the frozen runtime at a writable 30-day store.** Pin `node tools/beta-start-gate.js && node serve.js` as the service start command. An old checkout without this gate must fail startup. Do not reapply an old Blueprint that replaces the pinned command.
+
+With traffic stopped and the beta process quiescent, use a fresh, private destination outside Git and source synchronization:
+
+```powershell
+npm run beta:backup -- "<isolated-codely-beta-data-dir>" "<new-private-backup-dir>"
+npm run beta:verify-backup -- "<new-private-backup-dir>"
+npm run beta:restore -- "<new-private-backup-dir>" "<new-codely-beta-restore-dir>"
+```
+
+The restored directory must not exist. The commands accept only a verified synthetic beta marker and tester-only accounts; the backup manifest checks every file, including projects, workspaces and hashed sessions. The manifest detects accidental corruption, not malicious replacement. Store the backup in an owner-controlled encrypted location with restricted access. Verify the restored copy with the **same compatible runtime**, including account IDs, project revisions, profiles, revocations, session expiry and beta cutoff. Keep the source and backup unchanged. A prior recovery point can omit later writes, so any such rollback needs an explicitly approved recovery point and reconciliation. Never reopen an expired seven-day window or reactivate revoked testers.
+
+This local procedure does not prove that Render retains files. A hosted restart, backup and restoration drill remains required on an approved durable service using synthetic records only. The beta uses an external feedback form link and does not store submissions; feedback retention and export must be verified with that provider separately.

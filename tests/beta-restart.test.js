@@ -7,6 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { hashPassword } = require('../server/auth.js');
+const { backupBeta, verifyBeta, restoreBeta } = require('../tools/beta-recovery.js');
 
 const DAY = 86400000;
 const root = path.join(__dirname, '..');
@@ -56,6 +57,7 @@ async function login(base, email, password) {
 
 test('beta restart retains sessions and projects; withdrawal revokes access', async function () {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-beta-restart-'));
+  const recoveryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-beta-recovery-'));
   const password = 'synthetic-beta-code-1234';
   const hash = await hashPassword(password);
   const startAt = Date.now() - DAY;
@@ -77,7 +79,21 @@ test('beta restart retains sessions and projects; withdrawal revokes access', as
     assert.equal(made.status, 201);
     const project = (await made.json()).project;
     const before = JSON.parse(fs.readFileSync(path.join(dir, 'accounts.json'), 'utf8')).users[0];
-    await stop(instance); instance = await start(env);
+    await stop(instance);
+    const archive = path.join(recoveryRoot, 'backup');
+    const restoredDir = path.join(recoveryRoot, 'codely-beta-restored');
+    const archived = backupBeta(dir, archive);
+    assert.ok(archived.files >= 3);
+    assert.deepEqual(verifyBeta(archive), archived);
+    assert.deepEqual(restoreBeta(archive, restoredDir), archived);
+    const restored = await start(Object.assign({}, env, { CODELY_DATA_DIR: restoredDir }));
+    try {
+      const restoredSession = await fetch(restored.base + '/api/projects/' + project.id, { headers: { cookie: first.cookie } });
+      assert.equal(restoredSession.status, 200, 'verified backup restores the same session and project');
+      assert.equal((await restoredSession.json()).project.id, project.id);
+    } finally { await stop(restored); }
+    assert.deepEqual(verifyBeta(archive), archived, 'restoration leaves the archive unchanged');
+    instance = await start(env);
     const resumed = await fetch(instance.base + '/api/projects', { headers: { cookie: first.cookie } });
     assert.equal(resumed.status, 200, 'hashed beta session survives restart');
     const second = await login(instance.base, 'tester01@beta.codely', password);
@@ -102,6 +118,19 @@ test('beta restart retains sessions and projects; withdrawal revokes access', as
     assert.equal(revoked.disabled, true);
     assert.equal(revoked.sessionVersion, before.sessionVersion + 1);
     assert.equal(fs.existsSync(path.join(dir, 'projects.json')), true);
+    await stop(instance);
+    const revokedArchive = path.join(recoveryRoot, 'backup-revoked');
+    const revokedRestoreDir = path.join(recoveryRoot, 'codely-beta-revoked');
+    backupBeta(dir, revokedArchive);
+    restoreBeta(revokedArchive, revokedRestoreDir);
+    const revokedRestore = await start(Object.assign({}, env, { CODELY_DATA_DIR: revokedRestoreDir }));
+    try {
+      const oldCookie = await fetch(revokedRestore.base + '/api/projects', { headers: { cookie: first.cookie } });
+      assert.equal(oldCookie.status, 401, 'restoration must not revive a revoked tester session');
+      const retained = JSON.parse(fs.readFileSync(path.join(revokedRestoreDir, 'accounts.json'), 'utf8')).users;
+      assert.equal(retained.find(function (user) { return user.id === revoked.id; }).betaInviteRevoked, true);
+    } finally { await stop(revokedRestore); }
+    instance = await start(env);
     const survivor = await login(instance.base, 'tester02@beta.codely', password);
     assert.equal(survivor.status, 200);
     await stop(instance);
@@ -120,5 +149,6 @@ test('beta restart retains sessions and projects; withdrawal revokes access', as
   } finally {
     await stop(instance);
     fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(recoveryRoot, { recursive: true, force: true });
   }
 });
