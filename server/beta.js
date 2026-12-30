@@ -184,7 +184,11 @@ function guard(config, req, res, helpers, now) {
   const url = req.url.split('?')[0], t = now || Date.now();
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   if (helpers.secure(req)) res.setHeader('Strict-Transport-Security', 'max-age=604800');
-  if (url === '/healthz') { helpers.json(res, 200, { ok: true, beta: true }); return true; }
+  if (url === '/healthz') {
+    try { if (helpers.ready) helpers.ready(); }
+    catch (error) { helpers.json(res, 503, { ok: false, beta: true }); return true; }
+    helpers.json(res, 200, { ok: true, beta: true }); return true;
+  }
   if (url === '/robots.txt') { helpers.send(res, 200, 'User-agent: *\nDisallow: /\n', { 'Content-Type': 'text/plain; charset=utf-8' }); return true; }
   if (url === '/beta/config.json') { helpers.json(res, 200, config.publicConfig); return true; }
   const asset = /^\/(beta\/beta\.(css|js)|favicon\.(svg|ico))$/.test(url);

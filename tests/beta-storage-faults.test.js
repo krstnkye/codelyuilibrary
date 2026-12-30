@@ -74,6 +74,9 @@ test('beta session write failure returns 503 without revoking or dropping a comm
       if (String(to) === sessionFile) throw new Error('synthetic rename failure');
       return rename.apply(this, arguments);
     };
+    const unhealthy = await fetch(base + '/healthz');
+    assert.equal(unhealthy.status, 503);
+    assert.equal((await unhealthy.json()).ok, false);
     const denied = await fetch(base + '/api/projects', { headers: { cookie: cookies } });
     assert.equal(denied.status, 503);
     assert.match((await denied.json()).error, /session storage/i);
@@ -91,6 +94,7 @@ test('beta session write failure returns 503 without revoking or dropping a comm
     assert.deepEqual(fs.readFileSync(sessionFile), committed);
     assert.equal(fs.existsSync(sessionFile + '.' + process.pid + '.tmp'), false);
     fs.renameSync = rename;
+    assert.equal((await fetch(base + '/healthz')).status, 200);
     const recovered = await fetch(base + '/api/projects', { headers: { cookie: cookies } });
     assert.equal(recovered.status, 200, 'the committed session remains usable after storage recovery');
     const beforeCreateFault = fs.readFileSync(sessionFile);
@@ -98,6 +102,7 @@ test('beta session write failure returns 503 without revoking or dropping a comm
       if (String(target) === sessionFile + '.' + process.pid + '.tmp') throw new Error('synthetic temporary-file failure');
       return writeFile.apply(this, arguments);
     };
+    assert.equal((await fetch(base + '/healthz')).status, 503);
     const unavailable = await fetch(base + '/api/projects', { headers: { cookie: cookies } });
     assert.equal(unavailable.status, 503);
     assert.deepEqual(fs.readFileSync(sessionFile), beforeCreateFault);

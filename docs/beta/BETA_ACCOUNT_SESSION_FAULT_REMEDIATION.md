@@ -21,6 +21,10 @@ activate a hosted service.
    and retries can succeed after storage recovers. The periodic sweeper also
    handles storage errors without terminating the process. Diagnostic output
    contains no token or account values.
+3. Beta `/healthz` now probes the account adapter and commits the session
+   map through the same atomic file path used by requests. It returns 503
+   while session storage cannot be committed, and 200 after recovery. The
+   process may remain alive while readiness is false.
 
 ## Evidence
 
@@ -32,7 +36,8 @@ activate a hosted service.
   return 503, committed file bytes stay unchanged, the temporary file is
   cleaned, the HTTP server remains alive, and access resumes after recovery.
   The follow-up test also injects temporary-file creation failure with the
-  same 503, unchanged committed bytes and recovery result.
+  same 503, unchanged committed bytes and recovery result. `/healthz`
+  switches from 200 to 503 and back to 200 as storage fails and recovers.
 - `npm run lint`: passed, 407 files and 2,186 recipes.
 - `npm run check`: passed, 2,186 components and 57 categories; the existing
   937 registry audit warnings remain visible.
@@ -55,9 +60,9 @@ The initial published repair checkpoint is
 dependency review `cbc62bf66c0bca7e1d3580fb3534971897845a31`. Its
 application code preserves the previously tested retention base at
 `6287318ff359ccd8856b3cffb8e0bb2ec10f19f8`. The follow-up commit on
-this branch adds the temporary-file fault fixture and this handoff without
-changing runtime logic; use the **branch head** SHA as the exact acceptance
-target. No frontend candidate is included.
+this branch adds the temporary-file fault fixture and this handoff. The next
+commit adds the readiness probe; use the **branch head** SHA as the exact
+acceptance target. No frontend candidate is included.
 
 Apply the independent `BETA_RETENTION_FAULT_REACCEPTANCE.md` gate, including
 profile/project/workspace manifests, revoked tester state, restart and

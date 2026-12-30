@@ -189,7 +189,7 @@ function serveStatic(req, res, base) {
 }
 
 function handle(req, res, base) {
-  if (beta && Beta.guard(beta, req, res, { json: json, send: send, secure: auth.isSecure })) return;
+  if (beta && Beta.guard(beta, req, res, { json: json, send: send, secure: auth.isSecure, ready: auth.ready })) return;
   const url = req.url.split('?')[0];
   if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { auth.handle(req, res, url); return; }
   if (url.indexOf('/client-preview/') === 0 || url.indexOf('/api/client-preview/') === 0) { clientWorkspaces.handlePublic(req, res, url).then(function (handled) { if (handled === false && !res.headersSent) json(res, 404, { error: 'Preview not found.' }); }).catch(function (error) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(error); }); return; }

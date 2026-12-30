@@ -516,7 +516,8 @@ function createAuth(options) {
     const sent = req.headers['x-csrf-token'], have = csrfFromCookie(req);
     return sameOriginStrict(req) && !!have && safeEqual(String(sent || ''), have);
   }
-  return { handle: handle, member: member, csrfValid: csrfValid, store: store, sessions: sessions, isSecure: isSecure };
+  function ready() { store.all(); saveSessions(); }
+  return { handle: handle, member: member, csrfValid: csrfValid, store: store, sessions: sessions, isSecure: isSecure, ready: ready };
 }
 
 /* Used by tools/create-admin.js */
