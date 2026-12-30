@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const Beta = require('../server/beta.js');
-const { backupBeta, verifyBeta, restoreBeta } = require('../tools/beta-recovery.js');
+const { backupBeta, verifyBeta, restoreBeta, rollbackCheck } = require('../tools/beta-recovery.js');
 
 const HASH = 'scrypt$32768$8$1$c2FsdHNhbHRzYWx0c2FsdA==$' + Buffer.alloc(64, 1).toString('base64');
 test('beta backup rejects foreign stores, corruption and overwrite; restore retains revocation', function (t) {
@@ -23,11 +23,16 @@ test('beta backup rejects foreign stores, corruption and overwrite; restore reta
   const summary = backupBeta(source, backup);
   assert.deepEqual(verifyBeta(backup), summary);
   assert.deepEqual(restoreBeta(backup, target), summary);
+  assert.deepEqual(rollbackCheck(source, target), summary);
   const restored = JSON.parse(fs.readFileSync(path.join(target, 'accounts.json'), 'utf8'));
   const revoked = restored.users.find(function (user) { return user.email === 'tester02@beta.codely'; });
   assert.equal(revoked.disabled, true);
   assert.equal(revoked.betaInviteRevoked, true);
   assert.deepEqual(fs.readFileSync(path.join(source, 'accounts.json')), original);
+  const changed = JSON.parse(fs.readFileSync(path.join(source, 'accounts.json'), 'utf8'));
+  changed.users[0].name = 'Newer profile edit';
+  fs.writeFileSync(path.join(source, 'accounts.json'), JSON.stringify(changed));
+  assert.throws(function () { rollbackCheck(source, target); }, /stores differ/);
   assert.throws(function () { restoreBeta(backup, target); }, /already exists/);
   fs.appendFileSync(path.join(backup, 'accounts.json'), 'tampered');
   assert.throws(function () { verifyBeta(backup); }, /integrity validation/);

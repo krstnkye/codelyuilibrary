@@ -21,7 +21,7 @@ The experimental PostgreSQL branch `ffd0fbcd5df634cec871e01f761316cc4cd81bf3` co
 
 1. Stop beta traffic and the writer process. Confirm the process is quiescent. The backup tool does not make a live multi-file snapshot transactional.
 2. Run `npm run beta:backup -- <codely-beta-data-dir> <new-private-backup-dir>` and `npm run beta:verify-backup -- <backup-dir>` on an approved encrypted destination outside any source repository. The beta wrapper requires a synthetic beta marker and tester-only account store. The imported recovery format records each file's SHA-256 and refuses symlinks, corruption and overwrite.
-3. Run `npm run beta:restore -- <backup-dir> <new-codely-beta-dir>`. The target must not exist. Verify record IDs, revisions, profiles, invite revocations, session behavior and exact global/individual expiry with the same compatible runtime before reopening access.
+3. Run `npm run beta:restore -- <backup-dir> <new-codely-beta-dir>`. The target must not exist. Before opening it, run `npm run beta:rollback-check -- <stopped-current-codely-beta-dir> <new-codely-beta-dir>`. This refuses changed state, including lost revocations and project updates, unless the owner approves and separately reconciles the recovery point. Verify record IDs, revisions, profiles, invite revocations, session behavior and exact global/individual expiry with the same compatible runtime before reopening access.
 4. Pin `node tools/beta-start-gate.js && node serve.js` outside rollback source selection. An old checkout lacking the gate cannot start through this command. The frozen runtime can still damage a newer store if someone bypasses the pinned command, so never point it directly at the 30-day directory. Use a distinct pre-upgrade snapshot if that runtime is needed. An older recovery point may omit later writes and requires an explicit owner decision and reconciliation.
 
 The manifest detects accidental corruption, not a maliciously replaced archive. It is not encryption. Backup storage permissions, encryption, retention and deletion need operator verification. The beta session file stores token digests, not raw cookies; restored valid sessions intentionally remain valid until expiry or revocation. Beta remains invitation-only, with public registration, admin routes and live AI providers disabled.
@@ -33,10 +33,10 @@ All execution used disposable synthetic directories on Windows; no founder or Re
 | Check | Result |
 |---|---|
 | `node --test tests/beta-recovery.test.js tests/data-recovery.test.js tests/beta-restart.test.js` | 6/6. Actual project and valid cookie reopened from an isolated verified restore; revoked cookie and record stayed revoked on a separate restore; corruption, overwrite and foreign-store refusal passed. |
-| `npm test -- --test-concurrency=1` | 175/175. |
-| `npm run lint` | Passed, 401 files and 2,186 recipes. |
+| `npm test -- --test-concurrency=1` | 177/177 on the workspace-integrity follow-up. |
+| `npm run lint` | Passed, 403 files and 2,186 recipes. |
 | `npm run check` | Passed, 2,186 components and 57 categories, zero registry errors, 937 existing review warnings, zero Knowledge warnings. |
-| `npm test` normal concurrent | 173/175. Existing Knowledge mean-search assertion failed and 50 registry searches took 928 ms against 750 ms. Codex 03 observed the same two load-sensitive budgets on both the frozen and 30-day source under CPU contention. Budgets were not changed. |
+| `npm test` normal concurrent | 173/175 on its recovery-operations parent. Existing Knowledge mean-search assertion failed and 50 registry searches took 928 ms against 750 ms. Codex 03 observed the same two load-sensitive budgets on both the frozen and 30-day source under CPU contention. Budgets were not changed; the workspace follow-up did not change search code. |
 
 ## Outstanding independent and hosted gates
 
@@ -44,5 +44,6 @@ All execution used disposable synthetic directories on Windows; no founder or Re
 - Render dashboard access is pending. Service tier, branch, deployed SHA, start command, persistent mount, backups, memory/CPU, restart retention and rollback control are unknown. The source Blueprint is intentionally not activation-ready.
 - The external feedback provider has not been tested with a synthetic submission or export.
 - Storage failure and interrupted-write recovery require independent fault injection. The file-backed design supports one writer process; a multi-instance beta requires a different accepted store.
+- The workspace store previously substituted an empty list for an invalid on-disk format and could expose an in-memory mutation after a failed file replacement. The isolated workspace-integrity follow-up now throws on invalid formats and discards uncommitted cached state on the next read. Independent HTTP and restart fault injection remains open.
 - Frontend recovery work on Codex 02's separate beta branch needs integration and independent review. The source-only beta export backport was conditionally accepted in its tested scope; it is not part of this storage candidate.
 - Founder approval is still needed for any paid storage, service configuration change, live restart drill, beta activation or production promotion. Beta and production remain HOLD.

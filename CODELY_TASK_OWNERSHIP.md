@@ -1,5 +1,13 @@
 # Codely task ownership
 
+## Beta workspace integrity follow-up
+
+Codex 01 owns `codex/beta-workspace-integrity` based on the isolated beta
+recovery candidate. This batch changes `server/client-store.js`, adds focused
+corruption and failed-write tests, and updates coordination records. It does
+not modify the founder data store, main, the frozen beta or any Render service.
+Codex 03 owns independent acceptance before integration.
+
 ## Beta backup and isolated restore drill
 
 Codex 01 owns `codex/beta-recovery-operations` from the published beta

@@ -9,8 +9,30 @@ function createClientStore(file, options) {
   const uid = options.uid || function () { return crypto.randomUUID(); };
   const token = options.token || function () { return crypto.randomBytes(32).toString('hex'); };
   let data = { version: 1, workspaces: [] }, mtime = -1;
-  function load() { let stat; try { stat = fs.statSync(file); } catch (error) { if (error.code !== 'ENOENT') throw error; stat = null; } const stamp = stat ? stat.mtimeMs : 0; if (stamp === mtime) return; mtime = stamp; if (!stat) { data = { version: 1, workspaces: [] }; return; } const parsed = JSON.parse(fs.readFileSync(file, 'utf8')); data = parsed && parsed.version === 1 && Array.isArray(parsed.workspaces) ? parsed : { version: 1, workspaces: [] }; }
-  function save() { fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 }); const temp = file + '.' + process.pid + '.' + Date.now() + '.tmp'; fs.writeFileSync(temp, JSON.stringify(data, null, 2), { mode: 0o600 }); fs.renameSync(temp, file); mtime = fs.statSync(file).mtimeMs; }
+  function load() {
+    let stat;
+    try { stat = fs.statSync(file); } catch (error) { if (error.code !== 'ENOENT') throw error; stat = null; }
+    const stamp = stat ? stat.mtimeMs : 0;
+    if (stamp === mtime) return;
+    if (!stat) { data = { version: 1, workspaces: [] }; mtime = stamp; return; }
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.workspaces)) throw new Error('Client workspace store format is invalid. Restore a validated backup before writing.');
+    data = parsed;
+    mtime = stamp;
+  }
+  function save() {
+    fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+    const temp = file + '.' + process.pid + '.' + crypto.randomUUID() + '.tmp';
+    try {
+      fs.writeFileSync(temp, JSON.stringify(data, null, 2), { mode: 0o600, flag: 'wx' });
+      fs.renameSync(temp, file);
+      try { mtime = fs.statSync(file).mtimeMs; } catch (ignore) { mtime = -1; }
+    } catch (error) {
+      mtime = -1; // discard mutated in-memory state on the next read
+      try { fs.unlinkSync(temp); } catch (ignore) {}
+      throw error;
+    }
+  }
   function owned(ownerId, workspaceId) { load(); return data.workspaces.find(function (record) { return record.id === workspaceId && record.ownerId === ownerId; }) || null; }
   function expect(record, revision) { if (!Number.isInteger(revision) || revision < 1) throw fault('baseRevision must be a positive integer.', 400, 'invalid_revision'); if (record.revision !== revision) { const error = fault('This client workspace changed. Reload it before saving again.', 409, 'revision_conflict'); error.currentRevision = record.revision; throw error; } }
   function publicGrant(grant) { return { id: grant.id, projectId: grant.projectId, projectRevision: grant.projectRevision, pageId: grant.pageId, reviewerName: grant.reviewerName, permissions: Client.copy(grant.permissions), expiresAt: grant.expiresAt, revokedAt: grant.revokedAt, createdAt: grant.createdAt }; }

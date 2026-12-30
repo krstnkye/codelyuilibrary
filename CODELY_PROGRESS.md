@@ -1,5 +1,16 @@
 # Codely shared progress
 
+## Beta workspace and rollback integrity follow-up
+
+`codex/beta-workspace-integrity` fixes the client-workspace loader's silent
+empty-store substitution and reloads committed disk state after a failed
+replacement. A conservative `beta:rollback-check` compares every current and
+restored file digest and refuses a stale restore before activation; it does
+not merge or overwrite records. Focused workspace/recovery checks passed 6/6;
+full serial tests passed 177/177, lint passed 403 files and 2,186 recipes,
+and `npm run check` passed with zero errors and zero Knowledge warnings.
+Independent review and hosted restart/fault-injection gates remain open.
+
 ## Beta recovery operations candidate
 
 `codex/beta-recovery-operations` selectively incorporates the independently
