@@ -1,0 +1,107 @@
+'use strict';
+/* Real subprocess restarts against one disposable synthetic beta directory. */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const { hashPassword } = require('../server/auth.js');
+
+const DAY = 86400000;
+const root = path.join(__dirname, '..');
+function iso(value) { return new Date(value).toISOString().replace(/\.\d{3}Z$/, 'Z'); }
+function cleanEnv() {
+  const env = {};
+  Object.keys(process.env).forEach(function (key) {
+    if (!/^(CODELY_|PG|DATABASE_URL|POSTGRES_URL|SUPABASE_|STRIPE_|OPENAI_|ANTHROPIC_|GEMINI_|DEEPSEEK_|OLLAMA_)/.test(key)) env[key] = process.env[key];
+  });
+  return env;
+}
+async function start(env) {
+  const code = "const {server}=require('./serve.js');server.listen(0,'127.0.0.1',()=>console.log('BETA_TEST_PORT='+server.address().port))";
+  const child = spawn(process.execPath, ['-e', code], { cwd: root, env: env, stdio: ['ignore', 'pipe', 'pipe'] });
+  let output = '';
+  const port = await new Promise(function (resolve, reject) {
+    const timeout = setTimeout(function () { reject(new Error('Disposable beta startup timed out: ' + output.slice(-300))); }, 15000);
+    function fail(error) { clearTimeout(timeout); reject(error); }
+    child.once('error', fail);
+    child.once('exit', function (status) { fail(new Error('Disposable beta exited before listening (' + status + '): ' + output.slice(-300))); });
+    child.stdout.on('data', function (bytes) {
+      output += bytes.toString();
+      const match = /BETA_TEST_PORT=(\d+)/.exec(output);
+      if (match) { clearTimeout(timeout); resolve(Number(match[1])); }
+    });
+    child.stderr.on('data', function (bytes) { output += bytes.toString(); });
+  });
+  return { child: child, base: 'http://127.0.0.1:' + port };
+}
+async function stop(instance) {
+  if (!instance || instance.child.exitCode !== null) return;
+  await new Promise(function (resolve) { instance.child.once('exit', resolve); instance.child.kill(); });
+}
+async function login(base, email, password) {
+  const session = await fetch(base + '/api/auth/session');
+  assert.equal(session.status, 200);
+  const csrf = await session.json();
+  const initialCookie = session.headers.getSetCookie().map(function (item) { return item.split(';')[0]; }).join('; ');
+  const response = await fetch(base + '/api/auth/login', { method: 'POST', headers: {
+    origin: base, cookie: initialCookie, 'content-type': 'application/json', 'x-csrf-token': csrf.csrfToken
+  }, body: JSON.stringify({ email: email, password: password }) });
+  if (response.status !== 200) return { status: response.status };
+  const result = await response.json();
+  return { status: 200, user: result.user, csrf: result.csrfToken,
+    cookie: response.headers.getSetCookie().map(function (item) { return item.split(';')[0]; }).join('; ') };
+}
+
+test('beta restart retains invitations and projects, but requires a new session; withdrawal retains records', async function () {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-beta-restart-'));
+  const password = 'synthetic-beta-code-1234';
+  const hash = await hashPassword(password);
+  const startAt = Date.now() - DAY;
+  const env = Object.assign(cleanEnv(), {
+    CODELY_BETA: '1', CODELY_BETA_START: iso(startAt), CODELY_BETA_END: iso(startAt + 7 * DAY),
+    CODELY_BETA_MAX_DAYS: '30', CODELY_BETA_INVITES: 'tester01=' + hash + ';tester02=' + hash,
+    CODELY_DATA_DIR: dir, CODELY_DATA_ENVIRONMENT: 'synthetic', CODELY_AI_PROVIDER: 'none',
+    CODELY_ALLOW_SIGNUP: '0', CODELY_COOKIE_SECURE: '0'
+  });
+  let instance;
+  try {
+    instance = await start(env);
+    const first = await login(instance.base, 'tester01@beta.codely', password);
+    assert.equal(first.status, 200);
+    assert.equal(first.user.role, 'user');
+    const made = await fetch(instance.base + '/api/projects', { method: 'POST', headers: {
+      origin: instance.base, cookie: first.cookie, 'content-type': 'application/json', 'x-csrf-token': first.csrf
+    }, body: JSON.stringify({ project: { name: 'Synthetic restart drill', pages: [{ id: 'home', name: 'Home', slug: '/', blocks: [] }] } }) });
+    assert.equal(made.status, 201);
+    const project = (await made.json()).project;
+    const before = JSON.parse(fs.readFileSync(path.join(dir, 'accounts.json'), 'utf8')).users[0];
+    await stop(instance); instance = await start(env);
+    const stale = await fetch(instance.base + '/api/projects', { headers: { cookie: first.cookie } });
+    assert.equal(stale.status, 401, 'process-local session does not survive restart');
+    const second = await login(instance.base, 'tester01@beta.codely', password);
+    assert.equal(second.status, 200);
+    assert.equal(second.user.id, first.user.id);
+    const saved = await fetch(instance.base + '/api/projects/' + project.id, { headers: { cookie: second.cookie } });
+    assert.equal(saved.status, 200);
+    assert.equal((await saved.json()).project.project.name, 'Synthetic restart drill');
+    const after = JSON.parse(fs.readFileSync(path.join(dir, 'accounts.json'), 'utf8')).users[0];
+    assert.equal(after.id, before.id); assert.equal(after.hash, before.hash);
+    await stop(instance);
+    env.CODELY_BETA_INVITES = 'tester02=' + hash;
+    instance = await start(env);
+    const withdrawn = await login(instance.base, 'tester01@beta.codely', password);
+    assert.notEqual(withdrawn.status, 200);
+    const records = JSON.parse(fs.readFileSync(path.join(dir, 'accounts.json'), 'utf8')).users;
+    assert.equal(records.length, 2);
+    const revoked = records.find(function (record) { return record.email === 'tester01@beta.codely'; });
+    assert.equal(revoked.id, before.id);
+    assert.equal(revoked.disabled, true);
+    assert.equal(revoked.sessionVersion, before.sessionVersion + 1);
+    assert.equal(fs.existsSync(path.join(dir, 'projects.json')), true);
+  } finally {
+    await stop(instance);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

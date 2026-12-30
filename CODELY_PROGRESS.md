@@ -1,5 +1,18 @@
 # Codely shared progress
 
+## Render readiness evidence (2026-12)
+
+Isolated branch `codex/beta-render-readiness` extends the inactive candidate
+`c33604a6ccd0025806b481eef6cc2f1472ff31a0` with a synthetic multi-process
+restart drill and `docs/beta/RENDER_READINESS.md`. The source `render.yaml` is
+not verified live-service configuration. Render access and durable storage
+approval remain open. No runtime, frozen beta, founder data, Render service or
+production deployment changed. Codex 03 must independently verify retention
+and activation gates before any founder-approved beta launch.
+The focused beta lifecycle and restart tests passed 12/12. The full serial
+suite passed 166/166; lint passed at 2,186 recipes; repository and Knowledge
+checks passed with zero errors and the existing 937 review warnings.
+
 ## 30-day private beta candidate (2026-12)
 
 Branch `beta/private-preview-30day` derives from preparation checkpoint `75b6effb4ff689816f363c55c7537cdf21f8c007`. It adds a strict 30-day UTC ceiling, exact global cutoff, safe invitation revocation, verified synthetic-store seeding, HTTP lifecycle coverage, and Render operations guidance. The original seven-day branch remains at `adbbfdc7a5b5c47e5dce41cbd477d128757775a8`. Focused beta tests: 11/11; serial full suite: 165/165; lint and repository check passed (2,186 components, 57 categories, 937 review warnings). Concurrent default `npm test` had two pre-existing timing-budget failures; see candidate handoff. Candidate SHA is recorded in the publishing handoff. Render Free local storage is ephemeral, so activation remains blocked pending durable storage, independent QA and founder approval. Production remains HOLD.
