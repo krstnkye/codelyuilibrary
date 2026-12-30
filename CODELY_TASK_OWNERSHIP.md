@@ -1,5 +1,13 @@
 # Codely task ownership
 
+## Render readiness evidence
+
+Codex 01 owns `codex/beta-render-readiness` from the unchanged 30-day candidate
+`c33604a6ccd0025806b481eef6cc2f1472ff31a0`. This batch claims only
+`tests/beta-restart.test.js`, `docs/beta/RENDER_READINESS.md`, this tracker
+and `CODELY_PROGRESS.md`. It does not alter the beta runtime, frozen branch,
+Render service, founder data or production. Codex 03 owns independent review.
+
 ## Isolated 30-day beta candidate
 
 Codex 01 owns `beta/private-preview-30day` from existing preparation

@@ -1,0 +1,39 @@
+# Render readiness for the inactive 30-day private beta
+
+Source candidate: `beta/private-preview-30day` at `c33604a6ccd0025806b481eef6cc2f1472ff31a0`. This readiness work is separate and changes no beta runtime. The frozen seven-day branch, main, founder data and any Render service remain unchanged. Codex 03 must independently review the final application candidate. Production and beta activation remain HOLD.
+
+## Verified source configuration versus live service
+
+The repository's `render.yaml` proposes one Node web service named `codely-private-beta`, plan `free`, region `singapore`, branch `beta/private-preview-30day`, `npm ci --omit=dev --ignore-scripts`, `npm run start:beta`, `/healthz`, and `autoDeploy: false`. It proposes `CODELY_BETA=1`, `CODELY_BETA_MAX_DAYS=30`, isolated `/tmp/codely-beta`, secure proxy cookies, invitation-only signup, demo AI and synthetic mode. Start/end times, invitation hashes, extensions and feedback URL are dashboard-only settings. These are **source proposals**, not evidence of the currently deployed service.
+
+The Render dashboard is not authenticated in the current agent session. No Render CLI or locally configured Render token was found. After secure owner sign-in or a connected Render account, inspect the actual service ID, service type, workspace, plan, branch, deployed commit, build/start/health settings, auto-deploy, disk, region, secret *names* (never values), billing limit, logs, restart events, and any existing database or backup. Record only redacted findings. Do not change service settings or trigger a deploy during inspection.
+
+## Persistence and session findings
+
+Accounts and invitations are in `CODELY_DATA_DIR/accounts.json`; projects are in `CODELY_DATA_DIR/projects.json`. Revoking an invitation disables its account and increments its session version without deleting records. These JSON files survive process restarts only if the **same directory** survives. Authentication session tokens are hashed in an in-process Map in `server/auth.js`; a process restart ends those sessions and testers must sign in again. That is a known limitation, not data loss. Browser-local drafts and customizations may also exist independently of these server files and need separate retention review. The beta notice links to an optional HTTPS feedback form; feedback persistence depends on that form provider and has not been verified in Render.
+
+The disposable three-process drill `node --test tests/beta-restart.test.js` proved that a surviving local directory retains tester UUID and password hash and permits a new login and project retrieval after restart. The old session was rejected. After removing one invite and restarting, that account could not sign in, remained in the store with its project file preserved, and its session version increased. This **does not** demonstrate retention on Render Free storage.
+
+## Storage options and current recommendation
+
+| Option | Cost indication | Current-code compatibility | Decision |
+| --- | --- | --- | --- |
+| Free Render web service with `/tmp` | No compute charge within free limits | Runs the beta, but loses JSON data on spin-down, restart or redeploy | Reject for a data-preserving 30-day beta |
+| Paid Render Starter web service plus persistent disk mounted at a dedicated `codely-beta*` path | Render describes Starter web compute from about **$7/month**, plus disk at **$0.25/GB/month**; confirm actual workspace quote before purchase | Smallest change to current single-process JSON design. Sessions still end on restart; one instance and deploy downtime apply. Requires verified private backups. | Preferred near-term option if no already-approved durable service exists; paid approval required |
+| Render Free Postgres plus Free web | Free during its 30-day database lifetime, with 1 GB limit and no managed backups | Beta currently refuses database URLs and does not wire its routes to Postgres. Database expiration can interrupt a 30-day beta. | Reject |
+| Paid managed Postgres with a compatible web service | Render describes paid Postgres from about **$6/month** plus storage and web compute; verify quote | Requires separately accepted account, project and session repository wiring and a migration/rollback test. Supports future shared instances once implemented. | Future architecture, not an activation shortcut |
+| Already-owned approved persistent service | Existing cost and limits unknown until account inspection | Reuse only if the beta's isolation, access controls, retention and adapters are independently verified | Inspect first |
+
+Render's [Free service limits](https://render.com/docs/free) establish ephemeral web storage, the Free Postgres 30-day expiry, lack of Free Postgres backups and Free Key Value restart loss. [Persistent disk documentation](https://render.com/docs/disks) establishes the paid-service requirement, one-instance limit, runtime-only mount and deployment interruption. Check [current pricing](https://render.com/pricing) in the owner workspace before any paid change. Object storage alone is not a transactional account/project database.
+
+## Controlled retention and restart gate
+
+Use only synthetic invited testers and an approved durable beta directory. Before any restart or redeploy, capture a private backup and a SHA-256 manifest for the environment marker, account store, project store and any additional `CODELY_DATA_DIR` files; inspect file *names* and record counts without exporting secrets into QA logs. Verify that the destination is outside source checkout and the marker says `synthetic` / `codely-private-beta`. Restore the backup into a **separate** isolated directory and verify it opens with the exact candidate before touching the service.
+
+Record the service ID, current deployed SHA and health. Authenticate a synthetic tester, create a named synthetic project, record only its account/project IDs and revision, then perform a controlled restart **after separate activation and restart authorization**. Confirm `/healthz`, expected signed-out status for the old process-local session, successful new login with the same invite, same account UUID, project/revision retrieval, and account isolation. Remove a synthetic invite through the approved configuration, restart, confirm refusal and retained disabled record. Verify feedback separately at its configured provider. Repeat a deployment drill with verified backup and rollback. Never perform this drill against founder data or a live unbacked beta.
+
+## Activation configuration and rollback boundary
+
+Only after Codex 03 acceptance, live-service inspection, durable storage approval, verified backup/restore and founder activation approval: pin the accepted beta SHA with auto-deploy disabled; use `CODELY_BETA=1`, `CODELY_BETA_MAX_DAYS=30`, `CODELY_BETA_START=<approved ISO UTC instant>`, `CODELY_BETA_END=<start plus at most 30 exact UTC days>`, dashboard-only hashed `CODELY_BETA_INVITES`, optional bounded `CODELY_BETA_EXTENSIONS`, `CODELY_DATA_ENVIRONMENT=synthetic`, `CODELY_AI_PROVIDER=none`, `CODELY_ALLOW_SIGNUP=0`, `CODELY_COOKIE_SECURE=1`, `CODELY_TRUST_PROXY=1`, and `CODELY_DATA_DIR=<approved persistent codely-beta path>`. Configure a reviewed HTTPS feedback destination and retention policy. Do not place secrets in Git or print invite hashes in handoff logs.
+
+At the exact configured cutoff, protected beta pages and APIs return 410. Emergency shutdown uses Render's service control or an approved expired-window configuration; retain the data and backups. For rollback, disable access, preserve a fresh backup, restore the prior pinned application/settings and independently verify health and record integrity. Never roll an old accounts file over newer records or reactivate an expired seven-day window. Account data cleanup and any paid resource purchase remain separate owner decisions.
