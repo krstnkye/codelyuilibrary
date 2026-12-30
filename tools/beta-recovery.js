@@ -30,16 +30,22 @@ function restoreBeta(backup, target) {
   if (!/^codely-beta/.test(path.basename(path.resolve(target)))) throw new Error('Restore target must be an isolated codely-beta directory.');
   return recovery.restoreData(backup, target);
 }
+function rollbackCheck(current, restored) {
+  const a = recovery.manifestFor(betaStore(current, true)).files;
+  const b = recovery.manifestFor(betaStore(restored, true)).files;
+  if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error('Rollback refused: stores differ. Reconcile later writes, including revocations, before activation.');
+  return { files: a.length, bytes: a.reduce(function (sum, item) { return sum + item.bytes; }, 0) };
+}
 
 function main(argv) {
   const command = argv[0], source = argv[1], destination = argv[2];
-  if (!source || (command !== 'verify' && !destination) || !['backup', 'verify', 'restore'].includes(command))
-    throw new Error('Usage: beta-recovery.js backup <stopped-data-dir> <new-backup-dir> | verify <backup-dir> | restore <backup-dir> <new-codely-beta-dir>');
-  const result = command === 'backup' ? backupBeta(source, destination) : command === 'verify' ? verifyBeta(source) : restoreBeta(source, destination);
+  if (!source || (command !== 'verify' && !destination) || !['backup', 'verify', 'restore', 'rollback-check'].includes(command))
+    throw new Error('Usage: beta-recovery.js backup <stopped-data-dir> <new-backup-dir> | verify <backup-dir> | restore <backup-dir> <new-codely-beta-dir> | rollback-check <current-codely-beta-dir> <restored-codely-beta-dir>');
+  const result = command === 'backup' ? backupBeta(source, destination) : command === 'verify' ? verifyBeta(source) : command === 'restore' ? restoreBeta(source, destination) : rollbackCheck(source, destination);
   console.log(command + ' verified: ' + result.files + ' files, ' + result.bytes + ' bytes.');
 }
 
 if (require.main === module) {
   try { main(process.argv.slice(2)); } catch (error) { console.error(error.message); process.exitCode = 1; }
 }
-module.exports = { betaStore: betaStore, backupBeta: backupBeta, verifyBeta: verifyBeta, restoreBeta: restoreBeta };
+module.exports = { betaStore: betaStore, backupBeta: backupBeta, verifyBeta: verifyBeta, restoreBeta: restoreBeta, rollbackCheck: rollbackCheck };

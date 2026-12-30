@@ -14,6 +14,7 @@
     "beta:backup": "node tools/beta-recovery.js backup",
     "beta:verify-backup": "node tools/beta-recovery.js verify",
     "beta:restore": "node tools/beta-recovery.js restore",
+    "beta:rollback-check": "node tools/beta-recovery.js rollback-check",
     "data:backup": "node tools/data-recovery.js backup",
     "data:verify": "node tools/data-recovery.js verify",
     "data:restore": "node tools/data-recovery.js restore",
