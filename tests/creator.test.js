@@ -153,6 +153,19 @@ test('export review flags legacy planning copy without mutating authored text or
   assert.deepEqual(Creator.publicCopyRisks(project, [{ path: 'assets/script.js', content: objective }]), ['assets/script.js']);
 });
 
+test('export review catches planning text with collapsed HTML whitespace and escaped characters', function () {
+  const project = Creator.createFromKit('signal-saas', { objective: 'Internal planning & review' });
+  project.pages[0].blocks[1].content.body = 'Internal   planning\n& review';
+  const before = JSON.stringify(project);
+  const files = Compiler.compile(Creator.compilerProject(project), Creator.registry()).files;
+  assert.deepEqual(Creator.publicCopyRisks(project, files), ['index.html']);
+  assert.equal(JSON.stringify(project), before);
+  assert.deepEqual(Creator.publicCopyRisks(project, [
+    { path: 'project.json', content: before },
+    { path: 'index.html', content: 'Our review process' }
+  ]), []);
+});
+
 test('every published creative kit is compiler-ready and clears blocking Quality findings', function () {
   const registry = Creator.registry();
   Kits.all.forEach(function (kit) {

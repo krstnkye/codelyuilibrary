@@ -5,6 +5,45 @@ beta activation and integration remain on hold. Use the exact Git revision
 containing this document. The two follow-ups have different bases and
 must be evaluated separately.
 
+## Motion and privacy follow-up
+
+The separate `codex/frontend-motion-privacy` branch starts from
+`1cbc8eb7a5d502a9c3780ddf90ef709c6654e172`. The original engineering
+evidence below belongs to its earlier checkpoint. Keep the two published
+candidates pinned. Codex 01 can review this diff independently after
+Codex 03 retests it.
+
+- The delivery radius used a 200 ms width transition in both motion
+  modes. Under reduced motion the circle now resizes immediately. The
+  color feedback remains, as do the three color-only navigation effects.
+  Run `node tests/e2e-radius.js` with CHROME_PATH set to Chrome and then
+  Edge. Both passed at 390 CSS pixels in Windows. Pressing End reached
+  15 km, six neighborhoods and $7.50 in both modes. The final circle
+  width was 374.39 px. Only normal motion fired the width transition.
+- `node --test tests/creator.test.js` passed 15 tests. A planning
+  phrase with extra spaces or line breaks could be visible in public
+  HTML while escaping review. Review now compares collapsed whitespace
+  and escaped characters. This remains a heuristic. Case changes,
+  split markup and unrelated confidential information require review.
+- In Edge, the synthetic export probe passed 29 checks including HTTP
+  navigation at 360, 768 and 1440 CSS pixels. Both download options
+  were blocked when a heading contained the planning phrase with
+  extra spaces. Closing review preserved the heading. The first probe
+  used a mismatched input and expected string. The corrected run used
+  three spaces in both the heading and the expected value. Direct-file
+  Method navigation still failed.
+- `npm run qa:registry` reported 2,186 components, 57 categories,
+  zero errors and 109 warnings. The remaining 106 motion flags and
+  three Knowledge ID pairs need separate review. Chrome and Edge share
+  Chromium. Firefox, WebKit and screen-reader operation remain unverified.
+
+For the founder walkthrough, use a disposable project only. Before
+step 4, enter the same fictional objective in the heading with three
+spaces between the words. Open Export. Pass if review identifies the
+public file and both downloads are unavailable. Close review and verify
+the heading remains intact. Replace the heading with public copy, then
+continue to step 4. Keep the screenshot private.
+
 ## Export and recovery checks
 
 - Creator resolves page names and section IDs, including cross-page

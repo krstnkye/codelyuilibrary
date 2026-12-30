@@ -510,7 +510,7 @@
 "delivery-route-tracker","Delivery Route Tracker","maps","maps","Advanced","recipes-14.js","true","false","false","false","true"
 "location-search-autocomplete","Location Search Autocomplete","maps","maps","Advanced","recipes-14.js","true","false","false","false","true"
 "office-locations-grid","Office Locations Grid","maps","maps","Easy","recipes-14.js","true","true","true","true","true"
-"delivery-radius-selector","Delivery Radius Selector","maps","maps","Medium","recipes-14.js","true","true","false","false","true"
+"delivery-radius-selector","Delivery Radius Selector","maps","maps","Medium","recipes-14.js","true","true","true","true","true"
 "filterable-product-grid","Filterable Product Grid","ecommerce","ecommerce","Advanced","recipes-15.js","true","true","true","true","true"
 "wishlist-heart-grid","Wishlist Heart Grid","ecommerce","ecommerce","Easy","recipes-15.js","true","true","true","true","true"
 "colour-swatch-product-preview","Colour Swatch Product Preview","ecommerce","ecommerce","Easy","recipes-15.js","true","true","false","false","true"

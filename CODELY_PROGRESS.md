@@ -2,6 +2,10 @@
 
 ## Frontend release checks
 
+The isolated [motion and privacy follow-up](docs/quality/FRONTEND_SCOPE_FOLLOWUP.md#motion-and-privacy-follow-up)
+from `1cbc8eb` covers the delivery radius, visible planning text with
+collapsed whitespace and Edge verification. Independent QA remains open.
+
 The [export matrix and founder walkthrough](docs/quality/FRONTEND_RELEASE_READINESS.md)
 and [motion review](docs/quality/FRONTEND_MOTION_REVIEW.md) accompany
 the isolated Remix repair from `adf30a8`. The 30-day beta backport

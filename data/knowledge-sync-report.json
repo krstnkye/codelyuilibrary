@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-30T07:23:40.578Z",
-  "previousSync": "2026-12-25T07:36:54.090Z",
-  "durationMs": 570,
+  "syncedAt": "2026-12-30T12:46:43.052Z",
+  "previousSync": "2026-12-30T07:23:40.578Z",
+  "durationMs": 549,
   "totals": {
     "components": 2186,
     "categories": 57,
@@ -28,9 +28,7 @@
   "changes": {
     "added": [],
     "updated": [
-      "stock-spots-remaining-bar",
-      "skill-bars-on-scroll",
-      "circular-stat-rings"
+      "delivery-radius-selector"
     ],
     "renamed": [],
     "removed": []
@@ -44,9 +42,7 @@
   "resourceChanges": {
     "added": [],
     "updated": [
-      "component:stock-spots-remaining-bar",
-      "component:skill-bars-on-scroll",
-      "component:circular-stat-rings"
+      "component:delivery-radius-selector"
     ],
     "renamed": [],
     "removed": []

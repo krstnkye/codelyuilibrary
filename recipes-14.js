@@ -1185,7 +1185,8 @@ css:`.cle-radius{box-sizing:border-box;width:min(380px,100%);padding:16px;border
 .cle-radius i.in{background:#A78BFA}
 .cle-radius label{display:block;font-weight:600}.cle-radius .v{color:#B9F36B}
 .cle-radius input{width:100%;accent-color:#B9F36B;margin:8px 0}
-.cle-radius p{margin:0;color:#92999F}.cle-radius p b,.cle-radius .n{color:#F5F5F0}`,
+.cle-radius p{margin:0;color:#92999F}.cle-radius p b,.cle-radius .n{color:#F5F5F0}
+@media(prefers-reduced-motion:reduce){.cle-radius .c{transition:none}}`,
 js:`(function(){
 var w=document.querySelector('[data-radius]');if(!w)return;var r=w.querySelector('input'),c=w.querySelector('.c'),map=w.querySelector('.map'),dots=w.querySelectorAll('i');
 function upd(){var km=+r.value,pct=km/15*130;c.style.setProperty('--r',pct+'%');w.querySelector('.v').textContent=km+' km';var mr=map.getBoundingClientRect(),R=mr.width*pct/200,n=0;

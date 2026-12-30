@@ -40383,7 +40383,8 @@
         "contained",
         "interactive",
         "javascript",
-        "motion"
+        "motion",
+        "responsive"
       ],
       "complexity": "Medium",
       "frameworks": [
@@ -40395,7 +40396,7 @@
       "selector": ".cle-radius",
       "source": {
         "html": "<div class=\"cle-radius\" data-radius>\n  <div class=\"map\" aria-hidden=\"true\"><span class=\"c\"></span><span class=\"me\"></span>\n    <i style=\"left:30%;top:30%\"></i><i style=\"left:66%;top:40%\"></i><i style=\"left:44%;top:72%\"></i><i style=\"left:84%;top:20%\"></i><i style=\"left:14%;top:80%\"></i><i style=\"left:58%;top:56%\"></i></div>\n  <label for=\"cle-rad\">Delivery radius: <b class=\"v\">5 km</b></label>\n  <input id=\"cle-rad\" type=\"range\" min=\"1\" max=\"15\" value=\"5\">\n  <p role=\"status\"><span class=\"n\">3</span> neighbourhoods covered · Delivery fee <b class=\"fee\">$3.50</b></p>\n</div>",
-        "css": ".cle-radius{box-sizing:border-box;width:min(380px,100%);padding:16px;border-radius:20px;background:#22272B;border:1px solid #343A3F;font:14px Inter,system-ui,sans-serif;color:#F5F5F0}\n.cle-radius .map{position:relative;aspect-ratio:1.4;border-radius:14px;overflow:hidden;margin-bottom:14px;background:repeating-linear-gradient(90deg,transparent 0 46px,#2B3136 46px 50px),repeating-linear-gradient(0deg,transparent 0 46px,#2B3136 46px 50px),#1B1E21}\n.cle-radius .c{position:absolute;left:50%;top:50%;width:var(--r,40%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(185,243,107,.14);border:2px dashed #B9F36B;transition:width .2s}\n.cle-radius .me{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#B9F36B;box-shadow:0 0 0 5px rgba(185,243,107,.3)}\n.cle-radius i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#4A5257;transition:background .2s}\n.cle-radius i.in{background:#A78BFA}\n.cle-radius label{display:block;font-weight:600}.cle-radius .v{color:#B9F36B}\n.cle-radius input{width:100%;accent-color:#B9F36B;margin:8px 0}\n.cle-radius p{margin:0;color:#92999F}.cle-radius p b,.cle-radius .n{color:#F5F5F0}",
+        "css": ".cle-radius{box-sizing:border-box;width:min(380px,100%);padding:16px;border-radius:20px;background:#22272B;border:1px solid #343A3F;font:14px Inter,system-ui,sans-serif;color:#F5F5F0}\n.cle-radius .map{position:relative;aspect-ratio:1.4;border-radius:14px;overflow:hidden;margin-bottom:14px;background:repeating-linear-gradient(90deg,transparent 0 46px,#2B3136 46px 50px),repeating-linear-gradient(0deg,transparent 0 46px,#2B3136 46px 50px),#1B1E21}\n.cle-radius .c{position:absolute;left:50%;top:50%;width:var(--r,40%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(185,243,107,.14);border:2px dashed #B9F36B;transition:width .2s}\n.cle-radius .me{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#B9F36B;box-shadow:0 0 0 5px rgba(185,243,107,.3)}\n.cle-radius i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#4A5257;transition:background .2s}\n.cle-radius i.in{background:#A78BFA}\n.cle-radius label{display:block;font-weight:600}.cle-radius .v{color:#B9F36B}\n.cle-radius input{width:100%;accent-color:#B9F36B;margin:8px 0}\n.cle-radius p{margin:0;color:#92999F}.cle-radius p b,.cle-radius .n{color:#F5F5F0}\n@media(prefers-reduced-motion:reduce){.cle-radius .c{transition:none}}",
         "javascript": "(function(){\nvar w=document.querySelector('[data-radius]');if(!w)return;var r=w.querySelector('input'),c=w.querySelector('.c'),map=w.querySelector('.map'),dots=w.querySelectorAll('i');\nfunction upd(){var km=+r.value,pct=km/15*130;c.style.setProperty('--r',pct+'%');w.querySelector('.v').textContent=km+' km';var mr=map.getBoundingClientRect(),R=mr.width*pct/200,n=0;\ndots.forEach(function(d){var x=parseFloat(d.style.left)/100*mr.width-mr.width/2,y=parseFloat(d.style.top)/100*mr.height-mr.height/2,on=Math.sqrt(x*x+y*y)<=R;d.classList.toggle('in',on);if(on)n++;});\nw.querySelector('.n').textContent=n;w.querySelector('.fee').textContent='$'+(1.5+km*.4).toFixed(2);}\nr.addEventListener('input',upd);window.addEventListener('resize',upd);upd();\n})();"
       },
       "preview": {
@@ -40408,10 +40409,10 @@
       },
       "animation": {
         "present": true,
-        "reducedMotionReviewed": false
+        "reducedMotionReviewed": true
       },
       "responsive": {
-        "mediaQueriesPresent": false,
+        "mediaQueriesPresent": true,
         "status": "needs-review"
       },
       "darkMode": {

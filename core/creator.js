@@ -226,10 +226,13 @@
   function publicCopyRisks(project, files) {
     var settings = project.settings || {};
     var objective = ((settings.creator || {}).objective || '').trim();
+    // HTML collapses runs of whitespace in displayed copy, including pasted line breaks.
+    var displayedObjective = esc(objective).replace(/\s+/g, ' ');
     return files.filter(function (file) {
       if (!/\.(html|css|js)$/i.test(file.path)) return false;
       var text = file.content;
       return (objective && (text.indexOf(objective) !== -1 || text.indexOf(esc(objective)) !== -1)) ||
+        (displayedObjective && /\.html$/i.test(file.path) && text.replace(/\s+/g, ' ').indexOf(displayedObjective) !== -1) ||
         /(?:api[_-]?key|password|secret|access[_-]?token)\s*[:=]\s*["']?[^\s"'<]{8,}|Bearer\s+[a-z0-9._-]{12,}/i.test(text);
     }).map(function (file) { return file.path; });
   }

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "syncedAt": "2026-12-30T07:23:40.578Z",
+ "syncedAt": "2026-12-30T12:46:43.052Z",
  "stats": {
   "components": 2186,
   "categories": 57,
@@ -11392,6 +11392,7 @@
    "category": "maps",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "form",
@@ -11407,7 +11408,7 @@
     "systeme"
    ],
    "sourceFile": "recipes-14.js",
-   "hash": "3529e578db057ef1",
+   "hash": "506a08b806d9c42b",
    "status": "published"
   },
   {
@@ -63544,6 +63545,7 @@
    "href": "#component/delivery-radius-selector",
    "tags": [
     "transition",
+    "responsive-tuned",
     "interactive",
     "gradient",
     "form",
@@ -63566,7 +63568,7 @@
     "No hand-written Tailwind version is published for this component."
    ],
    "relations": [],
-   "hash": "d85d5d05c78b4661"
+   "hash": "67b3c90bd7f45066"
   },
   {
    "key": "component:filterable-product-grid",

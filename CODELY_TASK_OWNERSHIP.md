@@ -1,5 +1,10 @@
 # Codely task ownership
 
+Codex 02 owns the isolated delivery-radius motion and export privacy
+checks on `codex/frontend-motion-privacy` from `1cbc8eb`. Scope covers
+the map recipe, generated registry assets, targeted tests and evidence.
+Codex 03 owns independent verification. The two existing candidates remain pinned.
+
 Codex 02 owns the isolated frontend hardening follow-up from `3d67083`
 and beta scope follow-up from `ddaa54f`. Scope covers Creator export
 review, navigation, download feedback, three status previews, and beta
