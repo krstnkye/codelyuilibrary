@@ -50,6 +50,7 @@ test('beta session write failure returns 503 without revoking or dropping a comm
   Object.keys(settings).forEach(function (key) { previous[key] = process.env[key]; process.env[key] = settings[key]; });
   let server;
   const rename = fs.renameSync;
+  const writeFile = fs.writeFileSync;
   try {
     ({ server } = require('../serve.js'));
     await new Promise(function (resolve) { server.listen(0, '127.0.0.1', resolve); });
@@ -92,8 +93,19 @@ test('beta session write failure returns 503 without revoking or dropping a comm
     fs.renameSync = rename;
     const recovered = await fetch(base + '/api/projects', { headers: { cookie: cookies } });
     assert.equal(recovered.status, 200, 'the committed session remains usable after storage recovery');
+    const beforeCreateFault = fs.readFileSync(sessionFile);
+    fs.writeFileSync = function (target) {
+      if (String(target) === sessionFile + '.' + process.pid + '.tmp') throw new Error('synthetic temporary-file failure');
+      return writeFile.apply(this, arguments);
+    };
+    const unavailable = await fetch(base + '/api/projects', { headers: { cookie: cookies } });
+    assert.equal(unavailable.status, 503);
+    assert.deepEqual(fs.readFileSync(sessionFile), beforeCreateFault);
+    fs.writeFileSync = writeFile;
+    assert.equal((await fetch(base + '/api/projects', { headers: { cookie: cookies } })).status, 200);
   } finally {
     fs.renameSync = rename;
+    fs.writeFileSync = writeFile;
     if (server && server.listening) await new Promise(function (resolve) { server.close(resolve); });
     Object.keys(previous).forEach(function (key) { if (previous[key] === undefined) delete process.env[key]; else process.env[key] = previous[key]; });
     fs.rmSync(dir, { recursive: true, force: true });

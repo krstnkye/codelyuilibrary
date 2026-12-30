@@ -31,6 +31,8 @@ activate a hosted service.
   and verifies authenticated project GET, session lookup, sign-in and logout
   return 503, committed file bytes stay unchanged, the temporary file is
   cleaned, the HTTP server remains alive, and access resumes after recovery.
+  The follow-up test also injects temporary-file creation failure with the
+  same 503, unchanged committed bytes and recovery result.
 - `npm run lint`: passed, 407 files and 2,186 recipes.
 - `npm run check`: passed, 2,186 components and 57 categories; the existing
   937 registry audit warnings remain visible.
@@ -44,6 +46,24 @@ Independent Codex 03 acceptance is still required on this exact branch SHA.
 Repeat the malformed-envelope and session-file-fault scenarios in a separate
 disposable environment. This local result is not hosted restart or Render
 retention acceptance.
+
+## Codex 03 exact-SHA handoff
+
+The initial published repair checkpoint is
+`ce6d9d82e9f137b6cdd347a17c2774435d246638` on
+`codex/beta-account-session-fault-remediation`, based on the published
+dependency review `cbc62bf66c0bca7e1d3580fb3534971897845a31`. Its
+application code preserves the previously tested retention base at
+`6287318ff359ccd8856b3cffb8e0bb2ec10f19f8`. The follow-up commit on
+this branch adds the temporary-file fault fixture and this handoff without
+changing runtime logic; use the **branch head** SHA as the exact acceptance
+target. No frontend candidate is included.
+
+Apply the independent `BETA_RETENTION_FAULT_REACCEPTANCE.md` gate, including
+profile/project/workspace manifests, revoked tester state, restart and
+rollback checks. The local test supplies a focused reproduction; it does
+not claim those broader gates pass. Keep the 30-day beta, frozen seven-day
+branch and public service unchanged during review.
 
 ## Remaining release gates
 
