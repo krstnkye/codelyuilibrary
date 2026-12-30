@@ -2,6 +2,7 @@
 /* Private beta (server/beta.js): unsafe configurations are refused, access is time-boxed and admin routes are closed. */
 const test = require('node:test'), assert = require('node:assert'), os = require('os'), path = require('path'), fs = require('fs');
 const Beta = require('../server/beta.js');
+const { spawnSync } = require('node:child_process');
 const HASH = 'scrypt$32768$8$1$c2FsdHNhbHRzYWx0c2FsdA==$' + Buffer.alloc(64, 1).toString('base64');
 function env(extra) {
   return Object.assign({ CODELY_BETA: '1', CODELY_BETA_START: '2026-12-15T00:00:00Z', CODELY_BETA_END: '2027-01-14T00:00:00Z', CODELY_BETA_MAX_DAYS: '30', CODELY_BETA_INVITES: 'tester01=' + HASH + ';tester02=' + HASH, CODELY_DATA_DIR: path.join(os.tmpdir(), 'codely-beta-test-' + process.pid) }, extra || {});
@@ -36,6 +37,51 @@ test('a valid beta config forces demo AI, synthetic data and closed sign-up', fu
   assert.strictEqual(c.env.CODELY_AI_PROVIDER, 'none');
   assert.strictEqual(c.env.CODELY_DATA_ENVIRONMENT, 'synthetic');
   assert.strictEqual(c.env.CODELY_ALLOW_SIGNUP, '0');
+});
+test('hosted beta refuses temporary storage and requires explicit durable-store approval', function () {
+  assert.throws(function () { Beta.configure(env({ RENDER: 'true' })); }, /approved durable data directory/);
+  const persistent = path.resolve(os.tmpdir(), '..', 'codely-beta-approved-test');
+  assert.throws(function () { Beta.configure(env({ RENDER: 'true', CODELY_DATA_DIR: persistent })); }, /approved durable data directory/);
+  assert.strictEqual(Beta.configure(env({ RENDER: 'true', CODELY_DATA_DIR: persistent, CODELY_BETA_DURABLE_STORE_APPROVED: '1' })).dataDir, persistent);
+});
+test('newer beta store marker is rejected before seed changes records', function () {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-beta-format-'));
+  const marker = path.join(dir, '.codely-environment.json');
+  const account = path.join(dir, 'accounts.json');
+  try {
+    fs.writeFileSync(marker, JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'codely-private-beta', betaStoreVersion: 3 }));
+    fs.writeFileSync(account, '{"preserve":true}');
+    assert.throws(function () { Beta.seed(Beta.configure(env({ CODELY_DATA_DIR: dir }))); }, /compatible runtime/);
+    assert.strictEqual(fs.readFileSync(account, 'utf8'), '{"preserve":true}');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+test('damaged beta session store blocks startup before account writes', function () {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-beta-session-damage-'));
+  try {
+    const config = Beta.configure(env({ CODELY_DATA_DIR: dir }));
+    Beta.seed(config);
+    const accounts = path.join(dir, 'accounts.json');
+    const before = fs.readFileSync(accounts, 'utf8');
+    fs.writeFileSync(path.join(dir, 'beta-sessions.json'), '{not-json');
+    assert.throws(function () { Beta.seed(config); });
+    assert.strictEqual(fs.readFileSync(accounts, 'utf8'), before);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+test('pinned beta launch gate refuses an incompatible store without writing', function () {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codely-beta-launch-gate-'));
+  const marker = path.join(dir, '.codely-environment.json');
+  try {
+    const original = JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'codely-private-beta', betaStoreVersion: 3 });
+    fs.writeFileSync(marker, original);
+    const safe = {};
+    Object.keys(process.env).forEach(function (key) { if (!/^(CODELY_|RENDER$|PG|DATABASE_URL|POSTGRES_URL|SUPABASE_|STRIPE_|OPENAI_|ANTHROPIC_|GEMINI_|DEEPSEEK_|OLLAMA_)/.test(key)) safe[key] = process.env[key]; });
+    const result = spawnSync(process.execPath, ['tools/beta-start-gate.js'], { cwd: path.join(__dirname, '..'),
+      env: Object.assign(safe, env({ CODELY_DATA_DIR: dir })), encoding: 'utf8' });
+    assert.strictEqual(result.status, 1);
+    assert.match(result.stderr, /Incompatible beta data store/);
+    assert.strictEqual(fs.readFileSync(marker, 'utf8'), original);
+    assert.strictEqual(fs.existsSync(path.join(dir, 'accounts.json')), false);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 test('unsafe settings are refused', function () {
   [{ GEMINI_API_KEY: 'x' }, { ANTHROPIC_API_KEY: 'x' }, { DATABASE_URL: 'postgres://x' }, { STRIPE_SECRET_KEY: 'x' }, { CODELY_AI_PROVIDER: 'gemini' }, { CODELY_DATA_ENVIRONMENT: 'founder' }, { CODELY_ALLOW_SIGNUP: '1' }, { CODELY_DATA_DIR: '/tmp/founder-data' }, { CODELY_BETA_END: '2027-01-15T02:00:00Z' }, { CODELY_BETA_MAX_DAYS: '0' }, { CODELY_BETA_MAX_DAYS: '91' }, { CODELY_BETA_INVITES: '' }, { CODELY_BETA_INVITES: 'admin=' + HASH }, { CODELY_BETA_INVITES: 'tester01=plaintext-code' }, { CODELY_BETA_FEEDBACK_URL: 'http://forms.example' }]

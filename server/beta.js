@@ -10,13 +10,13 @@
      CODELY_BETA_EXTENSIONS=tester01=2027-01-14T00:00:00Z   optional individual access ends
      CODELY_BETA_INVITES=tester01=scrypt$...;tester02=scrypt$...   from tools/beta-invite.js (hashes only)
      CODELY_BETA_FEEDBACK_URL=https://...      external feedback form (optional; a notice shows if missing)
-     CODELY_DATA_DIR=/tmp/codely-beta          temporary storage; the folder name must start with "codely-beta"
+     CODELY_DATA_DIR=<isolated codely-beta directory>  hosted beta requires approved durable storage
 
    What beta mode enforces on the server:
    - Invitation-only: the only accounts are synthetic testers seeded from CODELY_BETA_INVITES at every boot
      (tester01@beta.codely ...). Access requests, admin sign-in and every /api/admin route answer 404.
    - Accounts expire at their configured end. The service remains available until the latest authorized end.
-   - Separate temporary data folder with a synthetic data-environment marker; founder mode is refused.
+   - Separate beta data folder with a synthetic data-environment marker; founder mode is refused.
    - AI is forced to demo mode: provider keys are refused at startup, so no paid AI calls can happen.
    - Public client-preview links are disabled, pages are marked noindex, HTTPS gets HSTS. */
 'use strict';
@@ -63,6 +63,9 @@ function configure(env, options) {
   const dataDir = path.resolve(env.CODELY_DATA_DIR || path.join(require('os').tmpdir(), 'codely-beta'));
   if (!/^codely-beta/.test(path.basename(dataDir))) fail('CODELY_DATA_DIR must be a temporary folder whose name starts with "codely-beta".');
   if (options.appRoot && (dataDir === path.resolve(options.appRoot) || dataDir.startsWith(path.resolve(options.appRoot) + path.sep))) fail('CODELY_DATA_DIR must be outside the application folder.');
+  if ((env.RENDER === 'true' || env.RENDER === '1') &&
+      (dataDir === require('os').tmpdir() || dataDir.startsWith(require('os').tmpdir() + path.sep) || env.CODELY_BETA_DURABLE_STORE_APPROVED !== '1'))
+    fail('hosted beta requires an approved durable data directory outside temporary storage.');
 
   const testers = [];
   String(env.CODELY_BETA_INVITES || '').split(';').map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (entry) {
@@ -116,10 +119,12 @@ function seed(config, now) {
     if (fs.existsSync(marker)) {
       let record; try { record = JSON.parse(fs.readFileSync(marker, 'utf8')); } catch (e) { fail('the existing beta data marker is unreadable.'); }
       if (!record || record.environment !== 'synthetic' || record.purpose !== 'codely-private-beta') fail('the existing data directory is not a verified beta store.');
+      if (record.betaStoreVersion && record.betaStoreVersion !== 2) fail('the existing beta store needs a compatible runtime.');
     } else if (fs.readdirSync(dir).length) fail('the existing data directory has no verified beta marker.');
   }
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
   const file = path.join(dir, 'accounts.json'); let existing = [];
+  require('./beta-session-store.js').createBetaSessions(dir); // reject damaged session state before account writes
   try { const parsed = JSON.parse(fs.readFileSync(file, 'utf8')); if (parsed && Array.isArray(parsed.users)) existing = parsed.users; } catch (e) { if (e.code !== 'ENOENT') throw e; }
   if (existing.some(function (user) { return !user || user.betaInvite !== true || !/^tester[0-9]{2,3}@beta\.codely$/.test(user.email) || user.role !== 'user'; })) fail('the existing account store contains non-beta records.');
   const activeEmails = new Set(config.testers.map(function (tester) { return tester.id + '@beta.codely'; }));
@@ -139,7 +144,7 @@ function seed(config, now) {
       sessionVersion: (user.sessionVersion || 1) + (user.betaInviteRevoked ? 0 : 1),
       betaDisabledBeforeRevocation: user.betaInviteRevoked ? !!user.betaDisabledBeforeRevocation : !!user.disabled });
   }));
-  fs.writeFileSync(path.join(dir, '.codely-environment.json'), JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'codely-private-beta' }), { mode: 0o600 });
+  fs.writeFileSync(path.join(dir, '.codely-environment.json'), JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'codely-private-beta', betaStoreVersion: 2 }), { mode: 0o600 });
   const tmp = file + '.' + process.pid + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify({ version: 1, users: users }, null, 2), { mode: 0o600 });
   fs.renameSync(tmp, file);
