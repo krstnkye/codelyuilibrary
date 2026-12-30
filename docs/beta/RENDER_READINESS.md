@@ -1,5 +1,18 @@
 # Render readiness for the inactive 30-day private beta
 
+## Live host update (2026-12-30)
+
+The founder authorized read-only inspection of the signed-in Render service.
+The actual `codely-beta` service is a Free Node web service in Singapore,
+connected to frozen `beta/private-preview-7day` at last successful deploy
+`adbbfdc7a5b5c47e5dce41cbd477d128757775a8`. There is no persistent
+disk. The intended host returned 410 for signed-out root and session routes;
+health returned 200 after an initial 502 of unverified cause. No setting,
+deployment, data, or billing was changed. See [the redacted live assessment](RENDER_LIVE_ASSESSMENT.md)
+for exact evidence, cost boundary and the prepared synthetic retention drill.
+The older unverified-host statements below describe the state **before** this
+inspection and are superseded by this section.
+
 ## Remediation candidate awaiting independent acceptance
 
 The isolated `codex/beta-persistence-rollback-remediation` branch addresses the
@@ -45,7 +58,10 @@ The rejected source candidate remains `beta/private-preview-30day` at `c33604a6c
 
 The source candidate's `render.yaml` proposes one Node web service named `codely-private-beta`, plan `free`, region `singapore`, branch `beta/private-preview-30day`, `npm ci --omit=dev --ignore-scripts`, `/healthz`, and `autoDeploy: false`. The remediation branch changes the proposed start command to `node tools/beta-start-gate.js && node serve.js`; it still proposes isolated `/tmp/codely-beta`, which the new hosted gate refuses. Start/end times, invitation hashes, extensions and feedback URL are dashboard-only settings. These are **source proposals**, not evidence of the currently deployed service or an activation-ready Blueprint.
 
-The Render dashboard is not authenticated in the current agent session. No Render CLI or locally configured Render token was found. After secure owner sign-in or a connected Render account, inspect the actual service ID, service type, workspace, plan, branch, deployed commit, build/start/health settings, auto-deploy, disk, region, secret *names* (never values), billing limit, logs, restart events, and any existing database or backup. Record only redacted findings. Do not change service settings or trigger a deploy during inspection.
+The earlier unauthenticated-dashboard blocker was resolved by founder sign-in.
+The live host inspection and its still-unverified items are recorded above and
+in the redacted live assessment. Secret values, private records, feedback
+delivery and a hosted backup remain uninspected.
 
 ## Persistence and session findings
 
@@ -79,7 +95,7 @@ Render's [Free service limits](https://render.com/docs/free) establish ephemeral
 
 Use only synthetic invited testers and an approved durable beta directory. Before any restart or redeploy, capture a private backup and a SHA-256 manifest for the environment marker, account store, project store and any additional `CODELY_DATA_DIR` files; inspect file *names* and record counts without exporting secrets into QA logs. Verify that the destination is outside source checkout and the marker says `synthetic` / `codely-private-beta`. Restore the backup into a **separate** isolated directory and verify it opens with the exact candidate before touching the service.
 
-Record the service ID, current deployed SHA and health. Authenticate a synthetic tester, create a named synthetic project, record only its account/project IDs and revision, then perform a controlled restart **after separate activation and restart authorization**. Confirm `/healthz`, expected signed-out status for the old process-local session, successful new login with the same invite, same account UUID, project/revision retrieval, and account isolation. Remove a synthetic invite through the approved configuration, restart, confirm refusal and retained disabled record. Verify feedback separately at its configured provider. Repeat a deployment drill with verified backup and rollback. Never perform this drill against founder data or a live unbacked beta.
+Record the service ID, current deployed SHA and health. Authenticate a synthetic tester, create a named synthetic project, record only its account/project IDs and revision, then perform a controlled restart **after separate activation and restart authorization**. Confirm `/healthz`, valid hashed-session continuity on the repaired runtime and revoked/expired-session denial, successful new login with the same invite, same account UUID, project/revision retrieval, and account isolation. Remove a synthetic invite through the approved configuration, restart, confirm refusal and retained disabled record. Verify feedback separately at its configured provider. Repeat a deployment drill with verified backup and rollback. Never perform this drill against founder data or a live unbacked beta.
 
 ## Activation configuration and rollback boundary
 

@@ -1,5 +1,16 @@
 # Codely Agent Synchronization Log
 
+## Read-only Render host inspection (2026-12-30)
+
+| Field | Value |
+|---|---|
+| Source base | `codex/beta-http-retention-regression` / `6287318ff359ccd8856b3cffb8e0bb2ec10f19f8` (unchanged) |
+| Assessment branch | `codex/beta-render-host-assessment`; documentation only |
+| Actual host | `codely-beta` Free Node, frozen seven-day branch at `adbbfdc7a5b5c47e5dce41cbd477d128757775a8`, no disk |
+| Signed-out preflight | `/healthz`: initial 502 then 200; `/` and `/api/auth/session`: 410 |
+| Decision | Durable storage, backup export, hosted restart/rollback and feedback receipt remain unverified; no beta activation or service change |
+| Evidence | `docs/beta/RENDER_LIVE_ASSESSMENT.md` |
+
 ## Beta HTTP retention regression
 
 | Field | Value |

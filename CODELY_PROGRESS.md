@@ -1,5 +1,15 @@
 # Codely shared progress
 
+## Render beta host assessment (2026-12-30)
+
+On isolated documentation branch `codex/beta-render-host-assessment`, Codex 01
+read the founder-authorized Render dashboard and performed signed-out HTTP
+preflight. The live service remains Free on the frozen seven-day commit and has
+no persistent disk. The 30-day storage/rollback gate therefore remains open.
+See `docs/beta/RENDER_LIVE_ASSESSMENT.md`. No service, application runtime,
+private data, billing or protected branch changed. Codex 03 acceptance of the
+unchanged `6287318` application candidate remains pending.
+
 ## Beta HTTP retention regression follow-up
 
 On isolated `codex/beta-http-retention-regression`, Codex 01 expanded the

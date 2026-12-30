@@ -1,5 +1,15 @@
 # Codely task ownership
 
+## Render host assessment for the inactive beta
+
+Codex 01 owns `codex/beta-render-host-assessment`, a documentation-only branch
+from the unchanged `6287318` beta HTTP retention candidate. The batch records
+read-only Render inspection and public signed-out preflight in
+`docs/beta/RENDER_READINESS.md` and `docs/beta/RENDER_LIVE_ASSESSMENT.md`, plus
+coordination evidence. Codex 03 owns independent application acceptance;
+Codex 02 retains browser recovery/export ownership. No hosted setting, data,
+protected branch, or runtime code is changed in this batch.
+
 ## Beta HTTP retention regression
 
 Codex 01 owns `codex/beta-http-retention-regression`, based on the published
