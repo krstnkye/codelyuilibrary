@@ -151,4 +151,6 @@ Updated: 2026-12-13
 
 ## Dependency request format
 
+- Agent 01 completed the isolated Render durable-storage final proposal in `docs/beta/RENDER_DURABLE_STORAGE_FINAL_PROPOSAL.md` and its coordination records on `codex/beta-render-final-proposal`. This is documentation only; no service or application runtime file is claimed. The document claim is released.
+
 An agent requesting shared infrastructure records: workflow, caller, route or module, input, output, permissions, expected errors, scale limit, and acceptance test. The providing agent records the versioned contract in `CODELY_INTEGRATION_CONTRACTS.md` before the consumer invents a substitute.

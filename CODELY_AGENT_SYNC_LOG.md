@@ -1,5 +1,10 @@
 # Codely Agent Synchronization Log
 
+## Render durable-storage proposal (Agent 01)
+
+Source baseline `96d09899dfe62cf802e47e4ff02a1c2d20b29a31`; isolated branch `codex/beta-render-final-proposal`. The only planned integration material is a documentation proposal and coordination updates. It references the separately published beta storage-fault candidate `471a74cb4e1ac49550e2ded6cc45c576615e72f4` without importing it or claiming acceptance. Signed-out hosted HTTP evidence: `/healthz` 200, `/` 410, `/api/auth/session` 410 on 2026-12-30. No host configuration, billing, deploy or beta state changed. Codex 03's hosted and full lifecycle gates remain open.
+
+
 ## Read-only Render host inspection (2026-12-30)
 
 | Field | Value |
