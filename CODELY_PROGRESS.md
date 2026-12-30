@@ -1,5 +1,16 @@
 # Codely shared progress
 
+## Beta release-gate dependency review
+
+The isolated `codex/beta-release-gate-dependency-review` checkpoint confirms
+the beta-only expiry API correction already exists at `b6b681e` and is included
+in the current storage-remediation branch; 13/13 focused authentication and
+beta HTTP tests passed on that branch. It reviews the separate Creator public
+export candidate `985effb`, project schema/persistence and safe rollback
+constraints, and the signed-in Render service's Free/no-disk blocker. See
+`docs/beta/BETA_RELEASE_GATE_DEPENDENCIES.md`. No hosted restart, feedback
+receipt, independent combined acceptance or activation is claimed.
+
 ## Render beta host assessment (2026-12-30)
 
 On isolated documentation branch `codex/beta-render-host-assessment`, Codex 01

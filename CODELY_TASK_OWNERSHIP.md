@@ -1,5 +1,15 @@
 # Codely task ownership
 
+## Beta release-gate dependency review
+
+Codex 01 owns `codex/beta-release-gate-dependency-review`, based on
+`96d09899dfe62cf802e47e4ff02a1c2d20b29a31`. This read-only source
+review records the scoped expiry API contract, Codex 02 export-schema handoff,
+and durable-host/rollback gates in `docs/beta/BETA_RELEASE_GATE_DEPENDENCIES.md`.
+Codex 02 owns browser export implementation; Codex 03 owns independent
+combined acceptance. No beta runtime, Render service, founder data, main or
+frozen seven-day branch is modified.
+
 ## Render host assessment for the inactive beta
 
 Codex 01 owns `codex/beta-render-host-assessment`, a documentation-only branch

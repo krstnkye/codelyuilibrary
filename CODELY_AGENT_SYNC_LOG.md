@@ -1,5 +1,16 @@
 # Codely Agent Synchronization Log
 
+## Beta release-gate dependency review
+
+| Field | Evidence |
+|---|---|
+| Source | `codex/beta-render-host-assessment` / `96d09899dfe62cf802e47e4ff02a1c2d20b29a31` |
+| Expiry API | `b6b681e00859ffac9a2a360bc0ae15e67f8aaa09` is an ancestor: beta 403 `beta_access_ended`, regular paid 403 `renewal_required`; 13/13 focused tests passed |
+| Frontend proposal | `codex/beta-frontend-defect-closure` / `985effb14dc50e8a60fffd8f6428633b671a6b6e` is separate and not integrated; Codex 02 schema review pending |
+| Host | Existing signed-in dashboard still shows `codely-beta` Free on frozen `beta/private-preview-7day` at `adbbfdc7`; no durable disk was established |
+| Gate | Hosted storage, off-service backup, feedback receipt, restart, rollback and exact combined acceptance remain open; no deployment or purchase |
+| Handoff | `docs/beta/BETA_RELEASE_GATE_DEPENDENCIES.md` |
+
 ## Read-only Render host inspection (2026-12-30)
 
 | Field | Value |
