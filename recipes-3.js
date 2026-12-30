@@ -40,9 +40,9 @@ css:`.cl-circle{position:relative;width:130px;height:130px;font-family:system-ui
 js:`document.querySelectorAll('.cl-circle').forEach(function(w){var p=+w.getAttribute('data-p'),b=w.querySelector('b');setTimeout(function(){w.querySelector('.cl-circle-bar').style.strokeDashoffset=276.5*(1-p/100)},100);if((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){b.textContent=p+'%';return}var n=0,iv=setInterval(function(){n++;b.textContent=n+'%';if(n>=p)clearInterval(iv)},1500/p)});`});
 
 R({c:'progress',n:'Skill Bars on Scroll',d:'Multiple labelled bars that fill when they scroll into view.',l:'Medium',s:'.cl-skills',
-h:`<div class="cl-skills"><div data-p="95"><span>Copywriting</span><i></i></div><div data-p="80"><span>Design</span><i></i></div><div data-p="70"><span>Ads</span><i></i></div></div>`,
+h:`<div class="cl-skills"><div data-p="95"><span>Copywriting <b>95%</b></span><i role="progressbar" aria-label="Copywriting" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95"></i></div><div data-p="80"><span>Design <b>80%</b></span><i role="progressbar" aria-label="Design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"></i></div><div data-p="70"><span>Ads <b>70%</b></span><i role="progressbar" aria-label="Ads" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"></i></div></div>`,
 css:`.cl-skills{width:340px;max-width:100%;font:600 14px system-ui;color:#e2e8f0}
-.cl-skills>div{margin-bottom:14px}.cl-skills span{display:block;margin-bottom:6px}
+.cl-skills>div{margin-bottom:14px}.cl-skills span{display:flex;justify-content:space-between;margin-bottom:6px}.cl-skills b{font-weight:600;color:#B9F36B}
 .cl-skills i{display:block;height:8px;border-radius:8px;background:#232c3d;position:relative;overflow:hidden}
 .cl-skills i::after{content:"";position:absolute;inset:0;width:var(--w,0);background:#B9F36B;border-radius:inherit;transition:width 1.2s ease}
 @media (prefers-reduced-motion:reduce){.cl-skills,.cl-skills *,.cl-skills::before,.cl-skills::after,.cl-skills *::before,.cl-skills *::after{transition-duration:.01ms!important;transition-delay:0ms!important;animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}`,

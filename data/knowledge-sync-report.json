@@ -1,7 +1,7 @@
 {
-  "syncedAt": "2026-12-14T16:24:35.851Z",
-  "previousSync": "2026-12-14T10:35:49.204Z",
-  "durationMs": 501,
+  "syncedAt": "2026-12-30T13:36:38.186Z",
+  "previousSync": "2026-12-14T16:24:35.851Z",
+  "durationMs": 1148,
   "totals": {
     "components": 2186,
     "categories": 57,
@@ -27,7 +27,9 @@
   },
   "changes": {
     "added": [],
-    "updated": [],
+    "updated": [
+      "skill-bars-on-scroll"
+    ],
     "renamed": [],
     "removed": []
   },
@@ -41,9 +43,7 @@
     "added": [],
     "updated": [],
     "renamed": [],
-    "removed": [
-      "documentation:pricing"
-    ]
+    "removed": []
   },
   "validation": {
     "errors": [],

@@ -270,7 +270,7 @@
       }).catch(function (error) { state.persistence = Persistence.reportFailure(state.persistence, error); state.syncing = false; state.syncToken = null; CX.notify(error.message || 'Account sync is unavailable. Your local project is unchanged.', 'error'); redraw(); });
     };
     U.$('[data-history]', root).onclick = function () { historyDialog(record, state, redraw); };
-    U.$('[data-export]', root).onclick = function () { exportDialog(state.draft); };
+    U.$('[data-export]', root).onclick = function () { exportDialog(state.draft, function (keys) { change(function () { state.draft = Creator.approvePublicContent(state.draft, keys); }); }); };
     U.$('[data-insert]', root).onclick = function () { var kind = U.$('#cr-insert-kind', root).value; change(function () { state.draft = Creator.insertBlock(state.draft, state.pageId, kind); var p = state.draft.pages.filter(function (x) { return x.id === state.pageId; })[0]; state.blockId = p.blocks[p.blocks.length - 1].id; }); };
     U.$$('[data-move]', root).forEach(function (button) { button.onclick = function () { change(function () { state.draft = Creator.moveBlock(state.draft, state.pageId, state.blockId, +button.getAttribute('data-move')); }); }; });
     U.$('[data-duplicate]', root).onclick = function () { change(function () { state.draft = Creator.duplicateBlock(state.draft, state.pageId, state.blockId); var p = state.draft.pages.filter(function (x) { return x.id === state.pageId; })[0], i = p.blocks.findIndex(function (b) { return b.id === state.blockId; }); state.blockId = p.blocks[i + 1].id; }); };
@@ -291,27 +291,47 @@
     U.$$('[data-dev]', stage).forEach(function (button) { button.addEventListener('click', function () { state.device = button.getAttribute('data-dev'); }); });
   }
 
-  function exportDialog(project) {
-    var body = U.el('div', { class: 'cr-export-list' }), files = [], report, failure = null;
+  function exportDialog(project, onApprove) {
+    var body = U.el('div', { class: 'cr-export-list' }), files = [], publicFiles = [], report, failure = null, publicFailure = null;
+    var review = Creator.publicContentReview(project);
     try {
       var canonical = Creator.compilerProject(project), registry = Creator.registry(), compiled = Compiler.compile(canonical, registry);
       report = Quality.audit(canonical, registry, { compiled: compiled }); files = compiled.files.slice();
       Creator.exportFiles(project).forEach(function (file) { if (!files.some(function (candidate) { return candidate.path === file.path; })) files.push(file); });
+      if (!review.pending.length) {
+        try { publicFiles = Creator.publicExportFiles(project, Compiler.compile(Creator.publicCompilerProject(project), registry).files); }
+        catch (error) { publicFailure = error; }
+      }
     } catch (error) { failure = error; report = { ok: false, counts: { error: 1, warning: 0, info: 0, measured: 1, heuristic: 0 }, findings: [{ severity: 'error', certainty: 'measured', message: error.message }] }; files = Creator.exportFiles(project); }
-    var risks = Creator.publicCopyRisks(project, files);
-    var findings = (report.findings || []).filter(function (item) { return item.severity !== 'info'; }), ready = !failure && report.ok && !risks.length;
-    if (risks.length) {
+    var risks = Creator.publicCopyRisks(project, files), findings = (report.findings || []).filter(function (item) { return item.severity !== 'info'; });
+    var privateReady = !failure && report.ok, publicReady = privateReady && !review.pending.length && !publicFailure && !risks.length;
+    if (review.pending.length) {
       report.counts.error++;
-      findings.unshift({ severity: 'error', message: 'Review public copy before export. Planning text or a possible credential appears in ' + risks.join(', ') + '. Edit the affected section in Creator. Your saved project is unchanged.' });
+      findings.unshift({ severity: 'error', message: 'Public website download paused. Review ' + review.pending.length + ' new or changed copy field' + (review.pending.length === 1 ? '' : 's') + '. Older projects are never approved automatically.' });
     }
-    body.innerHTML = '<p class="cx-muted">Use a local HTTP server for website previews. Check every page and link. Direct-file behavior varies by browser. Keep project.json and planning files private. Review public copy for confidential information before sharing.</p>' +
-      (risks.length ? '<p role="alert" data-export-privacy>Download paused. Review the flagged files below.</p>' : '') +
-      '<div><span>' + CX.icon(ready ? 'check' : 'warn') + '<b>Quality review</b></span><small>' + report.counts.error + ' errors · ' + report.counts.warning + ' warnings · ' + report.counts.measured + ' measured · ' + report.counts.heuristic + ' heuristic</small></div>' +
+    if (risks.length || publicFailure) {
+      report.counts.error++;
+      findings.unshift({ severity: 'error', message: publicFailure ? publicFailure.message : 'A possible credential appears in ' + risks.join(', ') + '. Remove it from public copy before downloading. Your saved project is unchanged.' });
+    }
+    body.innerHTML = '<p class="cx-muted">Public website downloads contain only reviewed HTML, CSS, JavaScript and launch instructions. The separate private project download contains planning context and project.json; never publish it. Before copy review it contains source data only, without compiled HTML. Use a local HTTP server to preview the website.</p>' +
+      (!publicReady ? '<p role="alert" data-export-privacy>Public download paused until copy review and safety checks pass.</p>' : '') +
+      '<div><span>' + CX.icon(publicReady ? 'check' : 'warn') + '<b>Quality review</b></span><small>' + report.counts.error + ' errors · ' + report.counts.warning + ' warnings · ' + report.counts.measured + ' measured · ' + report.counts.heuristic + ' heuristic</small></div>' +
       findings.slice(0, 5).map(function (item) { return '<div class="' + (item.severity === 'error' ? 'unavailable' : '') + '"><span>' + CX.icon(item.severity === 'error' ? 'warn' : 'check') + '<b>' + U.esc(item.message) + '</b></span><small>' + U.esc(item.certainty || 'measured') + '</small></div>'; }).join('') +
-      files.map(function (file) { return '<div><span>' + CX.icon('check') + '<b>' + U.esc(file.path) + '</b></span><small>' + (ready ? 'Ready' : 'Configuration only') + '</small></div>'; }).join('');
-    var actions = [{ label: 'Cancel' }]; if (ready) actions.push({ label: 'Download compiled package', kind: 'pri', fn: function () { CX.downloadZip(slug(project.name) + '-codely-project.zip', files); }, value: true });
+      (review.pending.length ? '<p class="cx-muted">Select only copy you intend to publish. Private notes belong in the project objective or another private record. Edit anything that should stay private.</p>' + review.pending.map(function (field, index) { return '<label class="cr-public-review"><input type="checkbox" data-public-field="' + index + '"><span><b>' + U.esc(field.label) + '</b><small>' + U.esc(field.value.slice(0, 150)) + '</small></span></label>'; }).join('') : '') +
+      files.map(function (file) { return '<div><span>' + CX.icon('check') + '<b>' + U.esc(file.path) + '</b></span><small>' + (privateReady ? 'Private archive' : 'Configuration only') + '</small></div>'; }).join('');
+    var actions = [{ label: 'Cancel' }];
+    if (review.pending.length && onApprove) actions.push({ label: 'Mark selected copy public', fn: function () {
+      var keys = U.$$('[data-public-field]:checked', body).map(function (input) { return review.pending[+input.getAttribute('data-public-field')].key; });
+      if (!keys.length) { CX.notify('Select the copy you reviewed first.', 'error'); return false; }
+      onApprove(keys);
+    } });
+    if (privateReady) actions.push({ label: review.pending.length ? 'Download private project data' : 'Download private project archive', fn: function () { CX.downloadZip(slug(project.name) + '-codely-private-project.zip', Creator.privateExportFiles(project, files)); }, value: true });
+    if (publicReady) actions.push({ label: 'Download public website', kind: 'pri', fn: function () { CX.downloadZip(slug(project.name) + '-public-website.zip', publicFiles); }, value: true });
     var dialog = CX.dialog({ title: 'Export ' + project.name, body: body, actions: actions });
-    var action = dialog.foot.querySelector('.btn.pri'); if (action) action.setAttribute('data-export-all', '');
+    U.$$('.btn', dialog.foot).forEach(function (button) {
+      if (button.textContent === 'Download private project archive' || button.textContent === 'Download private project data') button.setAttribute('data-export-all', '');
+      if (button.textContent === 'Download public website') button.setAttribute('data-export-public', '');
+    });
   }
 
   function historyDialog(record, state, redraw) {

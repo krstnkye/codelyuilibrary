@@ -49,6 +49,7 @@
     });
     var project = { name: String(answers.name || vars.businessName + ' — ' + kit.name).trim(), description: kit.summary, type: kit.projectType, visibility: 'private', pages: pages, designSystem: clone(kit.designSystem), assets: [], dependencies: [], settings: { creator: { kitId: kit.id, kitName: kit.name, artDirection: kit.artDirection, objective: vars.objective, businessName: vars.businessName, mode: 'beginner' }, forms: { status: 'not-connected' }, export: { contract: 'project-config-v1', source: 'unavailable', blueprint: 'unavailable' } } };
     project = interpolate(project, vars);
+    // Initial kit text and user-supplied names are candidate public copy, not approval.
     return Project.normalize(project);
   }
   function page(project, pageId) { var found = project.pages.filter(function (item) { return item.id === pageId; })[0]; if (!found) throw new Error('Page not found.'); return found; }
@@ -204,16 +205,79 @@
     return files;
   }
 
+  // Only these authored surface fields can enter a public website. A saved
+  // approval is tied to the exact value; edits and legacy projects need review.
+  function publicFields(project) {
+    var fields = [];
+    function add(key, label, value) {
+      if (typeof value === 'string' || typeof value === 'number') fields.push({ key: key, label: label, value: String(value) });
+    }
+    function walk(key, label, value) {
+      if (Array.isArray(value)) { value.forEach(function (item, index) { walk(key + '[' + index + ']', label + ' ' + (index + 1), item); }); return; }
+      if (value && typeof value === 'object') { Object.keys(value).sort().forEach(function (part) { walk(key + '.' + part, label + ' / ' + part, value[part]); }); return; }
+      add(key, label, value);
+    }
+    add('project.name', 'Website name', project.name);
+    (project.pages || []).forEach(function (p) {
+      var base = 'page:' + p.id;
+      add(base + '.name', p.name + ' / page name', p.name);
+      add(base + '.slug', p.name + ' / page address', p.slug);
+      if (p.settings && p.settings.title) add(base + '.title', p.name + ' / browser title', p.settings.title);
+      (p.blocks || []).forEach(function (block) { walk(base + '/block:' + block.id, p.name + ' / ' + block.kind, block.content || {}); });
+    });
+    return fields;
+  }
+  function copyFingerprint(value) {
+    var text = String(value), a = 2166136261, b = 2246822519;
+    for (var i = 0; i < text.length; i++) { a = Math.imul(a ^ text.charCodeAt(i), 16777619); b = Math.imul(b ^ text.charCodeAt(i), 3266489917); }
+    return text.length.toString(36) + ':' + (a >>> 0).toString(36) + ':' + (b >>> 0).toString(36);
+  }
+  function publicContentReview(project) {
+    var creator = ((project.settings || {}).creator || {}), record = creator.publicContent || {}, approved = record.version === 1 && record.fields || {};
+    var fields = publicFields(project);
+    return { legacy: record.version !== 1, fields: fields, pending: fields.filter(function (field) { return approved[field.key] !== copyFingerprint(field.value); }) };
+  }
+  function approvePublicContent(project, keys) {
+    var next = clone(project), creator = next.settings && next.settings.creator;
+    if (!creator) throw new Error('Creator project settings are missing.');
+    var allowed = {}, previous = creator.publicContent && creator.publicContent.version === 1 ? creator.publicContent.fields || {} : {}, selected = {};
+    (keys || []).forEach(function (key) { selected[key] = true; });
+    publicFields(next).forEach(function (field) {
+      allowed[field.key] = selected[field.key] ? copyFingerprint(field.value) : previous[field.key];
+    });
+    creator.publicContent = { version: 1, fields: allowed };
+    return Project.normalize(next);
+  }
+  function publicCompilerProject(project) {
+    var review = publicContentReview(project);
+    if (review.pending.length) throw new Error('Review ' + review.pending.length + ' public copy field' + (review.pending.length === 1 ? '' : 's') + ' before downloading the public website.');
+    var next = clone(project);
+    // The compiler still produces a private project archive internally. Strip
+    // planning context before that step and never ship the archive publicly.
+    next.settings.creator = { publicExport: true };
+    return compilerProject(next);
+  }
+  function publicExportFiles(project, compiledFiles) {
+    if (publicContentReview(project).pending.length) throw new Error('Public copy needs review before export.');
+    var files = compiledFiles.filter(function (file) { return /(?:^|\/)index\.html$|^assets\/(?:style\.css|script\.js)$/i.test(file.path); });
+    if (!files.length || !files.some(function (file) { return file.path === 'index.html'; })) throw new Error('Public website files are missing.');
+    var risks = publicCopyRisks(project, files);
+    if (risks.length) throw new Error('Possible credential in ' + risks.join(', ') + '. Remove it before downloading the public website.');
+    return files.concat([{ path: 'README.md', content: '# Public website\n\nServe this folder with a local HTTP server, such as `python -m http.server 8173 --bind 127.0.0.1`, then open http://127.0.0.1:8173/. Review all pages before publication. This package contains public website files only; your private project archive is separate.\n' }]);
+  }
+  function privateExportFiles(project, compiledFiles) {
+    // Before copy review, retain recoverable source data without packaging
+    // unreviewed HTML that might be mistaken for a publishable website.
+    return publicContentReview(project).pending.length ? exportFiles(project) : compiledFiles.slice();
+  }
+
   function publicCopyRisks(project, files) {
-    var settings = project.settings || {};
-    var objective = ((settings.creator || {}).objective || '').trim();
     return files.filter(function (file) {
       if (!/\.(html|css|js)$/i.test(file.path)) return false;
       var text = file.content;
-      return (objective && (text.indexOf(objective) !== -1 || text.indexOf(esc(objective)) !== -1)) ||
-        /(?:api[_-]?key|password|secret|access[_-]?token)\s*[:=]\s*["']?[^\s"'<]{8,}|Bearer\s+[a-z0-9._-]{12,}/i.test(text);
+      return /(?:api[_-]?key|password|secret|access[_-]?token)\s*[:=]\s*["']?[^\s"'<]{8,}|Bearer\s+[a-z0-9._-]{12,}/i.test(text);
     }).map(function (file) { return file.path; });
   }
 
-  return { publicCopyRisks: publicCopyRisks, directions: DIRECTIONS, blockTypes: BLOCKS, createFromKit: createFromKit, insertBlock: insertBlock, removeBlock: removeBlock, duplicateBlock: duplicateBlock, moveBlock: moveBlock, updateBlock: updateBlock, applyDirection: applyDirection, restoreDirection: restoreDirection, render: render, exportFiles: exportFiles, designMarkdown: designMarkdown, compilerProject: compilerProject, registry: registry };
+  return { publicCopyRisks: publicCopyRisks, publicContentReview: publicContentReview, approvePublicContent: approvePublicContent, publicCompilerProject: publicCompilerProject, publicExportFiles: publicExportFiles, privateExportFiles: privateExportFiles, directions: DIRECTIONS, blockTypes: BLOCKS, createFromKit: createFromKit, insertBlock: insertBlock, removeBlock: removeBlock, duplicateBlock: duplicateBlock, moveBlock: moveBlock, updateBlock: updateBlock, applyDirection: applyDirection, restoreDirection: restoreDirection, render: render, exportFiles: exportFiles, designMarkdown: designMarkdown, compilerProject: compilerProject, registry: registry };
 });

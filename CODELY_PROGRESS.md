@@ -1,5 +1,16 @@
 # Codely shared progress
 
+## Targeted beta frontend defect closure (isolated)
+
+`codex/beta-frontend-defect-closure` starts from conditionally accepted
+`7420106` and adds explicit Creator public-copy review, separate public
+website/private data packages, loaded-iframe CSP synchronization and visible
+accessible Skill Bars values. The beta backend expiry response remains a
+separate composition dependency at `b6b681e`. See
+`docs/beta/FRONTEND_DEFECT_CLOSURE.md` for exact behavior and acceptance gates.
+Neither the original candidates nor the frozen beta, main or hosted service
+was changed. Codex 03 independent acceptance is pending.
+
 ## Beta frontend recovery
 
 The [scope follow-up](docs/beta/FRONTEND_SCOPE_FOLLOWUP.md) from

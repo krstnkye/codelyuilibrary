@@ -139,18 +139,58 @@ test('Signal navigation resolves named pages and real product and pricing sectio
   assert.doesNotMatch(home + method, /href="#(?:next)?"/);
 });
 
-test('export review flags legacy planning copy without mutating authored text or metadata', function () {
-  const objective = 'Internal planning marker';
-  const project = Creator.createFromKit('signal-saas', { objective });
-  const compile = () => Compiler.compile(Creator.compilerProject(project), Creator.registry()).files;
-  assert.deepEqual(Creator.publicCopyRisks(project, compile()), []);
-  project.pages[0].blocks[1].content.body = 'Authored introduction. ' + objective;
+test('public export contains reviewed website files and keeps private planning data out', function () {
+  const project = Creator.createFromKit('signal-saas', { objective: 'Internal planning marker' });
   const before = JSON.stringify(project);
-  const files = compile();
-  assert.deepEqual(Creator.publicCopyRisks(project, files), ['index.html']);
+  const review = Creator.publicContentReview(project);
+  assert.ok(review.pending.length > 0);
+  assert.throws(() => Creator.publicCompilerProject(project), /Review/);
+  const approved = Creator.approvePublicContent(project, review.pending.map(f => f.key));
+  const compiled = Compiler.compile(Creator.publicCompilerProject(approved), Creator.registry()).files;
+  const publicFiles = Creator.publicExportFiles(approved, compiled);
+  assert.ok(publicFiles.some(f => f.path === 'index.html'));
+  assert.ok(publicFiles.some(f => f.path === 'README.md'));
+  assert.ok(publicFiles.every(f => /(?:^|\/)index\.html$|^assets\/(?:style\.css|script\.js)$|^README\.md$/.test(f.path)));
+  assert.doesNotMatch(JSON.stringify(publicFiles), /Internal planning marker|project\.json|blueprint\.json/);
+  assert.match(Creator.exportFiles(project).find(f => f.path === 'project.json').content, /Internal planning marker/);
   assert.equal(JSON.stringify(project), before);
-  assert.match(files.find(f => f.path === 'project.json').content, /Internal planning marker/);
-  assert.deepEqual(Creator.publicCopyRisks(project, [{ path: 'assets/script.js', content: objective }]), ['assets/script.js']);
+});
+
+test('legacy and changed copy require explicit field review, including arbitrary private prose', function () {
+  const project = Creator.createFromKit('signal-saas', { objective: 'Home' });
+  project.pages[0].blocks[1].content.body = 'Private rehearsal notes for next quarter';
+  const before = JSON.stringify(project);
+  let review = Creator.publicContentReview(project);
+  assert.ok(review.pending.length > 1);
+  assert.ok(review.pending.some(f => /Private rehearsal/.test(f.value)));
+  assert.throws(() => Creator.publicCompilerProject(project), /Review/);
+  const privateData = Creator.privateExportFiles(project, Compiler.compile(Creator.compilerProject(project), Creator.registry()).files);
+  assert.ok(privateData.some(f => f.path === 'project.json'));
+  assert.ok(privateData.every(f => !/\.html$/.test(f.path)));
+  assert.equal(JSON.stringify(project), before);
+  const partial = Creator.approvePublicContent(project, [review.pending[0].key]);
+  assert.equal(Creator.publicContentReview(partial).pending.length, review.pending.length - 1);
+  assert.equal(Creator.publicContentReview(project).pending.length, review.pending.length);
+  const approved = Creator.approvePublicContent(partial, Creator.publicContentReview(partial).pending.map(f => f.key));
+  assert.equal(Creator.publicContentReview(approved).pending.length, 0);
+  delete approved.settings.creator.publicContent;
+  review = Creator.publicContentReview(approved);
+  assert.equal(review.legacy, true);
+  assert.ok(review.pending.length > 1);
+  assert.throws(() => Creator.publicCompilerProject(approved), /Review/);
+  const reviewedLegacy = Creator.approvePublicContent(approved, review.pending.map(f => f.key));
+  assert.equal(Creator.publicContentReview(reviewedLegacy).pending.length, 0);
+  assert.equal(Creator.publicContentReview(approved).legacy, true);
+});
+
+test('short benign objectives do not block approved copy; credentials still block public files', function () {
+  const project = Creator.createFromKit('signal-saas', { objective: 'Home' });
+  const approved = Creator.approvePublicContent(project, Creator.publicContentReview(project).pending.map(f => f.key));
+  const files = Compiler.compile(Creator.publicCompilerProject(approved), Creator.registry()).files;
+  assert.doesNotThrow(() => Creator.publicExportFiles(approved, files));
+  assert.deepEqual(Creator.publicCopyRisks(project, [{ path: 'index.html', content: '<a>Home</a>' }]), []);
+  assert.deepEqual(Creator.publicCopyRisks(project, [{ path: 'assets/script.js', content: 'apiKey="syntheticcredential"' }]), ['assets/script.js']);
+  assert.throws(() => Creator.publicExportFiles(approved, [{ path: 'index.html', content: 'password="syntheticcredential"' }]), /Possible credential/);
 });
 
 test('every published creative kit is compiler-ready and clears blocking Quality findings', function () {

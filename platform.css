@@ -839,3 +839,4 @@ html[data-motion=reduce] .cf-tab{transition:none}
   --c-text:#F5F5F0;--c-muted:#A9B0B8;--c-subtle:#8C949E;--c-primary:#B9F36B;--c-secondary:#A78BFA;--c-accent:#7DD3FC;--c-border:#2B3136;--c-border-strong:#3A4148;
   --ink:#F5F5F0;--mute:#A9B0B8;--dim:#8C949E;--acc:#B9F36B;--vio:#A78BFA;--line:#2B3136;--line2:#3A4148;--amber:#FBBF24}
 :root[data-theme=light] .editor .ed-out{background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/16px 16px,#16191C;--acc-ink:#151719;--c-on-primary:#151719}
+.cr-public-review{display:flex;align-items:flex-start;gap:var(--sp-3);padding:var(--sp-3);background:var(--c-bg-2);cursor:pointer}.cr-public-review input{margin-top:3px;accent-color:var(--c-primary)}.cr-public-review span{display:grid;gap:var(--sp-1);min-width:0}.cr-public-review small{color:var(--c-muted);overflow-wrap:anywhere}

@@ -1,5 +1,16 @@
 # Codely Agent Synchronization Log
 
+## Targeted frontend defect closure
+
+| Field | Value |
+|---|---|
+| Base | `codex/beta-scope-followup` / `7420106bc8e7c48c67ca532fa1db8747fbb0bb57` |
+| Branch | `codex/beta-frontend-defect-closure`; isolated, no protected branch changed |
+| Reviewed parallel candidate | `9c5a25bbd8643b21f017707802c4087f1ddf99f0` descends from `1cbc8eb`, not the beta base. Its motion repair was not imported or duplicated. |
+| Backend handoff | `POST /api/auth/login` returns beta-inappropriate `renewal_required` in this base; beta-only response correction exists separately at `b6b681e00859ffac9a2a360bc0ae15e67f8aaa09`. |
+| Local validation | Creator 14/14; serial unit 173/173; maintained Windows Chrome E2E 181 assertions; lint and repository/Knowledge checks passed; 2,186 IDs / 57 categories retained. |
+| Evidence | `docs/beta/FRONTEND_DEFECT_CLOSURE.md`; independent exact-head acceptance pending. |
+
 ## 2026-12-14 — combined frontend checkpoint
 
 | Field | Value |

@@ -1,5 +1,16 @@
 # Codely task ownership
 
+## Targeted beta frontend defect closure
+
+Codex 01 owns `codex/beta-frontend-defect-closure`, based on the conditionally
+accepted `7420106`. This owner-directed batch is limited to the Creator
+publication boundary (`core/creator.js`, `platform/creator.js`, a scoped
+`platform.css` review-list rule), maintained
+preview assertion (`tests/e2e.js`), one skill-bar recipe and generated catalog,
+focused tests, and the corresponding handoff record. It does not import the
+separate `9c5a25b` motion implementation or edit beta authorization. Codex 02
+retains the other frontend workstreams; Codex 03 owns independent acceptance.
+
 Codex 02 owns the isolated beta scope follow-up from `ddaa54f`.
 Creator export review, navigation, download feedback and invitation
 messaging use current contracts. Codex 01 retains access policy, storage

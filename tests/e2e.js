@@ -201,7 +201,15 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.waitForFunction(()=>{const records=JSON.parse(localStorage.getItem('codely-ws-v1')).settings.creativeProjects,has=(record,title)=>record.project.pages.some(page=>page.blocks.some(block=>block.content&&block.content.title===title));return records.some(r=>r.sync&&r.sync.revision===1&&has(r,'Duplicate this local draft'))});
   ok(true,'a conflicting local draft can become a separate private account project');
   await p.goto(creativeUrl);await p.waitForSelector('[data-creative-editor]');await syncContext.close();
-  await p.click('[data-export]');ok(await p.isVisible('text=Quality review')&&await p.isVisible('text=0 errors'),'export dialog shows the canonical measured Quality review');const downloadPromise=p.waitForEvent('download');await p.click('[data-export-all]');const download=await downloadPromise;
+  await p.click('[data-export]');ok(await p.isVisible('text=Quality review')&&await p.locator('[data-export-privacy]').count()===1,'changed public copy waits for explicit review');
+  const sourceDownloadPromise=p.waitForEvent('download');await p.click('[data-export-all]');const sourceDownload=await sourceDownloadPromise;
+  const sourceZip=fs.readFileSync(await sourceDownload.path());ok(sourceZip.includes(Buffer.from('project.json'))&&!sourceZip.includes(Buffer.from('index.html')),'unreviewed copy can be backed up without packaging publishable HTML');
+  await p.click('[data-export]');
+  const copyCount=await p.locator('[data-public-field]').count();for(let i=0;i<copyCount;i++)await p.locator('[data-public-field]').nth(i).check();await p.getByRole('button',{name:'Mark selected copy public'}).click();
+  await p.click('[data-export]');ok(await p.isVisible('text=0 errors')&&await p.locator('[data-export-public]').count()===1,'reviewed copy enables the public website download');
+  const publicDownloadPromise=p.waitForEvent('download');await p.click('[data-export-public]');const publicDownload=await publicDownloadPromise;
+  const publicZip=fs.readFileSync(await publicDownload.path());ok(publicZip.includes(Buffer.from('index.html'))&&!publicZip.includes(Buffer.from('project.json'))&&!publicZip.includes(Buffer.from('blueprint.json')),'public website ZIP excludes private project metadata');
+  await p.click('[data-export]');const downloadPromise=p.waitForEvent('download');await p.click('[data-export-all]');const download=await downloadPromise;
   const creatorZip=fs.readFileSync(await download.path());ok((await download.suggestedFilename()).endsWith('.zip')&&creatorZip.includes(Buffer.from('index.html'))&&creatorZip.includes(Buffer.from('blueprint.json')),'compiled project package downloads as a real ZIP with source and Blueprint');
   await p.click('[data-history]');ok(await p.locator('[data-revision]').count()>=1,'creative project history lists saved revisions');
   await p.click('[data-revision] [data-restore-revision]');await p.waitForTimeout(200);await p.click('[data-section]:has-text("hero")');
@@ -358,9 +366,18 @@ const ProjectCompiler = require(path.join(__dirname, '..', 'core', 'project-comp
   await p.goto(base+'#components');await p.waitForTimeout(500);
   await p.keyboard.press('Tab');await p.keyboard.press('Enter');await p.waitForTimeout(400);
   ok(!/#app$/.test(p.url())&&!(await p.isVisible('text=This page does not exist')),'skip link moves focus without a 404');
-  await p.goto(base+'#cat/buttons');await p.waitForTimeout(900);
-  ok(/Content-Security-Policy/.test(await p.evaluate(()=>{var f=document.querySelector('.rprev iframe');return f?f.srcdoc:''})),'legacy previews use the sandbox document (CSP)');
+  await p.goto(base+'#cat/buttons');
+  const legacyFrame=p.locator('.rprev iframe').first();await legacyFrame.waitFor({state:'visible',timeout:10000});
+  const legacySandbox=await legacyFrame.getAttribute('sandbox');
+  const legacyCsp=await legacyFrame.contentFrame().locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content',{timeout:10000});
+  ok(legacySandbox==='allow-scripts'&&legacyCsp.includes("connect-src 'none'")&&legacyCsp.includes("form-action 'none'"),'loaded legacy preview keeps its opaque sandbox and restrictive CSP');
   ok(/Buttons/.test(await p.title()),'legacy page title follows its heading');
+  await p.goto(base+'#cat/progress');
+  await p.locator('[data-open="skill-bars-on-scroll"]').click();
+  await p.locator('#drawer:not([hidden])').waitFor({timeout:10000});
+  const skillPreview=p.locator('#d-iframe').contentFrame();
+  const copywriting=skillPreview.getByRole('progressbar',{name:'Copywriting'});await copywriting.waitFor({timeout:10000});
+  ok(await copywriting.getAttribute('aria-valuenow')==='95'&&await skillPreview.getByText('95%').isVisible(),'skill bar percentage is both visible and available to assistive technology');
   // Milestone 2: compiled website runs independently from the Codely editor/server.
   const exported=ProjectCompiler.compile(EngineExample.websiteProject(),EngineExample.registry());
   const exportDir=fs.mkdtempSync(path.join(os.tmpdir(),'codely-export-e2e-'));
