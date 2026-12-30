@@ -1,5 +1,16 @@
 # Codely Agent Synchronization Log
 
+## Beta recovery tool selection
+
+| Field | Value |
+|---|---|
+| Source branch and commit | `codex/recovery-integrity-foundation` / `2f4df72854858b0dbd02a9be4e6fc245d6016a8f` |
+| Independent scope | Codex 03 `d398155`: accepted for quiescent, synthetic Linux file-store backup and restore; live founder and PostgreSQL use excluded |
+| Import method | Selectively restored `tools/data-recovery.js`, `tests/data-recovery.test.js`, `docs/DATA_RECOVERY.md`; source attribution preserved, no competing backup format |
+| Beta adaptation | New `tools/beta-recovery.js` requires a synthetic beta marker and tester-only accounts; backup and restore remain non-destructive and external to source |
+| Source divergence | Beta branch descends from `dedea57` and `b6b681e`; source recovery branch diverges at `544b6fa`; no other recovery-branch files merged |
+| Validation | Focused disposable backup and same-revision restore tests; full suite and independent beta reacceptance pending at this entry |
+
 ## 2026-12-14 — combined frontend checkpoint
 
 | Field | Value |

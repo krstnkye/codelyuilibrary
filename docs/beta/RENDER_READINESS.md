@@ -39,7 +39,7 @@ isolated directory; do not point it at the 30-day store or reopen an expired
 window. Any records created after that recovery point require explicit owner
 reconciliation. Independent rollback acceptance remains required.
 
-Source candidate: `beta/private-preview-30day` at `c33604a6ccd0025806b481eef6cc2f1472ff31a0`. This readiness work is separate and changes no beta runtime. The frozen seven-day branch, main, founder data and any Render service remain unchanged. Codex 03 must independently review the final application candidate. Production and beta activation remain HOLD.
+The rejected source candidate remains `beta/private-preview-30day` at `c33604a6ccd0025806b481eef6cc2f1472ff31a0`. Remediation branches add beta runtime and recovery tooling without changing that published candidate. The frozen seven-day branch, main, founder data and any Render service remain unchanged. Codex 03 must independently review the final application candidate. Production and beta activation remain HOLD.
 
 ## Verified source configuration versus live service
 
@@ -53,12 +53,22 @@ Accounts and invitations are in `CODELY_DATA_DIR/accounts.json`; projects are in
 
 The original disposable three-process drill `node --test tests/beta-restart.test.js` proved that a surviving local directory retains tester UUID and password hash and permits a new login and project retrieval after restart; its old session was rejected. The remediation branch updates the same drill to assert a valid old cookie survives, while a revoked account's cookie fails after restart. This **does not** demonstrate retention on Render Free storage.
 
+The recovery follow-on selectively reuses the independently tested file backup
+tool at `2f4df72854858b0dbd02a9be4e6fc245d6016a8f`, with a beta-only
+marker and account guard. The Windows synthetic drill took a quiescent backup,
+verified its SHA-256 manifest, restored to a new directory, and reopened the
+saved project with the original valid session. A separate revoked-state restore
+kept its prior cookie unauthorized. Corruption, foreign stores and overwrite
+targets were refused. This is application-side evidence only. It does not
+establish a Render persistent disk, an encrypted backup destination, an
+external feedback export or a live hosted rollback.
+
 ## Storage options and current recommendation
 
 | Option | Cost indication | Current-code compatibility | Decision |
 | --- | --- | --- | --- |
 | Free Render web service with `/tmp` | No compute charge within free limits | Runs the beta, but loses JSON data on spin-down, restart or redeploy | Reject for a data-preserving 30-day beta |
-| Paid Render Starter web service plus persistent disk mounted at a dedicated `codely-beta*` path | Render describes Starter web compute from about **$7/month**, plus disk at **$0.25/GB/month**; confirm actual workspace quote before purchase | Smallest change to current single-process JSON design. Sessions still end on restart; one instance and deploy downtime apply. Requires verified private backups. | Preferred near-term option if no already-approved durable service exists; paid approval required |
+| Paid Render Starter web service plus persistent disk mounted at a dedicated `codely-beta*` path | Render describes Starter web compute from about **$7/month**, plus disk at **$0.25/GB/month**; confirm actual workspace quote before purchase | Smallest change to current single-process JSON design. The remediation candidate persists hashed sessions across process restart on the same disk; one instance and deploy downtime apply. Requires verified private backups. | Preferred near-term option if no already-approved durable service exists; paid approval required |
 | Render Free Postgres plus Free web | Free during its 30-day database lifetime, with 1 GB limit and no managed backups | Beta currently refuses database URLs and does not wire its routes to Postgres. Database expiration can interrupt a 30-day beta. | Reject |
 | Paid managed Postgres with a compatible web service | Render describes paid Postgres from about **$6/month** plus storage and web compute; verify quote | Requires separately accepted account, project and session repository wiring and a migration/rollback test. Supports future shared instances once implemented. | Future architecture, not an activation shortcut |
 | Already-owned approved persistent service | Existing cost and limits unknown until account inspection | Reuse only if the beta's isolation, access controls, retention and adapters are independently verified | Inspect first |

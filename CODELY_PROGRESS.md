@@ -1,5 +1,17 @@
 # Codely shared progress
 
+## Beta recovery operations candidate
+
+`codex/beta-recovery-operations` selectively incorporates the independently
+accepted quiescent file backup tool from `2f4df72`, adds a beta-only marker
+guard, and proves a synthetic backup/restoration after process shutdown on
+Windows. The restored project and valid session reopened, revoked state stayed
+disabled, and corruption/overwrite/foreign-store cases were refused. Focused
+recovery checks passed 6/6, full serial tests 175/175, lint passed 401 files
+and 2,186 recipes, and `npm run check` passed with zero errors and zero
+Knowledge warnings. The existing 937 registry review warnings remain. This
+does not verify Render persistence or the external feedback provider.
+
 ## Beta individual-expiry copy follow-up
 
 An independently observed beta-only response used paid-subscription renewal

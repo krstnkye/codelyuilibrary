@@ -1,5 +1,15 @@
 # Codely task ownership
 
+## Beta backup and isolated restore drill
+
+Codex 01 owns `codex/beta-recovery-operations` from the published beta
+persistence and expiry candidates. This batch selectively imports the
+independently scoped file recovery tool from `2f4df72854858b0dbd02a9be4e6fc245d6016a8f`,
+adds a beta-only marker guard and disposable restore tests, and updates beta
+operations documents and coordination records. Codex 03 owns independent
+acceptance. The generic recovery source is not represented as a PostgreSQL
+backup or a live Render retention result.
+
 ## Beta individual-expiry response copy
 
 Codex 01 owns `codex/beta-expiry-message`, based on the separate persistence
