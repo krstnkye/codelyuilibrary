@@ -1,5 +1,14 @@
 # Codely shared progress
 
+## Beta individual-expiry copy follow-up
+
+An independently observed beta-only response used paid-subscription renewal
+language at an individual invitation cutoff. `codex/beta-expiry-message`
+returns beta-specific wording and `beta_access_ended` for that case while
+preserving ordinary paid-member renewal behavior. Focused beta HTTP and
+regular authentication checks passed 13/13. This is a separate follow-on
+branch from the persistence candidate and still requires independent QA.
+
 ## Thirty-day beta remediation in progress
 
 Codex 03 rejected the full `c33604a` lifecycle because restart discarded

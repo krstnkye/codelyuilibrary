@@ -58,7 +58,10 @@ test('private beta enforces global and individual expiry on authenticated HTTP r
     clock = Date.parse('2026-12-22T00:00:00Z');
     session = await request('/api/auth/session');
     assert.equal(session.data.user, null, 'expired tester cannot reuse a live session');
-    assert.equal((await request('/api/auth/login', { csrf: session.data.csrfToken, data: { email: 'tester01@beta.codely', password: code } })).status, 403);
+    const expired = await request('/api/auth/login', { csrf: session.data.csrfToken, data: { email: 'tester01@beta.codely', password: code } });
+    assert.equal(expired.status, 403);
+    assert.equal(expired.data.code, 'beta_access_ended');
+    assert.doesNotMatch(expired.data.error, /subscription|renewal|payment/i);
     const extended = await request('/api/auth/login', { csrf: session.data.csrfToken, data: { email: 'tester02@beta.codely', password: code } });
     assert.equal(extended.status, 200);
     assert.equal(extended.data.user.accessExpiresAt, '2027-01-14T00:00:00.000Z');

@@ -1,5 +1,12 @@
 # Codely task ownership
 
+## Beta individual-expiry response copy
+
+Codex 01 owns `codex/beta-expiry-message`, based on the separate persistence
+candidate, for the beta-only branch in `server/auth.js`, its focused HTTP test,
+and coordination records. Codex 03 owns independent acceptance. This batch
+does not change paid-member renewal behavior or either published beta branch.
+
 ## Thirty-day beta persistence and rollback remediation
 
 Codex 01 owns `codex/beta-persistence-rollback-remediation` from

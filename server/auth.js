@@ -299,6 +299,7 @@ function createAuth(options) {
       return json(res, 401, { error: wantAdmin ? GENERIC : GENERIC_USER });
     }
     if (!wantAdmin && accessExpired(u, now())) {
+      if (env.CODELY_BETA === '1') return json(res, 403, { error: 'Your private beta access has ended. Contact the beta organizer if you believe this is an error.', code: 'beta_access_ended' });
       return json(res, 403, { error: 'Your subscription access has ended. Renew your subscription, then ask an admin to confirm your renewal before signing in again.', code: 'renewal_required' });
     }
     if (u.mustChangePassword && !(u.tempExpiresAt && Date.parse(u.tempExpiresAt) > now())) {
