@@ -2,6 +2,10 @@
 
 ## Beta frontend recovery
 
+The [scope follow-up](docs/beta/FRONTEND_SCOPE_FOLLOWUP.md) from
+`ddaa54f` records CODELY-BETA-SCOPE-001, export checks and the individual
+expiry UI repair. Independent acceptance and durable storage remain open.
+
 See [the recovery handoff](docs/beta/FRONTEND_RECOVERY_HANDOFF.md) for
 the independent gate, browser storage errors, restart and tenant checks,
 export retest and search measurements. The separate repair starts at

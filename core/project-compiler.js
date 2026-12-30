@@ -47,10 +47,10 @@
     return '# ' + project.name + '\n\n' +
       'This is a portable static website compiled by Codely from the project configuration in `project.json`.\n\n' +
       '## Preview locally\n\nRun a local static server in this folder, then open its loopback address in a browser. For example:\n\n' +
-      '```sh\npython -m http.server 8080\n```\n\n' +
+      '```sh\npython -m http.server 8173 --bind 127.0.0.1\n```\n\nOpen http://127.0.0.1:8173/ in your browser. Stop the server with Ctrl+C.\n\n' +
       'The generated site uses relative HTML, CSS and JavaScript files and does not require a package installation. Do not open nested pages through `file://`; a local static server preserves normal routing and asset behavior.\n\n' +
       '## Package contents\n\n- `index.html` and page folders: generated pages\n- `assets/`: shared styles and browser behavior\n- `project.json`: canonical project configuration\n- `design-tokens.json` and `design-tokens.css`: design tokens\n- `DESIGN.md`: design guidance\n- `DEPENDENCIES.md`: dependencies and hosted-service limitations\n- `blueprint.json`: portable page manifest\n\n' +
-      '## Important limitations\n\nReview `DEPENDENCIES.md` before publishing. Display-only forms do not submit data, and no authentication, database, payment or external AI service is included unless an authorized integration is explicitly documented there.\n';
+      '## Important limitations\n\nReview every page and link before publishing. Keep project.json, planning notes and configuration private. Publish only reviewed public HTML and its required assets. Review `DEPENDENCIES.md` before publishing. Display-only forms do not submit data, and no authentication, database, payment or external AI service is included unless an authorized integration is explicitly documented there.\n';
   }
   function compilePage(project, page, registry) {
     var rendered = page.blocks.map(function (block) { return registry.render(block, { project: project, page: page }); });

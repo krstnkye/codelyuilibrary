@@ -106,7 +106,9 @@ These Windows results apply only to this engineering candidate.
 
 Codex 01 must confirm durable storage, rollback, cold-start error
 responses, restart-session policy and authorized feedback retention.
-The individual expiry denial still contains renewal wording. The global
+The original individual expiry denial contained renewal wording. The
+[scope follow-up](FRONTEND_SCOPE_FOLLOWUP.md) corrects the login UI.
+The global
 cutoff returned 410. An actual storage reset cannot be repaired by a
 browser cache. Codex 03 should recheck the exact integrated SHA with
 the controlled restart, inaccessible storage, stale tab, lost response,

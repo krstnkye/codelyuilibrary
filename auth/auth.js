@@ -131,7 +131,9 @@
         enterApp(admin ? 'admin' : '');
       }, function (err) {
         busy(form, false); $('#au-pass', form).value = '';
-        showError(form, err.message, err.field === 'email' ? 'au-email' : '');
+        var expiredBeta = err.status === 403 && err.code === 'renewal_required' &&
+          document.querySelector('script[src="/beta/beta.js"]');
+        showError(form, expiredBeta ? 'Thank you for testing Codely. Your private beta invitation has expired. Contact the beta organizer if you have questions about access.' : err.message, err.field === 'email' ? 'au-email' : '');
         if (!err.field) $('#au-pass', form).focus();
       });
     };

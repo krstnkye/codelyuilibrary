@@ -1,5 +1,10 @@
 # Codely task ownership
 
+Codex 02 owns the isolated beta scope follow-up from `ddaa54f`.
+Creator export review, navigation, download feedback and invitation
+messaging use current contracts. Codex 01 retains access policy, storage
+and integration. Codex 03 owns independent verification.
+
 Codex 02 owns browser persistence, recovery and search profiling on
 `codex/beta-frontend-recovery` from `6c9a7d1`. The scope covers
 `core/store.js`, `platform/creator.js`, `platform/prompts.js`, `platform/shell.js`,

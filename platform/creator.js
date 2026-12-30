@@ -298,8 +298,14 @@
       report = Quality.audit(canonical, registry, { compiled: compiled }); files = compiled.files.slice();
       Creator.exportFiles(project).forEach(function (file) { if (!files.some(function (candidate) { return candidate.path === file.path; })) files.push(file); });
     } catch (error) { failure = error; report = { ok: false, counts: { error: 1, warning: 0, info: 0, measured: 1, heuristic: 0 }, findings: [{ severity: 'error', certainty: 'measured', message: error.message }] }; files = Creator.exportFiles(project); }
-    var findings = (report.findings || []).filter(function (item) { return item.severity !== 'info'; }), ready = !failure && report.ok;
-    body.innerHTML = '<p class="cx-muted">The canonical compiler creates the same responsive implementation shown in Creator, plus project configuration and design documentation.</p>' +
+    var risks = Creator.publicCopyRisks(project, files);
+    var findings = (report.findings || []).filter(function (item) { return item.severity !== 'info'; }), ready = !failure && report.ok && !risks.length;
+    if (risks.length) {
+      report.counts.error++;
+      findings.unshift({ severity: 'error', message: 'Review public copy before export. Planning text or a possible credential appears in ' + risks.join(', ') + '. Edit the affected section in Creator. Your saved project is unchanged.' });
+    }
+    body.innerHTML = '<p class="cx-muted">Use a local HTTP server for website previews. Check every page and link. Direct-file behavior varies by browser. Keep project.json and planning files private. Review public copy for confidential information before sharing.</p>' +
+      (risks.length ? '<p role="alert" data-export-privacy>Download paused. Review the flagged files below.</p>' : '') +
       '<div><span>' + CX.icon(ready ? 'check' : 'warn') + '<b>Quality review</b></span><small>' + report.counts.error + ' errors · ' + report.counts.warning + ' warnings · ' + report.counts.measured + ' measured · ' + report.counts.heuristic + ' heuristic</small></div>' +
       findings.slice(0, 5).map(function (item) { return '<div class="' + (item.severity === 'error' ? 'unavailable' : '') + '"><span>' + CX.icon(item.severity === 'error' ? 'warn' : 'check') + '<b>' + U.esc(item.message) + '</b></span><small>' + U.esc(item.certainty || 'measured') + '</small></div>'; }).join('') +
       files.map(function (file) { return '<div><span>' + CX.icon('check') + '<b>' + U.esc(file.path) + '</b></span><small>' + (ready ? 'Ready' : 'Configuration only') + '</small></div>'; }).join('');
