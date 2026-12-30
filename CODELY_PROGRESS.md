@@ -189,3 +189,10 @@ Updated: 2026-12-13
 2. Agent 01 completes the remaining repository adapters on the separate Milestone 3.6B branch and runs isolated PostgreSQL plus two-instance acceptance before proposing integration. No founder record migration is authorized.
 3. Agent 02/Claude review the 197 unreviewed and five stale motion records, fixing or documenting them in scoped recipe batches while preserving normal-motion behavior.
 4. Agent 03 independently reviews the shared-search contribution against the unchanged 107-query gold standard and curates ambiguous semantic judgments. Current contribution results are held-out precision@5 1.0, compatibility 1.0 and verified no-match 1.0; aggregate top-result ceilings remain limited by empty label sets documented in `CODELY_AGENT02_SEARCH_IMPLEMENTATION.md`.
+# Beta account/session fault remediation checkpoint
+
+Agent 01 addressed Codex 03's malformed account-envelope overwrite and
+session-store rename-failure findings on the isolated beta branch. See
+`docs/beta/BETA_ACCOUNT_SESSION_FAULT_REMEDIATION.md` for exact evidence.
+No hosted beta, founder store or frozen branch changed. Independent QA and
+hosted durable-storage acceptance remain pending.

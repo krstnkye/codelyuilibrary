@@ -125,7 +125,14 @@ function seed(config, now) {
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
   const file = path.join(dir, 'accounts.json'); let existing = [];
   require('./beta-session-store.js').createBetaSessions(dir); // reject damaged session state before account writes
-  try { const parsed = JSON.parse(fs.readFileSync(file, 'utf8')); if (parsed && Array.isArray(parsed.users)) existing = parsed.users; } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!parsed || Array.isArray(parsed) || parsed.version !== 1 || !Array.isArray(parsed.users) ||
+      parsed.users.some(function (user) { return !user || typeof user !== 'object' || Array.isArray(user); })) {
+      fail('the existing account store has an unsupported format; no beta records were changed.');
+    }
+    existing = parsed.users;
+  } catch (e) { if (e.code !== 'ENOENT') throw e; }
   if (existing.some(function (user) { return !user || user.betaInvite !== true || !/^tester[0-9]{2,3}@beta\.codely$/.test(user.email) || user.role !== 'user'; })) fail('the existing account store contains non-beta records.');
   const activeEmails = new Set(config.testers.map(function (tester) { return tester.id + '@beta.codely'; }));
   const users = config.testers.map(function (tst) {

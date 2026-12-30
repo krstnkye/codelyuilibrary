@@ -130,10 +130,14 @@ function createStore(file) {
   function load() {
     let m; try { m = fs.statSync(file).mtimeMs; } catch (e) { if (e.code !== 'ENOENT') throw e; m = 0; }
     if (m === mtime) return;
-    mtime = m;
     if (!m) { data = { version: 1, users: [] }; return; }
-    data = JSON.parse(fs.readFileSync(file, 'utf8'));
-    if (!Array.isArray(data.users)) data.users = [];
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!parsed || Array.isArray(parsed) || parsed.version !== 1 || !Array.isArray(parsed.users) ||
+      parsed.users.some(function (user) { return !user || typeof user !== 'object' || Array.isArray(user); })) {
+      throw new Error('Account store has an unsupported format; no records were changed.');
+    }
+    data = parsed;
+    mtime = m;
   }
   load();
   function save() {
@@ -186,7 +190,11 @@ function createAuth(options) {
   const durableSessions = env.CODELY_BETA === '1' ? require('./beta-session-store.js').createBetaSessions(options.dataDir) : null;
   const sessions = durableSessions ? durableSessions.sessions : new Map(); // sha256(token) -> session
   function saveSessions() { if (durableSessions) durableSessions.save(); }
-  function deleteSession(key) { if (sessions.delete(key)) saveSessions(); }
+  function deleteSession(key) {
+    const prior = sessions.get(key);
+    if (!sessions.delete(key)) return;
+    try { saveSessions(); } catch (error) { sessions.set(key, prior); throw error; }
+  }
   const ipHits = new Map();             // kind:ip -> [timestamps]
   const failures = new Map();           // email -> { count, lockedUntil, locks }
   let dummyHash = null;
@@ -240,21 +248,33 @@ function createAuth(options) {
     const t = now(), lim = SESSION[s.role === 'admin' ? 'admin' : 'user'];
     const u = store.byId(s.userId);
     if (!u || u.disabled || statusOf(u) !== 'active' || accessExpired(u, t) || u.role !== s.role || u.sessionVersion !== s.version || t - s.lastSeen > lim.idle || t - s.created > lim.max) { deleteSession(key); return null; }
+    const priorSeen = s.lastSeen;
     s.lastSeen = t;
-    saveSessions();
+    try { saveSessions(); } catch (error) { s.lastSeen = priorSeen; throw error; }
     return { key: key, session: s, user: u };
   }
   function startSession(req, res, user) {
     const n = names(req), raw = token(32), t = now();
     const lim = SESSION[user.role === 'admin' ? 'admin' : 'user'];
-    sessions.set(sha256(raw), { userId: user.id, role: user.role, version: user.sessionVersion, created: t, lastSeen: t });
-    saveSessions();
+    const key = sha256(raw);
+    sessions.set(key, { userId: user.id, role: user.role, version: user.sessionVersion, created: t, lastSeen: t });
+    try { saveSessions(); } catch (error) { sessions.delete(key); throw error; }
     addCookie(res, cookie(n.sid, raw, { maxAge: lim.max }, n.secure));
     return rotateCsrf(req, res);
   }
-  function endSessionsFor(userId) { sessions.forEach(function (s, k) { if (s.userId === userId) deleteSession(k); }); }
-  function sweep() { const t = now(); sessions.forEach(function (s, k) { const lim = SESSION[s.role === 'admin' ? 'admin' : 'user']; if (t - s.lastSeen > lim.idle || t - s.created > lim.max) deleteSession(k); }); }
-  const sweeper = setInterval(sweep, 10 * MIN); if (sweeper.unref) sweeper.unref();
+  function removeSessionsWhere(predicate) {
+    const removed = [];
+    sessions.forEach(function (s, k) { if (predicate(s)) { removed.push([k, s]); sessions.delete(k); } });
+    if (!removed.length) return;
+    try { saveSessions(); } catch (error) { removed.forEach(function (entry) { sessions.set(entry[0], entry[1]); }); throw error; }
+  }
+  function endSessionsFor(userId) { removeSessionsWhere(function (s) { return s.userId === userId; }); }
+  function sweep() {
+    const t = now();
+    removeSessionsWhere(function (s) { const lim = SESSION[s.role === 'admin' ? 'admin' : 'user']; return t - s.lastSeen > lim.idle || t - s.created > lim.max; });
+  }
+  const sweeper = setInterval(function () { try { sweep(); } catch (error) { console.error('[auth] session storage unavailable'); } }, 10 * MIN);
+  if (sweeper.unref) sweeper.unref();
 
   /* ---- CSRF (double submit with an HttpOnly cookie; the token is handed out by GET /api/auth/session) ---- */
   function csrfFromCookie(req) { const v = parseCookies(req)[names(req).csrf]; return v && /^[A-Za-z0-9_-]{40,60}$/.test(v) ? v : ''; }
@@ -463,7 +483,12 @@ function createAuth(options) {
   }
 
   function method(req, res, m) { if (req.method === m) return true; json(res, 405, { error: 'Use ' + m + '.' }); return false; }
-  function wrap(p, res) { p.catch(function (e) { console.error('[auth]', e); if (!res.headersSent) json(res, 500, { error: 'Server error.' }); }); }
+  function wrap(p, res) { p.catch(function (e) {
+    console.error('[auth]', e.code === 'BETA_SESSION_STORE_UNAVAILABLE' ? 'Beta session storage unavailable' : e);
+    if (!res.headersSent) json(res, e.code === 'BETA_SESSION_STORE_UNAVAILABLE' ? 503 : 500,
+      { error: e.code === 'BETA_SESSION_STORE_UNAVAILABLE' ? 'Session storage temporarily unavailable.' : 'Server error.' });
+    else res.end();
+  }); }
 
   function handle(req, res, url) {
     if (url === '/api/auth/session') { if (method(req, res, 'GET')) sessionInfo(req, res); return true; }

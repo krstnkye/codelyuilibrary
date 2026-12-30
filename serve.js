@@ -206,7 +206,16 @@ function handle(req, res, base) {
 /* createServer(folder) serves any folder with the same rules; tools/server-check.js uses it. */
 function createServer(rootDirectory) {
   const base = path.resolve(rootDirectory || root);
-  return http.createServer(function (req, res) { handle(req, res, base); });
+  return http.createServer(function (req, res) {
+    try { handle(req, res, base); }
+    catch (error) {
+      console.error('[http]', error.code === 'BETA_SESSION_STORE_UNAVAILABLE' ? 'Beta session storage unavailable' : error);
+      if (res.headersSent) return res.end();
+      const status = error.code === 'BETA_SESSION_STORE_UNAVAILABLE' ? 503 : 500;
+      if (req.url.split('?')[0].indexOf('/api/') === 0) json(res, status, { error: status === 503 ? 'Session storage temporarily unavailable.' : 'Server error.' });
+      else send(res, status, status === 503 ? 'Session storage temporarily unavailable.' : 'Server error.');
+    }
+  });
 }
 const server = createServer(root);
 

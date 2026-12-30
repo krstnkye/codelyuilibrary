@@ -133,3 +133,5 @@
 | Honest quality status | 937 component-factory review warnings remain. Four serious accessibility findings are documented as audit-tool limitations and still need independent verification. Per-recipe copy/export and screen-reader validation remain incomplete. |
 | Preserved Agent 02 behavior | Search Intelligence, Functional Excellence, synchronization fixes, closed-sidebar login, Admin Console corrections and shared UI files were not replaced in this batch |
 | Next continuation | Independently test `8f1e35e`; then semantically reconcile Claude recipes 1–22 and shared About/mascot, Code Check & Fix, Brand Kit, Playground, dashboard and navigation changes in separate reviewed batches. Do not merge the raw recovery branch into master. |
+
+- Agent 01 isolated beta account/session fault remediation: source cbc62bf, branch codex/beta-account-session-fault-remediation. Malformed account envelopes fail closed; session-write failures return 503. Synthetic HTTP tests 15/15; serial suite 179/179; concurrent suite 177/179 due existing performance timing failures. Independent acceptance and hosted storage gates remain open.

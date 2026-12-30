@@ -24,8 +24,15 @@ function createBetaSessions(dataDir) {
   const sessions = new Map(entries);
   function save() {
     const tmp = file + '.' + process.pid + '.tmp';
-    fs.writeFileSync(tmp, JSON.stringify({ version: 1, sessions: Array.from(sessions) }), { mode: 0o600 });
-    fs.renameSync(tmp, file);
+    try {
+      fs.writeFileSync(tmp, JSON.stringify({ version: 1, sessions: Array.from(sessions) }), { mode: 0o600 });
+      fs.renameSync(tmp, file);
+    } catch (error) {
+      try { fs.unlinkSync(tmp); } catch (cleanupError) { if (cleanupError.code !== 'ENOENT') console.error('[auth] temporary session cleanup failed'); }
+      const unavailable = new Error('Beta session storage temporarily unavailable.');
+      unavailable.code = 'BETA_SESSION_STORE_UNAVAILABLE';
+      throw unavailable;
+    }
   }
   return { sessions: sessions, save: save };
 }
