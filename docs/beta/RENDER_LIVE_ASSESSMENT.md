@@ -17,6 +17,10 @@ CODELY-BETA-SCOPE-001 in Codex 02's `codex/beta-scope-followup` branch.
 | Disk | None. Dashboard states disks are unavailable on Free compute. |
 | Deploy mode | Last successful deployment was manual. Auto-deploy setting was not changed; its effective value was not independently confirmed. |
 
+The service's Render project currently lists **one service**, `codely-beta`;
+no managed database is listed in that project. This does not rule out an
+external database or resources in a different workspace.
+
 The environment page showed variable **names** for beta start/end/invites,
 data directory/environment, secure cookies, proxy trust, signup and AI
 provider. Values were deliberately not revealed. A feedback destination,
