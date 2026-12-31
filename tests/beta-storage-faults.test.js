@@ -103,12 +103,12 @@ test('beta session write failure returns 503 without revoking or dropping a comm
     }
   });
   Object.keys(settings).forEach(function (key) { previous[key] = process.env[key]; process.env[key] = settings[key]; });
-  let server;
+  let server, auth;
   const rename = fs.renameSync;
   const writeFile = fs.writeFileSync;
   const statfs = fs.statfsSync;
   try {
-    ({ server } = require('../serve.js'));
+    ({ server, auth } = require('../serve.js'));
     await new Promise(function (resolve) { server.listen(0, '127.0.0.1', resolve); });
     const base = 'http://127.0.0.1:' + server.address().port;
     const initial = await fetch(base + '/api/auth/session');
@@ -142,6 +142,8 @@ test('beta session write failure returns 503 without revoking or dropping a comm
       origin: base, cookie: initialCookie.join('; '), 'content-type': 'application/json', 'x-csrf-token': initialData.csrfToken
     }, body: JSON.stringify({ email: 'tester01@beta.codely', password: password }) });
     assert.equal(anotherLogin.status, 503);
+    assert.equal(anotherLogin.headers.getSetCookie().some(function (item) { return /codely_sid=/.test(item); }), false,
+      'failed sign-in must not issue a session cookie');
     const logout = await fetch(base + '/api/auth/logout', { method: 'POST', headers: {
       origin: base, cookie: cookies, 'content-type': 'application/json', 'x-csrf-token': signedInData.csrfToken
     }, body: '{}' });
@@ -151,6 +153,8 @@ test('beta session write failure returns 503 without revoking or dropping a comm
     assert.equal(fs.existsSync(sessionFile + '.' + process.pid + '.tmp'), false);
     fs.renameSync = rename;
     assert.equal((await fetch(base + '/healthz')).status, 200);
+    assert.equal((await fetch(base + '/api/projects', { headers: { cookie: initialCookie.join('; ') } })).status, 401,
+      'failed sign-in cannot leave an uncommitted session');
     const recovered = await fetch(base + '/api/projects', { headers: { cookie: cookies } });
     assert.equal(recovered.status, 200, 'the committed session remains usable after storage recovery');
     const beforeCreateFault = fs.readFileSync(sessionFile);
@@ -210,6 +214,19 @@ test('beta session write failure returns 503 without revoking or dropping a comm
       assert.equal(fs.readFileSync(file, 'utf8'), item.contents);
       assert.equal((await fetch(base + '/healthz')).status, 200);
     }
+    auth.store.update(signedInData.user.id, { disabled: true, betaInviteRevoked: true, sessionVersion: 2 });
+    const committedAfterRevocation = fs.readFileSync(sessionFile);
+    fs.renameSync = function (from, to) {
+      if (String(to) === sessionFile) throw new Error('synthetic revocation session failure');
+      return rename.apply(this, arguments);
+    };
+    const revokedFault = await fetch(base + '/api/projects', { headers: { cookie: cookies } });
+    assert.equal(revokedFault.status, 503, 'revoked-session cleanup failure is controlled');
+    assert.deepEqual(fs.readFileSync(sessionFile), committedAfterRevocation);
+    fs.renameSync = rename;
+    assert.equal((await fetch(base + '/api/projects', { headers: { cookie: cookies } })).status, 401,
+      'recovery still refuses the revoked account');
+    assert.equal(createStore(accountsFile).byId(signedInData.user.id).disabled, true);
   } finally {
     fs.renameSync = rename;
     fs.writeFileSync = writeFile;

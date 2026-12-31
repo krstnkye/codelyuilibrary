@@ -41,4 +41,10 @@ test('beta backup rejects foreign stores, corruption and overwrite; restore reta
   fs.writeFileSync(path.join(foreign, '.codely-environment.json'), JSON.stringify({ version: 1, environment: 'founder' }));
   fs.writeFileSync(path.join(foreign, 'accounts.json'), '{}');
   assert.throws(function () { backupBeta(foreign, path.join(root, 'rejected')); }, /compatible synthetic beta store/);
+  const incompatible = path.join(root, 'codely-beta-incompatible');
+  fs.cpSync(source, incompatible, { recursive: true });
+  fs.writeFileSync(path.join(incompatible, 'projects.json'), '{"version":99,"projects":[]}');
+  const refusedBackup = path.join(root, 'incompatible-backup');
+  assert.throws(function () { backupBeta(incompatible, refusedBackup); }, /unsupported format/);
+  assert.equal(fs.existsSync(refusedBackup), false, 'invalid project data cannot be certified as a beta backup');
 });

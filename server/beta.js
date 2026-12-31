@@ -20,7 +20,7 @@
    - AI is forced to demo mode: provider keys are refused at startup, so no paid AI calls can happen.
    - Public client-preview links are disabled, pages are marked noindex, HTTPS gets HSTS. */
 'use strict';
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
 
 const DAY = 24 * 60 * 60 * 1000, DEFAULT_MAX_DAYS = 30, HARD_MAX_DAYS = 30;
 const DEFAULT_MIN_FREE_BYTES = 64 * 1024 * 1024;
@@ -113,37 +113,71 @@ function configure(env, options) {
   });
 }
 
-/* Seed only an isolated beta store. Keep withdrawn testers' records disabled so
-   invitation changes never erase their IDs or associated project ownership. */
+function readStoredJson(file, label, required) {
+  let stat;
+  try { stat = fs.lstatSync(file); } catch (error) {
+    if (error.code === 'ENOENT' && !required) return null;
+    if (error.code === 'ENOENT' && label === 'beta data marker') fail('the existing data directory has no verified beta marker.');
+    fail('the existing ' + label + ' is unavailable; no beta records were changed.');
+  }
+  if (!stat.isFile() || stat.isSymbolicLink()) fail('the existing ' + label + ' is not a regular file; no beta records were changed.');
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
+  catch (ignore) { fail('the existing ' + label + ' is unreadable; no beta records were changed.'); }
+}
+
+/* Read-only compatibility validation must finish before any seed write. */
+function inspectStore(dir, options) {
+  let stat;
+  try { stat = fs.lstatSync(dir); } catch (error) {
+    if (error.code === 'ENOENT') return { fresh: true, accounts: null };
+    fail('CODELY_DATA_DIR is unavailable.');
+  }
+  if (!stat.isDirectory() || stat.isSymbolicLink() ||
+      !(options && options.allowBackupName) && !/^codely-beta/.test(path.basename(fs.realpathSync(dir))))
+    fail('CODELY_DATA_DIR must not redirect through a symbolic link.');
+  const entries = fs.readdirSync(dir);
+  if (!entries.length) return { fresh: true, accounts: null };
+  const marker = readStoredJson(path.join(dir, '.codely-environment.json'), 'beta data marker', true);
+  if (!marker || marker.version !== 1 || marker.environment !== 'synthetic' || marker.purpose !== 'codely-private-beta')
+    fail('the existing data directory has no verified beta marker.');
+  if (marker.betaStoreVersion !== 2) fail('the existing beta store needs a compatible runtime.');
+  require('./beta-session-store.js').createBetaSessions(dir);
+  const accounts = readStoredJson(path.join(dir, 'accounts.json'), 'account store', true);
+  if (!accounts || Array.isArray(accounts) || accounts.version !== 1 || !Array.isArray(accounts.users) ||
+      accounts.users.some(function (user) { return !user || typeof user !== 'object' || Array.isArray(user); }))
+    fail('the existing account store has an unsupported format; no beta records were changed.');
+  if (accounts.users.some(function (user) { return user.betaInvite !== true || !/^tester[0-9]{2,3}@beta\.codely$/.test(user.email) || user.role !== 'user'; }))
+    fail('the existing account store contains non-beta records.');
+  for (const [name, key] of [['projects.json', 'projects'], ['client-workspaces.json', 'workspaces']]) {
+    const value = readStoredJson(path.join(dir, name), name, false);
+    if (value && (Array.isArray(value) || value.version !== 1 || !Array.isArray(value[key])))
+      fail('the existing ' + name + ' has an unsupported format; no beta records were changed.');
+  }
+  return { fresh: false, accounts: accounts };
+}
+
+function writeAtomic(file, value) {
+  const tmp = file + '.' + process.pid + '.' + crypto.randomUUID() + '.tmp';
+  try {
+    fs.writeFileSync(tmp, JSON.stringify(value, null, 2), { mode: 0o600, flag: 'wx' });
+    fs.renameSync(tmp, file);
+  } catch (error) {
+    try { fs.unlinkSync(tmp); } catch (ignore) {}
+    throw error;
+  }
+}
+
+/* Keep withdrawn testers' records disabled; never reseed over incompatible state. */
 function seed(config, now) {
   const dir = config.dataDir, t = new Date(now || Date.now()).toISOString();
-  if (fs.existsSync(dir)) {
-    if (fs.lstatSync(dir).isSymbolicLink() || !/^codely-beta/.test(path.basename(fs.realpathSync(dir)))) fail('CODELY_DATA_DIR must not redirect through a symbolic link.');
-    const marker = path.join(dir, '.codely-environment.json');
-    if (fs.existsSync(marker)) {
-      let record; try { record = JSON.parse(fs.readFileSync(marker, 'utf8')); } catch (e) { fail('the existing beta data marker is unreadable.'); }
-      if (!record || record.environment !== 'synthetic' || record.purpose !== 'codely-private-beta') fail('the existing data directory is not a verified beta store.');
-      if (record.betaStoreVersion && record.betaStoreVersion !== 2) fail('the existing beta store needs a compatible runtime.');
-    } else if (fs.readdirSync(dir).length) fail('the existing data directory has no verified beta marker.');
-  }
-  fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
-  const file = path.join(dir, 'accounts.json'); let existing = [];
-  require('./beta-session-store.js').createBetaSessions(dir); // reject damaged session state before account writes
-  try {
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    if (!parsed || Array.isArray(parsed) || parsed.version !== 1 || !Array.isArray(parsed.users) ||
-      parsed.users.some(function (user) { return !user || typeof user !== 'object' || Array.isArray(user); })) {
-      fail('the existing account store has an unsupported format; no beta records were changed.');
-    }
-    existing = parsed.users;
-  } catch (e) { if (e.code !== 'ENOENT') throw e; }
-  if (existing.some(function (user) { return !user || user.betaInvite !== true || !/^tester[0-9]{2,3}@beta\.codely$/.test(user.email) || user.role !== 'user'; })) fail('the existing account store contains non-beta records.');
+  const inspected = inspectStore(dir);
+  const existing = inspected.accounts ? inspected.accounts.users : [];
   const activeEmails = new Set(config.testers.map(function (tester) { return tester.id + '@beta.codely'; }));
   const users = config.testers.map(function (tst) {
     const email = tst.id + '@beta.codely', prior = existing.find(function (user) { return user && user.email === email && user.betaInvite === true; });
     const disabled = prior && prior.betaInviteRevoked ? !!prior.betaDisabledBeforeRevocation : !!(prior && prior.disabled);
     return Object.assign({}, prior || {}, {
-      id: prior && prior.id || require('crypto').createHash('sha256').update('codely-beta:' + tst.id).digest('hex').replace(/^(.{8})(.{4}).(.{3}).(.{3})(.{12}).*$/, '$1-$2-4$3-8$4-$5'),
+      id: prior && prior.id || crypto.createHash('sha256').update('codely-beta:' + tst.id).digest('hex').replace(/^(.{8})(.{4}).(.{3}).(.{3})(.{12}).*$/, '$1-$2-4$3-8$4-$5'),
       email: email, name: prior && prior.name || 'Beta tester ' + tst.id.replace('tester', ''), role: 'user', status: 'active',
       hash: prior && !prior.betaInviteRevoked && prior.hash || tst.hash, paymentConfirmed: false, betaInvite: true, betaInviteRevoked: false,
       accessExpiresAt: new Date(tst.end).toISOString(), mustChangePassword: false,
@@ -155,10 +189,10 @@ function seed(config, now) {
       sessionVersion: (user.sessionVersion || 1) + (user.betaInviteRevoked ? 0 : 1),
       betaDisabledBeforeRevocation: user.betaInviteRevoked ? !!user.betaDisabledBeforeRevocation : !!user.disabled });
   }));
-  fs.writeFileSync(path.join(dir, '.codely-environment.json'), JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'codely-private-beta', betaStoreVersion: 2 }), { mode: 0o600 });
-  const tmp = file + '.' + process.pid + '.tmp';
-  fs.writeFileSync(tmp, JSON.stringify({ version: 1, users: users }, null, 2), { mode: 0o600 });
-  fs.renameSync(tmp, file);
+  fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+  writeAtomic(path.join(dir, 'accounts.json'), Object.assign({}, inspected.accounts || { version: 1 }, { users: users }));
+  if (inspected.fresh) writeAtomic(path.join(dir, '.codely-environment.json'),
+    { version: 1, environment: 'synthetic', purpose: 'codely-private-beta', betaStoreVersion: 2 });
   return config.testers.length;
 }
 
@@ -215,4 +249,4 @@ function guard(config, req, res, helpers, now) {
   return false;
 }
 
-module.exports = { on: on, configure: configure, seed: seed, guard: guard, injectHtml: injectHtml, PUBLIC: PUBLIC, BLOCKED_ROUTES: BLOCKED_ROUTES, INTERNAL_FILES: INTERNAL_FILES, DEFAULT_MAX_DAYS: DEFAULT_MAX_DAYS, HARD_MAX_DAYS: HARD_MAX_DAYS };
+module.exports = { on: on, configure: configure, seed: seed, inspectStore: inspectStore, guard: guard, injectHtml: injectHtml, PUBLIC: PUBLIC, BLOCKED_ROUTES: BLOCKED_ROUTES, INTERNAL_FILES: INTERNAL_FILES, DEFAULT_MAX_DAYS: DEFAULT_MAX_DAYS, HARD_MAX_DAYS: HARD_MAX_DAYS };

@@ -9,11 +9,12 @@ function betaStore(directory, requireBetaName) {
   if (requireBetaName && !/^codely-beta/.test(path.basename(root))) throw new Error('Expected an isolated codely-beta data directory.');
   const marker = JSON.parse(fs.readFileSync(path.join(root, '.codely-environment.json'), 'utf8'));
   if (marker.version !== 1 || marker.environment !== 'synthetic' || marker.purpose !== 'codely-private-beta' ||
-      (marker.betaStoreVersion && marker.betaStoreVersion !== 2)) throw new Error('Not a compatible synthetic beta store.');
+      marker.betaStoreVersion !== 2) throw new Error('Not a compatible synthetic beta store.');
   const accounts = JSON.parse(fs.readFileSync(path.join(root, 'accounts.json'), 'utf8'));
   if (accounts.version !== 1 || !Array.isArray(accounts.users) || accounts.users.some(function (user) {
     return !user || user.betaInvite !== true || user.role !== 'user' || !/^tester[0-9]{2,3}@beta\.codely$/.test(user.email);
   })) throw new Error('Not a compatible synthetic beta account store.');
+  require('../server/beta.js').inspectStore(root, { allowBackupName: !requireBetaName }); // inspect verified backups without live-store naming rules
   return root;
 }
 

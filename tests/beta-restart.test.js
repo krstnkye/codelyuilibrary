@@ -41,7 +41,7 @@ async function start(env, options) {
   return { child: child, base: 'http://127.0.0.1:' + port };
 }
 async function stop(instance) {
-  if (!instance || instance.child.exitCode !== null) return;
+  if (!instance || instance.child.exitCode !== null || instance.child.signalCode !== null) return;
   await new Promise(function (resolve) { instance.child.once('exit', resolve); instance.child.kill(); });
 }
 async function login(base, email, password) {
@@ -143,15 +143,8 @@ test('beta restart retains accounts, profiles, projects and workspaces; failures
     await stop(instance);
     const invalidWorkspace = '{"version":99,"workspaces":[]}';
     fs.writeFileSync(workspaceFile, invalidWorkspace);
-    instance = await start(env);
-    const corruptRead = await fetch(instance.base + '/api/client-workspaces', { headers: { cookie: first.cookie } });
-    assert.equal(corruptRead.status, 500, 'incompatible workspace format is not presented as an empty list');
-    const corruptWrite = await fetch(instance.base + '/api/client-workspaces', { method: 'POST', headers: {
-      origin: instance.base, cookie: first.cookie, 'content-type': 'application/json', 'x-csrf-token': first.csrf
-    }, body: JSON.stringify({ workspace: { name: 'Must not replace corrupt store', organizationName: 'Synthetic organization' } }) });
-    assert.equal(corruptWrite.status, 500);
+    await assert.rejects(start(env), /exited before listening/, 'incompatible workspace format blocks startup');
     assert.equal(fs.readFileSync(workspaceFile, 'utf8'), invalidWorkspace, 'incompatible store is not overwritten');
-    await stop(instance);
     fs.writeFileSync(workspaceFile, committedWorkspace);
     instance = await start(env);
     const afterFailureRestart = await fetch(instance.base + '/api/client-workspaces', { headers: { cookie: first.cookie } });

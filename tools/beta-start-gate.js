@@ -11,7 +11,7 @@ try {
   if (fs.existsSync(marker)) {
     const value = JSON.parse(fs.readFileSync(marker, 'utf8'));
     if (value.version !== 1 || value.environment !== 'synthetic' || value.purpose !== 'codely-private-beta' ||
-        (value.betaStoreVersion && value.betaStoreVersion !== 2)) throw new Error('Incompatible beta data store.');
+        value.betaStoreVersion !== 2) throw new Error('Incompatible beta data store.');
   } else if (fs.existsSync(beta.dataDir) && fs.readdirSync(beta.dataDir).length) {
     throw new Error('Unmarked beta data directory.');
   }

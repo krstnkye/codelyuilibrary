@@ -223,3 +223,15 @@ shutdown, and fail-closed handling when a previously loaded project or client
 workspace file disappears. See `docs/beta/BETA_OPERATIONAL_READINESS.md` for
 the release configuration inventory and remaining hosted gates. The frozen
 beta, founder data, main, Render service and production are unchanged.
+
+# Beta retention fault reacceptance candidate
+
+`codex/beta-retention-fault-reacceptance` validates all existing beta stores
+read-only before invitation seeding and refuses unsupported account, project,
+workspace, marker and session state before writes. Seeded accounts are replaced
+atomically, retaining profile fields and committed bytes on write failure.
+Backup verification rejects incompatible store contents; version 2 is required
+for beta startup and recovery. Focused synthetic tests passed 22/22 and the
+full serial suite passed 187/187. See
+`docs/beta/BETA_RETENTION_FAULT_REACCEPTANCE_HANDOFF.md`. Independent exact-SHA,
+hosted retention and frontend acceptance remain open; beta and production HOLD.

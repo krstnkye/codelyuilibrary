@@ -170,3 +170,5 @@ An agent requesting shared infrastructure records: workflow, caller, route or mo
 - Agent 01 completed the related account-store outage HTTP guard in `server/auth.js`, `serve.js` and `tests/beta-storage-faults.test.js` on the same isolated branch. Shared file claim is released; no protected branch changed.
 
 - Agent 01 completed and released isolated beta operational reliability changes in `server/project-store.js`, `server/client-store.js`, `server/beta.js`, `server/beta-operations.js`, `server/auth.js`, `server/projects.js`, `server/client-workspaces.js`, `serve.js`, focused synthetic tests and docs on `codex/beta-operational-reliability`. No other worktree or protected branch is in scope; independent QA is pending.
+
+- Agent 01 claims the isolated beta retention fault reacceptance batch in server/beta.js, tools/beta-start-gate.js, tools/beta-recovery.js, targeted synthetic tests and handoff documentation on codex/beta-retention-fault-reacceptance. No protected branch or private data is in scope.

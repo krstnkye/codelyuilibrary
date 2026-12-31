@@ -165,7 +165,7 @@ test('unmarked or non-beta data stores are rejected without changing their recor
     const c = Beta.configure(env({ CODELY_DATA_DIR: dir }));
     assert.throws(function () { Beta.seed(c); }, /verified beta marker/);
     assert.strictEqual(fs.readFileSync(file, 'utf8'), original);
-    fs.writeFileSync(path.join(dir, '.codely-environment.json'), JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'codely-private-beta' }));
+    fs.writeFileSync(path.join(dir, '.codely-environment.json'), JSON.stringify({ version: 1, environment: 'synthetic', purpose: 'codely-private-beta', betaStoreVersion: 2 }));
     assert.throws(function () { Beta.seed(c); }, /non-beta records/);
     assert.strictEqual(fs.readFileSync(file, 'utf8'), original);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
