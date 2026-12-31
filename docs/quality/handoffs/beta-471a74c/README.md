@@ -12,7 +12,7 @@
 | `FULL_SERIAL.raw.txt` | Exact full serial Node TAP output, exit 0. |
 | `FULL_CONCURRENT.raw.txt` | Exact default `npm test` output, exit 1; both failures and stack traces are at its end. |
 | `LINT.raw.txt`, `CHECK.raw.txt` | Exact lint and repository-check outputs, both exit 0. |
-| `SHA256SUMS.txt` | SHA-256 values for the preceding files, computed before this README was added. |
+| `SHA256SUMS.txt` | SHA-256 values for the published Git blob bytes of the preceding files. Checkout line endings can differ on Windows; verify against `git show <handoff-SHA>:<path>`. |
 
 No test fixture contains founder data. Runs used disposable `codely-beta*` directories, local ephemeral HTTP ports and synthetic tester credentials. Raw logs contain synthetic test email addresses and absolute local source paths, but no raw cookie or invitation secret. Do not import them into a participant store.
 
