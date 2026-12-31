@@ -164,3 +164,4 @@ Updated: 2026-12-13
 An agent requesting shared infrastructure records: workflow, caller, route or module, input, output, permissions, expected errors, scale limit, and acceptance test. The providing agent records the versioned contract in `CODELY_INTEGRATION_CONTRACTS.md` before the consumer invents a substitute.
 
 - Agent 01 completed isolated beta account/session fault remediation in `server/beta.js`, `server/auth.js`, `server/beta-session-store.js`, `serve.js` and focused synthetic tests. No founder data or other agent worktree is included; this batch's file claim is released.
+- Agent 01 completed an evidence-only handoff for exact application SHA `471a74c` under `docs/quality/handoffs/beta-471a74c/` on `codex/beta-471-qa-handoff`. The original application commit and protected branches remain unchanged; this evidence-file claim is released.

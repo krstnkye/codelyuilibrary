@@ -1,0 +1,112 @@
+diff --git a/docs/beta/BETA_ACCOUNT_SESSION_FAULT_REMEDIATION.md b/docs/beta/BETA_ACCOUNT_SESSION_FAULT_REMEDIATION.md
+index f0a4710..38a2dcf 100644
+--- a/docs/beta/BETA_ACCOUNT_SESSION_FAULT_REMEDIATION.md
++++ b/docs/beta/BETA_ACCOUNT_SESSION_FAULT_REMEDIATION.md
+@@ -21,6 +21,10 @@ activate a hosted service.
+    and retries can succeed after storage recovers. The periodic sweeper also
+    handles storage errors without terminating the process. Diagnostic output
+    contains no token or account values.
++3. Beta `/healthz` now probes the account adapter and commits the session
++   map through the same atomic file path used by requests. It returns 503
++   while session storage cannot be committed, and 200 after recovery. The
++   process may remain alive while readiness is false.
+ 
+ ## Evidence
+ 
+@@ -32,7 +36,8 @@ activate a hosted service.
+   return 503, committed file bytes stay unchanged, the temporary file is
+   cleaned, the HTTP server remains alive, and access resumes after recovery.
+   The follow-up test also injects temporary-file creation failure with the
+-  same 503, unchanged committed bytes and recovery result.
++  same 503, unchanged committed bytes and recovery result. `/healthz`
++  switches from 200 to 503 and back to 200 as storage fails and recovers.
+ - `npm run lint`: passed, 407 files and 2,186 recipes.
+ - `npm run check`: passed, 2,186 components and 57 categories; the existing
+   937 registry audit warnings remain visible.
+@@ -55,9 +60,9 @@ The initial published repair checkpoint is
+ dependency review `cbc62bf66c0bca7e1d3580fb3534971897845a31`. Its
+ application code preserves the previously tested retention base at
+ `6287318ff359ccd8856b3cffb8e0bb2ec10f19f8`. The follow-up commit on
+-this branch adds the temporary-file fault fixture and this handoff without
+-changing runtime logic; use the **branch head** SHA as the exact acceptance
+-target. No frontend candidate is included.
++this branch adds the temporary-file fault fixture and this handoff. The next
++commit adds the readiness probe; use the **branch head** SHA as the exact
++acceptance target. No frontend candidate is included.
+ 
+ Apply the independent `BETA_RETENTION_FAULT_REACCEPTANCE.md` gate, including
+ profile/project/workspace manifests, revoked tester state, restart and
+diff --git a/serve.js b/serve.js
+index 5c6f632..c66d3ba 100644
+--- a/serve.js
++++ b/serve.js
+@@ -189,7 +189,7 @@ function serveStatic(req, res, base) {
+ }
+ 
+ function handle(req, res, base) {
+-  if (beta && Beta.guard(beta, req, res, { json: json, send: send, secure: auth.isSecure })) return;
++  if (beta && Beta.guard(beta, req, res, { json: json, send: send, secure: auth.isSecure, ready: auth.ready })) return;
+   const url = req.url.split('?')[0];
+   if (url.indexOf('/api/auth/') === 0 || url.indexOf('/api/admin/') === 0) { auth.handle(req, res, url); return; }
+   if (url.indexOf('/client-preview/') === 0 || url.indexOf('/api/client-preview/') === 0) { clientWorkspaces.handlePublic(req, res, url).then(function (handled) { if (handled === false && !res.headersSent) json(res, 404, { error: 'Preview not found.' }); }).catch(function (error) { if (!res.headersSent) json(res, 500, { error: 'Server error.' }); else res.end(); console.error(error); }); return; }
+diff --git a/server/auth.js b/server/auth.js
+index fc99b93..dc8f491 100644
+--- a/server/auth.js
++++ b/server/auth.js
+@@ -516,7 +516,8 @@ function createAuth(options) {
+     const sent = req.headers['x-csrf-token'], have = csrfFromCookie(req);
+     return sameOriginStrict(req) && !!have && safeEqual(String(sent || ''), have);
+   }
+-  return { handle: handle, member: member, csrfValid: csrfValid, store: store, sessions: sessions, isSecure: isSecure };
++  function ready() { store.all(); saveSessions(); }
++  return { handle: handle, member: member, csrfValid: csrfValid, store: store, sessions: sessions, isSecure: isSecure, ready: ready };
+ }
+ 
+ /* Used by tools/create-admin.js */
+diff --git a/server/beta.js b/server/beta.js
+index 00c480a..b024c84 100644
+--- a/server/beta.js
++++ b/server/beta.js
+@@ -184,7 +184,11 @@ function guard(config, req, res, helpers, now) {
+   const url = req.url.split('?')[0], t = now || Date.now();
+   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+   if (helpers.secure(req)) res.setHeader('Strict-Transport-Security', 'max-age=604800');
+-  if (url === '/healthz') { helpers.json(res, 200, { ok: true, beta: true }); return true; }
++  if (url === '/healthz') {
++    try { if (helpers.ready) helpers.ready(); }
++    catch (error) { helpers.json(res, 503, { ok: false, beta: true }); return true; }
++    helpers.json(res, 200, { ok: true, beta: true }); return true;
++  }
+   if (url === '/robots.txt') { helpers.send(res, 200, 'User-agent: *\nDisallow: /\n', { 'Content-Type': 'text/plain; charset=utf-8' }); return true; }
+   if (url === '/beta/config.json') { helpers.json(res, 200, config.publicConfig); return true; }
+   const asset = /^\/(beta\/beta\.(css|js)|favicon\.(svg|ico))$/.test(url);
+diff --git a/tests/beta-storage-faults.test.js b/tests/beta-storage-faults.test.js
+index a4bcff7..eca2250 100644
+--- a/tests/beta-storage-faults.test.js
++++ b/tests/beta-storage-faults.test.js
+@@ -74,6 +74,9 @@ test('beta session write failure returns 503 without revoking or dropping a comm
+       if (String(to) === sessionFile) throw new Error('synthetic rename failure');
+       return rename.apply(this, arguments);
+     };
++    const unhealthy = await fetch(base + '/healthz');
++    assert.equal(unhealthy.status, 503);
++    assert.equal((await unhealthy.json()).ok, false);
+     const denied = await fetch(base + '/api/projects', { headers: { cookie: cookies } });
+     assert.equal(denied.status, 503);
+     assert.match((await denied.json()).error, /session storage/i);
+@@ -91,6 +94,7 @@ test('beta session write failure returns 503 without revoking or dropping a comm
+     assert.deepEqual(fs.readFileSync(sessionFile), committed);
+     assert.equal(fs.existsSync(sessionFile + '.' + process.pid + '.tmp'), false);
+     fs.renameSync = rename;
++    assert.equal((await fetch(base + '/healthz')).status, 200);
+     const recovered = await fetch(base + '/api/projects', { headers: { cookie: cookies } });
+     assert.equal(recovered.status, 200, 'the committed session remains usable after storage recovery');
+     const beforeCreateFault = fs.readFileSync(sessionFile);
+@@ -98,6 +102,7 @@ test('beta session write failure returns 503 without revoking or dropping a comm
+       if (String(target) === sessionFile + '.' + process.pid + '.tmp') throw new Error('synthetic temporary-file failure');
+       return writeFile.apply(this, arguments);
+     };
++    assert.equal((await fetch(base + '/healthz')).status, 503);
+     const unavailable = await fetch(base + '/api/projects', { headers: { cookie: cookies } });
+     assert.equal(unavailable.status, 503);
+     assert.deepEqual(fs.readFileSync(sessionFile), beforeCreateFault);

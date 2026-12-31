@@ -1,0 +1,296 @@
+
+> codely-ui-library@2.0.0 test
+> node --test
+
+✔ accessibility findings include actionable beginner guidance (3.8278ms)
+✔ unknown findings still receive honest generic remediation (0.5425ms)
+✔ Recently Used changes only after a confirmed clipboard write (5.216ms)
+✔ Recently Used rejects missing IDs and remains bounded (0.8617ms)
+✔ registry picks Gemini first, honours CODELY_AI_PROVIDER and reports missing keys (3.9319ms)
+✔ Gemini AI Studio request: key in header, JSON schema, validated result (2756.314ms)
+✔ Gemini errors and safety blocks become clear results (6828.7292ms)
+✔ agent chat streams Gemini SSE text, grounds on the real registry and checks links (2782.0636ms)
+✔ agent input checks (1.478ms)
+✔ chat markdown is escaped and only allows safe links (3.6992ms)
+✔ chat context uses the registry search (1.3553ms)
+✔ prompt registry is valid and in the knowledge core (7.2549ms)
+✔ prompt tools: search, details, customise; unknown ids are refused (5.9176ms)
+✔ prompt fill caps value length and the original prompt is unchanged (1.2442ms)
+✔ portable prompt composition keeps selected project context bounded and mode-specific (3.201ms)
+✔ portable prompt composition rejects unbounded or secret-bearing context (0.6666ms)
+✔ focused change and continuation prompts are available without hosted AI (0.2211ms)
+✔ retrieval: typos and Taglish still find the right components (84.0781ms)
+✔ safety: every tool is read-only (the knowledge core is unchanged after all tools run) (217.1832ms)
+✔ safety: hostile tool arguments are rejected before anything runs (1.01ms)
+✔ Factory drafts and secrets never enter the knowledge core (169.0016ms)
+✖ performance: knowledge builds fast and searches are well under 5 ms (687.1943ms)
+✔ ten modes, each with instructions and only real tools (4.0329ms)
+✔ auto mode picks a sensible specialist (1.3089ms)
+✔ the chosen mode reaches the model and is reported (52.3522ms)
+✔ unknown modes are rejected (1.3786ms)
+✔ memory notes and the open component reach the system prompt, bounded (8.4918ms)
+✔ authorized Project Brain context reaches the model as bounded private data (15.2357ms)
+✔ memory: add, edit, delete, clear, switch off; persists (4.1555ms)
+✔ memory refuses secrets, duplicates and overflow (1.4476ms)
+✔ not configured without a key (14.8194ms)
+✔ sends structured-output request and validates the result (2787.0124ms)
+✔ refusal becomes a needs-input result (2117.6402ms)
+✔ unreadable or invalid output is rejected (7404.0841ms)
+✔ prompt builder validates input per mode (0.93ms)
+✔ account budgets are shared by Studio and chat and reserved before concurrent provider work (2255.0645ms)
+✔ server allowance, enforcement switch, cancellation, and provider failures are reported (6503.8644ms)
+✔ selected components are grounded from the approved registry with variant-safe provenance (1718.148ms)
+✔ hosted results cannot fabricate provenance or framework compatibility (3666.5968ms)
+✔ passwords are hashed with scrypt and verified (1345.375ms)
+[auth] admin sign-in: boss@example.com from 127.0.0.1
+✔ admin signs in on the admin endpoint only (1214.545ms)
+✔ CSRF and origin checks block forged requests (41.8437ms)
+[auth] access request: pat@example.com
+✔ an access request gives no access until an admin approves it (370.6438ms)
+[auth] admin boss@example.com created paid member paid@example.com
+[auth] admin boss@example.com renewed paid@example.com for 1 month
+[auth] admin boss@example.com renewed paid@example.com for 2 months
+✔ admin creates paid members, expired access blocks sessions, and confirmed renewal restores sign-in (1969.8238ms)
+[auth] access request: sam@example.com
+[auth] admin boss@example.com approved sam@example.com
+✔ approval issues a one-time temporary password that must be changed at first sign-in (2339.0227ms)
+[auth] access request: dana@example.com
+[auth] admin boss@example.com approved dana@example.com
+✔ sign out, change password and other devices (3359.4337ms)
+✔ profile name is set once, email never changes, and the photo can be replaced or removed (962.5537ms)
+[auth] access request: rex@example.com
+[auth] admin boss@example.com rejected rex@example.com
+[auth] access request: kim@example.com
+[auth] admin boss@example.com approved kim@example.com
+[auth] admin boss@example.com disabled kim@example.com
+[auth] admin boss@example.com enabled kim@example.com
+[auth] admin boss@example.com reset the password of kim@example.com
+✔ admin can reject, disable and reset; accounts file is never served (2682.1053ms)
+✔ accounts lock after repeated failures (1934.6622ms)
+[auth] access request: flood0@example.com
+[auth] access request: flood1@example.com
+[auth] access request: flood2@example.com
+[auth] access request: flood3@example.com
+[auth] access request: flood4@example.com
+[auth] access request: flood5@example.com
+[auth] access request: flood6@example.com
+[auth] access request: flood7@example.com
+[auth] access request: flood8@example.com
+[auth] access request: flood9@example.com
+[auth] access request: flood10@example.com
+[auth] access request: flood11@example.com
+[auth] access request: flood12@example.com
+[auth] access request: flood13@example.com
+[auth] access request: flood14@example.com
+[auth] access request: flood15@example.com
+[auth] access request: flood16@example.com
+[auth] access request: flood17@example.com
+[auth] access request: flood18@example.com
+[auth] access request: flood19@example.com
+[auth] access request: flood20@example.com
+[auth] access request: flood21@example.com
+[auth] access request: flood22@example.com
+[auth] access request: flood23@example.com
+[auth] access request: flood24@example.com
+[auth] access request: flood25@example.com
+[auth] access request: flood26@example.com
+[auth] access request: flood27@example.com
+[auth] access request: flood28@example.com
+[auth] access request: flood29@example.com
+[auth] access request: flood30@example.com
+[auth] access request: flood31@example.com
+[auth] access request: flood32@example.com
+[auth] access request: flood33@example.com
+[auth] access request: flood34@example.com
+[auth] access request: flood35@example.com
+[auth] access request: flood36@example.com
+[auth] access request: flood37@example.com
+[auth] access request: flood38@example.com
+[auth] access request: flood39@example.com
+[auth] access request: flood40@example.com
+[auth] access request: flood41@example.com
+[auth] access request: flood42@example.com
+✔ too many access requests from one network are blocked (355.7059ms)
+✔ too many failed sign-ins from one network are blocked (7715.2622ms)
+✔ private beta enforces global and individual expiry on authenticated HTTP routes (1951.6035ms)
+✔ beta backup rejects foreign stores, corruption and overwrite; restore retains revocation (295.4666ms)
+✔ beta restart retains accounts, profiles, projects and workspaces; failures and withdrawal fail closed (8306.5718ms)
+✔ beta seeding preserves unsupported account envelopes byte for byte (50.8626ms)
+[http] Beta session storage unavailable
+[http] Beta session storage unavailable
+[auth] Beta session storage unavailable
+[auth] Beta session storage unavailable
+[http] Beta session storage unavailable
+✔ beta session write failure returns 503 without revoking or dropping a committed session (1619.1412ms)
+✔ beta is off unless CODELY_BETA=1 (4.1015ms)
+✔ seven and thirty UTC days are valid; longer windows and timezone offsets are refused (11.2279ms)
+✔ a valid beta config forces demo AI, synthetic data and closed sign-up (0.9068ms)
+✔ hosted beta refuses temporary storage and requires explicit durable-store approval (3.3831ms)
+✔ newer beta store marker is rejected before seed changes records (18.3208ms)
+✔ damaged beta session store blocks startup before account writes (58.0628ms)
+✔ pinned beta launch gate refuses an incompatible store without writing (299.9958ms)
+✔ unsafe settings are refused (4.7397ms)
+✔ seeded testers are synthetic members that expire with the beta (17.92ms)
+✔ admin, sign-up, public previews and internal files are closed; time window is enforced (4.8416ms)
+✔ duration limit is configurable and individual extensions are enforced without resetting records (34.7511ms)
+✔ withdrawn invitations revoke access without deleting tester records (50.5958ms)
+✔ unmarked or non-beta data stores are rejected without changing their records (17.8392ms)
+✔ global cutoff blocks even existing session cookies and pending invites (0.5108ms)
+✔ invalid persisted workspaces refuse repeated writes without replacing the file (20.2691ms)
+✔ failed workspace replacement does not expose an uncommitted revision (28.1338ms)
+✔ client workspace contracts validate brands, briefs, relationships and secrets (10.5879ms)
+✔ professional client workflow is revision-bound, tenant-isolated and produces a truthful handoff (802.7196ms)
+✔ Code Doctor exposes the approved functional issue categories (4.8887ms)
+✔ Other requires a useful description and preserves it in the report (3.1126ms)
+✔ Code Doctor performs deterministic fixes and does not claim unsupported repair (1.8391ms)
+✔ every animated recipe includes a component-level reduced-motion fallback (20.9841ms)
+✔ registry: every recipe normalizes with a unique id (7.9535ms)
+✔ registry: query filters and sorts (219.8808ms)
+✖ registry: 2,000-record build and search stay within the performance budget (1073.8376ms)
+✔ convert: every component exports to React without class= or inline handlers (295.8301ms)
+✔ convert: Next.js adds "use client" only when there is JavaScript (4.7625ms)
+✔ zip: produces a valid archive header and central directory (4.9676ms)
+✔ store: projects, versions, collections and kits (13.0769ms)
+✔ store: import adds without overwriting (52.2136ms)
+✔ brand: contrast maths and token export (4.0628ms)
+✔ customize: only relevant controls, applied as a scoped block (7.929ms)
+✔ ai engine: all seven modes return schema-valid results (106.3573ms)
+✔ AI structured results reject unsafe paths and invalid customization types and values (8.5009ms)
+✔ AI registry provenance must identify approved matching resources (1.2975ms)
+✔ sandbox: preview documents are isolated (1.3162ms)
+✔ a11y: injection script is self-contained (1.8761ms)
+✔ tailwind: every hand-written Tailwind version maps to a real component and is safe markup (320.6438ms)
+✔ creative catalog ships three website kits and two connected funnel kits (3.6037ms)
+✔ kit creation returns a canonical project and uses the supplied business context (10.4308ms)
+✔ funnel kits expose connected pages and never simulate a submitted form (4.3191ms)
+✔ visual direction changes preserve content and can be restored (6.1486ms)
+✔ section operations are immutable, canonical and maintain unique ids (9.1953ms)
+✔ content, gradient and motion edits update the rendered project (9.0327ms)
+✔ Creator projects compile through the canonical engine and pass measured Quality checks (87.0204ms)
+✔ every published creative kit is compiler-ready and clears blocking Quality findings (186.5868ms)
+✔ preview rendering rejects unsafe imported design tokens (2.6776ms)
+✔ founder environment requires a non-test path, marker and confirmed account (23.1678ms)
+✔ founder mode rejects synthetic paths and recovery mode requires its own marker (8.9646ms)
+✔ backup, integrity verification and non-destructive restore round-trip synthetic data (221.2729ms)
+✔ verification detects modified and unrecorded backup files (108.8899ms)
+✔ backup and restore refuse overwrite targets (93.4002ms)
+✔ backup refuses destinations inside the source repository (20.016ms)
+✔ shared catalog contains 250–300 distinct open-source font families (7.0579ms)
+✔ font search supports family and category without loading font files (3.3428ms)
+✔ font stacks retain a safe system fallback (0.454ms)
+✔ font customization updates the same CSS used by preview and export (3.886ms)
+✔ Project Context Composer produces bounded scoped instructions and a Design Lock (20.4865ms)
+✔ AI-3 contract exposes validated readiness, progress, usage and recoverable failures (5.4075ms)
+✔ Agent Pack contains verified source, truthful contracts, hashes and authorized assets (51.4753ms)
+✔ Agent Pack rejects unsupported frameworks, unsafe assets and secret-bearing output (5.06ms)
+✔ Agent Pack reuses the existing professional client handoff contract (29.1736ms)
+✔ knowledge matches the real registry and holds no secrets (229.7082ms)
+✔ generated Knowledge inventory matches every currently approved eligible record (63.6754ms)
+✔ approved resource registry is typed, connected and includes complete Codely 2050 records (4.9336ms)
+✔ completed Codely 2050 experiences preview and export as accessible responsive blueprints (27.6268ms)
+✔ eval: resource search and relationship tools return honest approved records (5.2837ms)
+✔ eval: actual component count and categories come from the registry with no model (7.0762ms)
+✔ eval: search by category and style returns real components (49.4541ms)
+✔ eval: components that do not exist are reported as not found (0.8734ms)
+✔ eval: real source code is returned and bounded (4.0874ms)
+✔ eval: invalid tool arguments and unknown tools are rejected, never executed (1.3683ms)
+✔ orchestrator runs tools in a bounded loop and reports sources (15.386ms)
+✔ orchestrator stops deterministic and late provider results after cancellation (23.6237ms)
+✔ daily request cap is enforced (5.8772ms)
+✔ orchestrator rejects oversized and mode-forbidden tool calls and caps cumulative execution (5.0689ms)
+✔ account save is synced only after a matching confirmed revision (5.1457ms)
+✔ local saves remain device-only until an account revision is confirmed (0.6999ms)
+✔ documented failures preserve the draft and map to honest recovery states (1.272ms)
+✔ session preflight failure is visible before an account save request starts (0.5562ms)
+✔ account cache cannot leak values after an account switch or sign-out (3.0373ms)
+✔ private asset remains local until finalization returns an owned asset id (1.5569ms)
+✔ account statistics are unavailable unless a confirmed contract payload is supplied (0.6295ms)
+✔ Smart Blocks compose into one validated canonical website project (18.583ms)
+✔ structured edits are scoped, reviewable, revision-safe and recoverable (29.4672ms)
+✔ compiler produces preview-consistent standalone HTML, tokens, DESIGN.md, JSON and Blueprint ZIP (326.695ms)
+✔ supported three-page funnel has valid navigation and exports every step (13.2349ms)
+✔ quality engine gates professional exports with measured and heuristic findings (46.0465ms)
+✔ compatibility engine rejects unknown blocks, missing assets, dependency conflicts and unauthorized form endpoints (6.2762ms)
+✔ legacy projects migrate additively and durable projects reopen, duplicate and remain tenant-isolated (71.1236ms)
+✔ sync client sends only canonical project data and rejects unsafe links (24.3853ms)
+✔ lost response and CSRF failures are never retried automatically (3.6441ms)
+✔ sync client never sends a project after account changes or sign-out (4.2818ms)
+✔ account list excludes archived or invalid records and exposes summary fields only (1.2373ms)
+✔ sync discards stale asynchronous read and write results after an account switch (7.5222ms)
+✔ sync reports when a remote write succeeded before the account changed (1.9434ms)
+✔ revision conflicts expose current revision without mutating caller state (2.7414ms)
+✔ canonical project normalizes defaults and rejects unsafe or duplicate records (6.3944ms)
+✔ Project Brain is bounded, user-controlled and refuses credentials (9.6103ms)
+✔ project store isolates tenants, detects stale saves, restores revisions and archives safely (31.5405ms)
+✔ Project Brain persists with revisions, restores, duplicates and stays tenant-isolated (41.8185ms)
+✔ rejected project and Brain mutations do not advance revision or checkpoint history (33.9257ms)
+✔ failed file replacement leaves cached project, revisions and disk unchanged (24.921ms)
+✔ unreadable or unsupported persisted store fails closed on every attempt (16.5136ms)
+✔ missing save and Brain documents are rejected without creating empty revisions (14.1199ms)
+✔ Knowledge retrieval uses composite resource keys without collisions (2612.5541ms)
+✔ search benchmark has at least 100 reviewable queries (2965.9023ms)
+✔ index.html loads every recipes-N.js file in numeric order (9.0692ms)
+✔ search intent extracts explicit framework and platform constraints (9.1352ms)
+✔ server retrieval applies natural-language framework constraints (199.5867ms)
+✔ honest no-match handling does not pad results with unrelated components (284.8663ms)
+✔ natural-language discovery ranks the requested component family first (50.9989ms)
+✔ browser and server search share the same leading result for representative queries (228.2289ms)
+✔ shared search remains responsive with more than 2,000 records (6.8727ms)
+✔ without a session only the sign-in page is served (1000.4058ms)
+✔ project API validates CSRF and preserves optimistic revisions (123.7339ms)
+✔ serves the app with security headers (10.0899ms)
+✔ never serves secrets or server code (15.983ms)
+✔ AI status reports demo mode without a key (5.8932ms)
+✔ AI endpoint validates requests (34.2029ms)
+✔ AI chat endpoint validates requests and reports no provider (3186.0935ms)
+✔ two account sessions preserve conflicting drafts and reject cross-account project access (1514.2427ms)
+✔ Vercel bundles every file served by the authenticated Node handler (6.6707ms)
+ℹ tests 179
+ℹ suites 0
+ℹ pass 177
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27474.5586
+
+✖ failing tests:
+
+test at tests\ai-eval.test.js:119:1
+✖ performance: knowledge builds fast and searches are well under 5 ms (687.1943ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok((Date.now() - s) / 100 < 5)
+  
+      at TestContext.<anonymous> (C:\Users\kianj\.codex\worktrees\beta-471-qa-handoff\CULibrary\tests\ai-eval.test.js:123:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\core.test.js:26:1
+✖ registry: 2,000-record build and search stay within the performance budget (1073.8376ms)
+  AssertionError [ERR_ASSERTION]: 50 searches took 994 ms
+      at TestContext.<anonymous> (C:\Users\kianj\.codex\worktrees\beta-471-qa-handoff\CULibrary\tests\core.test.js:34:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

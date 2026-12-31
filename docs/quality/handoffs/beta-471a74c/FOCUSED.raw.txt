@@ -1,0 +1,16 @@
+✔ private beta enforces global and individual expiry on authenticated HTTP routes (1810.8903ms)
+✔ beta seeding preserves unsupported account envelopes byte for byte (31.6943ms)
+[http] Beta session storage unavailable
+[http] Beta session storage unavailable
+[auth] Beta session storage unavailable
+[auth] Beta session storage unavailable
+[http] Beta session storage unavailable
+✔ beta session write failure returns 503 without revoking or dropping a committed session (1446.6203ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2119.0183
