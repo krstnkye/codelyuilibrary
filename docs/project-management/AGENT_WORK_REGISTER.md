@@ -684,3 +684,16 @@ Fetched main `d9b59e2195649b9cc027289cb2eb7336ae009466`. Remote-tracking refs be
 ### origin/codex/urc01-post-integration-record
 - 43a4c04aa1fbaf551e61fe6d6685aacf0ec7dc5f docs: record exact URC-01 main integration
 - df7ca4853cb93a4e6443217d7599dff87642e603 docs: claim URC-01 post-integration record
+
+## Claude 03, creative development
+
+| Field | Value |
+| --- | --- |
+| Date | 2 January 2027 |
+| Branch | `claude/claude03-creative-continuity` |
+| Parent | `3e2e3bc` (`codex/codex01-departure-register`) |
+| Revision audited | `9c5a25bbd8643b21f017707802c4087f1ddf99f0` (`codex/frontend-motion-privacy`) |
+| Work | Creative continuity audit and prioritized roadmap. Documentation only |
+| Report | [CLAUDE_03_CREATIVE_CONTINUITY_REPORT.md](CLAUDE_03_CREATIVE_CONTINUITY_REPORT.md) |
+| Status | Published for review. No implementation started and no files claimed |
+| Waiting on | Claude 01's result for `c4020bb` before roadmap items R1, R2, R4, R5 and R14 |
