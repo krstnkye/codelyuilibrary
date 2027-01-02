@@ -10,6 +10,7 @@
     CX.setMeta('Motion Studio', 'Design motion with ' + M.PRESETS.length + ' presets, a visual timeline and live preview. Export CSS, JavaScript or standalone HTML. Reduced motion built in.');
     var handoff = ST.takeHandoff('motion');
     var cfg = handoff ? handoff.cfg : (ST.draft('motion') || M.presetToConfig(M.PRESETS[0]));
+    var designId = handoff && handoff.opts.designId || null; /* the saved design being edited, if any */
     var reducedMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     var spec, ctrl, playing = false, viewReduced = !!(reducedMQ && reducedMQ.matches), rate = 1;
 
@@ -56,7 +57,7 @@
       presetsEl.innerHTML = h;
       presetsEl.onclick = function (e) {
         var btn = e.target.closest('[data-pid]'); if (!btn) return;
-        cfg = M.presetToConfig(btn.dataset.pid);
+        cfg = M.presetToConfig(btn.dataset.pid); designId = null;
         ST.saveDraft('motion', cfg);
         rebuild();
       };
@@ -245,16 +246,15 @@
       var nameEl = $('[data-name]', root);
       nameEl.textContent = cfg.name;
       nameEl.onclick = function () {
-        CX.prompt('Rename motion', cfg.name, function (n) {
+        CX.prompt('Rename motion', 'Name', cfg.name, 'Rename').then(function (n) {
           if (n) { cfg.name = n.slice(0, M.LIMITS.name); nameEl.textContent = cfg.name; ST.saveDraft('motion', cfg); }
         });
       };
       $('[data-save]', root).onclick = function () {
-        CX.prompt('Save as', cfg.name, function (n) {
-          if (!n) return;
-          cfg.name = n.slice(0, M.LIMITS.name);
-          ST.saveDesign('motion', cfg, n);
-          CX.notify('Saved to your vault');
+        ST.saveDialog('motion', cfg, designId).then(function (d) {
+          if (!d) return;
+          designId = d.id; cfg.name = nameEl.textContent = d.name;
+          ST.saveDraft('motion', cfg);
         });
       };
       $('[data-export]', root).onclick = function () {

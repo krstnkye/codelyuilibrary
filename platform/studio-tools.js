@@ -35,6 +35,11 @@
     try { localStorage.setItem(KEY, JSON.stringify(data)); return true; }
     catch (e) { CX.notify('Browser storage is full. Delete a few saved designs or large image layers.', 'error'); return false; }
   }
+  /* Re-read what is really stored. Used before changing saved designs, so a tab that has been open for a while
+     cannot overwrite work saved in another tab, and after a failed write, so a design that was not stored is
+     never listed as if it were. */
+  function refresh() { try { localStorage.getItem(KEY); } catch (e) { return; } data = loadData(); }
+  window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) refresh(); });
   ST.data = function () { return data; };
   ST.persist = persist;
   ST.pref = function (k, v) { if (arguments.length < 2) return data.prefs[k]; data.prefs[k] = v; persist(); };
@@ -42,21 +47,46 @@
   var MM = typeof CodelyMotion !== 'undefined' ? CodelyMotion : null;
   ST.normalizeConfig = function (kind, cfg) { return kind === 'gradient' ? G.normalize(cfg) : kind === 'motion' && MM ? MM.normalize(cfg) : kind === 'director' && MM ? MM.normalizeDirector(cfg) : B.normalize(cfg); };
   ST.saveDesign = function (kind, cfg, name, id) {
-    cfg = ST.normalizeConfig(kind, cfg); if (name) cfg.name = String(name).replace(/[<>]/g, '').slice(0, 60);
+    /* a copy: editing on after a save must not change the saved design */
+    cfg = JSON.parse(JSON.stringify(ST.normalizeConfig(kind, cfg))); if (name) cfg.name = String(name).replace(/[<>]/g, '').slice(0, 60).trim() || cfg.name;
+    refresh();
     var now = new Date().toISOString(), d = id && data.designs.filter(function (x) { return x.id === id; })[0];
     if (d) { d.config = cfg; d.name = cfg.name; d.updatedAt = now; data.designs.splice(data.designs.indexOf(d), 1); data.designs.unshift(d); }
     else { if (data.designs.length >= MAX_DESIGNS) { CX.notify('Your vault holds ' + MAX_DESIGNS + ' designs. Delete a few to save more.', 'error'); return null; } d = { id: uid(kind === 'gradient' ? 'g' : 'b'), kind: kind, name: cfg.name, config: cfg, createdAt: now, updatedAt: now }; data.designs.unshift(d); }
-    return persist() ? d : null;
+    if (persist()) return d;
+    refresh(); return null;
+  };
+  /* Shared "Save" for tools without an inline name field. Keeping the name updates the design that is open
+     (`id`); typing another name saves a separate copy, so an earlier design is never replaced by accident.
+     Resolves to the stored design, or null when cancelled or not stored (saveDesign already said why). */
+  ST.saveDialog = function (kind, cfg, id) {
+    var current = id && ST.design(id) ? id : null;
+    return CX.prompt('Save design', 'Name', cfg.name, 'Save', current ? 'Keep the name to update this design, or change it to save a copy.' : '').then(function (name) {
+      if (!name) return null;
+      var d = ST.saveDesign(kind, cfg, name, name === cfg.name ? current : null);
+      if (d) { CX.notify('Saved to My designs', null, { label: 'Open vault', fn: function () { location.hash = '#create/saved?kind=' + kind; } }); ST.react('celebrate'); }
+      return d;
+    });
   };
   ST.designs = function (kind) { return data.designs.filter(function (d) { return !kind || d.kind === kind; }); };
   ST.design = function (id) { return data.designs.filter(function (d) { return d.id === id; })[0] || null; };
-  ST.deleteDesign = function (id) { data.designs = data.designs.filter(function (d) { return d.id !== id; }); persist(); };
-  ST.renameDesign = function (id, name) { var d = ST.design(id); if (!d) return; d.name = d.config.name = String(name).replace(/[<>]/g, '').slice(0, 60); d.updatedAt = new Date().toISOString(); persist(); };
+  ST.deleteDesign = function (id) { refresh(); data.designs = data.designs.filter(function (d) { return d.id !== id; }); persist(); };
+  ST.renameDesign = function (id, name) { refresh(); var d = ST.design(id); if (!d) return; d.name = d.config.name = String(name).replace(/[<>]/g, '').slice(0, 60); d.updatedAt = new Date().toISOString(); persist(); };
   ST.toggleFav = function (kind, id) { var a = data.favs[kind], i = a.indexOf(id); if (i === -1) a.unshift(id); else a.splice(i, 1); persist(); return i === -1; };
   ST.isFav = function (kind, id) { return data.favs[kind].indexOf(id) !== -1; };
   ST.addRecent = function (kind, id) { if (!id) return; var a = data.recents[kind], i = a.indexOf(id); if (i !== -1) a.splice(i, 1); a.unshift(id); data.recents[kind] = a.slice(0, MAX_RECENT); persist(); };
-  ST.saveDraft = U.debounce(function (kind, cfg) { data.drafts[kind] = cfg; persist(); }, 600);
-  ST.draft = function (kind) { var d = data.drafts[kind]; if (!d) return null; try { return ST.normalizeConfig(kind, d); } catch (e) { return null; } };
+  /* Drafts wait 600 ms, one slot per tool, and are written at once when the page is hidden or closed.
+     A draft that could not be stored stays pending, so it is still there when the tool is reopened. */
+  var pending = {}, draftTimer;
+  function flushDrafts() {
+    clearTimeout(draftTimer); var kinds = Object.keys(pending); if (!kinds.length) return;
+    refresh(); kinds.forEach(function (k) { data.drafts[k] = pending[k]; });
+    if (persist()) pending = {};
+  }
+  ST.saveDraft = function (kind, cfg) { pending[kind] = cfg; clearTimeout(draftTimer); draftTimer = setTimeout(flushDrafts, 600); };
+  window.addEventListener('pagehide', flushDrafts);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flushDrafts(); });
+  ST.draft = function (kind) { var d = pending[kind] || data.drafts[kind]; if (!d) return null; try { return ST.normalizeConfig(kind, d); } catch (e) { return null; } };
   ST.rememberColor = function (c) { if (!C.valid(c)) return; c = C.hex(c); var h = data.colors.history, i = h.indexOf(c); if (i !== -1) h.splice(i, 1); h.unshift(c); data.colors.history = h.slice(0, MAX_COLORS); persist(); };
   ST.toggleColorFav = function (c) { c = C.hex(c); var f = data.colors.favs, i = f.indexOf(c); if (i === -1) f.unshift(c); else f.splice(i, 1); data.colors.favs = f.slice(0, MAX_COLORS); persist(); return i === -1; };
 
@@ -480,7 +510,7 @@
       });
     }
     $$('[data-f]', root).forEach(function (b) { b.onclick = function () { filter = b.getAttribute('data-f'); $$('[data-f]', root).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); CX.setQuery('create/saved', { kind: filter }); draw(); }; });
-    $('[data-imp]', root).onclick = function () { ST.pickFile('.json,application/json', function (f) { var fr = new FileReader(); fr.onload = function () { try { var t = String(fr.result), o = JSON.parse(t); if (o && o.codelyStudioBackup && Array.isArray(o.designs)) { var n = 0; o.designs.slice(0, 200).forEach(function (d) { try { var p = ST.parseImport(JSON.stringify({ codelyStudio: 1, kind: d.kind, config: d.config })); if (ST.saveDesign(p.kind, p.cfg, d.name)) n++; } catch (e) {} }); CX.notify(n + ' designs imported'); } else { var p = ST.parseImport(t); ST.saveDesign(p.kind, p.cfg); CX.notify('Imported “' + p.cfg.name + '”'); } draw(); } catch (e) { CX.notify(e.message, 'error'); } }; fr.readAsText(f); }); };
+    $('[data-imp]', root).onclick = function () { ST.pickFile('.json,application/json', function (f) { var fr = new FileReader(); fr.onload = function () { try { var t = String(fr.result), o = JSON.parse(t); if (o && o.codelyStudioBackup && Array.isArray(o.designs)) { var n = 0; o.designs.slice(0, 200).forEach(function (d) { try { var p = ST.parseImport(JSON.stringify({ codelyStudio: 1, kind: d.kind, config: d.config })); if (ST.saveDesign(p.kind, p.cfg, d.name)) n++; } catch (e) {} }); CX.notify(n + ' designs imported'); } else { var p = ST.parseImport(t); if (ST.saveDesign(p.kind, p.cfg)) CX.notify('Imported “' + p.cfg.name + '”'); } draw(); } catch (e) { CX.notify(e.message, 'error'); } }; fr.readAsText(f); }); };
     $('[data-backup]', root).onclick = function () { CX.download('codely-studio-backup.json', JSON.stringify({ codelyStudioBackup: 1, exportedAt: new Date().toISOString(), designs: ST.designs() }, null, 2), 'application/json'); };
     draw();
   };
