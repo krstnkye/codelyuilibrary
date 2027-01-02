@@ -697,3 +697,13 @@ Fetched main `d9b59e2195649b9cc027289cb2eb7336ae009466`. Remote-tracking refs be
 | Report | [CLAUDE_03_CREATIVE_CONTINUITY_REPORT.md](CLAUDE_03_CREATIVE_CONTINUITY_REPORT.md) |
 | Status | Published for review. No implementation started and no files claimed |
 | Waiting on | Claude 01's result for `c4020bb` before roadmap items R1, R2, R4, R5 and R14 |
+
+## Claude 03 creative data-loss repairs (2 January 2027)
+
+Branch `claude/claude03-creative-data-loss-repairs`, based on `codex/frontend-motion-privacy` `9c5a25b`. Details, files and test results: [CLAUDE_03_DATA_LOSS_REPAIRS.md](CLAUDE_03_DATA_LOSS_REPAIRS.md).
+
+| Repair | Commit | State |
+| --- | --- | --- |
+| Motion Studio saving | `efeb672a8a47c72239d6c054c0481e3c44224515` | Pushed, awaiting independent QA |
+| Motion Director saving | | In progress |
+| Design Atlas reload loss | | Not started |
