@@ -705,5 +705,5 @@ Branch `claude/claude03-creative-data-loss-repairs`, based on `codex/frontend-mo
 | Repair | Commit | State |
 | --- | --- | --- |
 | Motion Studio saving | `efeb672a8a47c72239d6c054c0481e3c44224515` | Pushed, awaiting independent QA |
-| Motion Director saving | | In progress |
-| Design Atlas reload loss | | Not started |
+| Motion Director saving | `f7e9559366d55413c9045a33fb821c6934d37ca6` | Pushed, awaiting independent QA |
+| Design Atlas reload loss | | In progress |

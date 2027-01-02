@@ -11,7 +11,7 @@ All three repairs are based on `codex/frontend-motion-privacy` at `9c5a25bbd8643
 
 **Dependency:** these repairs can reach `main` only together with, or after, `codex/frontend-motion-privacy`.
 
-No branch on GitHub contains an earlier fix. All 28 or more branches that carry these files have the same faulty calls. `c4020bb`, which reportedly contained Studio save fixes, is still on no GitHub ref. If Claude 01 recovers it, compare it with this branch before merging either.
+No branch on GitHub contains an earlier fix. Every version of these files on every branch has the same faulty calls. `c4020bb`, which reportedly contained Studio save fixes, is still on no GitHub ref. If Claude 01 recovers it, compare it with this branch before merging either.
 
 ## Repair 1: Motion Studio
 
@@ -36,4 +36,22 @@ Commit `efeb672a8a47c72239d6c054c0481e3c44224515`
 | `tests/e2e-studio-saving.js motion` | Pass, 24 of 24 |
 | `tests/e2e-studio.js` | Pass, 65 of 65 |
 | New unit tests on the unrepaired baseline | 4 of 5 fail, as they should |
+| New browser test on the unrepaired baseline | Fails: nothing is stored and there is no design to reopen |
+
+## Repair 2: Motion Director
+
+Commit `f7e9559366d55413c9045a33fb821c6934d37ca6`
+
+**Root cause.** The same mistake as Motion Studio, in `platform/studio-director.js`: Save and Rename passed a callback where `CX.prompt` expects the initial text.
+
+**Fix.** Both use the promise, and Save uses the shared `ST.saveDialog` from repair 1. Choosing another profile starts a new design, so it cannot replace the one that was open.
+
+**Files.** `platform/studio-director.js`, `tests/e2e-studio-saving.js`.
+
+| Check | Result |
+| --- | --- |
+| `npm run verify` | Pass, 309 of 309 unit tests |
+| `tests/e2e-studio-saving.js director` | Pass, 25 of 25, including every setting after reload |
+| `tests/e2e-studio-saving.js motion` | Pass, 24 of 24 |
+| `tests/e2e-studio.js` | Pass, 65 of 65 |
 | New browser test on the unrepaired baseline | Fails: nothing is stored and there is no design to reopen |
