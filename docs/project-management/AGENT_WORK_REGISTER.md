@@ -706,4 +706,12 @@ Branch `claude/claude03-creative-data-loss-repairs`, based on `codex/frontend-mo
 | --- | --- | --- |
 | Motion Studio saving | `efeb672a8a47c72239d6c054c0481e3c44224515` | Pushed, awaiting independent QA |
 | Motion Director saving | `f7e9559366d55413c9045a33fb821c6934d37ca6` | Pushed, awaiting independent QA |
-| Design Atlas reload loss | | In progress |
+| Design Atlas reload loss | `c5c55b51c4b831743facbe637fa5b2666cfac82b` | Pushed, awaiting independent QA |
+
+| Field | Value |
+| --- | --- |
+| Depends on | `codex/frontend-motion-privacy` `9c5a25b`, which is not merged. Integrate it first or together |
+| Shared files changed | `platform/studio-tools.js`, `core/design-genome.js`, `platform-studio.css`, `package.json` |
+| Needs | Independent QA by the Codex 03 replacement. Claude 01 to compare `c4020bb` if it is recovered |
+| Next data-loss item | Audit B3, "Update Brand Kit" in Atlas. Not started |
+| Release | Not merged, not deployed. `main` and the beta branches are unchanged |

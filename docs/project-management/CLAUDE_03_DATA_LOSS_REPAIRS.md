@@ -55,3 +55,56 @@ Commit `f7e9559366d55413c9045a33fb821c6934d37ca6`
 | `tests/e2e-studio-saving.js motion` | Pass, 24 of 24 |
 | `tests/e2e-studio.js` | Pass, 65 of 65 |
 | New browser test on the unrepaired baseline | Fails: nothing is stored and there is no design to reopen |
+
+## Repair 3: Design Atlas
+
+Commit `c5c55b51c4b831743facbe637fa5b2666cfac82b`
+
+**Root cause.** Three faults combined:
+
+1. `saveToVault()` in `platform/studio-atlas.js` called `ST.saveDesign('Design Atlas', config)`, but the first argument is the design kind. The vault drops unknown kinds when it loads, so the entry vanished on reload. "Import to vault" in Workflow Packs did the same with the pack's name.
+2. `ST.normalizeConfig` had no Atlas case and used the background cleaner, which removed every token before storing.
+3. Atlas never read a design handed to it, never kept a draft, and showed success whatever happened.
+
+At 1100 px and below, the Atlas panel with the Save button was also hidden, with no way to open it.
+
+**Fix.**
+
+- Atlas and Packs save under the `atlas` kind, and show success only for a stored design.
+- `cleanAtlas` in `core/design-genome.js` keeps tokens, motion and type scale. It refuses missing tokens or unusable colours with a message and never substitutes a default design.
+- `ST.saveDesign` refuses any kind the vault could not load again, so this fault cannot return silently in another tool.
+- Atlas opens designs from the vault and from packs, and keeps unsaved edits as a draft.
+- The Atlas panels stay in the page on small screens.
+
+**Files.** `core/design-genome.js`, `platform/studio-atlas.js`, `platform/studio-packs.js`, `platform/studio-tools.js`, `platform-studio.css`, `docs/CODELY_STUDIO.md`, `tests/studio-saving.test.js`, `tests/e2e-studio-saving.js`.
+
+| Check | Result |
+| --- | --- |
+| `npm run verify` | Pass, 313 of 313 unit tests (304 on the baseline) |
+| `tests/e2e-studio-saving.js` | Pass: Motion Studio 24, Motion Director 25, Atlas 20 |
+| `tests/e2e-studio.js` | Pass, 65 of 65 |
+| `tests/e2e.js` | Pass, 216 checks |
+| `tests/e2e-c2050.js`, `e2e-radius.js`, `e2e-recipe-accessibility.js` | Pass, 38, 2 and 6 checks |
+| New browser test on the unrepaired baseline | Fails: unsaved edits are lost and Save shows no dialog |
+
+## How persistence was proven
+
+The browser tests use the real server, a signed-in member and the browser's real storage. They reload the page, reopen from My designs, use two tabs, and fill the real storage quota. Nothing is stubbed. The unit tests use a small in-memory store with a size limit and are supporting evidence only.
+
+To repeat: `npm run e2e:studio-saving`, or add `-- motion`, `-- director` or `-- atlas`.
+
+## Known limitations
+
+- **Atlas designs and packs saved before this fix cannot be recovered.** The old code removed the tokens before storing them. Any surviving empty entry is kept, and opening it explains why.
+- Designs are stored in one browser on one device. Clearing browser data removes them. "Back up all" in My designs is the only copy elsewhere.
+- After a reload, a draft no longer knows which saved design it came from, so saving it adds a second design. Gradient and Background Maker already behave this way.
+- Each tool keeps one draft. Editing another design in the same tool replaces it.
+- Two tabs editing the same saved design: the last save wins for that design.
+- Browser tests ran in Chromium only.
+
+## Unfinished, outside these three repairs
+
+- **Still loses data (audit B3):** "Update Brand Kit" in Atlas replaces the kit's name with "Atlas design" and drops its logo, shadow, mode and light colours.
+- Audit B8: saved remixes cannot be reopened.
+- Audit B6 and B7: "Export tokens" in Atlas, and the Director to Creator duration.
+- Importing a hand-made `2050` config still uses the background cleaner. No Codely tool exports one.
