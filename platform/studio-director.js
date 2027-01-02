@@ -10,6 +10,7 @@
     CX.setMeta('Motion Director', 'Choose a motion profile and export a complete motion system: CSS tokens, runtime, page transitions and a Markdown guide.');
     var handoff = ST.takeHandoff('director');
     var cfg = handoff ? handoff.cfg : (ST.draft('director') || M.normalizeDirector({}));
+    var designId = handoff && handoff.opts.designId || null; /* the saved design being edited, if any */
 
     root.innerHTML = '<div class="cx-st-app cx-st-director">' +
       '<div class="cx-st-bar"><a href="#create/studio" class="cx-iconbtn" aria-label="Back to Studio">' + icon('arrow-left') + '</a>' +
@@ -43,7 +44,7 @@
       profilesEl.innerHTML = h;
       profilesEl.onclick = function (e) {
         var btn = e.target.closest('[data-pid]'); if (!btn) return;
-        cfg = M.normalizeDirector({ profile: btn.dataset.pid });
+        cfg = M.normalizeDirector({ profile: btn.dataset.pid }); designId = null;
         ST.saveDraft('director', cfg);
         rebuild();
       };
@@ -148,16 +149,15 @@
       var nameEl = $('[data-name]', root);
       nameEl.textContent = cfg.name;
       nameEl.onclick = function () {
-        CX.prompt('Rename profile', cfg.name, function (n) {
+        CX.prompt('Rename profile', 'Name', cfg.name, 'Rename').then(function (n) {
           if (n) { cfg.name = n.slice(0, M.LIMITS.name); nameEl.textContent = cfg.name; ST.saveDraft('director', cfg); }
         });
       };
       $('[data-save]', root).onclick = function () {
-        CX.prompt('Save as', cfg.name, function (n) {
-          if (!n) return;
-          cfg.name = n.slice(0, M.LIMITS.name);
-          ST.saveDesign('director', cfg, n);
-          CX.notify('Saved to your vault');
+        ST.saveDialog('director', cfg, designId).then(function (d) {
+          if (!d) return;
+          designId = d.id; cfg.name = nameEl.textContent = d.name;
+          ST.saveDraft('director', cfg);
         });
       };
       $('[data-export]', root).onclick = function () {

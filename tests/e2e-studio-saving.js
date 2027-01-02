@@ -109,7 +109,19 @@ async function motionTool(p, t) {
 }
 
 const SECTIONS = {
-  motion: p => motionTool(p, { kind: 'motion', label: 'Motion Studio', field: '[data-f="dur"]', v1: 1250, v2: 850, v3: 2000, read: c => c.tracks[0].dur })
+  motion: p => motionTool(p, { kind: 'motion', label: 'Motion Studio', field: '[data-f="dur"]', v1: 1250, v2: 850, v3: 2000, read: c => c.tracks[0].dur }),
+  director: async p => {
+    await motionTool(p, { kind: 'director', label: 'Motion Director', field: '[data-d="dur"]', v1: 1200, v2: 700, v3: 400, read: c => c.dur });
+    /* every setting, not only the duration, comes back after a save and a reload */
+    const ready = '.cx-st-director [data-d="dur"]', want = { ease: 'out-back', dist: 44, stagger: 130, intensity: 1.4, reveal: 'flip', hero: 'none', hover: 'scale', parallax: 0.35, reduced: 'static' };
+    await go(p, '#create/director', ready);
+    want.hero = await p.evaluate(() => [...document.querySelector('[data-d="hero"]').options].pop().value);
+    for (const k of Object.keys(want)) await setField(p, '[data-d="' + k + '"]', want[k]);
+    await p.click('[data-save]'); await answer(p, 'All settings');
+    await reload(p, ready); await openFromVault(p, 'All settings', ready);
+    const got = await p.evaluate(ks => Object.fromEntries(ks.map(k => [k, document.querySelector('[data-d="' + k + '"]').value])), Object.keys(want));
+    ok(Object.keys(want).every(k => String(want[k]) === got[k]), 'Motion Director: every setting is restored ' + JSON.stringify(got));
+  }
 };
 
 (async () => {
