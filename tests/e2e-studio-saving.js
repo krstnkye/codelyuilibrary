@@ -121,6 +121,88 @@ const SECTIONS = {
     await reload(p, ready); await openFromVault(p, 'All settings', ready);
     const got = await p.evaluate(ks => Object.fromEntries(ks.map(k => [k, document.querySelector('[data-d="' + k + '"]').value])), Object.keys(want));
     ok(Object.keys(want).every(k => String(want[k]) === got[k]), 'Motion Director: every setting is restored ' + JSON.stringify(got));
+  },
+  atlas: async p => {
+    const ready = '.cx-st-atlas-sec', label = 'Design Atlas: ';
+    const section = n => p.click('.cx-st-left .cx-st-preset:text-is("' + n + '")');
+    /* read what the page shows: inspector inputs, then the motion and type sections */
+    const shown = async () => {
+      const read = () => p.evaluate(() => [...document.querySelectorAll('.cx-st-wrap input, .cx-st-wrap select')].map(e => e.value));
+      await section('Motion'); const a = await read(); await section('Typography'); const c = await read(); return JSON.stringify([a, c]);
+    };
+    const save = async name => { await p.click('button:text-is("Save to vault")'); return answer(p, name); };
+    const insp = n => '.cx-st-insp > .cx-st-insp-sec:nth-of-type(' + n + ') ';
+    const primary = () => p.inputValue(insp(2) + 'input');
+    await go(p, '#create/atlas', ready);
+    const defaults = await shown();
+    await setField(p, insp(2) + 'input', '#ab12cd'); await setField(p, insp(3) + 'input', '#00ff88');
+    await p.evaluate(s => { const e = document.querySelector(s); e.value = [...e.options].pop().value; e.dispatchEvent(new Event('change', { bubbles: true })); }, insp(9) + 'select');
+    await setField(p, insp(12) + 'input', 19);
+    await section('Motion');
+    await p.evaluate(() => { const s = [...document.querySelectorAll('.cx-st-atlas-sec .cx-st-insp-sec')]; const set = (i, v) => { const e = s[i].querySelector('input,select'); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); }; set(0, 900); set(1, 'linear'); set(2, 33); set(3, 120); set(4, 'static'); });
+    await section('Typography');
+    await p.evaluate(() => { const e = document.querySelector('.cx-st-atlas-sec .cx-st-insp-sec input'); e.value = 18; e.dispatchEvent(new Event('input', { bubbles: true })); });
+    const mine = await shown();
+    ok(mine !== defaults, label + 'the edits are visible before saving');
+
+    /* recovery of unsaved work: leave, come back, reload at once */
+    await go(p, '#create/saved', '[data-list]'); await go(p, '#create/atlas', ready);
+    ok(await shown() === mine, label + 'leaving the page and coming back keeps unsaved edits');
+    await reload(p, ready);
+    ok(await shown() === mine, label + 'unsaved edits survive an immediate reload');
+
+    await p.click('button:text-is("Save to vault")'); await p.click('.cx-dialog-f .btn:not(.pri)'); await p.waitForSelector('.cx-dialog', { state: 'detached' });
+    ok((await designs(p, 'atlas')).length === 0, label + 'Cancel saves nothing');
+    await save('My system');
+    ok(await toast(p, 'Saved to My designs'), label + 'success is reported');
+    let list = await designs(p, 'atlas'); const first = list[0];
+    ok(list.length === 1 && first.name === 'My system' && first.config.tokens.primary === '#ab12cd' && first.config.tokens.radius === 19 && first.config.motion.duration === 900 && first.config.type.base === 18, label + 'tokens, motion and type are in browser storage');
+
+    await p.click('button:text-is("Reset to Codely brand")');
+    await reload(p, ready); await go(p, '#create/saved', '.cx-st-vitem');
+    ok(!!first && same((await designs(p, 'atlas'))[0], first) && await p.locator('.cx-st-vitem', { hasText: 'My system' }).count() === 1, label + 'the saved design is still in My designs after a reload');
+    await openFromVault(p, 'My system', ready);
+    ok(await shown() === mine, label + 'reopening restores every control');
+
+    await setField(p, insp(2) + 'input', '#123456'); await save();
+    list = await designs(p, 'atlas');
+    ok(list.length === 1 && list[0].id === first.id && list[0].config.tokens.primary === '#123456', label + 'saving again under the same name updates the same design');
+    await setField(p, insp(2) + 'input', '#654321'); await save('A copy');
+    list = await designs(p, 'atlas');
+    ok(list.length === 2 && list.find(d => d.id === first.id).config.tokens.primary === '#123456', label + 'a new name saves a copy and keeps the original');
+    await openFromVault(p, 'My system', ready); await p.click('button:text-is("Reset to Codely brand")'); await save();
+    ok((await designs(p, 'atlas')).find(d => d.id === first.id).config.tokens.primary === '#123456', label + 'saving after a reset does not overwrite the open design');
+
+    /* real quota failure */
+    await openFromVault(p, 'My system', ready); await setField(p, insp(2) + 'input', '#0f0f0f');
+    await p.waitForFunction(k => JSON.parse(localStorage.getItem(k)).drafts.atlas.tokens.primary === '#0f0f0f', KEY);
+    const safe = await designs(p, 'atlas');
+    await fill(p); await clearToasts(p); await save('Does not fit');
+    ok(await toast(p, 'storage is full') && await p.locator('.cx-toast', { hasText: 'Saved to My designs' }).count() === 0, label + 'a full browser store is reported and not as success');
+    ok(same(await designs(p, 'atlas'), safe) && await primary() === '#0f0f0f', label + 'earlier designs and the work in the editor are intact after a failed save');
+    await unfill(p);
+
+    /* the panel that holds Save used to be hidden, with no way to open it, at 1100 px and below */
+    await p.setViewportSize({ width: 390, height: 844 });
+    await setField(p, insp(2) + 'input', '#a0b0c0'); await p.click('button:text-is("Save to vault")', { timeout: 3000 }).then(() => answer(p, 'From a phone'), () => {});
+    ok((await designs(p, 'atlas')).some(d => d.name === 'From a phone'), label + 'saving works on a phone-sized screen');
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), label + 'no sideways scrolling on a phone-sized screen');
+    await p.setViewportSize({ width: 1440, height: 900 });
+
+    /* Workflow Packs save Atlas designs through the same path */
+    await go(p, '#create/packs', '.cx-st-pack-card');
+    const pack = await p.evaluate(() => { const k = CODELY_WORKFLOW_PACKS[1]; return { name: k.name, tokens: k.tokens }; });
+    await p.click('.cx-st-pack-card >> nth=1 >> button:text-is("Import to vault")');
+    await reload(p, '.cx-st-pack-card');
+    const imported = (await designs(p, 'atlas')).find(d => d.name === pack.name);
+    ok(!!imported && Object.keys(pack.tokens).every(k => imported.config.tokens[k] === pack.tokens[k]), label + 'an imported pack keeps its tokens after a reload');
+    await p.click('.cx-st-pack-card >> nth=1 >> button:text-is("Open in Atlas")'); await p.waitForSelector(ready);
+    ok((await primary()).toLowerCase() === pack.tokens.primary.toLowerCase(), label + 'a pack opens in Atlas with its own palette');
+
+    /* an entry left by the old importer, without tokens: explained, not replaced by a default design, not deleted */
+    await p.evaluate(k => { const d = JSON.parse(localStorage.getItem(k)); d.designs.unshift({ id: 'b-old', kind: 'atlas', name: 'Old entry', config: { name: 'Untitled background', layers: [] }, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }); localStorage.setItem(k, JSON.stringify(d)); }, KEY);
+    await reload(p, ready); await go(p, '#create/saved', '.cx-st-vitem'); await p.click('button[aria-label="Open Old entry"]');
+    ok(await toast(p, 'no design tokens') && /#create\/saved/.test(p.url()) && (await designs(p, 'atlas')).some(d => d.id === 'b-old'), label + 'an old entry without tokens is explained and kept');
   }
 };
 

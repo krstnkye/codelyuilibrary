@@ -304,6 +304,31 @@
     return out;
   }
 
+  /* The design Atlas saves, drafts and reopens: every value Atlas can edit, unchanged. Throws when the tokens are
+     missing or a colour is unusable, so a caller can never store or show a different design in their place. */
+  var ATLAS_BASE = { primary: '#3B82F6', secondary: '#A78BFA', accent: '#B9F36B', background: '#151719', surface: '#22272B', text: '#F5F5F0', muted: '#9AA4B2', fontHeading: 'Space Grotesk', fontBody: 'Inter', fontMono: 'JetBrains Mono' };
+  function cleanAtlas(cfg) {
+    var src = plain(cfg) ? cfg : {}, t = src.tokens, m = plain(src.motion) ? src.motion : {}, y = plain(src.type) ? src.type : {};
+    if (!plain(t) || !Object.keys(ATLAS_BASE).some(function (k) { return own(t, k); })) throw new Error('This Design Atlas entry has no design tokens in it, so it cannot be opened or saved.');
+    function n(v, d, min, max) { v = v == null || v === '' || !isFinite(Number(v)) ? d : Number(v); return Math.max(min, Math.min(max, v)); }
+    function one(v, list, d) { return list.indexOf(v) === -1 ? d : v; }
+    var tokens = {};
+    ATLAS_COLORS.forEach(function (k) {
+      var v = t[k] == null ? ATLAS_BASE[k] : t[k];
+      if (typeof v !== 'string' || !HEX6.test(v)) throw new Error('The Design Atlas colour "' + k + '" must be a 6-digit hex value like #3B82F6.');
+      tokens[k] = v;
+    });
+    ['fontHeading', 'fontBody', 'fontMono'].forEach(function (k) { tokens[k] = (typeof t[k] === 'string' ? t[k] : '').replace(/[^A-Za-z0-9 -]/g, '').trim().slice(0, 60) || ATLAS_BASE[k]; });
+    tokens.radius = n(t.radius, 8, 0, 64); tokens.spacingUnit = n(t.spacingUnit, 4, 1, 16);
+    var out = {
+      v: 1, kind: 'atlas', name: String(src.name || 'Untitled design system').replace(/[<>]/g, '').slice(0, 60).trim() || 'Untitled design system', tokens: tokens,
+      motion: { duration: n(m.duration, 240, 0, 1600), easing: one(m.easing, Object.keys(EASINGS).concat(Object.keys(DIRECTOR_EASES)), 'standard'), distance: n(m.distance, 16, 0, 80), stagger: n(m.stagger, 60, 0, 300), reduced: one(m.reduced, ['none', 'fade', 'static'], 'none') },
+      type: { base: n(y.base, 16, 12, 24), ratio: n(y.ratio, 1.25, 1.067, 1.618), lineHeight: n(y.lineHeight, 1.5, 1.1, 2) }
+    };
+    if (src.packId) { out.packId = clean(src.packId, 60); out.packName = clean(src.packName, 60); }
+    return out;
+  }
+
   /* Motion Director keeps a project motion profile. The genome carries the profile id, the exact
      curve and the four timing values; the profile's own reveal/hero/hover/page choices come back
      from the profile. Anything customised beyond that is listed in `lossy`. */
@@ -469,7 +494,7 @@
     PROFILES: PROFILES, DIRECTOR_EASES: DIRECTOR_EASES,
     cleanLayers: cleanLayers, cleanInherits: cleanInherits, validPath: validPath, kitValues: kitValues,
     link: link, override: override, reset: reset, sync: sync, resolve: resolve, detach: detach,
-    fromAtlas: fromAtlas, toAtlas: toAtlas, fromDirector: fromDirector, toDirector: toDirector, identities: identities,
+    fromAtlas: fromAtlas, toAtlas: toAtlas, cleanAtlas: cleanAtlas, fromDirector: fromDirector, toDirector: toDirector, identities: identities,
     SCHEMA: SCHEMA, VERSION: VERSION, EASINGS: EASINGS, RATIOS: RATIOS, NOTE: NOTE,
     parse: parse, create: create, toBrandKit: toBrandKit, toDesignSystem: toDesignSystem,
     typeScale: typeScale, reducedMotion: reducedMotion, audit: audit, harmony: harmony,

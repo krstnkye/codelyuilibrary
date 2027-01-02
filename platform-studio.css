@@ -524,3 +524,5 @@ html[data-motion=reduce] .cx-st-2050-frame{transition:none}
 .cx-st-2050-kitbtns{display:flex;gap:.5rem}
 .cx-st-2050-kitnotes ul{margin:.5rem 0 0;padding-left:1.1rem;font-size:.8rem;line-height:1.45}
 .cx-st-2050-kitwarn{margin:.4rem 0 0;font-size:.8rem;line-height:1.45;color:var(--c-warning,#E5B94B)}
+/* Design Atlas has no drawer buttons, so below the drawer breakpoint its panels (which hold Save) stay in the page */
+@media (max-width:1100px){.cx-st-atlas > .cx-st-left,.cx-st-atlas > .cx-st-right{position:static;max-height:none;visibility:visible;transform:none;width:auto;box-shadow:none;border:0}}

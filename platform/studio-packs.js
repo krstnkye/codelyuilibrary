@@ -130,18 +130,16 @@
     /* ── actions ── */
     function importPack(pack) {
       var config = {
-        kind: 'atlas',
+        name: pack.name,
         tokens: JSON.parse(JSON.stringify(pack.tokens)),
         packId: pack.id,
         packName: pack.name
       };
-      ST.saveDesign(pack.name, config);
-      CX.notify(pack.name + ' imported to vault.');
+      if (ST.saveDesign('atlas', config, pack.name)) CX.notify(pack.name + ' imported to vault.');
     }
 
     function openInAtlas(pack) {
-      ST.handoff = { kind: 'atlas', cfg: { tokens: JSON.parse(JSON.stringify(pack.tokens)) }, opts: {} };
-      location.hash = '#create/atlas';
+      ST.open('atlas', { name: pack.name, tokens: pack.tokens, packId: pack.id, packName: pack.name });
     }
 
     function exportCSS(pack) {

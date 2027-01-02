@@ -56,7 +56,7 @@ Interpolation other than sRGB is baked into extra sRGB stops, so the output work
 
 The limits are 10 layers, 3 canvas layers, and image layers up to 1.5 MB as PNG, JPEG, WebP or GIF data URLs only (no SVG, because SVG can carry scripts).
 
-**Saved data**: localStorage key `codely-studio-v1` holds `{ designs, favs, recents, colors: { history, favs }, drafts, prefs }`. A config file exported from Studio looks like `{ codelyStudio: 1, kind, exportedAt, config }`.
+**Saved data**: localStorage key `codely-studio-v1` holds `{ designs, favs, recents, colors: { history, favs }, drafts, prefs }`. Every saved design has one of the kinds `gradient`, `background`, `motion`, `director`, `2050` or `atlas`; `ST.saveDesign(kind, config, name, id)` refuses any other kind and returns the stored design, or `null` when nothing was stored, so show success only for a returned design. Tools without an inline name field save through `ST.saveDialog`. A config file exported from Studio looks like `{ codelyStudio: 1, kind, exportedAt, config }`.
 
 ## Adding things
 

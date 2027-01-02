@@ -45,10 +45,14 @@
   ST.pref = function (k, v) { if (arguments.length < 2) return data.prefs[k]; data.prefs[k] = v; persist(); };
   function uid(p) { return p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   var MM = typeof CodelyMotion !== 'undefined' ? CodelyMotion : null;
-  ST.normalizeConfig = function (kind, cfg) { return kind === 'gradient' ? G.normalize(cfg) : kind === 'motion' && MM ? MM.normalize(cfg) : kind === 'director' && MM ? MM.normalizeDirector(cfg) : B.normalize(cfg); };
+  var KINDS = ['gradient', 'background', 'motion', 'director', '2050', 'atlas'];
+  ST.normalizeConfig = function (kind, cfg) { return kind === 'atlas' ? window.CodelyGenome.cleanAtlas(cfg) : kind === 'gradient' ? G.normalize(cfg) : kind === 'motion' && MM ? MM.normalize(cfg) : kind === 'director' && MM ? MM.normalizeDirector(cfg) : B.normalize(cfg); };
   ST.saveDesign = function (kind, cfg, name, id) {
+    /* loadData() drops kinds it does not know, so storing one would look saved and be gone after a reload */
+    if (KINDS.indexOf(kind) === -1) { CX.notify('Not saved: “' + kind + '” is not a Studio design type.', 'error'); return null; }
     /* a copy: editing on after a save must not change the saved design */
-    cfg = JSON.parse(JSON.stringify(ST.normalizeConfig(kind, cfg))); if (name) cfg.name = String(name).replace(/[<>]/g, '').slice(0, 60).trim() || cfg.name;
+    try { cfg = JSON.parse(JSON.stringify(ST.normalizeConfig(kind, cfg))); } catch (e) { CX.notify('Not saved: ' + e.message, 'error'); return null; }
+    if (name) cfg.name = String(name).replace(/[<>]/g, '').slice(0, 60).trim() || cfg.name;
     refresh();
     var now = new Date().toISOString(), d = id && data.designs.filter(function (x) { return x.id === id; })[0];
     if (d) { d.config = cfg; d.name = cfg.name; d.updatedAt = now; data.designs.splice(data.designs.indexOf(d), 1); data.designs.unshift(d); }
@@ -124,7 +128,7 @@
   };
   /* hand a config to a tool (used by remix, vault, cross-tool links) */
   ST.handoff = null;
-  ST.open = function (kind, cfg, opts) { ST.handoff = { kind: kind, cfg: ST.normalizeConfig(kind, cfg), opts: opts || {} }; location.hash = kind === 'gradient' ? '#create/gradient' : kind === 'motion' ? '#create/motion' : kind === 'director' ? '#create/director' : kind === '2050' ? '#create/2050' : kind === 'atlas' ? '#create/atlas' : '#create/background'; };
+  ST.open = function (kind, cfg, opts) { try { cfg = ST.normalizeConfig(kind, cfg); } catch (e) { CX.notify(e.message, 'error'); return; } ST.handoff = { kind: kind, cfg: cfg, opts: opts || {} }; location.hash = kind === 'gradient' ? '#create/gradient' : kind === 'motion' ? '#create/motion' : kind === 'director' ? '#create/director' : kind === '2050' ? '#create/2050' : kind === 'atlas' ? '#create/atlas' : '#create/background'; };
   ST.takeHandoff = function (kind) { var h = ST.handoff; if (h && h.kind === kind) { ST.handoff = null; return h; } return null; };
 
   /* ---------------- undo / redo ---------------- */
@@ -479,6 +483,10 @@
   };
 
   /* ---------------- vault: #create/saved ---------------- */
+  function atlasThumbCSS(cfg) {
+    try { var t = ST.normalizeConfig('atlas', cfg).tokens, c = [t.background, t.surface, t.primary, t.secondary, t.accent, t.text]; return 'background:linear-gradient(90deg,' + c.map(function (x, i) { return x + ' ' + i * 100 / c.length + '% ' + (i + 1) * 100 / c.length + '%'; }).join(',') + ')'; }
+    catch (e) { return ''; }
+  }
   V['create/saved'] = function (root, r) {
     CX.setMeta('My Studio designs', 'Gradients and backgrounds you saved in Codely Studio. Stored privately in this browser.');
     var filter = r.q.kind === 'gradient' || r.q.kind === 'background' || r.q.kind === 'motion' || r.q.kind === 'director' || r.q.kind === '2050' || r.q.kind === 'atlas' ? r.q.kind : '';
@@ -493,7 +501,7 @@
         var kindLbl = d.kind === 'gradient' ? 'Gradient' : d.kind === 'motion' ? 'Motion' : d.kind === 'director' ? 'Director' : d.kind === '2050' ? '2050' : d.kind === 'atlas' ? 'Atlas' : 'Background';
         c.innerHTML = '<button type="button" class="cx-st-vprev" data-open aria-label="Open ' + esc(d.name) + '"><i></i></button><div class="cx-st-vbody"><b>' + esc(d.name) + '</b><small>' + kindLbl + ' · ' + esc(U.ago(d.updatedAt)) + '</small></div><button type="button" class="cx-iconbtn" data-more aria-label="More actions for ' + esc(d.name) + '" aria-haspopup="menu">' + icon('list') + '</button>';
         var th = $('i', c);
-        if (d.kind === 'gradient') th.style.cssText = ST.gradThumbCSS(d.config); else ST.bgThumb(th, d.config);
+        if (d.kind === 'gradient') th.style.cssText = ST.gradThumbCSS(d.config); else if (d.kind === 'atlas') th.style.cssText = atlasThumbCSS(d.config); else ST.bgThumb(th, d.config);
         $('[data-open]', c).onclick = function () { ST.open(d.kind, d.config, { designId: d.id }); };
         $('[data-more]', c).onclick = function () {
           CX.menu(this, [

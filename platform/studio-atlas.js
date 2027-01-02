@@ -42,7 +42,7 @@
   V['create/atlas'] = function (root) {
     CX.setMeta('Design Atlas', 'Visual design-system explorer: colour, typography, spacing, radius and shadow token builder with live preview and export.');
     root.innerHTML = '';
-    root.className = 'cx-st-wrap';
+    root.className = 'cx-st-wrap cx-st-atlas';
 
     var tokens = {
       primary: '#3B82F6', secondary: '#A78BFA', accent: '#B9F36B',
@@ -53,6 +53,21 @@
     var motionState = { duration: 240, easing: 'standard', distance: 16, stagger: 60, reduced: 'none' };
     var typeState = { base: 16, ratio: 1.25, lineHeight: 1.5 };
     var loadedKitId = null;
+
+    /* the design being edited: one opened from the vault or a pack, else the unsaved draft, else the defaults */
+    var hand = ST.takeHandoff('atlas'), start = hand ? hand.cfg : ST.draft('atlas');
+    var designId = hand && hand.opts.designId || null, design = { name: 'Design Atlas' };
+    if (start) {
+      design = { name: start.name, packId: start.packId, packName: start.packName };
+      tokens = start.tokens; motionState = start.motion; typeState = start.type;
+    }
+    function config() { return JSON.parse(JSON.stringify({ name: design.name, packId: design.packId, packName: design.packName, tokens: tokens, motion: motionState, type: typeState })); }
+    /* a different starting point is a new design, so saving it cannot replace the one that was open */
+    function newDesign(name) { designId = null; design = { name: name }; }
+    /* Every control sits inside root and changes the state in its own handler first, so one listener keeps the draft. */
+    var lastDraft = JSON.stringify(config());
+    function keepDraft() { var c = config(), s = JSON.stringify(c); if (s !== lastDraft) { lastDraft = s; ST.saveDraft('atlas', c); } }
+    ['input', 'change', 'click'].forEach(function (ev) { root.addEventListener(ev, keepDraft); });
 
     var left = el('div', 'cx-st-left cx-st-presets');
     var stage = el('div', 'cx-st-stage');
@@ -68,7 +83,7 @@
     function renderLeft() {
       left.innerHTML = '';
       var hd = el('div', 'cx-st-phead');
-      hd.innerHTML = '<b>Design Atlas</b>';
+      hd.innerHTML = '<b>' + esc(design.name) + '</b>';
       left.appendChild(hd);
 
       var sections = [
@@ -122,7 +137,8 @@
         tokens.background = '#151719'; tokens.surface = '#22272B'; tokens.text = '#F5F5F0'; tokens.muted = '#9AA4B2';
         tokens.fontHeading = 'Space Grotesk'; tokens.fontBody = 'Inter'; tokens.fontMono = 'JetBrains Mono';
         tokens.radius = 8; tokens.spacingUnit = 4;
-        renderStage(); renderInspector();
+        newDesign('Design Atlas');
+        renderLeft(); renderStage(); renderInspector();
       };
       actions.appendChild(resetBtn);
       left.appendChild(actions);
@@ -210,6 +226,7 @@
 
     function loadKit(kit) {
       loadedKitId = kit.id;
+      newDesign(kit.name || 'Untitled');
       tokens.primary = kit.colors && kit.colors.primary || tokens.primary;
       tokens.secondary = kit.colors && kit.colors.secondary || tokens.secondary;
       tokens.accent = kit.colors && kit.colors.accent || tokens.accent;
@@ -683,9 +700,11 @@
     }
 
     function saveToVault() {
-      var config = { kind: 'atlas', tokens: JSON.parse(JSON.stringify(tokens)) };
-      ST.saveDesign('Design Atlas', config);
-      CX.notify('Design system saved to vault.');
+      ST.saveDialog('atlas', config(), designId).then(function (d) {
+        if (!d) return;
+        designId = d.id; design.name = d.name;
+        renderLeft(); keepDraft();
+      });
     }
 
     /* ── input helpers ── */

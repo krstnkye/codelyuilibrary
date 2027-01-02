@@ -67,3 +67,41 @@ test('drafts: one per tool, written when the page closes, kept when storage is f
   d.limit = Infinity; next.fire('pagehide');
   assert.equal(tab(d).ST.draft('motion').name, 'Newer');
 });
+
+/* ---------- Design Atlas ---------- */
+const ATLAS = {
+  name: 'Mine', packId: 'p-1', packName: 'Pack',
+  tokens: { primary: '#aB12cd', secondary: '#112233', accent: '#445566', background: '#000000', surface: '#101010', text: '#ffffff', muted: '#999999', fontHeading: 'Poppins', fontBody: 'Roboto', fontMono: 'Fira Code', radius: 19, spacingUnit: 6 },
+  motion: { duration: 900, easing: 'snappy', distance: 33, stagger: 120, reduced: 'static' }, type: { base: 18, ratio: 1.333, lineHeight: 1.7 }
+};
+const plain = x => JSON.parse(JSON.stringify(x));
+test('atlas: every value survives save, reload, export and import unchanged', () => {
+  const d = disk(); tab(d).ST.saveDesign('atlas', ATLAS, 'Mine');
+  const t = tab(d), saved = t.ST.designs('atlas')[0];
+  ['tokens', 'motion', 'type', 'packId', 'packName', 'name'].forEach(k => assert.deepEqual(plain(saved.config[k]), ATLAS[k], k));
+  const back = t.ST.parseImport(t.ST.wrapConfig('atlas', saved.config));
+  assert.equal(back.kind, 'atlas'); assert.deepEqual(plain(back.cfg), plain(saved.config));
+  assert.ok(t.ST.renameDesign(saved.id, 'New name') !== null && tab(d).ST.design(saved.id).config.tokens.primary === '#aB12cd');
+});
+test('atlas: every workflow pack keeps its own tokens', () => {
+  const ctx = { window: {} }; vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'content', 'workflow-packs.js'), 'utf8'), ctx);
+  const packs = ctx.window.CODELY_WORKFLOW_PACKS || ctx.CODELY_WORKFLOW_PACKS; assert.ok(packs.length >= 8);
+  packs.forEach(p => assert.deepEqual(core('design-genome').cleanAtlas({ tokens: p.tokens }).tokens, plain(p.tokens), p.id));
+});
+test('atlas: missing tokens and bad colours are refused out loud, never replaced with a default design', () => {
+  const d = disk(), t = tab(d);
+  [{}, null, { tokens: {} }, { tokens: [] }, { layers: [], name: 'Untitled background' }, { tokens: { primary: 'red;}' } }, { tokens: { primary: 7 } }].forEach(bad => {
+    assert.equal(t.ST.saveDesign('atlas', bad, 'Bad'), null); assert.equal(t.notices.at(-1)[1], 'error');
+  });
+  t.ST.open('atlas', { layers: [] }); assert.equal(t.ST.handoff, null); assert.match(t.notices.at(-1)[0], /no design tokens/);
+  assert.throws(() => t.ST.parseImport(JSON.stringify({ tokens: { primary: 'nope' } })), /6-digit hex/);
+  assert.equal(d.map.has(KEY), false);
+  const c = core('design-genome').cleanAtlas({ name: '<b>x', tokens: { primary: '#123456', fontBody: 'A";}<i>', radius: 1e9, spacingUnit: 'x' }, motion: { duration: -5, easing: 'x' } });
+  assert.ok(!/[<>";}]/.test(c.name + c.tokens.fontBody)); assert.equal(c.tokens.radius, 64); assert.equal(c.tokens.spacingUnit, 4); assert.equal(c.motion.duration, 0);
+});
+test('a design type the vault cannot load again is refused instead of reported as saved', () => {
+  const d = disk(), t = tab(d);
+  assert.equal(t.ST.saveDesign('Design Atlas', ATLAS), null);
+  assert.equal(t.notices.at(-1)[1], 'error'); assert.equal(d.map.has(KEY), false);
+});
